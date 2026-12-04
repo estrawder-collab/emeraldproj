@@ -154,13 +154,14 @@ DemonQoL_EventScript_MonTools::
 	lockall
 	message DemonQoL_Text_ToolsWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptForget, DemonQoL_Text_OptReleaseBox, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptRelearn, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptForget, DemonQoL_Text_OptReleaseBox, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEditStats
-	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsFriendship
-	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsForget
-	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsReleaseBox
-	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsWonderTrade
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsRelearn
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsFriendship
+	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsForget
+	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsReleaseBox
+	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsWonderTrade
 	releaseall
 	end
 
@@ -270,6 +271,24 @@ DemonQoL_EventScript_WonderLast::
 	msgbox DemonQoL_Text_WonderLast, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
+@ Relearn moves: every level-up, egg and TM/tutor move the species can learn, as often as you like
+DemonQoL_EventScript_ToolsRelearn::
+	setvar VAR_MOVE_MANAGER, MOVE_REMINDER_NORMAL
+	msgbox DemonQoL_Text_WhichMon, MSGBOX_DEFAULT
+	special ChooseMonForMoveRelearner
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+	goto_if_eq VAR_0x8005, 0, DemonQoL_EventScript_NoRelearn
+	special TeachMoveRelearnerMove
+	waitstate
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_NoRelearn::
+	msgbox DemonQoL_Text_NoRelearn, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
 DemonQoL_EventScript_ToolsEnd::
 	releaseall
 	end
@@ -278,6 +297,11 @@ DemonQoL_Text_ToolsWhat:
 	.string "Mon Tools: what would you like to do?$"
 DemonQoL_Text_OptEditStats:
 	.string "Stat Editor$"
+DemonQoL_Text_OptRelearn:
+	.string "Relearn moves$"
+DemonQoL_Text_NoRelearn:
+	.string "There are no moves left for\n"
+	.string "that Pokémon to learn.$"
 DemonQoL_Text_OptFriendship:
 	.string "Friendship$"
 DemonQoL_Text_OptForget:
