@@ -20,6 +20,7 @@
 #include "constants/region_map_sections.h"
 #include "daycare.h"
 #include "money.h"
+#include "constants/flags.h"
 
 extern void Task_OpenStatEditorFromLMenu(u8 taskId);
 
@@ -331,4 +332,38 @@ bool32 Demon_ToggleItemMarkers(void)
 void Demon_ScriptMaxMoney(void)
 {
     SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY);
+}
+
+// "Demon" cheat code: switches on every Imperium code (DexAll, CaughtAll, EZCatch, Mega,
+// ShinyS, MaxMoney, ShinyR) plus Nuzlocke; entering it again switches the toggles back off.
+// CaughtAll, Mega and MaxMoney are one-time effects and are not undone.
+bool32 Demon_ToggleDemonCode(void)
+{
+    u32 i;
+
+    if (FlagGet(FLAG_DEMON_CODE))
+    {
+        FlagClear(FLAG_DEMON_CODE);
+        FlagClear(FLAG_DEXALL);
+        FlagClear(FLAG_EZ_CATCH);
+        FlagClear(FLAG_SHINY_STARTERS);
+        FlagClear(FLAG_SHINY_ROAMERS);
+        if (Demon_NuzlockeOn())
+            Demon_ToggleNuzlocke();
+        return FALSE;
+    }
+    FlagSet(FLAG_DEMON_CODE);
+    FlagSet(FLAG_DEXALL);
+    FlagSet(FLAG_EZ_CATCH);
+    FlagSet(FLAG_SHINY_STARTERS);
+    FlagSet(FLAG_SHINY_ROAMERS);
+    for (i = 0; i < NATIONAL_DEX_COUNT; i++)
+    {
+        GetSetPokedexFlag(i + 1, FLAG_SET_SEEN);
+        GetSetPokedexFlag(i + 1, FLAG_SET_CAUGHT);
+    }
+    SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY);
+    if (!Demon_NuzlockeOn())
+        Demon_ToggleNuzlocke();
+    return TRUE;
 }

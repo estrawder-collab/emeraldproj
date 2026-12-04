@@ -28,6 +28,104 @@ DemonQoL_CheatExpNormal::
 	releaseall
 	end
 
+DemonQoL_CheatDemonOn::
+	msgbox EnterCheatCode_SucceededText, MSGBOX_DEFAULT
+	call DemonQoL_GiveMegaStones
+	msgbox DemonQoL_Text_DemonOn, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DemonQoL_CheatDemonOff::
+	msgbox EnterCheatCode_SucceededText, MSGBOX_DEFAULT
+	msgbox DemonQoL_Text_DemonOff, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DemonQoL_GiveMegaStones::
+	giveitemfast ITEM_VENUSAURITE
+	giveitemfast ITEM_CHARIZARDITE_X
+	giveitemfast ITEM_CHARIZARDITE_Y
+	giveitemfast ITEM_BLASTOISINITE 
+	giveitemfast ITEM_BEEDRILLITE
+	giveitemfast ITEM_PIDGEOTITE
+	giveitemfast ITEM_ALAKAZITE
+	giveitemfast ITEM_SLOWBRONITE
+	giveitemfast ITEM_GENGARITE
+	giveitemfast ITEM_KANGASKHANITE
+	giveitemfast ITEM_PINSIRITE
+	giveitemfast ITEM_GYARADOSITE
+	giveitemfast ITEM_AERODACTYLITE
+	giveitemfast ITEM_MEWTWONITE_X
+	giveitemfast ITEM_MEWTWONITE_Y
+	giveitemfast ITEM_AMPHAROSITE
+	giveitemfast ITEM_STEELIXITE
+	giveitemfast ITEM_SCIZORITE
+	giveitemfast ITEM_HERACRONITE
+	giveitemfast ITEM_HOUNDOOMINITE
+	giveitemfast ITEM_TYRANITARITE
+	giveitemfast ITEM_SCEPTILITE
+	giveitemfast ITEM_BLAZIKENITE
+	giveitemfast ITEM_SWAMPERTITE
+	giveitemfast ITEM_GARDEVOIRITE
+	giveitemfast ITEM_SABLENITE
+	giveitemfast ITEM_MAWILITE
+	giveitemfast ITEM_AGGRONITE
+	giveitemfast ITEM_MEDICHAMITE
+	giveitemfast ITEM_MANECTITE
+	giveitemfast ITEM_SHARPEDONITE
+	giveitemfast ITEM_CAMERUPTITE
+	giveitemfast ITEM_ALTARIANITE
+	giveitemfast ITEM_BANETTITE
+	giveitemfast ITEM_ABSOLITE
+	giveitemfast ITEM_GLALITITE
+	giveitemfast ITEM_SALAMENCITE
+	giveitemfast ITEM_METAGROSSITE
+	giveitemfast ITEM_LATIASITE
+	giveitemfast ITEM_LATIOSITE
+	giveitemfast ITEM_LOPUNNITE
+	giveitemfast ITEM_GARCHOMPITE
+	giveitemfast ITEM_LUCARIONITE
+	giveitemfast ITEM_ABOMASITE
+	giveitemfast ITEM_GALLADITE
+	giveitemfast ITEM_AUDINITE
+	giveitemfast ITEM_DIANCITE
+	giveitemfast ITEM_LUXRITE
+	giveitemfast ITEM_TORTERRITE
+	giveitemfast ITEM_EMPOLEONITE_O
+	giveitemfast ITEM_EMPOLEONITE_D
+	giveitemfast ITEM_INFERNAPITE
+	giveitemfast ITEM_KINGLERITE
+	giveitemfast ITEM_BUTTERFRITE
+	giveitemfast ITEM_MACHAMPITE
+	giveitemfast ITEM_LAPRASITE
+	giveitemfast ITEM_SNORLAXITE
+	giveitemfast ITEM_GARBODORITE
+	giveitemfast ITEM_ORBEETLITE
+	giveitemfast ITEM_DREDNAWITE
+	giveitemfast ITEM_COALOSSITE
+	giveitemfast ITEM_APPLITE
+	giveitemfast ITEM_SANDACONDITE
+	giveitemfast ITEM_TOXTRICITITE
+	giveitemfast ITEM_CENTISKITE
+	giveitemfast ITEM_GRIMMITE
+	giveitemfast ITEM_COPPERAJITE
+	giveitemfast ITEM_SLAKITE
+	giveitemfast ITEM_ROSERADITE
+	giveitemfast ITEM_DUSKNOIRITE
+	return
+
+DemonQoL_Text_DemonOn:
+	.string "Demon mode ON!\p"
+	.string "DexAll, EZCatch, Shiny Starters,\n"
+	.string "Shiny Roamers and Nuzlocke are on.\p"
+	.string "Your Pokédex is complete, your money\n"
+	.string "is maxed, and you got every Mega Stone!$"
+
+DemonQoL_Text_DemonOff:
+	.string "Demon mode OFF.\p"
+	.string "DexAll, EZCatch, Shiny Starters,\n"
+	.string "Shiny Roamers and Nuzlocke are off.$"
+
 DemonQoL_Text_NuzlockeOn:
 	.string "Nuzlocke mode is ON!\p"
 	.string "Only your first catch in each area\n"

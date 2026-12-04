@@ -4549,6 +4549,12 @@ void GetCheatCodeFeedback(void)
         gSpecialVar_Result = Demon_ToggleNuzlocke() ? 20 : 21;
     }
 
+    /* 23/24: Demon - all codes on / off (Demon QoL, case-sensitive) */
+    else if (!StringCompare(gStringVar2, COMPOUND_STRING("Demon")))
+    {
+        gSpecialVar_Result = Demon_ToggleDemonCode() ? 23 : 24;
+    }
+
     /* 22: Exp - cycle EXP multiplier x2 / x3 / x5 / x1 (Demon QoL) */
     else if (!StringCompare(gStringVar2, COMPOUND_STRING("Exp")))
     {

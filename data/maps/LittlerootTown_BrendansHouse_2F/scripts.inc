@@ -575,6 +575,8 @@ PlayersHouse_2F_EventScript_GameCube::
 	goto_if_eq VAR_RESULT, 20, DemonQoL_CheatNuzlockeOn
 	goto_if_eq VAR_RESULT, 21, DemonQoL_CheatNuzlockeOff
 	goto_if_eq VAR_RESULT, 22, DemonQoL_CheatExp
+	goto_if_eq VAR_RESULT, 23, DemonQoL_CheatDemonOn
+	goto_if_eq VAR_RESULT, 24, DemonQoL_CheatDemonOff
 # 288 "data/maps/LittlerootTown_BrendansHouse_2F/scripts.pory"
 	@goto_if_eq VAR_RESULT, 7, CheatCodeGiveMenu
 # 289 "data/maps/LittlerootTown_BrendansHouse_2F/scripts.pory"
