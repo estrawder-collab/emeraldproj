@@ -212,8 +212,8 @@
 #define MAX_PER_STAT_IVS 31
 #define MAX_IV_MASK 31
 #define USE_RANDOM_IVS (MAX_PER_STAT_IVS + 1)
-#define MAX_PER_STAT_EVS 252
-#define MAX_TOTAL_EVS 510
+#define MAX_PER_STAT_EVS 255 // Demon QoL: "wild" EVs - 255 in every stat
+#define MAX_TOTAL_EVS (MAX_PER_STAT_EVS * NUM_STATS)
 #define EV_ITEM_RAISE_LIMIT 100
 
 // Move category defines.
