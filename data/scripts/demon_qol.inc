@@ -152,9 +152,10 @@ DemonQoL_Text_NurseHealed:
 @ ---- Mon Tools (L menu, replaces the direct Stat Editor entry) ----
 DemonQoL_EventScript_MonTools::
 	lockall
+	setvar VAR_0x800A, 0
 	message DemonQoL_Text_ToolsWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptCustomize, DemonQoL_Text_OptFly, DemonQoL_Text_OptField, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptCustomize, DemonQoL_Text_OptFly, DemonQoL_Text_OptField, DemonQoL_Text_OptAddMon, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEditStats
 	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsMoves
@@ -162,7 +163,8 @@ DemonQoL_EventScript_MonTools::
 	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsCustomize
 	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsFly
 	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsField
-	goto_if_eq VAR_RESULT, 6, DemonQoL_EventScript_ToolsWonderTrade
+	goto_if_eq VAR_RESULT, 6, DemonQoL_EventScript_ToolsAddMon
+	goto_if_eq VAR_RESULT, 7, DemonQoL_EventScript_ToolsWonderTrade
 	releaseall
 	end
 
@@ -208,6 +210,7 @@ DemonQoL_EventScript_ToolsForget::
 	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+DemonQoL_EventScript_ForgetPicked::
 	specialvar VAR_RESULT, GetNumMovesSelectedMonHas
 	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsOneMove
 	msgbox DemonQoL_Text_WhichMove, MSGBOX_DEFAULT
@@ -292,6 +295,7 @@ DemonQoL_EventScript_ToolsRelearn::
 	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+DemonQoL_EventScript_RelearnPicked::
 	goto_if_eq VAR_0x8005, 0, DemonQoL_EventScript_NoRelearn
 	special TeachMoveRelearnerMove
 	waitstate
@@ -309,6 +313,7 @@ DemonQoL_EventScript_ToolsAbility::
 	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+DemonQoL_EventScript_AbilityPicked::
 	callnative Demon_ScriptChooseSpeciesAbility
 	waitstate
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEnd
@@ -433,7 +438,80 @@ DemonQoL_EventScript_FieldTime::
 	msgbox DemonQoL_Text_TimeSet, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
+@ ---- Add Mon: letter -> species -> level, then customize it ----
+DemonQoL_EventScript_ToolsAddMon::
+	message DemonQoL_Text_AddLetter
+	waitmessage
+	callnative Demon_ScriptChooseLetter
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEnd
+	message DemonQoL_Text_AddSpecies
+	waitmessage
+	callnative Demon_ScriptChooseAddSpecies
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsAddMon
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsAddMon
+	setvar VAR_0x8005, 50
+	message DemonQoL_Text_PickLevel
+	waitmessage
+	callnative Demon_ScriptPickLevel
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEnd
+	copyvar VAR_0x8005, VAR_RESULT
+	callnative Demon_ScriptCreateMon
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_AddNoRoom
+	playfanfare MUS_OBTAIN_ITEM
+	message DemonQoL_Text_AddGot
+	waitmessage
+	waitfanfare
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_AddToPC
+	waitbuttonpress
+	setvar VAR_0x800A, 1
+DemonQoL_EventScript_AddMonMenu::
+	callnative Demon_ScriptBufferAddedMon
+	message DemonQoL_Text_AddMenu
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptLevel, DemonQoL_Text_OptAbility, DemonQoL_Text_OptLearnMove, DemonQoL_Text_OptForget, DemonQoL_Text_OptCustomize, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptDone
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_AddLevel
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_AbilityPicked
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_AddLearn
+	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ForgetPicked
+	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_CustomizeMenu
+	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsEditStats
+	setvar VAR_0x800A, 0
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_AddLevel::
+	message DemonQoL_Text_PickLevel
+	waitmessage
+	callnative Demon_ScriptPickLevel
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_AddMonMenu
+	copyvar VAR_0x8005, VAR_RESULT
+	callnative Demon_ScriptSetLevel
+	goto DemonQoL_EventScript_AddMonMenu
+
+DemonQoL_EventScript_AddLearn::
+	setvar VAR_MOVE_MANAGER, MOVE_REMINDER_NORMAL
+	callnative Demon_ScriptCountRelearnable
+	goto DemonQoL_EventScript_RelearnPicked
+
+DemonQoL_EventScript_AddToPC::
+	waitbuttonpress
+	msgbox DemonQoL_Text_AddPC, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_AddNoRoom::
+	msgbox DemonQoL_Text_AddNoRoom, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
 DemonQoL_EventScript_ToolsEnd::
+	goto_if_eq VAR_0x800A, 1, DemonQoL_EventScript_AddMonMenu
 	releaseall
 	end
 
@@ -465,6 +543,26 @@ DemonQoL_Text_OptAnyAbility:
 DemonQoL_Text_AnyAbility:
 	.string "Pick any ability.\n"
 	.string "Left/Right to page, B to cancel.$"
+DemonQoL_Text_OptAddMon:
+	.string "Add Mon$"
+DemonQoL_Text_OptLevel:
+	.string "Level$"
+DemonQoL_Text_OptLearnMove:
+	.string "Learn Move$"
+DemonQoL_Text_AddLetter:
+	.string "Add which Pokémon?\nPick its first letter.$"
+DemonQoL_Text_AddSpecies:
+	.string "Add which Pokémon?$"
+DemonQoL_Text_PickLevel:
+	.string "Pick a level.\n{UP_ARROW}{DOWN_ARROW}: 1   {LEFT_ARROW}{RIGHT_ARROW}: 10   A: OK$"
+DemonQoL_Text_AddGot:
+	.string "{PLAYER} received {STR_VAR_1}!$"
+DemonQoL_Text_AddMenu:
+	.string "{STR_VAR_1}, Lv. {STR_VAR_2}\nWhat would you like to change?$"
+DemonQoL_Text_AddPC:
+	.string "Your party is full, so {STR_VAR_1}\nwas sent to the PC.$"
+DemonQoL_Text_AddNoRoom:
+	.string "There's no room in your party\nor the PC.$"
 DemonQoL_Text_OptCustomize:
 	.string "Customize$"
 DemonQoL_Text_OptField:

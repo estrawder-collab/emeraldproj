@@ -636,10 +636,19 @@ EWRAM_DATA static struct ListMenuItem *sAbilityItems = NULL;
 EWRAM_DATA static u8 sAbilityDescWindow = 0;
 EWRAM_DATA static u8 sListMode = 0;
 EWRAM_DATA static u8 *sFormLabels = NULL;
-enum { DEMON_LIST_SPECIES_ABILITY, DEMON_LIST_ANY_ABILITY, DEMON_LIST_NATURE, DEMON_LIST_BALL, DEMON_LIST_FORM };
+enum { DEMON_LIST_SPECIES_ABILITY, DEMON_LIST_ANY_ABILITY, DEMON_LIST_NATURE, DEMON_LIST_BALL, DEMON_LIST_FORM, DEMON_LIST_LETTER, DEMON_LIST_SPECIES };
 #define sAbilityListIsFull (sListMode == DEMON_LIST_ANY_ABILITY)
+static bool32 Demon_IsPickableForm(u16 species);
+static bool32 Demon_IsAddableSpecies(u16 species)
+{
+    return Demon_IsPickableForm(species) && species != SPECIES_EGG && gSpeciesInfo[species].baseHP != 0
+        && gSpeciesInfo[species].speciesName[0] >= CHAR_A && gSpeciesInfo[species].speciesName[0] <= CHAR_Z;
+}
+
 static void Demon_PickerCursor(s32 id);
 static bool32 Demon_PickerApply(s32 id);
+static bool32 Demon_IsPickableForm(u16 species);
+static bool32 Demon_IsAddableSpecies(u16 species);
 
 // Shows the highlighted ability's name and description in the box at the bottom
 static void Demon_AbilityListCursor(s32 id, bool8 onInit, struct ListMenu *list)
@@ -854,11 +863,25 @@ static void Demon_PickerCursor(s32 id)
         AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, ItemId_GetName(id), 0, 1, TEXT_SKIP_DRAW, NULL);
         AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, ItemId_GetDescription(id), 0, 17, TEXT_SKIP_DRAW, NULL);
     }
-    else if (sListMode == DEMON_LIST_FORM)
+    else if (sListMode == DEMON_LIST_LETTER)
+    {
+        u32 i, n = 0;
+        for (i = 1; i < NUM_SPECIES; i++)
+            if (Demon_IsAddableSpecies(i) && gSpeciesInfo[i].speciesName[0] == CHAR_A + id)
+                n++;
+        ConvertIntToDecimalStringN(gStringVar4, n, STR_CONV_MODE_LEFT_ALIGN, 4);
+        StringAppend(gStringVar4, COMPOUND_STRING(" Pokémon start with this letter."));
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
+    }
+    else if (sListMode == DEMON_LIST_FORM || sListMode == DEMON_LIST_SPECIES)
     {
         const struct SpeciesInfo *info = &gSpeciesInfo[id];
         u32 i;
-        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, info->speciesName, 0, 1, TEXT_SKIP_DRAW, NULL);
+        buf = StringCopy(buf, info->speciesName);
+        buf = StringCopy(buf, COMPOUND_STRING("  No."));
+        buf = ConvertIntToDecimalStringN(buf, info->natDexNum, STR_CONV_MODE_LEADING_ZEROS, 4);
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
+        buf = gStringVar4;
         buf = StringCopy(buf, gTypesInfo[info->types[0]].name);
         if (info->types[1] != info->types[0])
         {
@@ -881,7 +904,8 @@ static void Demon_PickerCursor(s32 id)
 static bool32 Demon_PickerApply(s32 id)
 {
     struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
-    GetMonNickname(mon, gStringVar1);
+    if (sListMode < DEMON_LIST_LETTER)
+        GetMonNickname(mon, gStringVar1);
     if (sListMode == DEMON_LIST_NATURE)
     {
         u8 nature = id;
@@ -894,6 +918,10 @@ static bool32 Demon_PickerApply(s32 id)
         u8 ball = ItemIdToBallId(id);
         SetMonData(mon, MON_DATA_POKEBALL, &ball);
         StringCopy(gStringVar2, ItemId_GetName(id));
+    }
+    else if (sListMode == DEMON_LIST_LETTER || sListMode == DEMON_LIST_SPECIES)
+    {
+        gSpecialVar_0x8006 = id;
     }
     else
     {
@@ -982,8 +1010,179 @@ void Demon_ScriptChooseForm(void)
     gSpecialVar_Result = 1;
     Demon_OpenAbilityList(n, 5);
 }
+
+// ---------------------------------------------------------------- Add Mon
+// First letter list. VAR_RESULT 1 = picked (VAR_0x8006 = letter index), 0 = cancel
+void Demon_ScriptChooseLetter(void)
+{
+    u32 i;
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * 26);
+    sFormLabels = Alloc(26 * 2);
+    if (sAbilityItems == NULL || sFormLabels == NULL)
+    {
+        TRY_FREE_AND_SET_NULL(sAbilityItems);
+        TRY_FREE_AND_SET_NULL(sFormLabels);
+        gSpecialVar_Result = 0;
+        return;
+    }
+    for (i = 0; i < 26; i++)
+    {
+        sFormLabels[i * 2] = CHAR_A + i;
+        sFormLabels[i * 2 + 1] = EOS;
+        sAbilityItems[i].name = &sFormLabels[i * 2];
+        sAbilityItems[i].id = i;
+    }
+    sListMode = DEMON_LIST_LETTER;
+    Demon_OpenAbilityList(26, 5);
+}
+
+// Species starting with letter VAR_0x8006, alphabetical. VAR_RESULT 1 = picked (VAR_0x8006 = species)
+void Demon_ScriptChooseAddSpecies(void)
+{
+    u32 i, j, n = 0, total = 0;
+    u8 letter = CHAR_A + gSpecialVar_0x8006;
+
+    for (i = 1; i < NUM_SPECIES; i++)
+        if (Demon_IsAddableSpecies(i) && gSpeciesInfo[i].speciesName[0] == letter)
+            total++;
+    if (total == 0)
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * total);
+    if (sAbilityItems == NULL)
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
+    for (i = 1; i < NUM_SPECIES; i++)
+    {
+        const u8 *name = gSpeciesInfo[i].speciesName;
+        if (!Demon_IsAddableSpecies(i) || name[0] != letter)
+            continue;
+        for (j = n; j > 0 && StringCompare(sAbilityItems[j - 1].name, name) > 0; j--)
+            sAbilityItems[j] = sAbilityItems[j - 1];
+        sAbilityItems[j].name = name;
+        sAbilityItems[j].id = i;
+        n++;
+    }
+    sListMode = DEMON_LIST_SPECIES;
+    gSpecialVar_Result = 1;
+    Demon_OpenAbilityList(n, 5);
+}
 #undef tListTaskId
 #undef tWindowId
+
+// Level picker: VAR_0x8005 = starting level; VAR_RESULT = chosen level, 0 = cancel (use waitstate)
+#define tLevel  data[0]
+#define tWin    data[1]
+static void Demon_DrawLevel(u8 taskId)
+{
+    u8 *buf = StringCopy(gStringVar4, COMPOUND_STRING("Lv. "));
+    ConvertIntToDecimalStringN(buf, gTasks[taskId].tLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
+    FillWindowPixelBuffer(gTasks[taskId].tWin, PIXEL_FILL(1));
+    AddTextPrinterParameterized(gTasks[taskId].tWin, FONT_NORMAL, gStringVar4, 4, 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(gTasks[taskId].tWin, COPYWIN_GFX);
+}
+
+static void Task_DemonLevelPicker(u8 taskId)
+{
+    s16 lv = gTasks[taskId].tLevel;
+    if (JOY_REPEAT(DPAD_UP))
+        lv++;
+    else if (JOY_REPEAT(DPAD_DOWN))
+        lv--;
+    else if (JOY_REPEAT(DPAD_RIGHT))
+        lv += 10;
+    else if (JOY_REPEAT(DPAD_LEFT))
+        lv -= 10;
+    else if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        gSpecialVar_Result = JOY_NEW(A_BUTTON) ? gTasks[taskId].tLevel : 0;
+        ClearStdWindowAndFrameToTransparent(gTasks[taskId].tWin, TRUE);
+        RemoveWindow(gTasks[taskId].tWin);
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+        return;
+    }
+    if (lv < 1)
+        lv = 1;
+    if (lv > MAX_LEVEL)
+        lv = MAX_LEVEL;
+    if (lv != gTasks[taskId].tLevel)
+    {
+        PlaySE(SE_SELECT);
+        gTasks[taskId].tLevel = lv;
+        Demon_DrawLevel(taskId);
+    }
+}
+
+void Demon_ScriptPickLevel(void)
+{
+    struct WindowTemplate template = CreateWindowTemplate(0, 22, 1, 7, 2, 15, 0x64);
+    u8 taskId = CreateTask(Task_DemonLevelPicker, 80);
+    gTasks[taskId].tWin = AddWindow(&template);
+    gTasks[taskId].tLevel = (gSpecialVar_0x8005 >= 1 && gSpecialVar_0x8005 <= MAX_LEVEL) ? gSpecialVar_0x8005 : 50;
+    DrawStdWindowFrame(gTasks[taskId].tWin, FALSE);
+    PutWindowTilemap(gTasks[taskId].tWin);
+    Demon_DrawLevel(taskId);
+    CopyWindowToVram(gTasks[taskId].tWin, COPYWIN_FULL);
+}
+#undef tLevel
+#undef tWin
+
+// Creates species VAR_0x8006 at level VAR_0x8005 (perfect IVs) and gives it to the player.
+// VAR_RESULT: 0 party (VAR_0x8004 = its slot), 1 sent to PC, 2 no room
+void Demon_ScriptCreateMon(void)
+{
+    struct Pokemon *mon = AllocZeroed(sizeof(struct Pokemon));
+    u16 species = gSpecialVar_0x8006;
+    u32 nat = SpeciesToNationalPokedexNum(species);
+
+    StringCopy(gStringVar1, gSpeciesInfo[species].speciesName);
+    if (mon == NULL)
+    {
+        gSpecialVar_Result = 2;
+        return;
+    }
+    CreateMon(mon, species, gSpecialVar_0x8005, MAX_PER_STAT_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    GetSetPokedexFlag(nat, FLAG_SET_SEEN);
+    GetSetPokedexFlag(nat, FLAG_SET_CAUGHT);
+    gSpecialVar_Result = GiveMonToPlayer(mon);
+    Free(mon);
+    if (gSpecialVar_Result == MON_GIVEN_TO_PARTY)
+    {
+        gSpecialVar_0x8004 = CalculatePlayerPartyCount() - 1;
+        UpdateFollowingPokemon();
+    }
+}
+
+// Buffers STR_VAR_1 = nickname, STR_VAR_2 = level and VAR_0x8005 = level for party mon VAR_0x8004
+void Demon_ScriptBufferAddedMon(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    GetMonNickname(mon, gStringVar1);
+    gSpecialVar_0x8005 = GetMonData(mon, MON_DATA_LEVEL);
+    ConvertIntToDecimalStringN(gStringVar2, gSpecialVar_0x8005, STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
+// Sets party mon VAR_0x8004 to level VAR_0x8005
+void Demon_ScriptSetLevel(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 exp = gExperienceTables[gSpeciesInfo[species].growthRate][gSpecialVar_0x8005];
+    SetMonData(mon, MON_DATA_EXP, &exp);
+    CalculateMonStats(mon);
+}
+
+// VAR_0x8005 = relearnable move count for party mon VAR_0x8004
+void Demon_ScriptCountRelearnable(void)
+{
+    gSpecialVar_0x8005 = GetNumberOfRelearnableMoves(&gPlayerParty[gSpecialVar_0x8004]);
+}
 
 // ---------------------------------------------------------------- Customize: toggles
 void Demon_ScriptToggleShiny(void)
