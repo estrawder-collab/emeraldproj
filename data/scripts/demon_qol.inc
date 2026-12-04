@@ -152,12 +152,13 @@ DemonQoL_EventScript_MonTools::
 	lockall
 	message DemonQoL_Text_ToolsWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptForget, DemonQoL_Text_OptReleaseBox, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptForget, DemonQoL_Text_OptReleaseBox, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEditStats
 	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsFriendship
 	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsForget
 	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsReleaseBox
+	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsWonderTrade
 	releaseall
 	end
 
@@ -241,6 +242,32 @@ DemonQoL_EventScript_BoxEmpty::
 	msgbox DemonQoL_Text_BoxEmpty, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
+DemonQoL_EventScript_ToolsWonderTrade::
+	msgbox DemonQoL_Text_WonderWhich, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_le VAR_RESULT, 1, DemonQoL_EventScript_WonderLast
+	bufferpartymonnick STR_VAR_1, VAR_0x8004
+	msgbox DemonQoL_Text_WonderConfirm, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DemonQoL_EventScript_ToolsEnd
+	callnative Demon_ScriptWonderTrade
+	goto_if_eq VAR_RESULT, FALSE, DemonQoL_EventScript_ToolsEnd
+	callnative UpdateFollowingPokemon
+	playfanfare MUS_EVOLVED
+	message DemonQoL_Text_WonderDone
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_WonderLast::
+	msgbox DemonQoL_Text_WonderLast, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
 DemonQoL_EventScript_ToolsEnd::
 	releaseall
 	end
@@ -255,6 +282,19 @@ DemonQoL_Text_OptForget:
 	.string "Forget a move$"
 DemonQoL_Text_OptReleaseBox:
 	.string "Release box$"
+DemonQoL_Text_OptWonderTrade:
+	.string "Wonder Trade$"
+DemonQoL_Text_WonderWhich:
+	.string "Which Pokémon will you send out\n"
+	.string "on a Wonder Trade?$"
+DemonQoL_Text_WonderConfirm:
+	.string "Trade {STR_VAR_1} for a random\n"
+	.string "Pokémon? You can't undo this!$"
+DemonQoL_Text_WonderDone:
+	.string "{STR_VAR_1} was traded away...\n"
+	.string "You received {STR_VAR_2}!$"
+DemonQoL_Text_WonderLast:
+	.string "You can't trade your last Pokémon!$"
 DemonQoL_Text_OptCancel:
 	.string "Cancel$"
 DemonQoL_Text_OptMax:
@@ -383,3 +423,25 @@ DemonQoL_BankerStock:
 	.2byte ITEM_NONE
 	release
 	end
+
+@ ---- Item description after finding an item (VAR_0x8006 = item) ----
+DemonQoL_ShowItemDesc::
+	callnative Demon_ScriptBufferItemDesc
+	goto_if_eq VAR_RESULT, FALSE, DemonQoL_ShowItemDescEnd
+	msgbox gStringVar4, MSGBOX_DEFAULT
+DemonQoL_ShowItemDescEnd::
+	return
+
+@ ---- Team Preview before trainer battles ----
+DemonQoL_TeamPreview::
+	setvar VAR_RESULT, 0
+	callnative Demon_ScriptTeamPreview
+	call_if_eq VAR_RESULT, 1, DemonQoL_TeamPreviewWait
+	setvar VAR_RESULT, 2
+	callnative Demon_ScriptTeamPreview
+	call_if_eq VAR_RESULT, 1, DemonQoL_TeamPreviewWait
+	return
+
+DemonQoL_TeamPreviewWait::
+	waitstate
+	return

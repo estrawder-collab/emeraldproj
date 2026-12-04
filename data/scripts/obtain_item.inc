@@ -175,6 +175,8 @@ EventScript_PickUpItemContinueAdd::
 	pyramid_inchallenge
 	goto_if_eq VAR_RESULT, TRUE, EventScript_PutBattlePyramidItemInBag
 	call EventScript_PutItemMsg
+	copyvar VAR_0x8006, VAR_0x8004
+	call DemonQoL_ShowItemDesc
 	return
 
 EventScript_PutBattlePyramidItemInBag::
@@ -266,8 +268,10 @@ EventScript_PutHiddenItemInPocket::
 	waitmessage
 	waitfanfare
 	bufferitemnameplural STR_VAR_2, VAR_0x8004, 1
+	copyvar VAR_0x8006, VAR_0x8004
 	copyvar VAR_0x8004, VAR_0x8008
 	call EventScript_PutItemMsg
+	call DemonQoL_ShowItemDesc
 	special TryPutTreasureInvestigatorsOnAir
 	special SetHiddenItemFlag
 	releaseall

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "caps.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
@@ -108,7 +109,7 @@ static const struct WindowTemplate sWindowTemplate_StartClock = {
     .tilemapLeft = 243, 
     .tilemapTop = 1, 
     .width = 10, // If you want to shorten the dates to Sat., Sun., etc., change this to 9
-    .height = 2, 
+    .height = 4, // Demon QoL: second line shows the level cap
     .paletteNum = 15,
     .baseBlock = 0x30
 };
@@ -1077,6 +1078,11 @@ static void ShowTimeWindow(void)
     AddTextPrinterParameterized(sStartClockWindowId2, 1, gStringVar4, GetStringRightAlignXOffset(1, suffix, CLOCK_WINDOW_WIDTH2) - (CLOCK_WINDOW_WIDTH2 - GetStringRightAlignXOffset(1, gStringVar4, CLOCK_WINDOW_WIDTH2) + 3), 1, 0xFF, NULL); // print time
 
     AddTextPrinterParameterized(sStartClockWindowId2, 1, suffix, GetStringRightAlignXOffset(1, suffix, CLOCK_WINDOW_WIDTH2), 1, 0xFF, NULL); // print am/pm
+
+    // Demon QoL: level cap
+    ptr = StringCopy(gStringVar4, COMPOUND_STRING("Lv. cap: "));
+    ConvertIntToDecimalStringN(ptr, GetCurrentLevelCap(), STR_CONV_MODE_LEFT_ALIGN, 3);
+    AddTextPrinterParameterized(sStartClockWindowId2, 1, gStringVar4, 0, 17, 0xFF, NULL);
 
     CopyWindowToVram(sStartClockWindowId2, COPYWIN_GFX);
 }

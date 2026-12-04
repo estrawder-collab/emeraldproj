@@ -2998,11 +2998,11 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
 
     // If Mon can learn Fly and action list consists of < 4 moves, add FLY to action list
-    if (sPartyMenuInternal->numActions < 5 && (CanTeachMove(&mons[slotId], MOVE_FLY) != 1) && CheckBagHasItem(ITEM_HM02, 1)) 
+    if (sPartyMenuInternal->numActions < 5 && (CanTeachMove(&mons[slotId], MOVE_FLY) != 1) && TRUE /* Demon QoL: no HM item needed */) 
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, 8 + MENU_FIELD_MOVES);
     
     // If Mon can learn Flash and action list consists of < 4 moves, add FLASH to action list
-    if (sPartyMenuInternal->numActions < 5 && (CanTeachMove(&mons[slotId], MOVE_FLASH) != 1) && CheckBagHasItem(ITEM_HM05, 1)) 
+    if (sPartyMenuInternal->numActions < 5 && (CanTeachMove(&mons[slotId], MOVE_FLASH) != 1) && TRUE /* Demon QoL: no HM item needed */) 
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, 1 + MENU_FIELD_MOVES);
 
     // Add field moves to action list
@@ -3013,9 +3013,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == sFieldMoves[j])
             {
                 // If Mon already knows FLY and the HM is in the bag, prevent it from being added to action list
-                if (sFieldMoves[j] != MOVE_FLY || !CheckBagHasItem(ITEM_HM02, 1)){
+                if (sFieldMoves[j] != MOVE_FLY || !TRUE /* Demon QoL: no HM item needed */){
                     // If Mon already knows FLASH and the HM is in the bag, prevent it from being added to action list
-                    if (sFieldMoves[j] != MOVE_FLASH || !CheckBagHasItem(ITEM_HM05, 1)){ 
+                    if (sFieldMoves[j] != MOVE_FLASH || !TRUE /* Demon QoL: no HM item needed */){ 
                         if (sFieldMoves[j] != MOVE_DIG ){
                             if (sFieldMoves[j] != MOVE_TELEPORT){
                                 AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
@@ -4253,7 +4253,7 @@ static void CursorCb_FieldMove(u8 taskId)
             DisplayPartyMenuMessage(gText_CantUseUntilNewBadge, TRUE);
             gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
         }
-        else if (fieldMove == FIELD_MOVE_SURF && !CheckBagHasItem(ITEM_HM03, 1))
+        else if (fieldMove == FIELD_MOVE_SURF && !TRUE /* Demon QoL: no HM item needed */)
         {
             DisplayPartyMenuMessage(gText_CantUseUntilHaveHM, TRUE);
             gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
@@ -5650,6 +5650,9 @@ bool8 PlayerHasMove(u16 move)
         return FALSE;
         break;
     }
+    // Demon QoL: HM field moves only need the badge, not the HM item
+    if (item >= ITEM_HM01 && item <= ITEM_HM08)
+        return TRUE;
     return CheckBagHasItem(item, 1);
 }
 

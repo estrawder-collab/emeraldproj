@@ -19,6 +19,20 @@
 #include "constants/event_objects.h"
 #include "constants/region_map_sections.h"
 #include "daycare.h"
+#include "battle_setup.h"
+#include "data.h"
+#include "item.h"
+#include "menu.h"
+#include "party_menu.h"
+#include "random.h"
+#include "script.h"
+#include "sound.h"
+#include "string_util.h"
+#include "strings.h"
+#include "text.h"
+#include "window.h"
+#include "constants/songs.h"
+#include "constants/trainers.h"
 #include "money.h"
 #include "constants/flags.h"
 
@@ -362,4 +376,169 @@ bool32 Demon_ToggleDemonCode(void)
     }
     SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY);
     return TRUE;
+}
+
+// ---------------------------------------------------------------- item description when finding an item
+// VAR_0x8006 = item id. Description lines after the first scroll so they fit the message box.
+void Demon_ScriptBufferItemDesc(void)
+{
+    // re-wrap the bag description (short lines) to message-box width
+    const u8 *desc = ItemId_GetDescription(gSpecialVar_0x8006);
+    u8 flat[200];
+    u8 *dst = gStringVar4;
+    u32 n = 0, i, lineStart, lastSpace, lines = 0;
+
+    gSpecialVar_Result = FALSE;
+    if (desc == NULL || *desc == EOS)
+        return;
+    while (*desc != EOS && n < sizeof(flat) - 1)
+    {
+        u8 c = *desc++;
+        if (c == CHAR_NEWLINE || c == CHAR_PROMPT_SCROLL || c == CHAR_PROMPT_CLEAR)
+            c = CHAR_SPACE;
+        flat[n++] = c;
+    }
+    flat[n] = EOS;
+
+    lineStart = 0;
+    while (lineStart < n)
+    {
+        u32 end = lineStart + 34;
+        if (end >= n)
+        {
+            end = n;
+        }
+        else
+        {
+            lastSpace = end;
+            while (lastSpace > lineStart && flat[lastSpace] != CHAR_SPACE)
+                lastSpace--;
+            if (lastSpace > lineStart)
+                end = lastSpace;
+        }
+        if (lines > 0)
+            *dst++ = (lines == 1) ? CHAR_NEWLINE : CHAR_PROMPT_SCROLL;
+        for (i = lineStart; i < end; i++)
+            *dst++ = flat[i];
+        lines++;
+        lineStart = end;
+        while (lineStart < n && flat[lineStart] == CHAR_SPACE)
+            lineStart++;
+    }
+    *dst = EOS;
+    gSpecialVar_Result = TRUE;
+}
+
+// ---------------------------------------------------------------- Team Preview
+#define tWindowId data[0]
+
+static void Task_DemonTeamPreview(u8 taskId)
+{
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        u8 windowId = gTasks[taskId].tWindowId;
+        PlaySE(SE_SELECT);
+        ClearStdWindowAndFrameToTransparent(windowId, TRUE);
+        RemoveWindow(windowId);
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+    }
+}
+
+// VAR_RESULT in: 0 = first opponent, 2 = second opponent. VAR_RESULT out: 1 if a preview is shown (then waitstate)
+void Demon_ScriptTeamPreview(void)
+{
+    u16 trainerId = (gSpecialVar_Result == 2) ? gTrainerBattleOpponent_B : gTrainerBattleOpponent_A;
+    const struct TrainerMon *party;
+    struct WindowTemplate template;
+    u8 windowId, taskId, buf[32];
+    u32 i, size;
+
+    gSpecialVar_Result = 0;
+    if (trainerId == TRAINER_NONE || trainerId >= TRAINERS_COUNT)
+        return;
+    party = GetTrainerPartyFromId(trainerId);
+    size = GetTrainerPartySizeFromId(trainerId);
+    if (party == NULL || size == 0)
+        return;
+    if (size > PARTY_SIZE)
+        size = PARTY_SIZE;
+
+    template = CreateWindowTemplate(0, 2, 1, 26, 8, 15, 0x64);
+    windowId = AddWindow(&template);
+    DrawStdWindowFrame(windowId, FALSE);
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+
+    StringCopy(gStringVar1, GetTrainerNameFromId(trainerId));
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1}'s team:"));
+    AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
+    for (i = 0; i < size; i++)
+    {
+        u8 *end = StringCopy(buf, GetSpeciesName(party[i].species));
+        end = StringCopy(end, COMPOUND_STRING(" Lv"));
+        ConvertIntToDecimalStringN(end, party[i].lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
+        AddTextPrinterParameterized(windowId, FONT_NARROW, buf, (i % 2) * 104, 17 + (i / 2) * 14, TEXT_SKIP_DRAW, NULL);
+    }
+    PutWindowTilemap(windowId);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+
+    taskId = CreateTask(Task_DemonTeamPreview, 80);
+    gTasks[taskId].tWindowId = windowId;
+    gSpecialVar_Result = 1;
+}
+
+#undef tWindowId
+
+// ---------------------------------------------------------------- Wonder Trade
+static bool32 Demon_IsWonderTradeSpecies(u16 s)
+{
+    const struct SpeciesInfo *info;
+    if (s == SPECIES_NONE || s >= NUM_SPECIES || s == SPECIES_EGG || !IsSpeciesEnabled(s))
+        return FALSE;
+    if (GetFormIdFromFormSpeciesId(s) != 0)
+        return FALSE;
+    info = &gSpeciesInfo[s];
+    if (info->isLegendary || info->isMythical || info->isUltraBeast || info->isParadox || info->isTotem
+     || info->isMegaEvolution || info->isPrimalReversion || info->isUltraBurst || info->isGigantamax
+     || info->isTeraForm || info->cannotBeTraded)
+        return FALSE;
+    return TRUE;
+}
+
+// VAR_0x8004 = party slot. Trades it for a random species at the same level.
+void Demon_ScriptWonderTrade(void)
+{
+    struct Pokemon *mon;
+    u16 species;
+    u8 level;
+    u32 tries = 0;
+    static const u8 sOtName[] = _("Wonder");
+
+    gSpecialVar_Result = FALSE;
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return;
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    if (GetMonData(mon, MON_DATA_IS_EGG) || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+        return;
+    level = GetMonData(mon, MON_DATA_LEVEL);
+    GetMonNickname(mon, gStringVar1);
+
+    do
+    {
+        species = (Random() % (NUM_SPECIES - 1)) + 1;
+    } while (!Demon_IsWonderTradeSpecies(species) && ++tries < 5000);
+    if (tries >= 5000)
+        species = SPECIES_PIKACHU;
+
+    CreateMon(mon, species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_RANDOM_NO_SHINY, 0);
+    SetMonData(mon, MON_DATA_OT_NAME, sOtName);
+    {
+        u8 metLocation = METLOC_IN_GAME_TRADE;
+        SetMonData(mon, MON_DATA_MET_LOCATION, &metLocation);
+    }
+    CalculateMonStats(mon);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
+    StringCopy(gStringVar2, GetSpeciesName(species));
+    gSpecialVar_Result = TRUE;
 }

@@ -1154,14 +1154,15 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
         if (GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
-            daycare->mons[i].steps++, validEggs++;
+            daycare->mons[i].steps = 0x00FFFFFF, validEggs++; // Demon QoL: instant leveling (capped at the level cap)
     }
 
     // Check if an egg should be produced
-    if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT && (daycare->mons[1].steps & 0xFF) == 0xFF)
+    if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT)
     {
+        // Demon QoL: compatible parents always have an egg ready
         u8 compatibility = ModifyBreedingScoreForOvalCharm(GetDaycareCompatibilityScore(daycare));
-        if (compatibility > (Random() * 100u) / USHRT_MAX)
+        if (compatibility > 0)
             TriggerPendingDaycareEgg();
     }
 

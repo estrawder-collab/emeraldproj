@@ -214,6 +214,7 @@ void NewGameInitData(void)
     gSaveBlock1Ptr->dexNavChain = 0;
     gSaveBlock2Ptr->autoRun = FALSE;
     gSaveBlock1Ptr->whiteOuts = 0;
+    AddBagItem(ITEM_SHINY_CHARM, 1); // Demon QoL: Shiny Charm from the start
 }
 
 static void ResetMiniGamesRecords(void)
