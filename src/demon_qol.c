@@ -14,6 +14,7 @@
 #include "sprite.h"
 #include "task.h"
 #include "demon_qol.h"
+#include "constants/abilities.h"
 #include "constants/battle.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
@@ -542,4 +543,58 @@ void Demon_ScriptWonderTrade(void)
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
     StringCopy(gStringVar2, GetSpeciesName(species));
     gSpecialVar_Result = TRUE;
+}
+
+// ---------------------------------------------------------------- Ability chooser
+// VAR_0x8004 = party slot. Buffers the species' abilities into STR_VAR_1..3,
+// stores their slot numbers in VAR_0x8005..0x8007 and returns the count in VAR_RESULT.
+void Demon_ScriptBufferAbilities(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u8 cantRandomize = GetMonData(mon, MON_DATA_CANT_RANDOMIZE_ABILITY);
+    u16 current = GetMonAbility(mon);
+    u8 *bufs[3] = {gStringVar1, gStringVar2, gStringVar3};
+    u16 *slots[3] = {&gSpecialVar_0x8005, &gSpecialVar_0x8006, &gSpecialVar_0x8007};
+    u16 seen[NUM_ABILITY_SLOTS];
+    u32 slot, i, count = 0;
+
+    for (slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+    {
+        u16 ability;
+        bool32 dupe = FALSE;
+        u8 *end;
+        if (slot != 0 && gSpeciesInfo[species].abilities[slot] == ABILITY_NONE)
+            continue;
+        ability = GetAbilityBySpecies(species, slot, cantRandomize);
+        for (i = 0; i < count; i++)
+            if (seen[i] == ability)
+                dupe = TRUE;
+        if (dupe || ability == ABILITY_NONE)
+            continue;
+        seen[count] = ability;
+        end = StringCopy(bufs[count], gAbilitiesInfo[ability].name);
+        if (slot >= NUM_NORMAL_ABILITY_SLOTS)
+            end = StringCopy(end, COMPOUND_STRING(" (H)"));
+        if (ability == current)
+            end = StringCopy(end, COMPOUND_STRING(" (now)"));
+        *slots[count] = slot;
+        count++;
+    }
+    gSpecialVar_Result = count;
+}
+
+// VAR_RESULT = menu index chosen. Sets the ability and buffers nickname / ability name.
+void Demon_ScriptSetAbility(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    u16 *slots[3] = {&gSpecialVar_0x8005, &gSpecialVar_0x8006, &gSpecialVar_0x8007};
+    u8 abilityNum;
+
+    if (gSpecialVar_Result >= 3)
+        return;
+    abilityNum = *slots[gSpecialVar_Result];
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, gAbilitiesInfo[GetMonAbility(mon)].name);
 }

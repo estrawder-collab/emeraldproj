@@ -154,12 +154,12 @@ DemonQoL_EventScript_MonTools::
 	lockall
 	message DemonQoL_Text_ToolsWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptRelearn, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptForget, DemonQoL_Text_OptReleaseBox, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptReleaseBox, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEditStats
-	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsRelearn
-	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsFriendship
-	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsForget
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsMoves
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsAbility
+	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsFriendship
 	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsReleaseBox
 	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsWonderTrade
 	releaseall
@@ -271,6 +271,16 @@ DemonQoL_EventScript_WonderLast::
 	msgbox DemonQoL_Text_WonderLast, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
+@ Moves: Relearn (all moves) or Forget a move
+DemonQoL_EventScript_ToolsMoves::
+	message DemonQoL_Text_MovesWhat
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptRelearn, DemonQoL_Text_OptForget, DemonQoL_Text_OptCancel
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsRelearn
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsForget
+	goto DemonQoL_EventScript_ToolsEnd
+
 @ Relearn moves: every level-up, egg and TM/tutor move the species can learn, as often as you like
 DemonQoL_EventScript_ToolsRelearn::
 	setvar VAR_MOVE_MANAGER, MOVE_REMINDER_NORMAL
@@ -289,6 +299,38 @@ DemonQoL_EventScript_NoRelearn::
 	msgbox DemonQoL_Text_NoRelearn, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
+@ Ability chooser: pick any of the species' abilities, hidden one included
+DemonQoL_EventScript_ToolsAbility::
+	msgbox DemonQoL_Text_WhichMon, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+	callnative Demon_ScriptBufferAbilities
+	goto_if_le VAR_RESULT, 1, DemonQoL_EventScript_OneAbility
+	message DemonQoL_Text_WhichAbility
+	waitmessage
+	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ThreeAbilities
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, gStringVar2, DemonQoL_Text_OptCancel
+	goto DemonQoL_EventScript_AbilityChosen
+DemonQoL_EventScript_ThreeAbilities::
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, gStringVar2, gStringVar3, DemonQoL_Text_OptCancel
+DemonQoL_EventScript_AbilityChosen::
+	closemessage
+	goto_if_ge VAR_RESULT, 3, DemonQoL_EventScript_ToolsEnd
+	copyvar VAR_0x8008, VAR_RESULT
+	callnative Demon_ScriptBufferAbilities
+	goto_if_ge VAR_0x8008, VAR_RESULT, DemonQoL_EventScript_ToolsEnd
+	copyvar VAR_RESULT, VAR_0x8008
+	callnative Demon_ScriptSetAbility
+	msgbox DemonQoL_Text_AbilitySet, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_OneAbility::
+	msgbox DemonQoL_Text_OneAbility, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
 DemonQoL_EventScript_ToolsEnd::
 	releaseall
 	end
@@ -297,11 +339,25 @@ DemonQoL_Text_ToolsWhat:
 	.string "Mon Tools: what would you like to do?$"
 DemonQoL_Text_OptEditStats:
 	.string "Stat Editor$"
+DemonQoL_Text_OptMoves:
+	.string "Moves$"
+DemonQoL_Text_MovesWhat:
+	.string "Relearn a move, or forget one?$"
 DemonQoL_Text_OptRelearn:
 	.string "Relearn moves$"
 DemonQoL_Text_NoRelearn:
 	.string "There are no moves left for\n"
 	.string "that Pokémon to learn.$"
+DemonQoL_Text_OptAbility:
+	.string "Ability$"
+DemonQoL_Text_WhichAbility:
+	.string "Choose an ability.\n"
+	.string "(H) = hidden ability$"
+DemonQoL_Text_AbilitySet:
+	.string "{STR_VAR_1}'s ability is now\n"
+	.string "{STR_VAR_2}!$"
+DemonQoL_Text_OneAbility:
+	.string "That Pokémon only has one ability.$"
 DemonQoL_Text_OptFriendship:
 	.string "Friendship$"
 DemonQoL_Text_OptForget:
