@@ -116,15 +116,15 @@ DemonQoL_GiveMegaStones::
 
 DemonQoL_Text_DemonOn:
 	.string "Demon mode ON!\p"
-	.string "DexAll, EZCatch, Shiny Starters,\n"
-	.string "Shiny Roamers and Nuzlocke are on.\p"
+	.string "DexAll, EZCatch, Shiny Starters\n"
+	.string "and Shiny Roamers are on.\p"
 	.string "Your Pokédex is complete, your money\n"
 	.string "is maxed, and you got every Mega Stone!$"
 
 DemonQoL_Text_DemonOff:
 	.string "Demon mode OFF.\p"
-	.string "DexAll, EZCatch, Shiny Starters,\n"
-	.string "Shiny Roamers and Nuzlocke are off.$"
+	.string "DexAll, EZCatch, Shiny Starters\n"
+	.string "and Shiny Roamers are off.$"
 
 DemonQoL_Text_NuzlockeOn:
 	.string "Nuzlocke mode is ON!\p"

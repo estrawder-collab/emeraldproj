@@ -335,7 +335,7 @@ void Demon_ScriptMaxMoney(void)
 }
 
 // "Demon" cheat code: switches on every Imperium code (DexAll, CaughtAll, EZCatch, Mega,
-// ShinyS, MaxMoney, ShinyR) plus Nuzlocke; entering it again switches the toggles back off.
+// ShinyS, MaxMoney, ShinyR); entering it again switches the toggles back off.
 // CaughtAll, Mega and MaxMoney are one-time effects and are not undone.
 bool32 Demon_ToggleDemonCode(void)
 {
@@ -348,8 +348,6 @@ bool32 Demon_ToggleDemonCode(void)
         FlagClear(FLAG_EZ_CATCH);
         FlagClear(FLAG_SHINY_STARTERS);
         FlagClear(FLAG_SHINY_ROAMERS);
-        if (Demon_NuzlockeOn())
-            Demon_ToggleNuzlocke();
         return FALSE;
     }
     FlagSet(FLAG_DEMON_CODE);
@@ -363,7 +361,5 @@ bool32 Demon_ToggleDemonCode(void)
         GetSetPokedexFlag(i + 1, FLAG_SET_CAUGHT);
     }
     SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY);
-    if (!Demon_NuzlockeOn())
-        Demon_ToggleNuzlocke();
     return TRUE;
 }
