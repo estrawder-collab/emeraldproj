@@ -257,9 +257,15 @@ EWRAM_DATA static u8 sMarkerTimer = 0;
 static void SpriteCB_DemonMarker(struct Sprite *sprite)
 {
     // keep the ball on its map tile while the camera moves
-    SetSpritePosToMapCoords(sprite->data[0], sprite->data[1], &sprite->x, &sprite->y);
-    sprite->x += 8;
-    sprite->y += 8;
+    s16 x, y;
+    SetSpritePosToMapCoords(sprite->data[0], sprite->data[1], &x, &y);
+    sprite->x = x + 8;
+    sprite->y = y + 8;
+    // OAM coordinates wrap around (9-bit X, 8-bit Y), so far-away markers would reappear
+    // on the wrong tile. Hide anything that isn't near the screen.
+    x = sprite->x + gSpriteCoordOffsetX;
+    y = sprite->y + gSpriteCoordOffsetY;
+    sprite->invisible = (x < -32 || x > DISPLAY_WIDTH + 32 || y < -32 || y > DISPLAY_HEIGHT + 32);
 }
 
 static void Demon_DestroyMarkers(void)

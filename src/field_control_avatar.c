@@ -70,6 +70,7 @@ static bool8 TryDoorWarp(struct MapPosition *, u16, u8);
 static s8 GetWarpEventAtPosition(struct MapHeader *, u16, u16, u8);
 static const u8 *GetCoordEventScriptAtPosition(struct MapHeader *, u16, u16, u8);
 static const struct BgEvent *GetBackgroundEventAtPosition(struct MapHeader *, u16, u16, u8);
+static bool32 Demon_TryPickUpHiddenItemUnderPlayer(void);
 static bool8 TryStartCoordEventScript(struct MapPosition *);
 static bool8 TryStartWarpEventScript(struct MapPosition *, u16);
 static bool8 TryStartMiscWalkingScripts(u16);
@@ -224,6 +225,10 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         return TRUE;
 
     if (input->pressedAButton && TryStartInteractionScript(&position, metatileBehavior, playerDirection) == TRUE)
+        return TRUE;
+
+    // Demon QoL: A also picks up a hidden item the player is standing on (the marker is under their feet)
+    if (input->pressedAButton && Demon_TryPickUpHiddenItemUnderPlayer())
         return TRUE;
 
     if (input->heldDirection2 && input->dpadDirection == playerDirection)
@@ -1288,4 +1293,22 @@ void CancelSignPostMessageBox(struct FieldInput *input)
         return;
 
     CreateTask(Task_OpenStartMenu, 8);
+}
+
+static bool32 Demon_TryPickUpHiddenItemUnderPlayer(void)
+{
+    struct MapPosition pos;
+    const struct BgEvent *bgEvent;
+
+    GetPlayerPosition(&pos);
+    bgEvent = GetBackgroundEventAtPosition(&gMapHeader, pos.x - MAP_OFFSET, pos.y - MAP_OFFSET, pos.elevation);
+    if (bgEvent == NULL || bgEvent->kind != BG_EVENT_HIDDEN_ITEM)
+        return FALSE;
+    gSpecialVar_0x8004 = bgEvent->bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START;
+    gSpecialVar_0x8005 = bgEvent->bgUnion.hiddenItem.item;
+    if (FlagGet(gSpecialVar_0x8004))
+        return FALSE;
+    PlaySE(SE_SELECT);
+    ScriptContext_SetupScript(EventScript_HiddenItemScript);
+    return TRUE;
 }
