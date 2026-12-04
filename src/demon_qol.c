@@ -636,6 +636,11 @@ EWRAM_DATA static struct ListMenuItem *sAbilityItems = NULL;
 EWRAM_DATA static u8 sAbilityDescWindow = 0;
 EWRAM_DATA static u8 sListMode = 0;
 EWRAM_DATA static u8 *sFormLabels = NULL;
+EWRAM_DATA static u8 sListScroll = 0;
+EWRAM_DATA static u8 sListRow = 0;
+EWRAM_DATA static u8 sSuggestedNature = 0;
+static u32 Demon_SuggestNature(u16 species);
+EWRAM_DATA static u8 sSuggestReason = 0;
 enum { DEMON_LIST_SPECIES_ABILITY, DEMON_LIST_ANY_ABILITY, DEMON_LIST_NATURE, DEMON_LIST_BALL, DEMON_LIST_FORM, DEMON_LIST_LETTER, DEMON_LIST_SPECIES };
 #define sAbilityListIsFull (sListMode == DEMON_LIST_ANY_ABILITY)
 static bool32 Demon_IsPickableForm(u16 species);
@@ -769,7 +774,8 @@ static void Demon_OpenAbilityList(u32 count, u32 maxShowed)
 
     taskId = CreateTask(Task_DemonAbilityList, 80);
     gTasks[taskId].tWindowId = windowId;
-    gTasks[taskId].tListTaskId = ListMenuInit(&list, 0, 0);
+    gTasks[taskId].tListTaskId = ListMenuInit(&list, sListScroll, sListRow);
+    sListScroll = sListRow = 0;
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
 
@@ -857,6 +863,20 @@ static void Demon_PickerCursor(s32 id)
             StringCopy(buf, COMPOUND_STRING("."));
         }
         AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 17, TEXT_SKIP_DRAW, NULL);
+        if (id == sSuggestedNature)
+        {
+            const u8 *const reasons[] = {
+                COMPOUND_STRING("Best pick: fast physical attacker."),
+                COMPOUND_STRING("Best pick: fast special attacker."),
+                COMPOUND_STRING("Best pick: bulky physical attacker."),
+                COMPOUND_STRING("Best pick: bulky special attacker."),
+                COMPOUND_STRING("Best pick: slow physical (Trick Room)."),
+                COMPOUND_STRING("Best pick: slow special (Trick Room)."),
+                COMPOUND_STRING("Best pick: physical wall."),
+                COMPOUND_STRING("Best pick: special wall."),
+            };
+            AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, reasons[sSuggestReason], 0, 33, TEXT_SKIP_DRAW, NULL);
+        }
     }
     else if (sListMode == DEMON_LIST_BALL)
     {
@@ -935,20 +955,72 @@ static bool32 Demon_PickerApply(s32 id)
     return TRUE;
 }
 
+// Picks a nature from base stats: raise the main attacking stat (or Speed when the mon is fast),
+// lower the unused attacking stat. Walls raise their better defense, slow hitters drop Speed.
+static u32 Demon_SuggestNature(u16 species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+    bool32 physical = info->baseAttack >= info->baseSpAttack;
+    u32 attack = physical ? info->baseAttack : info->baseSpAttack;
+    u32 bulk = (info->baseDefense > info->baseSpDefense) ? info->baseDefense : info->baseSpDefense;
+
+    if (attack < 75 && bulk >= 90)
+    {
+        bool32 def = info->baseDefense >= info->baseSpDefense;
+        sSuggestReason = def ? 6 : 7;
+        if (physical)
+            return def ? NATURE_IMPISH : NATURE_CAREFUL; // keep Attack, drop Sp. Atk
+        return def ? NATURE_BOLD : NATURE_CALM;          // keep Sp. Atk, drop Attack
+    }
+    if (info->baseSpeed <= 35 && attack >= 90)
+    {
+        sSuggestReason = physical ? 4 : 5;
+        return physical ? NATURE_BRAVE : NATURE_QUIET;
+    }
+    if (info->baseSpeed >= 80)
+    {
+        sSuggestReason = physical ? 0 : 1;
+        return physical ? NATURE_JOLLY : NATURE_TIMID;
+    }
+    sSuggestReason = physical ? 2 : 3;
+    return physical ? NATURE_ADAMANT : NATURE_MODEST;
+}
+
 // VAR_RESULT after waitstate: 1 changed, 0 cancelled
 void Demon_ScriptChooseNature(void)
 {
     u32 i, cur = GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_HIDDEN_NATURE);
+    u32 best = Demon_SuggestNature(GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES));
+    sSuggestedNature = best;
     sAbilityItems = Alloc(sizeof(struct ListMenuItem) * NUM_NATURES);
-    if (sAbilityItems == NULL) { gSpecialVar_Result = 0; ScriptContext_Enable(); return; }
+    sFormLabels = Alloc(NUM_NATURES * 20);
+    if (sAbilityItems == NULL || sFormLabels == NULL)
+    {
+        TRY_FREE_AND_SET_NULL(sAbilityItems);
+        TRY_FREE_AND_SET_NULL(sFormLabels);
+        gSpecialVar_Result = 0;
+        return;
+    }
     for (i = 0; i < NUM_NATURES; i++)
     {
-        sAbilityItems[i].name = gNaturesInfo[i].name;
+        u8 *label = StringCopy(&sFormLabels[i * 20], gNaturesInfo[i].name);
+        if (i == best)
+            StringCopy(label, COMPOUND_STRING(" (best)"));
+        else if (i == cur)
+            StringCopy(label, COMPOUND_STRING(" (now)"));
+        sAbilityItems[i].name = &sFormLabels[i * 20];
         sAbilityItems[i].id = i;
+    }
+    // open with the cursor on the suggested nature
+    if (best < 5)
+        sListRow = best;
+    else
+    {
+        sListScroll = (best - 2 > NUM_NATURES - 5) ? NUM_NATURES - 5 : best - 2;
+        sListRow = best - sListScroll;
     }
     sListMode = DEMON_LIST_NATURE;
     Demon_OpenAbilityList(NUM_NATURES, 5);
-    (void)cur;
 }
 
 void Demon_ScriptChooseBall(void)
