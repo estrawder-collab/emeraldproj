@@ -306,35 +306,16 @@ DemonQoL_EventScript_ToolsAbility::
 	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
-	callnative Demon_ScriptBufferAbilities
-	copyvar VAR_0x8009, VAR_RESULT
-	message DemonQoL_Text_WhichAbility
-	waitmessage
-	goto_if_eq VAR_0x8009, 3, DemonQoL_EventScript_ThreeAbilities
-	goto_if_eq VAR_0x8009, 2, DemonQoL_EventScript_TwoAbilities
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, DemonQoL_Text_OptAnyAbility, DemonQoL_Text_OptCancel
-	goto DemonQoL_EventScript_AbilityChosen
-DemonQoL_EventScript_TwoAbilities::
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, gStringVar2, DemonQoL_Text_OptAnyAbility, DemonQoL_Text_OptCancel
-	goto DemonQoL_EventScript_AbilityChosen
-DemonQoL_EventScript_ThreeAbilities::
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, gStringVar2, gStringVar3, DemonQoL_Text_OptAnyAbility, DemonQoL_Text_OptCancel
-DemonQoL_EventScript_AbilityChosen::
-	closemessage
-	goto_if_eq VAR_RESULT, VAR_0x8009, DemonQoL_EventScript_AnyAbility
-	goto_if_gt VAR_RESULT, VAR_0x8009, DemonQoL_EventScript_ToolsEnd
-	copyvar VAR_0x8008, VAR_RESULT
-	callnative Demon_ScriptBufferAbilities
-	copyvar VAR_RESULT, VAR_0x8008
-	callnative Demon_ScriptClearCustomAbility
-	callnative Demon_ScriptSetAbility
+	callnative Demon_ScriptChooseSpeciesAbility
+	waitstate
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEnd
+	goto_if_eq VAR_RESULT, 0xFFFE, DemonQoL_EventScript_AnyAbility
 	msgbox DemonQoL_Text_AbilitySet, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
 DemonQoL_EventScript_AnyAbility::
 	callnative Demon_ScriptChooseAnyAbility
 	waitstate
-	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEnd
 	msgbox DemonQoL_Text_AbilitySet, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd

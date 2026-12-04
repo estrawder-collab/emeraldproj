@@ -625,8 +625,10 @@ void Demon_ScriptClearCustomAbility(void)
 
 #define tListTaskId data[0]
 #define tWindowId   data[1]
+#define DEMON_OTHER_ABILITY 0xFFFE
 EWRAM_DATA static struct ListMenuItem *sAbilityItems = NULL;
 EWRAM_DATA static u8 sAbilityDescWindow = 0;
+EWRAM_DATA static bool8 sAbilityListIsFull = FALSE;
 
 // Shows the highlighted ability's name and description in the box at the bottom
 static void Demon_AbilityListCursor(s32 id, bool8 onInit, struct ListMenu *list)
@@ -634,7 +636,12 @@ static void Demon_AbilityListCursor(s32 id, bool8 onInit, struct ListMenu *list)
     if (!onInit)
         PlaySE(SE_SELECT);
     FillWindowPixelBuffer(sAbilityDescWindow, PIXEL_FILL(1));
-    if (id > 0 && id < ABILITIES_COUNT)
+    if (id == DEMON_OTHER_ABILITY)
+    {
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, COMPOUND_STRING("Other ability..."), 0, 1, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, COMPOUND_STRING("Choose from every ability in the game."), 0, 17, TEXT_SKIP_DRAW, NULL);
+    }
+    else if (id > 0 && id < ABILITIES_COUNT)
     {
         AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, gAbilitiesInfo[id].name, 0, 1, TEXT_SKIP_DRAW, NULL);
         if (gAbilitiesInfo[id].description != NULL)
@@ -659,25 +666,115 @@ static void Task_DemonAbilityList(u8 taskId)
     RemoveWindow(sAbilityDescWindow);
     Free(sAbilityItems);
     sAbilityItems = NULL;
-    if (ability != ABILITY_NONE)
+    if (sAbilityListIsFull && ability != ABILITY_NONE)
     {
+        // any ability: stored as the custom ability
         struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
         SetMonData(mon, MON_DATA_DEMON_ABILITY, &ability);
         GetMonNickname(mon, gStringVar1);
         StringCopy(gStringVar2, gAbilitiesInfo[ability].name);
+    }
+    else if (!sAbilityListIsFull && ability != ABILITY_NONE && ability != DEMON_OTHER_ABILITY)
+    {
+        // one of the species' own abilities: set its slot and drop any custom ability
+        struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+        u16 species = GetMonData(mon, MON_DATA_SPECIES);
+        u8 cantRandomize = GetMonData(mon, MON_DATA_CANT_RANDOMIZE_ABILITY);
+        u16 none = ABILITY_NONE;
+        u8 slot;
+        for (slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+        {
+            if ((slot == 0 || gSpeciesInfo[species].abilities[slot] != ABILITY_NONE)
+             && GetAbilityBySpecies(species, slot, cantRandomize) == ability)
+            {
+                SetMonData(mon, MON_DATA_ABILITY_NUM, &slot);
+                break;
+            }
+        }
+        SetMonData(mon, MON_DATA_DEMON_ABILITY, &none);
+        GetMonNickname(mon, gStringVar1);
+        StringCopy(gStringVar2, gAbilitiesInfo[GetMonAbility(mon)].name);
     }
     gSpecialVar_Result = ability;
     DestroyTask(taskId);
     ScriptContext_Enable();
 }
 
-// Opens an alphabetical list of every ability (use waitstate after). VAR_RESULT = chosen ability or 0.
-void Demon_ScriptChooseAnyAbility(void)
+static void Demon_OpenAbilityList(u32 count, u32 maxShowed)
 {
     struct ListMenuTemplate list = {0};
     struct WindowTemplate template;
-    u32 i, j, n = 0;
     u8 taskId, windowId;
+
+    template = CreateWindowTemplate(0, 1, 1, 13, maxShowed * 2, 15, 0x64);
+    windowId = AddWindow(&template);
+    DrawStdWindowFrame(windowId, FALSE);
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+
+    template = CreateWindowTemplate(0, 1, 13, 28, 6, 15, 0x100);
+    sAbilityDescWindow = AddWindow(&template);
+    DrawStdWindowFrame(sAbilityDescWindow, FALSE);
+    FillWindowPixelBuffer(sAbilityDescWindow, PIXEL_FILL(1));
+    PutWindowTilemap(sAbilityDescWindow);
+
+    list.items = sAbilityItems;
+    list.moveCursorFunc = Demon_AbilityListCursor;
+    list.totalItems = count;
+    list.maxShowed = maxShowed;
+    list.windowId = windowId;
+    list.header_X = 0;
+    list.item_X = 8;
+    list.cursor_X = 0;
+    list.upText_Y = 1;
+    list.cursorPal = 2;
+    list.fillValue = 1;
+    list.cursorShadowPal = 3;
+    list.lettersSpacing = 0;
+    list.itemVerticalPadding = 0;
+    list.scrollMultiple = LIST_MULTIPLE_SCROLL_DPAD;
+    list.fontId = FONT_NORMAL;
+    list.cursorKind = CURSOR_BLACK_ARROW;
+
+    taskId = CreateTask(Task_DemonAbilityList, 80);
+    gTasks[taskId].tWindowId = windowId;
+    gTasks[taskId].tListTaskId = ListMenuInit(&list, 0, 0);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+
+// The Pokemon's own abilities + "Other ability..." (use waitstate after).
+// VAR_RESULT = ability chosen (already applied), DEMON_OTHER_ABILITY, or 0 for cancel.
+void Demon_ScriptChooseSpeciesAbility(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u8 cantRandomize = GetMonData(mon, MON_DATA_CANT_RANDOMIZE_ABILITY);
+    u16 *slots[3] = {&gSpecialVar_0x8005, &gSpecialVar_0x8006, &gSpecialVar_0x8007};
+    const u8 *names[3] = {gStringVar1, gStringVar2, gStringVar3};
+    u32 i, count;
+
+    Demon_ScriptBufferAbilities();
+    count = gSpecialVar_Result;
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * 4);
+    if (sAbilityItems == NULL)
+    {
+        gSpecialVar_Result = ABILITY_NONE;
+        return;
+    }
+    for (i = 0; i < count; i++)
+    {
+        sAbilityItems[i].name = names[i];
+        sAbilityItems[i].id = GetAbilityBySpecies(species, *slots[i], cantRandomize);
+    }
+    sAbilityItems[count].name = COMPOUND_STRING("Other ability...");
+    sAbilityItems[count].id = DEMON_OTHER_ABILITY;
+    sAbilityListIsFull = FALSE;
+    Demon_OpenAbilityList(count + 1, count + 1);
+}
+
+// Alphabetical list of every ability (use waitstate after). VAR_RESULT = chosen ability or 0.
+void Demon_ScriptChooseAnyAbility(void)
+{
+    u32 i, j, n = 0;
 
     sAbilityItems = Alloc(sizeof(struct ListMenuItem) * ABILITIES_COUNT);
     if (sAbilityItems == NULL)
@@ -697,40 +794,8 @@ void Demon_ScriptChooseAnyAbility(void)
         sAbilityItems[j].id = i;
         n++;
     }
-
-    template = CreateWindowTemplate(0, 1, 1, 13, 10, 15, 0x64);
-    windowId = AddWindow(&template);
-    DrawStdWindowFrame(windowId, FALSE);
-    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
-
-    template = CreateWindowTemplate(0, 1, 13, 28, 6, 15, 0x100);
-    sAbilityDescWindow = AddWindow(&template);
-    DrawStdWindowFrame(sAbilityDescWindow, FALSE);
-    FillWindowPixelBuffer(sAbilityDescWindow, PIXEL_FILL(1));
-    PutWindowTilemap(sAbilityDescWindow);
-
-    list.items = sAbilityItems;
-    list.moveCursorFunc = Demon_AbilityListCursor;
-    list.totalItems = n;
-    list.maxShowed = 5;
-    list.windowId = windowId;
-    list.header_X = 0;
-    list.item_X = 8;
-    list.cursor_X = 0;
-    list.upText_Y = 1;
-    list.cursorPal = 2;
-    list.fillValue = 1;
-    list.cursorShadowPal = 3;
-    list.lettersSpacing = 0;
-    list.itemVerticalPadding = 0;
-    list.scrollMultiple = LIST_MULTIPLE_SCROLL_DPAD;
-    list.fontId = FONT_NORMAL;
-    list.cursorKind = CURSOR_BLACK_ARROW;
-
-    taskId = CreateTask(Task_DemonAbilityList, 80);
-    gTasks[taskId].tWindowId = windowId;
-    gTasks[taskId].tListTaskId = ListMenuInit(&list, 0, 0);
-    CopyWindowToVram(windowId, COPYWIN_FULL);
+    sAbilityListIsFull = TRUE;
+    Demon_OpenAbilityList(n, 5);
 }
 #undef tListTaskId
 #undef tWindowId
