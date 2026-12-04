@@ -154,14 +154,15 @@ DemonQoL_EventScript_MonTools::
 	lockall
 	message DemonQoL_Text_ToolsWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptFly, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptCustomize, DemonQoL_Text_OptFly, DemonQoL_Text_OptField, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEditStats
 	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsMoves
 	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsAbility
-	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsFriendship
+	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsCustomize
 	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsFly
-	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsWonderTrade
+	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsField
+	goto_if_eq VAR_RESULT, 6, DemonQoL_EventScript_ToolsWonderTrade
 	releaseall
 	end
 
@@ -178,6 +179,7 @@ DemonQoL_EventScript_ToolsFriendship::
 	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+DemonQoL_EventScript_FriendshipPick::
 	bufferpartymonnick STR_VAR_1, VAR_0x8004
 	message DemonQoL_Text_FriendshipTo
 	waitmessage
@@ -336,6 +338,101 @@ DemonQoL_EventScript_ToolsFlyGone::
 	releaseall
 	end
 
+@ ---- Customize: pick a mon once, then change things until Done ----
+DemonQoL_EventScript_ToolsCustomize::
+	msgbox DemonQoL_Text_WhichMon, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+DemonQoL_EventScript_CustomizeMenu::
+	bufferpartymonnick STR_VAR_1, VAR_0x8004
+	message DemonQoL_Text_CustomizeWhat
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptNature, DemonQoL_Text_OptShiny, DemonQoL_Text_OptBall, DemonQoL_Text_OptNickname, DemonQoL_Text_OptGender, DemonQoL_Text_OptForm, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptDone
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_CustNature
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_CustShiny
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_CustBall
+	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_CustNickname
+	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_CustGender
+	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_CustForm
+	goto_if_eq VAR_RESULT, 6, DemonQoL_EventScript_FriendshipPick
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_CustNature::
+	callnative Demon_ScriptChooseNature
+	waitstate
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_CustomizeMenu
+	msgbox DemonQoL_Text_NatureSet, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
+
+DemonQoL_EventScript_CustShiny::
+	callnative Demon_ScriptToggleShiny
+	msgbox DemonQoL_Text_NowIs, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
+
+DemonQoL_EventScript_CustBall::
+	callnative Demon_ScriptChooseBall
+	waitstate
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_CustomizeMenu
+	msgbox DemonQoL_Text_BallSet, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
+
+DemonQoL_EventScript_CustNickname::
+	fadescreen FADE_TO_BLACK
+	special ChangePokemonNickname
+	waitstate
+	goto DemonQoL_EventScript_CustomizeMenu
+
+DemonQoL_EventScript_CustGender::
+	callnative Demon_ScriptToggleGender
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_CustOneGender
+	msgbox DemonQoL_Text_NowIs, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
+DemonQoL_EventScript_CustOneGender::
+	msgbox DemonQoL_Text_OneGender, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
+
+DemonQoL_EventScript_CustForm::
+	callnative Demon_ScriptChooseForm
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_CustNoForms
+	waitstate
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_CustomizeMenu
+	msgbox DemonQoL_Text_FormSet, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
+DemonQoL_EventScript_CustNoForms::
+	msgbox DemonQoL_Text_NoForms, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
+
+@ ---- Field: wild encounters and time of day ----
+DemonQoL_EventScript_ToolsField::
+	callnative Demon_ScriptBufferEncounterState
+	message DemonQoL_Text_FieldWhat
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEncounters, DemonQoL_Text_OptTime, DemonQoL_Text_OptCancel
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_FieldEncounters
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_FieldTime
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_FieldEncounters::
+	callnative Demon_ScriptToggleEncounters
+	msgbox DemonQoL_Text_EncountersNow, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_FieldTime::
+	message DemonQoL_Text_TimeWhat
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptMorning, DemonQoL_Text_OptDay, DemonQoL_Text_OptEvening, DemonQoL_Text_OptNight, DemonQoL_Text_OptCancel
+	closemessage
+	goto_if_ge VAR_RESULT, 4, DemonQoL_EventScript_ToolsEnd
+	copyvar VAR_0x8005, VAR_RESULT
+	callnative Demon_ScriptSetTimeOfDay
+	msgbox DemonQoL_Text_TimeSet, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
 DemonQoL_EventScript_ToolsEnd::
 	releaseall
 	end
@@ -368,6 +465,58 @@ DemonQoL_Text_OptAnyAbility:
 DemonQoL_Text_AnyAbility:
 	.string "Pick any ability.\n"
 	.string "Left/Right to page, B to cancel.$"
+DemonQoL_Text_OptCustomize:
+	.string "Customize$"
+DemonQoL_Text_OptField:
+	.string "Field$"
+DemonQoL_Text_OptNature:
+	.string "Nature$"
+DemonQoL_Text_OptShiny:
+	.string "Shiny$"
+DemonQoL_Text_OptBall:
+	.string "Ball$"
+DemonQoL_Text_OptNickname:
+	.string "Nickname$"
+DemonQoL_Text_OptGender:
+	.string "Gender$"
+DemonQoL_Text_OptForm:
+	.string "Form$"
+DemonQoL_Text_OptDone:
+	.string "Done$"
+DemonQoL_Text_CustomizeWhat:
+	.string "Change what about {STR_VAR_1}?$"
+DemonQoL_Text_NatureSet:
+	.string "{STR_VAR_1}'s nature is now\n{STR_VAR_2}!$"
+DemonQoL_Text_NowIs:
+	.string "{STR_VAR_1} is now {STR_VAR_2}!$"
+DemonQoL_Text_BallSet:
+	.string "{STR_VAR_1} now lives in\nthe {STR_VAR_2}!$"
+DemonQoL_Text_OneGender:
+	.string "{STR_VAR_1}'s species only\nhas one gender.$"
+DemonQoL_Text_FormSet:
+	.string "{STR_VAR_1} changed form!$"
+DemonQoL_Text_NoForms:
+	.string "{STR_VAR_1} has no other forms.$"
+DemonQoL_Text_FieldWhat:
+	.string "Wild encounters: {STR_VAR_1}\nWhat would you like to change?$"
+DemonQoL_Text_OptEncounters:
+	.string "Encounters$"
+DemonQoL_Text_OptTime:
+	.string "Time of Day$"
+DemonQoL_Text_EncountersNow:
+	.string "Wild encounters are now {STR_VAR_1}.$"
+DemonQoL_Text_TimeWhat:
+	.string "Set the time to...$"
+DemonQoL_Text_OptMorning:
+	.string "Morning$"
+DemonQoL_Text_OptDay:
+	.string "Day$"
+DemonQoL_Text_OptEvening:
+	.string "Evening$"
+DemonQoL_Text_OptNight:
+	.string "Night$"
+DemonQoL_Text_TimeSet:
+	.string "The time has changed.$"
 DemonQoL_Text_OptFly:
 	.string "Fly$"
 DemonQoL_Text_NeedFeatherBadge:

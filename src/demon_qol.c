@@ -40,6 +40,11 @@
 #include "constants/trainers.h"
 #include "money.h"
 #include "constants/flags.h"
+#include "fake_rtc.h"
+#include "rtc.h"
+#include "pokeball.h"
+#include "battle_message.h"
+
 
 extern void Task_OpenStatEditorFromLMenu(u8 taskId);
 
@@ -629,7 +634,12 @@ void Demon_ScriptClearCustomAbility(void)
 #define DEMON_OTHER_ABILITY 0xFFFE
 EWRAM_DATA static struct ListMenuItem *sAbilityItems = NULL;
 EWRAM_DATA static u8 sAbilityDescWindow = 0;
-EWRAM_DATA static bool8 sAbilityListIsFull = FALSE;
+EWRAM_DATA static u8 sListMode = 0;
+EWRAM_DATA static u8 *sFormLabels = NULL;
+enum { DEMON_LIST_SPECIES_ABILITY, DEMON_LIST_ANY_ABILITY, DEMON_LIST_NATURE, DEMON_LIST_BALL, DEMON_LIST_FORM };
+#define sAbilityListIsFull (sListMode == DEMON_LIST_ANY_ABILITY)
+static void Demon_PickerCursor(s32 id);
+static bool32 Demon_PickerApply(s32 id);
 
 // Shows the highlighted ability's name and description in the box at the bottom
 static void Demon_AbilityListCursor(s32 id, bool8 onInit, struct ListMenu *list)
@@ -637,7 +647,9 @@ static void Demon_AbilityListCursor(s32 id, bool8 onInit, struct ListMenu *list)
     if (!onInit)
         PlaySE(SE_SELECT);
     FillWindowPixelBuffer(sAbilityDescWindow, PIXEL_FILL(1));
-    if (id == DEMON_OTHER_ABILITY)
+    if (sListMode >= DEMON_LIST_NATURE)
+        Demon_PickerCursor(id);
+    else if (id == DEMON_OTHER_ABILITY)
     {
         AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, COMPOUND_STRING("Other ability..."), 0, 1, TEXT_SKIP_DRAW, NULL);
         AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, COMPOUND_STRING("Choose from every ability in the game."), 0, 17, TEXT_SKIP_DRAW, NULL);
@@ -659,6 +671,8 @@ static void Task_DemonAbilityList(u8 taskId)
     if (input == LIST_NOTHING_CHOSEN)
         return;
     ability = (input == LIST_CANCEL) ? ABILITY_NONE : input;
+    if (sListMode >= DEMON_LIST_NATURE)
+        ability = 0;
     PlaySE(SE_SELECT);
     DestroyListMenuTask(gTasks[taskId].tListTaskId, NULL, NULL);
     ClearStdWindowAndFrameToTransparent(gTasks[taskId].tWindowId, TRUE);
@@ -667,6 +681,14 @@ static void Task_DemonAbilityList(u8 taskId)
     RemoveWindow(sAbilityDescWindow);
     Free(sAbilityItems);
     sAbilityItems = NULL;
+    if (sListMode >= DEMON_LIST_NATURE)
+    {
+        gSpecialVar_Result = (input != LIST_CANCEL && Demon_PickerApply(input)) ? 1 : 0;
+        TRY_FREE_AND_SET_NULL(sFormLabels);
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+        return;
+    }
     if (sAbilityListIsFull && ability != ABILITY_NONE)
     {
         // any ability: stored as the custom ability
@@ -768,7 +790,7 @@ void Demon_ScriptChooseSpeciesAbility(void)
     }
     sAbilityItems[count].name = COMPOUND_STRING("Other ability...");
     sAbilityItems[count].id = DEMON_OTHER_ABILITY;
-    sAbilityListIsFull = FALSE;
+    sListMode = DEMON_LIST_SPECIES_ABILITY;
     Demon_OpenAbilityList(count + 1, count + 1);
 }
 
@@ -795,11 +817,241 @@ void Demon_ScriptChooseAnyAbility(void)
         sAbilityItems[j].id = i;
         n++;
     }
-    sAbilityListIsFull = TRUE;
+    sListMode = DEMON_LIST_ANY_ABILITY;
+    Demon_OpenAbilityList(n, 5);
+}
+
+// ---------------------------------------------------------------- Customize: nature / ball / form pickers
+static bool32 Demon_IsPickableForm(u16 species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+    return species != SPECIES_NONE && species < NUM_SPECIES && info->speciesName[0] != EOS
+        && !info->isMegaEvolution && !info->isPrimalReversion && !info->isUltraBurst
+        && !info->isGigantamax && !info->isTeraForm && !info->isTotem;
+}
+
+static void Demon_PickerCursor(s32 id)
+{
+    u8 *buf = gStringVar4;
+    if (sListMode == DEMON_LIST_NATURE)
+    {
+        const struct NatureInfo *n = &gNaturesInfo[id];
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, n->name, 0, 1, TEXT_SKIP_DRAW, NULL);
+        if (n->statUp == n->statDown)
+            StringCopy(buf, COMPOUND_STRING("Neutral: no stat changes."));
+        else
+        {
+            buf = StringCopy(buf, COMPOUND_STRING("Raises "));
+            buf = StringCopy(buf, gStatNamesTable[n->statUp]);
+            buf = StringCopy(buf, COMPOUND_STRING(", lowers "));
+            buf = StringCopy(buf, gStatNamesTable[n->statDown]);
+            StringCopy(buf, COMPOUND_STRING("."));
+        }
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 17, TEXT_SKIP_DRAW, NULL);
+    }
+    else if (sListMode == DEMON_LIST_BALL)
+    {
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, ItemId_GetName(id), 0, 1, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, ItemId_GetDescription(id), 0, 17, TEXT_SKIP_DRAW, NULL);
+    }
+    else if (sListMode == DEMON_LIST_FORM)
+    {
+        const struct SpeciesInfo *info = &gSpeciesInfo[id];
+        u32 i;
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, info->speciesName, 0, 1, TEXT_SKIP_DRAW, NULL);
+        buf = StringCopy(buf, gTypesInfo[info->types[0]].name);
+        if (info->types[1] != info->types[0])
+        {
+            buf = StringCopy(buf, COMPOUND_STRING(" / "));
+            buf = StringCopy(buf, gTypesInfo[info->types[1]].name);
+        }
+        buf = StringCopy(buf, COMPOUND_STRING(" type\n"));
+        for (i = 0; i < NUM_ABILITY_SLOTS; i++)
+        {
+            if (info->abilities[i] == ABILITY_NONE || (i > 0 && info->abilities[i] == info->abilities[i - 1]))
+                continue;
+            if (i > 0)
+                buf = StringCopy(buf, COMPOUND_STRING(", "));
+            buf = StringCopy(buf, gAbilitiesInfo[info->abilities[i]].name);
+        }
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 17, TEXT_SKIP_DRAW, NULL);
+    }
+}
+
+static bool32 Demon_PickerApply(s32 id)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    GetMonNickname(mon, gStringVar1);
+    if (sListMode == DEMON_LIST_NATURE)
+    {
+        u8 nature = id;
+        SetMonData(mon, MON_DATA_HIDDEN_NATURE, &nature);
+        CalculateMonStats(mon);
+        StringCopy(gStringVar2, gNaturesInfo[nature].name);
+    }
+    else if (sListMode == DEMON_LIST_BALL)
+    {
+        u8 ball = ItemIdToBallId(id);
+        SetMonData(mon, MON_DATA_POKEBALL, &ball);
+        StringCopy(gStringVar2, ItemId_GetName(id));
+    }
+    else
+    {
+        u16 species = id;
+        SetMonData(mon, MON_DATA_SPECIES, &species);
+        CalculateMonStats(mon);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+        StringCopy(gStringVar2, gSpeciesInfo[species].speciesName);
+        UpdateFollowingPokemon();
+    }
+    return TRUE;
+}
+
+// VAR_RESULT after waitstate: 1 changed, 0 cancelled
+void Demon_ScriptChooseNature(void)
+{
+    u32 i, cur = GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_HIDDEN_NATURE);
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * NUM_NATURES);
+    if (sAbilityItems == NULL) { gSpecialVar_Result = 0; ScriptContext_Enable(); return; }
+    for (i = 0; i < NUM_NATURES; i++)
+    {
+        sAbilityItems[i].name = gNaturesInfo[i].name;
+        sAbilityItems[i].id = i;
+    }
+    sListMode = DEMON_LIST_NATURE;
+    Demon_OpenAbilityList(NUM_NATURES, 5);
+    (void)cur;
+}
+
+void Demon_ScriptChooseBall(void)
+{
+    u32 i, n = 0;
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * POKEBALL_COUNT);
+    if (sAbilityItems == NULL) { gSpecialVar_Result = 0; ScriptContext_Enable(); return; }
+    for (i = 1; i < ITEMS_COUNT && n < POKEBALL_COUNT; i++)
+    {
+        if (ItemId_GetPocket(i) != POCKET_POKE_BALLS || ItemIdToBallId(i) == BALL_STRANGE)
+            continue;
+        sAbilityItems[n].name = ItemId_GetName(i);
+        sAbilityItems[n].id = i;
+        n++;
+    }
+    sListMode = DEMON_LIST_BALL;
+    Demon_OpenAbilityList(n, 5);
+}
+
+// VAR_RESULT: 2 = no other forms (no list opened, don't waitstate)
+void Demon_ScriptChooseForm(void)
+{
+    u16 species = GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES);
+    const u16 *table = GetSpeciesFormTable(species);
+    u32 i, n = 0, total = 0;
+
+    if (table != NULL)
+        for (i = 0; table[i] != FORM_SPECIES_END; i++)
+            if (Demon_IsPickableForm(table[i]))
+                total++;
+    if (total < 2)
+    {
+        gSpecialVar_Result = 2;
+        return;
+    }
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * total);
+    sFormLabels = Alloc(total * 16);
+    if (sAbilityItems == NULL || sFormLabels == NULL)
+    {
+        TRY_FREE_AND_SET_NULL(sAbilityItems);
+        TRY_FREE_AND_SET_NULL(sFormLabels);
+        gSpecialVar_Result = 2;
+        return;
+    }
+    for (i = 0; table[i] != FORM_SPECIES_END; i++)
+    {
+        u8 *label;
+        if (!Demon_IsPickableForm(table[i]))
+            continue;
+        label = &sFormLabels[n * 16];
+        label = StringCopy(label, gSpeciesInfo[table[i]].speciesName);
+        *label++ = CHAR_SPACE;
+        ConvertIntToDecimalStringN(label, n + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+        sAbilityItems[n].name = &sFormLabels[n * 16];
+        sAbilityItems[n].id = table[i];
+        n++;
+    }
+    sListMode = DEMON_LIST_FORM;
+    gSpecialVar_Result = 1;
     Demon_OpenAbilityList(n, 5);
 }
 #undef tListTaskId
 #undef tWindowId
+
+// ---------------------------------------------------------------- Customize: toggles
+void Demon_ScriptToggleShiny(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    bool32 shiny = !GetMonData(mon, MON_DATA_IS_SHINY);
+    SetMonData(mon, MON_DATA_IS_SHINY, &shiny);
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, shiny ? COMPOUND_STRING("shiny") : COMPOUND_STRING("not shiny"));
+    UpdateFollowingPokemon();
+}
+
+// VAR_RESULT: 1 = swapped, 0 = this species has only one gender
+void Demon_ScriptToggleGender(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
+    u8 ratio = gSpeciesInfo[species].genderRatio;
+    u8 gender = GetGenderFromSpeciesAndPersonality(species, personality);
+    u32 b;
+
+    GetMonNickname(mon, gStringVar1);
+    gSpecialVar_Result = 0;
+    if (ratio == MON_MALE || ratio == MON_FEMALE || ratio == MON_GENDERLESS)
+        return;
+    for (b = 0; b < 256; b++)
+    {
+        u32 p = (personality & ~0xFF) | b;
+        if (GetGenderFromSpeciesAndPersonality(species, p) != gender)
+        {
+            UpdateMonPersonality(&mon->box, p);
+            StringCopy(gStringVar2, gender == MON_MALE ? COMPOUND_STRING("female") : COMPOUND_STRING("male"));
+            gSpecialVar_Result = 1;
+            UpdateFollowingPokemon();
+            return;
+        }
+    }
+}
+
+// ---------------------------------------------------------------- Field options
+void Demon_ScriptToggleEncounters(void)
+{
+    if (FlagGet(FLAG_STOP_ENCOUNTERS))
+    {
+        FlagClear(FLAG_STOP_ENCOUNTERS);
+        StringCopy(gStringVar1, COMPOUND_STRING("ON"));
+    }
+    else
+    {
+        FlagSet(FLAG_STOP_ENCOUNTERS);
+        StringCopy(gStringVar1, COMPOUND_STRING("OFF"));
+    }
+}
+
+void Demon_ScriptBufferEncounterState(void)
+{
+    StringCopy(gStringVar1, FlagGet(FLAG_STOP_ENCOUNTERS) ? COMPOUND_STRING("OFF") : COMPOUND_STRING("ON"));
+}
+
+// VAR_0x8005: 0 morning, 1 day, 2 evening, 3 night
+void Demon_ScriptSetTimeOfDay(void)
+{
+    static const u8 hours[] = {MORNING_HOUR_BEGIN + 1, DAY_HOUR_BEGIN + 2, EVENING_HOUR_BEGIN, NIGHT_HOUR_BEGIN + 2};
+    u32 i = gSpecialVar_0x8005 < 4 ? gSpecialVar_0x8005 : 1;
+    FakeRtc_ManuallySetTime(hours[i] % 24, 0, 0);
+}
+
 
 // ---------------------------------------------------------------- Fly from Mon Tools
 EWRAM_DATA bool8 gDemonFlyFromTools = FALSE;
