@@ -751,6 +751,8 @@ static bool8 ShouldCallbackFadeToBlack(void)
         return FALSE;
     if(gMenuCallback2 == LMenuPCCallback)
         return FALSE;
+    if(gMenuCallback2 == StartMenuStatEditorCallback) // Demon QoL: Mon Tools runs on the field
+        return FALSE;
     
     return TRUE;
 }

@@ -64,6 +64,7 @@ DemonQoL_EventScript_MonTools::
 	end
 
 DemonQoL_EventScript_ToolsEditStats::
+	fadescreen FADE_TO_BLACK
 	releaseall
 	callnative Demon_ScriptOpenStatEditor
 	end
@@ -159,17 +160,20 @@ DemonQoL_Text_OptReleaseBox:
 DemonQoL_Text_OptCancel:
 	.string "Cancel$"
 DemonQoL_Text_OptMax:
-	.string "Max friendship$"
+	.string "Max (255)$"
 DemonQoL_Text_OptZero:
-	.string "Zero friendship$"
+	.string "Zero (0)$"
 DemonQoL_Text_WhichMon:
 	.string "Choose a Pokémon.$"
 DemonQoL_Text_FriendshipTo:
-	.string "Set {STR_VAR_1}'s friendship to what?$"
+	.string "Set {STR_VAR_1}'s\n"
+	.string "friendship to what?$"
 DemonQoL_Text_FriendshipMaxed:
-	.string "{STR_VAR_1}'s friendship is now maxed out!$"
+	.string "{STR_VAR_1}'s friendship\n"
+	.string "is now maxed out!$"
 DemonQoL_Text_FriendshipZeroed:
-	.string "{STR_VAR_1}'s friendship is now zero.$"
+	.string "{STR_VAR_1}'s friendship\n"
+	.string "is now zero.$"
 DemonQoL_Text_WhichMove:
 	.string "Which move should be forgotten?$"
 DemonQoL_Text_ConfirmForget:
