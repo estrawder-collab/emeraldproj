@@ -1,6 +1,8 @@
 // Demon QoL additions for Emerald Imperium (by Demon_Quingar91)
 // Nuzlocke mode, EXP multiplier, Mon Tools (friendship / release box), hidden item markers.
 #include "global.h"
+#include "field_effect.h"
+#include "constants/field_effects.h"
 #include "battle.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -260,7 +262,7 @@ static void SpriteCB_DemonMarker(struct Sprite *sprite)
     s16 x, y;
     SetSpritePosToMapCoords(sprite->data[0], sprite->data[1], &x, &y);
     sprite->x = x + 8;
-    sprite->y = y + 8;
+    sprite->y = y - 2; // the ball art sits low in its frame; this centers it on the tile
     // OAM coordinates wrap around (9-bit X, 8-bit Y), so far-away markers would reappear
     // on the wrong tile. Hide anything that isn't near the screen.
     x = sprite->x + gSpriteCoordOffsetX;
@@ -345,6 +347,25 @@ void Demon_UpdateItemMarkers(void)
     {
         Demon_DestroyMarkers();
         Demon_CreateMarkers();
+    }
+
+    // a little shine on one on-screen marker at a time, taking turns
+    // (timed off the frame counter so no extra RAM is needed)
+    if (sMarkerCount != 0 && (gMain.vblankCounter1 % 40) == 0)
+    {
+        u32 tries, next = gMain.vblankCounter1 / 40;
+        for (tries = 0; tries < sMarkerCount; tries++)
+        {
+            struct Sprite *s = &gSprites[sMarkerSprite[(next + tries) % sMarkerCount]];
+            if (s->inUse && s->callback == SpriteCB_DemonMarker && !s->invisible)
+            {
+                gFieldEffectArguments[0] = s->data[0] - MAP_OFFSET;
+                gFieldEffectArguments[1] = s->data[1] - MAP_OFFSET;
+                gFieldEffectArguments[2] = 1; // in front of the ball
+                FieldEffectStart(FLDEFF_SPARKLE);
+                break;
+            }
+        }
     }
 }
 
