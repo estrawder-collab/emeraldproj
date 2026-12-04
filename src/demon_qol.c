@@ -15,6 +15,7 @@
 #include "task.h"
 #include "demon_qol.h"
 #include "constants/abilities.h"
+#include "constants/moves.h"
 #include "constants/battle.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
@@ -639,7 +640,7 @@ EWRAM_DATA static u8 *sFormLabels = NULL;
 EWRAM_DATA static u8 sListScroll = 0;
 EWRAM_DATA static u8 sListRow = 0;
 EWRAM_DATA static u8 sSuggestedNature = 0;
-static u32 Demon_SuggestNature(u16 species);
+static u32 Demon_SuggestNature(struct Pokemon *mon);
 EWRAM_DATA static u8 sSuggestReason = 0;
 enum { DEMON_LIST_SPECIES_ABILITY, DEMON_LIST_ANY_ABILITY, DEMON_LIST_NATURE, DEMON_LIST_BALL, DEMON_LIST_FORM, DEMON_LIST_LETTER, DEMON_LIST_SPECIES };
 #define sAbilityListIsFull (sListMode == DEMON_LIST_ANY_ABILITY)
@@ -874,6 +875,11 @@ static void Demon_PickerCursor(s32 id)
                 COMPOUND_STRING("Best pick: slow special (Trick Room)."),
                 COMPOUND_STRING("Best pick: physical wall."),
                 COMPOUND_STRING("Best pick: special wall."),
+                COMPOUND_STRING("Best pick: its ability boosts Speed."),
+                COMPOUND_STRING("Best pick: its ability boosts Speed."),
+                COMPOUND_STRING("Best pick: Body Press uses Defense."),
+                COMPOUND_STRING("Best pick: it knows a Trick Room move."),
+                COMPOUND_STRING("Best pick: it knows a Trick Room move."),
             };
             AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, reasons[sSuggestReason], 0, 33, TEXT_SKIP_DRAW, NULL);
         }
@@ -955,27 +961,87 @@ static bool32 Demon_PickerApply(s32 id)
     return TRUE;
 }
 
-// Picks a nature from base stats: raise the main attacking stat (or Speed when the mon is fast),
-// lower the unused attacking stat. Walls raise their better defense, slow hitters drop Speed.
-static u32 Demon_SuggestNature(u16 species)
+// Picks a nature from base stats, the moves the Pokemon knows and its ability:
+// raise the main attacking stat (or Speed when the mon is fast), lower the unused attacking stat.
+// Walls raise their better defense, slow hitters / Trick Room users drop Speed.
+static u32 Demon_SuggestNature(struct Pokemon *mon)
 {
-    const struct SpeciesInfo *info = &gSpeciesInfo[species];
-    bool32 physical = info->baseAttack >= info->baseSpAttack;
-    u32 attack = physical ? info->baseAttack : info->baseSpAttack;
-    u32 bulk = (info->baseDefense > info->baseSpDefense) ? info->baseDefense : info->baseSpDefense;
+    const struct SpeciesInfo *info = &gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)];
+    u16 ability = GetMonAbility(mon);
+    u32 i, physMoves = 0, specMoves = 0, phys = info->baseAttack, spec = info->baseSpAttack, attack, bulk;
+    bool32 physical, trickRoom = FALSE, bodyPress = FALSE, speedAbility;
 
-    if (attack < 75 && bulk >= 90)
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u16 move = GetMonData(mon, MON_DATA_MOVE1 + i);
+        if (move == MOVE_NONE)
+            continue;
+        if (move == MOVE_TRICK_ROOM || move == MOVE_GYRO_BALL)
+            trickRoom = TRUE;
+        if (move == MOVE_BODY_PRESS)
+        {
+            bodyPress = TRUE;
+            continue;
+        }
+        if (move == MOVE_FOUL_PLAY || gMovesInfo[move].power == 0)
+            continue;
+        if (gMovesInfo[move].category == DAMAGE_CATEGORY_PHYSICAL)
+            physMoves++;
+        else if (gMovesInfo[move].category == DAMAGE_CATEGORY_SPECIAL)
+            specMoves++;
+    }
+    switch (ability)
+    {
+    case ABILITY_HUGE_POWER:
+    case ABILITY_PURE_POWER:
+        phys *= 2;
+        break;
+    case ABILITY_GUTS: case ABILITY_HUSTLE: case ABILITY_TOUGH_CLAWS: case ABILITY_IRON_FIST:
+    case ABILITY_STRONG_JAW: case ABILITY_SHARPNESS: case ABILITY_GORILLA_TACTICS:
+        phys += 30;
+        break;
+    case ABILITY_SOLAR_POWER: case ABILITY_MEGA_LAUNCHER: case ABILITY_PUNK_ROCK:
+        spec += 30;
+        break;
+    }
+    phys += 20 * physMoves;
+    spec += 20 * specMoves;
+    if (physMoves == 0 && specMoves > 0)
+        physical = FALSE;
+    else if (specMoves == 0 && physMoves > 0)
+        physical = TRUE;
+    else
+        physical = phys >= spec;
+    attack = physical ? info->baseAttack : info->baseSpAttack;
+    bulk = (info->baseDefense > info->baseSpDefense) ? info->baseDefense : info->baseSpDefense;
+    speedAbility = (ability == ABILITY_SPEED_BOOST || ability == ABILITY_SWIFT_SWIM || ability == ABILITY_CHLOROPHYLL
+                 || ability == ABILITY_SAND_RUSH || ability == ABILITY_SLUSH_RUSH || ability == ABILITY_SURGE_SURFER
+                 || ability == ABILITY_UNBURDEN);
+
+    // Body Press with no other physical moves: Defense is the attacking stat
+    if (bodyPress && physMoves == 0)
+    {
+        sSuggestReason = 10;
+        return NATURE_BOLD;
+    }
+    // Mostly status moves (or weak attacks) on a bulky mon
+    if (bulk >= 90 && (attack < 75 || physMoves + specMoves <= 1))
     {
         bool32 def = info->baseDefense >= info->baseSpDefense;
         sSuggestReason = def ? 6 : 7;
-        if (physical)
+        if (physical && physMoves > 0)
             return def ? NATURE_IMPISH : NATURE_CAREFUL; // keep Attack, drop Sp. Atk
         return def ? NATURE_BOLD : NATURE_CALM;          // keep Sp. Atk, drop Attack
     }
-    if (info->baseSpeed <= 35 && attack >= 90)
+    if (trickRoom || (info->baseSpeed <= 35 && attack >= 90))
     {
-        sSuggestReason = physical ? 4 : 5;
+        sSuggestReason = trickRoom ? (physical ? 11 : 12) : (physical ? 4 : 5);
         return physical ? NATURE_BRAVE : NATURE_QUIET;
+    }
+    if (speedAbility)
+    {
+        sSuggestReason = physical ? 8 : 9;
+        return physical ? NATURE_ADAMANT : NATURE_MODEST;
     }
     if (info->baseSpeed >= 80)
     {
@@ -990,7 +1056,7 @@ static u32 Demon_SuggestNature(u16 species)
 void Demon_ScriptChooseNature(void)
 {
     u32 i, cur = GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_HIDDEN_NATURE);
-    u32 best = Demon_SuggestNature(GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES));
+    u32 best = Demon_SuggestNature(&gPlayerParty[gSpecialVar_0x8004]);
     sSuggestedNature = best;
     sAbilityItems = Alloc(sizeof(struct ListMenuItem) * NUM_NATURES);
     sFormLabels = Alloc(NUM_NATURES * 20);
