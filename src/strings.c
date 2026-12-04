@@ -1610,4 +1610,4 @@ const u8 gText_EggMoves_Menu[] = _("Egg Moves");
 const u8 gText_Nickname[] = _("Nickname");
 const u8 gText_AM[] = _("AM");
 const u8 gText_PM[] = _("PM");
-const u8 gText_StatEditor[] = _("Stats");
+const u8 gText_StatEditor[] = _("Mon Tools");

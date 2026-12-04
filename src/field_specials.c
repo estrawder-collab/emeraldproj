@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "debug.h"
 #include "malloc.h"
 #include "battle.h"
@@ -4539,6 +4540,20 @@ void GetCheatCodeFeedback(void)
         else
             FlagSet(FLAG_USE_MONOTYPE_STARTERS);
         gSpecialVar_Result = 8;
+    }
+
+    /* 20: Nuzlocke / Nuz - toggle Nuzlocke mode (Demon QoL) */
+    else if (!StringCompare(gStringVar2, COMPOUND_STRING("Nuzlocke")) ||
+             !StringCompare(gStringVar2, COMPOUND_STRING("Nuz")))
+    {
+        gSpecialVar_Result = Demon_ToggleNuzlocke() ? 20 : 21;
+    }
+
+    /* 22: Exp - cycle EXP multiplier x2 / x3 / x5 / x1 (Demon QoL) */
+    else if (!StringCompare(gStringVar2, COMPOUND_STRING("Exp")))
+    {
+        gSpecialVar_0x8006 = Demon_CycleExpMultiplier();
+        gSpecialVar_Result = 22;
     }
 
     /* 0: invalid code */

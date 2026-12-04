@@ -2151,6 +2151,7 @@ static bool32 Fishing_DoesFirstMonInPartyHaveSuctionCupsOrStickyHold(void)
 
 static bool32 Fishing_RollForBite(u32 rod, bool32 isStickyHold)
 {
+    return TRUE; // Demon QoL: something always bites
     return ((Random() % 100) > CalculateFishingBiteOdds(rod, isStickyHold));
 }
 

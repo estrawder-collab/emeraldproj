@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -3964,7 +3965,8 @@ const struct FormChange *GetSpeciesFormChanges(u16 species)
 u8 CalculatePPWithBonus(u16 move, u8 ppBonuses, u8 moveIndex)
 {
     u8 basePP = gMovesInfo[move].pp;
-    return basePP + ((basePP * 20 * ((gPPUpGetMask[moveIndex] & ppBonuses) >> (2 * moveIndex))) / 100);
+    // Demon QoL: each PP Up adds 1/3 of base PP, so 3 PP Ups (or a PP Max) double it
+    return basePP + ((basePP * ((gPPUpGetMask[moveIndex] & ppBonuses) >> (2 * moveIndex))) / 3);
 }
 
 void RemoveMonPPBonus(struct Pokemon *mon, u8 moveIndex)
@@ -4110,6 +4112,10 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
         evPerStatToUseInCalc = 0;
         maxTotalEvToUseInCalc = 0;
     }
+
+    // Demon QoL: Nuzlocke - dead Pokemon can't be healed or revived
+    if (!usedByAI && Demon_NuzlockeBlocksItem(mon))
+        return TRUE;
 
     // Get item hold effect
     heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
@@ -5955,16 +5961,32 @@ u8 CanLearnTeachableMove(u16 species, u16 move)
     }
 }
 
+// Demon QoL: add a move to the relearner list if the mon doesn't know it and it isn't listed yet
+static u8 Demon_AddRelearnMove(u16 *moves, u8 numMoves, u16 move, const u16 *learnedMoves)
+{
+    int j;
+    if (move == MOVE_NONE || move == MOVE_UNAVAILABLE || numMoves >= MAX_RELEARNER_MOVES)
+        return numMoves;
+    for (j = 0; j < MAX_MON_MOVES; j++)
+        if (learnedMoves[j] == move)
+            return numMoves;
+    for (j = 0; j < numMoves; j++)
+        if (moves[j] == move)
+            return numMoves;
+    moves[numMoves++] = move;
+    return numMoves;
+}
+
 u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
 {
     u16 learnedMoves[MAX_MON_MOVES];
     u8 numMoves = 0;
     u16 species = GetMonData(mon, MON_DATA_SPECIES, 0);
-    u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
     u16 eggSpecies;
     u16 moveTutorType = VarGet(VAR_MOVE_MANAGER);
     const struct LevelUpMove *learnset;
     const u16 *eggMoveLearnset;
+    const u16 *teachable;
     int i, j, k;
 
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -5975,37 +5997,16 @@ u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
     case MOVE_REMINDER_NORMAL:
     case MOVE_REMINDER_LEARN_ALL_MOVES:
     default:
+        // Demon QoL: every level-up move (any level), then egg moves, then TM/tutor moves
         learnset = GetSpeciesLevelUpLearnset(species);
-
-        if (moveTutorType == MOVE_REMINDER_LEARN_ALL_MOVES)
-            level = MAX_LEVEL;
-
-        for (i = 0; i < MAX_LEVEL_UP_MOVES; i++)
-        {
-            u16 moveLevel;
-
-            if (learnset[i].move == LEVEL_UP_MOVE_END)
-                break;
-
-            moveLevel = learnset[i].level;
-
-            if (moveLevel <= level)
-            {
-                for (j = 0; j < MAX_MON_MOVES && learnedMoves[j] != learnset[i].move; j++)
-                    ;
-
-                if (j == MAX_MON_MOVES)
-                {
-                    for (k = 0; k < numMoves && moves[k] != learnset[i].move; k++)
-                        ;
-
-                    if (k == numMoves)
-                    {
-                        moves[numMoves++] = learnset[i].move;
-                    }
-                }
-            }
-        }
+        for (i = 0; i < MAX_LEVEL_UP_MOVES && learnset[i].move != LEVEL_UP_MOVE_END; i++)
+            numMoves = Demon_AddRelearnMove(moves, numMoves, learnset[i].move, learnedMoves);
+        eggMoveLearnset = GetSpeciesEggMoves(GetEggSpecies(species));
+        for (i = 0; i < EGG_MOVES_ARRAY_COUNT && eggMoveLearnset[i] != MOVE_UNAVAILABLE; i++)
+            numMoves = Demon_AddRelearnMove(moves, numMoves, eggMoveLearnset[i], learnedMoves);
+        teachable = GetSpeciesTeachableLearnset(species);
+        for (i = 0; teachable[i] != MOVE_UNAVAILABLE; i++)
+            numMoves = Demon_AddRelearnMove(moves, numMoves, teachable[i], learnedMoves);
         break;
     case MOVE_TUTOR_EGG_MOVES:
         eggSpecies = GetEggSpecies(species);
@@ -6048,6 +6049,14 @@ u8 GetLevelUpMovesBySpecies(u16 species, u16 *moves)
 
 u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
 {
+    if (VarGet(VAR_MOVE_MANAGER) != MOVE_TUTOR_EGG_MOVES)
+    {
+        u16 allMoves[MAX_RELEARNER_MOVES];
+        if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG, 0) == SPECIES_EGG)
+            return 0;
+        return GetMoveRelearnerMoves(mon, allMoves);
+    }
+
     u16 learnedMoves[MAX_MON_MOVES];
     u16 moves[MAX_LEVEL_UP_MOVES];
     u16 eggMoves[EGG_MOVES_ARRAY_COUNT];
@@ -7498,6 +7507,9 @@ void HealPokemon(struct Pokemon *mon)
 {
     u32 data;
 
+    if (Demon_NuzlockeOn() && Demon_IsMonDead(mon))
+        return;
+
     data = GetMonData(mon, MON_DATA_MAX_HP);
     SetMonData(mon, MON_DATA_HP, &data);
 
@@ -7510,6 +7522,9 @@ void HealPokemon(struct Pokemon *mon)
 void HealBoxPokemon(struct BoxPokemon *boxMon)
 {
     u32 data;
+
+    if (Demon_NuzlockeOn() && Demon_IsBoxMonDead(boxMon))
+        return;
 
     data = 0;
     SetBoxMonData(boxMon, MON_DATA_HP_LOST, &data);

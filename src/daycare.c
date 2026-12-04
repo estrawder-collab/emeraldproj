@@ -1165,8 +1165,17 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
             TriggerPendingDaycareEgg();
     }
 
-    // Try to hatch Egg
-    if (++daycare->stepCounter%10 == 0)
+    // Try to hatch Egg (Demon QoL: eggs hatch on the next step)
+    ++daycare->stepCounter;
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && !GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_BAD_EGG))
+        {
+            gSpecialVar_0x8004 = i;
+            return TRUE;
+        }
+    }
+    if (FALSE)
     {
         u32 eggCycles;
         u8 toSub = GetEggCyclesToSubtract();

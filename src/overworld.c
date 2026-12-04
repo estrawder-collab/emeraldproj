@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1549,6 +1550,7 @@ static void OverworldBasic(void)
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();
+    Demon_UpdateItemMarkers();
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();

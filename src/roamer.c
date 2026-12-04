@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "event_data.h"
 #include "pokedex.h"
 #include "pokemon.h"
@@ -186,9 +187,19 @@ void UpdateLocationHistoryForRoamer(void)
     }
 }
 
+// Demon QoL: a roamer whose species you've seen stays where it is
+static bool32 Demon_RoamerStaysPut(u32 roamerIndex)
+{
+    return ROAMER(roamerIndex)->active
+        && GetSetPokedexFlag(SpeciesToNationalPokedexNum(ROAMER(roamerIndex)->species), FLAG_GET_SEEN);
+}
+
 void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 {
     u8 mapNum = 0;
+
+    if (Demon_RoamerStaysPut(roamerIndex))
+        return;
 
     if (!ROAMER(roamerIndex)->active)
         return;
@@ -212,6 +223,9 @@ void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 void RoamerMove(u32 roamerIndex)
 {
     u8 locSet = 0;
+
+    if (Demon_RoamerStaysPut(roamerIndex))
+        return;
 
     if ((Random() % 16) == 0)
     {

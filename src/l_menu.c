@@ -1081,7 +1081,13 @@ static void ShowTimeWindow(void)
 
 static bool8 StartMenuStatEditorCallback(void)
 {
-    gSpecialVar_0x8004 = 0;
-    CreateTask(Task_OpenStatEditorFromLMenu, 0);
+    // Demon QoL: "Mon Tools" menu (Stat Editor / Friendship / Forget a move / Release box)
+    PlaySE(SE_SELECT);
+    ClearStdWindowAndFrame(GetLMenuWindowId(), TRUE);
+    RemoveLMenuWindow();
+    RemoveLMenuTimeWindow();
+    ScriptUnfreezeObjectEvents();
+    UnlockPlayerFieldControls();
+    ScriptContext_SetupScript(DemonQoL_EventScript_MonTools);
     return TRUE;
 }

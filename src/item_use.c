@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -365,9 +366,32 @@ static void ItemUseOnFieldCB_Rod(u8 taskId)
     DestroyTask(taskId);
 }
 
-void ItemUseOutOfBattle_Itemfinder(u8 var)
+void ItemUseOutOfBattle_Itemfinder(u8 taskId)
 {
+    // Demon QoL: the Itemfinder switches always-on hidden item markers on/off
+    static const u8 sText_MarkersOn[] = _("Itemfinder on!\nHidden items are now marked\lwith a Poké Ball.");
+    static const u8 sText_MarkersOff[] = _("Itemfinder off.\nHidden item markers are hidden.");
+    const u8 *text;
+
     IncrementGameStat(GAME_STAT_USED_ITEMFINDER);
+    if (Demon_ToggleItemMarkers())
+    {
+        PlaySE(SE_EXP_MAX);
+        text = sText_MarkersOn;
+    }
+    else
+    {
+        PlaySE(SE_PC_OFF);
+        text = sText_MarkersOff;
+    }
+    if (!gTasks[taskId].data[2]) // registered / overworld use
+        DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
+    else
+        DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
+}
+
+static void UNUSED Demon_OldItemfinder(u8 var)
+{
     sItemUseOnFieldCB = ItemUseOnFieldCB_Itemfinder;
     SetUpItemUseOnFieldCallback(var);
 }

@@ -1,0 +1,283 @@
+@ ---------------------------------------------------------------------------
+@ Demon QoL scripts (Demon_Quingar91)
+@ ---------------------------------------------------------------------------
+
+@ ---- Cheat codes (called from the GameCube cheat script) ----
+DemonQoL_CheatNuzlockeOn::
+	msgbox EnterCheatCode_SucceededText, MSGBOX_DEFAULT
+	msgbox DemonQoL_Text_NuzlockeOn, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DemonQoL_CheatNuzlockeOff::
+	msgbox EnterCheatCode_SucceededText, MSGBOX_DEFAULT
+	msgbox DemonQoL_Text_NuzlockeOff, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DemonQoL_CheatExp::
+	msgbox EnterCheatCode_SucceededText, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8006, 1, DemonQoL_CheatExpNormal
+	buffernumberstring STR_VAR_1, VAR_0x8006
+	msgbox DemonQoL_Text_ExpBoost, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DemonQoL_CheatExpNormal::
+	msgbox DemonQoL_Text_ExpNormal, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DemonQoL_Text_NuzlockeOn:
+	.string "Nuzlocke mode is ON!\p"
+	.string "Only your first catch in each area\n"
+	.string "counts. Dupes don't, shinies always do.\p"
+	.string "A Pokémon that faints is dead and\n"
+	.string "can't be healed or revived.$"
+
+DemonQoL_Text_NuzlockeOff:
+	.string "Nuzlocke mode is OFF.$"
+
+DemonQoL_Text_ExpBoost:
+	.string "EXP gain is now x{STR_VAR_1}!$"
+
+DemonQoL_Text_ExpNormal:
+	.string "EXP gain is back to normal.$"
+
+@ ---- Instant nurse ----
+DemonQoL_Text_NurseHealed:
+	.string "Your Pokémon are fully healed!\n"
+	.string "We hope to see you again!$"
+
+@ ---- Mon Tools (L menu, replaces the direct Stat Editor entry) ----
+DemonQoL_EventScript_MonTools::
+	lockall
+	message DemonQoL_Text_ToolsWhat
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptForget, DemonQoL_Text_OptReleaseBox, DemonQoL_Text_OptCancel
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEditStats
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsFriendship
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsForget
+	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsReleaseBox
+	releaseall
+	end
+
+DemonQoL_EventScript_ToolsEditStats::
+	releaseall
+	callnative Demon_ScriptOpenStatEditor
+	end
+
+DemonQoL_EventScript_ToolsFriendship::
+	msgbox DemonQoL_Text_WhichMon, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+	bufferpartymonnick STR_VAR_1, VAR_0x8004
+	message DemonQoL_Text_FriendshipTo
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptMax, DemonQoL_Text_OptZero, DemonQoL_Text_OptCancel
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_FriendshipMax
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_FriendshipZero
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_FriendshipMax::
+	setvar VAR_0x8005, 255
+	callnative Demon_ScriptSetFriendship
+	msgbox DemonQoL_Text_FriendshipMaxed, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_FriendshipZero::
+	setvar VAR_0x8005, 0
+	callnative Demon_ScriptSetFriendship
+	msgbox DemonQoL_Text_FriendshipZeroed, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_ToolsForget::
+	msgbox DemonQoL_Text_WhichMon, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+	specialvar VAR_RESULT, GetNumMovesSelectedMonHas
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsOneMove
+	msgbox DemonQoL_Text_WhichMove, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	special MoveDeleterChooseMoveToForget
+	fadescreen FADE_FROM_BLACK
+	goto_if_eq VAR_0x8005, MAX_MON_MOVES, DemonQoL_EventScript_ToolsEnd
+	special BufferMoveDeleterNicknameAndMove
+	msgbox DemonQoL_Text_ConfirmForget, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DemonQoL_EventScript_ToolsEnd
+	special MoveDeleterForgetMove
+	playfanfare MUS_MOVE_DELETED
+	waitfanfare
+	msgbox DemonQoL_Text_Forgot, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_ToolsOneMove::
+	msgbox DemonQoL_Text_OneMove, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_ToolsEgg::
+	msgbox DemonQoL_Text_Egg, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_ToolsReleaseBox::
+	callnative Demon_ScriptCountCurrentBox
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_BoxEmpty
+	buffernumberstring STR_VAR_1, VAR_0x8006
+	buffernumberstring STR_VAR_2, VAR_RESULT
+	msgbox DemonQoL_Text_ConfirmRelease, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DemonQoL_EventScript_ToolsEnd
+	callnative Demon_ScriptReleaseBox
+	msgbox DemonQoL_Text_Released, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_BoxEmpty::
+	msgbox DemonQoL_Text_BoxEmpty, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_ToolsEnd::
+	releaseall
+	end
+
+DemonQoL_Text_ToolsWhat:
+	.string "Mon Tools: what would you like to do?$"
+DemonQoL_Text_OptEditStats:
+	.string "Stat Editor$"
+DemonQoL_Text_OptFriendship:
+	.string "Friendship$"
+DemonQoL_Text_OptForget:
+	.string "Forget a move$"
+DemonQoL_Text_OptReleaseBox:
+	.string "Release box$"
+DemonQoL_Text_OptCancel:
+	.string "Cancel$"
+DemonQoL_Text_OptMax:
+	.string "Max friendship$"
+DemonQoL_Text_OptZero:
+	.string "Zero friendship$"
+DemonQoL_Text_WhichMon:
+	.string "Choose a Pokémon.$"
+DemonQoL_Text_FriendshipTo:
+	.string "Set {STR_VAR_1}'s friendship to what?$"
+DemonQoL_Text_FriendshipMaxed:
+	.string "{STR_VAR_1}'s friendship is now maxed out!$"
+DemonQoL_Text_FriendshipZeroed:
+	.string "{STR_VAR_1}'s friendship is now zero.$"
+DemonQoL_Text_WhichMove:
+	.string "Which move should be forgotten?$"
+DemonQoL_Text_ConfirmForget:
+	.string "{STR_VAR_1} will forget {STR_VAR_2}.\n"
+	.string "Is that OK?$"
+DemonQoL_Text_Forgot:
+	.string "{STR_VAR_1} forgot {STR_VAR_2}.$"
+DemonQoL_Text_OneMove:
+	.string "That Pokémon only knows one move!$"
+DemonQoL_Text_Egg:
+	.string "That's an Egg!$"
+DemonQoL_Text_ConfirmRelease:
+	.string "Release all {STR_VAR_2} Pokémon in\n"
+	.string "Box {STR_VAR_1}? This can't be undone!$"
+DemonQoL_Text_Released:
+	.string "Done! The box is now empty.$"
+DemonQoL_Text_BoxEmpty:
+	.string "Your current PC box is already empty.$"
+
+@ ---- Banker NPC (every Poké Mart) ----
+DemonQoL_EventScript_Banker::
+	lock
+	faceplayer
+	msgbox DemonQoL_Text_BankerHello, MSGBOX_DEFAULT
+	callnative Demon_ScriptMaxMoney
+	playse SE_SHOP
+	msgbox DemonQoL_Text_BankerDone, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DemonQoL_EventScript_BankerBye
+	pokemart DemonQoL_BankerStock
+DemonQoL_EventScript_BankerBye::
+	msgbox DemonQoL_Text_BankerBye, MSGBOX_DEFAULT
+	release
+	end
+
+DemonQoL_Text_BankerHello:
+	.string "I'm the Banker! Let me top up\n"
+	.string "your wallet before you shop.$"
+DemonQoL_Text_BankerDone:
+	.string "Your money is maxed out!\p"
+	.string "Want to browse my special stock?\n"
+	.string "Stones, candies, Master Balls...$"
+DemonQoL_Text_BankerBye:
+	.string "Come back anytime!$"
+
+	.align 2
+DemonQoL_BankerStock:
+	.2byte ITEM_MASTER_BALL
+	.2byte ITEM_RARE_CANDY
+	.2byte ITEM_PP_UP
+	.2byte ITEM_PP_MAX
+	.2byte ITEM_MAX_ELIXIR
+	.2byte ITEM_ABILITY_CAPSULE
+	.2byte ITEM_ABILITY_PATCH
+	.2byte ITEM_BOTTLE_CAP
+	.2byte ITEM_GOLD_BOTTLE_CAP
+	.2byte ITEM_ADAMANT_MINT
+	.2byte ITEM_JOLLY_MINT
+	.2byte ITEM_MODEST_MINT
+	.2byte ITEM_TIMID_MINT
+	.2byte ITEM_BOLD_MINT
+	.2byte ITEM_IMPISH_MINT
+	.2byte ITEM_CALM_MINT
+	.2byte ITEM_CAREFUL_MINT
+	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_WATER_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_LEAF_STONE
+	.2byte ITEM_MOON_STONE
+	.2byte ITEM_SUN_STONE
+	.2byte ITEM_SHINY_STONE
+	.2byte ITEM_DUSK_STONE
+	.2byte ITEM_DAWN_STONE
+	.2byte ITEM_ICE_STONE
+	.2byte ITEM_OVAL_STONE
+	.2byte ITEM_RAZOR_CLAW
+	.2byte ITEM_RAZOR_FANG
+	.2byte ITEM_KINGS_ROCK
+	.2byte ITEM_METAL_COAT
+	.2byte ITEM_DRAGON_SCALE
+	.2byte ITEM_UPGRADE
+	.2byte ITEM_DUBIOUS_DISC
+	.2byte ITEM_PROTECTOR
+	.2byte ITEM_ELECTIRIZER
+	.2byte ITEM_MAGMARIZER
+	.2byte ITEM_REAPER_CLOTH
+	.2byte ITEM_PRISM_SCALE
+	.2byte ITEM_SACHET
+	.2byte ITEM_WHIPPED_DREAM
+	.2byte ITEM_DEEP_SEA_TOOTH
+	.2byte ITEM_DEEP_SEA_SCALE
+	.2byte ITEM_LINKING_CORD
+	.2byte ITEM_LIFE_ORB
+	.2byte ITEM_LEFTOVERS
+	.2byte ITEM_CHOICE_BAND
+	.2byte ITEM_CHOICE_SPECS
+	.2byte ITEM_CHOICE_SCARF
+	.2byte ITEM_FOCUS_SASH
+	.2byte ITEM_ASSAULT_VEST
+	.2byte ITEM_ROCKY_HELMET
+	.2byte ITEM_HEAVY_DUTY_BOOTS
+	.2byte ITEM_EVIOLITE
+	.2byte ITEM_EXPERT_BELT
+	.2byte ITEM_WEAKNESS_POLICY
+	.2byte ITEM_LIGHT_CLAY
+	.2byte ITEM_AIR_BALLOON
+	.2byte ITEM_LUM_BERRY
+	.2byte ITEM_SITRUS_BERRY
+	.2byte ITEM_LUCKY_EGG
+	.2byte ITEM_NONE
+	release
+	end

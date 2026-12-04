@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "battle.h"
 #include "load_save.h"
 #include "battle_setup.h"
@@ -399,6 +400,8 @@ static void Task_BattleStart(u8 taskId)
 static void CreateBattleStartTask(u8 transition, u16 song)
 {
     u8 taskId = CreateTask(Task_BattleStart, 1);
+
+    Demon_NuzlockeBattleStart();
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);

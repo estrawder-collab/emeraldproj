@@ -347,6 +347,6 @@ enum EvolutionMode {
 #define MOVE_TUTOR_EGG_MOVES          2 // Move Tutor returns egg moves
 #define MOVE_DELETER                  255
 
-#define MAX_RELEARNER_MOVES max(MAX_LEVEL_UP_MOVES, 30)
+#define MAX_RELEARNER_MOVES 250 // Demon QoL: relearner lists every move a species can learn
 
 #endif // GUARD_CONSTANTS_POKEMON_H

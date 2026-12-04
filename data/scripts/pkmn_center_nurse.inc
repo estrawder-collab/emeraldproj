@@ -1,6 +1,13 @@
 Common_EventScript_PkmnCenterNurse::
 	lock
 	faceplayer
+	@ Demon QoL: instant heal, no animation
+	incrementgamestat GAME_STAT_USED_POKECENTER
+	special HealPlayerParty
+	callnative UpdateFollowingPokemon
+	playse SE_USE_ITEM
+	message DemonQoL_Text_NurseHealed
+	return
 	setvar VAR_0x8004, 0
 	specialvar VAR_RESULT, CountPlayerTrainerStars
 	goto_if_eq VAR_RESULT, 4, EventScript_PkmnCenterNurse_GoldCard

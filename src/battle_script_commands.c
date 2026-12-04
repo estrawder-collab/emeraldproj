@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "battle.h"
 #include "battle_message.h"
 #include "battle_main.h"
@@ -16477,6 +16478,8 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
 
         *expAmount = value + 1;
     }
+
+    Demon_ApplyExpMultiplier(expAmount); // Demon QoL: "Exp" cheat code
 }
 
 void BS_ItemRestoreHP(void)
