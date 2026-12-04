@@ -20,5 +20,6 @@ void Demon_ApplyExpMultiplier(s32 *expAmount);
 void Demon_UpdateItemMarkers(void);
 bool32 Demon_ToggleItemMarkers(void);
 u16 Demon_GetBattlerAbility(u32 battler);
+extern bool8 gDemonFlyFromTools;
 
 #endif // GUARD_DEMON_QOL_H

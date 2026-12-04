@@ -670,8 +670,8 @@ static void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys)
     
     if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
     {
-        // speed 2 is fast, same speed as running
-        PlayerWalkFast(direction);
+        // Demon QoL: surf at bike speed (was running speed)
+        PlayerWalkFaster(direction);
         return;
     }
 

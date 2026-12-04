@@ -154,13 +154,14 @@ DemonQoL_EventScript_MonTools::
 	lockall
 	message DemonQoL_Text_ToolsWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptFly, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEditStats
 	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsMoves
 	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsAbility
 	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsFriendship
-	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsWonderTrade
+	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsFly
+	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsWonderTrade
 	releaseall
 	end
 
@@ -320,6 +321,21 @@ DemonQoL_EventScript_AnyAbility::
 	msgbox DemonQoL_Text_AbilitySet, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
+DemonQoL_EventScript_ToolsFly::
+	fadescreen FADE_TO_BLACK
+	callnative Demon_ScriptOpenFlyMap
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsFlyGone
+	fadescreen FADE_FROM_BLACK
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsCantFlyHere
+	msgbox DemonQoL_Text_NeedFeatherBadge, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+DemonQoL_EventScript_ToolsCantFlyHere::
+	msgbox DemonQoL_Text_CantFlyHere, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsEnd
+DemonQoL_EventScript_ToolsFlyGone::
+	releaseall
+	end
+
 DemonQoL_EventScript_ToolsEnd::
 	releaseall
 	end
@@ -352,6 +368,12 @@ DemonQoL_Text_OptAnyAbility:
 DemonQoL_Text_AnyAbility:
 	.string "Pick any ability.\n"
 	.string "Left/Right to page, B to cancel.$"
+DemonQoL_Text_OptFly:
+	.string "Fly$"
+DemonQoL_Text_NeedFeatherBadge:
+	.string "You need the Feather Badge to Fly.$"
+DemonQoL_Text_CantFlyHere:
+	.string "You can't Fly from here.$"
 DemonQoL_Text_OptFriendship:
 	.string "Friendship$"
 DemonQoL_Text_OptForget:

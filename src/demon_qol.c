@@ -24,6 +24,7 @@
 #include "data.h"
 #include "item.h"
 #include "menu.h"
+#include "region_map.h"
 #include "list_menu.h"
 #include "malloc.h"
 #include "battle_util.h"
@@ -799,3 +800,24 @@ void Demon_ScriptChooseAnyAbility(void)
 }
 #undef tListTaskId
 #undef tWindowId
+
+// ---------------------------------------------------------------- Fly from Mon Tools
+EWRAM_DATA bool8 gDemonFlyFromTools = FALSE;
+
+// VAR_RESULT: 1 = fly map opened, 0 = no Feather Badge, 2 = can't fly from here
+void Demon_ScriptOpenFlyMap(void)
+{
+    if (!FlagGet(FLAG_BADGE06_GET))
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
+    if (!Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType))
+    {
+        gSpecialVar_Result = 2;
+        return;
+    }
+    gDemonFlyFromTools = TRUE;
+    gSpecialVar_Result = 1;
+    SetMainCallback2(CB2_OpenFlyMap);
+}

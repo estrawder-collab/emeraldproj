@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "main.h"
 #include "text.h"
 #include "menu.h"
@@ -2165,10 +2166,17 @@ static void CB_ExitFlyMap(void)
                 SetFlyDestination(tempRegionMap);
                 ReturnToFieldFromFlyMapSelect();
             }
+            else if (gDemonFlyFromTools)
+            {
+                // Demon QoL: opened from Mon Tools, so go back to the field
+                gDemonFlyFromTools = FALSE;
+                SetMainCallback2(CB2_ReturnToField);
+            }
             else
             {
                 SetMainCallback2(CB2_ReturnToPartyMenuFromFlyMap);
             }
+            gDemonFlyFromTools = FALSE;
             TRY_FREE_AND_SET_NULL(sFlyMap);
             FreeAllWindowBuffers();
         }
