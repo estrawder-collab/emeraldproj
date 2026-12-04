@@ -119,7 +119,9 @@ DemonQoL_Text_DemonOn:
 	.string "DexAll, EZCatch, Shiny Starters\n"
 	.string "and Shiny Roamers are on.\p"
 	.string "Your Pokédex is complete, your money\n"
-	.string "is maxed, and you got every Mega Stone!$"
+	.string "is maxed, and you got every Mega Stone!\p"
+	.string "Mon Tools and the Stat Editor are\n"
+	.string "now in your L menu!$"
 
 DemonQoL_Text_DemonOff:
 	.string "Demon mode OFF.\p"

@@ -375,6 +375,7 @@ bool32 Demon_ToggleDemonCode(void)
         GetSetPokedexFlag(i + 1, FLAG_SET_CAUGHT);
     }
     SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY);
+    FlagSet(FLAG_SYS_STAT_EDITOR_GET); // unlocks Mon Tools / Stat Editor in the L menu (stays unlocked)
     return TRUE;
 }
 
