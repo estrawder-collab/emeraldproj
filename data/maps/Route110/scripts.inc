@@ -951,7 +951,7 @@ Route110_EventScript_GiveFly::
 # 476 "data/maps/Route110/scripts.pory"
 Route110_EventScript_GiveRestOfItems::
 # 477 "data/maps/Route110/scripts.pory"
-	giveitemfast ITEM_DOWSING_MACHINE
+	@ Demon QoL: Itemfinder is in the bag from the start
 # 478 "data/maps/Route110/scripts.pory"
 	giveitemfast ITEM_TM_FIRE_PUNCH
 # 479 "data/maps/Route110/scripts.pory"

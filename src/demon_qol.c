@@ -376,6 +376,8 @@ bool32 Demon_ToggleDemonCode(void)
         return FALSE;
     }
     FlagSet(FLAG_DEMON_CODE);
+    if (!CheckBagHasItem(ITEM_ITEMFINDER, 1))
+        AddBagItem(ITEM_ITEMFINDER, 1); // older saves: hand over the Itemfinder
     FlagSet(FLAG_DEXALL);
     FlagSet(FLAG_EZ_CATCH);
     FlagSet(FLAG_SHINY_STARTERS);

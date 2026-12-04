@@ -26,6 +26,7 @@
 #include "mail.h"
 #include "battle_records.h"
 #include "item.h"
+#include "demon_qol.h"
 #include "pokedex.h"
 #include "apprentice.h"
 #include "frontier_util.h"
@@ -215,6 +216,8 @@ void NewGameInitData(void)
     gSaveBlock2Ptr->autoRun = FALSE;
     gSaveBlock1Ptr->whiteOuts = 0;
     AddBagItem(ITEM_SHINY_CHARM, 1); // Demon QoL: Shiny Charm from the start
+    AddBagItem(ITEM_ITEMFINDER, 1);   // Demon QoL: Itemfinder from the start, markers on
+    FlagSet(FLAG_DEMON_ITEM_MARKERS);
 }
 
 static void ResetMiniGamesRecords(void)

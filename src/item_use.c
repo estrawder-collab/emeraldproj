@@ -369,8 +369,8 @@ static void ItemUseOnFieldCB_Rod(u8 taskId)
 void ItemUseOutOfBattle_Itemfinder(u8 taskId)
 {
     // Demon QoL: the Itemfinder switches always-on hidden item markers on/off
-    static const u8 sText_MarkersOn[] = _("Itemfinder on!\nHidden items are now marked\lwith a Poké Ball.");
-    static const u8 sText_MarkersOff[] = _("Itemfinder off.\nHidden item markers are hidden.");
+    static const u8 sText_MarkersOn[] = _("Itemfinder on!\nHidden items are now marked\lwith a Poké Ball.{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_MarkersOff[] = _("Itemfinder off.\nHidden item markers are hidden.{PAUSE_UNTIL_PRESS}");
     const u8 *text;
 
     IncrementGameStat(GAME_STAT_USED_ITEMFINDER);
@@ -384,7 +384,7 @@ void ItemUseOutOfBattle_Itemfinder(u8 taskId)
         PlaySE(SE_PC_OFF);
         text = sText_MarkersOff;
     }
-    if (!gTasks[taskId].data[2]) // registered / overworld use
+    if (gTasks[taskId].tUsingRegisteredKeyItem) // registered to Select, used on the field
         DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
     else
         DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
