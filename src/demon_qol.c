@@ -626,6 +626,22 @@ void Demon_ScriptClearCustomAbility(void)
 #define tListTaskId data[0]
 #define tWindowId   data[1]
 EWRAM_DATA static struct ListMenuItem *sAbilityItems = NULL;
+EWRAM_DATA static u8 sAbilityDescWindow = 0;
+
+// Shows the highlighted ability's name and description in the box at the bottom
+static void Demon_AbilityListCursor(s32 id, bool8 onInit, struct ListMenu *list)
+{
+    if (!onInit)
+        PlaySE(SE_SELECT);
+    FillWindowPixelBuffer(sAbilityDescWindow, PIXEL_FILL(1));
+    if (id > 0 && id < ABILITIES_COUNT)
+    {
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, gAbilitiesInfo[id].name, 0, 1, TEXT_SKIP_DRAW, NULL);
+        if (gAbilitiesInfo[id].description != NULL)
+            AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gAbilitiesInfo[id].description, 0, 17, TEXT_SKIP_DRAW, NULL);
+    }
+    CopyWindowToVram(sAbilityDescWindow, COPYWIN_GFX);
+}
 
 static void Task_DemonAbilityList(u8 taskId)
 {
@@ -639,6 +655,8 @@ static void Task_DemonAbilityList(u8 taskId)
     DestroyListMenuTask(gTasks[taskId].tListTaskId, NULL, NULL);
     ClearStdWindowAndFrameToTransparent(gTasks[taskId].tWindowId, TRUE);
     RemoveWindow(gTasks[taskId].tWindowId);
+    ClearStdWindowAndFrameToTransparent(sAbilityDescWindow, TRUE);
+    RemoveWindow(sAbilityDescWindow);
     Free(sAbilityItems);
     sAbilityItems = NULL;
     if (ability != ABILITY_NONE)
@@ -680,14 +698,21 @@ void Demon_ScriptChooseAnyAbility(void)
         n++;
     }
 
-    template = CreateWindowTemplate(0, 1, 1, 13, 12, 15, 0x64);
+    template = CreateWindowTemplate(0, 1, 1, 13, 10, 15, 0x64);
     windowId = AddWindow(&template);
     DrawStdWindowFrame(windowId, FALSE);
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
 
+    template = CreateWindowTemplate(0, 1, 13, 28, 6, 15, 0x100);
+    sAbilityDescWindow = AddWindow(&template);
+    DrawStdWindowFrame(sAbilityDescWindow, FALSE);
+    FillWindowPixelBuffer(sAbilityDescWindow, PIXEL_FILL(1));
+    PutWindowTilemap(sAbilityDescWindow);
+
     list.items = sAbilityItems;
+    list.moveCursorFunc = Demon_AbilityListCursor;
     list.totalItems = n;
-    list.maxShowed = 6;
+    list.maxShowed = 5;
     list.windowId = windowId;
     list.header_X = 0;
     list.item_X = 8;

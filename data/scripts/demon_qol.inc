@@ -332,8 +332,6 @@ DemonQoL_EventScript_AbilityChosen::
 	goto DemonQoL_EventScript_ToolsEnd
 
 DemonQoL_EventScript_AnyAbility::
-	message DemonQoL_Text_AnyAbility
-	waitmessage
 	callnative Demon_ScriptChooseAnyAbility
 	waitstate
 	closemessage
