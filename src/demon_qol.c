@@ -24,6 +24,9 @@
 #include "data.h"
 #include "item.h"
 #include "menu.h"
+#include "list_menu.h"
+#include "malloc.h"
+#include "battle_util.h"
 #include "party_menu.h"
 #include "random.h"
 #include "script.h"
@@ -598,3 +601,111 @@ void Demon_ScriptSetAbility(void)
     GetMonNickname(mon, gStringVar1);
     StringCopy(gStringVar2, gAbilitiesInfo[GetMonAbility(mon)].name);
 }
+
+// ---------------------------------------------------------------- custom ("any") abilities
+// Battle-side ability for a battler: the party mon's custom ability while it is still the same species
+u16 Demon_GetBattlerAbility(u32 battler)
+{
+    struct Pokemon *party = (GetBattlerSide(battler) == B_SIDE_PLAYER) ? gPlayerParty : gEnemyParty;
+    struct Pokemon *mon = &party[gBattlerPartyIndexes[battler]];
+    u16 custom = GetMonData(mon, MON_DATA_DEMON_ABILITY);
+
+    if (custom != ABILITY_NONE && custom < ABILITIES_COUNT
+     && GetMonData(mon, MON_DATA_SPECIES) == gBattleMons[battler].species)
+        return custom;
+    return GetAbilityBySpecies(gBattleMons[battler].species, gBattleMons[battler].abilityNum, gBattleMons[battler].cantRandomizeAbility);
+}
+
+// Picking one of the species' own abilities clears any custom one
+void Demon_ScriptClearCustomAbility(void)
+{
+    u16 none = ABILITY_NONE;
+    SetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_DEMON_ABILITY, &none);
+}
+
+#define tListTaskId data[0]
+#define tWindowId   data[1]
+EWRAM_DATA static struct ListMenuItem *sAbilityItems = NULL;
+
+static void Task_DemonAbilityList(u8 taskId)
+{
+    s32 input = ListMenu_ProcessInput(gTasks[taskId].tListTaskId);
+    u16 ability;
+
+    if (input == LIST_NOTHING_CHOSEN)
+        return;
+    ability = (input == LIST_CANCEL) ? ABILITY_NONE : input;
+    PlaySE(SE_SELECT);
+    DestroyListMenuTask(gTasks[taskId].tListTaskId, NULL, NULL);
+    ClearStdWindowAndFrameToTransparent(gTasks[taskId].tWindowId, TRUE);
+    RemoveWindow(gTasks[taskId].tWindowId);
+    Free(sAbilityItems);
+    sAbilityItems = NULL;
+    if (ability != ABILITY_NONE)
+    {
+        struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+        SetMonData(mon, MON_DATA_DEMON_ABILITY, &ability);
+        GetMonNickname(mon, gStringVar1);
+        StringCopy(gStringVar2, gAbilitiesInfo[ability].name);
+    }
+    gSpecialVar_Result = ability;
+    DestroyTask(taskId);
+    ScriptContext_Enable();
+}
+
+// Opens an alphabetical list of every ability (use waitstate after). VAR_RESULT = chosen ability or 0.
+void Demon_ScriptChooseAnyAbility(void)
+{
+    struct ListMenuTemplate list = {0};
+    struct WindowTemplate template;
+    u32 i, j, n = 0;
+    u8 taskId, windowId;
+
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * ABILITIES_COUNT);
+    if (sAbilityItems == NULL)
+    {
+        gSpecialVar_Result = ABILITY_NONE;
+        return;
+    }
+    for (i = 1; i < ABILITIES_COUNT; i++)
+    {
+        const u8 *name = gAbilitiesInfo[i].name;
+        if (name[0] == EOS || name[0] == CHAR_HYPHEN)
+            continue;
+        // insertion sort by name
+        for (j = n; j > 0 && StringCompare(sAbilityItems[j - 1].name, name) > 0; j--)
+            sAbilityItems[j] = sAbilityItems[j - 1];
+        sAbilityItems[j].name = name;
+        sAbilityItems[j].id = i;
+        n++;
+    }
+
+    template = CreateWindowTemplate(0, 1, 1, 13, 12, 15, 0x64);
+    windowId = AddWindow(&template);
+    DrawStdWindowFrame(windowId, FALSE);
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+
+    list.items = sAbilityItems;
+    list.totalItems = n;
+    list.maxShowed = 6;
+    list.windowId = windowId;
+    list.header_X = 0;
+    list.item_X = 8;
+    list.cursor_X = 0;
+    list.upText_Y = 1;
+    list.cursorPal = 2;
+    list.fillValue = 1;
+    list.cursorShadowPal = 3;
+    list.lettersSpacing = 0;
+    list.itemVerticalPadding = 0;
+    list.scrollMultiple = LIST_MULTIPLE_SCROLL_DPAD;
+    list.fontId = FONT_NORMAL;
+    list.cursorKind = CURSOR_BLACK_ARROW;
+
+    taskId = CreateTask(Task_DemonAbilityList, 80);
+    gTasks[taskId].tWindowId = windowId;
+    gTasks[taskId].tListTaskId = ListMenuInit(&list, 0, 0);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+#undef tListTaskId
+#undef tWindowId

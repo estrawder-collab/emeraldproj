@@ -2916,6 +2916,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_ABILITY_NUM:
             retVal = substruct3->abilityNum;
             break;
+        case MON_DATA_DEMON_ABILITY:
+            retVal = substruct0->unused_02 | (substruct0->unused_04 << 6);
+            break;
         case MON_DATA_COOL_RIBBON:
             retVal = substruct3->coolRibbon;
             break;
@@ -3427,6 +3430,14 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         case MON_DATA_ABILITY_NUM:
             SET8(substruct3->abilityNum);
             break;
+        case MON_DATA_DEMON_ABILITY:
+        {
+            u16 demonAbility;
+            SET16(demonAbility);
+            substruct0->unused_02 = demonAbility & 0x3F;
+            substruct0->unused_04 = (demonAbility >> 6) & 7;
+            break;
+        }
         case MON_DATA_COOL_RIBBON:
             SET8(substruct3->coolRibbon);
             break;
@@ -3804,7 +3815,10 @@ u16 GetAbilityBySpecies(u16 species, u8 abilityNum, u8 cantRandomizeAbility)
 
 u16 GetMonAbility(struct Pokemon *mon)
 {
+    u16 demonAbility = GetMonData(mon, MON_DATA_DEMON_ABILITY, NULL);
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    if (demonAbility != ABILITY_NONE && demonAbility < ABILITIES_COUNT)
+        return demonAbility;
     u8 abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM, NULL);
     u8 cantRandomizeAbility = GetMonData(mon, MON_DATA_CANT_RANDOMIZE_ABILITY, NULL);
 
@@ -4020,7 +4034,7 @@ void PokemonToBattleMon(struct Pokemon *src, struct BattlePokemon *dst)
     dst->types[1] = gSpeciesInfo[dst->species].types[1];
     dst->types[2] = TYPE_MYSTERY;
     dst->isShiny = IsMonShiny(src);
-    dst->ability = GetAbilityBySpecies(dst->species, dst->abilityNum, dst->cantRandomizeAbility);
+    dst->ability = GetMonAbility(src); // Demon QoL: honours a custom ability
     GetMonData(src, MON_DATA_NICKNAME, nickname);
     StringCopy_Nickname(dst->nickname, nickname);
     GetMonData(src, MON_DATA_OT_NAME, dst->otName);

@@ -118,6 +118,7 @@ enum {
     MON_DATA_EVOLUTION_TRACKER,
     MON_DATA_CANT_RANDOMIZE_ABILITY,
     MON_DATA_IVS_WERE_PERFECTED,        // TODO iriv remove this
+    MON_DATA_DEMON_ABILITY,             // Demon QoL: custom ability chosen in Mon Tools (0 = none)
 };
 
 enum {
@@ -132,7 +133,7 @@ struct PokemonSubstruct0
     u16 species:11; // 2047 species.
     u16 teraType:5; // 30 types.
     u16 heldItem:10; // 1023 items.
-    u16 unused_02:6;
+    u16 unused_02:6; // Demon QoL: low 6 bits of the custom ability
     u32 experience:21;
     u32 nickname11:8; // 11th character of nickname.
     u32 unused_04:3;

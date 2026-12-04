@@ -154,14 +154,13 @@ DemonQoL_EventScript_MonTools::
 	lockall
 	message DemonQoL_Text_ToolsWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptReleaseBox, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEditStats
 	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsMoves
 	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsAbility
 	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ToolsFriendship
-	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsReleaseBox
-	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsWonderTrade
+	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsWonderTrade
 	releaseall
 	end
 
@@ -308,27 +307,38 @@ DemonQoL_EventScript_ToolsAbility::
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
 	callnative Demon_ScriptBufferAbilities
-	goto_if_le VAR_RESULT, 1, DemonQoL_EventScript_OneAbility
+	copyvar VAR_0x8009, VAR_RESULT
 	message DemonQoL_Text_WhichAbility
 	waitmessage
-	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ThreeAbilities
-	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, gStringVar2, DemonQoL_Text_OptCancel
+	goto_if_eq VAR_0x8009, 3, DemonQoL_EventScript_ThreeAbilities
+	goto_if_eq VAR_0x8009, 2, DemonQoL_EventScript_TwoAbilities
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, DemonQoL_Text_OptAnyAbility, DemonQoL_Text_OptCancel
+	goto DemonQoL_EventScript_AbilityChosen
+DemonQoL_EventScript_TwoAbilities::
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, gStringVar2, DemonQoL_Text_OptAnyAbility, DemonQoL_Text_OptCancel
 	goto DemonQoL_EventScript_AbilityChosen
 DemonQoL_EventScript_ThreeAbilities::
-	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, gStringVar2, gStringVar3, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, gStringVar1, gStringVar2, gStringVar3, DemonQoL_Text_OptAnyAbility, DemonQoL_Text_OptCancel
 DemonQoL_EventScript_AbilityChosen::
 	closemessage
-	goto_if_ge VAR_RESULT, 3, DemonQoL_EventScript_ToolsEnd
+	goto_if_eq VAR_RESULT, VAR_0x8009, DemonQoL_EventScript_AnyAbility
+	goto_if_gt VAR_RESULT, VAR_0x8009, DemonQoL_EventScript_ToolsEnd
 	copyvar VAR_0x8008, VAR_RESULT
 	callnative Demon_ScriptBufferAbilities
-	goto_if_ge VAR_0x8008, VAR_RESULT, DemonQoL_EventScript_ToolsEnd
 	copyvar VAR_RESULT, VAR_0x8008
+	callnative Demon_ScriptClearCustomAbility
 	callnative Demon_ScriptSetAbility
 	msgbox DemonQoL_Text_AbilitySet, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
-DemonQoL_EventScript_OneAbility::
-	msgbox DemonQoL_Text_OneAbility, MSGBOX_DEFAULT
+DemonQoL_EventScript_AnyAbility::
+	message DemonQoL_Text_AnyAbility
+	waitmessage
+	callnative Demon_ScriptChooseAnyAbility
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEnd
+	msgbox DemonQoL_Text_AbilitySet, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
 DemonQoL_EventScript_ToolsEnd::
@@ -358,6 +368,11 @@ DemonQoL_Text_AbilitySet:
 	.string "{STR_VAR_2}!$"
 DemonQoL_Text_OneAbility:
 	.string "That Pokémon only has one ability.$"
+DemonQoL_Text_OptAnyAbility:
+	.string "Other ability...$"
+DemonQoL_Text_AnyAbility:
+	.string "Pick any ability.\n"
+	.string "Left/Right to page, B to cancel.$"
 DemonQoL_Text_OptFriendship:
 	.string "Friendship$"
 DemonQoL_Text_OptForget:
