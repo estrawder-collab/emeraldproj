@@ -227,6 +227,51 @@ DemonQoL_EventScript_ForgetPicked::
 	msgbox DemonQoL_Text_Forgot, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
+@ Any move: every move in the game, picked by first letter, taught to any Pokemon
+DemonQoL_EventScript_ToolsAnyMove::
+	msgbox DemonQoL_Text_WhichMon, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, DemonQoL_EventScript_ToolsEnd
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, DemonQoL_EventScript_ToolsEgg
+DemonQoL_EventScript_AnyMovePicked::
+	message DemonQoL_Text_AnyMoveLetter
+	waitmessage
+	setvar VAR_0x8007, 1
+	callnative Demon_ScriptChooseLetter
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEnd
+	message DemonQoL_Text_AnyMoveWhich
+	waitmessage
+	callnative Demon_ScriptChooseAnyMove
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_AnyMovePicked
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_AnyMovePicked
+	callnative Demon_ScriptTryTeachMove
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_AnyMoveKnown
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_AnyMoveFull
+	playfanfare MUS_LEVEL_UP
+	msgbox DemonQoL_Text_AnyMoveLearned, MSGBOX_DEFAULT
+	waitfanfare
+	goto DemonQoL_EventScript_ToolsEnd
+DemonQoL_EventScript_AnyMoveKnown::
+	msgbox DemonQoL_Text_AnyMoveKnows, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_AnyMovePicked
+DemonQoL_EventScript_AnyMoveFull::
+	msgbox DemonQoL_Text_AnyMoveForget, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	special MoveDeleterChooseMoveToForget
+	fadescreen FADE_FROM_BLACK
+	goto_if_eq VAR_0x8005, MAX_MON_MOVES, DemonQoL_EventScript_ToolsEnd
+	callnative Demon_ScriptReplaceMove
+	playfanfare MUS_LEVEL_UP
+	msgbox DemonQoL_Text_AnyMoveReplaced, MSGBOX_DEFAULT
+	waitfanfare
+	goto DemonQoL_EventScript_ToolsEnd
+
 DemonQoL_EventScript_ToolsOneMove::
 	msgbox DemonQoL_Text_OneMove, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
@@ -280,10 +325,11 @@ DemonQoL_EventScript_WonderLast::
 DemonQoL_EventScript_ToolsMoves::
 	message DemonQoL_Text_MovesWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptRelearn, DemonQoL_Text_OptForget, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptRelearn, DemonQoL_Text_OptAnyMove, DemonQoL_Text_OptForget, DemonQoL_Text_OptCancel
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsRelearn
-	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsForget
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsAnyMove
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_ToolsForget
 	goto DemonQoL_EventScript_ToolsEnd
 
 @ Relearn moves: every level-up, egg and TM/tutor move the species can learn, as often as you like
@@ -442,6 +488,7 @@ DemonQoL_EventScript_FieldTime::
 DemonQoL_EventScript_ToolsAddMon::
 	message DemonQoL_Text_AddLetter
 	waitmessage
+	setvar VAR_0x8007, 0
 	callnative Demon_ScriptChooseLetter
 	waitstate
 	closemessage
@@ -474,14 +521,15 @@ DemonQoL_EventScript_AddMonMenu::
 	callnative Demon_ScriptBufferAddedMon
 	message DemonQoL_Text_AddMenu
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptLevel, DemonQoL_Text_OptAbility, DemonQoL_Text_OptLearnMove, DemonQoL_Text_OptForget, DemonQoL_Text_OptCustomize, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptDone
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptLevel, DemonQoL_Text_OptAbility, DemonQoL_Text_OptLearnMove, DemonQoL_Text_OptAnyMove, DemonQoL_Text_OptForget, DemonQoL_Text_OptCustomize, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptDone
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_AddLevel
 	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_AbilityPicked
 	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_AddLearn
-	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_ForgetPicked
-	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_CustomizeMenu
-	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsEditStats
+	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_AnyMovePicked
+	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ForgetPicked
+	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_CustomizeMenu
+	goto_if_eq VAR_RESULT, 6, DemonQoL_EventScript_ToolsEditStats
 	setvar VAR_0x800A, 0
 	goto DemonQoL_EventScript_ToolsEnd
 
@@ -543,6 +591,20 @@ DemonQoL_Text_OptAnyAbility:
 DemonQoL_Text_AnyAbility:
 	.string "Pick any ability.\n"
 	.string "Left/Right to page, B to cancel.$"
+DemonQoL_Text_OptAnyMove:
+	.string "Any Move$"
+DemonQoL_Text_AnyMoveLetter:
+	.string "Teach which move?\nPick its first letter.$"
+DemonQoL_Text_AnyMoveWhich:
+	.string "Teach which move?$"
+DemonQoL_Text_AnyMoveLearned:
+	.string "{STR_VAR_1} learned {STR_VAR_2}!$"
+DemonQoL_Text_AnyMoveKnows:
+	.string "{STR_VAR_1} already knows\n{STR_VAR_2}.$"
+DemonQoL_Text_AnyMoveForget:
+	.string "{STR_VAR_1} already knows four moves.\nPick one to forget for {STR_VAR_2}.$"
+DemonQoL_Text_AnyMoveReplaced:
+	.string "{STR_VAR_1} forgot {STR_VAR_3}\nand learned {STR_VAR_2}!$"
 DemonQoL_Text_OptAddMon:
 	.string "Add Mon$"
 DemonQoL_Text_OptLevel:

@@ -671,7 +671,25 @@ EWRAM_DATA static u8 sListRow = 0;
 EWRAM_DATA static u8 sSuggestedNature = 0;
 static u32 Demon_SuggestNature(struct Pokemon *mon);
 EWRAM_DATA static u8 sSuggestReason = 0;
-enum { DEMON_LIST_SPECIES_ABILITY, DEMON_LIST_ANY_ABILITY, DEMON_LIST_NATURE, DEMON_LIST_BALL, DEMON_LIST_FORM, DEMON_LIST_LETTER, DEMON_LIST_SPECIES };
+enum { DEMON_LIST_SPECIES_ABILITY, DEMON_LIST_ANY_ABILITY, DEMON_LIST_NATURE, DEMON_LIST_BALL, DEMON_LIST_FORM, DEMON_LIST_LETTER, DEMON_LIST_SPECIES, DEMON_LIST_MOVE_LETTER, DEMON_LIST_MOVE };
+static bool32 Demon_IsTeachableAnyMove(u16 move);
+
+// Like StringCompare, but a shorter name sorts before a longer one ("Acid" before "Acid Spray")
+static s32 Demon_NameCompare(const u8 *a, const u8 *b)
+{
+    while (*a == *b)
+    {
+        if (*a == EOS)
+            return 0;
+        a++;
+        b++;
+    }
+    if (*a == EOS)
+        return -1;
+    if (*b == EOS)
+        return 1;
+    return *a - *b;
+}
 #define sAbilityListIsFull (sListMode == DEMON_LIST_ANY_ABILITY)
 static bool32 Demon_IsPickableForm(u16 species);
 static bool32 Demon_IsAddableSpecies(u16 species)
@@ -856,7 +874,7 @@ void Demon_ScriptChooseAnyAbility(void)
         if (name[0] == EOS || name[0] == CHAR_HYPHEN)
             continue;
         // insertion sort by name
-        for (j = n; j > 0 && StringCompare(sAbilityItems[j - 1].name, name) > 0; j--)
+        for (j = n; j > 0 && Demon_NameCompare(sAbilityItems[j - 1].name, name) > 0; j--)
             sAbilityItems[j] = sAbilityItems[j - 1];
         sAbilityItems[j].name = name;
         sAbilityItems[j].id = i;
@@ -928,6 +946,37 @@ static void Demon_PickerCursor(s32 id)
         StringAppend(gStringVar4, COMPOUND_STRING(" Pokémon start with this letter."));
         AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
     }
+    else if (sListMode == DEMON_LIST_MOVE_LETTER)
+    {
+        u32 i, n = 0;
+        for (i = 1; i < MOVES_COUNT; i++)
+            if (Demon_IsTeachableAnyMove(i) && gMovesInfo[i].name[0] == CHAR_A + id)
+                n++;
+        ConvertIntToDecimalStringN(gStringVar4, n, STR_CONV_MODE_LEFT_ALIGN, 4);
+        StringAppend(gStringVar4, COMPOUND_STRING(" moves start with this letter."));
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
+    }
+    else if (sListMode == DEMON_LIST_MOVE)
+    {
+        const struct MoveInfo *m = &gMovesInfo[id];
+        buf = StringCopy(buf, m->name);
+        buf = StringCopy(buf, COMPOUND_STRING("  "));
+        buf = StringCopy(buf, gTypesInfo[m->type].name);
+        buf = StringCopy(buf, m->category == DAMAGE_CATEGORY_PHYSICAL ? COMPOUND_STRING(" Phys")
+                            : m->category == DAMAGE_CATEGORY_SPECIAL ? COMPOUND_STRING(" Spec") : COMPOUND_STRING(" Status"));
+        if (m->power > 1)
+        {
+            buf = StringCopy(buf, COMPOUND_STRING(" Pow "));
+            buf = ConvertIntToDecimalStringN(buf, m->power, STR_CONV_MODE_LEFT_ALIGN, 3);
+        }
+        buf = StringCopy(buf, COMPOUND_STRING(" Acc "));
+        if (m->accuracy == 0)
+            buf = StringCopy(buf, COMPOUND_STRING("-"));
+        else
+            buf = ConvertIntToDecimalStringN(buf, m->accuracy, STR_CONV_MODE_LEFT_ALIGN, 3);
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, m->description, 0, 17, TEXT_SKIP_DRAW, NULL);
+    }
     else if (sListMode == DEMON_LIST_FORM || sListMode == DEMON_LIST_SPECIES)
     {
         const struct SpeciesInfo *info = &gSpeciesInfo[id];
@@ -974,9 +1023,13 @@ static bool32 Demon_PickerApply(s32 id)
         SetMonData(mon, MON_DATA_POKEBALL, &ball);
         StringCopy(gStringVar2, ItemId_GetName(id));
     }
-    else if (sListMode == DEMON_LIST_LETTER || sListMode == DEMON_LIST_SPECIES)
+    else if (sListMode == DEMON_LIST_LETTER || sListMode == DEMON_LIST_SPECIES || sListMode == DEMON_LIST_MOVE_LETTER)
     {
         gSpecialVar_0x8006 = id;
+    }
+    else if (sListMode == DEMON_LIST_MOVE)
+    {
+        gSpecialVar_0x8009 = id;
     }
     else
     {
@@ -1199,8 +1252,92 @@ void Demon_ScriptChooseLetter(void)
         sAbilityItems[i].name = &sFormLabels[i * 2];
         sAbilityItems[i].id = i;
     }
-    sListMode = DEMON_LIST_LETTER;
+    sListMode = gSpecialVar_0x8007 ? DEMON_LIST_MOVE_LETTER : DEMON_LIST_LETTER;
+    gSpecialVar_0x8007 = 0;
     Demon_OpenAbilityList(26, 5);
+}
+
+// ---------------------------------------------------------------- Teach any move
+static bool32 Demon_IsTeachableAnyMove(u16 move)
+{
+    return move != MOVE_NONE && move < MOVES_COUNT && move != MOVE_STRUGGLE
+        && gMovesInfo[move].name[0] >= CHAR_A && gMovesInfo[move].name[0] <= CHAR_Z;
+}
+
+// Moves starting with letter VAR_0x8006, alphabetical. VAR_RESULT 1 = picked (VAR_0x8009 = move), 0 = cancel
+void Demon_ScriptChooseAnyMove(void)
+{
+    u32 i, j, n = 0, total = 0;
+    u8 letter = CHAR_A + gSpecialVar_0x8006;
+
+    for (i = 1; i < MOVES_COUNT; i++)
+        if (Demon_IsTeachableAnyMove(i) && gMovesInfo[i].name[0] == letter)
+            total++;
+    if (total == 0)
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * total);
+    if (sAbilityItems == NULL)
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
+    for (i = 1; i < MOVES_COUNT; i++)
+    {
+        const u8 *name = gMovesInfo[i].name;
+        if (!Demon_IsTeachableAnyMove(i) || name[0] != letter)
+            continue;
+        for (j = n; j > 0 && Demon_NameCompare(sAbilityItems[j - 1].name, name) > 0; j--)
+            sAbilityItems[j] = sAbilityItems[j - 1];
+        sAbilityItems[j].name = name;
+        sAbilityItems[j].id = i;
+        n++;
+    }
+    sListMode = DEMON_LIST_MOVE;
+    gSpecialVar_Result = 1;
+    Demon_OpenAbilityList(n, 5);
+}
+
+// Teaches move VAR_0x8009 to party mon VAR_0x8004.
+// VAR_RESULT: 0 learned, 1 already knows it, 2 no free slot (pick one, then Demon_ScriptReplaceMove)
+void Demon_ScriptTryTeachMove(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    u16 move = gSpecialVar_0x8009;
+    u32 i;
+
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, gMovesInfo[move].name);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (GetMonData(mon, MON_DATA_MOVE1 + i) == move)
+        {
+            gSpecialVar_Result = 1;
+            return;
+        }
+    }
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (GetMonData(mon, MON_DATA_MOVE1 + i) == MOVE_NONE)
+        {
+            SetMonMoveSlot(mon, move, i);
+            gSpecialVar_Result = 0;
+            return;
+        }
+    }
+    gSpecialVar_Result = 2;
+}
+
+// Replaces move slot VAR_0x8005 of party mon VAR_0x8004 with VAR_0x8009; STR_VAR_3 = forgotten move
+void Demon_ScriptReplaceMove(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    StringCopy(gStringVar3, gMovesInfo[GetMonData(mon, MON_DATA_MOVE1 + gSpecialVar_0x8005)].name);
+    SetMonMoveSlot(mon, gSpecialVar_0x8009, gSpecialVar_0x8005);
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, gMovesInfo[gSpecialVar_0x8009].name);
 }
 
 // Species starting with letter VAR_0x8006, alphabetical. VAR_RESULT 1 = picked (VAR_0x8006 = species)
@@ -1228,7 +1365,7 @@ void Demon_ScriptChooseAddSpecies(void)
         const u8 *name = gSpeciesInfo[i].speciesName;
         if (!Demon_IsAddableSpecies(i) || name[0] != letter)
             continue;
-        for (j = n; j > 0 && StringCompare(sAbilityItems[j - 1].name, name) > 0; j--)
+        for (j = n; j > 0 && Demon_NameCompare(sAbilityItems[j - 1].name, name) > 0; j--)
             sAbilityItems[j] = sAbilityItems[j - 1];
         sAbilityItems[j].name = name;
         sAbilityItems[j].id = i;
