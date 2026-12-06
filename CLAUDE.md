@@ -38,6 +38,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - `OW_UNION_DISABLE_CHECK` must stay TRUE: our clinics reuse the nurse script without the Pokémon Center's
   `InitUnionRoom`, so the Union Room name buffer is unterminated and the copy overflows `gStringVar1`,
   zeroing `gFonts` (all battle text vanishes). Any `StringCopy` into `gStringVar1`-`3` needs a terminated source.
+- Overworld sprites inside the `#if IS_FRLG` block of `object_event_graphics_info_pointers.h`
+  (POLICEMAN, SWIMMER_F_LAND, ...) don't exist in this Emerald build and crash the game.
+  Run `python3 tools/ashen/check_maps.py` after any map edit.
 - Intro strings partly live in `src/strings.c` (e.g. `gText_ThisIsAPokemon`), not only `data/text/birch_speech.inc`.
 
 ## Helper tools (`tools/ashen/`)
@@ -52,6 +55,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Memory addresses in it
   (gSaveBlock1Ptr 0x030051c4, flags +4720, vars +5020) must be re-checked in `pokeemerald.map`
   after big code changes.
+- `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
   decompressed has IWRAM at +0x19004 and EWRAM at +0x21004 for offline RAM inspection.

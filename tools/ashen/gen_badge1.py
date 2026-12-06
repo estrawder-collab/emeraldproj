@@ -53,8 +53,8 @@ d['object_events'] = [
     obj('LOCALID_DOCKS_TACK', 'OBJ_EVENT_GFX_FISHERMAN', 35, 53, 'MOVEMENT_TYPE_FACE_DOWN', P + 'Tack', trainer=True, sight=2),
     obj('LOCALID_DOCKS_OLD_FISHER', 'OBJ_EVENT_GFX_OLD_MAN', 36, 40, 'MOVEMENT_TYPE_FACE_RIGHT', P + 'OldFisher'),
     obj('LOCALID_DOCKS_BLACK_MARKET', 'OBJ_EVENT_GFX_MAN_5', 6, 48, 'MOVEMENT_TYPE_FACE_DOWN', P + 'BlackMarket'),
-    obj('LOCALID_DOCKS_GUARD_1', 'OBJ_EVENT_GFX_POLICEMAN', 16, 3, 'MOVEMENT_TYPE_FACE_DOWN', P + 'GateGuard'),
-    obj('LOCALID_DOCKS_GUARD_2', 'OBJ_EVENT_GFX_POLICEMAN', 20, 3, 'MOVEMENT_TYPE_FACE_DOWN', P + 'GateGuard'),
+    obj('LOCALID_DOCKS_GUARD_1', 'OBJ_EVENT_GFX_BLACK_BELT', 16, 3, 'MOVEMENT_TYPE_FACE_DOWN', P + 'GateGuard'),
+    obj('LOCALID_DOCKS_GUARD_2', 'OBJ_EVENT_GFX_BLACK_BELT', 20, 3, 'MOVEMENT_TYPE_FACE_DOWN', P + 'GateGuard'),
 ]
 d['warp_events'] = [
     warp(21, 44, 'MAP_SALTGATE_DOCKS_PLAYER_FLAT', 0),
@@ -101,7 +101,7 @@ gym = header('MAP_SALTGATE_DOCKS_GYM', 'SaltgateDocks_Gym', 'LAYOUT_SLATEPORT_CI
 G = 'SaltgateDocks_Gym_EventScript_'
 gym.update({'object_events': [
     obj('LOCALID_GYM_DEX', 'OBJ_EVENT_GFX_SAILOR', 14, 2, 'MOVEMENT_TYPE_FACE_DOWN', G + 'Dex', 'FLAG_HIDE_DEX_IN_GYM'),
-    obj('LOCALID_GYM_MAEVE', 'OBJ_EVENT_GFX_SWIMMER_F_LAND', 9, 10, 'MOVEMENT_TYPE_FACE_LEFT', G + 'Maeve', trainer=True, sight=3),
+    obj('LOCALID_GYM_MAEVE', 'OBJ_EVENT_GFX_PICNICKER', 9, 10, 'MOVEMENT_TYPE_FACE_LEFT', G + 'Maeve', trainer=True, sight=3),
     obj('LOCALID_GYM_OTTO', 'OBJ_EVENT_GFX_SAILOR', 17, 6, 'MOVEMENT_TYPE_FACE_DOWN', G + 'Otto', trainer=True, sight=2)],
     'warp_events': [warp(2, 14, 'MAP_SALTGATE_DOCKS', 3), warp(3, 14, 'MAP_SALTGATE_DOCKS', 3)],
     'coord_events': [], 'bg_events': [sign(5, 1, G + 'Statue', 'BG_EVENT_PLAYER_FACING_ANY')]})

@@ -157,7 +157,7 @@
     },
     {
       "local_id": "LOCALID_DOCKS_GUARD_1",
-      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "x": 16,
       "y": 3,
       "elevation": 3,
@@ -171,7 +171,7 @@
     },
     {
       "local_id": "LOCALID_DOCKS_GUARD_2",
-      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "x": 20,
       "y": 3,
       "elevation": 3,
