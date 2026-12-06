@@ -1,35 +1,31 @@
 gText_Birch_Welcome::
-	.string "Hi! Sorry to keep you waiting!\p"
-	.string "Welcome to the world of POKéMON!\p"
-	.string "My name is BIRCH.\p"
-	.string "But everyone calls me the POKéMON\n"
-	.string "PROFESSOR.\p"
+	.string "Eight years ago, the heart of\n"
+	.string "CINDERHALL stopped.\p"
+	.string "The fire went out.\n"
+	.string "The ash never did.\p"
 	.string "$"
 
 gText_Birch_Pokemon::
-	.string "This is what we call a “POKéMON.”\p"
+	.string "The POKéMON stayed when the\n"
+	.string "people ran.\p"
 	.string "\n"
 	.string "$"
 
 gText_Birch_MainSpeech::
-	.string "This world is widely inhabited by\n"
-	.string "creatures known as POKéMON.\p"
-	.string "We humans live alongside POKéMON,\n"
-	.string "at times as friendly playmates, and\l"
-	.string "at times as cooperative workmates.\p"
-	.string "And sometimes, we band together\n"
-	.string "and battle others like us.\p"
-	.string "But despite our closeness, we don't\n"
-	.string "know everything about POKéMON.\p"
-	.string "In fact, there are many, many\n"
-	.string "secrets surrounding POKéMON.\p"
-	.string "To unravel POKéMON mysteries,\n"
-	.string "I've been undertaking research.\l"
-	.string "That's what I do.\p"
+	.string "They nest in the rail yards,\n"
+	.string "the drowned docks, the dead\l"
+	.string "greenhouses.\p"
+	.string "Some say they're waiting for the\n"
+	.string "city to wake up.\p"
+	.string "Others say they're waiting for it\n"
+	.string "to finish dying.\p"
+	.string "They say the city is healing.\n"
+	.string "They say a lot of things.\p"
 	.string "$"
 
 gText_Birch_AndYouAre::
-	.string "And you are?$"
+	.string "And you, stepping onto the last\n"
+	.string "ferry in... Who are you?$"
 
 gText_Birch_BoyOrGirl::
 	.string "Are you a boy?\n"
@@ -40,22 +36,17 @@ gText_Birch_WhatsYourName::
 	.string "What's your name?$"
 
 gText_Birch_SoItsPlayer::
-	.string "So it's {PLAYER}{KUN}?$"
+	.string "{PLAYER}...\n"
+	.string "Is that right?$"
 
 gText_Birch_YourePlayer::
-	.string "Ah, okay!\p"
-	.string "You're {PLAYER}{KUN} who's moving to my\n"
-	.string "hometown of LITTLEROOT.\l"
-	.string "I get it now!\p"
+	.string "{PLAYER}.\p"
+	.string "I know that family name.\n"
+	.string "It's on the incident report.\p"
 	.string "$"
 
 gText_Birch_AreYouReady::
-	.string "All right, are you ready?\p"
-	.string "Your very own adventure is about\n"
-	.string "to unfold.\p"
-	.string "Take courage, and leap into the\n"
-	.string "world of POKéMON where dreams,\l"
-	.string "adventure, and friendships await!\p"
-	.string "Well, I'll be expecting you later.\n"
-	.string "Come see me in my POKéMON LAB.\p"
+	.string "Then come and see what's left.\p"
+	.string "CINDERHALL eats lucky people.\n"
+	.string "Try not to be one of them.\p"
 	.string "$"

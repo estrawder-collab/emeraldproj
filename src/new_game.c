@@ -203,6 +203,9 @@ void NewGameInitData(void)
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     ClearBag();
     NewGameInitPCItems();
+    // Ashen Requiem: start with the Exp. Share key item, switched on
+    AddBagItem(ITEM_EXP_SHARE, 1);
+    FlagSet(FLAG_EXP_SHARE_ON);
     ClearPokeblocks();
     ClearDecorationInventories();
     InitEasyChatPhrases();

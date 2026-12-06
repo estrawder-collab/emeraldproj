@@ -16877,3 +16877,86 @@ Double Battle: No
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+/* ---------------- Ashen Requiem ----------------
+   Corin steals the starter that the player's starter beats:
+   Litwick > Tinkatink, Tinkatink > Shroodle, Shroodle (Bite) > Litwick */
+
+=== TRAINER_CORIN_PIER_LITWICK ===
+Name: CORIN
+Class: Rival
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Tinkatink
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_CORIN_PIER_SHROODLE ===
+Name: CORIN
+Class: Rival
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Litwick
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_CORIN_PIER_TINKATINK ===
+Name: CORIN
+Class: Rival
+Pic: Brendan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Shroodle
+Level: 5
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+/* Gym 1, Saltgate Docks. Field: rain (gym map weather; Wingull also sets it). Cap 14. */
+=== TRAINER_DEX_HARROW_1 ===
+Name: DEX
+Class: Leader
+Pic: Sailor
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Wingull @ Damp Rock
+Level: 12
+Nature: Timid
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Rain Dance
+- Water Gun
+- Supersonic
+- Quick Attack
+
+Chewtle @ Oran Berry
+Level: 13
+Ability: Strong Jaw
+Nature: Adamant
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Bite
+- Water Gun
+- Protect
+- Headbutt
+
+Floatzel @ Mystic Water
+Level: 14
+Ability: Swift Swim
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 6 HP / 252 Atk / 252 Spe
+- Aqua Jet
+- Water Gun
+- Bite
+- Quick Attack
