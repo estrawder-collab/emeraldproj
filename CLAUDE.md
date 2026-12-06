@@ -35,6 +35,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.
 - Starter choice without the Zigzagoon battle: `special ChooseStarterNoBattle`.
 - Saves made before a map layout changes put the player in the wrong place; test from new games or savestates.
+- `OW_UNION_DISABLE_CHECK` must stay TRUE: our clinics reuse the nurse script without the Pokémon Center's
+  `InitUnionRoom`, so the Union Room name buffer is unterminated and the copy overflows `gStringVar1`,
+  zeroing `gFonts` (all battle text vanishes). Any `StringCopy` into `gStringVar1`-`3` needs a terminated source.
 - Intro strings partly live in `src/strings.c` (e.g. `gText_ThisIsAPokemon`), not only `data/text/birch_speech.inc`.
 
 ## Helper tools (`tools/ashen/`)
@@ -49,4 +52,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Memory addresses in it
   (gSaveBlock1Ptr 0x030051c4, flags +4720, vars +5020) must be re-checked in `pokeemerald.map`
   after big code changes.
+- `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
+  when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
+  decompressed has IWRAM at +0x19004 and EWRAM at +0x21004 for offline RAM inspection.
 - Text boxes need one A press after printing finishes; menus open a few frames late, so wait before d-pad input.
