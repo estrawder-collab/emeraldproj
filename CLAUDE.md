@@ -1,0 +1,52 @@
+# Ashen Requiem (ROM hack) — working notes
+
+Original Reborn-inspired story on pokeemerald-expansion 1.17.3. Author credit: Demon_Quingar91.
+All work is on the `ashen-requiem` branch. Story bible (premise, cast, 10 gyms, chapter outline):
+https://claude.ai/code/artifact/02960dca-3487-4c52-a5b5-2ad9002744f4
+
+Never open PRs or issues upstream (rh-hideout): their CONTRIBUTING.md bans LLM-written contributions.
+Commit author: `Demon_Quingar91 <estrawder-collab@users.noreply.github.com>`.
+
+## Build
+`make -j$(nproc)` → `pokeemerald.gba`. Needs arm-none-eabi toolchain (Linux/WSL: `gcc-arm-none-eabi
+binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 MB because
+`OW_GFX_COMPRESS` is FALSE for overworld wild encounters; watch the size.
+
+## Status
+- Done: config pass, opening (ferry → pier → starter → Corin), badge 1 chapter in Saltgate Docks
+  (smugglers, Dex Harrow's rain gym, Tide Badge, DexNav, TM Water Pulse, north gate), clinic/mart,
+  landlady whiteout scene, player family name, overworld wild encounters.
+- Next: Rustline district + badge 2 (Nadia Kurz, Steel, opponent Tailwind, cap 20). Story bible has the beats.
+- Open question: Corin's lv5 Litwick vs a Shroodle starter is lopsided (Ghost immune to Normal).
+
+## Conventions
+- Maps live in group `gMapGroup_AshenRequiem`. Map script includes go next to
+  `AbandonedShip_Deck/scripts.inc` in `data/event_scripts.s` — NOT inside the `.if IS_FRLG` block.
+- Story progress: `VAR_ASHEN_STORY` (0 ferry, 1 pier, 2 after Corin, 3 got Pokedex, 4 badge 1).
+  `VAR_SALTGATE_STATE` 1 = north gate open. New flags reuse `FLAG_UNUSED_0x0xx` slots in
+  `include/constants/flags.h`; free ones start at 0x02F.
+- Trainers: free trainer slots are used up (855–863 are ours). New trainers RECYCLE unused vanilla
+  Hoenn trainers in `src/data/trainers.party`: rename the constant in `include/constants/opponents.h`
+  and log it in `docs/ashen_requiem/trainer_slots.md` (create it). Don't reuse gym-leader rematch slots.
+- `trainers.party` goes through the C preprocessor: comments must be `/* */`, never `#`.
+- Badges 9–10 are story flags (`FLAG_BADGE09_GET`, `FLAG_BADGE10_GET`); the badge case still shows 8.
+- Level caps: `src/caps.c` `sLevelCapFlagMap` (14/20/26/32/38/44/50/56/62/68, league 75).
+- Family name: `gSaveBlock2Ptr->playerSurname`; scripts `special BufferPlayerSurname` → `{STR_VAR_1}`.
+- Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.
+- Starter choice without the Zigzagoon battle: `special ChooseStarterNoBattle`.
+- Saves made before a map layout changes put the player in the wrong place; test from new games or savestates.
+- Intro strings partly live in `src/strings.c` (e.g. `gText_ThisIsAPokemon`), not only `data/text/birch_speech.inc`.
+
+## Helper tools (`tools/ashen/`)
+- `render_map.py REPO LAYOUT_ID out.png [scale]` — render a layout to PNG (works for Emerald and FRLG tilesets).
+- `route.py MAP sx sy tx ty [x,y blocked...]` — BFS over collision, prints BizHawk `press` commands
+  (turning in place can lose a tile: check position with `state` and correct).
+- `gen_opening_maps.py`, `gen_badge1.py` — the generators that built the current maps (already applied;
+  kept for reference, re-running them overwrites hand edits).
+- `ashen_test.lua` — BizHawk harness. Put it beside the ROM, load via Tools → Lua Console. Write
+  `cmd.txt` (`id N` first line; then `tap A 3`, `press Up 20`, `wait 60`, `shot name`, `state`,
+  `save name`, `load name`, `fast on`). Write to a temp file then rename, or a half-written file runs.
+  Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Memory addresses in it
+  (gSaveBlock1Ptr 0x030051c4, flags +4720, vars +5020) must be re-checked in `pokeemerald.map`
+  after big code changes.
+- Text boxes need one A press after printing finishes; menus open a few frames late, so wait before d-pad input.
