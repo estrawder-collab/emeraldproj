@@ -802,6 +802,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
 #if P_FAMILY_SKWOVET
     [SPECIES_SKWOVET] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // Ashen Requiem
         .baseHP        = 70,
         .baseAttack    = 55,
         .baseDefense   = 55,
@@ -1486,6 +1487,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
 #if P_FAMILY_NICKIT
     [SPECIES_NICKIT] =
     {
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // Ashen Requiem
         .baseHP        = 40,
         .baseAttack    = 28,
         .baseDefense   = 28,

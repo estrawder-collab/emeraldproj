@@ -12439,6 +12439,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
 #if P_FAMILY_LARVESTA
     [SPECIES_LARVESTA] =
     {
+        .overworldEncounterBehavior = OWE_DESPAWN_ON_NOTICE, // Ashen Requiem
         .baseHP        = 55,
         .baseAttack    = 85,
         .baseDefense   = 55,

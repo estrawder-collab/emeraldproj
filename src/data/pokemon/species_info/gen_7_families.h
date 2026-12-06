@@ -3381,6 +3381,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
 #if P_FAMILY_SALANDIT
     [SPECIES_SALANDIT] =
     {
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // Ashen Requiem
         .baseHP        = 48,
         .baseAttack    = 44,
         .baseDefense   = 40,

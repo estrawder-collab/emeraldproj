@@ -928,6 +928,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
 #if P_FAMILY_POOCHYENA
     [SPECIES_POOCHYENA] =
     {
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // Ashen Requiem
         .baseHP        = 35,
         .baseAttack    = 55,
         .baseDefense   = 35,
@@ -2513,6 +2514,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
 #if P_FAMILY_WINGULL
     [SPECIES_WINGULL] =
     {
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // Ashen Requiem
         .baseHP        = 40,
         .baseAttack    = 30,
         .baseDefense   = 30,
