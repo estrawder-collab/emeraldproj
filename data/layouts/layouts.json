@@ -9323,6 +9323,39 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ASHEN_FERRY_DECK",
+      "name": "AshenFerryDeck_Layout",
+      "width": 23,
+      "height": 21,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/AshenFerryDeck/border.bin",
+      "blockdata_filepath": "data/layouts/AshenFerryDeck/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SALTGATE_DOCKS",
+      "name": "SaltgateDocks_Layout",
+      "width": 22,
+      "height": 29,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Slateport",
+      "border_filepath": "data/layouts/SaltgateDocks/border.bin",
+      "blockdata_filepath": "data/layouts/SaltgateDocks/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SALTGATE_DOCKS_PLAYER_FLAT",
+      "name": "SaltgateDocks_PlayerFlat_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/SaltgateDocks_PlayerFlat/border.bin",
+      "blockdata_filepath": "data/layouts/SaltgateDocks_PlayerFlat/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

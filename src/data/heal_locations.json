@@ -349,6 +349,16 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SALTGATE_DOCKS",
+      "map": "MAP_SALTGATE_DOCKS",
+      "x": 3,
+      "y": 14,
+      "respawn_map": "MAP_SALTGATE_DOCKS_PLAYER_FLAT",
+      "respawn_npc": "LOCALID_FLAT_LANDLADY",
+      "respawn_x": 4,
+      "respawn_y": 6
     }
   ]
 }

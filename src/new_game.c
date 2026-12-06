@@ -138,7 +138,7 @@ static void WarpToTruck(void)
     if (IS_FRLG)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
     else
-        SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+        SetWarpDestination(MAP_GROUP(MAP_ASHEN_FERRY_DECK), MAP_NUM(MAP_ASHEN_FERRY_DECK), WARP_ID_NONE, 10, 11); // Ashen Requiem: start on the last ferry
     WarpIntoMap();
 }
 
@@ -206,6 +206,7 @@ void NewGameInitData(void)
     // Ashen Requiem: start with the Exp. Share key item, switched on
     AddBagItem(ITEM_EXP_SHARE, 1);
     FlagSet(FLAG_EXP_SHARE_ON);
+    FlagSet(FLAG_HIDE_DOCKS_CORIN);
     ClearPokeblocks();
     ClearDecorationInventories();
     InitEasyChatPhrases();

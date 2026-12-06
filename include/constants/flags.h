@@ -60,7 +60,7 @@
 #define FLAG_FOLLOWERS_OFF  0x26 // Ashen Requiem: B_FLAG_FOLLOWERS_DISABLED, for cutscenes
 #define FLAG_DEMON_MODE     0x27 // Ashen Requiem: reserved for the Demon cheat code
 #define FLAG_STAT_EDITOR    0x28 // Ashen Requiem: reserved, unlocks the IV/EV stat editor
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
+#define FLAG_HIDE_DOCKS_CORIN 0x29 // Ashen Requiem: hides Corin on Saltgate Docks
 #define FLAG_UNUSED_0x02A    0x2A // Unused Flag
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag
