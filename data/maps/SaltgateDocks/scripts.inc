@@ -78,6 +78,7 @@ SaltgateDocks_EventScript_CorinLeaves::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	msgbox SaltgateDocks_Text_IlseLetHimGo, MSGBOX_DEFAULT
+	special BufferPlayerSurname
 	msgbox SaltgateDocks_Text_IlseWhatAreYouDoing, MSGBOX_DEFAULT
 	msgbox SaltgateDocks_Text_IlseFlat, MSGBOX_DEFAULT
 	special HealPlayerParty
@@ -180,8 +181,9 @@ SaltgateDocks_Text_IlseWhatAreYouDoing:
 	.string "Now. What's someone like you doing\n"
 	.string "in a place like this?\p"
 	.string "...\p"
-	.string "{PLAYER}? Your parent worked at\n"
-	.string "the CORE.\p"
+	.string "{PLAYER} {STR_VAR_1}?\p"
+	.string "...Your parent worked at the\n"
+	.string "CORE.\p"
 	.string "...Huh. Didn't think I'd see that\n"
 	.string "name again.$"
 

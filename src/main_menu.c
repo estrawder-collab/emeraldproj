@@ -172,6 +172,7 @@
 // Static RAM declarations
 
 static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
+static EWRAM_DATA bool8 sNamingSurname = FALSE; // Ashen Requiem: TRUE once the first name is confirmed
 static EWRAM_DATA u16 sCurrItemAndOptionMenuCheck = 0;
 
 static u8 sBirchSpeechMainTaskId;
@@ -192,6 +193,9 @@ static void Task_HandleMainMenuInput(u8);
 static void Task_HandleMainMenuAPressed(u8);
 static void Task_HandleMainMenuBPressed(u8);
 static void Task_NewGameBirchSpeech_Init(u8);
+static void Task_NewGameBirchSpeech_AskFamilyName(u8);
+static void Task_NewGameBirchSpeech_WaitPressBeforeFamilyName(u8);
+static void Task_NewGameBirchSpeech_StartSurnameNamingScreen(u8);
 static void Task_DisplayMainMenuInvalidActionError(u8);
 static void AddBirchSpeechObjects(u8);
 static void Task_NewGameBirchSpeech_WaitToShowBirch(u8);
@@ -1296,6 +1300,7 @@ static void HighlightSelectedMainMenuItem(enum PartyMenuType menuType, u8 select
 
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
+    sNamingSurname = FALSE;
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     InitBgFromTemplate(&sBirchBgTemplate);
@@ -1643,7 +1648,15 @@ static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
 static void Task_NewGameBirchSpeech_SoItsPlayerName(u8 taskId)
 {
     NewGameBirchSpeech_ClearWindow(0);
-    StringExpandPlaceholders(gStringVar4, gText_Birch_SoItsPlayer);
+    if (sNamingSurname)
+    {
+        StringCopy(gStringVar1, gSaveBlock2Ptr->playerSurname);
+        StringExpandPlaceholders(gStringVar4, gText_Birch_SoItsFullName);
+    }
+    else
+    {
+        StringExpandPlaceholders(gStringVar4, gText_Birch_SoItsPlayer);
+    }
     AddTextPrinterForMessage(TRUE);
     gTasks[taskId].func = Task_NewGameBirchSpeech_CreateNameYesNo;
 }
@@ -1663,6 +1676,12 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     {
     case 0:
         PlaySE(SE_SELECT);
+        if (!sNamingSurname)
+        {
+            // Ashen Requiem: first name confirmed, now ask for the family name
+            gTasks[taskId].func = Task_NewGameBirchSpeech_AskFamilyName;
+            break;
+        }
         gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
         NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
@@ -1671,7 +1690,41 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     case MENU_B_PRESSED:
     case 1:
         PlaySE(SE_SELECT);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;
+        if (sNamingSurname)
+            gTasks[taskId].func = Task_NewGameBirchSpeech_AskFamilyName;
+        else
+            gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;
+    }
+}
+
+static void Task_NewGameBirchSpeech_AskFamilyName(u8 taskId)
+{
+    NewGameBirchSpeech_ClearWindow(0);
+    StringExpandPlaceholders(gStringVar4, gText_Birch_FamilyName);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WaitPressBeforeFamilyName;
+}
+
+static void Task_NewGameBirchSpeech_WaitPressBeforeFamilyName(u8 taskId)
+{
+    if (!RunTextPrintersAndIsPrinter0Active() && (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON)))
+    {
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_NewGameBirchSpeech_StartSurnameNamingScreen;
+    }
+}
+
+static void Task_NewGameBirchSpeech_StartSurnameNamingScreen(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        FreeAllWindowBuffers();
+        FreeAndDestroyMonPicSprite(gTasks[taskId].tLotadSpriteId);
+        if (!sNamingSurname || gSaveBlock2Ptr->playerSurname[0] == EOS)
+            StringCopy(gSaveBlock2Ptr->playerSurname, COMPOUND_STRING("ASHBY")); // kept if left blank
+        sNamingSurname = TRUE;
+        DestroyTask(taskId);
+        DoNamingScreen(NAMING_SCREEN_SURNAME, gSaveBlock2Ptr->playerSurname, gSaveBlock2Ptr->playerGender, 0, 0, CB2_NewGameBirchSpeech_ReturnFromNamingScreen);
     }
 }
 
@@ -1709,6 +1762,7 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 2);
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 1);
         NewGameBirchSpeech_ClearWindow(0);
+        StringCopy(gStringVar1, gSaveBlock2Ptr->playerSurname);
         StringExpandPlaceholders(gStringVar4, gText_Birch_YourePlayer);
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForSpriteFadeInAndTextPrinter;

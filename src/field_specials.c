@@ -5766,3 +5766,9 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
+
+// Ashen Requiem: puts the player's family name in STR_VAR_1 for dialogue
+void BufferPlayerSurname(void)
+{
+    StringCopy(gStringVar1, gSaveBlock2Ptr->playerSurname);
+}

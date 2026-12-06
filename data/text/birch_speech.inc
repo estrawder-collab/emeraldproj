@@ -32,13 +32,19 @@ gText_Birch_BoyOrGirl::
 
 gText_Birch_WhatsYourName::
 	.string "All right.\n"
-	.string "What's your name?$"
+	.string "What's your first name?$"
+
+gText_Birch_FamilyName::
+	.string "And your family name?$"
+
+gText_Birch_SoItsFullName::
+	.string "{PLAYER} {STR_VAR_1}, right?$"
 
 gText_Birch_SoItsPlayer::
 	.string "{PLAYER}... is that right?$"
 
 gText_Birch_YourePlayer::
-	.string "{PLAYER}.\p"
+	.string "{STR_VAR_1}.\p"
 	.string "I know that family name.\n"
 	.string "It's on the incident report.\p"
 	.string "$"
