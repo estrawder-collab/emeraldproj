@@ -24,8 +24,7 @@ gText_Birch_MainSpeech::
 	.string "$"
 
 gText_Birch_AndYouAre::
-	.string "And you, stepping onto the last\n"
-	.string "ferry in... Who are you?$"
+	.string "And you... who are you?$"
 
 gText_Birch_BoyOrGirl::
 	.string "Are you a boy?\n"
@@ -36,8 +35,7 @@ gText_Birch_WhatsYourName::
 	.string "What's your name?$"
 
 gText_Birch_SoItsPlayer::
-	.string "{PLAYER}...\n"
-	.string "Is that right?$"
+	.string "{PLAYER}... is that right?$"
 
 gText_Birch_YourePlayer::
 	.string "{PLAYER}.\p"

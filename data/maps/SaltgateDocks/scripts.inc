@@ -10,9 +10,17 @@ SaltgateDocks_OnFrame:
 
 SaltgateDocks_EventScript_PierScene::
 	lockall
+	playse SE_M_SURF
+	delay 60
+	msgbox SaltgateDocks_Text_Waking, MSGBOX_DEFAULT
+	closemessage
+	delay 30
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
-	delay 40
+	delay 20
+	applymovement LOCALID_DOCKS_ILSE, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 20
 	msgbox SaltgateDocks_Text_IlseStillBreathing, MSGBOX_DEFAULT
 	msgbox SaltgateDocks_Text_IlseName, MSGBOX_DEFAULT
 	msgbox SaltgateDocks_Text_IlsePickOne, MSGBOX_DEFAULT
@@ -114,6 +122,12 @@ SaltgateDocks_Movement_CorinLeave:
 	walk_fast_left
 	walk_fast_left
 	step_end
+
+SaltgateDocks_Text_Waking:
+	.string "...\p"
+	.string "Cold. Salt. Ash in your mouth.\p"
+	.string "Someone dragged you up onto\n"
+	.string "the stone.$"
 
 SaltgateDocks_Text_IlseStillBreathing:
 	.string "???: Still breathing? Good.\p"

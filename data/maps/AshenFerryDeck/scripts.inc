@@ -15,8 +15,9 @@ AshenFerryDeck_EventScript_Intro::
 	delay 30
 	msgbox AshenFerryDeck_Text_LastRun, MSGBOX_DEFAULT
 	msgbox AshenFerryDeck_Text_GotFamily, MSGBOX_DEFAULT
-	dynmultichoice 0, 0, TRUE, 2, 0, DYN_MULTICHOICE_CB_NONE, AshenFerryDeck_Text_ChoiceHad, AshenFerryDeck_Text_ChoiceNotAnymore
-	msgbox AshenFerryDeck_Text_MostFolks, MSGBOX_DEFAULT
+	dynmultichoice 0, 0, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, AshenFerryDeck_Text_ChoiceHad, AshenFerryDeck_Text_ChoiceNotAnymore, AshenFerryDeck_Text_ChoiceSilence
+	call_if_eq VAR_RESULT, 2, AshenFerryDeck_EventScript_QuietType
+	call_if_ne VAR_RESULT, 2, AshenFerryDeck_EventScript_MostFolks
 	closemessage
 	delay 20
 	call AshenFerryDeck_EventScript_Explosion
@@ -31,16 +32,31 @@ AshenFerryDeck_EventScript_Intro::
 	msgbox AshenFerryDeck_Text_GruntLetItBurn, MSGBOX_DEFAULT
 	closemessage
 	call AshenFerryDeck_EventScript_Explosion
+	msgbox AshenFerryDeck_Text_FerrymanHoldOn, MSGBOX_DEFAULT
+	closemessage
 	call AshenFerryDeck_EventScript_Explosion
 	setvar VAR_ASHEN_STORY, 1
-	fadescreen FADE_TO_WHITE
-	playse SE_M_EXPLOSION
+	@ The deck goes under: slow fade, the music drowns, then the splash.
+	fadeoutbgm 2
+	fadescreenspeed FADE_TO_BLACK, 4
+	playse SE_M_DIVE
+	waitse
+	delay 30
+	playse SE_M_SURF
 	waitse
 	delay 60
 	warpsilent MAP_SALTGATE_DOCKS, 10, 21
 	waitstate
 	releaseall
 	end
+
+AshenFerryDeck_EventScript_MostFolks::
+	msgbox AshenFerryDeck_Text_MostFolks, MSGBOX_DEFAULT
+	return
+
+AshenFerryDeck_EventScript_QuietType::
+	msgbox AshenFerryDeck_Text_QuietType, MSGBOX_DEFAULT
+	return
 
 AshenFerryDeck_EventScript_Explosion::
 	playse SE_M_EXPLOSION
@@ -76,6 +92,17 @@ AshenFerryDeck_Text_ChoiceHad:
 
 AshenFerryDeck_Text_ChoiceNotAnymore:
 	.string "Not anymore.$"
+
+AshenFerryDeck_Text_ChoiceSilence:
+	.string "...$"
+
+AshenFerryDeck_Text_FerrymanHoldOn:
+	.string "FERRYMAN: She's going under!\n"
+	.string "Kid, hold on to some--$"
+
+AshenFerryDeck_Text_QuietType:
+	.string "FERRYMAN: Quiet type, huh.\n"
+	.string "City's full of 'em these days.$"
 
 AshenFerryDeck_Text_MostFolks:
 	.string "FERRYMAN: ...Yeah.\n"
