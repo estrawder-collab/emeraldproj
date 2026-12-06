@@ -124,8 +124,9 @@ SaltgateDocks_Movement_CorinLeave:
 	walk_fast_left
 	step_end
 
+@ Action/narration lines are shown in blue to set them apart from dialogue.
 SaltgateDocks_Text_Waking:
-	.string "...\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}...\p"
 	.string "Cold. Salt. Ash in your mouth.\p"
 	.string "Someone dragged you up onto\n"
 	.string "the stone.$"
