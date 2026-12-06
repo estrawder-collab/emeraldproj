@@ -5767,8 +5767,28 @@ bool8 CheckAddCoins(void)
         return TRUE;
 }
 
-// Ashen Requiem: puts the player's family name in STR_VAR_1 for dialogue
+// Ashen Requiem: puts the player's family name in STR_VAR_1 for dialogue.
+// Saves made before the family name existed hold junk here, so validate it and
+// fall back to the default (and store that) if it isn't a clean, terminated name.
+static bool32 IsValidPlayerSurname(const u8 *name)
+{
+    u32 i;
+
+    if (name[0] == EOS || name[0] == CHAR_SPACE)
+        return FALSE;
+    for (i = 0; i <= PLAYER_NAME_LENGTH; i++)
+    {
+        if (name[i] == EOS)
+            return TRUE;
+        if (name[i] >= CHAR_DYNAMIC) // control codes and placeholders
+            return FALSE;
+    }
+    return FALSE; // no terminator
+}
+
 void BufferPlayerSurname(void)
 {
+    if (!IsValidPlayerSurname(gSaveBlock2Ptr->playerSurname))
+        StringCopy(gSaveBlock2Ptr->playerSurname, COMPOUND_STRING("ASHBY"));
     StringCopy(gStringVar1, gSaveBlock2Ptr->playerSurname);
 }
