@@ -9,15 +9,17 @@ u32 GetCurrentLevelCap(void)
 {
     static const u32 sLevelCapFlagMap[][2] =
     {
-        {FLAG_BADGE01_GET, 15},
-        {FLAG_BADGE02_GET, 19},
-        {FLAG_BADGE03_GET, 24},
-        {FLAG_BADGE04_GET, 29},
-        {FLAG_BADGE05_GET, 31},
-        {FLAG_BADGE06_GET, 33},
-        {FLAG_BADGE07_GET, 42},
-        {FLAG_BADGE08_GET, 46},
-        {FLAG_IS_CHAMPION, 58},
+        {FLAG_BADGE01_GET, 14}, // Dex Harrow
+        {FLAG_BADGE02_GET, 20}, // Nadia Kurz
+        {FLAG_BADGE03_GET, 26}, // Fern Okonkwo
+        {FLAG_BADGE04_GET, 32}, // Bram Holloway
+        {FLAG_BADGE05_GET, 38}, // Vesper Lane
+        {FLAG_BADGE06_GET, 44}, // Juno and Tal
+        {FLAG_BADGE07_GET, 50}, // Father Osric
+        {FLAG_BADGE08_GET, 56}, // Skye Arden
+        {FLAG_BADGE09_GET, 62}, // Mara Thane
+        {FLAG_BADGE10_GET, 68}, // Ilse Marrow
+        {FLAG_IS_CHAMPION, 75}, // League
     };
 
     u32 i;

@@ -51,15 +51,15 @@
 
 #else
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
+#define FLAG_BADGE09_GET    0x20 // Ashen Requiem: badge 9 (Mara Thane); outside NUM_BADGES
+#define FLAG_BADGE10_GET    0x21 // Ashen Requiem: badge 10 (Ilse Marrow); outside NUM_BADGES
+#define FLAG_EXP_SHARE_ON   0x22 // Ashen Requiem: Exp. Share toggle (I_EXP_SHARE_FLAG)
+#define FLAG_DEXNAV_SEARCHING 0x23 // Ashen Requiem: DN_FLAG_SEARCHING
+#define FLAG_DEXNAV_GET     0x24 // Ashen Requiem: DN_FLAG_DEXNAV_GET, set after badge 1
+#define FLAG_DEXNAV_DETECTOR 0x25 // Ashen Requiem: DN_FLAG_DETECTOR_MODE
+#define FLAG_FOLLOWERS_OFF  0x26 // Ashen Requiem: B_FLAG_FOLLOWERS_DISABLED, for cutscenes
+#define FLAG_DEMON_MODE     0x27 // Ashen Requiem: reserved for the Demon cheat code
+#define FLAG_STAT_EDITOR    0x28 // Ashen Requiem: reserved, unlocks the IV/EV stat editor
 #define FLAG_UNUSED_0x029    0x29 // Unused Flag
 #define FLAG_UNUSED_0x02A    0x2A // Unused Flag
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag
