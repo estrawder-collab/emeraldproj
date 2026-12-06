@@ -65,8 +65,16 @@ static bool32 IsLastHealLocation(u32 healLocation)
         && warpData->y == loc->y;
 }
 
+// Ashen Requiem: whiting out to the Saltgate flat uses the landlady's scene, not the nurse's
+bool32 IsLastHealLocationSaltgateFlat(void)
+{
+    return IsLastHealLocation(HEAL_LOCATION_SALTGATE_DOCKS);
+}
+
 bool32 IsLastHealLocationPlayerHouse()
 {
+    if (IsLastHealLocationSaltgateFlat())
+        return TRUE;
     if (IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE)
         || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F)
         || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE)

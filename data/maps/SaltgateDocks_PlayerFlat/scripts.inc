@@ -45,6 +45,23 @@ SaltgateDocks_PlayerFlat_EventScript_Morning::
 	release
 	end
 
+@ Whiteout respawn scene (started from field_screen_effect.c, VAR_LAST_TALKED = landlady).
+EventScript_AfterWhiteOutLandladyHeal::
+	lockall
+	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox SaltgateDocks_PlayerFlat_Text_WhiteOut, MSGBOX_DEFAULT
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox SaltgateDocks_PlayerFlat_Text_Rested, MSGBOX_DEFAULT
+	fadedefaultbgm
+	releaseall
+	end
+
+SaltgateDocks_PlayerFlat_Text_WhiteOut:
+	.string "LANDLADY: Dragged yourself home\n"
+	.string "half-dead again, did you?\p"
+	.string "Sit down before you fall down.$"
+
 SaltgateDocks_PlayerFlat_Text_Room:
 	.string "LANDLADY: ILSE sent you? Then the\n"
 	.string "room's yours. Rent's whatever you\l"
