@@ -16960,3 +16960,90 @@ EVs: 6 HP / 252 Atk / 252 Spe
 - Water Gun
 - Bite
 - Quick Attack
+
+/* Saltgate Docks smugglers (badge 1 gate). Cap 14, route trainers <= 12. */
+=== TRAINER_SMUGGLER_BOONE ===
+Name: BOONE
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+Poochyena
+Level: 8
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Nickit
+Level: 9
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+=== TRAINER_SMUGGLER_RIKA ===
+Name: RIKA
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+Purrloin
+Level: 9
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Trubbish
+Level: 9
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+=== TRAINER_SMUGGLER_TACK ===
+Name: TACK
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+Magikarp
+Level: 8
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Tentacool
+Level: 10
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+/* Dex Harrow's gym trainers */
+=== TRAINER_DOCKHAND_MAEVE ===
+Name: MAEVE
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+Wooper
+Level: 10
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Wingull
+Level: 11
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+=== TRAINER_DOCKHAND_OTTO ===
+Name: OTTO
+Class: Sailor
+Pic: Sailor
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Buizel
+Level: 11
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Clauncher
+Level: 11
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe

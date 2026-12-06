@@ -9338,8 +9338,8 @@
     {
       "id": "LAYOUT_SALTGATE_DOCKS",
       "name": "SaltgateDocks_Layout",
-      "width": 22,
-      "height": 29,
+      "width": 40,
+      "height": 60,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Slateport",
       "border_filepath": "data/layouts/SaltgateDocks/border.bin",

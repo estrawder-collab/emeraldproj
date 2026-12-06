@@ -90,7 +90,19 @@ SaltgateDocks_EventScript_CorinLeaves::
 SaltgateDocks_EventScript_Ilse::
 	lock
 	faceplayer
+	goto_if_set FLAG_BADGE01_GET, SaltgateDocks_EventScript_IlseAfterBadge
+	goto_if_ge VAR_ASHEN_STORY, 3, SaltgateDocks_EventScript_IlseDexHint
 	msgbox SaltgateDocks_Text_IlseFlat, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_IlseDexHint::
+	msgbox SaltgateDocks_Text_IlseDexHint, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_IlseAfterBadge::
+	msgbox SaltgateDocks_Text_IlseAfterBadge, MSGBOX_DEFAULT
 	release
 	end
 
@@ -98,13 +110,152 @@ SaltgateDocks_EventScript_Dockworker::
 	msgbox SaltgateDocks_Text_Dockworker, MSGBOX_NPC
 	end
 
-SaltgateDocks_EventScript_Smuggler::
-	msgbox SaltgateDocks_Text_Smuggler, MSGBOX_NPC
+SaltgateDocks_EventScript_WaterSeller::
+	msgbox SaltgateDocks_Text_WaterSeller, MSGBOX_NPC
 	end
 
-SaltgateDocks_EventScript_WarehouseDoor::
-	msgbox SaltgateDocks_Text_WarehouseDoor, MSGBOX_SIGN
+@ ---------------- Dex Harrow at the gym door ----------------
+SaltgateDocks_EventScript_DexOutside::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_POKEDEX_GET, SaltgateDocks_EventScript_DexNotYet
+	call SaltgateDocks_EventScript_CountSmugglers
+	goto_if_lt VAR_RESULT, 3, SaltgateDocks_EventScript_DexClearPiers
+	msgbox SaltgateDocks_Text_DexPiersClear, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_DOCKS_DEX, SaltgateDocks_Movement_DexEntersGym
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_DOCKS_DEX
+	setflag FLAG_HIDE_DEX_OUTSIDE
+	clearflag FLAG_HIDE_DEX_IN_GYM
+	release
 	end
+
+SaltgateDocks_EventScript_DexNotYet::
+	msgbox SaltgateDocks_Text_DexNotYet, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_DexClearPiers::
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox SaltgateDocks_Text_DexClearPiers, MSGBOX_DEFAULT
+	release
+	end
+
+@ Returns how many of the three smugglers are beaten in VAR_RESULT.
+SaltgateDocks_EventScript_CountSmugglers::
+	setvar VAR_RESULT, 0
+	call_if_defeated TRAINER_SMUGGLER_BOONE, SaltgateDocks_EventScript_AddOne
+	call_if_defeated TRAINER_SMUGGLER_RIKA, SaltgateDocks_EventScript_AddOne
+	call_if_defeated TRAINER_SMUGGLER_TACK, SaltgateDocks_EventScript_AddOne
+	return
+
+SaltgateDocks_EventScript_AddOne::
+	addvar VAR_RESULT, 1
+	return
+
+@ ---------------- smugglers ----------------
+SaltgateDocks_EventScript_Boone::
+	trainerbattle_single TRAINER_SMUGGLER_BOONE, SaltgateDocks_Text_BooneIntro, SaltgateDocks_Text_BooneDefeat
+	msgbox SaltgateDocks_Text_BoonePost, MSGBOX_AUTOCLOSE
+	end
+
+SaltgateDocks_EventScript_Rika::
+	trainerbattle_single TRAINER_SMUGGLER_RIKA, SaltgateDocks_Text_RikaIntro, SaltgateDocks_Text_RikaDefeat
+	msgbox SaltgateDocks_Text_RikaPost, MSGBOX_AUTOCLOSE
+	end
+
+SaltgateDocks_EventScript_Tack::
+	trainerbattle_single TRAINER_SMUGGLER_TACK, SaltgateDocks_Text_TackIntro, SaltgateDocks_Text_TackDefeat
+	msgbox SaltgateDocks_Text_TackPost, MSGBOX_AUTOCLOSE
+	end
+
+@ ---------------- market and pier NPCs ----------------
+SaltgateDocks_EventScript_OldFisher::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_OLD_ROD_SALTGATE, SaltgateDocks_EventScript_OldFisherAfter
+	msgbox SaltgateDocks_Text_OldFisherGive, MSGBOX_DEFAULT
+	giveitem ITEM_OLD_ROD
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_OLD_ROD_SALTGATE
+	msgbox SaltgateDocks_Text_OldFisherAfter, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_OldFisherAfter::
+	msgbox SaltgateDocks_Text_OldFisherAfter, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BlackMarket::
+	lock
+	faceplayer
+	msgbox SaltgateDocks_Text_BlackMarketHello, MSGBOX_DEFAULT
+	pokemart SaltgateDocks_BlackMarketItems
+	msgbox SaltgateDocks_Text_BlackMarketBye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+SaltgateDocks_BlackMarketItems:
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_X_ATTACK
+	.2byte ITEM_X_DEFENSE
+	pokemartlistend
+
+@ ---------------- north gate to Rustline ----------------
+SaltgateDocks_EventScript_GateGuard::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE01_GET, SaltgateDocks_EventScript_GateGuardOpen
+	msgbox SaltgateDocks_Text_GateClosed, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_GateGuardOpen::
+	msgbox SaltgateDocks_Text_GateOpen, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_GateBlocked::
+	lockall
+	applymovement LOCALID_DOCKS_GUARD_1, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox SaltgateDocks_Text_GateClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, SaltgateDocks_Movement_PushBack
+	waitmovement 0
+	releaseall
+	end
+
+@ ---------------- locked doors ----------------
+SaltgateDocks_EventScript_FightClubDoor::
+	msgbox SaltgateDocks_Text_FightClubDoor, MSGBOX_SIGN
+	end
+
+SaltgateDocks_EventScript_ArchiveDoor::
+	msgbox SaltgateDocks_Text_ArchiveDoor, MSGBOX_SIGN
+	end
+
+SaltgateDocks_EventScript_BoardedDoor::
+	msgbox SaltgateDocks_Text_BoardedDoor, MSGBOX_SIGN
+	end
+
+SaltgateDocks_EventScript_HarborMasterDoor::
+	msgbox SaltgateDocks_Text_HarborMasterDoor, MSGBOX_SIGN
+	end
+
+SaltgateDocks_Movement_DexEntersGym:
+	walk_up
+	step_end
+
+SaltgateDocks_Movement_PushBack:
+	walk_down
+	step_end
 
 SaltgateDocks_Movement_CorinApproach:
 	walk_right
@@ -190,10 +341,26 @@ SaltgateDocks_Text_IlseWhatAreYouDoing:
 
 SaltgateDocks_Text_IlseFlat:
 	.string "ILSE: The landlady keeps a room\n"
-	.string "free by the warehouses. Door with\l"
-	.string "the red frame, west side.\p"
+	.string "free up by the old shipyard.\l"
+	.string "Red door, you can't miss it.\p"
 	.string "Rest. The city will still be\n"
 	.string "broken in the morning.$"
+
+SaltgateDocks_Text_IlseDexHint:
+	.string "ILSE: DEX HARROW runs these docks.\n"
+	.string "His gym's the flooded shipyard.\p"
+	.string "He won't fight a newcomer while\n"
+	.string "smugglers bleed his piers dry.\p"
+	.string "Three of them work the harbor.\n"
+	.string "Deal with them, then knock.$"
+
+SaltgateDocks_Text_IlseAfterBadge:
+	.string "ILSE: Dex gave you his badge?\n"
+	.string "He doesn't do that lightly.\p"
+	.string "The north gate should open for\n"
+	.string "you now. RUSTLINE is past it.\p"
+	.string "Mind HALCYON's people there.\n"
+	.string "They smile a lot.$"
 
 SaltgateDocks_Text_Dockworker:
 	.string "HALCYON pays us to unload crates\n"
@@ -201,11 +368,106 @@ SaltgateDocks_Text_Dockworker:
 	.string "Don't ask what's in them.\n"
 	.string "I don't.$"
 
-SaltgateDocks_Text_Smuggler:
+SaltgateDocks_Text_WaterSeller:
 	.string "Clean water, three hundred a jug.\n"
 	.string "Price goes up every time the\l"
 	.string "GREY ROBES blow something up.$"
 
-SaltgateDocks_Text_WarehouseDoor:
-	.string "HALCYON INDUSTRIES - SHIPPING\n"
-	.string "Authorized personnel only.$"
+SaltgateDocks_Text_DexNotYet:
+	.string "DEX: You're Ilse's stray.\p"
+	.string "Go get some sleep, kid. You look\n"
+	.string "like the harbor spat you out.$"
+
+SaltgateDocks_Text_DexClearPiers:
+	.string "DEX: I don't battle tourists.\p"
+	.string "Smugglers are bleeding my docks.\n"
+	.string "Three of them, working the piers\l"
+	.string "and the market.\p"
+	.string "You've dealt with {STR_VAR_1}.\n"
+	.string "Come back when it's all three.$"
+
+SaltgateDocks_Text_DexPiersClear:
+	.string "DEX: All three? Huh.\n"
+	.string "Word travels fast on the water.\p"
+	.string "Fine. Inside. Mind the leaks,\n"
+	.string "the roof's been gone eight years.$"
+
+SaltgateDocks_Text_BooneIntro:
+	.string "Crates don't move themselves,\n"
+	.string "and neither do witnesses.$"
+
+SaltgateDocks_Text_BooneDefeat:
+	.string "Alright, alright!$"
+
+SaltgateDocks_Text_BoonePost:
+	.string "Tell Dex I'm off his docks.\n"
+	.string "...For this week.$"
+
+SaltgateDocks_Text_RikaIntro:
+	.string "Shopping? Everything's for sale.\n"
+	.string "Especially your money.$"
+
+SaltgateDocks_Text_RikaDefeat:
+	.string "Ugh. Bad for business.$"
+
+SaltgateDocks_Text_RikaPost:
+	.string "The real black market's in\n"
+	.string "LANTERNROW. This is just a stall.$"
+
+SaltgateDocks_Text_TackIntro:
+	.string "These are HALCYON waters now.\n"
+	.string "Fishing fee's everything you own.$"
+
+SaltgateDocks_Text_TackDefeat:
+	.string "Snapped my line...$"
+
+SaltgateDocks_Text_TackPost:
+	.string "Halcyon doesn't own the water.\n"
+	.string "They just act like it.$"
+
+SaltgateDocks_Text_OldFisherGive:
+	.string "Fifty years I fished this harbor.\n"
+	.string "Now the fish fish for me.\p"
+	.string "Here. Take my old rod.\n"
+	.string "My hands shake too much now.$"
+
+SaltgateDocks_Text_OldFisherAfter:
+	.string "Cast it anywhere there's water.\n"
+	.string "Something always bites here.\l"
+	.string "Something always does.$"
+
+SaltgateDocks_Text_BlackMarketHello:
+	.string "Psst. Things the mart won't sell.\n"
+	.string "No questions, no receipts.$"
+
+SaltgateDocks_Text_BlackMarketBye:
+	.string "You didn't see me.$"
+
+SaltgateDocks_Text_GateClosed:
+	.string "HALCYON SECURITY: The road to\n"
+	.string "RUSTLINE is closed to civilians.\p"
+	.string "Dockmaster's orders. Get his\n"
+	.string "badge and we'll talk.$"
+
+SaltgateDocks_Text_GateOpen:
+	.string "HALCYON SECURITY: You carry\n"
+	.string "Harrow's badge. Go on through.\p"
+	.string "RUSTLINE's past the old rail\n"
+	.string "bridge. Not that there's much\l"
+	.string "left of it.$"
+
+SaltgateDocks_Text_FightClubDoor:
+	.string "SALTGATE FIGHT CLUB\n"
+	.string "Closed by order of HALCYON.$"
+
+SaltgateDocks_Text_ArchiveDoor:
+	.string "HALCYON MARITIME ARCHIVE\n"
+	.string "Closed for restoration.$"
+
+SaltgateDocks_Text_BoardedDoor:
+	.string "The door is boarded shut.\n"
+	.string "Ash has piled against it.$"
+
+SaltgateDocks_Text_HarborMasterDoor:
+	.string "HARBOR MASTER\n"
+	.string "No ferries. Not anymore.$"

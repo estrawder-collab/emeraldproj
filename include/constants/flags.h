@@ -61,11 +61,11 @@
 #define FLAG_DEMON_MODE     0x27 // Ashen Requiem: reserved for the Demon cheat code
 #define FLAG_STAT_EDITOR    0x28 // Ashen Requiem: reserved, unlocks the IV/EV stat editor
 #define FLAG_HIDE_DOCKS_CORIN 0x29 // Ashen Requiem: hides Corin on Saltgate Docks
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
+#define FLAG_HIDE_DEX_OUTSIDE 0x2A // Ashen Requiem: hides Dex at the gym door once he goes inside
+#define FLAG_HIDE_DEX_IN_GYM 0x2B // Ashen Requiem: hides Dex inside the gym until the smugglers are cleared
+#define FLAG_RECEIVED_OLD_ROD_SALTGATE 0x2C // Ashen Requiem: Old Rod from the old fisher
 #define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
+#define FLAG_DEFEATED_SALTGATE_GYM 0x2E // Ashen Requiem: beat Dex Harrow
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
 #define FLAG_UNUSED_0x030    0x30 // Unused Flag
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag

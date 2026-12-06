@@ -1165,6 +1165,9 @@
   "gMapGroup_AshenRequiem": [
     "AshenFerryDeck",
     "SaltgateDocks",
-    "SaltgateDocks_PlayerFlat"
+    "SaltgateDocks_PlayerFlat",
+    "SaltgateDocks_Clinic",
+    "SaltgateDocks_Mart",
+    "SaltgateDocks_Gym"
   ]
 }

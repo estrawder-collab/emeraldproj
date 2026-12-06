@@ -18,8 +18,8 @@
     {
       "local_id": "LOCALID_DOCKS_ILSE",
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
-      "x": 11,
-      "y": 21,
+      "x": 29,
+      "y": 52,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -32,8 +32,8 @@
     {
       "local_id": "LOCALID_DOCKS_CORIN",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 4,
-      "y": 21,
+      "x": 22,
+      "y": 52,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -46,8 +46,8 @@
     {
       "local_id": "LOCALID_DOCKS_DOCKWORKER",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 10,
-      "y": 9,
+      "x": 28,
+      "y": 41,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 2,
@@ -58,38 +58,257 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_DOCKS_SMUGGLER",
+      "local_id": "LOCALID_DOCKS_WATER_SELLER",
       "graphics_id": "OBJ_EVENT_GFX_MAN_4",
-      "x": 12,
-      "y": 14,
+      "x": 30,
+      "y": 45,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SaltgateDocks_EventScript_Smuggler",
+      "script": "SaltgateDocks_EventScript_WaterSeller",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_DOCKS_DEX",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 26,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaltgateDocks_EventScript_DexOutside",
+      "flag": "FLAG_HIDE_DEX_OUTSIDE"
+    },
+    {
+      "local_id": "LOCALID_DOCKS_BOONE",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 23,
+      "y": 40,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SaltgateDocks_EventScript_Boone",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_DOCKS_RIKA",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 10,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SaltgateDocks_EventScript_Rika",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_DOCKS_TACK",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 35,
+      "y": 53,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "SaltgateDocks_EventScript_Tack",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_DOCKS_OLD_FISHER",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 36,
+      "y": 40,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaltgateDocks_EventScript_OldFisher",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_DOCKS_BLACK_MARKET",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "x": 6,
+      "y": 48,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaltgateDocks_EventScript_BlackMarket",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_DOCKS_GUARD_1",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 16,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaltgateDocks_EventScript_GateGuard",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_DOCKS_GUARD_2",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 20,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaltgateDocks_EventScript_GateGuard",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 3,
-      "y": 13,
+      "x": 21,
+      "y": 44,
       "elevation": 0,
       "dest_map": "MAP_SALTGATE_DOCKS_PLAYER_FLAT",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_SALTGATE_DOCKS_CLINIC",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_SALTGATE_DOCKS_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_SALTGATE_DOCKS_GYM",
+      "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_SALTGATE_STATE",
+      "var_value": "0",
+      "script": "SaltgateDocks_EventScript_GateBlocked"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_SALTGATE_STATE",
+      "var_value": "0",
+      "script": "SaltgateDocks_EventScript_GateBlocked"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_SALTGATE_STATE",
+      "var_value": "0",
+      "script": "SaltgateDocks_EventScript_GateBlocked"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_SALTGATE_STATE",
+      "var_value": "0",
+      "script": "SaltgateDocks_EventScript_GateBlocked"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 5,
+      "elevation": 3,
+      "var": "VAR_SALTGATE_STATE",
+      "var_value": "0",
+      "script": "SaltgateDocks_EventScript_GateBlocked"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
-      "x": 8,
-      "y": 7,
+      "x": 10,
+      "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "SaltgateDocks_EventScript_WarehouseDoor"
+      "script": "SaltgateDocks_EventScript_FightClubDoor"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SaltgateDocks_EventScript_ArchiveDoor"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SaltgateDocks_EventScript_ArchiveDoor"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SaltgateDocks_EventScript_BoardedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SaltgateDocks_EventScript_BoardedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SaltgateDocks_EventScript_HarborMasterDoor"
     }
   ]
 }

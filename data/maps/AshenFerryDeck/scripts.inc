@@ -45,7 +45,7 @@ AshenFerryDeck_EventScript_Intro::
 	playse SE_M_SURF
 	waitse
 	delay 60
-	warpsilent MAP_SALTGATE_DOCKS, 10, 21
+	warpsilent MAP_SALTGATE_DOCKS, 28, 52
 	waitstate
 	releaseall
 	end

@@ -207,6 +207,7 @@ void NewGameInitData(void)
     AddBagItem(ITEM_EXP_SHARE, 1);
     FlagSet(FLAG_EXP_SHARE_ON);
     FlagSet(FLAG_HIDE_DOCKS_CORIN);
+    FlagSet(FLAG_HIDE_DEX_IN_GYM);
     ClearPokeblocks();
     ClearDecorationInventories();
     InitEasyChatPhrases();

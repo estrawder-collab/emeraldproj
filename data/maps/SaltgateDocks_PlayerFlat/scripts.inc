@@ -1,4 +1,5 @@
-@ Ashen Requiem: the player's rented room on Saltgate Docks. Whiteouts respawn here.
+@ Ashen Requiem: the player's rented room on Saltgate Docks. Whiteouts respawn here
+@ until the player visits the clinic.
 
 SaltgateDocks_PlayerFlat_MapScripts::
 	.byte 0
@@ -7,6 +8,7 @@ SaltgateDocks_PlayerFlat_EventScript_Landlady::
 	lock
 	faceplayer
 	goto_if_unset FLAG_SYS_POKEMON_GET, SaltgateDocks_PlayerFlat_EventScript_LandladyNoMon
+	goto_if_eq VAR_ASHEN_STORY, 2, SaltgateDocks_PlayerFlat_EventScript_Morning
 	msgbox SaltgateDocks_PlayerFlat_Text_Rest, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
@@ -19,10 +21,60 @@ SaltgateDocks_PlayerFlat_EventScript_LandladyNoMon::
 	release
 	end
 
+@ First talk after the Corin fight: a night's sleep, the Pokedex and some Poke Balls.
+SaltgateDocks_PlayerFlat_EventScript_Morning::
+	msgbox SaltgateDocks_PlayerFlat_Text_Sleep, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	msgbox SaltgateDocks_PlayerFlat_Text_MorningDex, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message SaltgateDocks_PlayerFlat_Text_ReceivedPokedex
+	waitfanfare
+	waitmessage
+	setflag FLAG_SYS_POKEDEX_GET
+	special SetUnlockedPokedexFlags
+	msgbox SaltgateDocks_PlayerFlat_Text_TakeBalls, MSGBOX_DEFAULT
+	giveitem ITEM_POKE_BALL, 5
+	msgbox SaltgateDocks_PlayerFlat_Text_GoSeeDex, MSGBOX_DEFAULT
+	setvar VAR_ASHEN_STORY, 3
+	release
+	end
+
 SaltgateDocks_PlayerFlat_Text_Room:
 	.string "LANDLADY: ILSE sent you? Then the\n"
 	.string "room's yours. Rent's whatever you\l"
 	.string "can spare.$"
+
+SaltgateDocks_PlayerFlat_Text_Sleep:
+	.string "LANDLADY: There you are.\n"
+	.string "Bed's made. Sleep, now.$"
+
+SaltgateDocks_PlayerFlat_Text_MorningDex:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Morning. Grey light through\n"
+	.string "a cracked window.\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}LANDLADY: Up already? Good.\p"
+	.string "A trainer rented this room before\n"
+	.string "you. Left this behind.\p"
+	.string "...Didn't come back for it.\n"
+	.string "Most don't.$"
+
+SaltgateDocks_PlayerFlat_Text_ReceivedPokedex:
+	.string "{PLAYER} received a POKéDEX!$"
+
+SaltgateDocks_PlayerFlat_Text_TakeBalls:
+	.string "And these. You'll want them\n"
+	.string "if you mean to last.$"
+
+SaltgateDocks_PlayerFlat_Text_GoSeeDex:
+	.string "If you want to get anywhere in\n"
+	.string "this city, see DEX HARROW.\p"
+	.string "Dockmaster. Gym leader. Grump.\n"
+	.string "Usually by the old shipyard.$"
 
 SaltgateDocks_PlayerFlat_Text_Rest:
 	.string "LANDLADY: You look like the harbor\n"
