@@ -64,7 +64,7 @@
 #define FLAG_HIDE_DEX_OUTSIDE 0x2A // Ashen Requiem: hides Dex at the gym door once he goes inside
 #define FLAG_HIDE_DEX_IN_GYM 0x2B // Ashen Requiem: hides Dex inside the gym until the smugglers are cleared
 #define FLAG_RECEIVED_OLD_ROD_SALTGATE 0x2C // Ashen Requiem: Old Rod from the old fisher
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
+#define FLAG_HIDE_FERRY_GRUNTS 0x2D // Ashen Requiem: Covenant grunts appear on the ferry after the first blast
 #define FLAG_DEFEATED_SALTGATE_GYM 0x2E // Ashen Requiem: beat Dex Harrow
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
 #define FLAG_UNUSED_0x030    0x30 // Unused Flag

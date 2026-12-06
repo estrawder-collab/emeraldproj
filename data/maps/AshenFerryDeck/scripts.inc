@@ -24,8 +24,13 @@ AshenFerryDeck_EventScript_Intro::
 	applymovement LOCALID_FERRY_FERRYMAN, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
-	applymovement LOCALID_FERRY_GRUNT_1, AshenFerryDeck_Movement_GruntApproach
-	applymovement LOCALID_FERRY_GRUNT_2, AshenFerryDeck_Movement_GruntApproach
+	@ The grunts climb over the railing from their skiff.
+	clearflag FLAG_HIDE_FERRY_GRUNTS
+	addobject LOCALID_FERRY_GRUNT_1
+	addobject LOCALID_FERRY_GRUNT_2
+	playse SE_LEDGE
+	applymovement LOCALID_FERRY_GRUNT_1, AshenFerryDeck_Movement_Grunt1Approach
+	applymovement LOCALID_FERRY_GRUNT_2, AshenFerryDeck_Movement_Grunt2Approach
 	waitmovement 0
 	msgbox AshenFerryDeck_Text_GruntHalcyonShips, MSGBOX_DEFAULT
 	msgbox AshenFerryDeck_Text_FerrymanNotHalcyon, MSGBOX_DEFAULT
@@ -72,10 +77,12 @@ AshenFerryDeck_EventScript_Ferryman::
 	msgbox AshenFerryDeck_Text_LastRun, MSGBOX_NPC
 	end
 
-AshenFerryDeck_Movement_GruntApproach:
+AshenFerryDeck_Movement_Grunt1Approach:
 	walk_left
 	walk_left
-	walk_left
+	step_end
+
+AshenFerryDeck_Movement_Grunt2Approach:
 	walk_left
 	step_end
 

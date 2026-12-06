@@ -5,9 +5,8 @@ gText_Birch_Welcome::
 	.string "The ash never did.\p"
 	.string "$"
 
+@ Unused: the intro shows gText_ThisIsAPokemon from src/strings.c instead.
 gText_Birch_Pokemon::
-	.string "The POKéMON stayed when the\n"
-	.string "people ran.\p"
 	.string "\n"
 	.string "$"
 
