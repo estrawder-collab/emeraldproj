@@ -16879,8 +16879,8 @@ Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 /* ---------------- Ashen Requiem ----------------
-   Corin steals the starter that the player's starter beats:
-   Litwick > Tinkatink, Tinkatink > Shroodle, Shroodle (Bite) > Litwick */
+   The starters are no clean type triangle, so Corin gets hand-picked moves that keep
+   each lv5 pier fight fair and winnable (a Shroodle player must use Acid Spray, not Scratch). */
 
 === TRAINER_CORIN_PIER_LITWICK ===
 Name: CORIN
@@ -16894,6 +16894,8 @@ AI: Basic Trainer
 Tinkatink
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Fairy Wind
+- Baby-Doll Eyes
 
 === TRAINER_CORIN_PIER_SHROODLE ===
 Name: CORIN
@@ -16907,6 +16909,9 @@ AI: Basic Trainer
 Litwick
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Smog
+- Minimize
+- Astonish
 
 === TRAINER_CORIN_PIER_TINKATINK ===
 Name: CORIN
@@ -16917,9 +16922,12 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Shroodle
+Litwick
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Astonish
+- Smog
+- Minimize
 
 /* Gym 1, Saltgate Docks. Field: rain (gym map weather; Wingull also sets it). Cap 14. */
 === TRAINER_DEX_HARROW_1 ===

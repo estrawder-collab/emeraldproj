@@ -17,7 +17,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (smugglers, Dex Harrow's rain gym, Tide Badge, DexNav, TM Water Pulse, north gate), clinic/mart,
   landlady whiteout scene, player family name, overworld wild encounters.
 - Next: Rustline district + badge 2 (Nadia Kurz, Steel, opponent Tailwind, cap 20). Story bible has the beats.
-- Open question: Corin's lv5 Litwick vs a Shroodle starter is lopsided (Ghost immune to Normal).
+- Corin's pier teams use hand-picked moves for fair lv5 fights (see trainers.party comment).
 
 ## Conventions
 - Maps live in group `gMapGroup_AshenRequiem`. Map script includes go next to
