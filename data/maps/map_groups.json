@@ -1168,6 +1168,13 @@
     "SaltgateDocks_PlayerFlat",
     "SaltgateDocks_Clinic",
     "SaltgateDocks_Mart",
-    "SaltgateDocks_Gym"
+    "SaltgateDocks_Gym",
+    "OldRailBridge",
+    "Rustline",
+    "Rustline_Clinic",
+    "Rustline_Mart",
+    "Rustline_Workshop",
+    "Rustline_RailCar",
+    "Rustline_Gym"
   ]
 }

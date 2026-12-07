@@ -367,6 +367,14 @@
       "y": 20,
       "respawn_map": "MAP_SALTGATE_DOCKS_CLINIC",
       "respawn_npc": "LOCALID_SALTGATE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_RUSTLINE_CLINIC",
+      "map": "MAP_RUSTLINE",
+      "x": 22,
+      "y": 6,
+      "respawn_map": "MAP_RUSTLINE_CLINIC",
+      "respawn_npc": "LOCALID_RUSTLINE_NURSE"
     }
   ]
 }

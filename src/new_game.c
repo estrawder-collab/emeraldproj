@@ -209,6 +209,9 @@ void NewGameInitData(void)
     FlagSet(FLAG_HIDE_DOCKS_CORIN);
     FlagSet(FLAG_HIDE_DEX_IN_GYM);
     FlagSet(FLAG_HIDE_FERRY_GRUNTS);
+    FlagSet(FLAG_HIDE_RUST_WREN);
+    FlagSet(FLAG_HIDE_RUST_GYM_NADIA);
+    FlagSet(FLAG_HIDE_WORKSHOP_WREN);
     ClearPokeblocks();
     ClearDecorationInventories();
     InitEasyChatPhrases();

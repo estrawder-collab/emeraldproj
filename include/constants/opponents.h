@@ -870,6 +870,20 @@
 #define TRAINER_DOCKHAND_MAEVE              862
 #define TRAINER_DOCKHAND_OTTO               863
 
+// Ashen Requiem: recycled vanilla trainer slots (see docs/ashen_requiem/trainer_slots.md)
+#define TRAINER_RAILBRIDGE_KALEB           TRAINER_KALEB
+#define TRAINER_RAILBRIDGE_TIMMY           TRAINER_TIMMY
+#define TRAINER_RAILBRIDGE_JOSEPH          TRAINER_JOSEPH
+#define TRAINER_RAILBRIDGE_EDWARD          TRAINER_EDWARD
+#define TRAINER_RAILBRIDGE_DALE            TRAINER_DALE
+#define TRAINER_RUSTLINE_DEPOT_GUARD       TRAINER_JACLYN
+#define TRAINER_RUSTLINE_ASSESSOR          TRAINER_ALYSSA
+#define TRAINER_RUSTLINE_GYM_KIRK          TRAINER_KIRK
+#define TRAINER_RUSTLINE_GYM_SHAWN         TRAINER_SHAWN
+#define TRAINER_RUSTLINE_GYM_BEN           TRAINER_BEN
+#define TRAINER_RUSTLINE_GYM_VIVIAN        TRAINER_VIVIAN
+#define TRAINER_NADIA_KURZ_1               TRAINER_ANGELO
+
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space

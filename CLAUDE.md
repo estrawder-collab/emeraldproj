@@ -16,18 +16,25 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: config pass, opening (ferry → pier → starter → Corin), badge 1 chapter in Saltgate Docks
   (smugglers, Dex Harrow's rain gym, Tide Badge, DexNav, TM Water Pulse, north gate), clinic/mart,
   landlady whiteout scene, player family name, overworld wild encounters.
-- Next: Rustline district + badge 2 (Nadia Kurz, Steel, opponent Tailwind, cap 20). Story bible has the beats.
+- Done: badge 2 chapter — Old Rail Bridge (Route 110 layout, ground path; Saltgate connects up to it) and
+  Rustline (Mauville layout): eviction scene + Wren, Wren's workshop, depot guard, wrecked Core Shuttle
+  car (assessor fight, parent's engineer ID), Nadia's gym (Mauville barrier puzzle, Tailwind, Rivet Badge,
+  TM Steel Wing), clinic, mart. Built by `tools/ashen/gen_badge2.py` + hand-written scripts.inc files.
+- Not yet playtested in BizHawk: badge 2 chapter.
+- Next: Gardenshade + badge 3 (Fern Okonkwo, Grass, Grassy Terrain, cap 26). Rustline's north roads are
+  the exit (guards there now; Mauville layout has no up connection yet).
 - Corin's pier teams use hand-picked moves for fair lv5 fights (see trainers.party comment).
 
 ## Conventions
 - Maps live in group `gMapGroup_AshenRequiem`. Map script includes go next to
   `AbandonedShip_Deck/scripts.inc` in `data/event_scripts.s` — NOT inside the `.if IS_FRLG` block.
-- Story progress: `VAR_ASHEN_STORY` (0 ferry, 1 pier, 2 after Corin, 3 got Pokedex, 4 badge 1).
+- Story progress: `VAR_ASHEN_STORY` (0 ferry, 1 pier, 2 after Corin, 3 got Pokedex, 4 badge 1,
+  5 met Wren in Rustline, 6 found parent's ID in the rail car, 7 badge 2).
   `VAR_SALTGATE_STATE` 1 = north gate open. New flags reuse `FLAG_UNUSED_0x0xx` slots in
-  `include/constants/flags.h`; free ones start at 0x02F.
+  `include/constants/flags.h`; free ones start at 0x039.
 - Trainers: free trainer slots are used up (855–863 are ours). New trainers RECYCLE unused vanilla
   Hoenn trainers in `src/data/trainers.party`: rename the constant in `include/constants/opponents.h`
-  and log it in `docs/ashen_requiem/trainer_slots.md` (create it). Don't reuse gym-leader rematch slots.
+  add an alias, and log it in `docs/ashen_requiem/trainer_slots.md`. Never recycle anything in `gRematchTable`.
 - `trainers.party` goes through the C preprocessor: comments must be `/* */`, never `#`.
 - Badges 9–10 are story flags (`FLAG_BADGE09_GET`, `FLAG_BADGE10_GET`); the badge case still shows 8.
 - Level caps: `src/caps.c` `sLevelCapFlagMap` (14/20/26/32/38/44/50/56/62/68, league 75).
@@ -55,6 +62,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Memory addresses in it
   (gSaveBlock1Ptr 0x030051c4, flags +4720, vars +5020) must be re-checked in `pokeemerald.map`
   after big code changes.
+- `reach.py` — on-foot reachability with Gen 3 elevation rules (0/15 connect any level); importable.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`

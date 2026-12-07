@@ -66,16 +66,16 @@
 #define FLAG_RECEIVED_OLD_ROD_SALTGATE 0x2C // Ashen Requiem: Old Rod from the old fisher
 #define FLAG_HIDE_FERRY_GRUNTS 0x2D // Ashen Requiem: Covenant grunts appear on the ferry after the first blast
 #define FLAG_DEFEATED_SALTGATE_GYM 0x2E // Ashen Requiem: beat Dex Harrow
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
+#define FLAG_HIDE_RUST_WREN 0x2F // Ashen Requiem: Wren during the Rustline eviction scene
+#define FLAG_HIDE_RUST_OFFICER 0x30 // Ashen Requiem: Halcyon officer evicting the Rustline family
+#define FLAG_HIDE_RAILCAR_NADIA 0x31 // Ashen Requiem: Nadia in the wrecked rail car
+#define FLAG_HIDE_RAILCAR_ASSESSOR 0x32 // Ashen Requiem: Halcyon assessor in the wrecked rail car
+#define FLAG_HIDE_RUST_GYM_NADIA 0x33 // Ashen Requiem: Nadia in her gym (until the depot is cleared)
+#define FLAG_FOUND_PARENT_ID 0x34 // Ashen Requiem: found the player's parent's engineer ID in the rail car
+#define FLAG_DEFEATED_RUSTLINE_GYM 0x35 // Ashen Requiem: beat Nadia Kurz
+#define FLAG_RECEIVED_TM_STEEL_WING_RUST 0x36 // Ashen Requiem: TM Steel Wing from Nadia
+#define FLAG_HIDE_WORKSHOP_WREN 0x37 // Ashen Requiem: Wren in the scrap workshop (until the eviction scene)
+#define FLAG_RECEIVED_WREN_GIFT 0x38 // Ashen Requiem: Wren's salvaged Great Balls
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag

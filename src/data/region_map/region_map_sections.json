@@ -1638,6 +1638,14 @@
     {
       "id": "MAPSEC_LAST_FERRY",
       "name": "LAST FERRY"
+    },
+    {
+      "id": "MAPSEC_OLD_RAIL_BRIDGE",
+      "name": "OLD RAIL BRIDGE"
+    },
+    {
+      "id": "MAPSEC_RUSTLINE",
+      "name": "RUSTLINE"
     }
   ]
 }
