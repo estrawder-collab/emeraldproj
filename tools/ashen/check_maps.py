@@ -20,13 +20,13 @@ for name in json.load(open('data/maps/map_groups.json'))['gMapGroup_AshenRequiem
     def bad(msg):
         global problems; problems += 1; print(f'{name}: {msg}')
     for o in m['object_events']:
-        if o['graphics_id'] not in emer: bad(f"{o['local_id']} uses {o['graphics_id']}, which is FRLG-only or unknown in Emerald")
-        if not walk(o['x'], o['y']) and o['graphics_id'] != 'OBJ_EVENT_GFX_BERRY_TREE': bad(f"{o['local_id']} stands on a blocked tile {o['x']},{o['y']}")
+        if o['graphics_id'] not in emer: bad(f"{o.get('local_id') or 'obj@%d,%d' % (o['x'], o['y'])} uses {o['graphics_id']}, which is FRLG-only or unknown in Emerald")
+        if not walk(o['x'], o['y']) and o['graphics_id'] != 'OBJ_EVENT_GFX_BERRY_TREE': bad(f"{o.get('local_id') or 'obj@%d,%d' % (o['x'], o['y'])} stands on a blocked tile {o['x']},{o['y']}")
         if o['trainer_type'] != 'TRAINER_TYPE_NONE' and o['movement_type'] in D:
             dx, dy = D[o['movement_type']]
             for i in range(1, int(o['trainer_sight_or_berry_tree_id']) + 1):
                 x, y = o['x'] + dx * i, o['y'] + dy * i
-                if not walk(x, y) or (x, y) in occ: bad(f"{o['local_id']} sight blocked at {x},{y}"); break
+                if not walk(x, y) or (x, y) in occ: bad(f"{o.get('local_id') or 'obj@%d,%d' % (o['x'], o['y'])} sight blocked at {x},{y}"); break
     for w in m['warp_events'] + (m.get('coord_events') or []) + (m.get('bg_events') or []):
         if not (0 <= w['x'] < W and 0 <= w['y'] < H): bad(f'event off map at {w["x"]},{w["y"]}')
 print('OK' if not problems else f'{problems} problem(s)')

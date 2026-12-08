@@ -23,6 +23,11 @@
       "map": "MAP_THE_KILN",
       "offset": 57,
       "direction": "left"
+    },
+    {
+      "map": "MAP_OLD_HIGHWAY",
+      "offset": 0,
+      "direction": "left"
     }
   ],
   "object_events": [
@@ -291,10 +296,66 @@
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_111_ELIXIR",
       "local_id": "LOCALID_GLASS_ITEM_BALL_41"
+    },
+    {
+      "local_id": "LOCALID_GLASS_ROADBLOCK_1",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 2,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Glassfields_EventScript_RoadblockWorker",
+      "flag": "FLAG_HIDE_GLASS_ROADBLOCK"
+    },
+    {
+      "local_id": "LOCALID_GLASS_ROADBLOCK_2",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 2,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Glassfields_EventScript_RoadblockWorker",
+      "flag": "FLAG_HIDE_GLASS_ROADBLOCK"
     }
   ],
   "warp_events": [],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_HIGHWAY_STATE",
+      "var_value": "0",
+      "script": "Glassfields_EventScript_Roadblock"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_HIGHWAY_STATE",
+      "var_value": "0",
+      "script": "Glassfields_EventScript_Roadblock"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_HIGHWAY_STATE",
+      "var_value": "0",
+      "script": "Glassfields_EventScript_Roadblock"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

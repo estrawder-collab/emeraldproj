@@ -1666,6 +1666,18 @@
     {
       "id": "MAPSEC_FURNACE_TUNNELS",
       "name": "FURNACE TUNNELS"
+    },
+    {
+      "id": "MAPSEC_OLD_HIGHWAY",
+      "name": "OLD HIGHWAY"
+    },
+    {
+      "id": "MAPSEC_LANTERNROW",
+      "name": "LANTERNROW"
+    },
+    {
+      "id": "MAPSEC_THE_CORE",
+      "name": "THE CORE"
     }
   ]
 }

@@ -74,6 +74,8 @@ TheKiln_Gym_EventScript_BramDefeated::
 	setflag FLAG_DEFEATED_KILN_GYM
 	setflag FLAG_BADGE04_GET
 	setvar VAR_ASHEN_STORY, 15
+	setvar VAR_HIGHWAY_STATE, 1
+	setflag FLAG_HIDE_GLASS_ROADBLOCK
 	goto TheKiln_Gym_EventScript_GiveOverheat
 	end
 
@@ -201,9 +203,11 @@ TheKiln_Gym_Text_BramPostBattle:
 	.string "LANTERNROW. VESPER LANE's people\l"
 	.string "print the only paper in the city\l"
 	.string "HALCYON doesn't own.\p"
-	.string "The old highway north through the\n"
-	.string "GLASSFIELDS is the way there,\l"
-	.string "once it's open. Watch yourself.$"
+	.string "My crew just dug out the old\n"
+	.string "highway, at the north end of the\l"
+	.string "GLASSFIELDS. Head west on it.\p"
+	.string "And watch yourself. The COVENANT\n"
+	.string "preaches on every corner there.$"
 
 TheKiln_Gym_Text_GuideBramAway:
 	.string "Yo, challenger!\p"

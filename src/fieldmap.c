@@ -978,15 +978,24 @@ static void UNUSED ApplyGlobalTintToPaletteSlot(u8 slot, u8 count)
 
 }
 
-// Ashen Requiem: withered palette for the dead-garden maps. Greens fade to dry brown, everything darkens a
-// little; object (NPC) palettes are untouched. Preview the same math with ASHEN_TINT=200,250,205,170 in
-// tools/ashen/render_map.py. Every write of tileset colors into gPlttBufferUnfaded must call AshenTintBgPalettes.
-#define ASHEN_TINT_SAT 200 // 0 keeps colors, 256 is full grey
-#define ASHEN_TINT_R   250 // channel multipliers out of 256
-#define ASHEN_TINT_G   205
-#define ASHEN_TINT_B   170
+// Ashen Requiem: per-map palette tints. "Withered" fades greens to dry brown and darkens a little; "memory" is the
+// sepia-grey of Vesper's flashback. Object (NPC) palettes are untouched. Preview the same math with
+// ASHEN_TINT=sat,r,g,b (e.g. 200,250,205,170) in tools/ashen/render_map.py.
+// Every write of tileset colors into gPlttBufferUnfaded must call AshenTintBgPalettes.
+enum { ASHEN_TINT_WITHERED, ASHEN_TINT_MEMORY, ASHEN_TINT_NONE };
+struct AshenTint
+{
+    u16 sat;        // 0 keeps colors, 256 is full grey
+    u16 r, g, b;    // channel multipliers out of 256
+};
 
-static bool32 IsAshenTintMap(void)
+static const struct AshenTint sAshenTints[] =
+{
+    [ASHEN_TINT_WITHERED] = {200, 250, 205, 170}, // dry brown, a little darker
+    [ASHEN_TINT_MEMORY]   = {256, 240, 228, 200}, // sepia-grey flashback
+};
+
+static u32 GetAshenTint(void)
 {
     u32 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
     switch (map)
@@ -995,14 +1004,18 @@ static bool32 IsAshenTintMap(void)
     case MAP_GARDENSHADE:
     case MAP_GLASSFIELDS:
     case MAP_THE_KILN:
-        return TRUE;
+    case MAP_OLD_HIGHWAY:
+    case MAP_LANTERNROW:
+        return ASHEN_TINT_WITHERED;
+    case MAP_CORE_MEMORY:
+        return ASHEN_TINT_MEMORY;
     }
-    return FALSE;
+    return ASHEN_TINT_NONE;
 }
 
-static s32 AshenTintChannel(s32 c, s32 luma, s32 mult)
+static s32 AshenTintChannel(s32 c, s32 luma, s32 sat, s32 mult)
 {
-    c += ((luma - c) * ASHEN_TINT_SAT) >> 8;
+    c += ((luma - c) * sat) >> 8;
     c = (c * mult) >> 8;
     return c < 0 ? 0 : (c > 31 ? 31 : c);
 }
@@ -1010,17 +1023,19 @@ static s32 AshenTintChannel(s32 c, s32 luma, s32 mult)
 // Tints BG palette slots [startPal, startPal + numPals) of gPlttBufferUnfaded (and gPlttBufferFaded if alsoFaded).
 void AshenTintBgPalettes(u32 startPal, u32 numPals, bool32 alsoFaded)
 {
-    u32 i;
-    if (!IsAshenTintMap())
+    u32 i, tintId = GetAshenTint();
+    const struct AshenTint *tint;
+    if (tintId == ASHEN_TINT_NONE)
         return;
+    tint = &sAshenTints[tintId];
     for (i = BG_PLTT_ID(startPal); i < BG_PLTT_ID(startPal + numPals); i++)
     {
         u32 color = gPlttBufferUnfaded[i];
         s32 r = GET_R(color), g = GET_G(color), b = GET_B(color);
         s32 luma = (r * 77 + g * 151 + b * 28) >> 8;
-        gPlttBufferUnfaded[i] = RGB2(AshenTintChannel(r, luma, ASHEN_TINT_R),
-                                     AshenTintChannel(g, luma, ASHEN_TINT_G),
-                                     AshenTintChannel(b, luma, ASHEN_TINT_B));
+        gPlttBufferUnfaded[i] = RGB2(AshenTintChannel(r, luma, tint->sat, tint->r),
+                                     AshenTintChannel(g, luma, tint->sat, tint->g),
+                                     AshenTintChannel(b, luma, tint->sat, tint->b));
         if (alsoFaded)
             gPlttBufferFaded[i] = gPlttBufferUnfaded[i];
     }

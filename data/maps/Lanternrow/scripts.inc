@@ -1,0 +1,203 @@
+@ Ashen Requiem: Lanternrow (Fallarbor layout). Lantern market at the end of the old highway; Vesper Lane's street.
+
+Lanternrow_MapScripts::
+	.byte 0
+
+@ ---------------- arrival: Corin with the Covenant (story 15 -> 16) ----------------
+Lanternrow_EventScript_CorinScene::
+	lockall
+	clearflag FLAG_HIDE_LANTERN_HERALD
+	addobject LOCALID_LANTERN_HERALD
+	clearflag FLAG_HIDE_LANTERN_CORIN
+	addobject LOCALID_LANTERN_CORIN
+	msgbox Lanternrow_Text_HeraldPreaches, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_LANTERN_CORIN, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	applymovement LOCALID_LANTERN_CORIN, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox Lanternrow_Text_CorinSeesYou, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_STARTER_MON, 0, Lanternrow_EventScript_BattleCorinTinkatuff
+	trainerbattle_no_intro TRAINER_CORIN_LANTERN_LAMPENT, Lanternrow_Text_CorinDefeat
+	goto Lanternrow_EventScript_AfterCorin
+	end
+
+Lanternrow_EventScript_BattleCorinTinkatuff::
+	trainerbattle_no_intro TRAINER_CORIN_LANTERN_TINKATUFF, Lanternrow_Text_CorinDefeat
+	goto Lanternrow_EventScript_AfterCorin
+	end
+
+Lanternrow_EventScript_AfterCorin::
+	msgbox Lanternrow_Text_CorinAfter, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_LANTERN_HERALD, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox Lanternrow_Text_HeraldCallsCorin, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_LANTERN_CORIN
+	removeobject LOCALID_LANTERN_HERALD
+	setflag FLAG_HIDE_LANTERN_CORIN
+	setflag FLAG_HIDE_LANTERN_HERALD
+	setflag FLAG_HIDE_KILN_WREN
+	clearflag FLAG_HIDE_LANTERN_WREN
+	addobject LOCALID_LANTERN_WREN
+	fadescreen FADE_FROM_BLACK
+	msgbox Lanternrow_Text_WrenArrives, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_ASHEN_STORY, 16
+	releaseall
+	end
+
+@ ---------------- people ----------------
+Lanternrow_EventScript_Wren::
+	lock
+	faceplayer
+	goto_if_ge VAR_ASHEN_STORY, 20, Lanternrow_EventScript_WrenAfterReading
+	goto_if_ge VAR_ASHEN_STORY, 17, Lanternrow_EventScript_WrenGoToVesper
+	msgbox Lanternrow_Text_WrenPress, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_WrenGoToVesper::
+	msgbox Lanternrow_Text_WrenVesper, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_WrenAfterReading::
+	msgbox Lanternrow_Text_WrenAfterReading, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_LanternSeller::
+	msgbox Lanternrow_Text_LanternSeller, MSGBOX_NPC
+	end
+
+Lanternrow_EventScript_Trader::
+	msgbox Lanternrow_Text_Trader, MSGBOX_NPC
+	end
+
+Lanternrow_EventScript_Gentleman::
+	msgbox Lanternrow_Text_Gentleman, MSGBOX_NPC
+	end
+
+Lanternrow_EventScript_Preacher::
+	msgbox Lanternrow_Text_Preacher, MSGBOX_NPC
+	end
+
+@ ---------------- signs ----------------
+Lanternrow_EventScript_TownSign::
+	msgbox Lanternrow_Text_TownSign, MSGBOX_SIGN
+	end
+
+Lanternrow_EventScript_GymSign::
+	msgbox Lanternrow_Text_GymSign, MSGBOX_SIGN
+	end
+
+Lanternrow_EventScript_TutorSign::
+	msgbox Lanternrow_Text_TutorSign, MSGBOX_SIGN
+	end
+
+@ ---------------- text ----------------
+Lanternrow_Text_HeraldPreaches:
+	.string "COVENANT HERALD: ...and when the\n"
+	.string "last lantern burns out, the fire\l"
+	.string "will make this city clean.\p"
+	.string "HALCYON builds on ash and lies.\n"
+	.string "We will build on nothing at all!$"
+
+Lanternrow_Text_CorinSeesYou:
+	.string "CORIN: ...Well, look who it is.\n"
+	.string "The ferry kid.\p"
+	.string "Still running errands across\n"
+	.string "the city? For who this time?\p"
+	.string "You know what these people say?\n"
+	.string "That HALCYON blew the CORE.\p"
+	.string "That everybody in charge knew,\n"
+	.string "and nobody did anything.\p"
+	.string "Prove me wrong. Prove anybody\n"
+	.string "in this city is worth saving!$"
+
+Lanternrow_Text_CorinDefeat:
+	.string "CORIN: Tch... Still lucky.$"
+
+Lanternrow_Text_CorinAfter:
+	.string "CORIN: You think one badge at\n"
+	.string "a time fixes anything?\p"
+	.string "The COVENANT has a plan, at\n"
+	.string "least. Burn it, start over.\p"
+	.string "Some days I think they're right.$"
+
+Lanternrow_Text_HeraldCallsCorin:
+	.string "COVENANT HERALD: Come, brother.\n"
+	.string "SISTER MAELIS is waiting.\p"
+	.string "And you, traveler... We'll meet\n"
+	.string "again, when the lanterns go out.$"
+
+Lanternrow_Text_WrenArrives:
+	.string "WREN: {PLAYER}! Was that CORIN?\n"
+	.string "With the COVENANT?\p"
+	.string "...Forget him. We've got the\n"
+	.string "manifest. The LANTERN PRESS is\l"
+	.string "the house down south.\p"
+	.string "Let's get this thing printed.$"
+
+Lanternrow_Text_WrenPress:
+	.string "WREN: The LANTERN PRESS is the\n"
+	.string "house at the south end of town.\l"
+	.string "Go show them the manifest!$"
+
+Lanternrow_Text_WrenVesper:
+	.string "WREN: They won't print it without\n"
+	.string "VESPER's say-so? What, is she the\l"
+	.string "mayor or something?\p"
+	.string "Her parlor is the big tent. Go!$"
+
+Lanternrow_Text_WrenAfterReading:
+	.string "WREN: You saw the CORE? Your\n"
+	.string "parent was there, trying to stop\l"
+	.string "it?\p"
+	.string "...Then THEY KNEW is true.\n"
+	.string "Somebody upstairs knew.\p"
+	.string "We're going to find out who.$"
+
+Lanternrow_Text_LanternSeller:
+	.string "Lanterns! Paper lanterns! Light\n"
+	.string "one for someone you lost!\p"
+	.string "Half the city buys one every\n"
+	.string "year, on the night of the CORE.$"
+
+Lanternrow_Text_Trader:
+	.string "Need something HALCYON won't\n"
+	.string "sell you? Try the TUTOR's house.\p"
+	.string "He knows moves your POKéMON\n"
+	.string "forgot they ever learned.$"
+
+Lanternrow_Text_Gentleman:
+	.string "VESPER LANE keeps the peace on\n"
+	.string "this street. Gangs, HALCYON,\l"
+	.string "COVENANT. All of them listen.\p"
+	.string "Nobody knows how she does it.\n"
+	.string "She says the cards tell her.$"
+
+Lanternrow_Text_Preacher:
+	.string "COVENANT: Every lantern is a\n"
+	.string "little fire. Do you see?\p"
+	.string "Even here, the people already\n"
+	.string "know the fire is the answer.$"
+
+Lanternrow_Text_TownSign:
+	.string "LANTERNROW\n"
+	.string "“Light one for the lost.”$"
+
+Lanternrow_Text_GymSign:
+	.string "LANTERNROW POKéMON GYM\n"
+	.string "VESPER LANE'S PARLOR\l"
+	.string "“The cards never lie.”$"
+
+Lanternrow_Text_TutorSign:
+	.string "MOVES REMEMBERED\n"
+	.string "No questions asked. Cash only.$"

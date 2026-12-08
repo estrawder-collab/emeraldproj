@@ -92,11 +92,11 @@
 #define FLAG_RECEIVED_BURN_MANIFEST 0x46 // Ashen Requiem: Voss's burn manifest from the Furnace Tunnels
 #define FLAG_DEFEATED_KILN_GYM 0x47 // Ashen Requiem: beat Bram Holloway
 #define FLAG_HIDE_FURNACE_VOSS 0x48 // Ashen Requiem: Voss in the Furnace Tunnels (flees after his defeat)
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
+#define FLAG_HIDE_GLASS_ROADBLOCK 0x49 // Ashen Requiem: Bram's crew clearing slag on the old highway (gone after badge 4)
+#define FLAG_HIDE_LANTERN_CORIN 0x4A // Ashen Requiem: Corin in Lanternrow (only during the arrival scene)
+#define FLAG_HIDE_LANTERN_HERALD 0x4B // Ashen Requiem: Covenant herald in Lanternrow (only during the arrival scene)
+#define FLAG_HIDE_LANTERN_WREN 0x4C // Ashen Requiem: Wren in Lanternrow (appears after the Corin scene)
+#define FLAG_DEFEATED_LANTERNROW_GYM 0x4D // Ashen Requiem: beat Vesper Lane
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 

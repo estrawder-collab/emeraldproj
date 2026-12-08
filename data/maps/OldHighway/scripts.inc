@@ -1,0 +1,169 @@
+@ Ashen Requiem: Old Highway (Route 113 layout). Ash-buried road from the Glassfields west to Lanternrow.
+
+OldHighway_MapScripts::
+	.byte 0
+
+@ ---------------- trainers ----------------
+OldHighway_EventScript_Wyatt::
+	trainerbattle_single TRAINER_HIGHWAY_WYATT, OldHighway_Text_WyattIntro, OldHighway_Text_WyattDefeat
+	msgbox OldHighway_Text_WyattPost, MSGBOX_AUTOCLOSE
+	end
+
+OldHighway_EventScript_Lung::
+	trainerbattle_single TRAINER_HIGHWAY_LUNG, OldHighway_Text_LungIntro, OldHighway_Text_LungDefeat
+	msgbox OldHighway_Text_LungPost, MSGBOX_AUTOCLOSE
+	end
+
+OldHighway_EventScript_Jaylen::
+	trainerbattle_single TRAINER_HIGHWAY_JAYLEN, OldHighway_Text_JaylenIntro, OldHighway_Text_JaylenDefeat
+	msgbox OldHighway_Text_JaylenPost, MSGBOX_AUTOCLOSE
+	end
+
+OldHighway_EventScript_Dillon::
+	trainerbattle_single TRAINER_HIGHWAY_DILLON, OldHighway_Text_DillonIntro, OldHighway_Text_DillonDefeat
+	msgbox OldHighway_Text_DillonPost, MSGBOX_AUTOCLOSE
+	end
+
+OldHighway_EventScript_Sophie::
+	trainerbattle_single TRAINER_HIGHWAY_SOPHIE, OldHighway_Text_SophieIntro, OldHighway_Text_SophieDefeat
+	msgbox OldHighway_Text_SophiePost, MSGBOX_AUTOCLOSE
+	end
+
+OldHighway_EventScript_Coby::
+	trainerbattle_single TRAINER_HIGHWAY_COBY, OldHighway_Text_CobyIntro, OldHighway_Text_CobyDefeat
+	msgbox OldHighway_Text_CobyPost, MSGBOX_AUTOCLOSE
+	end
+
+@ ---------------- people / signs ----------------
+OldHighway_EventScript_Drifter::
+	msgbox OldHighway_Text_Drifter, MSGBOX_NPC
+	end
+
+OldHighway_EventScript_Kid::
+	msgbox OldHighway_Text_Kid, MSGBOX_NPC
+	end
+
+OldHighway_EventScript_EastSign::
+	msgbox OldHighway_Text_EastSign, MSGBOX_SIGN
+	end
+
+OldHighway_EventScript_WestSign::
+	msgbox OldHighway_Text_WestSign, MSGBOX_SIGN
+	end
+
+OldHighway_EventScript_AshTip::
+	msgbox OldHighway_Text_AshTip, MSGBOX_SIGN
+	end
+
+OldHighway_EventScript_WorkshopSign::
+	msgbox OldHighway_Text_WorkshopSign, MSGBOX_SIGN
+	end
+
+OldHighway_EventScript_WorkshopDoor::
+	msgbox OldHighway_Text_WorkshopDoor, MSGBOX_SIGN
+	end
+
+@ ---------------- text ----------------
+OldHighway_Text_WyattIntro:
+	.string "I collect POKéMON that live on\n"
+	.string "ash. Want to see my collection?$"
+
+OldHighway_Text_WyattDefeat:
+	.string "My collection... crumbled.$"
+
+OldHighway_Text_WyattPost:
+	.string "Steel POKéMON eat the slag out\n"
+	.string "here. Tough as old girders.$"
+
+OldHighway_Text_LungIntro:
+	.string "I was hiding under the ash!\n"
+	.string "Surprise!$"
+
+OldHighway_Text_LungDefeat:
+	.string "Dusted...$"
+
+OldHighway_Text_LungPost:
+	.string "Covenant robes are grey so they\n"
+	.string "blend into the ash. I learned\l"
+	.string "my hiding from them.$"
+
+OldHighway_Text_JaylenIntro:
+	.string "The highway's open again!\n"
+	.string "First one through battles me!$"
+
+OldHighway_Text_JaylenDefeat:
+	.string "Wow, you're fast.$"
+
+OldHighway_Text_JaylenPost:
+	.string "Before the CORE, cars drove this\n"
+	.string "road all night. Now it's just\l"
+	.string "us and the ash.$"
+
+OldHighway_Text_DillonIntro:
+	.string "Going to LANTERNROW? Pay the\n"
+	.string "toll! The toll is a battle!$"
+
+OldHighway_Text_DillonDefeat:
+	.string "Toll paid, I guess.$"
+
+OldHighway_Text_DillonPost:
+	.string "LANTERNROW never sleeps. The\n"
+	.string "lanterns keep the ash away, they\l"
+	.string "say. They don't, really.$"
+
+OldHighway_Text_SophieIntro:
+	.string "I'm picking ash-berries for the\n"
+	.string "market! Battle first!$"
+
+OldHighway_Text_SophieDefeat:
+	.string "Berries everywhere...$"
+
+OldHighway_Text_SophiePost:
+	.string "VESPER LANE told my fortune\n"
+	.string "once. Everything came true.\p"
+	.string "Even the parts I didn't want.$"
+
+OldHighway_Text_CobyIntro:
+	.string "I ride this highway every day.\n"
+	.string "Ash in my teeth, wind in my face!$"
+
+OldHighway_Text_CobyDefeat:
+	.string "Flat tire!$"
+
+OldHighway_Text_CobyPost:
+	.string "COVENANT folks walk this road\n"
+	.string "at night, carrying torches.\p"
+	.string "They say the city should burn\n"
+	.string "clean. Gives me chills.$"
+
+OldHighway_Text_Drifter:
+	.string "I used to run a glass workshop\n"
+	.string "here. Ash glass, very pretty.\p"
+	.string "Then the GLASSFIELDS happened.\n"
+	.string "Nobody wanted glass after that.$"
+
+OldHighway_Text_Kid:
+	.string "If you dig in the ash you find\n"
+	.string "stuff! Coins, keys, spoons...\p"
+	.string "I found a HALCYON badge once.\n"
+	.string "Mom made me throw it away.$"
+
+OldHighway_Text_EastSign:
+	.string "OLD HIGHWAY\n"
+	.string "{RIGHT_ARROW} GLASSFIELDS$"
+
+OldHighway_Text_WestSign:
+	.string "OLD HIGHWAY\n"
+	.string "{LEFT_ARROW} LANTERNROW$"
+
+OldHighway_Text_AshTip:
+	.string "Ash drifts fill tall grass.\n"
+	.string "Watch for POKéMON hiding in it.$"
+
+OldHighway_Text_WorkshopSign:
+	.string "ASHGLASS WORKSHOP\n"
+	.string "CLOSED$"
+
+OldHighway_Text_WorkshopDoor:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is locked. Dusty glass\n"
+	.string "flutes line the window.$"

@@ -209,7 +209,7 @@ Glassfields_Text_KilnSign:
 
 Glassfields_Text_NorthSign:
 	.string "GLASSFIELDS\n"
-	.string "{UP_ARROW} OLD HIGHWAY (CLOSED)$"
+	.string "{LEFT_ARROW} OLD HIGHWAY to LANTERNROW$"
 
 Glassfields_Text_BoardedHouseSign:
 	.string "A family name used to be painted\n"
@@ -247,3 +247,33 @@ Glassfields_Text_GlassTip:
 	.string "WARNING: FUSED SAND IS SHARP.\n"
 	.string "Do not walk barefoot.\l"
 	.string "Do not take glass home.$"
+
+@ ---------------- old highway roadblock (VAR_HIGHWAY_STATE 0 until badge 4) ----------------
+Glassfields_EventScript_Roadblock::
+	lockall
+	goto_if_set FLAG_BADGE04_GET, Glassfields_EventScript_RoadblockCleared
+	msgbox Glassfields_Text_Roadblock, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Glassfields_Movement_StepBackRight
+	waitmovement 0
+	releaseall
+	end
+
+Glassfields_EventScript_RoadblockCleared::
+	setvar VAR_HIGHWAY_STATE, 1
+	releaseall
+	end
+
+Glassfields_EventScript_RoadblockWorker::
+	msgbox Glassfields_Text_Roadblock, MSGBOX_NPC
+	end
+
+Glassfields_Movement_StepBackRight:
+	walk_right
+	step_end
+
+Glassfields_Text_Roadblock:
+	.string "FOUNDRY WORKER: Slag slide! The\n"
+	.string "old highway's buried past here.\p"
+	.string "We're digging it out for BRAM,\n"
+	.string "but it'll take a while.$"

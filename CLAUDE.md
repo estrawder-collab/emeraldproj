@@ -29,10 +29,17 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   west junction at offset 57): clinic pledge scene, Halcyon Wellness Office, Furnace Tunnels (Fiery Path layout,
   Voss + burn manifest), Bram's gym (Lavaridge gym 1F/B1F, buried trainers, WEATHER_DROUGHT = sun, Forge Badge,
   TM Overheat). Built by `tools/ashen/gen_badge4.py` + hand-written scripts.inc files.
-- Not yet playtested in BizHawk: badge 2, 3 and 4 chapters.
-- Next: Lanternrow + badge 5 (Vesper Lane, Psychic, Psychic Terrain, cap 38). Bram points north: Glassfields'
-  north part reaches its left edge at rows 7-10 with no connection yet (vanilla Route 113 slot).
+- Done: badge 5 chapter — Glassfields slag roadblock (VAR_HIGHWAY_STATE, opened by Bram's badge), Old Highway
+  (Route 113 layout), Lanternrow (Fallarbor layout): Corin + Covenant herald arrival battle (2 slots by starter),
+  Lantern Press (manifest), black-market move tutor (¥2000 relearner), Vesper's gym (Mossdeep gym, rotating
+  statues, Psychic Terrain, Veil Badge, TM Calm Mind), then her reading warps to CoreMemory (Space Center 1F
+  layout, sepia tint): the parent tries to vent the Core, "the DIRECTOR'S KEY" locks the safeties.
+  Built by `tools/ashen/gen_badge5.py` + hand-written scripts.inc files.
+- Not yet playtested in BizHawk: badge 2 to 5 chapters.
+- Next: Brineworks + badge 6 (Juno and Tal, Electric doubles, Electric Terrain, cap 44; Corin poisons the water
+  tower for the Covenant). Lanternrow's west edge (rows 7-17, vanilla Route 114 slot) has no connection yet.
   Gardenshade's tunnel (8,1) is caved in.
+- Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
 - Corin's pier teams use hand-picked moves for fair lv5 fights (see trainers.party comment).
 
 ## Conventions
@@ -41,13 +48,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Story progress: `VAR_ASHEN_STORY` (0 ferry, 1 pier, 2 after Corin, 3 got Pokedex, 4 badge 1,
   5 met Wren in Rustline, 6 found parent's ID in the rail car, 7 badge 2, 8 past the Rustline west
   checkpoint, 9 Wren in Gardenshade, 10 badge 3, 11 got Fern's soil report, 12 Bram opened Rustline's north
-  gate, 13 Kiln clinic pledge scene, 14 got Voss's burn manifest, 15 badge 4).
+  gate, 13 Kiln clinic pledge scene, 14 got Voss's burn manifest, 15 badge 4, 16 beat Corin in Lanternrow,
+  17 gave the manifest to the Lantern Press, 18 badge 5, 19 saw the Core flashback, 20 Vesper's aftermath).
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
-  `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; free ones start at 0x049.
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D is taken now).
-- Withered tint: `IsAshenTintMap()` in `src/fieldmap.c` lists maps whose BG palettes get the dry-brown tint
-  (Withered Walk, Gardenshade, Glassfields, The Kiln). Add a map there to tint it; preview with `ASHEN_TINT=200,250,205,170` before
+  `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
+  highway open.
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; free ones start at 0x04E.
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D and 0x40A1 are taken now).
+- Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
+  Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow; MEMORY sepia: CoreMemory). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
   `render_map.py`. Anything that writes tileset colors to `gPlttBufferUnfaded` must call `AshenTintBgPalettes`.
 - Rotating gates are keyed by map in `src/rotating_gate.c` (`MAP_GARDENSHADE_GYM` shares the Fortree puzzle).
 - Trainers: free trainer slots are used up (855–863 are ours). New trainers RECYCLE unused vanilla
