@@ -38,6 +38,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; free ones start at 0x041.
   Free vars: `VAR_UNUSED_0x409D` and up.
+- Withered tint: `IsAshenTintMap()` in `src/fieldmap.c` lists maps whose BG palettes get the dry-brown tint
+  (Withered Walk, Gardenshade). Add a map there to tint it; preview with `ASHEN_TINT=200,250,205,170` before
+  `render_map.py`. Anything that writes tileset colors to `gPlttBufferUnfaded` must call `AshenTintBgPalettes`.
 - Rotating gates are keyed by map in `src/rotating_gate.c` (`MAP_GARDENSHADE_GYM` shares the Fortree puzzle).
 - Trainers: free trainer slots are used up (855–863 are ours). New trainers RECYCLE unused vanilla
   Hoenn trainers in `src/data/trainers.party`: rename the constant in `include/constants/opponents.h`

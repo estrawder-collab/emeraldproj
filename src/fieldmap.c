@@ -16,6 +16,7 @@
 #include "tv.h"
 #include "constants/rgb.h"
 #include "constants/layouts.h"
+#include "constants/map_groups.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/metatile_behaviors_frlg.h"
 #include "wild_encounter.h"
@@ -977,6 +978,52 @@ static void UNUSED ApplyGlobalTintToPaletteSlot(u8 slot, u8 count)
 
 }
 
+// Ashen Requiem: withered palette for the dead-garden maps. Greens fade to dry brown, everything darkens a
+// little; object (NPC) palettes are untouched. Preview the same math with ASHEN_TINT=200,250,205,170 in
+// tools/ashen/render_map.py. Every write of tileset colors into gPlttBufferUnfaded must call AshenTintBgPalettes.
+#define ASHEN_TINT_SAT 200 // 0 keeps colors, 256 is full grey
+#define ASHEN_TINT_R   250 // channel multipliers out of 256
+#define ASHEN_TINT_G   205
+#define ASHEN_TINT_B   170
+
+static bool32 IsAshenTintMap(void)
+{
+    u32 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    switch (map)
+    {
+    case MAP_WITHERED_WALK:
+    case MAP_GARDENSHADE:
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static s32 AshenTintChannel(s32 c, s32 luma, s32 mult)
+{
+    c += ((luma - c) * ASHEN_TINT_SAT) >> 8;
+    c = (c * mult) >> 8;
+    return c < 0 ? 0 : (c > 31 ? 31 : c);
+}
+
+// Tints BG palette slots [startPal, startPal + numPals) of gPlttBufferUnfaded (and gPlttBufferFaded if alsoFaded).
+void AshenTintBgPalettes(u32 startPal, u32 numPals, bool32 alsoFaded)
+{
+    u32 i;
+    if (!IsAshenTintMap())
+        return;
+    for (i = BG_PLTT_ID(startPal); i < BG_PLTT_ID(startPal + numPals); i++)
+    {
+        u32 color = gPlttBufferUnfaded[i];
+        s32 r = GET_R(color), g = GET_G(color), b = GET_B(color);
+        s32 luma = (r * 77 + g * 151 + b * 28) >> 8;
+        gPlttBufferUnfaded[i] = RGB2(AshenTintChannel(r, luma, ASHEN_TINT_R),
+                                     AshenTintChannel(g, luma, ASHEN_TINT_G),
+                                     AshenTintChannel(b, luma, ASHEN_TINT_B));
+        if (alsoFaded)
+            gPlttBufferFaded[i] = gPlttBufferUnfaded[i];
+    }
+}
+
 static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u16 size, bool8 skipFaded, u32 numPalsInPrimary)
 {
     if (tileset)
@@ -989,6 +1036,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
                 LoadPaletteFast(tileset->palettes, destOffset, size);
             gPlttBufferFaded[destOffset] = gPlttBufferUnfaded[destOffset] = RGB_BLACK;
             ApplyGlobalTintToPaletteEntries(destOffset + 1, (size - 2) >> 1);
+            AshenTintBgPalettes(destOffset / 16, size / PLTT_SIZE_4BPP, !skipFaded);
         }
         else if (tileset->isSecondary == TRUE)
         {
@@ -998,6 +1046,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
                 CpuCopy16(tileset->palettes[numPalsInPrimary], &gPlttBufferUnfaded[destOffset], size);
             else
                 LoadPaletteFast(tileset->palettes[numPalsInPrimary], destOffset, size);
+            AshenTintBgPalettes(destOffset / 16, size / PLTT_SIZE_4BPP, !skipFaded);
         }
         else
         {
@@ -1025,6 +1074,13 @@ void CopySecondaryTilesetToVramUsingHeap(struct MapLayout const *mapLayout)
 static void LoadPrimaryTilesetPalette(struct MapLayout const *mapLayout)
 {
     LoadTilesetPalette(mapLayout->primaryTileset, 0, GetNumPalsInPrimary(mapLayout) * PLTT_SIZE_4BPP, FALSE, GetNumPalsInPrimary(mapLayout));
+}
+
+// Ashen Requiem: crossing a map connection only reloads the secondary palettes; reload the primary ones too so
+// the withered tint switches on and off with the map.
+void ReloadPrimaryTilesetPaletteUnfaded(struct MapLayout const *mapLayout)
+{
+    LoadTilesetPalette(mapLayout->primaryTileset, 0, GetNumPalsInPrimary(mapLayout) * PLTT_SIZE_4BPP, TRUE, GetNumPalsInPrimary(mapLayout));
 }
 
 void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout, bool8 skipFaded)

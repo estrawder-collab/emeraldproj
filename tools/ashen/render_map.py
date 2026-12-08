@@ -52,6 +52,16 @@ ppal, spal = load_pal(pd), load_pal(sd)
 FR = 'frlg' in pd
 NP, NT = (7, 640) if FR else (6, 512)
 pals = ppal[:NP] + spal[NP:13] + ppal[13:]
+# ASHEN_TINT=s,r,g,b previews src/fieldmap.c AshenTintColor (same integer math on 5-bit channels)
+if os.environ.get('ASHEN_TINT'):
+    S, MR, MG, MB = (int(v) for v in os.environ['ASHEN_TINT'].split(','))
+    def tint(c):
+        r, g, b = (v >> 3 for v in c)
+        l = (r * 77 + g * 151 + b * 28) >> 8
+        r, g, b = (v + (((l - v) * S) >> 8) for v in (r, g, b))
+        r, g, b = (r * MR) >> 8, (g * MG) >> 8, (b * MB) >> 8
+        return tuple(min(31, max(0, v)) << 3 for v in (r, g, b))
+    pals = [[tint(c) for c in pl] if i < 13 else pl for i, pl in enumerate(pals)]
 tiles = load_tiles(pd)
 tiles = tiles[:NT] + [[[0]*8]*8] * max(0, NT - len(tiles))
 tiles += load_tiles(sd)
