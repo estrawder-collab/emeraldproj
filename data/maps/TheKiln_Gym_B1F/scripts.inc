@@ -1,0 +1,44 @@
+@ Ashen Requiem: Gym 4 basement (Lavaridge gym B1F layout). Trainer scripts are in TheKiln_Gym_1F/scripts.inc.
+
+TheKiln_Gym_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, TheKiln_Gym_B1F_OnTransition
+	.byte 0
+
+TheKiln_Gym_B1F_OnTransition:
+	call TheKiln_Gym_B1F_EventScript_SetTrainerTempVars
+	call TheKiln_Gym_B1F_EventScript_CheckBuryTrainers
+	end
+
+TheKiln_Gym_B1F_EventScript_SetTrainerTempVars::
+	setvar VAR_TEMP_7, 0
+	setvar VAR_TEMP_8, 0
+	setvar VAR_TEMP_9, 0
+	setvar VAR_TEMP_A, 0
+	goto_if_defeated TRAINER_KILN_GYM_JACE, TheKiln_Gym_B1F_EventScript_TempVar1
+	setvar VAR_TEMP_7, 1
+TheKiln_Gym_B1F_EventScript_TempVar1::
+	goto_if_defeated TRAINER_KILN_GYM_KEEGAN, TheKiln_Gym_B1F_EventScript_TempVar2
+	setvar VAR_TEMP_8, 1
+TheKiln_Gym_B1F_EventScript_TempVar2::
+	goto_if_defeated TRAINER_KILN_GYM_JEFF, TheKiln_Gym_B1F_EventScript_TempVar3
+	setvar VAR_TEMP_9, 1
+TheKiln_Gym_B1F_EventScript_TempVar3::
+	goto_if_defeated TRAINER_KILN_GYM_ELI, TheKiln_Gym_B1F_EventScript_EndTempVars
+	setvar VAR_TEMP_A, 1
+TheKiln_Gym_B1F_EventScript_EndTempVars::
+	return
+
+TheKiln_Gym_B1F_EventScript_CheckBuryTrainers::
+	goto_if_defeated TRAINER_KILN_GYM_JACE, TheKiln_Gym_B1F_EventScript_Bury1
+	setobjectmovementtype LOCALID_KILN_GYM_JACE, MOVEMENT_TYPE_BURIED
+TheKiln_Gym_B1F_EventScript_Bury1::
+	goto_if_defeated TRAINER_KILN_GYM_KEEGAN, TheKiln_Gym_B1F_EventScript_Bury2
+	setobjectmovementtype LOCALID_KILN_GYM_KEEGAN, MOVEMENT_TYPE_BURIED
+TheKiln_Gym_B1F_EventScript_Bury2::
+	goto_if_defeated TRAINER_KILN_GYM_JEFF, TheKiln_Gym_B1F_EventScript_Bury3
+	setobjectmovementtype LOCALID_KILN_GYM_JEFF, MOVEMENT_TYPE_BURIED
+TheKiln_Gym_B1F_EventScript_Bury3::
+	goto_if_defeated TRAINER_KILN_GYM_ELI, TheKiln_Gym_B1F_EventScript_EndBury
+	setobjectmovementtype LOCALID_KILN_GYM_ELI, MOVEMENT_TYPE_BURIED
+TheKiln_Gym_B1F_EventScript_EndBury::
+	return

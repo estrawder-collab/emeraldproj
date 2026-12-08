@@ -993,6 +993,8 @@ static bool32 IsAshenTintMap(void)
     {
     case MAP_WITHERED_WALK:
     case MAP_GARDENSHADE:
+    case MAP_GLASSFIELDS:
+    case MAP_THE_KILN:
         return TRUE;
     }
     return FALSE;

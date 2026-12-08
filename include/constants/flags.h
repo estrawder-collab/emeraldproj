@@ -84,14 +84,14 @@
 #define FLAG_RECEIVED_SOIL_REPORT 0x3E // Ashen Requiem: Fern's soil report (radiation, not fire)
 #define FLAG_HIDE_RUST_WREN_WEST 0x3F // Ashen Requiem: Wren for the Rustline checkpoint distraction
 #define FLAG_HIDE_GARDEN_GYM_FERN 0x40 // Ashen Requiem: Fern in her gym (leaves for the lab after the badge)
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
+#define FLAG_HIDE_RUST_BRAM 0x41 // Ashen Requiem: Bram at the Rustline north gate (appears for the gate scene)
+#define FLAG_HIDE_KILN_WREN 0x42 // Ashen Requiem: Wren in The Kiln (appears once the north gate opens)
+#define FLAG_HIDE_KILN_CLINIC_BRAM 0x43 // Ashen Requiem: Bram in the Kiln clinic (leaves once the manifest is found)
+#define FLAG_HIDE_KILN_CLINIC_OFFICER 0x44 // Ashen Requiem: Halcyon wellness officer in the Kiln clinic scene
+#define FLAG_HIDE_KILN_GYM_BRAM 0x45 // Ashen Requiem: Bram in his gym (appears once the manifest is found)
+#define FLAG_RECEIVED_BURN_MANIFEST 0x46 // Ashen Requiem: Voss's burn manifest from the Furnace Tunnels
+#define FLAG_DEFEATED_KILN_GYM 0x47 // Ashen Requiem: beat Bram Holloway
+#define FLAG_HIDE_FURNACE_VOSS 0x48 // Ashen Requiem: Voss in the Furnace Tunnels (flees after his defeat)
 #define FLAG_UNUSED_0x049    0x49 // Unused Flag
 #define FLAG_UNUSED_0x04A    0x4A // Unused Flag
 #define FLAG_UNUSED_0x04B    0x4B // Unused Flag

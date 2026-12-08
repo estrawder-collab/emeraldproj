@@ -215,6 +215,9 @@ void NewGameInitData(void)
     FlagSet(FLAG_HIDE_GARDEN_WREN);
     FlagSet(FLAG_HIDE_GARDEN_LAB_FERN);
     FlagSet(FLAG_HIDE_RUST_WREN_WEST);
+    FlagSet(FLAG_HIDE_RUST_BRAM);
+    FlagSet(FLAG_HIDE_KILN_WREN);
+    FlagSet(FLAG_HIDE_KILN_GYM_BRAM);
     ClearPokeblocks();
     ClearDecorationInventories();
     InitEasyChatPhrases();

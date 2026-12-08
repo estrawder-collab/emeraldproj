@@ -1,0 +1,249 @@
+@ Ashen Requiem: Glassfields (Route 111 layout). Ash road north of Rustline; the blast fused the dunes to glass.
+@ The vanilla desert-sandstorm triggers are not copied, so the dunes are open.
+
+Glassfields_MapScripts::
+	.byte 0
+
+@ ---------------- trainers ----------------
+Glassfields_EventScript_Celina::
+	trainerbattle_single TRAINER_GLASS_CELINA, Glassfields_Text_CelinaIntro, Glassfields_Text_CelinaDefeat
+	msgbox Glassfields_Text_CelinaPost, MSGBOX_AUTOCLOSE
+	end
+
+Glassfields_EventScript_Beau::
+	trainerbattle_single TRAINER_GLASS_BEAU, Glassfields_Text_BeauIntro, Glassfields_Text_BeauDefeat
+	msgbox Glassfields_Text_BeauPost, MSGBOX_AUTOCLOSE
+	end
+
+Glassfields_EventScript_Heidi::
+	trainerbattle_single TRAINER_GLASS_HEIDI, Glassfields_Text_HeidiIntro, Glassfields_Text_HeidiDefeat
+	msgbox Glassfields_Text_HeidiPost, MSGBOX_AUTOCLOSE
+	end
+
+Glassfields_EventScript_Becky::
+	trainerbattle_single TRAINER_GLASS_BECKY, Glassfields_Text_BeckyIntro, Glassfields_Text_BeckyDefeat
+	msgbox Glassfields_Text_BeckyPost, MSGBOX_AUTOCLOSE
+	end
+
+Glassfields_EventScript_Bryan::
+	trainerbattle_single TRAINER_GLASS_BRYAN, Glassfields_Text_BryanIntro, Glassfields_Text_BryanDefeat
+	msgbox Glassfields_Text_BryanPost, MSGBOX_AUTOCLOSE
+	end
+
+Glassfields_EventScript_Branden::
+	trainerbattle_single TRAINER_GLASS_BRANDEN, Glassfields_Text_BrandenIntro, Glassfields_Text_BrandenDefeat
+	msgbox Glassfields_Text_BrandenPost, MSGBOX_AUTOCLOSE
+	end
+
+@ ---------------- people ----------------
+Glassfields_EventScript_Scavenger::
+	msgbox Glassfields_Text_Scavenger, MSGBOX_NPC
+	end
+
+Glassfields_EventScript_Trucker::
+	msgbox Glassfields_Text_Trucker, MSGBOX_NPC
+	end
+
+Glassfields_EventScript_Hiker::
+	msgbox Glassfields_Text_Hiker, MSGBOX_NPC
+	end
+
+Glassfields_EventScript_Girl::
+	msgbox Glassfields_Text_Girl, MSGBOX_NPC
+	end
+
+@ ---------------- signs ----------------
+Glassfields_EventScript_SouthSign::
+	msgbox Glassfields_Text_SouthSign, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_KilnSign::
+	msgbox Glassfields_Text_KilnSign, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_NorthSign::
+	msgbox Glassfields_Text_NorthSign, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_BoardedHouseSign::
+	msgbox Glassfields_Text_BoardedHouseSign, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_BoardedDoor::
+	msgbox Glassfields_Text_BoardedDoor, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_SurveyStation::
+	msgbox Glassfields_Text_SurveyStation, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_SurveyStationSign::
+	msgbox Glassfields_Text_SurveyStationSign, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_SealedRuins::
+	msgbox Glassfields_Text_SealedRuins, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_CoolingStack::
+	msgbox Glassfields_Text_CoolingStack, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_RestStopSign::
+	msgbox Glassfields_Text_RestStopSign, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_GlassTip::
+	msgbox Glassfields_Text_GlassTip, MSGBOX_SIGN
+	end
+
+@ ---------------- text ----------------
+Glassfields_Text_CelinaIntro:
+	.string "I dig up old CORE parts and sell\n"
+	.string "them for scrap. This is MY patch!$"
+
+Glassfields_Text_CelinaDefeat:
+	.string "Fine, fine. Dig somewhere else.$"
+
+Glassfields_Text_CelinaPost:
+	.string "Bits of the CORE landed all over\n"
+	.string "these dunes.\p"
+	.string "HALCYON pays double for anything\n"
+	.string "with a serial number. Odd, right?$"
+
+Glassfields_Text_BeauIntro:
+	.string "Camping in the GLASSFIELDS!\n"
+	.string "It's like sleeping on a mirror!$"
+
+Glassfields_Text_BeauDefeat:
+	.string "Shattered!$"
+
+Glassfields_Text_BeauPost:
+	.string "At night the glass glows a\n"
+	.string "little. Pretty, huh?\p"
+	.string "...It's not supposed to do that,\n"
+	.string "is it.$"
+
+Glassfields_Text_HeidiIntro:
+	.string "Cactus POKéMON are the only\n"
+	.string "things that grow out here!$"
+
+Glassfields_Text_HeidiDefeat:
+	.string "Ouch, prickly loss.$"
+
+Glassfields_Text_HeidiPost:
+	.string "Cactus don't need much water.\n"
+	.string "Good thing. There isn't any.$"
+
+Glassfields_Text_BeckyIntro:
+	.string "Watch your step! The sand pits\n"
+	.string "out here swallow people!$"
+
+Glassfields_Text_BeckyDefeat:
+	.string "I sank...$"
+
+Glassfields_Text_BeckyPost:
+	.string "My TRAPINCH dug up a HALCYON\n"
+	.string "helmet yesterday.\p"
+	.string "There was a dosimeter clipped to\n"
+	.string "it. The needle was stuck at max.$"
+
+Glassfields_Text_BryanIntro:
+	.string "Climbed every rock between here\n"
+	.string "and THE KILN. Let's rumble!$"
+
+Glassfields_Text_BryanDefeat:
+	.string "Rolled right over me.$"
+
+Glassfields_Text_BryanPost:
+	.string "Soil trucks run this road day\n"
+	.string "and night now. Heading west, to\l"
+	.string "THE KILN.\p"
+	.string "Drivers wear masks. They never\n"
+	.string "stop for anybody.$"
+
+Glassfields_Text_BrandenIntro:
+	.string "HALCYON survey team. This sector\n"
+	.string "is under measurement. Leave.$"
+
+Glassfields_Text_BrandenDefeat:
+	.string "That reading's going in my\n"
+	.string "report.$"
+
+Glassfields_Text_BrandenPost:
+	.string "We measure the glass every week.\n"
+	.string "The numbers go down, slowly.\p"
+	.string "Officially, we measure nothing.$"
+
+Glassfields_Text_Scavenger:
+	.string "Eight years ago the sky went\n"
+	.string "white. Next morning the sand\l"
+	.string "out here was glass.\p"
+	.string "Fire doesn't do that, kid. Not\n"
+	.string "ordinary fire.$"
+
+Glassfields_Text_Trucker:
+	.string "I used to drive soil trucks for\n"
+	.string "HALCYON. Good money.\p"
+	.string "Then my gums started bleeding.\n"
+	.string "I quit. Now I just walk.$"
+
+Glassfields_Text_Hiker:
+	.string "That tower in the dunes is an\n"
+	.string "old CORE cooling stack.\p"
+	.string "The blast threw it all the way\n"
+	.string "out here. Think about that.$"
+
+Glassfields_Text_Girl:
+	.string "There used to be a rest stop up\n"
+	.string "here. Now it's just us and the\l"
+	.string "berries.$"
+
+Glassfields_Text_SouthSign:
+	.string "GLASSFIELDS\n"
+	.string "{DOWN_ARROW} RUSTLINE$"
+
+Glassfields_Text_KilnSign:
+	.string "GLASSFIELDS\n"
+	.string "{LEFT_ARROW} THE KILN$"
+
+Glassfields_Text_NorthSign:
+	.string "GLASSFIELDS\n"
+	.string "{UP_ARROW} OLD HIGHWAY (CLOSED)$"
+
+Glassfields_Text_BoardedHouseSign:
+	.string "A family name used to be painted\n"
+	.string "here. HALCYON paint covers it.$"
+
+Glassfields_Text_BoardedDoor:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is boarded shut. Ash\n"
+	.string "has drifted against it.$"
+
+Glassfields_Text_SurveyStation:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The doors are locked. Through\n"
+	.string "the glass you can see racks of\l"
+	.string "humming equipment.$"
+
+Glassfields_Text_SurveyStationSign:
+	.string "HALCYON INDUSTRIES\n"
+	.string "FIELD SURVEY STATION 3\l"
+	.string "AUTHORIZED STAFF ONLY$"
+
+Glassfields_Text_SealedRuins:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}An old stone doorway, sealed\n"
+	.string "with fresh concrete.$"
+
+Glassfields_Text_CoolingStack:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A huge cracked chimney stands in\n"
+	.string "the dunes, half buried in glass.\p"
+	.string "Stamped on its side:\n"
+	.string "CORE COOLING STACK 2.$"
+
+Glassfields_Text_RestStopSign:
+	.string "OLD REST STOP\n"
+	.string "Closed until further notice.$"
+
+Glassfields_Text_GlassTip:
+	.string "WARNING: FUSED SAND IS SHARP.\n"
+	.string "Do not walk barefoot.\l"
+	.string "Do not take glass home.$"

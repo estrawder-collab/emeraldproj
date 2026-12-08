@@ -134,7 +134,10 @@ Gardenshade_Text_WrenKiln:
 	.string "leaked, and HALCYON hid it.\p"
 	.string "And the people at THE KILN are\n"
 	.string "the ones getting sick...\p"
-	.string "We need a way in there.$"
+	.string "FERN's foundry friend is meeting\n"
+	.string "you at RUSTLINE's north gate?\p"
+	.string "Then I'm finding my own way in.\n"
+	.string "Don't ask how.$"
 
 Gardenshade_Text_ClarkIntro:
 	.string "Decontamination zone! Civilians\n"

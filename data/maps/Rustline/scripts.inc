@@ -65,6 +65,7 @@ Rustline_EventScript_DepotGuard::
 Rustline_EventScript_GateGuard::
 	lock
 	faceplayer
+	goto_if_ge VAR_KILN_STATE, 1, Rustline_EventScript_GateGuardOpen
 	goto_if_set FLAG_BADGE02_GET, Rustline_EventScript_GateGuardBadge
 	msgbox Rustline_Text_GateGuard, MSGBOX_DEFAULT
 	release
@@ -333,3 +334,92 @@ Rustline_Text_WrenNoTruck:
 	.string "I'll grab my bag and catch up\n"
 	.string "in GARDENSHADE. The botanist\l"
 	.string "there is our next lead.$"
+
+@ ---------------- north gate to THE KILN (VAR_KILN_STATE 0 -> 1, story 11 -> 12) ----------------
+Rustline_EventScript_GateGuardOpen::
+	msgbox Rustline_Text_GateGuardOpen, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_NorthGate::
+	lockall
+	goto_if_ge VAR_ASHEN_STORY, 11, Rustline_EventScript_BramVouches
+	msgbox Rustline_Text_NorthGateStop, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Rustline_Movement_PushBackDown
+	waitmovement 0
+	releaseall
+	end
+
+Rustline_EventScript_BramVouches::
+	msgbox Rustline_Text_NorthGateStop, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_HIDE_RUST_BRAM
+	addobject LOCALID_RUSTLINE_BRAM
+	applymovement LOCALID_RUSTLINE_BRAM, Rustline_Movement_BramArrives
+	waitmovement 0
+	msgbox Rustline_Text_BramToGuards, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_RUSTLINE_GATE_1, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox Rustline_Text_GuardsGiveIn, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_RUSTLINE_BRAM, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox Rustline_Text_BramToPlayer, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_RUSTLINE_BRAM, Rustline_Movement_BramLeaves
+	waitmovement 0
+	removeobject LOCALID_RUSTLINE_BRAM
+	setflag FLAG_HIDE_RUST_BRAM
+	setflag FLAG_HIDE_GARDEN_WREN
+	clearflag FLAG_HIDE_KILN_WREN
+	setvar VAR_KILN_STATE, 1
+	setvar VAR_ASHEN_STORY, 12
+	releaseall
+	end
+
+Rustline_Movement_PushBackDown:
+	walk_down
+	step_end
+
+Rustline_Movement_BramArrives:
+	walk_down
+	step_end
+
+Rustline_Movement_BramLeaves:
+	walk_up
+	walk_up
+	step_end
+
+Rustline_Text_GateGuardOpen:
+	.string "HALCYON SECURITY: HOLLOWAY's\n"
+	.string "apprentice. Go on, then.\p"
+	.string "And keep your mouth shut about\n"
+	.string "whatever you see up there.$"
+
+Rustline_Text_NorthGateStop:
+	.string "HALCYON SECURITY: Hold it. This\n"
+	.string "road's for KILN crews only.$"
+
+Rustline_Text_BramToGuards:
+	.string "???: Stand down, both of you.\p"
+	.string "This one's with me. New furnace\n"
+	.string "apprentice. Starts today.$"
+
+Rustline_Text_GuardsGiveIn:
+	.string "HALCYON SECURITY: Nobody told\n"
+	.string "us about an apprentice, HOLLOWAY.\p"
+	.string "...Fine. Your crew, your problem.$"
+
+Rustline_Text_BramToPlayer:
+	.string "BRAM: BRAM HOLLOWAY. I run the\n"
+	.string "foundry at THE KILN.\p"
+	.string "FERN radioed last night. Said\n"
+	.string "you'd be carrying something\l"
+	.string "HALCYON wants buried.\p"
+	.string "Take the road north through the\n"
+	.string "GLASSFIELDS. THE KILN's off the\l"
+	.string "west fork.\p"
+	.string "Find me at the clinic. That's\n"
+	.string "where my crew is these days.$"

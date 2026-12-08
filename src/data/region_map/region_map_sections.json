@@ -1654,6 +1654,18 @@
     {
       "id": "MAPSEC_GARDENSHADE",
       "name": "GARDENSHADE"
+    },
+    {
+      "id": "MAPSEC_GLASSFIELDS",
+      "name": "GLASSFIELDS"
+    },
+    {
+      "id": "MAPSEC_THE_KILN",
+      "name": "THE KILN"
+    },
+    {
+      "id": "MAPSEC_FURNACE_TUNNELS",
+      "name": "FURNACE TUNNELS"
     }
   ]
 }

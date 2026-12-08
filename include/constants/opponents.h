@@ -895,6 +895,25 @@
 #define TRAINER_GARDENSHADE_GYM_ROSA       TRAINER_EDWARDO
 #define TRAINER_GARDENSHADE_GYM_DARIUS     TRAINER_DARIUS
 #define TRAINER_FERN_OKONKWO_1             TRAINER_HUMBERTO
+#define TRAINER_GLASS_CELINA               TRAINER_CELINA
+#define TRAINER_GLASS_BEAU                 TRAINER_BEAU
+#define TRAINER_GLASS_HEIDI                TRAINER_HEIDI
+#define TRAINER_GLASS_BECKY                TRAINER_BECKY
+#define TRAINER_GLASS_BRYAN                TRAINER_BRYAN
+#define TRAINER_GLASS_BRANDEN              TRAINER_BRANDEN
+#define TRAINER_FURNACE_CREW_1             TRAINER_GRUNT_MT_CHIMNEY_1
+#define TRAINER_FURNACE_CREW_2             TRAINER_GRUNT_JAGGED_PASS
+#define TRAINER_FURNACE_GUARD              TRAINER_GRUNT_MT_CHIMNEY_2
+#define TRAINER_FURNACE_VOSS               TRAINER_TABITHA_MT_CHIMNEY
+#define TRAINER_KILN_GYM_COLE              TRAINER_COLE
+#define TRAINER_KILN_GYM_GERALD            TRAINER_GERALD
+#define TRAINER_KILN_GYM_AXLE              TRAINER_AXLE
+#define TRAINER_KILN_GYM_DANIELLE          TRAINER_DANIELLE
+#define TRAINER_KILN_GYM_JACE              TRAINER_JACE
+#define TRAINER_KILN_GYM_KEEGAN            TRAINER_KEEGAN
+#define TRAINER_KILN_GYM_JEFF              TRAINER_JEFF
+#define TRAINER_KILN_GYM_ELI               TRAINER_ELI
+#define TRAINER_BRAM_HOLLOWAY_1            TRAINER_MAXIE_MT_CHIMNEY
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled

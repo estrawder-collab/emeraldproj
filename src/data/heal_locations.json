@@ -383,6 +383,14 @@
       "y": 4,
       "respawn_map": "MAP_GARDENSHADE_CLINIC",
       "respawn_npc": "LOCALID_GARDENSHADE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_THE_KILN_CLINIC",
+      "map": "MAP_THE_KILN",
+      "x": 9,
+      "y": 7,
+      "respawn_map": "MAP_THE_KILN_CLINIC",
+      "respawn_npc": "LOCALID_KILN_NURSE"
     }
   ]
 }
