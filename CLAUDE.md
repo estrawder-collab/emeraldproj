@@ -20,18 +20,25 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Rustline (Mauville layout): eviction scene + Wren, Wren's workshop, depot guard, wrecked Core Shuttle
   car (assessor fight, parent's engineer ID), Nadia's gym (Mauville barrier puzzle, Tailwind, Rivet Badge,
   TM Steel Wing), clinic, mart. Built by `tools/ashen/gen_badge2.py` + hand-written scripts.inc files.
-- Not yet playtested in BizHawk: badge 2 chapter.
-- Next: Gardenshade + badge 3 (Fern Okonkwo, Grass, Grassy Terrain, cap 26). Rustline's north roads are
-  the exit (guards there now; Mauville layout has no up connection yet).
+- Done: badge 3 chapter — Rustline west checkpoint (Wren's fake-truck distraction once story = 7),
+  Withered Walk (Route 117 layout), Gardenshade (Verdanturf layout): Wren arrival scene, Halcyon decon crew,
+  Fern's gym (Fortree rotating gates, Grassy Terrain, Thorn Badge, TM Bullet Seed), Okonkwo lab (soil report:
+  radiation, not fire), clinic, mart. Built by `tools/ashen/gen_badge3.py` + hand-written scripts.inc files.
+- Not yet playtested in BizHawk: badge 2 and badge 3 chapters.
+- Next: THE KILN + badge 4 (cap 38). Rustline's north roads are the closed road to THE KILN (guards at
+  (15,1), (17,1)); Mauville layout has no up connection yet. Gardenshade's tunnel (8,1) is caved in.
 - Corin's pier teams use hand-picked moves for fair lv5 fights (see trainers.party comment).
 
 ## Conventions
 - Maps live in group `gMapGroup_AshenRequiem`. Map script includes go next to
   `AbandonedShip_Deck/scripts.inc` in `data/event_scripts.s` — NOT inside the `.if IS_FRLG` block.
 - Story progress: `VAR_ASHEN_STORY` (0 ferry, 1 pier, 2 after Corin, 3 got Pokedex, 4 badge 1,
-  5 met Wren in Rustline, 6 found parent's ID in the rail car, 7 badge 2).
-  `VAR_SALTGATE_STATE` 1 = north gate open. New flags reuse `FLAG_UNUSED_0x0xx` slots in
-  `include/constants/flags.h`; free ones start at 0x039.
+  5 met Wren in Rustline, 6 found parent's ID in the rail car, 7 badge 2, 8 past the Rustline west
+  checkpoint, 9 Wren in Gardenshade, 10 badge 3, 11 got Fern's soil report).
+  `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open.
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; free ones start at 0x041.
+  Free vars: `VAR_UNUSED_0x409D` and up.
+- Rotating gates are keyed by map in `src/rotating_gate.c` (`MAP_GARDENSHADE_GYM` shares the Fortree puzzle).
 - Trainers: free trainer slots are used up (855–863 are ours). New trainers RECYCLE unused vanilla
   Hoenn trainers in `src/data/trainers.party`: rename the constant in `include/constants/opponents.h`
   add an alias, and log it in `docs/ashen_requiem/trainer_slots.md`. Never recycle anything in `gRematchTable`.

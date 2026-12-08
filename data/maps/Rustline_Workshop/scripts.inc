@@ -68,9 +68,11 @@ Rustline_Workshop_Text_WrenAfterDepot:
 Rustline_Workshop_Text_WrenAfterBadge:
 	.string "WREN: Two badges! You're actually\n"
 	.string "good at this.\p"
-	.string "The north road's still locked.\n"
-	.string "When it opens, I'm coming with\l"
-	.string "you. No arguments.$"
+	.string "HALCYON shut the west road to\n"
+	.string "GARDENSHADE. Head over there,\l"
+	.string "I've got an idea.\p"
+	.string "And I'm coming with you after.\n"
+	.string "No arguments.$"
 
 Rustline_Workshop_Text_Uncle:
 	.string "WREN's been fixing things since\n"

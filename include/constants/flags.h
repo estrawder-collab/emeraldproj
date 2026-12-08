@@ -76,14 +76,14 @@
 #define FLAG_RECEIVED_TM_STEEL_WING_RUST 0x36 // Ashen Requiem: TM Steel Wing from Nadia
 #define FLAG_HIDE_WORKSHOP_WREN 0x37 // Ashen Requiem: Wren in the scrap workshop (until the eviction scene)
 #define FLAG_RECEIVED_WREN_GIFT 0x38 // Ashen Requiem: Wren's salvaged Great Balls
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
+#define FLAG_HIDE_RUST_WEST_GUARDS 0x39 // Ashen Requiem: Halcyon checkpoint on Rustline west road
+#define FLAG_HIDE_GARDEN_WREN 0x3A // Ashen Requiem: Wren in Gardenshade (appears on arrival)
+#define FLAG_HIDE_GARDEN_LAB_FERN 0x3B // Ashen Requiem: Fern in her lab (appears after badge 3)
+#define FLAG_DEFEATED_GARDENSHADE_GYM 0x3C // Ashen Requiem: beat Fern Okonkwo
+#define FLAG_RECEIVED_TM_BULLET_SEED_GARDEN 0x3D // Ashen Requiem: TM Bullet Seed from Fern
+#define FLAG_RECEIVED_SOIL_REPORT 0x3E // Ashen Requiem: Fern's soil report (radiation, not fire)
+#define FLAG_HIDE_RUST_WREN_WEST 0x3F // Ashen Requiem: Wren for the Rustline checkpoint distraction
+#define FLAG_HIDE_GARDEN_GYM_FERN 0x40 // Ashen Requiem: Fern in her gym (leaves for the lab after the badge)
 #define FLAG_UNUSED_0x041    0x41 // Unused Flag
 #define FLAG_UNUSED_0x042    0x42 // Unused Flag
 #define FLAG_UNUSED_0x043    0x43 // Unused Flag

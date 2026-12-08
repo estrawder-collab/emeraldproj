@@ -61,7 +61,7 @@ Rustline_EventScript_DepotGuard::
 	msgbox Rustline_Text_DepotGuardPost, MSGBOX_AUTOCLOSE
 	end
 
-@ ---------------- north roads (Gardenshade, next chapter) ----------------
+@ ---------------- north roads (THE KILN, closed) ----------------
 Rustline_EventScript_GateGuard::
 	lock
 	faceplayer
@@ -193,15 +193,16 @@ Rustline_Text_DepotGuardPost:
 	.string "Better you than me.$"
 
 Rustline_Text_GateGuard:
-	.string "HALCYON SECURITY: GARDENSHADE is\n"
-	.string "under quarantine. Nobody goes\l"
-	.string "north. Not without clearance.$"
+	.string "HALCYON SECURITY: This road runs\n"
+	.string "north to THE KILN. Company works.\p"
+	.string "Employees and contractors only.\n"
+	.string "Move along.$"
 
 Rustline_Text_GateGuardBadge:
-	.string "HALCYON SECURITY: Two badges\n"
-	.string "doesn't make you clearance.\p"
-	.string "GARDENSHADE stays shut until the\n"
-	.string "botanist signs off. Orders.$"
+	.string "HALCYON SECURITY: Badges don't\n"
+	.string "open company gates, kid.\p"
+	.string "THE KILN's on a closed shift.\n"
+	.string "Nobody in, nobody out.$"
 
 Rustline_Text_RailWorker:
 	.string "I kept the switches running on\n"
@@ -240,3 +241,95 @@ Rustline_Text_DepotSign:
 Rustline_Text_CondemnedDoor:
 	.string "A notice is nailed to the door:\n"
 	.string "CONDEMNED - HALCYON INDUSTRIES$"
+
+@ ---------------- west road checkpoint (VAR_RUSTLINE_STATE 0 -> 1, story 7 -> 8) ----------------
+Rustline_EventScript_WestCheckpoint::
+	lockall
+	goto_if_ge VAR_ASHEN_STORY, 7, Rustline_EventScript_WrenDistraction
+	msgbox Rustline_Text_WestGuardStop, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Rustline_Movement_PushBack
+	waitmovement 0
+	releaseall
+	end
+
+Rustline_EventScript_WrenDistraction::
+	msgbox Rustline_Text_WestGuardStop, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_HIDE_RUST_WREN_WEST
+	addobject LOCALID_RUSTLINE_WREN_WEST
+	applymovement LOCALID_RUSTLINE_WREN_WEST, Rustline_Movement_WrenWestRuns
+	waitmovement 0
+	msgbox Rustline_Text_WrenTruck, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_RUSTLINE_WEST_GUARD_1, Common_Movement_ExclamationMark
+	applymovement LOCALID_RUSTLINE_WEST_GUARD_2, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Rustline_Text_GuardsCanal, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_RUSTLINE_WEST_GUARD_1
+	removeobject LOCALID_RUSTLINE_WEST_GUARD_2
+	setflag FLAG_HIDE_RUST_WEST_GUARDS
+	playse SE_EXIT
+	fadescreen FADE_FROM_BLACK
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox Rustline_Text_WrenNoTruck, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_RUSTLINE_WREN_WEST, Rustline_Movement_WrenWestLeaves
+	waitmovement 0
+	removeobject LOCALID_RUSTLINE_WREN_WEST
+	setflag FLAG_HIDE_RUST_WREN_WEST
+	setflag FLAG_HIDE_WORKSHOP_WREN
+	setvar VAR_RUSTLINE_STATE, 1
+	setvar VAR_ASHEN_STORY, 8
+	releaseall
+	end
+
+Rustline_EventScript_WestGuard::
+	msgbox Rustline_Text_WestGuardStop, MSGBOX_NPC
+	end
+
+Rustline_Movement_PushBack:
+	walk_right
+	step_end
+
+Rustline_Movement_WrenWestRuns:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+Rustline_Movement_WrenWestLeaves:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+Rustline_Text_WestGuardStop:
+	.string "HALCYON SECURITY: West road's\n"
+	.string "closed. GARDENSHADE is under\l"
+	.string "decontamination.\p"
+	.string "No clearance, no entry.$"
+
+Rustline_Text_WrenTruck:
+	.string "WREN: HEY! HALCYON!\p"
+	.string "Your truck's rolling down the\n"
+	.string "hill! It's heading for the canal!\p"
+	.string "Somebody left the brake off!$"
+
+Rustline_Text_GuardsCanal:
+	.string "HALCYON SECURITY: The survey\n"
+	.string "truck?! That's on our tab!\p"
+	.string "Move, move!$"
+
+Rustline_Text_WrenNoTruck:
+	.string "WREN: There's no truck.\n"
+	.string "There's barely a canal.\p"
+	.string "Go, before they work it out!\p"
+	.string "I'll grab my bag and catch up\n"
+	.string "in GARDENSHADE. The botanist\l"
+	.string "there is our next lead.$"

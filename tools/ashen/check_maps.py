@@ -21,7 +21,7 @@ for name in json.load(open('data/maps/map_groups.json'))['gMapGroup_AshenRequiem
         global problems; problems += 1; print(f'{name}: {msg}')
     for o in m['object_events']:
         if o['graphics_id'] not in emer: bad(f"{o['local_id']} uses {o['graphics_id']}, which is FRLG-only or unknown in Emerald")
-        if not walk(o['x'], o['y']): bad(f"{o['local_id']} stands on a blocked tile {o['x']},{o['y']}")
+        if not walk(o['x'], o['y']) and o['graphics_id'] != 'OBJ_EVENT_GFX_BERRY_TREE': bad(f"{o['local_id']} stands on a blocked tile {o['x']},{o['y']}")
         if o['trainer_type'] != 'TRAINER_TYPE_NONE' and o['movement_type'] in D:
             dx, dy = D[o['movement_type']]
             for i in range(1, int(o['trainer_sight_or_berry_tree_id']) + 1):

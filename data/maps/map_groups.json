@@ -1175,6 +1175,12 @@
     "Rustline_Mart",
     "Rustline_Workshop",
     "Rustline_RailCar",
-    "Rustline_Gym"
+    "Rustline_Gym",
+    "WitheredWalk",
+    "Gardenshade",
+    "Gardenshade_Clinic",
+    "Gardenshade_Mart",
+    "Gardenshade_Lab",
+    "Gardenshade_Gym"
   ]
 }

@@ -1646,6 +1646,14 @@
     {
       "id": "MAPSEC_RUSTLINE",
       "name": "RUSTLINE"
+    },
+    {
+      "id": "MAPSEC_WITHERED_WALK",
+      "name": "WITHERED WALK"
+    },
+    {
+      "id": "MAPSEC_GARDENSHADE",
+      "name": "GARDENSHADE"
     }
   ]
 }

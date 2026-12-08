@@ -1,0 +1,221 @@
+@ Ashen Requiem: Gardenshade (Verdanturf layout). Badge 3 town: the dead garden district.
+
+Gardenshade_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Gardenshade_OnFrame
+	.byte 0
+
+Gardenshade_OnFrame:
+	map_script_2 VAR_ASHEN_STORY, 8, Gardenshade_EventScript_ArrivalScene
+	.2byte 0
+
+@ ---------------- arrival: Wren catches up (story 8 -> 9) ----------------
+Gardenshade_EventScript_ArrivalScene::
+	lockall
+	clearflag FLAG_HIDE_GARDEN_WREN
+	addobject LOCALID_GARDENSHADE_WREN
+	playse SE_PIN
+	applymovement LOCALID_GARDENSHADE_WREN, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Gardenshade_Text_WrenArrives, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_ASHEN_STORY, 9
+	releaseall
+	end
+
+Gardenshade_EventScript_Wren::
+	lock
+	faceplayer
+	goto_if_ge VAR_ASHEN_STORY, 11, Gardenshade_EventScript_WrenKiln
+	goto_if_ge VAR_ASHEN_STORY, 10, Gardenshade_EventScript_WrenGoToLab
+	msgbox Gardenshade_Text_WrenGym, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_WrenGoToLab::
+	msgbox Gardenshade_Text_WrenGoToLab, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_WrenKiln::
+	msgbox Gardenshade_Text_WrenKiln, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------- decon crew ----------------
+Gardenshade_EventScript_Clark::
+	trainerbattle_single TRAINER_GARDENSHADE_CLARK, Gardenshade_Text_ClarkIntro, Gardenshade_Text_ClarkDefeat
+	msgbox Gardenshade_Text_ClarkPost, MSGBOX_AUTOCLOSE
+	end
+
+Gardenshade_EventScript_Dawson::
+	trainerbattle_single TRAINER_GARDENSHADE_DAWSON, Gardenshade_Text_DawsonIntro, Gardenshade_Text_DawsonDefeat
+	msgbox Gardenshade_Text_DawsonPost, MSGBOX_AUTOCLOSE
+	end
+
+@ ---------------- people ----------------
+Gardenshade_EventScript_Gardener::
+	msgbox Gardenshade_Text_Gardener, MSGBOX_NPC
+	end
+
+Gardenshade_EventScript_Twin::
+	msgbox Gardenshade_Text_Twin, MSGBOX_NPC
+	end
+
+Gardenshade_EventScript_OldWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE03_GET, Gardenshade_EventScript_OldWomanAfter
+	msgbox Gardenshade_Text_OldWoman, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_OldWomanAfter::
+	msgbox Gardenshade_Text_OldWomanAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------- signs ----------------
+Gardenshade_EventScript_TownSign::
+	msgbox Gardenshade_Text_TownSign, MSGBOX_SIGN
+	end
+
+Gardenshade_EventScript_LabSign::
+	msgbox Gardenshade_Text_LabSign, MSGBOX_SIGN
+	end
+
+Gardenshade_EventScript_GymSign::
+	msgbox Gardenshade_Text_GymSign, MSGBOX_SIGN
+	end
+
+Gardenshade_EventScript_TunnelSign::
+	msgbox Gardenshade_Text_TunnelSign, MSGBOX_SIGN
+	end
+
+Gardenshade_EventScript_TunnelBlocked::
+	msgbox Gardenshade_Text_TunnelBlocked, MSGBOX_SIGN
+	end
+
+Gardenshade_EventScript_BoardedDoor::
+	msgbox Gardenshade_Text_BoardedDoor, MSGBOX_SIGN
+	end
+
+@ ---------------- text ----------------
+Gardenshade_Text_WrenArrives:
+	.string "WREN: {PLAYER}! Over here!\p"
+	.string "Told you I'd catch up. I cut\n"
+	.string "through the old greenhouses.\p"
+	.string "...Look at this place.\p"
+	.string "GARDENSHADE used to be all\n"
+	.string "flowers. People came from all\l"
+	.string "over just to walk around it.\p"
+	.string "Now it's HALCYON crews in masks,\n"
+	.string "scrubbing dirt.\p"
+	.string "The botanist NADIA meant is FERN\n"
+	.string "OKONKWO. She runs the GYM too.\p"
+	.string "She won't talk to just anyone.\n"
+	.string "Beat her, and she'll have to\l"
+	.string "listen to us.$"
+
+Gardenshade_Text_WrenGym:
+	.string "WREN: FERN's GYM is the big dome\n"
+	.string "on the west side.\p"
+	.string "I'll keep watch out here. Those\n"
+	.string "masks are making me nervous.$"
+
+Gardenshade_Text_WrenGoToLab:
+	.string "WREN: She asked to see you at\n"
+	.string "her lab? That's the house south\l"
+	.string "of here. Go, go!$"
+
+Gardenshade_Text_WrenKiln:
+	.string "WREN: Not fire. Radiation.\p"
+	.string "If that's true, then the CORE\n"
+	.string "didn't just burn. Something\l"
+	.string "leaked, and HALCYON hid it.\p"
+	.string "And the people at THE KILN are\n"
+	.string "the ones getting sick...\p"
+	.string "We need a way in there.$"
+
+Gardenshade_Text_ClarkIntro:
+	.string "Decontamination zone! Civilians\n"
+	.string "keep back!$"
+
+Gardenshade_Text_ClarkDefeat:
+	.string "Ugh, I'm sweating in this suit.$"
+
+Gardenshade_Text_ClarkPost:
+	.string "Decon from a fire, sure.\p"
+	.string "Funny how the suits have dosage\n"
+	.string "badges on them, though.$"
+
+Gardenshade_Text_DawsonIntro:
+	.string "You've been tracking dirt through\n"
+	.string "a sealed area. Hold still.$"
+
+Gardenshade_Text_DawsonDefeat:
+	.string "Fine, fine. Just wipe your\n"
+	.string "shoes.$"
+
+Gardenshade_Text_DawsonPost:
+	.string "We bag the topsoil and truck it\n"
+	.string "north to THE KILN.\p"
+	.string "They say the furnaces there burn\n"
+	.string "anything clean.$"
+
+Gardenshade_Text_Gardener:
+	.string "I've turned this soil three\n"
+	.string "times. Compost, lime, everything.\p"
+	.string "Seeds sprout, then rot from the\n"
+	.string "inside before they open.$"
+
+Gardenshade_Text_Twin:
+	.string "Mama says the flowers are just\n"
+	.string "sleeping.\p"
+	.string "They've been sleeping a really\n"
+	.string "long time.$"
+
+Gardenshade_Text_OldWoman:
+	.string "FERN grew up in that lab. Her\n"
+	.string "mother kept the town's seed bank.\p"
+	.string "When the flowers died, she stopped\n"
+	.string "smiling and started measuring.$"
+
+Gardenshade_Text_OldWomanAfter:
+	.string "FERN was out walking last night.\n"
+	.string "First time in years.\p"
+	.string "Whatever you said to her, thank\n"
+	.string "you.$"
+
+Gardenshade_Text_TownSign:
+	.string "GARDENSHADE\n"
+	.string "“Where the flowers never close.”\p"
+	.string "A HALCYON plaque is bolted over\n"
+	.string "the bottom half:\p"
+	.string "“FLORA LOSSES IN THIS DISTRICT\n"
+	.string "WERE CAUSED BY SMOKE AND HEAT\l"
+	.string "FROM THE CORE FIRE.\p"
+	.string "DECONTAMINATION IN PROGRESS.\n"
+	.string "THANK YOU FOR YOUR PATIENCE.”$"
+
+Gardenshade_Text_LabSign:
+	.string "OKONKWO BOTANICAL LAB\n"
+	.string "Seed bank and soil studies$"
+
+Gardenshade_Text_GymSign:
+	.string "GARDENSHADE POKéMON GYM\n"
+	.string "LEADER: FERN OKONKWO\l"
+	.string "“The root of the matter.”$"
+
+Gardenshade_Text_TunnelSign:
+	.string "RUSTWAY TUNNEL\n"
+	.string "CLOSED BY ORDER OF HALCYON$"
+
+Gardenshade_Text_TunnelBlocked:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The tunnel has caved in. Fresh\n"
+	.string "concrete has been poured over\l"
+	.string "the rubble.$"
+
+Gardenshade_Text_BoardedDoor:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is boarded shut. A\n"
+	.string "HALCYON notice reads:\l"
+	.string "PROPERTY ACQUIRED.$"

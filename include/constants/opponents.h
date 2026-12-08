@@ -883,6 +883,18 @@
 #define TRAINER_RUSTLINE_GYM_BEN           TRAINER_BEN
 #define TRAINER_RUSTLINE_GYM_VIVIAN        TRAINER_VIVIAN
 #define TRAINER_NADIA_KURZ_1               TRAINER_ANGELO
+#define TRAINER_WITHERED_DEREK             TRAINER_DEREK
+#define TRAINER_WITHERED_BRANDI            TRAINER_BRANDI
+#define TRAINER_WITHERED_MELINA            TRAINER_MELINA
+#define TRAINER_WITHERED_AISHA             TRAINER_AISHA
+#define TRAINER_GARDENSHADE_CLARK          TRAINER_CLARK
+#define TRAINER_GARDENSHADE_DAWSON         TRAINER_DAWSON
+#define TRAINER_GARDENSHADE_GYM_JARED      TRAINER_JARED
+#define TRAINER_GARDENSHADE_GYM_FLINT      TRAINER_FLINT
+#define TRAINER_GARDENSHADE_GYM_ASHLEY     TRAINER_ASHLEY
+#define TRAINER_GARDENSHADE_GYM_ROSA       TRAINER_EDWARDO
+#define TRAINER_GARDENSHADE_GYM_DARIUS     TRAINER_DARIUS
+#define TRAINER_FERN_OKONKWO_1             TRAINER_HUMBERTO
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
