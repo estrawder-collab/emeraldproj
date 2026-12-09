@@ -94,3 +94,30 @@ Lanternrow_Tutor_Text_NoMoney:
 
 Lanternrow_Tutor_Text_Bye:
 	.string "Off you go. Mind the lanterns.$"
+
+@ TESTING: free RARE CANDY, as many times as you like. Remove before release.
+Lanternrow_Tutor_EventScript_Fence::
+	lock
+	faceplayer
+	msgbox Lanternrow_Tutor_Text_FencePitch, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 99
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_Tutor_EventScript_FenceFull
+	msgbox Lanternrow_Tutor_Text_FenceBye, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Tutor_EventScript_FenceFull::
+	msgbox Lanternrow_Tutor_Text_FenceFull, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Tutor_Text_FencePitch:
+	.string "These fell off a HALCYON truck.\n"
+	.string "Take them. On the house.$"
+
+Lanternrow_Tutor_Text_FenceBye:
+	.string "Come back when you run out.$"
+
+Lanternrow_Tutor_Text_FenceFull:
+	.string "Your bag's stuffed. Use some\n"
+	.string "first.$"

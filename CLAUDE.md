@@ -55,6 +55,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   wavers; Osric's cathedral gym (Dewford gym layout, dark until acolytes are beaten, Trick Room, Vigil Badge,
   TM Shadow Ball). Built by `tools/ashen/gen_badge7.py` + hand-written scripts.inc files.
 - Not yet playtested in BizHawk: badge 2 to 7 chapters and the field tools.
+- TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) gives
+  99 RARE CANDY every time you talk to him. Remove the object + Lanternrow_Tutor_EventScript_Fence before release.
 - Next: Skyway + badge 8 (Skye Arden, Flying, Tailwind, cap 56; Halcyon tries to silence you, monorail collapse).
   Brineworks' north edge (Route 115 slot) is still free; Old Quarter's right edge (Route 102 slot) too.
   Gardenshade's tunnel (8,1) is caved in.
