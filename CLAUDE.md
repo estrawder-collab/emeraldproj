@@ -88,10 +88,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   epilogue outside the Spire clinic (FLAG_TEMP_2 object, story 38); Maelis at the Core offers the Requiem choice:
   FLAG_REQUIEM_BURN or FLAG_REQUIEM_SEAL (story 39) + an ending card. Built by `tools/ashen/gen_league.py`.
 - Not yet playtested in BizHawk: badge 2 to 10 chapters, the League/ending and the field tools.
-- TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) gives
-  99 RARE CANDY every time you talk to him. Remove the object + Lanternrow_Tutor_EventScript_Fence before release.
+- TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) and a
+  second one in the player's flat (SaltgateDocks_PlayerFlat, LOCALID_FLAT_CANDY at 1,6) give 99 RARE CANDY every time
+  you talk to them. Remove both objects + their scripts before release.
+- Done: Demon stat editor (`src/ashen_stat_editor.c`, `special OpenAshenStatEditor` after `ChoosePartyMon`): a field
+  window (BG0, baseBlock 8, 24x16 tiles) editing one party mon's IVs, EVs (510 total) and nature (as
+  MON_DATA_HIDDEN_NATURE, like a mint). NPC "DEMON" in the player's flat (LOCALID_FLAT_STAT_EDITOR at 8,3), open
+  from the start for testing; the bible wants it unlocked by the Demon cheat code later.
 - The main story is complete. Open: postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL (Wren runs the Brineworks
-  gym in the postgame per the bible); Demon stat editor + Demon cheat code; Waterfall/Dive/Flash tools; playtesting;
+  gym in the postgame per the bible); Demon cheat code (should unlock the stat editor); Waterfall/Dive/Flash tools; playtesting;
   removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32); Brineworks north.
   Gardenshade's tunnel (8,1) is caved in.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).

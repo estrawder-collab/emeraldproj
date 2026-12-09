@@ -101,3 +101,75 @@ SaltgateDocks_PlayerFlat_Text_Rest:
 SaltgateDocks_PlayerFlat_Text_Rested:
 	.string "LANDLADY: There. Now go on, before\n"
 	.string "the ash settles on you again.$"
+
+@ The Demon stat editor: IVs, EVs and (hidden) nature of one party POKeMON (src/ashen_stat_editor.c).
+SaltgateDocks_PlayerFlat_EventScript_StatEditor::
+	lock
+	faceplayer
+	msgbox SaltgateDocks_PlayerFlat_Text_EditorWhich, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	goto_if_ge VAR_0x8004, PARTY_SIZE, SaltgateDocks_PlayerFlat_EventScript_EditorCancel
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, SaltgateDocks_PlayerFlat_EventScript_EditorEgg
+	msgbox SaltgateDocks_PlayerFlat_Text_EditorHowTo, MSGBOX_DEFAULT
+	closemessage
+	special OpenAshenStatEditor
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_EditorCancel
+	msgbox SaltgateDocks_PlayerFlat_Text_EditorDone, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_PlayerFlat_EventScript_EditorCancel::
+	msgbox SaltgateDocks_PlayerFlat_Text_EditorCancel, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_PlayerFlat_EventScript_EditorEgg::
+	msgbox SaltgateDocks_PlayerFlat_Text_EditorEgg, MSGBOX_DEFAULT
+	release
+	end
+
+@ TESTING ONLY: 99 Rare Candy every time. Remove before release (same as the Lanternrow fence).
+SaltgateDocks_PlayerFlat_EventScript_Candy::
+	lock
+	faceplayer
+	msgbox SaltgateDocks_PlayerFlat_Text_CandyPitch, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 99
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_CandyFull
+	release
+	end
+
+SaltgateDocks_PlayerFlat_EventScript_CandyFull::
+	msgbox SaltgateDocks_PlayerFlat_Text_CandyFull, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_PlayerFlat_Text_EditorWhich:
+	.string "DEMON: Heh. I tune POKéMON. Their\n"
+	.string "potential, their training, even\l"
+	.string "their nature.\p"
+	.string "Which one?$"
+
+SaltgateDocks_PlayerFlat_Text_EditorHowTo:
+	.string "Up and down pick a stat. Left and\n"
+	.string "right change it. A swaps IV and EV.\p"
+	.string "L and R set it to zero or the max.\n"
+	.string "SELECT maxes every IV.\p"
+	.string "B saves. START walks away.$"
+
+SaltgateDocks_PlayerFlat_Text_EditorDone:
+	.string "DEMON: Done. Feel the difference?$"
+
+SaltgateDocks_PlayerFlat_Text_EditorCancel:
+	.string "DEMON: Suit yourself.$"
+
+SaltgateDocks_PlayerFlat_Text_EditorEgg:
+	.string "DEMON: An EGG? Hatch it first.$"
+
+SaltgateDocks_PlayerFlat_Text_CandyPitch:
+	.string "These fell off a HALCYON truck.\n"
+	.string "Take them. On the house.$"
+
+SaltgateDocks_PlayerFlat_Text_CandyFull:
+	.string "Your bag's stuffed. Use some\n"
+	.string "first.$"
