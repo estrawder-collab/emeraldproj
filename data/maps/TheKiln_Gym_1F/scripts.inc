@@ -72,6 +72,15 @@ TheKiln_Gym_EventScript_BramDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox TheKiln_Gym_Text_ForgeBadgeInfo, MSGBOX_DEFAULT
+	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
+	settrainerflag TRAINER_KILN_GYM_AXLE
+	settrainerflag TRAINER_KILN_GYM_COLE
+	settrainerflag TRAINER_KILN_GYM_DANIELLE
+	settrainerflag TRAINER_KILN_GYM_ELI
+	settrainerflag TRAINER_KILN_GYM_GERALD
+	settrainerflag TRAINER_KILN_GYM_JACE
+	settrainerflag TRAINER_KILN_GYM_JEFF
+	settrainerflag TRAINER_KILN_GYM_KEEGAN
 	setflag FLAG_DEFEATED_KILN_GYM
 	setflag FLAG_BADGE04_GET
 	setvar VAR_ASHEN_STORY, 15

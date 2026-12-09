@@ -1,7 +1,18 @@
 @ Ashen Requiem: Gym 1, Dex Harrow's flooded shipyard. The roof is gone, so it rains inside.
 
 SaltgateDocks_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SaltgateDocks_Gym_OnTransition
 	.byte 0
+
+@ Saves from before the leader's defeat script stood the dockhands down: do it on entry once the badge is won.
+SaltgateDocks_Gym_OnTransition:
+	call_if_set FLAG_BADGE01_GET, SaltgateDocks_Gym_EventScript_StandDown
+	end
+
+SaltgateDocks_Gym_EventScript_StandDown::
+	settrainerflag TRAINER_DOCKHAND_MAEVE
+	settrainerflag TRAINER_DOCKHAND_OTTO
+	return
 
 SaltgateDocks_Gym_EventScript_Dex::
 	trainerbattle_single TRAINER_DEX_HARROW_1, SaltgateDocks_Gym_Text_DexIntro, SaltgateDocks_Gym_Text_DexDefeat, SaltgateDocks_Gym_EventScript_DexDefeated, NO_MUSIC
@@ -15,6 +26,9 @@ SaltgateDocks_Gym_EventScript_DexDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox SaltgateDocks_Gym_Text_TideBadgeInfo, MSGBOX_DEFAULT
+	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
+	settrainerflag TRAINER_DOCKHAND_MAEVE
+	settrainerflag TRAINER_DOCKHAND_OTTO
 	setflag FLAG_DEFEATED_SALTGATE_GYM
 	setflag FLAG_BADGE01_GET
 	setvar VAR_SALTGATE_STATE, 1

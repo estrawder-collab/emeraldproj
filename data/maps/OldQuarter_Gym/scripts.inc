@@ -219,6 +219,13 @@ OldQuarter_Gym_EventScript_OsricDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox OldQuarter_Gym_Text_VigilBadgeInfo, MSGBOX_DEFAULT
+	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
+	settrainerflag TRAINER_OLDQ_GYM_BRENDEN
+	settrainerflag TRAINER_OLDQ_GYM_CRISTIAN
+	settrainerflag TRAINER_OLDQ_GYM_JOCELYN
+	settrainerflag TRAINER_OLDQ_GYM_LAURA
+	settrainerflag TRAINER_OLDQ_GYM_LILITH
+	settrainerflag TRAINER_OLDQ_GYM_TAKAO
 	setflag FLAG_DEFEATED_OLD_QUARTER_GYM
 	setflag FLAG_BADGE07_GET
 	setvar VAR_ASHEN_STORY, 26

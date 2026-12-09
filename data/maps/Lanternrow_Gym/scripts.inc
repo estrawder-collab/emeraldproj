@@ -41,6 +41,19 @@ Lanternrow_Gym_EventScript_VesperDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox Lanternrow_Gym_Text_VeilBadgeInfo, MSGBOX_DEFAULT
+	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
+	settrainerflag TRAINER_LANTERN_GYM_BLAKE
+	settrainerflag TRAINER_LANTERN_GYM_CLIFFORD
+	settrainerflag TRAINER_LANTERN_GYM_HANNAH
+	settrainerflag TRAINER_LANTERN_GYM_KATHLEEN
+	settrainerflag TRAINER_LANTERN_GYM_MACEY
+	settrainerflag TRAINER_LANTERN_GYM_MAURA
+	settrainerflag TRAINER_LANTERN_GYM_NATE
+	settrainerflag TRAINER_LANTERN_GYM_NICHOLAS
+	settrainerflag TRAINER_LANTERN_GYM_PRESTON
+	settrainerflag TRAINER_LANTERN_GYM_SAMANTHA
+	settrainerflag TRAINER_LANTERN_GYM_SYLVIA
+	settrainerflag TRAINER_LANTERN_GYM_VIRGIL
 	setflag FLAG_DEFEATED_LANTERNROW_GYM
 	setflag FLAG_BADGE05_GET
 	setvar VAR_ASHEN_STORY, 18

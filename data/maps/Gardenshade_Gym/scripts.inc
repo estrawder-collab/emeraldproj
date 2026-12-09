@@ -31,6 +31,12 @@ Gardenshade_Gym_EventScript_FernDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox Gardenshade_Gym_Text_ThornBadgeInfo, MSGBOX_DEFAULT
+	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
+	settrainerflag TRAINER_GARDENSHADE_GYM_ASHLEY
+	settrainerflag TRAINER_GARDENSHADE_GYM_DARIUS
+	settrainerflag TRAINER_GARDENSHADE_GYM_FLINT
+	settrainerflag TRAINER_GARDENSHADE_GYM_JARED
+	settrainerflag TRAINER_GARDENSHADE_GYM_ROSA
 	setflag FLAG_DEFEATED_GARDENSHADE_GYM
 	setflag FLAG_BADGE03_GET
 	setvar VAR_ASHEN_STORY, 10

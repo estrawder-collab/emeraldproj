@@ -29,6 +29,10 @@ Brineworks_Gym_EventScript_TwinsDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox Brineworks_Gym_Text_CurrentBadgeInfo, MSGBOX_DEFAULT
+	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
+	settrainerflag TRAINER_BRINE_GYM_JOSH
+	settrainerflag TRAINER_BRINE_GYM_MARC
+	settrainerflag TRAINER_BRINE_GYM_TOMMY
 	setflag FLAG_DEFEATED_BRINEWORKS_GYM
 	setflag FLAG_BADGE06_GET
 	setvar VAR_ASHEN_STORY, 23

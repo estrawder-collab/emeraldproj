@@ -133,7 +133,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Badges 9–10 are story flags (`FLAG_BADGE09_GET`, `FLAG_BADGE10_GET`); the badge case still shows 8.
 - No 510 EV total: `MAX_TOTAL_EVS` in `include/constants/pokemon.h` is `MAX_PER_STAT_EVS * NUM_STATS` (252 on every stat),
   for battles, vitamins and the stat editor alike.
-- Level caps: `src/caps.c` `sLevelCapFlagMap` (14/20/26/32/38/44/50/56/62/68, league 75).
+- Level caps: `src/caps.c` `sLevelCapFlagMap` (14/20/26/32/38/44/50/56/62/68, league 75). `B_RARE_CANDY_CAP` is TRUE, so
+  Rare Candy stops at the cap too.
+- Every leader's defeat script `settrainerflag`s that gym's trainers (skipped ones stand down, as in vanilla); new gyms
+  must do the same.
 - Family name: `gSaveBlock2Ptr->playerSurname`; scripts `special BufferPlayerSurname` → `{STR_VAR_1}`.
 - Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.
 - Running is always available (B to run; `FLAG_SYS_B_DASH` check bypassed in `field_player_avatar.c`), and
