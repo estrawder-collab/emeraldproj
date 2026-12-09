@@ -202,7 +202,11 @@ Brineworks_Text_WrenAfterBadge:
 	.string "helping. Weird, right?\p"
 	.string "MAELIS said the OLD QUARTER.\n"
 	.string "...I've never been. Nobody goes\l"
-	.string "there.$"
+	.string "there.\p"
+	.string "It's south, down the HOLLOW ROAD,\n"
+	.string "through the dead wood.\p"
+	.string "I'm staying here. My people need\n"
+	.string "water hauled. Go, {PLAYER}.$"
 
 Brineworks_Text_TideRatIntro:
 	.string "TIDE RAT: You're on our side of\n"

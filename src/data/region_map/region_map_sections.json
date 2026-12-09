@@ -1686,6 +1686,14 @@
     {
       "id": "MAPSEC_BRINEWORKS",
       "name": "BRINEWORKS"
+    },
+    {
+      "id": "MAPSEC_HOLLOW_ROAD",
+      "name": "HOLLOW ROAD"
+    },
+    {
+      "id": "MAPSEC_OLD_QUARTER",
+      "name": "OLD QUARTER"
     }
   ]
 }

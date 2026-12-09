@@ -952,6 +952,21 @@
 #define TRAINER_BRINE_GYM_TOMMY            TRAINER_TOMMY
 #define TRAINER_BRINE_GYM_MARC             TRAINER_MARC
 #define TRAINER_JUNO_AND_TAL_1             TRAINER_MAXIE_MOSSDEEP
+#define TRAINER_HOLLOW_IVAN                TRAINER_IVAN
+#define TRAINER_HOLLOW_DARIAN              TRAINER_DARIAN
+#define TRAINER_HOLLOW_BILLY               TRAINER_BILLY
+#define TRAINER_HOLLOW_WOOD_LYLE           TRAINER_LYLE
+#define TRAINER_HOLLOW_WOOD_SCOUT          TRAINER_SHELLY_WEATHER_INSTITUTE
+#define TRAINER_CATACOMB_MARK              TRAINER_MARK
+#define TRAINER_CATACOMB_ZANDER            TRAINER_ZANDER
+#define TRAINER_CATACOMB_LEAH              TRAINER_LEAH
+#define TRAINER_OLDQ_GYM_TAKAO             TRAINER_TAKAO
+#define TRAINER_OLDQ_GYM_JOCELYN           TRAINER_JOCELYN
+#define TRAINER_OLDQ_GYM_LAURA             TRAINER_LAURA
+#define TRAINER_OLDQ_GYM_CRISTIAN          TRAINER_CRISTIAN
+#define TRAINER_OLDQ_GYM_LILITH            TRAINER_LILITH
+#define TRAINER_OLDQ_GYM_BRENDEN           TRAINER_BRENDEN
+#define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled

@@ -1205,6 +1205,14 @@
     "Brineworks_Gym",
     "PurificationTower_1F",
     "PurificationTower_2F",
-    "PurificationTower_3F"
+    "PurificationTower_3F",
+    "HollowRoad",
+    "HollowWood",
+    "OldQuarter",
+    "OldQuarter_Clinic",
+    "OldQuarter_Mart",
+    "OldQuarter_Gym",
+    "Catacombs_B1F",
+    "Catacombs_B2F"
   ]
 }

@@ -18,6 +18,11 @@
       "map": "MAP_FLOODGATE_ROAD",
       "offset": 0,
       "direction": "right"
+    },
+    {
+      "map": "MAP_HOLLOW_ROAD",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [

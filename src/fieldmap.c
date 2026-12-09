@@ -1008,6 +1008,9 @@ static u32 GetAshenTint(void)
     case MAP_LANTERNROW:
     case MAP_FLOODGATE_ROAD:
     case MAP_BRINEWORKS:
+    case MAP_HOLLOW_ROAD:
+    case MAP_HOLLOW_WOOD:
+    case MAP_OLD_QUARTER:
         return ASHEN_TINT_WITHERED;
     case MAP_CORE_MEMORY:
         return ASHEN_TINT_MEMORY;

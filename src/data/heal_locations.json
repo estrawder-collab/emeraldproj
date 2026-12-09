@@ -407,6 +407,14 @@
       "y": 39,
       "respawn_map": "MAP_BRINEWORKS_CLINIC",
       "respawn_npc": "LOCALID_BRINE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_OLD_QUARTER_CLINIC",
+      "map": "MAP_OLD_QUARTER",
+      "x": 20,
+      "y": 17,
+      "respawn_map": "MAP_OLD_QUARTER_CLINIC",
+      "respawn_npc": "LOCALID_OLDQ_NURSE"
     }
   ]
 }

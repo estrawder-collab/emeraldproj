@@ -37345,6 +37345,282 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_HOLLOW_ROAD",
+          "base_label": "gHollowRoad",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 43,
+                "max_level": 44,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 43,
+                "max_level": 44,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 43,
+                "max_level": 45,
+                "species": "SPECIES_PHANTUMP"
+              },
+              {
+                "min_level": 43,
+                "max_level": 45,
+                "species": "SPECIES_PUMPKABOO"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_BANETTE"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 44,
+                "max_level": 46,
+                "species": "SPECIES_ARIADOS"
+              },
+              {
+                "min_level": 44,
+                "max_level": 46,
+                "species": "SPECIES_VENOMOTH"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_SHIINOTIC"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 46,
+                "max_level": 46,
+                "species": "SPECIES_DRIFBLIM"
+              },
+              {
+                "min_level": 46,
+                "max_level": 47,
+                "species": "SPECIES_MISMAGIUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_HOLLOW_WOOD",
+          "base_label": "gHollowWood",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 43,
+                "max_level": 44,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 43,
+                "max_level": 44,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 43,
+                "max_level": 45,
+                "species": "SPECIES_PHANTUMP"
+              },
+              {
+                "min_level": 43,
+                "max_level": 45,
+                "species": "SPECIES_PUMPKABOO"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_BANETTE"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 44,
+                "max_level": 46,
+                "species": "SPECIES_ARIADOS"
+              },
+              {
+                "min_level": 44,
+                "max_level": 46,
+                "species": "SPECIES_VENOMOTH"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_SHIINOTIC"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 46,
+                "max_level": 46,
+                "species": "SPECIES_DRIFBLIM"
+              },
+              {
+                "min_level": 46,
+                "max_level": 47,
+                "species": "SPECIES_MISMAGIUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CATACOMBS_B1F",
+          "base_label": "gCatacombsB1F",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_DUSKULL"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_SHUPPET"
+              },
+              {
+                "min_level": 44,
+                "max_level": 46,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 44,
+                "max_level": 46,
+                "species": "SPECIES_GOLETT"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_YAMASK"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_SINISTEA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 47,
+                "species": "SPECIES_GREAVARD"
+              },
+              {
+                "min_level": 45,
+                "max_level": 47,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 46,
+                "max_level": 47,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 46,
+                "max_level": 47,
+                "species": "SPECIES_LAMPENT"
+              },
+              {
+                "min_level": 47,
+                "max_level": 47,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 47,
+                "max_level": 48,
+                "species": "SPECIES_SPIRITOMB"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CATACOMBS_B2F",
+          "base_label": "gCatacombsB2F",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_DUSKULL"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_SHUPPET"
+              },
+              {
+                "min_level": 44,
+                "max_level": 46,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 44,
+                "max_level": 46,
+                "species": "SPECIES_GOLETT"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_YAMASK"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_SINISTEA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 47,
+                "species": "SPECIES_GREAVARD"
+              },
+              {
+                "min_level": 45,
+                "max_level": 47,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 46,
+                "max_level": 47,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 46,
+                "max_level": 47,
+                "species": "SPECIES_LAMPENT"
+              },
+              {
+                "min_level": 47,
+                "max_level": 47,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 47,
+                "max_level": 48,
+                "species": "SPECIES_SPIRITOMB"
+              }
+            ]
+          }
         }
       ]
     },

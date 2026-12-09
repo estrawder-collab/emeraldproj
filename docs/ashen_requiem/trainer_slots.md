@@ -92,3 +92,18 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_TOMMY | TRAINER_BRINE_GYM_TOMMY | Brineworks gym |
 | TRAINER_MARC | TRAINER_BRINE_GYM_MARC | Brineworks gym |
 | TRAINER_MAXIE_MOSSDEEP | TRAINER_JUNO_AND_TAL_1 | Brineworks gym leaders (double battle) |
+| TRAINER_IVAN | TRAINER_HOLLOW_IVAN | Hollow Road |
+| TRAINER_DARIAN | TRAINER_HOLLOW_DARIAN | Hollow Road |
+| TRAINER_BILLY | TRAINER_HOLLOW_BILLY | Hollow Road |
+| TRAINER_LYLE | TRAINER_HOLLOW_WOOD_LYLE | Hollow Wood |
+| TRAINER_SHELLY_WEATHER_INSTITUTE | TRAINER_HOLLOW_WOOD_SCOUT | Hollow Wood (Covenant scout) |
+| TRAINER_MARK | TRAINER_CATACOMB_MARK | Catacombs |
+| TRAINER_ZANDER | TRAINER_CATACOMB_ZANDER | Catacombs |
+| TRAINER_LEAH | TRAINER_CATACOMB_LEAH | Catacombs |
+| TRAINER_TAKAO | TRAINER_OLDQ_GYM_TAKAO | Old Quarter cathedral |
+| TRAINER_JOCELYN | TRAINER_OLDQ_GYM_JOCELYN | Old Quarter cathedral |
+| TRAINER_LAURA | TRAINER_OLDQ_GYM_LAURA | Old Quarter cathedral |
+| TRAINER_CRISTIAN | TRAINER_OLDQ_GYM_CRISTIAN | Old Quarter cathedral |
+| TRAINER_LILITH | TRAINER_OLDQ_GYM_LILITH | Old Quarter cathedral |
+| TRAINER_BRENDEN | TRAINER_OLDQ_GYM_BRENDEN | Old Quarter cathedral |
+| TRAINER_ARCHIE | TRAINER_FATHER_OSRIC_1 | Old Quarter gym leader |

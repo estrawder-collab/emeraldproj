@@ -48,9 +48,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (`surf.inc`); `GetInteractedWaterScript` (field_control_avatar.c) offers Surf when the Raft is in the bag, and
   `SurfFieldEffect_Init` (field_effect.c) skips the POKéMON cut-in when tMonId == PARTY_SIZE. Party POKéMON with
   the HM moves still work as in vanilla. Waterfall/Dive/Flash have no tool yet.
-- Not yet playtested in BizHawk: badge 2 to 6 chapters and the field tools.
-- Next: Old Quarter + badge 7 (Father Osric, Ghost, Trick Room, cap 50; Covenant catacombs, Maelis shows proof
-  that Aurel ordered the overload). Brineworks' north (Route 115 slot) and south (Route 104 slot) edges are free.
+- Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
+  Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
+  gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
+  (03:12 override, DIRECTOR'S KEY: A. THANE) and asks if you'll help burn the Core (yes/no, flavor only), Corin
+  wavers; Osric's cathedral gym (Dewford gym layout, dark until acolytes are beaten, Trick Room, Vigil Badge,
+  TM Shadow Ball). Built by `tools/ashen/gen_badge7.py` + hand-written scripts.inc files.
+- Not yet playtested in BizHawk: badge 2 to 7 chapters and the field tools.
+- Next: Skyway + badge 8 (Skye Arden, Flying, Tailwind, cap 56; Halcyon tries to silence you, monorail collapse).
+  Brineworks' north edge (Route 115 slot) is still free; Old Quarter's right edge (Route 102 slot) too.
   Gardenshade's tunnel (8,1) is caved in.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
@@ -64,14 +70,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   checkpoint, 9 Wren in Gardenshade, 10 badge 3, 11 got Fern's soil report, 12 Bram opened Rustline's north
   gate, 13 Kiln clinic pledge scene, 14 got Voss's burn manifest, 15 badge 4, 16 beat Corin in Lanternrow,
   17 gave the manifest to the Lantern Press, 18 badge 5, 19 saw the Core flashback, 20 Vesper's aftermath,
-  21 Brineworks arrival, 22 beat Corin in the Purification Tower, 23 badge 6).
+  21 Brineworks arrival, 22 beat Corin in the Purification Tower, 23 badge 6, 24 Osric at the Old Quarter gate,
+  25 Maelis showed the control log, 26 badge 7).
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068 are used now; the next free ones are 0x0E9 and up (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE are used now; next free: 0x1DF-0x1E3, 0x264+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
-  Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks; MEMORY sepia: CoreMemory). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
+  Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter; MEMORY sepia: CoreMemory). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
   `render_map.py`. Anything that writes tileset colors to `gPlttBufferUnfaded` must call `AshenTintBgPalettes`.
 - Rotating gates are keyed by map in `src/rotating_gate.c` (`MAP_GARDENSHADE_GYM` shares the Fortree puzzle).
 - Trainers: free trainer slots are used up (855–863 are ours). New trainers RECYCLE unused vanilla
