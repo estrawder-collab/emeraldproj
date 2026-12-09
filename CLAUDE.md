@@ -54,11 +54,20 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (03:12 override, DIRECTOR'S KEY: A. THANE) and asks if you'll help burn the Core (yes/no, flavor only), Corin
   wavers; Osric's cathedral gym (Dewford gym layout, dark until acolytes are beaten, Trick Room, Vigil Badge,
   TM Shadow Ball). Built by `tools/ashen/gen_badge7.py` + hand-written scripts.inc files.
-- Not yet playtested in BizHawk: badge 2 to 7 chapters and the field tools.
+- Done: badge 8 chapter — Old Quarter east gate (acolyte turns you back on story 24/25), Pylon Walk (Route 102 layout,
+  Old Quarter's right edge at offset 10), the Skyway (Fortree layout, Pylon Walk's right edge at offset 3): Calloway
+  (Halcyon fixer) invites you onto the Director's car; Skyway_Station (cable car station) -> Skyway_Car (SS Tidal
+  corridor): two Halcyon agents (single battles back to back), Calloway uncouples the car, collapse; Skyway_Hangar
+  (Fortree house 2): Skye saw Thane on the Core roof at 03:13 with his key, heals you, opens the gym (cordon at the old
+  Kecleon spot 25,8 goes). Skye's gym = Petalburg gym layout as the parked express (door specials work on any map with
+  that layout), Tailwind (opponent, temporary), Gale Badge, TM Aerial Ace. Built by `tools/ashen/gen_badge8.py`.
+  TRAINER_CLASS_TEAM_ROCKET_FRLG is renamed "HALCYON" in `src/battle_main.c` (unused in Emerald) for Halcyon security.
+- Not yet playtested in BizHawk: badge 2 to 8 chapters and the field tools.
 - TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) gives
   99 RARE CANDY every time you talk to him. Remove the object + Lanternrow_Tutor_EventScript_Fence before release.
-- Next: Skyway + badge 8 (Skye Arden, Flying, Tailwind, cap 56; Halcyon tries to silence you, monorail collapse).
-  Brineworks' north edge (Route 115 slot) is still free; Old Quarter's right edge (Route 102 slot) too.
+- Next: Halcyon Spire + badge 9 (Mara Thane, Fairy, Misty Terrain, cap 62; she turns on her father after the
+  dungeon). The Skyway's right edge (Route 120 slot, reachable along the treetop walkways) is free for the road east;
+  Brineworks' north edge (Route 115 slot) is still free. Halcyon thinks the player died in the collapse.
   Gardenshade's tunnel (8,1) is caved in.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
@@ -73,14 +82,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   gate, 13 Kiln clinic pledge scene, 14 got Voss's burn manifest, 15 badge 4, 16 beat Corin in Lanternrow,
   17 gave the manifest to the Lantern Press, 18 badge 5, 19 saw the Core flashback, 20 Vesper's aftermath,
   21 Brineworks arrival, 22 beat Corin in the Purification Tower, 23 badge 6, 24 Osric at the Old Quarter gate,
-  25 Maelis showed the control log, 26 badge 7).
+  25 Maelis showed the control log, 26 badge 7, 27 Calloway's invitation at the Skyway, 28 monorail
+  collapse, 29 Skye's rescue (gym opens), 30 badge 8).
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE are used now; next free: 0x1DF-0x1E3, 0x264+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264 are used now; next free: 0x265+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
-  Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter; MEMORY sepia: CoreMemory). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
+  Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway; MEMORY sepia: CoreMemory). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
   `render_map.py`. Anything that writes tileset colors to `gPlttBufferUnfaded` must call `AshenTintBgPalettes`.
 - Rotating gates are keyed by map in `src/rotating_gate.c` (`MAP_GARDENSHADE_GYM` shares the Fortree puzzle).
 - Trainers: free trainer slots are used up (855–863 are ours). New trainers RECYCLE unused vanilla
@@ -115,7 +125,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Memory addresses in it
   (gSaveBlock1Ptr 0x030051c4, flags +4720, vars +5020) must be re-checked in `pokeemerald.map`
   after big code changes.
-- `reach.py` — on-foot reachability with Gen 3 elevation rules (0/15 connect any level); importable.
+- `reach.py` — on-foot reachability with Gen 3 elevation rules (0/15 tiles connect any level; stepping on a 0 tile
+  drops the walker to level 0, which is how Fortree-style ladders work); importable.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`

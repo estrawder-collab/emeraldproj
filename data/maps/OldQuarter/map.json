@@ -18,6 +18,11 @@
       "map": "MAP_HOLLOW_ROAD",
       "offset": -50,
       "direction": "left"
+    },
+    {
+      "map": "MAP_PYLON_WALK",
+      "offset": 10,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -182,6 +187,78 @@
       "var": "VAR_ASHEN_STORY",
       "var_value": "23",
       "script": "OldQuarter_EventScript_ArrivalScene"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "24",
+      "script": "OldQuarter_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "24",
+      "script": "OldQuarter_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "24",
+      "script": "OldQuarter_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "24",
+      "script": "OldQuarter_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "25",
+      "script": "OldQuarter_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "25",
+      "script": "OldQuarter_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "25",
+      "script": "OldQuarter_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "25",
+      "script": "OldQuarter_EventScript_EastRoadClosed"
     }
   ],
   "bg_events": [

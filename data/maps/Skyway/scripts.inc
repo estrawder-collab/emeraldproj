@@ -1,0 +1,183 @@
+@ Ashen Requiem: the Skyway (Fortree layout). Homes built on the dead monorail's pylons. Story 26 -> 27 on arrival
+@ (Calloway invites you onto the Director's car). The Halcyon cordon in front of the gym goes once Skye wakes you (29).
+
+Skyway_MapScripts::
+	.byte 0
+
+Skyway_EventScript_ArrivalScene::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_SKYWAY_CALLOWAY, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Skyway_Text_CallowayGreets, MSGBOX_DEFAULT
+	closemessage
+	msgbox Skyway_Text_SmileIsWrong, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_SKYWAY_CALLOWAY
+	setflag FLAG_HIDE_SKYWAY_CALLOWAY
+	fadescreen FADE_FROM_BLACK
+	setvar VAR_ASHEN_STORY, 27
+	releaseall
+	end
+
+Skyway_EventScript_Cordon::
+	msgbox Skyway_Text_Cordon, MSGBOX_NPC
+	end
+
+Skyway_EventScript_Lookout::
+	lock
+	faceplayer
+	goto_if_ge VAR_ASHEN_STORY, 28, Skyway_EventScript_LookoutAfter
+	msgbox Skyway_Text_Lookout, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_LookoutAfter::
+	msgbox Skyway_Text_LookoutAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_Girl::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE08_GET, Skyway_EventScript_GirlAfter
+	msgbox Skyway_Text_Girl, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_GirlAfter::
+	msgbox Skyway_Text_GirlAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_Woman::
+	msgbox Skyway_Text_Woman, MSGBOX_NPC
+	end
+
+Skyway_EventScript_Boy::
+	msgbox Skyway_Text_Boy, MSGBOX_NPC
+	end
+
+Skyway_EventScript_OldMan::
+	lock
+	faceplayer
+	goto_if_ge VAR_ASHEN_STORY, 28, Skyway_EventScript_OldManAfter
+	msgbox Skyway_Text_OldMan, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_OldManAfter::
+	msgbox Skyway_Text_OldManAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_Kid::
+	msgbox Skyway_Text_Kid, MSGBOX_NPC
+	end
+
+Skyway_EventScript_CitySign::
+	msgbox Skyway_Text_CitySign, MSGBOX_SIGN
+	end
+
+Skyway_EventScript_GymSign::
+	msgbox Skyway_Text_GymSign, MSGBOX_SIGN
+	end
+
+Skyway_EventScript_LockedDoor::
+	msgbox Skyway_Text_LockedDoor, MSGBOX_SIGN
+	end
+
+Skyway_Text_CallowayGreets:
+	.string "???: There you are. Welcome to\n"
+	.string "the SKYWAY, {PLAYER}.\p"
+	.string "My name is CALLOWAY. I handle\n"
+	.string "delicate matters for DIRECTOR\l"
+	.string "THANE.\p"
+	.string "The Director has followed your\n"
+	.string "journey with great interest.\p"
+	.string "The rail car. The KILN. That\n"
+	.string "little newspaper in LANTERNROW.\p"
+	.string "He would like to meet you. In\n"
+	.string "person, at the SPIRE.\p"
+	.string "One car still runs on the old\n"
+	.string "line. The Director's own.\p"
+	.string "It's waiting at the station, up\n"
+	.string "the ladder by the clinic.\p"
+	.string "No charge, of course. HALCYON\n"
+	.string "looks after its friends.$"
+
+Skyway_Text_SmileIsWrong:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}CALLOWAY smiles. It doesn't reach\n"
+	.string "his eyes.$"
+
+Skyway_Text_Cordon:
+	.string "HALCYON SECURITY: East platform's\n"
+	.string "closed for repairs.\p"
+	.string "That includes the GYM. Orders\n"
+	.string "from the SPIRE.$"
+
+Skyway_Text_Lookout:
+	.string "That rail's held for eight years.\n"
+	.string "HALCYON says it's perfectly safe.\p"
+	.string "HALCYON says a lot of things.$"
+
+Skyway_Text_LookoutAfter:
+	.string "I saw the car go over the edge.\p"
+	.string "Then something huge and black\n"
+	.string "came off the hangar roof.\p"
+	.string "SKYE's CORVIKNIGHT. She hasn't\n"
+	.string "flown since the night of the CORE.$"
+
+Skyway_Text_Girl:
+	.string "SKYE used to fly HALCYON's\n"
+	.string "helicopter. Then she quit.\p"
+	.string "Now she just fixes engines and\n"
+	.string "doesn't talk to anybody.$"
+
+Skyway_Text_GirlAfter:
+	.string "SKYE's been on the hangar roof all\n"
+	.string "week, just looking at the sky.\p"
+	.string "She smiled at me yesterday!$"
+
+Skyway_Text_Woman:
+	.string "We built our homes on the pylons\n"
+	.string "after the CORE. The ground was\l"
+	.string "too hot to live on.\p"
+	.string "Up here, at least the wind blows\n"
+	.string "the ash away.$"
+
+Skyway_Text_Boy:
+	.string "From up here you can see the\n"
+	.string "SPIRE. It's the only building in\l"
+	.string "the city with all its lights on.$"
+
+Skyway_Text_OldMan:
+	.string "A HALCYON man in a nice suit\n"
+	.string "rode up on the car this morning.\p"
+	.string "First time that car's moved in\n"
+	.string "years. Wonder who it's for.$"
+
+Skyway_Text_OldManAfter:
+	.string "HALCYON put out a statement.\n"
+	.string "“Maintenance fault. No survivors.”\p"
+	.string "...And yet here you are.$"
+
+Skyway_Text_Kid:
+	.string "I'm playing a flying game. You\n"
+	.string "dodge the falling ash!\p"
+	.string "I always lose.$"
+
+Skyway_Text_CitySign:
+	.string "THE SKYWAY\n"
+	.string "Last stop before the SPIRE.$"
+
+Skyway_Text_GymSign:
+	.string "SKYWAY POKéMON GYM\n"
+	.string "LEADER: SKYE ARDEN\p"
+	.string "“The sky remembers everything.”$"
+
+Skyway_Text_LockedDoor:
+	.string "The door is wired shut.$"

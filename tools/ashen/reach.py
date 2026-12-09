@@ -1,4 +1,4 @@
-"""reach.py LAYOUT_ID sx sy [z] — on-foot reachability with Gen 3 elevation rules (0 and 15 connect to any level,
+"""reach.py LAYOUT_ID sx sy [z] — on-foot reachability with Gen 3 elevation rules (0 and 15 tiles connect to any level, a 0 tile resets the walker to 0,
 1 = water is excluded). Imported by other tools: reachable(layout_id, starts) -> set of (x, y)."""
 import json, struct, sys
 from collections import deque
@@ -23,8 +23,8 @@ def reachable(layout_id, starts, blocked=()):
             if not (0 <= nx < W and 0 <= ny < H) or (nx, ny) in blocked: continue
             c, e = tile(nx, ny)
             if c != 0 or e == 1: continue
-            if not (e in (0, 15) or z in (0, 15) or e == z): continue
-            nz = z if e in (0, 15) else e
+            if not (e in (0, 15) or z == 0 or e == z): continue
+            nz = z if e == 15 else e  # stepping on elevation 0 drops the player to 0 (ObjectEventUpdateElevation)
             if (nx, ny, nz) not in seen:
                 seen.add((nx, ny, nz)); seen_xy.add((nx, ny)); q.append((nx, ny, nz))
     return seen_xy

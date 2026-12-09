@@ -107,3 +107,17 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_LILITH | TRAINER_OLDQ_GYM_LILITH | Old Quarter cathedral |
 | TRAINER_BRENDEN | TRAINER_OLDQ_GYM_BRENDEN | Old Quarter cathedral |
 | TRAINER_ARCHIE | TRAINER_FATHER_OSRIC_1 | Old Quarter gym leader |
+| TRAINER_PHIL | TRAINER_PYLON_PHIL | Pylon Walk |
+| TRAINER_GRUNT_WEATHER_INST_3 | TRAINER_PYLON_DORAN | Pylon Walk (Halcyon sentry) |
+| TRAINER_JENNA | TRAINER_PYLON_JENNA | Pylon Walk |
+| TRAINER_GRUNT_WEATHER_INST_4 | TRAINER_PYLON_MARIS | Pylon Walk (Halcyon sentry) |
+| TRAINER_GRUNT_WEATHER_INST_5 | TRAINER_SKYWAY_AGENT_HALE | Skyway monorail car (Halcyon agent) |
+| TRAINER_GRUNT_MT_PYRE_1 | TRAINER_SKYWAY_AGENT_VANCE | Skyway monorail car (Halcyon agent) |
+| TRAINER_RANDALL | TRAINER_SKY_GYM_RANDALL | Skyway gym (express cars) |
+| TRAINER_MARY | TRAINER_SKY_GYM_MARY | Skyway gym (express cars) |
+| TRAINER_PARKER | TRAINER_SKY_GYM_PARKER | Skyway gym (express cars) |
+| TRAINER_ALEXIA | TRAINER_SKY_GYM_ALEXIA | Skyway gym (express cars) |
+| TRAINER_GEORGE | TRAINER_SKY_GYM_GEORGE | Skyway gym (express cars) |
+| TRAINER_JODY | TRAINER_SKY_GYM_JODY | Skyway gym (express cars) |
+| TRAINER_BERKE | TRAINER_SKY_GYM_BERKE | Skyway gym (express cars) |
+| TRAINER_TABITHA_MAGMA_HIDEOUT | TRAINER_SKYE_ARDEN_1 | Skyway gym leader |

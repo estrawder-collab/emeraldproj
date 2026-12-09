@@ -525,11 +525,11 @@
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
 #define FLAG_DEFEATED_OLD_QUARTER_GYM 0x1DE // Ashen Requiem: beat Father Osric
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
-#define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
-#define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
+#define FLAG_HIDE_SKYWAY_CALLOWAY 0x1DF // Ashen Requiem: Calloway at the Skyway entrance (arrival scene only)
+#define FLAG_HIDE_STATION_CALLOWAY 0x1E0 // Ashen Requiem: Calloway waiting in the monorail station
+#define FLAG_HIDE_SKYWAY_CORDON 0x1E1 // Ashen Requiem: Halcyon cordon in front of the Skyway gym (gone after the collapse)
+#define FLAG_DEFEATED_SKYWAY_GYM 0x1E2 // Ashen Requiem: beat Skye Arden
+#define FLAG_RECEIVED_TM_AERIAL_ACE_SKYE 0x1E3 // Ashen Requiem: TM Aerial Ace from Skye Arden
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4
@@ -664,7 +664,7 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_UNUSED_0x264  0x264 // Unused Flag
+#define FLAG_HIDE_HANGAR_SKYE 0x264 // Ashen Requiem: Skye in her hangar (moves to the gym after the rescue scene)
 #define FLAG_UNUSED_0x265  0x265 // Unused Flag
 #define FLAG_UNUSED_0x266  0x266 // Unused Flag
 #define FLAG_UNUSED_0x267  0x267 // Unused Flag

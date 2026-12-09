@@ -1694,6 +1694,14 @@
     {
       "id": "MAPSEC_OLD_QUARTER",
       "name": "OLD QUARTER"
+    },
+    {
+      "id": "MAPSEC_PYLON_WALK",
+      "name": "PYLON WALK"
+    },
+    {
+      "id": "MAPSEC_SKYWAY",
+      "name": "SKYWAY"
     }
   ]
 }

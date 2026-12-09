@@ -1213,6 +1213,15 @@
     "OldQuarter_Mart",
     "OldQuarter_Gym",
     "Catacombs_B1F",
-    "Catacombs_B2F"
+    "Catacombs_B2F",
+    "PylonWalk",
+    "Skyway",
+    "Skyway_Clinic",
+    "Skyway_Mart",
+    "Skyway_Station",
+    "Skyway_Car",
+    "Skyway_Hangar",
+    "Skyway_House",
+    "Skyway_Gym"
   ]
 }

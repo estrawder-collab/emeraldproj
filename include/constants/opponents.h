@@ -966,6 +966,20 @@
 #define TRAINER_OLDQ_GYM_CRISTIAN          TRAINER_CRISTIAN
 #define TRAINER_OLDQ_GYM_LILITH            TRAINER_LILITH
 #define TRAINER_OLDQ_GYM_BRENDEN           TRAINER_BRENDEN
+#define TRAINER_PYLON_PHIL                 TRAINER_PHIL
+#define TRAINER_PYLON_DORAN                TRAINER_GRUNT_WEATHER_INST_3
+#define TRAINER_PYLON_JENNA                TRAINER_JENNA
+#define TRAINER_PYLON_MARIS                TRAINER_GRUNT_WEATHER_INST_4
+#define TRAINER_SKYWAY_AGENT_HALE          TRAINER_GRUNT_WEATHER_INST_5
+#define TRAINER_SKYWAY_AGENT_VANCE         TRAINER_GRUNT_MT_PYRE_1
+#define TRAINER_SKY_GYM_RANDALL            TRAINER_RANDALL
+#define TRAINER_SKY_GYM_MARY               TRAINER_MARY
+#define TRAINER_SKY_GYM_PARKER             TRAINER_PARKER
+#define TRAINER_SKY_GYM_ALEXIA             TRAINER_ALEXIA
+#define TRAINER_SKY_GYM_GEORGE             TRAINER_GEORGE
+#define TRAINER_SKY_GYM_JODY               TRAINER_JODY
+#define TRAINER_SKY_GYM_BERKE              TRAINER_BERKE
+#define TRAINER_SKYE_ARDEN_1               TRAINER_TABITHA_MAGMA_HIDEOUT
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

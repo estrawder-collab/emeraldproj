@@ -1,0 +1,110 @@
+@ Ashen Requiem: Pylon Walk (Route 102 layout). The service road under the dead monorail, from the Old Quarter's
+@ east gate up to the Skyway. Halcyon sentries and bird keepers.
+
+PylonWalk_MapScripts::
+	.byte 0
+
+PylonWalk_EventScript_Phil::
+	trainerbattle_single TRAINER_PYLON_PHIL, PylonWalk_Text_PhilIntro, PylonWalk_Text_PhilDefeat
+	msgbox PylonWalk_Text_PhilPost, MSGBOX_AUTOCLOSE
+	end
+
+PylonWalk_EventScript_Doran::
+	trainerbattle_single TRAINER_PYLON_DORAN, PylonWalk_Text_DoranIntro, PylonWalk_Text_DoranDefeat
+	msgbox PylonWalk_Text_DoranPost, MSGBOX_AUTOCLOSE
+	end
+
+PylonWalk_EventScript_Jenna::
+	trainerbattle_single TRAINER_PYLON_JENNA, PylonWalk_Text_JennaIntro, PylonWalk_Text_JennaDefeat
+	msgbox PylonWalk_Text_JennaPost, MSGBOX_AUTOCLOSE
+	end
+
+PylonWalk_EventScript_Maris::
+	trainerbattle_single TRAINER_PYLON_MARIS, PylonWalk_Text_MarisIntro, PylonWalk_Text_MarisDefeat
+	msgbox PylonWalk_Text_MarisPost, MSGBOX_AUTOCLOSE
+	end
+
+PylonWalk_EventScript_Kid::
+	msgbox PylonWalk_Text_Kid, MSGBOX_NPC
+	end
+
+PylonWalk_EventScript_Scavenger::
+	msgbox PylonWalk_Text_Scavenger, MSGBOX_NPC
+	end
+
+PylonWalk_EventScript_WestSign::
+	msgbox PylonWalk_Text_WestSign, MSGBOX_SIGN
+	end
+
+PylonWalk_EventScript_EastSign::
+	msgbox PylonWalk_Text_EastSign, MSGBOX_SIGN
+	end
+
+PylonWalk_Text_PhilIntro:
+	.string "My birds nest on the old pylons.\n"
+	.string "Nobody else is mad enough to.$"
+
+PylonWalk_Text_PhilDefeat:
+	.string "Grounded! Ha!$"
+
+PylonWalk_Text_PhilPost:
+	.string "The monorail used to run right\n"
+	.string "over my head. Now it's just wind\l"
+	.string "and my birds.$"
+
+PylonWalk_Text_DoranIntro:
+	.string "HALCYON property past this point.\n"
+	.string "Turn around, kid.$"
+
+PylonWalk_Text_DoranDefeat:
+	.string "...Fine. They said you'd be\n"
+	.string "stubborn.$"
+
+PylonWalk_Text_DoranPost:
+	.string "Somebody up top wants to talk to\n"
+	.string "you. I'm just the fence.$"
+
+PylonWalk_Text_JennaIntro:
+	.string "I count the wild flocks for the\n"
+	.string "RANGERS. You're scaring them!$"
+
+PylonWalk_Text_JennaDefeat:
+	.string "Okay, okay! You win!$"
+
+PylonWalk_Text_JennaPost:
+	.string "The flocks came back after the\n"
+	.string "trains stopped. Funny, isn't it?\p"
+	.string "The city died and the sky got\n"
+	.string "busier.$"
+
+PylonWalk_Text_MarisIntro:
+	.string "You're the engineer's kid.\n"
+	.string "Your face is on our briefing.$"
+
+PylonWalk_Text_MarisDefeat:
+	.string "That's going in my report.$"
+
+PylonWalk_Text_MarisPost:
+	.string "Go on up to the SKYWAY. Someone\n"
+	.string "important is expecting you.\p"
+	.string "I'd be nervous, if I were you.$"
+
+PylonWalk_Text_Kid:
+	.string "Look up! See the rail? Grandpa\n"
+	.string "says trains used to fly on it.\p"
+	.string "Now it just hums when the wind\n"
+	.string "blows.$"
+
+PylonWalk_Text_Scavenger:
+	.string "Copper wire off the pylons sells\n"
+	.string "well in the BRINEWORKS.\p"
+	.string "HALCYON shoots at you if they see\n"
+	.string "you, though. So don't tell 'em.$"
+
+PylonWalk_Text_WestSign:
+	.string "PYLON WALK\n"
+	.string "{LEFT_ARROW} OLD QUARTER$"
+
+PylonWalk_Text_EastSign:
+	.string "PYLON WALK\n"
+	.string "{RIGHT_ARROW} SKYWAY STATION$"

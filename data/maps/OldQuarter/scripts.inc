@@ -18,6 +18,15 @@ OldQuarter_EventScript_ArrivalScene::
 	releaseall
 	end
 
+OldQuarter_EventScript_EastRoadClosed::
+	lockall
+	msgbox OldQuarter_Text_EastRoadClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
+	waitmovement 0
+	releaseall
+	end
+
 OldQuarter_EventScript_Nun::
 	msgbox OldQuarter_Text_Nun, MSGBOX_NPC
 	end
@@ -128,3 +137,10 @@ OldQuarter_Text_OssuarySign:
 OldQuarter_Text_LockedDoor:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is locked. Candles burn\n"
 	.string "in every window.$"
+
+OldQuarter_Text_EastRoadClosed:
+	.string "ACOLYTE: Not that way, traveler.\p"
+	.string "The east road climbs to the old\n"
+	.string "SKYWAY. HALCYON sentries walk it.\p"
+	.string "FATHER OSRIC wants a word with\n"
+	.string "you before you go anywhere.$"
