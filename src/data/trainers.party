@@ -4876,209 +4876,249 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Odor Sleuth
 - Roar
 
+/* Ashen Requiem: re-cast as TRAINER_ELITE_SABLE */
 === TRAINER_SIDNEY ===
-Name: SIDNEY
+Name: SABLE
 Class: Elite Four
 Pic: Elite Four Sidney
 Gender: Male
 Music: Elite Four
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer / Force Setup First Turn
+AI: Smart Trainer
 Mugshot: Purple
 
-Mightyena
-Level: 46
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Roar
-- Double Edge
-- Sand Attack
+Umbreon @ Leftovers
+Level: 70
+Ability: Synchronize
+Nature: Calm
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Foul Play
+- Wish
+- Protect
+- Toxic
+
+Krookodile @ Choice Scarf
+Level: 70
+Ability: Intimidate
+Nature: Jolly
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Earthquake
+- Knock Off
+- Stone Edge
+- Close Combat
+
+Sharpedo @ Life Orb
+Level: 70
+Ability: Speed Boost
+Nature: Adamant
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Crunch
+- Waterfall
+- Protect
+- Psychic Fangs
 
-Shiftry
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Torment
-- Double Team
-- Swagger
-- Extrasensory
-
-Cacturne
-Level: 46
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Leech Seed
-- Feint Attack
-- Needle Arm
-- Cotton Spore
-
-Crawdaunt
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Surf
+Absol @ Scope Lens
+Level: 71
+Ability: Super Luck
+Nature: Jolly
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Night Slash
+- Psycho Cut
+- Sucker Punch
 - Swords Dance
-- Strength
-- Facade
 
-Absol @ Sitrus Berry
-Level: 49
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Rock Slide
-- Swords Dance
-- Slash
+Zoroark @ Life Orb
+Level: 71
+Ability: Illusion
+Nature: Timid
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Night Daze
+- Flamethrower
+- Focus Blast
+- Nasty Plot
 
+/* Ashen Requiem: re-cast as TRAINER_ELITE_MOIRA */
 === TRAINER_PHOEBE ===
-Name: PHOEBE
+Name: MOIRA
 Class: Elite Four
 Pic: Elite Four Phoebe
 Gender: Female
 Music: Elite Four
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Green
 
-Dusclops
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Punch
-- Confuse Ray
-- Curse
-- Protect
-
-Banette
-Level: 49
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Grudge
-- Will O Wisp
-- Feint Attack
-
-Sableye
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Double Team
-- Night Shade
-- Feint Attack
-
-Banette
-Level: 49
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Psychic
-- Thunderbolt
-- Facade
-
-Dusclops @ Sitrus Berry
-Level: 51
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Ball
+Froslass @ Focus Sash
+Level: 71
+Ability: Cursed Body
+Nature: Timid
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Poltergeist
 - Ice Beam
-- Rock Slide
-- Earthquake
+- Spikes
+- Destiny Bond
 
+Gengar @ Life Orb
+Level: 71
+Ability: Cursed Body
+Nature: Timid
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Thunderbolt
+
+Ceruledge @ Sitrus Berry
+Level: 71
+Ability: Weak Armor
+Nature: Adamant
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Bitter Blade
+- Poltergeist
+- Shadow Sneak
+- Swords Dance
+
+Dragapult @ Choice Band
+Level: 72
+Ability: Infiltrator
+Nature: Jolly
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Dragon Darts
+- Phantom Force
+- U-turn
+- Sucker Punch
+
+Dusknoir @ Leftovers
+Level: 72
+Ability: Frisk
+Nature: Impish
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Poltergeist
+- Earthquake
+- Will-O-Wisp
+- Pain Split
+
+/* Ashen Requiem: re-cast as TRAINER_ELITE_VERA */
 === TRAINER_GLACIA ===
-Name: GLACIA
+Name: VERA
 Class: Elite Four
 Pic: Elite Four Glacia
 Gender: Female
 Music: Elite Four
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Pink
 
-Sealeo
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Encore
-- Body Slam
-- Hail
-- Ice Ball
-
-Glalie
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Light Screen
-- Crunch
-- Icy Wind
-- Ice Beam
-
-Sealeo
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Attract
-- Double Edge
-- Hail
+Abomasnow @ Light Clay
+Level: 72
+Ability: Snow Warning
+Nature: Quiet
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Aurora Veil
 - Blizzard
+- Giga Drain
+- Ice Shard
 
-Glalie
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Explosion
-- Hail
-- Ice Beam
+Cloyster @ Focus Sash
+Level: 72
+Ability: Skill Link
+Nature: Adamant
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Shell Smash
+- Icicle Spear
+- Rock Blast
+- Ice Shard
 
-Walrein @ Sitrus Berry
-Level: 53
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Body Slam
-- Ice Beam
-- Sheer Cold
+Lapras @ Leftovers
+Level: 72
+Ability: Water Absorb
+Nature: Modest
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Freeze-Dry
+- Hydro Pump
+- Thunderbolt
+- Sparkling Aria
 
+Mamoswine @ Life Orb
+Level: 72
+Ability: Thick Fat
+Nature: Adamant
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Icicle Crash
+- Earthquake
+- Ice Shard
+- Stone Edge
+
+Baxcalibur @ Sitrus Berry
+Level: 73
+Ability: Thermal Exchange
+Nature: Jolly
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Glaive Rush
+- Icicle Crash
+- Earthquake
+- Dragon Dance
+
+/* Ashen Requiem: re-cast as TRAINER_ELITE_VARRICK */
 === TRAINER_DRAKE ===
-Name: DRAKE
+Name: VARRICK
 Class: Elite Four
 Pic: Elite Four Drake
 Gender: Male
 Music: Elite Four
-Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Blue
 
-Shelgon
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Rock Tomb
-- Dragon Claw
-- Protect
-- Double Edge
-
-Altaria
-Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Edge
-- Dragon Breath
-- Dragon Dance
-- Aerial Ace
-
-Kingdra
-Level: 53
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Smokescreen
-- Dragon Dance
-- Surf
-- Body Slam
-
-Flygon
-Level: 53
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Flamethrower
-- Crunch
-- Dragon Breath
+Haxorus @ Focus Sash
+Level: 73
+Ability: Mold Breaker
+Nature: Jolly
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Outrage
 - Earthquake
+- Poison Jab
+- Dragon Dance
 
-Salamence @ Sitrus Berry
-Level: 55
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Kommo-o @ Throat Spray
+Level: 73
+Ability: Bulletproof
+Nature: Timid
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Clangorous Soul
+- Clanging Scales
+- Aura Sphere
 - Flamethrower
-- Dragon Claw
-- Rock Slide
-- Crunch
+
+Goodra @ Assault Vest
+Level: 73
+Ability: Sap Sipper
+Nature: Modest
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Draco Meteor
+- Fire Blast
+- Sludge Bomb
+- Thunderbolt
+
+Dragonite @ Heavy-Duty Boots
+Level: 73
+Ability: Multiscale
+Nature: Adamant
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Extreme Speed
+- Outrage
+- Earthquake
+- Dragon Dance
+
+Salamence @ Life Orb
+Level: 74
+Ability: Intimidate
+Nature: Modest
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Draco Meteor
+- Flamethrower
+- Hydro Pump
+- Roost
 
 === TRAINER_ROXANNE_1 ===
 Name: ROXANNE
@@ -6546,64 +6586,77 @@ Shinx
 Level: 14
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: re-cast as TRAINER_CHAMPION_AUREL */
 === TRAINER_WALLACE ===
-Name: WALLACE
+Name: AUREL
 Class: Champion
-Pic: Champion Wallace
+Pic: Steven
 Gender: Male
 Music: Male
-Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 Mugshot: Yellow
 
-Wailord
-Level: 57
+Genesect @ Choice Scarf
+Level: 73
+Ability: Download
+Nature: Naive
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Spout
-- Double Edge
-- Blizzard
+- U-turn
+- Iron Head
+- Flamethrower
+- Thunderbolt
 
-Tentacruel
-Level: 55
+Kingambit @ Leftovers
+Level: 74
+Ability: Supreme Overlord
+Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Toxic
-- Hydro Pump
-- Sludge Bomb
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Archaludon @ Assault Vest
+Level: 74
+Ability: Stamina
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Electro Shot
+- Draco Meteor
+- Flash Cannon
+- Body Press
+
+Porygon-Z @ Choice Specs
+Level: 73
+Ability: Adaptability
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Thunderbolt
 - Ice Beam
+- Trick
 
-Ludicolo
-Level: 56
+Metagross @ Life Orb
+Level: 74
+Ability: Clear Body
+Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Surf
-- Leech Seed
-- Double Team
-
-Whiscash
-Level: 56
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
 - Earthquake
-- Surf
-- Amnesia
-- Hyper Beam
+- Bullet Punch
 
-Gyarados
-Level: 56
+Magnezone @ Leftovers
+Level: 75
+Ability: Sturdy
+Nature: Modest
+EVs: 252 HP / 252 SpA / 6 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Dance
-- Earthquake
-- Hyper Beam
-- Surf
-
-Milotic @ Sitrus Berry
-Level: 58
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Recover
-- Surf
-- Ice Beam
-- Toxic
+- Thunderbolt
+- Flash Cannon
+- Body Press
+- Iron Defense
 
 === TRAINER_ANDREW ===
 Name: ANDREW

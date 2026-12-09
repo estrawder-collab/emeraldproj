@@ -59,25 +59,20 @@ EverGrandeCity_GlaciasRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_GlaciasRoom_Text_IntroSpeech:
-	.string "Welcome, my name is GLACIA\n"
-	.string "of the ELITE FOUR.\p"
-	.string "I've traveled from afar to HOENN\n"
-	.string "so that I may hone my ice skills.\p"
-	.string "But all I have seen are challenges by\n"
-	.string "weak TRAINERS and their POKéMON.\p"
-	.string "What about you?\p"
-	.string "It would please me to no end if I could\n"
-	.string "go all out against you!$"
+	.string "VERA: I designed the CORE's safety\n"
+	.string "system. All of it.\p"
+	.string "It could only be overridden by one\n"
+	.string "key. The DIRECTOR's.\p"
+	.string "I told him a single key was a\n"
+	.string "mistake. He promoted me for\l"
+	.string "keeping quiet about it.\p"
+	.string "Cold logic, child. Let's see yours.$"
 
 EverGrandeCity_GlaciasRoom_Text_Defeat:
-	.string "You and your POKéMON…\n"
-	.string "How hot your spirits burn!\p"
-	.string "The all-consuming heat overwhelms.\p"
-	.string "It's no surprise that my icy skills\n"
-	.string "failed to harm you.$"
+	.string "VERA: ...A flaw in my model.$"
 
 EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech:
-	.string "Advance to the next room.\p"
-	.string "And there, confirm the truly fearsome\n"
-	.string "side of the POKéMON LEAGUE.$"
-
+	.string "VERA: When this is over, I'll hand\n"
+	.string "the PRESS my design notes.\p"
+	.string "Every page. With his signature on\n"
+	.string "the key.$"

@@ -671,9 +671,9 @@
 #define FLAG_RECEIVED_TM_DAZZLING_GLEAM_MARA 0x268 // Ashen Requiem: TM Dazzling Gleam from Mara Thane
 #define FLAG_HIDE_CORE_CORIN 0x269 // Ashen Requiem: Corin waiting in the Core rim lift station (leaves after the final rival battle)
 #define FLAG_RECEIVED_TM_EARTHQUAKE_ILSE 0x26A // Ashen Requiem: TM Earthquake from Ilse Marrow
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
+#define FLAG_REQUIEM_BURN 0x26B // Ashen Requiem: Requiem choice: let Maelis burn the Core (new city, postgame wasteland)
+#define FLAG_REQUIEM_SEAL 0x26C // Ashen Requiem: Requiem choice: seal the Core (city restored, postgame rebuilding)
+#define FLAG_HIDE_CORE_ILSE 0x26D // Ashen Requiem: Ilse at the Core summit (gone to the League after badge 10)
 #define FLAG_UNUSED_0x26E  0x26E // Unused Flag
 #define FLAG_UNUSED_0x26F  0x26F // Unused Flag
 #define FLAG_UNUSED_0x270  0x270 // Unused Flag

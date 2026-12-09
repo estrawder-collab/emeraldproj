@@ -144,3 +144,8 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_GRUNT_SPACE_CENTER_3 | TRAINER_CORE_PIA | The Core (Halcyon cement crew) |
 | TRAINER_GRUNT_MT_PYRE_4 | TRAINER_CORE_ASHE | The Core (Covenant zealot) |
 | TRAINER_SHELLY_SEAFLOOR_CAVERN | TRAINER_ILSE_MARROW_1 | The Core (gym leader 10) |
+| TRAINER_SIDNEY | TRAINER_ELITE_SABLE | League Elite 1 (Dark) (same role, re-cast; vanilla room scripts) |
+| TRAINER_PHOEBE | TRAINER_ELITE_MOIRA | League Elite 2 (Ghost) (same role, re-cast; vanilla room scripts) |
+| TRAINER_GLACIA | TRAINER_ELITE_VERA | League Elite 3 (Ice) (same role, re-cast; vanilla room scripts) |
+| TRAINER_DRAKE | TRAINER_ELITE_VARRICK | League Elite 4 (Dragon) (same role, re-cast; vanilla room scripts) |
+| TRAINER_WALLACE | TRAINER_CHAMPION_AUREL | League Champion (same role, re-cast; vanilla room scripts) |

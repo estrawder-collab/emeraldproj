@@ -1003,6 +1003,11 @@
 #define TRAINER_CORE_PIA                   TRAINER_GRUNT_SPACE_CENTER_3
 #define TRAINER_CORE_ASHE                  TRAINER_GRUNT_MT_PYRE_4
 #define TRAINER_ILSE_MARROW_1              TRAINER_SHELLY_SEAFLOOR_CAVERN
+#define TRAINER_ELITE_SABLE                TRAINER_SIDNEY
+#define TRAINER_ELITE_MOIRA                TRAINER_PHOEBE
+#define TRAINER_ELITE_VERA                 TRAINER_GLACIA
+#define TRAINER_ELITE_VARRICK              TRAINER_DRAKE
+#define TRAINER_CHAMPION_AUREL             TRAINER_WALLACE
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

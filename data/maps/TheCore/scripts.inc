@@ -51,9 +51,86 @@ TheCore_EventScript_IlseAfter::
 TheCore_EventScript_Maelis::
 	lock
 	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, TheCore_EventScript_MaelisBurned
+	goto_if_set FLAG_REQUIEM_SEAL, TheCore_EventScript_MaelisSealed
+	goto_if_ge VAR_ASHEN_STORY, 38, TheCore_EventScript_Requiem
 	goto_if_set FLAG_BADGE10_GET, TheCore_EventScript_MaelisAfter
 	msgbox TheCore_Text_Maelis, MSGBOX_DEFAULT
 	release
+	end
+
+TheCore_EventScript_Requiem::
+	msgbox TheCore_Text_RequiemIntro, MSGBOX_DEFAULT
+	goto TheCore_EventScript_RequiemAsk
+	end
+
+TheCore_EventScript_RequiemAsk::
+	msgbox TheCore_Text_AskBurn, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, TheCore_EventScript_ConfirmBurn
+	msgbox TheCore_Text_AskSeal, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, TheCore_EventScript_ConfirmSeal
+	msgbox TheCore_Text_TakeYourTime, MSGBOX_DEFAULT
+	release
+	end
+
+TheCore_EventScript_ConfirmBurn::
+	msgbox TheCore_Text_ConfirmBurn, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TheCore_EventScript_RequiemAsk
+	msgbox TheCore_Text_MaelisThanks, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_REQUIEM_BURN
+	setvar VAR_ASHEN_STORY, 39
+	playse SE_M_EXPLOSION
+	setvar VAR_0x8004, 2  @ vertical pan
+	setvar VAR_0x8005, 2  @ horizontal pan
+	setvar VAR_0x8006, 16 @ num shakes
+	setvar VAR_0x8007, 3  @ shake delay
+	special ShakeCamera
+	waitstate
+	fadescreen FADE_TO_WHITE
+	delay 60
+	fadescreen FADE_FROM_WHITE
+	msgbox TheCore_Text_BurnEnding, MSGBOX_DEFAULT
+	goto TheCore_EventScript_TheEnd
+	end
+
+TheCore_EventScript_ConfirmSeal::
+	msgbox TheCore_Text_ConfirmSeal, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TheCore_EventScript_RequiemAsk
+	msgbox TheCore_Text_MaelisSoBeIt, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_REQUIEM_SEAL
+	setvar VAR_ASHEN_STORY, 39
+	playse SE_M_EARTHQUAKE
+	fadescreen FADE_TO_BLACK
+	delay 60
+	fadescreen FADE_FROM_BLACK
+	msgbox TheCore_Text_SealEnding, MSGBOX_DEFAULT
+	goto TheCore_EventScript_TheEnd
+	end
+
+TheCore_EventScript_TheEnd::
+	closemessage
+	playfanfare MUS_OBTAIN_BADGE
+	message TheCore_Text_TheEnd
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	release
+	end
+
+TheCore_EventScript_MaelisBurned::
+	msgbox TheCore_Text_MaelisBurned, MSGBOX_DEFAULT
+	release
+	end
+
+TheCore_EventScript_MaelisSealed::
+	msgbox TheCore_Text_MaelisSealed, MSGBOX_DEFAULT
+	release
+	end
+
+TheCore_EventScript_LeagueSign::
+	msgbox TheCore_Text_LeagueSign, MSGBOX_SIGN
 	end
 
 TheCore_EventScript_MaelisAfter::
@@ -308,3 +385,91 @@ TheCore_Text_ControlHousing:
 TheCore_Text_RimSign:
 	.string "THE CORE\n"
 	.string "SITE OF THE SEALING CEREMONY.$"
+
+TheCore_Text_LeagueSign:
+	.string "{DOWN_ARROW} POKéMON LEAGUE\n"
+	.string "THE CHAMPION'S HALL$"
+
+TheCore_Text_RequiemIntro:
+	.string "MAELIS: CHAMPION.\p"
+	.string "The city knows the truth now. Your\n"
+	.string "parent's name is clean.\p"
+	.string "But the CORE is still here. Still\n"
+	.string "hot. Still poisoning the ground,\l"
+	.string "slower every year.\p"
+	.string "The concrete is waiting in the\n"
+	.string "trucks. My people are waiting with\l"
+	.string "their torches.\p"
+	.string "Seal it, and the city builds on\n"
+	.string "top. Slowly. Carefully.\p"
+	.string "It keeps its streets, its people\n"
+	.string "and its memories. Even the bad\l"
+	.string "ones.\p"
+	.string "Burn it, and the fire purges the\n"
+	.string "crater once and for all.\p"
+	.string "The old city goes with it. Something\n"
+	.string "new grows out of the ash.\p"
+	.string "Not AUREL. Not me. You decide.$"
+
+TheCore_Text_AskBurn:
+	.string "MAELIS: Will you let the COVENANT\n"
+	.string "burn the CORE?$"
+
+TheCore_Text_AskSeal:
+	.string "MAELIS: Then will you seal it, and\n"
+	.string "let the city rebuild on top?$"
+
+TheCore_Text_TakeYourTime:
+	.string "MAELIS: Take all the time you need.\n"
+	.string "The CORE has waited eight years.$"
+
+TheCore_Text_ConfirmBurn:
+	.string "MAELIS: There is no going back from\n"
+	.string "fire. Are you certain?$"
+
+TheCore_Text_ConfirmSeal:
+	.string "MAELIS: There is no digging it up\n"
+	.string "again. Are you certain?$"
+
+TheCore_Text_MaelisThanks:
+	.string "MAELIS: ...Thank you.\p"
+	.string "Stand back, CHAMPION. Further.\n"
+	.string "Further than that.$"
+
+TheCore_Text_MaelisSoBeIt:
+	.string "MAELIS: ...So be it.\p"
+	.string "A grave, then. A real one, this\n"
+	.string "time. With names on it.$"
+
+TheCore_Text_BurnEnding:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}That night the COVENANT lights the\n"
+	.string "old coolant lines.\p"
+	.string "The crater burns white until dawn.\p"
+	.string "When the ash settles, the CORE is\n"
+	.string "gone. So are the last of HALCYON's\l"
+	.string "walls.\p"
+	.string "There's nothing left to seal. Only\n"
+	.string "room for something new.$"
+
+TheCore_Text_SealEnding:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}At noon the concrete is poured,\n"
+	.string "with the whole city watching.\p"
+	.string "On top, the people carve the names\n"
+	.string "of all four hundred and twelve.\p"
+	.string "Your parent's name is the first\n"
+	.string "one.$"
+
+TheCore_Text_TheEnd:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}ASHEN REQUIEM\n"
+	.string "THE END. Thank you for playing!$"
+
+TheCore_Text_MaelisBurned:
+	.string "MAELIS: Look at the ash, CHAMPION.\p"
+	.string "For the first time, it's falling\n"
+	.string "on something new.$"
+
+TheCore_Text_MaelisSealed:
+	.string "MAELIS: The names are still warm\n"
+	.string "from the chisel.\p"
+	.string "Go and live, CHAMPION. That's what\n"
+	.string "they would have wanted.$"

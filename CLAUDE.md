@@ -78,13 +78,21 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   housing (Maxie's spot 13,6; Wonder Room, Aegislash 68): confession (she signed the report naming the parent), Ash Badge
   = FLAG_BADGE10_GET (cap 75 via FLAG_IS_CHAMPION), TM Earthquake; Aurel signs the sealing order at the League tomorrow
   at noon. Built by `tools/ashen/gen_badge10.py`.
-- Not yet playtested in BizHawk: badge 2 to 10 chapters and the field tools.
+- Done: finale — the Core's south arrow path (vanilla Jagged Pass exit, 20/21,41) warps to the VANILLA Ever Grande League
+  maps, re-cast in place (MAPSEC_THE_CORE): lobby guards need FLAG_BADGE10_GET; Elites SABLE (Dark, police chief),
+  MOIRA (Ghost, coroner: 412 dead), VERA (Ice, designed the one-key safety), VARRICK (Dragon, cleared the airspace) =
+  TRAINER_SIDNEY/PHOEBE/GLACIA/DRAKE; Champion AUREL = TRAINER_WALLACE (Steven sprite/pic, Genesect lead, Magnezone 75
+  ace). ChampionsRoom script rewritten: Ilse (rival object) reveals the Lantern Press wired the room, Mara (Birch object)
+  takes her father out; Ilse guides the Hall of Fame (sets FLAG_HIDE_CORE_ILSE, story 37, respawn/continue at
+  HEAL_LOCATION_HALCYON_SPIRE_CLINIC, also in `src/post_battle_event_funcs.c`). Post-credits: Wren's Lantern Press
+  epilogue outside the Spire clinic (FLAG_TEMP_2 object, story 38); Maelis at the Core offers the Requiem choice:
+  FLAG_REQUIEM_BURN or FLAG_REQUIEM_SEAL (story 39) + an ending card. Built by `tools/ashen/gen_league.py`.
+- Not yet playtested in BizHawk: badge 2 to 10 chapters, the League/ending and the field tools.
 - TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) gives
   99 RARE CANDY every time you talk to him. Remove the object + Lanternrow_Tutor_EventScript_Fence before release.
-- Next: the League (Victory Road-style approach, four Elites, Champion Aurel Thane: Magnezone + Genesect-style
-  Steel/Bug lead, cap 75; Ilse testifies) and the Requiem choice back at the Core with Maelis (burn = new city/postgame
-  wasteland, seal = city restored/rebuilding; both set a flag). Halcyon Spire's top edge (x=8-14, 65-78) and harbor
-  door (12,32) are free for the League road; Brineworks' north edge (Route 115 slot) is still free.
+- The main story is complete. Open: postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL (Wren runs the Brineworks
+  gym in the postgame per the bible); Demon stat editor + Demon cheat code; Waterfall/Dive/Flash tools; playtesting;
+  removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32); Brineworks north.
   Gardenshade's tunnel (8,1) is caved in.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
@@ -102,11 +110,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   25 Maelis showed the control log, 26 badge 7, 27 Calloway's invitation at the Skyway, 28 monorail
   collapse, 29 Skye's rescue (gym opens), 30 badge 8, 31 Wren's plan at the
   Spire, 32 lobby guard drawn off, 33 took the Renewal Plan + beat Calloway, 34 badge 9 (Mara turns),
-  35 beat Corin at the Core rim, 36 badge 10 (Ilse's confession)).
+  35 beat Corin at the Core rim, 36 badge 10 (Ilse's confession), 37 Champion (Hall of Fame),
+  38 Wren's epilogue, 39 Requiem choice made).
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x26A are used now; next free: 0x26B+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x26D are used now; next free: 0x26E+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

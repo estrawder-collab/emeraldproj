@@ -2,7 +2,43 @@
 @ Story 30 -> 31 on arrival: Wren is waiting with a plan to get the player past the Spire's lobby guard.
 
 HalcyonSpire_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalcyonSpire_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, HalcyonSpire_OnFrame
 	.byte 0
+
+@ The epilogue Wren (FLAG_TEMP_2) only stands outside the clinic right after the credits (story 37).
+HalcyonSpire_OnTransition:
+	call_if_ne VAR_ASHEN_STORY, 37, HalcyonSpire_EventScript_HideEpilogueWren
+	end
+
+HalcyonSpire_EventScript_HideEpilogueWren::
+	setflag FLAG_TEMP_2
+	return
+
+HalcyonSpire_OnFrame:
+	map_script_2 VAR_ASHEN_STORY, 37, HalcyonSpire_EventScript_Epilogue
+	.2byte 0
+
+HalcyonSpire_EventScript_Epilogue::
+	lockall
+	delay 30
+	playse SE_PIN
+	applymovement LOCALID_SPIRE_EPILOGUE_WREN, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox HalcyonSpire_Text_EpilogueWren, MSGBOX_DEFAULT
+	closemessage
+	msgbox HalcyonSpire_Text_EpilogueHeadline, MSGBOX_DEFAULT
+	closemessage
+	msgbox HalcyonSpire_Text_EpilogueNews, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_SPIRE_EPILOGUE_WREN, HalcyonSpire_Movement_WrenLeave
+	waitmovement 0
+	removeobject LOCALID_SPIRE_EPILOGUE_WREN
+	setvar VAR_ASHEN_STORY, 38
+	releaseall
+	end
 
 HalcyonSpire_EventScript_ArrivalScene::
 	lockall
@@ -311,3 +347,34 @@ HalcyonSpire_Text_CoreLiftClosed:
 	.string "the door.\p"
 	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}GUARD: The CORE LIFT is for the\n"
 	.string "ceremony crew. Move along.$"
+
+HalcyonSpire_Text_EpilogueWren:
+	.string "WREN: There you are! You slept for\n"
+	.string "a whole day, CHAMPION!\p"
+	.string "Look! The LANTERN PRESS printed a\n"
+	.string "special edition. Every copy's gone\l"
+	.string "already. I stole one for you.$"
+
+HalcyonSpire_Text_EpilogueHeadline:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THANE CONFESSES ON LIVE RADIO.\n"
+	.string "ILSE MARROW TESTIFIES.\l"
+	.string "NIGHT SHIFT CLEARED.\p"
+	.string "Under the headline is a list of\n"
+	.string "names. Yours is the first family\l"
+	.string "on it.$"
+
+HalcyonSpire_Text_EpilogueNews:
+	.string "WREN: SKYE flew over the whole city\n"
+	.string "this morning, dropping copies.\p"
+	.string "CORIN's down in the BRINEWORKS,\n"
+	.string "fixing the pipes he wrecked.\p"
+	.string "MARA hasn't left her dad's side.\n"
+	.string "Not even at the courthouse.\p"
+	.string "And... SISTER MAELIS sent word.\n"
+	.string "She's waiting at the CORE.\p"
+	.string "She says it's time to choose. She\n"
+	.string "wouldn't tell me what. Said you'd\l"
+	.string "know.\p"
+	.string "I'm going home to the BRINEWORKS.\n"
+	.string "Somebody's gotta run that GYM now,\l"
+	.string "right? Ha!$"
