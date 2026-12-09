@@ -399,6 +399,14 @@
       "y": 8,
       "respawn_map": "MAP_LANTERNROW_CLINIC",
       "respawn_npc": "LOCALID_LANTERN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_BRINEWORKS_CLINIC",
+      "map": "MAP_BRINEWORKS",
+      "x": 16,
+      "y": 39,
+      "respawn_map": "MAP_BRINEWORKS_CLINIC",
+      "respawn_npc": "LOCALID_BRINE_NURSE"
     }
   ]
 }

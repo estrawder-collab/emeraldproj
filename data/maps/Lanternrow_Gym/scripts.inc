@@ -309,6 +309,11 @@ Lanternrow_Gym_Text_VesperAfterReading:
 	.string "the DIRECTOR'S KEY.\p"
 	.string "But the COVENANT claims to know.\n"
 	.string "And they've taken your rival.\p"
+	.string "My people say the robes are\n"
+	.string "gathering in the BRINEWORKS, past\l"
+	.string "the west road. Gang country.\p"
+	.string "I'll tell my lantern-bearers to\n"
+	.string "let you through.\p"
 	.string "The PRESS prints tonight. Go.\n"
 	.string "HALCYON will be angry by morning.$"
 

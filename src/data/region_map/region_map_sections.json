@@ -1678,6 +1678,14 @@
     {
       "id": "MAPSEC_THE_CORE",
       "name": "THE CORE"
+    },
+    {
+      "id": "MAPSEC_FLOODGATE_ROAD",
+      "name": "FLOODGATE ROAD"
+    },
+    {
+      "id": "MAPSEC_BRINEWORKS",
+      "name": "BRINEWORKS"
     }
   ]
 }

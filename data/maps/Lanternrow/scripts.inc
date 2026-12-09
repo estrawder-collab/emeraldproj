@@ -162,7 +162,10 @@ Lanternrow_Text_WrenAfterReading:
 	.string "it?\p"
 	.string "...Then THEY KNEW is true.\n"
 	.string "Somebody upstairs knew.\p"
-	.string "We're going to find out who.$"
+	.string "The COVENANT's in the BRINEWORKS?\n"
+	.string "That's... that's where I grew up.\p"
+	.string "Take the west road. I'm right\n"
+	.string "behind you.$"
 
 Lanternrow_Text_LanternSeller:
 	.string "Lanterns! Paper lanterns! Light\n"
@@ -201,3 +204,53 @@ Lanternrow_Text_GymSign:
 Lanternrow_Text_TutorSign:
 	.string "MOVES REMEMBERED\n"
 	.string "No questions asked. Cash only.$"
+
+@ ---------------- west road to the Brineworks (VAR_BRINE_ROAD_STATE 0 until Vesper's reading) ----------------
+Lanternrow_EventScript_WestGate::
+	lockall
+	goto_if_ge VAR_ASHEN_STORY, 20, Lanternrow_EventScript_WestGateOpen
+	applymovement LOCALID_LANTERN_WEST_GUARD, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox Lanternrow_Text_WestGateShut, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Lanternrow_Movement_StepBackRight
+	waitmovement 0
+	releaseall
+	end
+
+Lanternrow_EventScript_WestGateOpen::
+	setvar VAR_BRINE_ROAD_STATE, 1
+	releaseall
+	end
+
+Lanternrow_EventScript_WestGuard::
+	lock
+	faceplayer
+	goto_if_ge VAR_ASHEN_STORY, 20, Lanternrow_EventScript_WestGuardOpen
+	msgbox Lanternrow_Text_WestGateShut, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_WestGuardOpen::
+	msgbox Lanternrow_Text_WestGuardOpen, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Movement_StepBackRight:
+	walk_right
+	step_end
+
+Lanternrow_Text_WestGateShut:
+	.string "LANTERN-BEARER: Not tonight.\p"
+	.string "West of here is the FLOODGATE\n"
+	.string "ROAD, then the BRINEWORKS. The\l"
+	.string "gangs there are at war.\p"
+	.string "VESPER says nobody goes west\n"
+	.string "until she says so.$"
+
+Lanternrow_Text_WestGuardOpen:
+	.string "LANTERN-BEARER: VESPER sent word.\n"
+	.string "You can pass.\p"
+	.string "Keep your head down in the\n"
+	.string "BRINEWORKS. Two gangs, one water\l"
+	.string "pipe, no patience.$"

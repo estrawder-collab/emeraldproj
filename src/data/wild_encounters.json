@@ -37276,6 +37276,75 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_FLOODGATE_ROAD",
+          "base_label": "gFloodgateRoad",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 37,
+                "max_level": 38,
+                "species": "SPECIES_SHINX"
+              },
+              {
+                "min_level": 37,
+                "max_level": 38,
+                "species": "SPECIES_WOOPER"
+              },
+              {
+                "min_level": 37,
+                "max_level": 39,
+                "species": "SPECIES_CROAGUNK"
+              },
+              {
+                "min_level": 37,
+                "max_level": 39,
+                "species": "SPECIES_GRIMER"
+              },
+              {
+                "min_level": 38,
+                "max_level": 39,
+                "species": "SPECIES_TYNAMO"
+              },
+              {
+                "min_level": 38,
+                "max_level": 39,
+                "species": "SPECIES_STUNFISK"
+              },
+              {
+                "min_level": 38,
+                "max_level": 40,
+                "species": "SPECIES_LUXIO"
+              },
+              {
+                "min_level": 38,
+                "max_level": 40,
+                "species": "SPECIES_TOXEL"
+              },
+              {
+                "min_level": 39,
+                "max_level": 40,
+                "species": "SPECIES_EMOLGA"
+              },
+              {
+                "min_level": 39,
+                "max_level": 40,
+                "species": "SPECIES_SKRELP"
+              },
+              {
+                "min_level": 40,
+                "max_level": 40,
+                "species": "SPECIES_MAREEP"
+              },
+              {
+                "min_level": 40,
+                "max_level": 41,
+                "species": "SPECIES_ELECTABUZZ"
+              }
+            ]
+          }
         }
       ]
     },

@@ -1,0 +1,293 @@
+@ Ashen Requiem: Brineworks (Rustboro layout). Water-plant district; two gangs, one clean-water pipe, and the twins
+@ who keep the truce. Story 20 -> 21 on arrival.
+
+Brineworks_MapScripts::
+	.byte 0
+
+@ ---------------- arrival: the twins break up a gang fight (story 20 -> 21) ----------------
+Brineworks_EventScript_ArrivalScene::
+	lockall
+	msgbox Brineworks_Text_RatShouts, MSGBOX_DEFAULT
+	closemessage
+	msgbox Brineworks_Text_KingShouts, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BRINE_JUNO, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_BRINE_TAL, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox Brineworks_Text_TwinsStopIt, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BRINE_JUNO, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	applymovement LOCALID_BRINE_JUNO, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Brineworks_Text_TwinsToPlayer, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BRINE_TOUGH_RAT
+	removeobject LOCALID_BRINE_TOUGH_KING
+	removeobject LOCALID_BRINE_JUNO
+	removeobject LOCALID_BRINE_TAL
+	setflag FLAG_HIDE_BRINE_TOWN_TWINS
+	setflag FLAG_HIDE_LANTERN_WREN
+	clearflag FLAG_HIDE_BRINE_WREN
+	addobject LOCALID_BRINE_WREN
+	fadescreen FADE_FROM_BLACK
+	msgbox Brineworks_Text_WrenHome, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_ASHEN_STORY, 21
+	releaseall
+	end
+
+@ ---------------- street trainers ----------------
+Brineworks_EventScript_TideRat::
+	trainerbattle_single TRAINER_BRINE_TIDE_RAT, Brineworks_Text_TideRatIntro, Brineworks_Text_TideRatDefeat
+	msgbox Brineworks_Text_TideRatPost, MSGBOX_AUTOCLOSE
+	end
+
+Brineworks_EventScript_PipeKing::
+	trainerbattle_single TRAINER_BRINE_PIPE_KING, Brineworks_Text_PipeKingIntro, Brineworks_Text_PipeKingDefeat
+	msgbox Brineworks_Text_PipeKingPost, MSGBOX_AUTOCLOSE
+	end
+
+@ ---------------- people ----------------
+Brineworks_EventScript_Wren::
+	lock
+	faceplayer
+	goto_if_ge VAR_ASHEN_STORY, 23, Brineworks_EventScript_WrenAfterBadge
+	goto_if_ge VAR_ASHEN_STORY, 22, Brineworks_EventScript_WrenGym
+	msgbox Brineworks_Text_WrenTower, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_WrenGym::
+	msgbox Brineworks_Text_WrenGym, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_WrenAfterBadge::
+	msgbox Brineworks_Text_WrenAfterBadge, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_Woman::
+	msgbox Brineworks_Text_Woman, MSGBOX_NPC
+	end
+
+Brineworks_EventScript_FatMan::
+	msgbox Brineworks_Text_FatMan, MSGBOX_NPC
+	end
+
+Brineworks_EventScript_Kid::
+	msgbox Brineworks_Text_Kid, MSGBOX_NPC
+	end
+
+Brineworks_EventScript_OldHand::
+	msgbox Brineworks_Text_OldHand, MSGBOX_NPC
+	end
+
+Brineworks_EventScript_PlantWorker::
+	lock
+	faceplayer
+	goto_if_ge VAR_ASHEN_STORY, 22, Brineworks_EventScript_PlantWorkerAfter
+	msgbox Brineworks_Text_PlantWorker, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_PlantWorkerAfter::
+	msgbox Brineworks_Text_PlantWorkerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_Boy::
+	msgbox Brineworks_Text_Boy, MSGBOX_NPC
+	end
+
+@ ---------------- signs ----------------
+Brineworks_EventScript_GymSign::
+	msgbox Brineworks_Text_GymSign, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_TowerSign::
+	msgbox Brineworks_Text_TowerSign, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_CitySign::
+	msgbox Brineworks_Text_CitySign, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_RoadSign::
+	msgbox Brineworks_Text_RoadSign, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_SchoolSign::
+	msgbox Brineworks_Text_SchoolSign, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_GangSign::
+	msgbox Brineworks_Text_GangSign, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_LockedDoor::
+	msgbox Brineworks_Text_LockedDoor, MSGBOX_SIGN
+	end
+
+@ ---------------- text ----------------
+Brineworks_Text_RatShouts:
+	.string "TIDE RAT: The pipe's ours\n"
+	.string "tonight! Everybody knows it!$"
+
+Brineworks_Text_KingShouts:
+	.string "PIPE KING: Your turn was\n"
+	.string "yesterday, Rat! Step off!$"
+
+Brineworks_Text_TwinsStopIt:
+	.string "JUNO: Enough! Both of you!\p"
+	.string "TAL: Tide Rats get the pipe at\n"
+	.string "dawn. Pipe Kings get it at dusk.\l"
+	.string "Same as every week.\p"
+	.string "JUNO: Anyone who throws a punch\n"
+	.string "answers to us. Got it?$"
+
+Brineworks_Text_TwinsToPlayer:
+	.string "JUNO: ...A stranger? Off the\n"
+	.string "FLOODGATE ROAD, in this rain?\p"
+	.string "TAL: VESPER's lanterns let you\n"
+	.string "through. So you're trouble, or\l"
+	.string "you're here about trouble.\p"
+	.string "JUNO: I'm JUNO. He's TAL. We run\n"
+	.string "the GYM, and the truce.\p"
+	.string "TAL: Grey robes went into the\n"
+	.string "PURIFICATION TOWER an hour ago.\l"
+	.string "HALCYON's water plant.\p"
+	.string "JUNO: If we leave these two,\n"
+	.string "they'll tear the district apart.\p"
+	.string "TAL: The tower's the tall building\n"
+	.string "in the northwest. Please. Go.$"
+
+Brineworks_Text_WrenHome:
+	.string "WREN: {PLAYER}! I ran the whole\n"
+	.string "FLOODGATE ROAD...\p"
+	.string "...The BRINEWORKS. This is where\n"
+	.string "I grew up.\p"
+	.string "That tower makes the only clean\n"
+	.string "water this side of the city.\p"
+	.string "If the COVENANT is in there...\n"
+	.string "go. Hurry!$"
+
+Brineworks_Text_WrenTower:
+	.string "WREN: The PURIFICATION TOWER is\n"
+	.string "the big building, northwest.\p"
+	.string "Every kid in this district drinks\n"
+	.string "from that tank. Hurry!$"
+
+Brineworks_Text_WrenGym:
+	.string "WREN: CORIN did WHAT? To the\n"
+	.string "water?\p"
+	.string "...I used to think he was just\n"
+	.string "angry. Not cruel.\p"
+	.string "The twins will want to know. The\n"
+	.string "GYM's by the tower road.$"
+
+Brineworks_Text_WrenAfterBadge:
+	.string "WREN: HALCYON is flushing the\n"
+	.string "tank. Three days of no water.\p"
+	.string "The twins are rationing bottles\n"
+	.string "from the GYM. Even the gangs are\l"
+	.string "helping. Weird, right?\p"
+	.string "MAELIS said the OLD QUARTER.\n"
+	.string "...I've never been. Nobody goes\l"
+	.string "there.$"
+
+Brineworks_Text_TideRatIntro:
+	.string "TIDE RAT: You're on our side of\n"
+	.string "the street! That's a toll!$"
+
+Brineworks_Text_TideRatDefeat:
+	.string "TIDE RAT: Toll waived. Ugh.$"
+
+Brineworks_Text_TideRatPost:
+	.string "We were dockhands before HALCYON\n"
+	.string "bought the harbor. Now we're\l"
+	.string "“a gang.”$"
+
+Brineworks_Text_PipeKingIntro:
+	.string "PIPE KING: You smell like a Tide\n"
+	.string "Rat. Put 'em up!$"
+
+Brineworks_Text_PipeKingDefeat:
+	.string "PIPE KING: Okay, you're no Rat.$"
+
+Brineworks_Text_PipeKingPost:
+	.string "We fixed this district's pipes\n"
+	.string "for free after the CORE. Nobody\l"
+	.string "else came. Not HALCYON. Nobody.$"
+
+Brineworks_Text_Woman:
+	.string "Water rations every morning.\n"
+	.string "Two bottles per family.\p"
+	.string "HALCYON says it's for our safety.\n"
+	.string "Safety from what, they won't say.$"
+
+Brineworks_Text_FatMan:
+	.string "The tower used to be DEVON's\n"
+	.string "workshop. HALCYON bought it and\l"
+	.string "filled it with filters.$"
+
+Brineworks_Text_Kid:
+	.string "JUNO and TAL let me watch their\n"
+	.string "battles! They finish each other's\l"
+	.string "sentences. It's creepy. And cool!$"
+
+Brineworks_Text_OldHand:
+	.string "I worked the plant forty years.\n"
+	.string "Brine in, clean water out.\p"
+	.string "Now the filters come out of the\n"
+	.string "tank hot. Too hot to touch.$"
+
+Brineworks_Text_PlantWorker:
+	.string "I'm on break. Don't tell my\n"
+	.string "supervisor.\p"
+	.string "...Did you see robes go by? The\n"
+	.string "door alarm's been off all day.$"
+
+Brineworks_Text_PlantWorkerAfter:
+	.string "Something's in the tank. HALCYON\n"
+	.string "is flushing it and blaming the\l"
+	.string "gangs on the radio.\p"
+	.string "The gangs! Can you believe it?$"
+
+Brineworks_Text_Boy:
+	.string "My big sister is a Tide Rat. My\n"
+	.string "best friend's dad is a Pipe King.\p"
+	.string "We still play together. Don't\n"
+	.string "tell either of them.$"
+
+Brineworks_Text_GymSign:
+	.string "BRINEWORKS POKéMON GYM\n"
+	.string "LEADERS: JUNO AND TAL\l"
+	.string "“Two currents, one circuit.”$"
+
+Brineworks_Text_TowerSign:
+	.string "HALCYON PURIFICATION TOWER\n"
+	.string "Clean water for a cleaner city.$"
+
+Brineworks_Text_CitySign:
+	.string "BRINEWORKS\n"
+	.string "“Salt in, life out.”$"
+
+Brineworks_Text_RoadSign:
+	.string "{RIGHT_ARROW} FLOODGATE ROAD\n"
+	.string "   LANTERNROW$"
+
+Brineworks_Text_SchoolSign:
+	.string "BRINEWORKS SCHOOL\n"
+	.string "Closed: water rationing.$"
+
+Brineworks_Text_GangSign:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Two gang tags are painted over\n"
+	.string "each other here, again and again,\l"
+	.string "until the wall is nearly black.$"
+
+Brineworks_Text_LockedDoor:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is locked. Somebody\n"
+	.string "inside is filling buckets.$"

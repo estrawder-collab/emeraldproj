@@ -221,6 +221,8 @@ void NewGameInitData(void)
     FlagSet(FLAG_HIDE_LANTERN_CORIN);
     FlagSet(FLAG_HIDE_LANTERN_HERALD);
     FlagSet(FLAG_HIDE_LANTERN_WREN);
+    FlagSet(FLAG_HIDE_BRINE_WREN);
+    FlagSet(FLAG_HIDE_TOWER_MAELIS);
     ClearPokeblocks();
     ClearDecorationInventories();
     InitEasyChatPhrases();

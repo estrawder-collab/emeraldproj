@@ -1197,6 +1197,14 @@
     "Lanternrow_Press",
     "Lanternrow_Tutor",
     "Lanternrow_Gym",
-    "CoreMemory"
+    "CoreMemory",
+    "FloodgateRoad",
+    "Brineworks",
+    "Brineworks_Clinic",
+    "Brineworks_Mart",
+    "Brineworks_Gym",
+    "PurificationTower_1F",
+    "PurificationTower_2F",
+    "PurificationTower_3F"
   ]
 }

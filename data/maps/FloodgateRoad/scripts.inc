@@ -1,0 +1,146 @@
+@ Ashen Requiem: Floodgate Road (Route 121 layout). Rainy canal road from Lanternrow west to the Brineworks.
+
+FloodgateRoad_MapScripts::
+	.byte 0
+
+@ ---------------- trainers ----------------
+FloodgateRoad_EventScript_Vanessa::
+	trainerbattle_single TRAINER_FLOOD_VANESSA, FloodgateRoad_Text_VanessaIntro, FloodgateRoad_Text_VanessaDefeat
+	msgbox FloodgateRoad_Text_VanessaPost, MSGBOX_AUTOCLOSE
+	end
+
+FloodgateRoad_EventScript_Myles::
+	trainerbattle_single TRAINER_FLOOD_MYLES, FloodgateRoad_Text_MylesIntro, FloodgateRoad_Text_MylesDefeat
+	msgbox FloodgateRoad_Text_MylesPost, MSGBOX_AUTOCLOSE
+	end
+
+FloodgateRoad_EventScript_Pat::
+	trainerbattle_single TRAINER_FLOOD_PAT, FloodgateRoad_Text_PatIntro, FloodgateRoad_Text_PatDefeat
+	msgbox FloodgateRoad_Text_PatPost, MSGBOX_AUTOCLOSE
+	end
+
+FloodgateRoad_EventScript_Marcel::
+	trainerbattle_single TRAINER_FLOOD_MARCEL, FloodgateRoad_Text_MarcelIntro, FloodgateRoad_Text_MarcelDefeat
+	msgbox FloodgateRoad_Text_MarcelPost, MSGBOX_AUTOCLOSE
+	end
+
+FloodgateRoad_EventScript_Cale::
+	trainerbattle_single TRAINER_FLOOD_CALE, FloodgateRoad_Text_CaleIntro, FloodgateRoad_Text_CaleDefeat
+	msgbox FloodgateRoad_Text_CalePost, MSGBOX_AUTOCLOSE
+	end
+
+FloodgateRoad_EventScript_Tammy::
+	trainerbattle_single TRAINER_FLOOD_TAMMY, FloodgateRoad_Text_TammyIntro, FloodgateRoad_Text_TammyDefeat
+	msgbox FloodgateRoad_Text_TammyPost, MSGBOX_AUTOCLOSE
+	end
+
+@ ---------------- people / signs ----------------
+FloodgateRoad_EventScript_Pipefitter::
+	msgbox FloodgateRoad_Text_Pipefitter, MSGBOX_NPC
+	end
+
+FloodgateRoad_EventScript_PierSign::
+	msgbox FloodgateRoad_Text_PierSign, MSGBOX_SIGN
+	end
+
+FloodgateRoad_EventScript_SluiceSign::
+	msgbox FloodgateRoad_Text_SluiceSign, MSGBOX_SIGN
+	end
+
+FloodgateRoad_EventScript_SluiceDoor::
+	msgbox FloodgateRoad_Text_SluiceDoor, MSGBOX_SIGN
+	end
+
+@ ---------------- text ----------------
+FloodgateRoad_Text_VanessaIntro:
+	.string "Rain again! At least it washes\n"
+	.string "the ash off. Battle?$"
+
+FloodgateRoad_Text_VanessaDefeat:
+	.string "Soaked AND beaten.$"
+
+FloodgateRoad_Text_VanessaPost:
+	.string "Don't drink the rain, though.\n"
+	.string "It tastes like old coins.$"
+
+FloodgateRoad_Text_MylesIntro:
+	.string "I raise POKéMON that like the\n"
+	.string "wet. You'll see why!$"
+
+FloodgateRoad_Text_MylesDefeat:
+	.string "Washed out.$"
+
+FloodgateRoad_Text_MylesPost:
+	.string "My POKéMON won't drink from the\n"
+	.string "canal anymore. Smart animals.$"
+
+FloodgateRoad_Text_PatIntro:
+	.string "My LANTURN lights the road on\n"
+	.string "dark nights. Here's its glow!$"
+
+FloodgateRoad_Text_PatDefeat:
+	.string "Lights out...$"
+
+FloodgateRoad_Text_PatPost:
+	.string "The BRINEWORKS gangs fight over\n"
+	.string "the clean-water pipe.\p"
+	.string "HALCYON owns the pipe. Funny how\n"
+	.string "nobody fights HALCYON.$"
+
+FloodgateRoad_Text_MarcelIntro:
+	.string "Lightning loves the rain. And\n"
+	.string "my team loves lightning!$"
+
+FloodgateRoad_Text_MarcelDefeat:
+	.string "Grounded!$"
+
+FloodgateRoad_Text_MarcelPost:
+	.string "The twins in the BRINEWORKS run\n"
+	.string "an ELECTRIC gym. Two at once.\p"
+	.string "Bring something that hits both\n"
+	.string "sides of the field.$"
+
+FloodgateRoad_Text_CaleIntro:
+	.string "Bugs come out after the rain!\n"
+	.string "So do I!$"
+
+FloodgateRoad_Text_CaleDefeat:
+	.string "Squished in the mud.$"
+
+FloodgateRoad_Text_CalePost:
+	.string "Water bugs vanished from the\n"
+	.string "canal last week. All at once.$"
+
+FloodgateRoad_Text_TammyIntro:
+	.string "Grey robes walked past me an\n"
+	.string "hour ago. Heading west...\p"
+	.string "Want to know what they said?\n"
+	.string "Beat me first.$"
+
+FloodgateRoad_Text_TammyDefeat:
+	.string "Fine, fine...$"
+
+FloodgateRoad_Text_TammyPost:
+	.string "They said: “The water is the\n"
+	.string "city's blood. Poison the blood.”\p"
+	.string "Then they laughed. I didn't.$"
+
+FloodgateRoad_Text_Pipefitter:
+	.string "I maintain the floodgates. They\n"
+	.string "hold the canal back from the\l"
+	.string "BRINEWORKS plant.\p"
+	.string "HALCYON pays me to check them.\n"
+	.string "They don't pay me to fix them.$"
+
+FloodgateRoad_Text_PierSign:
+	.string "OLD PIER\n"
+	.string "No boats since the CORE.$"
+
+FloodgateRoad_Text_SluiceSign:
+	.string "FLOODGATE ROAD\n"
+	.string "{LEFT_ARROW} BRINEWORKS   {RIGHT_ARROW} LANTERNROW$"
+
+FloodgateRoad_Text_SluiceDoor:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A sluice control house. The door\n"
+	.string "is chained shut with a HALCYON\l"
+	.string "padlock.$"

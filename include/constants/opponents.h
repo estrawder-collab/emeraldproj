@@ -935,6 +935,23 @@
 #define TRAINER_LANTERN_GYM_KATHLEEN       TRAINER_KATHLEEN
 #define TRAINER_LANTERN_GYM_NICHOLAS       TRAINER_NICHOLAS
 #define TRAINER_VESPER_LANE_1              TRAINER_MAXIE_MAGMA_HIDEOUT
+#define TRAINER_FLOOD_VANESSA              TRAINER_VANESSA
+#define TRAINER_FLOOD_MYLES                TRAINER_MYLES
+#define TRAINER_FLOOD_PAT                  TRAINER_PAT
+#define TRAINER_FLOOD_MARCEL               TRAINER_MARCEL
+#define TRAINER_FLOOD_CALE                 TRAINER_CALE
+#define TRAINER_FLOOD_TAMMY                TRAINER_TAMMY
+#define TRAINER_BRINE_TIDE_RAT             TRAINER_GRUNT_WEATHER_INST_1
+#define TRAINER_BRINE_PIPE_KING            TRAINER_GRUNT_WEATHER_INST_2
+#define TRAINER_TOWER_COVENANT_1           TRAINER_GRUNT_RUSTURF_TUNNEL
+#define TRAINER_TOWER_COVENANT_2           TRAINER_GRUNT_PETALBURG_WOODS
+#define TRAINER_TOWER_COVENANT_3           TRAINER_GRUNT_MUSEUM_1
+#define TRAINER_CORIN_TOWER_TINKATON       TRAINER_BRENDAN_ROUTE_119_MUDKIP
+#define TRAINER_CORIN_TOWER_CHANDELURE     TRAINER_BRENDAN_ROUTE_119_TREECKO
+#define TRAINER_BRINE_GYM_JOSH             TRAINER_JOSH
+#define TRAINER_BRINE_GYM_TOMMY            TRAINER_TOMMY
+#define TRAINER_BRINE_GYM_MARC             TRAINER_MARC
+#define TRAINER_JUNO_AND_TAL_1             TRAINER_MAXIE_MOSSDEEP
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
