@@ -138,6 +138,19 @@ HalcyonSpire_EventScript_OfficeSign::
 	msgbox HalcyonSpire_Text_OfficeSign, MSGBOX_SIGN
 	end
 
+HalcyonSpire_EventScript_CoreLiftSign::
+	msgbox HalcyonSpire_Text_CoreLiftSign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_CoreLiftClosed::
+	lockall
+	msgbox HalcyonSpire_Text_CoreLiftClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+
 HalcyonSpire_EventScript_LockedDoor::
 	msgbox HalcyonSpire_Text_LockedDoor, MSGBOX_SIGN
 	end
@@ -288,3 +301,13 @@ HalcyonSpire_Text_OfficeSign:
 HalcyonSpire_Text_LockedDoor:
 	.string "It's locked. A keycard reader\n"
 	.string "blinks red.$"
+
+HalcyonSpire_Text_CoreLiftSign:
+	.string "CORE LIFT\n"
+	.string "Ceremony staff and guests only.$"
+
+HalcyonSpire_Text_CoreLiftClosed:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON guard steps in front of\n"
+	.string "the door.\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}GUARD: The CORE LIFT is for the\n"
+	.string "ceremony crew. Move along.$"

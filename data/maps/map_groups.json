@@ -1233,6 +1233,9 @@
     "HalcyonSpire_3F",
     "HalcyonSpire_4F",
     "HalcyonSpire_5F",
-    "HalcyonSpire_Roof"
+    "HalcyonSpire_Roof",
+    "CoreLift_Spire",
+    "CoreLift_Rim",
+    "TheCore"
   ]
 }

@@ -135,3 +135,12 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_GRUNT_AQUA_HIDEOUT_8 | TRAINER_SPIRE_4F_SASHA | Halcyon Spire (infiltration) |
 | TRAINER_MATT | TRAINER_SPIRE_CALLOWAY | Halcyon Spire 5F (Calloway) |
 | TRAINER_TABITHA_MOSSDEEP | TRAINER_MARA_THANE_1 | Halcyon Spire gym leader (rooftop) |
+| TRAINER_BRENDAN_LILYCOVE_MUDKIP | TRAINER_CORIN_CORE_TINKATON | Core rim lift (final rival battle) |
+| TRAINER_BRENDAN_LILYCOVE_TREECKO | TRAINER_CORIN_CORE_CHANDELURE | Core rim lift (final rival battle) |
+| TRAINER_GRUNT_SPACE_CENTER_1 | TRAINER_CORE_DUFF | The Core (Halcyon cement crew) |
+| TRAINER_GRUNT_MT_PYRE_2 | TRAINER_CORE_EMBER | The Core (Covenant zealot) |
+| TRAINER_GRUNT_SPACE_CENTER_2 | TRAINER_CORE_GRADY | The Core (Halcyon cement crew) |
+| TRAINER_GRUNT_MT_PYRE_3 | TRAINER_CORE_SOOT | The Core (Covenant zealot) |
+| TRAINER_GRUNT_SPACE_CENTER_3 | TRAINER_CORE_PIA | The Core (Halcyon cement crew) |
+| TRAINER_GRUNT_MT_PYRE_4 | TRAINER_CORE_ASHE | The Core (Covenant zealot) |
+| TRAINER_SHELLY_SEAFLOOR_CAVERN | TRAINER_ILSE_MARROW_1 | The Core (gym leader 10) |

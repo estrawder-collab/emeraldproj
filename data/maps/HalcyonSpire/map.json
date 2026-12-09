@@ -281,6 +281,13 @@
       "elevation": 0,
       "dest_map": "MAP_HALCYON_SPIRE_MUSEUM",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 36,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_CORE_LIFT_SPIRE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
@@ -310,6 +317,33 @@
       "var": "VAR_ASHEN_STORY",
       "var_value": "30",
       "script": "HalcyonSpire_EventScript_ArrivalScene"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "31",
+      "script": "HalcyonSpire_EventScript_CoreLiftClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "32",
+      "script": "HalcyonSpire_EventScript_CoreLiftClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "33",
+      "script": "HalcyonSpire_EventScript_CoreLiftClosed"
     }
   ],
   "bg_events": [
@@ -391,7 +425,7 @@
       "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "HalcyonSpire_EventScript_OfficeSign"
+      "script": "HalcyonSpire_EventScript_CoreLiftSign"
     },
     {
       "type": "sign",
@@ -405,14 +439,6 @@
       "type": "sign",
       "x": 39,
       "y": 14,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_LockedDoor"
-    },
-    {
-      "type": "sign",
-      "x": 36,
-      "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "HalcyonSpire_EventScript_LockedDoor"

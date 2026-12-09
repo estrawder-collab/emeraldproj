@@ -669,8 +669,8 @@
 #define FLAG_HIDE_SPIRE_LOBBY_GUARD 0x266 // Ashen Requiem: Spire lobby guard on the escalator (leaves for Wren's fire)
 #define FLAG_HIDE_SPIRE_CALLOWAY 0x267 // Ashen Requiem: Calloway on the Spire 5F (flees after his battle)
 #define FLAG_RECEIVED_TM_DAZZLING_GLEAM_MARA 0x268 // Ashen Requiem: TM Dazzling Gleam from Mara Thane
-#define FLAG_UNUSED_0x269  0x269 // Unused Flag
-#define FLAG_UNUSED_0x26A  0x26A // Unused Flag
+#define FLAG_HIDE_CORE_CORIN 0x269 // Ashen Requiem: Corin waiting in the Core rim lift station (leaves after the final rival battle)
+#define FLAG_RECEIVED_TM_EARTHQUAKE_ILSE 0x26A // Ashen Requiem: TM Earthquake from Ilse Marrow
 #define FLAG_UNUSED_0x26B  0x26B // Unused Flag
 #define FLAG_UNUSED_0x26C  0x26C // Unused Flag
 #define FLAG_UNUSED_0x26D  0x26D // Unused Flag
