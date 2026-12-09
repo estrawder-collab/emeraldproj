@@ -82,6 +82,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Level caps: `src/caps.c` `sLevelCapFlagMap` (14/20/26/32/38/44/50/56/62/68, league 75).
 - Family name: `gSaveBlock2Ptr->playerSurname`; scripts `special BufferPlayerSurname` → `{STR_VAR_1}`.
 - Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.
+- Running is always available (B to run; `FLAG_SYS_B_DASH` check bypassed in `field_player_avatar.c`), and
+  `B_MOVE_REARRANGEMENT_IN_BATTLE` is GEN_3 so SELECT reorders moves in battle.
 - Starter choice without the Zigzagoon battle: `special ChooseStarterNoBattle`.
 - Saves made before a map layout changes put the player in the wrong place; test from new games or savestates.
 - `OW_UNION_DISABLE_CHECK` must stay TRUE: our clinics reuse the nurse script without the Pokémon Center's
