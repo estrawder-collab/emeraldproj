@@ -1052,6 +1052,12 @@ enum __attribute__((packed)) Item
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
 
+    // Ashen Requiem: field tools that replace HMs (data/scripts/field_move_scripts.inc, surf.inc)
+    ITEM_MACHETE = 874,
+    ITEM_SLEDGEHAMMER = 875,
+    ITEM_HAUL_GLOVES = 876,
+    ITEM_RAFT = 877,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

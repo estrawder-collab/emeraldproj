@@ -16099,6 +16099,71 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
+
+    // Ashen Requiem field tools (no HMs needed)
+    [ITEM_MACHETE] =
+    {
+        .name = ITEM_NAME("Machete"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A gardener's blade.\n"
+            "Cuts down thin\n"
+            "trees in the way."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RustedSword,
+        .iconPalette = gItemIconPalette_RustedWeapons,
+    },
+
+    [ITEM_SLEDGEHAMMER] =
+    {
+        .name = ITEM_NAME("Sledgehammer"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A foundry hammer.\n"
+            "Smashes cracked\n"
+            "rocks to rubble."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_IronBall,
+        .iconPalette = gItemIconPalette_IronBall,
+    },
+
+    [ITEM_HAUL_GLOVES] =
+    {
+        .name = ITEM_NAME("Haul Gloves"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Heavy work gloves.\n"
+            "Lets you push big\n"
+            "boulders around."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_PunchingGlove,
+        .iconPalette = gItemIconPalette_PunchingGlove,
+    },
+
+    [ITEM_RAFT] =
+    {
+        .name = ITEM_NAME("Raft"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A raft built from\n"
+            "plant floats. Lets\n"
+            "you cross water."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_WoodMail,
+        .iconPalette = gItemIconPalette_WoodMail,
+    },
 };
 
 #undef ITEM_NAME

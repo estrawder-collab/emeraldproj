@@ -46,6 +46,7 @@ Gardenshade_Gym_EventScript_GiveBulletSeed::
 	end
 
 Gardenshade_Gym_EventScript_FernLeaves::
+	call Gardenshade_Gym_EventScript_GiveMachete
 	msgbox Gardenshade_Gym_Text_FernMeetAtLab, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -223,3 +224,25 @@ Gardenshade_Gym_Text_StatueBeaten:
 	.string "GARDENSHADE POKéMON GYM\p"
 	.string "FERN'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
+
+@ Ashen Requiem: HM-free CUT
+Gardenshade_Gym_EventScript_GiveMachete::
+	checkitem ITEM_MACHETE
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Gym_EventScript_GiveMacheteEnd
+	msgbox Gardenshade_Gym_Text_FernMachete, MSGBOX_DEFAULT
+	giveitem ITEM_MACHETE
+	msgbox Gardenshade_Gym_Text_ExplainMachete, MSGBOX_DEFAULT
+Gardenshade_Gym_EventScript_GiveMacheteEnd:
+	return
+
+Gardenshade_Gym_Text_FernMachete:
+	.string "FERN: One more thing. My mother's\n"
+	.string "old pruning blade.\p"
+	.string "There's nothing left in this town\n"
+	.string "for it to prune. Take it.$"
+
+Gardenshade_Gym_Text_ExplainMachete:
+	.string "FERN: The MACHETE cuts down thin\n"
+	.string "trees that block your way.\p"
+	.string "Just walk up to one and use it.\n"
+	.string "No POKéMON needed.$"

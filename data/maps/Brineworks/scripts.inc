@@ -65,6 +65,12 @@ Brineworks_EventScript_WrenGym::
 	end
 
 Brineworks_EventScript_WrenAfterBadge::
+	checkitem ITEM_RAFT
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_EventScript_WrenAfterRaft
+	msgbox Brineworks_Text_WrenRaft, MSGBOX_DEFAULT
+	giveitem ITEM_RAFT
+	msgbox Brineworks_Text_ExplainRaft, MSGBOX_DEFAULT
+Brineworks_EventScript_WrenAfterRaft:
 	msgbox Brineworks_Text_WrenAfterBadge, MSGBOX_DEFAULT
 	release
 	end
@@ -291,3 +297,15 @@ Brineworks_Text_GangSign:
 Brineworks_Text_LockedDoor:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is locked. Somebody\n"
 	.string "inside is filling buckets.$"
+
+Brineworks_Text_WrenRaft:
+	.string "WREN: Oh! Before I forget!\p"
+	.string "I built something while you were\n"
+	.string "fighting the twins.\p"
+	.string "Old plant floats, a door, and a\n"
+	.string "LOT of rope. Ta-da!$"
+
+Brineworks_Text_ExplainRaft:
+	.string "WREN: Walk up to calm water and\n"
+	.string "push off. No POKéMON needed.\p"
+	.string "It floats! Probably. Mostly.$"

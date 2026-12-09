@@ -1,6 +1,8 @@
 @ Interact with cuttable tree
 EventScript_CutTree::
 	lockall
+	checkitem ITEM_MACHETE
+	goto_if_eq VAR_RESULT, TRUE, EventScript_CutTreeWithMachete
 	checkfieldmove FIELD_MOVE_CUT, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
 	setfieldeffectargument 0, VAR_RESULT
@@ -23,6 +25,24 @@ EventScript_CutTreeDown:: @ fallthrough
 	removeobject VAR_LAST_TALKED
 	releaseall
 	end
+
+@ Ashen Requiem: the MACHETE key item cuts without a POKéMON
+EventScript_CutTreeWithMachete::
+	msgbox Text_WantToUseMachete, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelCut
+	msgbox Text_PlayerUsedMachete, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_CUT
+	setvar VAR_0x8004, FALSE
+	goto EventScript_CutTreeDown
+
+Text_WantToUseMachete:
+	.string "This tree looks like it can be\n"
+	.string "cut down!\p"
+	.string "Would you like to use the MACHETE?$"
+
+Text_PlayerUsedMachete:
+	.string "{PLAYER} swung the MACHETE!$"
 
 @ Use cut from party menu
 EventScript_UseCut::
@@ -63,6 +83,8 @@ EventScript_UseRockSmash::
 @ Interact with smashable rock
 EventScript_RockSmash::
 	lockall
+	checkitem ITEM_SLEDGEHAMMER
+	goto_if_eq VAR_RESULT, TRUE, EventScript_SmashRockWithHammer
 	checkfieldmove FIELD_MOVE_ROCK_SMASH, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
 	setfieldeffectargument 0, VAR_RESULT
@@ -91,6 +113,25 @@ EventScript_SmashRock:: @ fallthrough
 	waitstate
 	releaseall
 	end
+
+@ Ashen Requiem: the SLEDGEHAMMER key item smashes rocks without a POKéMON
+EventScript_SmashRockWithHammer::
+	msgbox Text_WantToUseHammer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelSmash
+	msgbox Text_PlayerUsedHammer, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_ROCK_THROW
+	setvar VAR_0x8004, FALSE
+	goto EventScript_SmashRock
+
+Text_WantToUseHammer:
+	.string "It's a rugged rock, but it could\n"
+	.string "be smashed.\p"
+	.string "Would you like to use the\n"
+	.string "SLEDGEHAMMER?$"
+
+Text_PlayerUsedHammer:
+	.string "{PLAYER} swung the SLEDGEHAMMER!$"
 
 EventScript_FollowerFieldMove:
 	getdirectiontoface VAR_0x8005, OBJ_EVENT_ID_FOLLOWER, OBJ_EVENT_ID_PLAYER
@@ -224,6 +265,8 @@ Text_CantSmash:
 EventScript_StrengthBoulder::
 	lockall
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
+	checkitem ITEM_HAUL_GLOVES
+	goto_if_eq VAR_RESULT, TRUE, EventScript_StrengthWithGloves
 	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
 	setfieldeffectargument 0, VAR_RESULT
@@ -247,6 +290,26 @@ EventScript_ActivateStrength::
 	msgbox Text_MonUsedStrength, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ Ashen Requiem: the HAUL GLOVES key item moves boulders without a POKéMON
+EventScript_StrengthWithGloves::
+	msgbox Text_WantToUseGloves, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelStrength
+	setflag FLAG_SYS_USE_STRENGTH
+	msgbox Text_PlayerUsedGloves, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Text_WantToUseGloves:
+	.string "It's a big boulder, but it could\n"
+	.string "be pushed aside.\p"
+	.string "Would you like to put on the\n"
+	.string "HAUL GLOVES?$"
+
+Text_PlayerUsedGloves:
+	.string "{PLAYER} put on the HAUL GLOVES!\p"
+	.string "Boulders can be pushed around\n"
+	.string "now.$"
 
 EventScript_CantStrength::
 	msgbox Text_CantStrength, MSGBOX_DEFAULT

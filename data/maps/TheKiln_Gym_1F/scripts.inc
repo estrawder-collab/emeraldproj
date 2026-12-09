@@ -62,6 +62,7 @@ TheKiln_Gym_EventScript_CheckTrainerScriptB1F::
 TheKiln_Gym_EventScript_Bram::
 	trainerbattle_single TRAINER_BRAM_HOLLOWAY_1, TheKiln_Gym_Text_BramIntro, TheKiln_Gym_Text_BramDefeat, TheKiln_Gym_EventScript_BramDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, TheKiln_Gym_EventScript_GiveOverheat
+	call TheKiln_Gym_EventScript_GiveTools
 	msgbox TheKiln_Gym_Text_BramPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -84,6 +85,7 @@ TheKiln_Gym_EventScript_GiveOverheat::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_OVERHEAT
 	msgbox TheKiln_Gym_Text_ExplainOverheat, MSGBOX_DEFAULT
+	call TheKiln_Gym_EventScript_GiveTools
 	msgbox TheKiln_Gym_Text_BramPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -328,3 +330,28 @@ TheKiln_Gym_Text_EliPost:
 	.string "the furnace after the CORE blew.\p"
 	.string "He'd carry any one of us.$"
 
+
+@ Ashen Requiem: HM-free ROCK SMASH and STRENGTH
+TheKiln_Gym_EventScript_GiveTools::
+	checkitem ITEM_SLEDGEHAMMER
+	goto_if_eq VAR_RESULT, TRUE, TheKiln_Gym_EventScript_GiveGloves
+	msgbox TheKiln_Gym_Text_BramTools, MSGBOX_DEFAULT
+	giveitem ITEM_SLEDGEHAMMER
+TheKiln_Gym_EventScript_GiveGloves:
+	checkitem ITEM_HAUL_GLOVES
+	goto_if_eq VAR_RESULT, TRUE, TheKiln_Gym_EventScript_GiveToolsEnd
+	giveitem ITEM_HAUL_GLOVES
+	msgbox TheKiln_Gym_Text_ExplainTools, MSGBOX_DEFAULT
+TheKiln_Gym_EventScript_GiveToolsEnd:
+	return
+
+TheKiln_Gym_Text_BramTools:
+	.string "BRAM: And take these. Foundry\n"
+	.string "kit. You'll need it out there.$"
+
+TheKiln_Gym_Text_ExplainTools:
+	.string "BRAM: The SLEDGEHAMMER breaks\n"
+	.string "cracked rocks. The HAUL GLOVES\l"
+	.string "let you shove boulders around.\p"
+	.string "Walk up to one and use them.\n"
+	.string "No POKéMON needed.$"

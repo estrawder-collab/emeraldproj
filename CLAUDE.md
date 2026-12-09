@@ -41,7 +41,14 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   1F-3F: Covenant grunts, Corin DOUBLE battle at the tank intake, Sister Maelis' first appearance), twins' gym
   (Rustboro gym layout, double battle, Electric Terrain, Current Badge, TM Shock Wave).
   Built by `tools/ashen/gen_badge6.py` + hand-written scripts.inc files. Route 114 was skipped: it needs Surf.
-- Not yet playtested in BizHawk: badge 2 to 6 chapters.
+- Done: HM-free field moves. Key items ITEM_MACHETE (Cut, from Fern after badge 3), ITEM_SLEDGEHAMMER (Rock Smash)
+  and ITEM_HAUL_GLOVES (Strength) (both from Bram after badge 4), ITEM_RAFT (Surf, from Wren in Brineworks after
+  badge 6). Items 874-877 in `include/constants/items.h` / `src/data/items.h` (reused icons). The tool paths are
+  at the top of EventScript_CutTree / RockSmash / StrengthBoulder (`field_move_scripts.inc`) and EventScript_UseRaft
+  (`surf.inc`); `GetInteractedWaterScript` (field_control_avatar.c) offers Surf when the Raft is in the bag, and
+  `SurfFieldEffect_Init` (field_effect.c) skips the POKéMON cut-in when tMonId == PARTY_SIZE. Party POKéMON with
+  the HM moves still work as in vanilla. Waterfall/Dive/Flash have no tool yet.
+- Not yet playtested in BizHawk: badge 2 to 6 chapters and the field tools.
 - Next: Old Quarter + badge 7 (Father Osric, Ghost, Trick Room, cap 50; Covenant catacombs, Maelis shows proof
   that Aurel ordered the overload). Brineworks' north (Route 115 slot) and south (Route 104 slot) edges are free.
   Gardenshade's tunnel (8,1) is caved in.

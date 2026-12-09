@@ -21,6 +21,7 @@ Gardenshade_Lab_EventScript_Fern::
 	end
 
 Gardenshade_Lab_EventScript_FernAfter::
+	call Gardenshade_Gym_EventScript_GiveMachete
 	msgbox Gardenshade_Lab_Text_FernAfter, MSGBOX_DEFAULT
 	release
 	end
