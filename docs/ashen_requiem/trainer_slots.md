@@ -121,3 +121,17 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_JODY | TRAINER_SKY_GYM_JODY | Skyway gym (express cars) |
 | TRAINER_BERKE | TRAINER_SKY_GYM_BERKE | Skyway gym (express cars) |
 | TRAINER_TABITHA_MAGMA_HIDEOUT | TRAINER_SKYE_ARDEN_1 | Skyway gym leader |
+| TRAINER_GRUNT_AQUA_HIDEOUT_1 | TRAINER_SPIRE_ROAD_KIRA | Spire Road (Halcyon patrol) |
+| TRAINER_ALBERTO | TRAINER_SPIRE_ROAD_ROOK | Spire Road |
+| TRAINER_RILEY | TRAINER_SPIRE_ROAD_HAYATE | Spire Road |
+| TRAINER_WENDY | TRAINER_SPIRE_ROAD_ELISE | Spire Road |
+| TRAINER_GRUNT_AQUA_HIDEOUT_2 | TRAINER_SPIRE_ROAD_BRANDT | Spire Road (Halcyon patrol) |
+| TRAINER_FREDRICK | TRAINER_SPIRE_ROAD_HOLM | Spire Road |
+| TRAINER_GRUNT_AQUA_HIDEOUT_3 | TRAINER_SPIRE_2F_LENA | Halcyon Spire (infiltration) |
+| TRAINER_GRUNT_AQUA_HIDEOUT_4 | TRAINER_SPIRE_2F_ORSON | Halcyon Spire (infiltration) |
+| TRAINER_GRUNT_AQUA_HIDEOUT_5 | TRAINER_SPIRE_3F_IVES | Halcyon Spire (infiltration) |
+| TRAINER_GRUNT_AQUA_HIDEOUT_6 | TRAINER_SPIRE_3F_PRUITT | Halcyon Spire (infiltration) |
+| TRAINER_GRUNT_AQUA_HIDEOUT_7 | TRAINER_SPIRE_4F_KAGE | Halcyon Spire (infiltration) |
+| TRAINER_GRUNT_AQUA_HIDEOUT_8 | TRAINER_SPIRE_4F_SASHA | Halcyon Spire (infiltration) |
+| TRAINER_MATT | TRAINER_SPIRE_CALLOWAY | Halcyon Spire 5F (Calloway) |
+| TRAINER_TABITHA_MOSSDEEP | TRAINER_MARA_THANE_1 | Halcyon Spire gym leader (rooftop) |

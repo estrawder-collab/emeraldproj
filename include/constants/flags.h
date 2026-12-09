@@ -665,10 +665,10 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
 #define FLAG_HIDE_HANGAR_SKYE 0x264 // Ashen Requiem: Skye in her hangar (moves to the gym after the rescue scene)
-#define FLAG_UNUSED_0x265  0x265 // Unused Flag
-#define FLAG_UNUSED_0x266  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
+#define FLAG_HIDE_SPIRE_WREN 0x265 // Ashen Requiem: Wren at the Halcyon Spire west gate (arrival scene only)
+#define FLAG_HIDE_SPIRE_LOBBY_GUARD 0x266 // Ashen Requiem: Spire lobby guard on the escalator (leaves for Wren's fire)
+#define FLAG_HIDE_SPIRE_CALLOWAY 0x267 // Ashen Requiem: Calloway on the Spire 5F (flees after his battle)
+#define FLAG_RECEIVED_TM_DAZZLING_GLEAM_MARA 0x268 // Ashen Requiem: TM Dazzling Gleam from Mara Thane
 #define FLAG_UNUSED_0x269  0x269 // Unused Flag
 #define FLAG_UNUSED_0x26A  0x26A // Unused Flag
 #define FLAG_UNUSED_0x26B  0x26B // Unused Flag

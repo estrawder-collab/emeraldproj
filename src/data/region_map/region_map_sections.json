@@ -1702,6 +1702,14 @@
     {
       "id": "MAPSEC_SKYWAY",
       "name": "SKYWAY"
+    },
+    {
+      "id": "MAPSEC_SPIRE_ROAD",
+      "name": "SPIRE ROAD"
+    },
+    {
+      "id": "MAPSEC_HALCYON_SPIRE",
+      "name": "HALCYON SPIRE"
     }
   ]
 }

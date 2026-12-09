@@ -1,0 +1,290 @@
+@ Ashen Requiem: the Halcyon Spire district (Lilycove layout, untinted: the only clean, lit place in Cinderhall).
+@ Story 30 -> 31 on arrival: Wren is waiting with a plan to get the player past the Spire's lobby guard.
+
+HalcyonSpire_MapScripts::
+	.byte 0
+
+HalcyonSpire_EventScript_ArrivalScene::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox HalcyonSpire_Text_Clean, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_SPIRE_WREN, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox HalcyonSpire_Text_WrenPsst, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_SPIRE_WREN, HalcyonSpire_Movement_WrenApproach
+	waitmovement 0
+	msgbox HalcyonSpire_Text_WrenPlan, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_SPIRE_WREN, HalcyonSpire_Movement_WrenLeave
+	waitmovement 0
+	removeobject LOCALID_SPIRE_WREN
+	setflag FLAG_HIDE_SPIRE_WREN
+	setvar VAR_ASHEN_STORY, 31
+	releaseall
+	end
+
+HalcyonSpire_Movement_WrenApproach:
+	walk_fast_left
+	walk_fast_left
+	step_end
+
+HalcyonSpire_Movement_WrenLeave:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+HalcyonSpire_EventScript_DoorGuard::
+	msgbox HalcyonSpire_Text_DoorGuard, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Patrol::
+	msgbox HalcyonSpire_Text_Patrol, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_RichBoy::
+	msgbox HalcyonSpire_Text_RichBoy, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Girl::
+	msgbox HalcyonSpire_Text_Girl, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Man::
+	msgbox HalcyonSpire_Text_Man, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Jogger::
+	msgbox HalcyonSpire_Text_Jogger, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Woman::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE09_GET, HalcyonSpire_EventScript_WomanAfter
+	msgbox HalcyonSpire_Text_Woman, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_WomanAfter::
+	msgbox HalcyonSpire_Text_WomanAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_OldCoupleM::
+	msgbox HalcyonSpire_Text_OldCoupleM, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_OldCoupleF::
+	msgbox HalcyonSpire_Text_OldCoupleF, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Painter::
+	msgbox HalcyonSpire_Text_Painter, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Gentleman::
+	msgbox HalcyonSpire_Text_Gentleman, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Kid::
+	msgbox HalcyonSpire_Text_Kid, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Docker::
+	msgbox HalcyonSpire_Text_Docker, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Worker::
+	msgbox HalcyonSpire_Text_Worker, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_CitySign::
+	msgbox HalcyonSpire_Text_CitySign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_SpireSign::
+	msgbox HalcyonSpire_Text_SpireSign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_MuseumSign::
+	msgbox HalcyonSpire_Text_MuseumSign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_MartSign::
+	msgbox HalcyonSpire_Text_MartSign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_HotelSign::
+	msgbox HalcyonSpire_Text_HotelSign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_HarborSign::
+	msgbox HalcyonSpire_Text_HarborSign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_ClubSign::
+	msgbox HalcyonSpire_Text_ClubSign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_OfficeSign::
+	msgbox HalcyonSpire_Text_OfficeSign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_LockedDoor::
+	msgbox HalcyonSpire_Text_LockedDoor, MSGBOX_SIGN
+	end
+
+HalcyonSpire_Text_Clean:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The ash stops at the district wall.\p"
+	.string "Past it, the streets are swept,\n"
+	.string "the lights all work, and the air\l"
+	.string "smells of nothing at all.$"
+
+HalcyonSpire_Text_WrenPsst:
+	.string "WREN: Psst! Hey! Dead kid!$"
+
+HalcyonSpire_Text_WrenPlan:
+	.string "WREN: HALCYON TV said you died on\n"
+	.string "the SKYWAY. I cried for, like, a\l"
+	.string "whole hour.\p"
+	.string "Then SKYE's radio said the car was\n"
+	.string "“empty,” and I thought: nope.\l"
+	.string "They're lying again.\p"
+	.string "So I came to look. And look! Not\n"
+	.string "dead! Ha!\p"
+	.string "You're going into the SPIRE.\n"
+	.string "Don't even try to tell me no.\p"
+	.string "One guard sits on the lobby\n"
+	.string "escalator, all day, every day.\p"
+	.string "So. Walk in like you belong there.\n"
+	.string "When you hear the commotion, run\l"
+	.string "for the escalator.\p"
+	.string "Don't ask what I'm gonna set on\n"
+	.string "fire. It's a HALCYON truck. It's\l"
+	.string "always a HALCYON truck.$"
+
+HalcyonSpire_Text_DoorGuard:
+	.string "HALCYON SECURITY: The SPIRE is open\n"
+	.string "to the public during office hours.\p"
+	.string "Please don't touch anything.$"
+
+HalcyonSpire_Text_Patrol:
+	.string "HALCYON SECURITY: Move along.\n"
+	.string "This district is for residents.$"
+
+HalcyonSpire_Text_RichBoy:
+	.string "Ash? Down in the old city? How\n"
+	.string "awful. I've never been.$"
+
+HalcyonSpire_Text_Girl:
+	.string "My dad works on the fourth floor.\n"
+	.string "He says the DIRECTOR saved the\l"
+	.string "whole city!$"
+
+HalcyonSpire_Text_Man:
+	.string "Tomorrow's the big ceremony. The\n"
+	.string "DIRECTOR seals the CORE forever.\p"
+	.string "Concrete, a hundred feet thick.\n"
+	.string "Nobody will ever have to look at\l"
+	.string "it again.$"
+
+HalcyonSpire_Text_Jogger:
+	.string "Clean air, clean water, clean\n"
+	.string "streets. HALCYON looks after\l"
+	.string "its own!$"
+
+HalcyonSpire_Text_Woman:
+	.string "MARA THANE is the SPIRE's gym\n"
+	.string "leader. The DIRECTOR's daughter.\p"
+	.string "She keeps a garden on the roof.\n"
+	.string "The only real flowers in the\l"
+	.string "whole city.$"
+
+HalcyonSpire_Text_WomanAfter:
+	.string "MARA walked out of the SPIRE this\n"
+	.string "morning and didn't come back.\p"
+	.string "The security staff are all\n"
+	.string "whispering about it.$"
+
+HalcyonSpire_Text_OldCoupleM:
+	.string "We lived in the KILN, before.\n"
+	.string "HALCYON gave us a flat here when\l"
+	.string "we signed over our land.$"
+
+HalcyonSpire_Text_OldCoupleF:
+	.string "Our old street is a parking lot\n"
+	.string "for HALCYON trucks now.\p"
+	.string "...We don't talk about it.$"
+
+HalcyonSpire_Text_Painter:
+	.string "I paint the city as HALCYON will\n"
+	.string "build it. Clean towers. Gardens.\p"
+	.string "They pay well, so I don't paint\n"
+	.string "what's there now.$"
+
+HalcyonSpire_Text_Gentleman:
+	.string "The SPIRE's top floor is the\n"
+	.string "DIRECTOR's own office.\p"
+	.string "They say he hasn't slept there in\n"
+	.string "weeks. He's always at the CORE.$"
+
+HalcyonSpire_Text_Kid:
+	.string "We learned about the CORE at\n"
+	.string "school! It was a sad accident and\l"
+	.string "the DIRECTOR fixed everything.$"
+
+HalcyonSpire_Text_Docker:
+	.string "The harbor's for HALCYON cargo\n"
+	.string "only. Cement, steel, cement.\p"
+	.string "Lots of cement, lately.$"
+
+HalcyonSpire_Text_Worker:
+	.string "I'm on my lunch break. Don't tell\n"
+	.string "my supervisor I talked to you.\p"
+	.string "...You look kind of familiar.$"
+
+HalcyonSpire_Text_CitySign:
+	.string "HALCYON SPIRE DISTRICT\n"
+	.string "“The future of Cinderhall.”$"
+
+HalcyonSpire_Text_SpireSign:
+	.string "THE HALCYON SPIRE\n"
+	.string "Head office of HALCYON INDUSTRIES.\p"
+	.string "ROOFTOP: SPIRE POKéMON GYM\n"
+	.string "LEADER: MARA THANE$"
+
+HalcyonSpire_Text_MuseumSign:
+	.string "MUSEUM OF RENEWAL\n"
+	.string "Free admission, courtesy of HALCYON.$"
+
+HalcyonSpire_Text_MartSign:
+	.string "HALCYON MART\n"
+	.string "Everything you need, and more.$"
+
+HalcyonSpire_Text_HotelSign:
+	.string "SPIRE HOTEL\n"
+	.string "Fully booked for the ceremony.$"
+
+HalcyonSpire_Text_HarborSign:
+	.string "HALCYON CARGO HARBOR\n"
+	.string "No entry without a work permit.$"
+
+HalcyonSpire_Text_ClubSign:
+	.string "HALCYON EMPLOYEES' CLUB\n"
+	.string "Members only.$"
+
+HalcyonSpire_Text_OfficeSign:
+	.string "HALCYON LAND OFFICE\n"
+	.string "Now buying: everything.$"
+
+HalcyonSpire_Text_LockedDoor:
+	.string "It's locked. A keycard reader\n"
+	.string "blinks red.$"

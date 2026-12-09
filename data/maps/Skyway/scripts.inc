@@ -23,6 +23,15 @@ Skyway_EventScript_ArrivalScene::
 	releaseall
 	end
 
+Skyway_EventScript_EastRoadClosed::
+	lockall
+	msgbox Skyway_Text_EastRoadClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
+	waitmovement 0
+	releaseall
+	end
+
 Skyway_EventScript_Cordon::
 	msgbox Skyway_Text_Cordon, MSGBOX_NPC
 	end
@@ -181,3 +190,9 @@ Skyway_Text_GymSign:
 
 Skyway_Text_LockedDoor:
 	.string "The door is wired shut.$"
+
+Skyway_Text_EastRoadClosed:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A sign is bolted to the railing.\p"
+	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}SPIRE ROAD. HALCYON CHECKPOINT\n"
+	.string "AHEAD. EIGHT-BADGE TRAINERS ONLY.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SKYE's badge first, then.$"

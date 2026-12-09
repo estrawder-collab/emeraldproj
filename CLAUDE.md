@@ -62,12 +62,22 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Kecleon spot 25,8 goes). Skye's gym = Petalburg gym layout as the parked express (door specials work on any map with
   that layout), Tailwind (opponent, temporary), Gale Badge, TM Aerial Ace. Built by `tools/ashen/gen_badge8.py`.
   TRAINER_CLASS_TEAM_ROCKET_FRLG is renamed "HALCYON" in `src/battle_main.c` (unused in Emerald) for Halcyon security.
-- Not yet playtested in BizHawk: badge 2 to 8 chapters and the field tools.
+- Done: badge 9 chapter — Skyway east edge (sign turns you back on story 27-29) -> Spire Road (Route 120 layout, Skyway's
+  right edge at offset 0; its right edge rows 52-61 lead to the city at offset 40, cave entrances sealed) -> Halcyon
+  Spire district (Lilycove layout, UNTINTED: the only clean place): Wren's arrival plan; clinic (PC), mart (contest hall
+  door), Museum of Renewal (museum 1F, propaganda). The Spire = Lilycove Dept Store 1F-5F + rooftop (elevator signs
+  only): 1F lobby, Wren's truck fire draws off the escalator guard; 2F PR, 3F archives, 4F security (one forced trainer
+  per floor on the escalator path); 5F Director's desk -> CINDERHALL RENEWAL PLAN (dated six months before the
+  disaster), Calloway battle, he flees; roof garden: Mara (Misty Terrain, Bloom Badge = FLAG_BADGE09_GET, cap 68) reads
+  the date and turns on her father. TM51 = DAZZLING_GLEAM (added to FOREACH_TM in `include/constants/tms_hms.h`;
+  teachable learnsets regenerate on build). Built by `tools/ashen/gen_badge9.py`.
+- Not yet playtested in BizHawk: badge 2 to 9 chapters and the field tools.
 - TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) gives
   99 RARE CANDY every time you talk to him. Remove the object + Lanternrow_Tutor_EventScript_Fence before release.
-- Next: Halcyon Spire + badge 9 (Mara Thane, Fairy, Misty Terrain, cap 62; she turns on her father after the
-  dungeon). The Skyway's right edge (Route 120 slot, reachable along the treetop walkways) is free for the road east;
-  Brineworks' north edge (Route 115 slot) is still free. Halcyon thinks the player died in the collapse.
+- Next: Corin returns, ashamed (final rival battle at full strength), then the Core + badge 10 (Ilse Marrow, Mixed,
+  Wonder Room, cap 68; she confesses she covered up the disaster for Aurel; Thane's "sealing ceremony" is tomorrow).
+  Then the League (Champion Aurel) and the Requiem choice. Halcyon Spire's other edges have no connections yet
+  (top edge x=8-14 and 65-78 are walkable); Brineworks' north edge (Route 115 slot) is still free.
   Gardenshade's tunnel (8,1) is caved in.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
@@ -83,11 +93,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   17 gave the manifest to the Lantern Press, 18 badge 5, 19 saw the Core flashback, 20 Vesper's aftermath,
   21 Brineworks arrival, 22 beat Corin in the Purification Tower, 23 badge 6, 24 Osric at the Old Quarter gate,
   25 Maelis showed the control log, 26 badge 7, 27 Calloway's invitation at the Skyway, 28 monorail
-  collapse, 29 Skye's rescue (gym opens), 30 badge 8).
+  collapse, 29 Skye's rescue (gym opens), 30 badge 8, 31 Wren's plan at the
+  Spire, 32 lobby guard drawn off, 33 took the Renewal Plan + beat Calloway, 34 badge 9 (Mara turns)).
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264 are used now; next free: 0x265+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x268 are used now; next free: 0x269+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway; MEMORY sepia: CoreMemory). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

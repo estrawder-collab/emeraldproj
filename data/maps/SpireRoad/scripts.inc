@@ -1,0 +1,148 @@
+@ Ashen Requiem: Spire Road (Route 120 layout). From the Skyway's east edge down through the woods to the Halcyon
+@ Spire district (right edge, rows 52-61). Halcyon patrols think the player died on the Skyway.
+
+SpireRoad_MapScripts::
+	.byte 0
+
+SpireRoad_EventScript_Kira::
+	trainerbattle_single TRAINER_SPIRE_ROAD_KIRA, SpireRoad_Text_KiraIntro, SpireRoad_Text_KiraDefeat
+	msgbox SpireRoad_Text_KiraPost, MSGBOX_AUTOCLOSE
+	end
+
+SpireRoad_EventScript_Rook::
+	trainerbattle_single TRAINER_SPIRE_ROAD_ROOK, SpireRoad_Text_RookIntro, SpireRoad_Text_RookDefeat
+	msgbox SpireRoad_Text_RookPost, MSGBOX_AUTOCLOSE
+	end
+
+SpireRoad_EventScript_Hayate::
+	trainerbattle_single TRAINER_SPIRE_ROAD_HAYATE, SpireRoad_Text_HayateIntro, SpireRoad_Text_HayateDefeat
+	msgbox SpireRoad_Text_HayatePost, MSGBOX_AUTOCLOSE
+	end
+
+SpireRoad_EventScript_Elise::
+	trainerbattle_single TRAINER_SPIRE_ROAD_ELISE, SpireRoad_Text_EliseIntro, SpireRoad_Text_EliseDefeat
+	msgbox SpireRoad_Text_ElisePost, MSGBOX_AUTOCLOSE
+	end
+
+SpireRoad_EventScript_Brandt::
+	trainerbattle_single TRAINER_SPIRE_ROAD_BRANDT, SpireRoad_Text_BrandtIntro, SpireRoad_Text_BrandtDefeat
+	msgbox SpireRoad_Text_BrandtPost, MSGBOX_AUTOCLOSE
+	end
+
+SpireRoad_EventScript_Holm::
+	trainerbattle_single TRAINER_SPIRE_ROAD_HOLM, SpireRoad_Text_HolmIntro, SpireRoad_Text_HolmDefeat
+	msgbox SpireRoad_Text_HolmPost, MSGBOX_AUTOCLOSE
+	end
+
+SpireRoad_EventScript_Pilgrim::
+	msgbox SpireRoad_Text_Pilgrim, MSGBOX_NPC
+	end
+
+SpireRoad_EventScript_Surveyor::
+	msgbox SpireRoad_Text_Surveyor, MSGBOX_NPC
+	end
+
+SpireRoad_EventScript_SealedTomb::
+	msgbox SpireRoad_Text_SealedTomb, MSGBOX_SIGN
+	end
+
+SpireRoad_EventScript_WestSign::
+	msgbox SpireRoad_Text_WestSign, MSGBOX_SIGN
+	end
+
+SpireRoad_Text_KiraIntro:
+	.string "Halt! This road is HALCYON\n"
+	.string "property. ...Wait. Your face.\p"
+	.string "You're supposed to be dead!$"
+
+SpireRoad_Text_KiraDefeat:
+	.string "Very much not dead.$"
+
+SpireRoad_Text_KiraPost:
+	.string "I'm not reporting this. Nobody\n"
+	.string "would believe me anyway.$"
+
+SpireRoad_Text_RookIntro:
+	.string "My birds saw a CORVIKNIGHT fly\n"
+	.string "the length of the line yesterday.\p"
+	.string "First one in years! Let's battle\n"
+	.string "to celebrate!$"
+
+SpireRoad_Text_RookDefeat:
+	.string "Feathers everywhere!$"
+
+SpireRoad_Text_RookPost:
+	.string "If SKYE's flying again, maybe the\n"
+	.string "sky's finally safe.$"
+
+SpireRoad_Text_HayateIntro:
+	.string "You walked right past me! The\n"
+	.string "art of the tree never fails!$"
+
+SpireRoad_Text_HayateDefeat:
+	.string "The tree has fallen...$"
+
+SpireRoad_Text_HayatePost:
+	.string "I've hidden here for weeks,\n"
+	.string "counting HALCYON trucks.\p"
+	.string "They all drive toward the CORE.\n"
+	.string "Full of cement.$"
+
+SpireRoad_Text_EliseIntro:
+	.string "The air gets cleaner the closer\n"
+	.string "you get to the SPIRE.\p"
+	.string "Funny how that works. Battle me!$"
+
+SpireRoad_Text_EliseDefeat:
+	.string "Impressive.$"
+
+SpireRoad_Text_ElisePost:
+	.string "HALCYON filters the air around\n"
+	.string "their own district. Only theirs.$"
+
+SpireRoad_Text_BrandtIntro:
+	.string "CALLOWAY said the engineer's brat\n"
+	.string "went off the SKYWAY.\p"
+	.string "So who are you supposed to be?$"
+
+SpireRoad_Text_BrandtDefeat:
+	.string "A ghost with a strong team.$"
+
+SpireRoad_Text_BrandtPost:
+	.string "If you're going into the SPIRE,\n"
+	.string "the front door's guarded day and\l"
+	.string "night. Good luck with that.$"
+
+SpireRoad_Text_HolmIntro:
+	.string "I guarded the CORE for twenty\n"
+	.string "years. Then HALCYON retired me.\p"
+	.string "Show an old soldier what you've\n"
+	.string "got!$"
+
+SpireRoad_Text_HolmDefeat:
+	.string "Hah! Well fought!$"
+
+SpireRoad_Text_HolmPost:
+	.string "The DIRECTOR came through my gate\n"
+	.string "at 02:40 that night. Alone.\p"
+	.string "He never came back out through\n"
+	.string "it. I always wondered how he left.$"
+
+SpireRoad_Text_Pilgrim:
+	.string "I walk to the SPIRE every week to\n"
+	.string "ask about my son's pension.\p"
+	.string "They always say next week.$"
+
+SpireRoad_Text_Surveyor:
+	.string "HALCYON pays me to measure the\n"
+	.string "land out here. Every inch.\p"
+	.string "They're going to build on all of\n"
+	.string "it once the CORE is sealed.$"
+
+SpireRoad_Text_WestSign:
+	.string "SPIRE ROAD\n"
+	.string "{LEFT_ARROW} SKYWAY  {DOWN_ARROW} HALCYON SPIRE$"
+
+SpireRoad_Text_SealedTomb:
+	.string "The cave mouth has been filled\n"
+	.string "with fresh HALCYON concrete.$"

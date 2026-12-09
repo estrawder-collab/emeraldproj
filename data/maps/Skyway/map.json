@@ -18,6 +18,11 @@
       "map": "MAP_PYLON_WALK",
       "offset": -3,
       "direction": "left"
+    },
+    {
+      "map": "MAP_SPIRE_ROAD",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -223,6 +228,114 @@
       "var": "VAR_ASHEN_STORY",
       "var_value": "26",
       "script": "Skyway_EventScript_ArrivalScene"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "27",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "27",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "27",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "27",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "28",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "28",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "28",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "28",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "29",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "29",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "29",
+      "script": "Skyway_EventScript_EastRoadClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "29",
+      "script": "Skyway_EventScript_EastRoadClosed"
     }
   ],
   "bg_events": [

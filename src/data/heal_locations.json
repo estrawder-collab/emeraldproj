@@ -423,6 +423,14 @@
       "y": 7,
       "respawn_map": "MAP_SKYWAY_CLINIC",
       "respawn_npc": "LOCALID_SKYWAY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HALCYON_SPIRE_CLINIC",
+      "map": "MAP_HALCYON_SPIRE",
+      "x": 24,
+      "y": 15,
+      "respawn_map": "MAP_HALCYON_SPIRE_CLINIC",
+      "respawn_npc": "LOCALID_SPIRE_NURSE"
     }
   ]
 }

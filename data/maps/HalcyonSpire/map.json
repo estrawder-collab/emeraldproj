@@ -1,0 +1,485 @@
+{
+  "id": "MAP_HALCYON_SPIRE",
+  "name": "HalcyonSpire",
+  "layout": "LAYOUT_LILYCOVE_CITY",
+  "music": "MUS_LILYCOVE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_HALCYON_SPIRE",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SPIRE_ROAD",
+      "offset": -40,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_SPIRE_WREN",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "x": 4,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_SPIRE_WREN"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_GUARD_1",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 26,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_DoorGuard",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_GUARD_2",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 43,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 2,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Patrol",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_RICH_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
+      "x": 21,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_RichBoy",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_GIRL",
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
+      "x": 15,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Girl",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "x": 28,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Man",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_JOGGER",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "x": 16,
+      "y": 9,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Jogger",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_WOMAN",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 35,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Woman",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_OLD_COUPLE_M",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 35,
+      "y": 37,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_OldCoupleM",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_OLD_COUPLE_F",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 34,
+      "y": 37,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_OldCoupleF",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_PAINTER",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 50,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Painter",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_GENTLEMAN",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 50,
+      "y": 7,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Gentleman",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_KID",
+      "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
+      "x": 16,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Kid",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_DOCKER",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 16,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Docker",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_WORKER",
+      "graphics_id": "OBJ_EVENT_GFX_DEVON_EMPLOYEE",
+      "x": 32,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Worker",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 61,
+      "y": 36,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MAX_REPEL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_LILYCOVE_CITY_MAX_REPEL",
+      "local_id": "LOCALID_SPIRE_CITY_ITEM_10"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 27,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_HALCYON_SPIRE_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_HALCYON_SPIRE_CLINIC",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_HALCYON_SPIRE_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_HALCYON_SPIRE_MUSEUM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_HALCYON_SPIRE_MUSEUM",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "30",
+      "script": "HalcyonSpire_EventScript_ArrivalScene"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "30",
+      "script": "HalcyonSpire_EventScript_ArrivalScene"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "30",
+      "script": "HalcyonSpire_EventScript_ArrivalScene"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_CitySign"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_SpireSign"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_MuseumSign"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_MartSign"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Common_EventScript_ShowPokemonCenterSign"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Common_EventScript_ShowPokemonCenterSign"
+    },
+    {
+      "type": "sign",
+      "x": 35,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_HotelSign"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 30,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_HarborSign"
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_ClubSign"
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_OfficeSign"
+    },
+    {
+      "type": "sign",
+      "x": 37,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalcyonSpire_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 39,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalcyonSpire_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalcyonSpire_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 42,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalcyonSpire_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 55,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalcyonSpire_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalcyonSpire_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalcyonSpire_EventScript_LockedDoor"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 32,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "HalcyonSpire_EventScript_LockedDoor"
+    },
+    {
+      "type": "hidden_item",
+      "x": 36,
+      "y": 31,
+      "elevation": 3,
+      "item": "ITEM_HEART_SCALE",
+      "flag": "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_HEART_SCALE"
+    },
+    {
+      "type": "hidden_item",
+      "x": 61,
+      "y": 7,
+      "elevation": 0,
+      "item": "ITEM_PP_UP",
+      "flag": "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_PP_UP"
+    },
+    {
+      "type": "hidden_item",
+      "x": 64,
+      "y": 31,
+      "elevation": 0,
+      "item": "ITEM_POKE_BALL",
+      "flag": "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_POKE_BALL"
+    }
+  ]
+}

@@ -37775,6 +37775,160 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_SPIRE_ROAD",
+          "base_label": "gSpireRoad",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 56,
+                "species": "SPECIES_KIRLIA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 56,
+                "species": "SPECIES_FLOETTE"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_BRONZOR"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_SPRITZEE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_SWIRLIX"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MAWILE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_GRANBULL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_TOGETIC"
+              },
+              {
+                "min_level": 58,
+                "max_level": 58,
+                "species": "SPECIES_CLEFAIRY"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_NOCTOWL"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 54,
+                "max_level": 56,
+                "species": "SPECIES_MARILL"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_SWANNA"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_PELIPPER"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 50,
+                "max_level": 54,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 50,
+                "max_level": 54,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 54,
+                "max_level": 56,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 54,
+                "max_level": 56,
+                "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 54,
+                "max_level": 57,
+                "species": "SPECIES_BARBOACH"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_BASCULIN"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 59,
+                "species": "SPECIES_WHISCASH"
+              }
+            ]
+          }
         }
       ]
     },

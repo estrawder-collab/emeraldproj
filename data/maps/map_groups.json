@@ -1222,6 +1222,17 @@
     "Skyway_Car",
     "Skyway_Hangar",
     "Skyway_House",
-    "Skyway_Gym"
+    "Skyway_Gym",
+    "SpireRoad",
+    "HalcyonSpire",
+    "HalcyonSpire_Clinic",
+    "HalcyonSpire_Mart",
+    "HalcyonSpire_Museum",
+    "HalcyonSpire_1F",
+    "HalcyonSpire_2F",
+    "HalcyonSpire_3F",
+    "HalcyonSpire_4F",
+    "HalcyonSpire_5F",
+    "HalcyonSpire_Roof"
   ]
 }

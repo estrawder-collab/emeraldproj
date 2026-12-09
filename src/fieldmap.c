@@ -1013,6 +1013,7 @@ static u32 GetAshenTint(void)
     case MAP_OLD_QUARTER:
     case MAP_PYLON_WALK:
     case MAP_SKYWAY:
+    case MAP_SPIRE_ROAD:
         return ASHEN_TINT_WITHERED;
     case MAP_CORE_MEMORY:
         return ASHEN_TINT_MEMORY;
