@@ -92,7 +92,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   second one in the player's flat (SaltgateDocks_PlayerFlat, LOCALID_FLAT_CANDY at 1,6) give 99 RARE CANDY every time
   you talk to them. Remove both objects + their scripts before release.
 - Done: Demon stat editor (`src/ashen_stat_editor.c`, `special OpenAshenStatEditor` after `ChoosePartyMon`): a field
-  window (BG0, baseBlock 8, 24x16 tiles) editing one party mon's IVs, EVs (510 total) and nature (as
+  window (BG0, baseBlock 8, 24x16 tiles) editing one party mon's IVs, EVs and nature (as
   MON_DATA_HIDDEN_NATURE, like a mint). NPC "DEMON" in the player's flat (LOCALID_FLAT_STAT_EDITOR at 8,3), open
   from the start for testing; the bible wants it unlocked by the Demon cheat code later.
 - The main story is complete. Open: postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL (Wren runs the Brineworks
@@ -131,6 +131,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   add an alias, and log it in `docs/ashen_requiem/trainer_slots.md`. Never recycle anything in `gRematchTable`.
 - `trainers.party` goes through the C preprocessor: comments must be `/* */`, never `#`.
 - Badges 9–10 are story flags (`FLAG_BADGE09_GET`, `FLAG_BADGE10_GET`); the badge case still shows 8.
+- No 510 EV total: `MAX_TOTAL_EVS` in `include/constants/pokemon.h` is `MAX_PER_STAT_EVS * NUM_STATS` (252 on every stat),
+  for battles, vitamins and the stat editor alike.
 - Level caps: `src/caps.c` `sLevelCapFlagMap` (14/20/26/32/38/44/50/56/62/68, league 75).
 - Family name: `gSaveBlock2Ptr->playerSurname`; scripts `special BufferPlayerSurname` → `{STR_VAR_1}`.
 - Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.

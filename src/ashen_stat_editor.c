@@ -1,5 +1,5 @@
 // Ashen Requiem: the Demon stat editor. A field window that edits one party Pokemon's IVs, EVs and nature
-// (the nature goes in as a hidden nature, like a mint). Opened by `special OpenAshenStatEditor` with the party
+// (the nature goes in as a hidden nature, like a mint). EVs have no 510 total: MAX_TOTAL_EVS is 252 x 6 here. Opened by `special OpenAshenStatEditor` with the party
 // slot in VAR_0x8004 (from ChoosePartyMon). Sets VAR_RESULT to TRUE if the changes were saved.
 //
 // Controls: Up/Down pick a row, A switches between the IV and EV column, Left/Right change the value (IV by 1,
@@ -58,7 +58,7 @@ static const u8 sText_EV[] = _("EV");
 static const u8 sText_Nature[] = _("Nature");
 static const u8 sText_Cursor[] = _("▶");
 static const u8 sText_EvTotal[] = _("EVs ");
-static const u8 sText_Of510[] = _("/510");
+static const u8 sText_Slash[] = _("/");
 static const u8 sText_Plus[] = _("+");
 static const u8 sText_Minus[] = _(" -");
 static const u8 sText_Neutral[] = _("neutral");
@@ -112,9 +112,10 @@ static void DrawEditor(void)
     StringGet_Nickname(buf);
     Print(buf, 8, 1);
     end = StringCopy(buf, sText_EvTotal);
-    end = ConvertIntToDecimalStringN(end, GetEvTotal(), STR_CONV_MODE_LEFT_ALIGN, 3);
-    StringCopy(end, sText_Of510);
-    Print(buf, 120, 1);
+    end = ConvertIntToDecimalStringN(end, GetEvTotal(), STR_CONV_MODE_LEFT_ALIGN, 4);
+    end = StringCopy(end, sText_Slash);
+    ConvertIntToDecimalStringN(end, MAX_TOTAL_EVS, STR_CONV_MODE_LEFT_ALIGN, 4);
+    Print(buf, 110, 1);
 
     for (i = 0; i < NUM_STATS; i++)
     {
