@@ -27,4 +27,8 @@ void AshenMT_CheckWonderTrade(void);
 void AshenMT_DoWonderTrade(void);
 void AshenMT_SetTimeOfDay(void);
 
+void AshenMT_InfoPanelInit(u8 listWindowId);
+void AshenMT_InfoPanelShow(s32 itemId);
+void AshenMT_InfoPanelDestroy(void);
+
 #endif // GUARD_ASHEN_MON_TOOLS_H

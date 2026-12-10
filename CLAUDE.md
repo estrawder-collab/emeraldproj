@@ -101,7 +101,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (species slots or any ability), Any Move, Customize (nature/shiny/ball/nickname/gender/form), Add POKeMON (+ level,
   learn move, customize), Friendship, Field (wild encounters on/off = FLAG_ASHEN_NO_WILD via WE_FLAG_NO_ENCOUNTER;
   time of day via RtcCalcLocalTimeOffset, forward only), Wonder Trade, Release Box. Long lists = first letter then a
-  dynmultistack (ids + 0x1000 so MULTI_B_PRESSED can't clash). "Any ability" is stored in MON_DATA_ASHEN_ABILITY
+  dynmultistack (ids + 0x1000 so MULTI_B_PRESSED can't clash); move/ability lists use DYN_MULTICHOICE_CB_ASHEN_INFO
+  (info panel over the message box: type, category, power, accuracy, PP, description / ability description). "Any ability" is stored in MON_DATA_ASHEN_ABILITY
   (9 spare bits of PokemonSubstruct0, 0 = none) and applied by `ApplyAshenAbilityOverride` in GetMonAbility,
   PokemonToBattleMon, both switch-in spots (battle_main.c, Cmd_switchindataupdate) and the summary screen.
   DEMON in the player's flat (LOCALID_FLAT_STAT_EDITOR at 8,3) gives it (FLAG_RECEIVED_MON_TOOLS), so does the

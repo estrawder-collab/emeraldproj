@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_mon_tools.h"
 #include "main.h"
 #include "event_data.h"
 #include "field_effect.h"
@@ -70,6 +71,9 @@ static void MultichoiceDynamicEventShowSprite_OnInit(struct DynamicListMenuEvent
 static void MultichoiceDynamicEventShowItem_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
 static void MultichoiceDynamicEventShowPkmn_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
 static void MultichoiceDynamicEventShowSprite_OnDestroy(struct DynamicListMenuEventArgs *eventArgs);
+static void MultichoiceDynamicEventAshenInfo_OnInit(struct DynamicListMenuEventArgs *eventArgs);
+static void MultichoiceDynamicEventAshenInfo_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
+static void MultichoiceDynamicEventAshenInfo_OnDestroy(struct DynamicListMenuEventArgs *eventArgs);
 
 static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollections[] =
 {
@@ -90,6 +94,12 @@ static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollecti
         .OnInit = MultichoiceDynamicEventShowSprite_OnInit,
         .OnSelectionChanged = MultichoiceDynamicEventShowPkmn_OnSelectionChanged,
         .OnDestroy = MultichoiceDynamicEventShowSprite_OnDestroy
+    },
+    [DYN_MULTICHOICE_CB_ASHEN_INFO] =
+    {
+        .OnInit = MultichoiceDynamicEventAshenInfo_OnInit,
+        .OnSelectionChanged = MultichoiceDynamicEventAshenInfo_OnSelectionChanged,
+        .OnDestroy = MultichoiceDynamicEventAshenInfo_OnDestroy
     }
 };
 
@@ -237,6 +247,22 @@ static void MultichoiceDynamicEventShowSprite_OnDestroy(struct DynamicListMenuEv
 #undef sAuxWindowId
 #undef sSpriteId
 #undef TAG_CB_SPRITE_ICON
+
+// Ashen Requiem: Mon Tools info panel (power/accuracy/PP/description for moves, description for abilities)
+static void MultichoiceDynamicEventAshenInfo_OnInit(struct DynamicListMenuEventArgs *eventArgs)
+{
+    AshenMT_InfoPanelInit(eventArgs->windowId);
+}
+
+static void MultichoiceDynamicEventAshenInfo_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs)
+{
+    AshenMT_InfoPanelShow(eventArgs->selectedItem);
+}
+
+static void MultichoiceDynamicEventAshenInfo_OnDestroy(struct DynamicListMenuEventArgs *eventArgs)
+{
+    AshenMT_InfoPanelDestroy();
+}
 
 static void FreeListMenuItems(struct ListMenuItem *items, u32 count)
 {

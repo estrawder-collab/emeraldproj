@@ -40,6 +40,7 @@
 #include "window.h"
 #include "battle_dynamax.h"
 #include "battle_z_move.h"
+#include "battle_main.h"
 #include "constants/abilities.h"
 #include "constants/moves.h"
 #include "constants/pokeball.h"
@@ -58,6 +59,7 @@ enum
     PICK_SPECIES,
     PICK_MOVE,
     PICK_ABILITY,
+    PICK_ABILITY_SLOT, // the species' own abilities (AshenMT_PushAbilitySlots); only used by the info panel
 };
 
 #define OTHER_ABILITY_SLOT 3 // the "Other ability..." entry in the ability slot list
@@ -663,4 +665,147 @@ void AshenMT_SetTimeOfDay(void)
     RtcCalcLocalTimeOffset(days, hour, 0, 0);
     RtcCalcLocalTime();
     UpdateTimeOfDay(TRUE);
+}
+
+// ---------------------------------------------------------------------------
+// Info panel for the move / ability lists (DYN_MULTICHOICE_CB_ASHEN_INFO, hooked up in script_menu.c).
+// Covers the message box while the list is open. Kind comes from VAR_0x8005.
+
+#define INFO_WIDTH       28
+#define INFO_HEIGHT      6
+#define INFO_TEXT_WIDTH  (INFO_WIDTH * 8 - 8)
+
+static EWRAM_DATA u8 sInfoWindowId = 0;
+static EWRAM_DATA bool8 sInfoOpen = FALSE;
+
+static const u8 sText_Physical[] = _("Physical");
+static const u8 sText_Special[] = _("Special");
+static const u8 sText_Status[] = _("Status");
+static const u8 sText_MoveStats[] = _("{STR_VAR_1}  {STR_VAR_2}   Power {STR_VAR_3}");
+static const u8 sText_AccPP[] = _("   Acc ");
+static const u8 sText_PP[] = _("   PP ");
+static const u8 sText_Dashes[] = _("---");
+static const u8 sText_AnyAbilityInfo[] = _("Give it any ability in the game,\nchosen by its first letter.");
+
+void AshenMT_InfoPanelInit(u8 listWindowId)
+{
+    struct WindowTemplate *list = &gWindows[listWindowId].window;
+    struct WindowTemplate template = CreateWindowTemplate(0, 1, 13, INFO_WIDTH, INFO_HEIGHT, 15,
+                                                         list->baseBlock + list->width * list->height);
+    sInfoWindowId = AddWindow(&template);
+    sInfoOpen = (sInfoWindowId != WINDOW_NONE);
+    if (!sInfoOpen)
+        return;
+    SetStandardWindowBorderStyle(sInfoWindowId, FALSE);
+    FillWindowPixelBuffer(sInfoWindowId, PIXEL_FILL(1));
+    PutWindowTilemap(sInfoWindowId);
+    CopyWindowToVram(sInfoWindowId, COPYWIN_FULL);
+}
+
+// Copies a description into gStringVar4 as one paragraph, word-wrapped to the panel width.
+static void WrapDescription(const u8 *desc)
+{
+    u8 *str = gStringVar4;
+    u32 i, lineStart = 0, lastSpace = 0xFFFF;
+
+    StringCopy(str, desc);
+    for (i = 0; str[i] != EOS; i++)
+    {
+        if (str[i] == CHAR_NEWLINE || str[i] == CHAR_PROMPT_SCROLL || str[i] == CHAR_PROMPT_CLEAR)
+            str[i] = CHAR_SPACE;
+    }
+    for (i = 0; str[i] != EOS; i++)
+    {
+        if (str[i] == CHAR_SPACE)
+        {
+            u8 saved = str[i];
+            s32 width;
+            str[i] = EOS;
+            width = GetStringWidth(FONT_NORMAL, &str[lineStart], 0);
+            str[i] = saved;
+            if (width > INFO_TEXT_WIDTH && lastSpace != 0xFFFF)
+            {
+                str[lastSpace] = CHAR_NEWLINE;
+                lineStart = lastSpace + 1;
+            }
+            lastSpace = i;
+        }
+    }
+    if (GetStringWidth(FONT_NORMAL, &str[lineStart], 0) > INFO_TEXT_WIDTH && lastSpace != 0xFFFF && lastSpace >= lineStart)
+        str[lastSpace] = CHAR_NEWLINE;
+}
+
+static void PrintMoveInfo(enum Move move)
+{
+    u8 *end;
+    u32 category = GetMoveCategory(move);
+    u32 power = GetMovePower(move);
+    u32 accuracy = GetMoveAccuracy(move);
+
+    StringCopy(gStringVar1, gTypesInfo[GetMoveType(move)].name);
+    StringCopy(gStringVar2, category == DAMAGE_CATEGORY_PHYSICAL ? sText_Physical
+                          : category == DAMAGE_CATEGORY_SPECIAL ? sText_Special : sText_Status);
+    if (power > 1)
+        ConvertIntToDecimalStringN(gStringVar3, power, STR_CONV_MODE_LEFT_ALIGN, 3);
+    else
+        StringCopy(gStringVar3, sText_Dashes);
+    end = StringExpandPlaceholders(gStringVar4, sText_MoveStats);
+    end = StringCopy(end, sText_AccPP);
+    if (accuracy != 0)
+        end = ConvertIntToDecimalStringN(end, accuracy, STR_CONV_MODE_LEFT_ALIGN, 3);
+    else
+        end = StringCopy(end, sText_Dashes);
+    end = StringCopy(end, sText_PP);
+    ConvertIntToDecimalStringN(end, GetMovePP(move), STR_CONV_MODE_LEFT_ALIGN, 2);
+    AddTextPrinterParameterized(sInfoWindowId, FONT_NARROW, gStringVar4, 4, 1, TEXT_SKIP_DRAW, NULL); // narrow: "Fighting  Physical ..." fits
+
+    WrapDescription(GetMoveDescription(move));
+    AddTextPrinterParameterized(sInfoWindowId, FONT_NORMAL, gStringVar4, 4, 17, TEXT_SKIP_DRAW, NULL);
+}
+
+static void PrintAbilityInfo(enum Ability ability)
+{
+    AddTextPrinterParameterized(sInfoWindowId, FONT_NORMAL, gAbilitiesInfo[ability].name, 4, 1, TEXT_SKIP_DRAW, NULL);
+    WrapDescription(gAbilitiesInfo[ability].description);
+    AddTextPrinterParameterized(sInfoWindowId, FONT_NORMAL, gStringVar4, 4, 17, TEXT_SKIP_DRAW, NULL);
+}
+
+void AshenMT_InfoPanelShow(s32 itemId)
+{
+    u32 id;
+
+    if (!sInfoOpen)
+        return;
+    FillWindowPixelBuffer(sInfoWindowId, PIXEL_FILL(1));
+    if (itemId >= PICK_OFFSET)
+    {
+        id = itemId - PICK_OFFSET;
+        switch (gSpecialVar_0x8005)
+        {
+        case PICK_MOVE:
+            if (id < MOVES_COUNT)
+                PrintMoveInfo(id);
+            break;
+        case PICK_ABILITY:
+            if (id < ABILITIES_COUNT)
+                PrintAbilityInfo(id);
+            break;
+        case PICK_ABILITY_SLOT:
+            if (id < NUM_ABILITY_SLOTS)
+                PrintAbilityInfo(GetSpeciesAbility(GetMonData(SelectedMon(), MON_DATA_SPECIES), id));
+            else
+                AddTextPrinterParameterized(sInfoWindowId, FONT_NORMAL, sText_AnyAbilityInfo, 4, 1, TEXT_SKIP_DRAW, NULL);
+            break;
+        }
+    }
+    CopyWindowToVram(sInfoWindowId, COPYWIN_GFX);
+}
+
+void AshenMT_InfoPanelDestroy(void)
+{
+    if (!sInfoOpen)
+        return;
+    ClearStdWindowAndFrameToTransparent(sInfoWindowId, TRUE);
+    RemoveWindow(sInfoWindowId);
+    sInfoOpen = FALSE;
 }

@@ -6,6 +6,7 @@
 	.set PICK_SPECIES, 0
 	.set PICK_MOVE, 1
 	.set PICK_ABILITY, 2
+	.set PICK_ABILITY_SLOT, 3
 	.set OTHER_ABILITY_SLOT, 3
 
 EventScript_AshenMonTools::
@@ -14,7 +15,7 @@ AshenMT_EventScript_Main::
 	setvar VAR_0x8009, 0
 	message AshenMT_Text_WhatToDo
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_StatEditor, AshenMT_Text_Moves, AshenMT_Text_Ability, AshenMT_Text_AnyMove, AshenMT_Text_Customize, AshenMT_Text_AddMon, AshenMT_Text_Friendship, AshenMT_Text_Field, AshenMT_Text_WonderTrade, AshenMT_Text_ReleaseBox, AshenMT_Text_Exit
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_StatEditor, AshenMT_Text_Moves, AshenMT_Text_Ability, AshenMT_Text_AnyMove, AshenMT_Text_Customize, AshenMT_Text_AddMon, AshenMT_Text_Friendship, AshenMT_Text_Field, AshenMT_Text_WonderTrade, AshenMT_Text_ReleaseBox, AshenMT_Text_Exit
 	switch VAR_RESULT
 	case 0, AshenMT_EventScript_StatEditor
 	case 1, AshenMT_EventScript_Moves
@@ -52,14 +53,20 @@ AshenMT_EventScript_PickMonDone::
 AshenMT_EventScript_PickByLetter::
 	message AshenMT_Text_FirstLetter
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_LetterA, AshenMT_Text_LetterB, AshenMT_Text_LetterC, AshenMT_Text_LetterD, AshenMT_Text_LetterE, AshenMT_Text_LetterF, AshenMT_Text_LetterG, AshenMT_Text_LetterH, AshenMT_Text_LetterI, AshenMT_Text_LetterJ, AshenMT_Text_LetterK, AshenMT_Text_LetterL, AshenMT_Text_LetterM, AshenMT_Text_LetterN, AshenMT_Text_LetterO, AshenMT_Text_LetterP, AshenMT_Text_LetterQ, AshenMT_Text_LetterR, AshenMT_Text_LetterS, AshenMT_Text_LetterT, AshenMT_Text_LetterU, AshenMT_Text_LetterV, AshenMT_Text_LetterW, AshenMT_Text_LetterX, AshenMT_Text_LetterY, AshenMT_Text_LetterZ
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_LetterA, AshenMT_Text_LetterB, AshenMT_Text_LetterC, AshenMT_Text_LetterD, AshenMT_Text_LetterE, AshenMT_Text_LetterF, AshenMT_Text_LetterG, AshenMT_Text_LetterH, AshenMT_Text_LetterI, AshenMT_Text_LetterJ, AshenMT_Text_LetterK, AshenMT_Text_LetterL, AshenMT_Text_LetterM, AshenMT_Text_LetterN, AshenMT_Text_LetterO, AshenMT_Text_LetterP, AshenMT_Text_LetterQ, AshenMT_Text_LetterR, AshenMT_Text_LetterS, AshenMT_Text_LetterT, AshenMT_Text_LetterU, AshenMT_Text_LetterV, AshenMT_Text_LetterW, AshenMT_Text_LetterX, AshenMT_Text_LetterY, AshenMT_Text_LetterZ
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_PickByLetterCancel
 	copyvar VAR_0x8006, VAR_RESULT
 	special AshenMT_PushNames
 	goto_if_eq VAR_RESULT, 0, AshenMT_EventScript_PickByLetterNone
 	message AshenMT_Text_PickOne
 	waitmessage
-	dynmultistack 1, 1, FALSE, 6, TRUE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_0x8005, PICK_SPECIES, AshenMT_EventScript_PickByLetterSpecies
+	@ moves / abilities: shorter list + info panel (power, accuracy, PP, description) over the message box
+	dynmultistack 0, 0, FALSE, 4, TRUE, 0, DYN_MULTICHOICE_CB_ASHEN_INFO
+	goto AshenMT_EventScript_PickByLetterTake
+AshenMT_EventScript_PickByLetterSpecies::
+	dynmultistack 0, 0, FALSE, 6, TRUE, 0, DYN_MULTICHOICE_CB_NONE
+AshenMT_EventScript_PickByLetterTake::
 	special AshenMT_TakePick
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_PickByLetter
 	return
@@ -82,7 +89,7 @@ AshenMT_EventScript_StatEditor::
 AshenMT_EventScript_Moves::
 	message AshenMT_Text_RelearnOrForget
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_RelearnMoves, AshenMT_Text_ForgetMove, AshenMT_Text_Back
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_RelearnMoves, AshenMT_Text_ForgetMove, AshenMT_Text_Back
 	switch VAR_RESULT
 	case 0, AshenMT_EventScript_Relearn
 	case 1, AshenMT_EventScript_Forget
@@ -136,10 +143,11 @@ AshenMT_EventScript_Ability::
 	call AshenMT_EventScript_PickMon
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_Main
 AshenMT_EventScript_AbilityList::
+	setvar VAR_0x8005, PICK_ABILITY_SLOT
 	special AshenMT_PushAbilitySlots
 	message AshenMT_Text_ChooseAbility
 	waitmessage
-	dynmultistack 1, 1, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_ASHEN_INFO
 	special AshenMT_TakePick
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_Main
 	goto_if_eq VAR_0x8006, OTHER_ABILITY_SLOT, AshenMT_EventScript_OtherAbility
@@ -197,7 +205,7 @@ AshenMT_EventScript_CustomizeMenu::
 	special AshenMT_BufferMon
 	message AshenMT_Text_ChangeWhat
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Nature, AshenMT_Text_Shiny, AshenMT_Text_Ball, AshenMT_Text_Nickname, AshenMT_Text_Gender, AshenMT_Text_Form, AshenMT_Text_Done
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Nature, AshenMT_Text_Shiny, AshenMT_Text_Ball, AshenMT_Text_Nickname, AshenMT_Text_Gender, AshenMT_Text_Form, AshenMT_Text_Done
 	switch VAR_RESULT
 	case 0, AshenMT_EventScript_Nature
 	case 1, AshenMT_EventScript_Shiny
@@ -212,7 +220,7 @@ AshenMT_EventScript_Nature::
 	special AshenMT_PushNatures
 	message AshenMT_Text_PickNature
 	waitmessage
-	dynmultistack 1, 1, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	special AshenMT_TakePick
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_CustomizeMenu
 	special AshenMT_SetNature
@@ -228,7 +236,7 @@ AshenMT_EventScript_Ball::
 	special AshenMT_PushBalls
 	message AshenMT_Text_PickBall
 	waitmessage
-	dynmultistack 1, 1, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	special AshenMT_TakePick
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_CustomizeMenu
 	special AshenMT_SetBall
@@ -281,7 +289,7 @@ AshenMT_EventScript_AddMonMenu::
 	special AshenMT_BufferMon
 	message AshenMT_Text_AddMonWhat
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Level, AshenMT_Text_LearnMove, AshenMT_Text_Customize, AshenMT_Text_Done
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Level, AshenMT_Text_LearnMove, AshenMT_Text_Customize, AshenMT_Text_Done
 	switch VAR_RESULT
 	case 0, AshenMT_EventScript_SetLevel
 	case 1, AshenMT_EventScript_AddMonLearnMove
@@ -318,7 +326,7 @@ AshenMT_EventScript_Friendship::
 	special AshenMT_BufferMon
 	message AshenMT_Text_FriendshipWhat
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Max, AshenMT_Text_Zero, AshenMT_Text_Back
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Max, AshenMT_Text_Zero, AshenMT_Text_Back
 	switch VAR_RESULT
 	case 0, AshenMT_EventScript_FriendshipMax
 	case 1, AshenMT_EventScript_FriendshipZero
@@ -342,7 +350,7 @@ AshenMT_EventScript_Field::
 AshenMT_EventScript_FieldMenu::
 	message AshenMT_Text_FieldWhat
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Encounters, AshenMT_Text_TimeOfDay, AshenMT_Text_Back
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Encounters, AshenMT_Text_TimeOfDay, AshenMT_Text_Back
 	switch VAR_RESULT
 	case 0, AshenMT_EventScript_ToggleEncounters
 	case 1, AshenMT_EventScript_TimeOfDay
@@ -363,7 +371,7 @@ AshenMT_EventScript_EncountersOn::
 AshenMT_EventScript_TimeOfDay::
 	message AshenMT_Text_SetTime
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Morning, AshenMT_Text_Day, AshenMT_Text_Evening, AshenMT_Text_Night, AshenMT_Text_Back
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_Morning, AshenMT_Text_Day, AshenMT_Text_Evening, AshenMT_Text_Night, AshenMT_Text_Back
 	goto_if_ge VAR_RESULT, 4, AshenMT_EventScript_Field
 	copyvar VAR_0x8006, VAR_RESULT
 	special AshenMT_SetTimeOfDay
