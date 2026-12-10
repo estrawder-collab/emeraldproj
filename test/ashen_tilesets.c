@@ -110,3 +110,19 @@ TEST("Ashen: Old Rail Bridge tiles load with a nearly full heap")
     EXPECT_EQ(LoadMapTilesAndCheck(MAP_GROUP(MAP_OLD_RAIL_BRIDGE), MAP_NUM(MAP_OLD_RAIL_BRIDGE), sRawOldRailBridge, 0), -1);
     Free(hog);
 }
+
+// A connected map's strip is drawn with the current map's tilesets: Old Rail Bridge's burnt tree (metatile 568) seen
+// from Saltgate Docks must come out as a Slateport-tileset look-alike (gen_border_subst.py), not as garbage.
+TEST("Ashen: Old Rail Bridge strip uses look-alikes from Saltgate Docks")
+{
+    const struct MapLayout *bridge;
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_SALTGATE_DOCKS), MAP_NUM(MAP_SALTGATE_DOCKS));
+    InitMap();
+    bridge = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_OLD_RAIL_BRIDGE), MAP_NUM(MAP_OLD_RAIL_BRIDGE))->mapLayout;
+    // bridge cell (11, height - 2) sits at backup (MAP_OFFSET + 11, MAP_OFFSET - 2)
+    EXPECT_EQ(bridge->map[bridge->width * (bridge->height - 2) + 11] & MAPGRID_METATILE_ID_MASK, 568);
+    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 11, MAP_OFFSET - 2), 198);
+    // Saltgate's own cells are untouched
+    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 3),
+              gMapHeader.mapLayout->map[gMapHeader.mapLayout->width * 3 + 3] & MAPGRID_METATILE_ID_MASK);
+}

@@ -21,6 +21,27 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/metatile_behaviors_frlg.h"
 #include "wild_encounter.h"
+#include "tilesets.h"
+
+// Ashen Requiem: a connected map's strip is drawn with the current map's tilesets. Where the two maps' secondary
+// tilesets differ, its secondary metatiles are swapped for look-alikes (tools/ashen/gen_border_subst.py).
+struct AshenBorderSubst
+{
+    const struct Tileset *current;
+    const struct Tileset *neighbour;
+    const u16 (*pairs)[2];
+    u16 count;
+};
+#include "data/ashen_border_subst.h"
+
+struct AshenBorderRect
+{
+    s16 x, y, width, height;
+    const struct AshenBorderSubst *subst;
+};
+static EWRAM_DATA struct AshenBorderRect sAshenBorderRects[4] = {0};
+static EWRAM_DATA u8 sAshenBorderRectCount = 0;
+static EWRAM_DATA const struct MapLayout *sAshenBorderLayout = NULL;
 
 struct ConnectionFlags
 {
@@ -155,12 +176,14 @@ void InitBattlePyramidMap(bool8 setPlayerPosition)
 {
     CpuFastFill16(MAPGRID_UNDEFINED, sBackupMapData, sizeof(sBackupMapData));
     GenerateBattlePyramidFloorLayout(sBackupMapData, setPlayerPosition);
+    sAshenBorderRectCount = 0;
 }
 
 void InitTrainerHillMap(void)
 {
     CpuFastFill16(MAPGRID_UNDEFINED, sBackupMapData, sizeof(sBackupMapData));
     GenerateTrainerHillFloorLayout(sBackupMapData);
+    sAshenBorderRectCount = 0;
 }
 
 static void InitMapLayoutData(const struct MapHeader *mapHeader)
@@ -199,6 +222,8 @@ static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
     const struct MapConnection *connection;
     const struct MapHeader *cMap;
 
+    sAshenBorderRectCount = 0;
+    sAshenBorderLayout = mapHeader->mapLayout;
     if (!mapHeader->connections)
         return;
 
@@ -237,6 +262,25 @@ static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHea
     const u16 *src;
     u16 *dest;
     s32 mapWidth;
+
+    if (sAshenBorderLayout != NULL && sAshenBorderRectCount < ARRAY_COUNT(sAshenBorderRects)
+     && connectedMapHeader->mapLayout->secondaryTileset != sAshenBorderLayout->secondaryTileset)
+    {
+        for (i = 0; i < (s32)ARRAY_COUNT(sAshenBorderSubst); i++)
+        {
+            if (sAshenBorderSubst[i].current == sAshenBorderLayout->secondaryTileset
+             && sAshenBorderSubst[i].neighbour == connectedMapHeader->mapLayout->secondaryTileset)
+            {
+                struct AshenBorderRect *r = &sAshenBorderRects[sAshenBorderRectCount++];
+                r->x = x;
+                r->y = y;
+                r->width = width;
+                r->height = height;
+                r->subst = &sAshenBorderSubst[i];
+                break;
+            }
+        }
+    }
 
     mapWidth = connectedMapHeader->mapLayout->width;
     src = &connectedMapHeader->mapLayout->map[mapWidth * y2 + x2];
@@ -424,12 +468,46 @@ u32 GetNumPalsInPrimary(struct MapLayout const *mapLayout)
     return mapLayout->isFrlg ? NUM_PALS_IN_PRIMARY_FRLG : NUM_PALS_IN_PRIMARY;
 }
 
+// Ashen Requiem: the look-alike for a cell in a connected map's strip (see gen_border_subst.py)
+static u32 AshenBorderMetatile(s32 x, s32 y, u32 metatileId)
+{
+    s32 i, lo, hi, mid;
+
+    if (metatileId < NUM_METATILES_IN_PRIMARY)
+        return metatileId;
+    for (i = sAshenBorderRectCount - 1; i >= 0; i--)
+    {
+        const struct AshenBorderRect *r = &sAshenBorderRects[i];
+        if (x < r->x || y < r->y || x >= r->x + r->width || y >= r->y + r->height)
+            continue;
+        lo = 0;
+        hi = r->subst->count - 1;
+        while (lo <= hi)
+        {
+            mid = (lo + hi) / 2;
+            if (r->subst->pairs[mid][0] == metatileId)
+                return r->subst->pairs[mid][1];
+            if (r->subst->pairs[mid][0] < metatileId)
+                lo = mid + 1;
+            else
+                hi = mid - 1;
+        }
+        return metatileId;
+    }
+    return metatileId;
+}
+
 u32 MapGridGetMetatileIdAt(s32 x, s32 y)
 {
     s32 block = GetMapGridBlockAt(x, y);
 
     if (block == MAPGRID_UNDEFINED)
         return GetBorderBlockAt(x, y) & MAPGRID_METATILE_ID_MASK;
+
+    if (sAshenBorderRectCount != 0
+     && (x < MAP_OFFSET || y < MAP_OFFSET
+      || x >= gBackupMapLayout.width - (MAP_OFFSET_W - MAP_OFFSET) || y >= gBackupMapLayout.height - (MAP_OFFSET_H - MAP_OFFSET)))
+        return AshenBorderMetatile(x, y, UNPACK_METATILE(block));
 
     return UNPACK_METATILE(block);
 }
