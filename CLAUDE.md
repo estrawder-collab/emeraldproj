@@ -119,7 +119,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   SCARS: `tools/ashen/gen_scars.py` (run third, same rule; MAPS dict = map -> severity) puts burn zones on the 16
   tinted maps + Old Rail Bridge: charred trees, scorched ground/tall grass (behaviors kept, so encounters still work),
   solid craters (2x2) and rubble, walkable debris. Solid pieces avoid events/trainer sight and are reach.py-checked so
-  nothing reachable gets cut off. Glassfields and Brineworks have no tile slots left after it. `tools/ashen/tsedit.py`
+  nothing reachable gets cut off (reach starts = edge cells facing a walkable cell of the connected map; the first version
+  counted every edge cell and walled off Gardenshade's lab and the middle of Floodgate Road, fixed by hand since). Glassfields and Brineworks have no tile slots left after it. `tools/ashen/tsedit.py`
   = shared add-tiles/metatiles-to-a-tileset helper. All three generators keep secondary tile slots 496-511 free (field_door.c
   copies door animation frames there) plus the tileset's animation slots. Full regen: reset every tileset/layout file
   they touch to d425e1a4~1 (own-tileset copies re-copied from Mauville/Rustboro), then gen_ruins -> gen_boards -> gen_scars. Maps with their own tileset copy (`tools/ashen/own_tileset.py`, also listed in

@@ -80,6 +80,35 @@ class Painter:
         return self.ed.pals[pal][ci]
 
 
+def connection_starts(m, L):
+    groups = json.load(open('data/maps/map_groups.json'))
+    name_of = {}
+    for g in groups['group_order']:
+        for n in groups[g]:
+            name_of[json.load(open(f'data/maps/{n}/map.json'))['id']] = n
+    out = []
+    for c in json.load(open(f'data/maps/{m}/map.json')).get('connections') or []:
+        n = name_of.get(c['map'])
+        if not n or c['direction'] not in ('up', 'down', 'left', 'right'):
+            continue
+        N = Layout(json.load(open(f'data/maps/{n}/map.json'))['layout'])
+        off, d = c['offset'], c['direction']
+        for i in range(max(L.W, L.H)):
+            if d in ('up', 'down'):
+                x, nx = i, i - off
+                if not (0 <= x < L.W and 0 <= nx < N.W):
+                    continue
+                y, ny = (0, N.H - 1) if d == 'up' else (L.H - 1, 0)
+            else:
+                y, ny = i, i - off
+                if not (0 <= y < L.H and 0 <= ny < N.H):
+                    continue
+                x, nx = (0, N.W - 1) if d == 'left' else (L.W - 1, 0)
+            if N.get(nx, ny)[1] == 0:
+                out.append((x, y))
+    return out
+
+
 def main():
     preview = sys.argv[sys.argv.index('--preview') + 1] if '--preview' in sys.argv else None
     MB = mb_table()
@@ -410,11 +439,12 @@ def main():
                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                         for k in range(1, max(r, 1) + 2):
                             keep.add((o['x'] + dx * k, o['y'] + dy * k))
-            starts = [(x, y) for (x, y) in ev if 0 <= x < L.W and 0 <= y < L.H]
-            for x in range(L.W):
-                starts += [(x, 0), (x, L.H - 1)]
-            for y in range(L.H):
-                starts += [(0, y), (L.W - 1, y)]
+            # where the player can really come in: edge cells facing a walkable cell of the connected map (every edge
+            # cell used to count, so a pocket next to a tree line looked reachable and a crater could wall it off:
+            # Gardenshade's lab and Floodgate Road were cut in two). Warps only for maps without connections.
+            starts = connection_starts(m, L)
+            if not starts:
+                starts = [(x, y) for (x, y) in ev if 0 <= x < L.W and 0 <= y < L.H]
             starts = [(x, y) for (x, y) in starts if L.get(x, y)[1] == 0]
             base = reachable(lid, starts)
             blocked = set()
