@@ -15,18 +15,19 @@ AshenMT_EventScript_Main::
 	setvar VAR_0x8009, 0
 	message AshenMT_Text_WhatToDo
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_StatEditor, AshenMT_Text_Moves, AshenMT_Text_Ability, AshenMT_Text_AnyMove, AshenMT_Text_Customize, AshenMT_Text_AddMon, AshenMT_Text_Friendship, AshenMT_Text_Field, AshenMT_Text_WonderTrade, AshenMT_Text_ReleaseBox, AshenMT_Text_Exit
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_HealParty, AshenMT_Text_StatEditor, AshenMT_Text_Moves, AshenMT_Text_Ability, AshenMT_Text_AnyMove, AshenMT_Text_Customize, AshenMT_Text_AddMon, AshenMT_Text_Friendship, AshenMT_Text_Field, AshenMT_Text_WonderTrade, AshenMT_Text_ReleaseBox, AshenMT_Text_Exit
 	switch VAR_RESULT
-	case 0, AshenMT_EventScript_StatEditor
-	case 1, AshenMT_EventScript_Moves
-	case 2, AshenMT_EventScript_Ability
-	case 3, AshenMT_EventScript_AnyMove
-	case 4, AshenMT_EventScript_Customize
-	case 5, AshenMT_EventScript_AddMon
-	case 6, AshenMT_EventScript_Friendship
-	case 7, AshenMT_EventScript_Field
-	case 8, AshenMT_EventScript_WonderTrade
-	case 9, AshenMT_EventScript_ReleaseBox
+	case 0, AshenMT_EventScript_HealParty
+	case 1, AshenMT_EventScript_StatEditor
+	case 2, AshenMT_EventScript_Moves
+	case 3, AshenMT_EventScript_Ability
+	case 4, AshenMT_EventScript_AnyMove
+	case 5, AshenMT_EventScript_Customize
+	case 6, AshenMT_EventScript_AddMon
+	case 7, AshenMT_EventScript_Friendship
+	case 8, AshenMT_EventScript_Field
+	case 9, AshenMT_EventScript_WonderTrade
+	case 10, AshenMT_EventScript_ReleaseBox
 AshenMT_EventScript_Close::
 	setvar VAR_0x8009, 0
 	closemessage
@@ -76,6 +77,16 @@ AshenMT_EventScript_PickByLetterNone::
 AshenMT_EventScript_PickByLetterCancel::
 	setvar VAR_RESULT, FALSE
 	return
+
+@ ---------------------------------------------------------------- Heal Party
+AshenMT_EventScript_HealParty::
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	message AshenMT_Text_Healed
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	goto AshenMT_EventScript_Main
 
 @ ---------------------------------------------------------------- Stat Editor
 AshenMT_EventScript_StatEditor::
@@ -415,6 +426,10 @@ AshenMT_EventScript_BoxEmpty::
 AshenMT_Text_WhatToDo:
 	.string "MON TOOLS: what would you like\n"
 	.string "to do?$"
+AshenMT_Text_HealParty:
+	.string "Heal Party$"
+AshenMT_Text_Healed:
+	.string "Your POKéMON are fully healed!$"
 AshenMT_Text_StatEditor:
 	.string "Stat Editor$"
 AshenMT_Text_Moves:

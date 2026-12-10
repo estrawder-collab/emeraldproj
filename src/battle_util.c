@@ -4694,6 +4694,11 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 gBattleScripting.battler = battler;
                 gEffectBattler = GetOppositeBattler(battler);
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_ASONE;
+                // Ashen Requiem: STRINGID_ASONEENTERS names the second ability
+                {
+                    u16 secondAbility = (ability == ABILITY_AS_ONE_ICE_RIDER) ? ABILITY_CHILLING_NEIGH : ABILITY_GRIM_NEIGH;
+                    PREPARE_ABILITY_BUFFER(gBattleTextBuff1, secondAbility);
+                }
                 gBattleMons[battler].volatiles.unnerveActivated = TRUE;
                 BattleScriptCall(BattleScript_ActivateAsOne);
                 effect++;
