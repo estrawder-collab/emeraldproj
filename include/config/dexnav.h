@@ -22,7 +22,9 @@
 #define DEXNAV_CHAIN_MAX                100 // maximum chain value
 
 // hidden Pokémon options - an approximation of values due to lack of available data
-#define HIDDEN_MON_STEP_COUNT       50   // Look for hidden Pokémon every x steps (Ashen Requiem: 100 -> 50)
+#define HIDDEN_MON_STEP_COUNT       50   // (unused by Ashen Requiem: see HIDDEN_MON_STEP_MIN/MAX)
+#define HIDDEN_MON_STEP_MIN         50   // Ashen Requiem: look for a hidden Pokémon after a random 50-150 steps
+#define HIDDEN_MON_STEP_MAX         150
 #define HIDDEN_MON_SEARCH_RATE      25   // x% chance of finding hidden Pokémon every x steps
 #define HIDDEN_MON_PROBABILTY       15   // x% chance of finding hidden mon compared to regular encounter data
 

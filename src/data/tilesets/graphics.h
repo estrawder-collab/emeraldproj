@@ -1054,7 +1054,7 @@ const u16 gTilesetPalettes_Unused2[][16] =
     INCGFX_U16("data/tilesets/secondary/unused_2/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_RustboroGym[] = INCGFX_U32("data/tilesets/secondary/rustboro_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 60 -Wnum_tiles");
+const u32 gTilesetTiles_RustboroGym[] = INCGFX_U32("data/tilesets/secondary/rustboro_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_RustboroGym[][16] =
 {
@@ -1076,7 +1076,7 @@ const u16 gTilesetPalettes_RustboroGym[][16] =
     INCGFX_U16("data/tilesets/secondary/rustboro_gym/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_DewfordGym[] = INCGFX_U32("data/tilesets/secondary/dewford_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 61 -Wnum_tiles");
+const u32 gTilesetTiles_DewfordGym[] = INCGFX_U32("data/tilesets/secondary/dewford_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_DewfordGym[][16] =
 {
@@ -1120,7 +1120,7 @@ const u16 gTilesetPalettes_MauvilleGym[][16] =
     INCGFX_U16("data/tilesets/secondary/mauville_gym/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_LavaridgeGym[] = INCGFX_U32("data/tilesets/secondary/lavaridge_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 54 -Wnum_tiles");
+const u32 gTilesetTiles_LavaridgeGym[] = INCGFX_U32("data/tilesets/secondary/lavaridge_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LavaridgeGym[][16] =
 {
@@ -1142,7 +1142,7 @@ const u16 gTilesetPalettes_LavaridgeGym[][16] =
     INCGFX_U16("data/tilesets/secondary/lavaridge_gym/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_PetalburgGym[] = INCGFX_U32("data/tilesets/secondary/petalburg_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 148 -Wnum_tiles");
+const u32 gTilesetTiles_PetalburgGym[] = INCGFX_U32("data/tilesets/secondary/petalburg_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_PetalburgGym[][16] =
 {
@@ -1164,7 +1164,7 @@ const u16 gTilesetPalettes_PetalburgGym[][16] =
     INCGFX_U16("data/tilesets/secondary/petalburg_gym/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_FortreeGym[] = INCGFX_U32("data/tilesets/secondary/fortree_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 61 -Wnum_tiles");
+const u32 gTilesetTiles_FortreeGym[] = INCGFX_U32("data/tilesets/secondary/fortree_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_FortreeGym[][16] =
 {
@@ -1186,7 +1186,7 @@ const u16 gTilesetPalettes_FortreeGym[][16] =
     INCGFX_U16("data/tilesets/secondary/fortree_gym/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_MossdeepGym[] = INCGFX_U32("data/tilesets/secondary/mossdeep_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 82 -Wnum_tiles");
+const u32 gTilesetTiles_MossdeepGym[] = INCGFX_U32("data/tilesets/secondary/mossdeep_gym/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_MossdeepGym[][16] =
 {

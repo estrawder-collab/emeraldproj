@@ -2562,9 +2562,17 @@ bool32 TryFindHiddenPokemon(void)
         return FALSE;
     }
 
-    (*stepPtr)++;
-    (*stepPtr) %= HIDDEN_MON_STEP_COUNT;
-    if ((*stepPtr) == 0 && (Random() % 100 < HIDDEN_MON_SEARCH_RATE))
+    // Ashen Requiem: the step var counts DOWN to the next check, which comes after a random
+    // HIDDEN_MON_STEP_MIN..HIDDEN_MON_STEP_MAX steps (0 = not armed yet: arm it without checking)
+    if (*stepPtr == 0)
+    {
+        *stepPtr = HIDDEN_MON_STEP_MIN + Random() % (HIDDEN_MON_STEP_MAX - HIDDEN_MON_STEP_MIN + 1);
+        return FALSE;
+    }
+    if (--(*stepPtr) != 0)
+        return FALSE;
+    *stepPtr = HIDDEN_MON_STEP_MIN + Random() % (HIDDEN_MON_STEP_MAX - HIDDEN_MON_STEP_MIN + 1);
+    if (Random() % 100 < HIDDEN_MON_SEARCH_RATE)
     {
         // hidden Pokémon
         u32 headerId = GetCurrentMapWildMonHeaderId();
