@@ -1,0 +1,102 @@
+#include "global.h"
+#include "decompress.h"
+#include "malloc.h"
+#include "test/test.h"
+
+extern const u32 gTilesetTiles_Rustline[];
+extern const u32 gTilesetTiles_OldRailBridge[];
+
+static const u32 sRawRustline[] = INCGFX_U32("data/tilesets/secondary/rustline/tiles.png", ".4bpp", "-num_tiles 512 -Wnum_tiles");
+static const u32 sRawOldRailBridge[] = INCGFX_U32("data/tilesets/secondary/old_rail_bridge/tiles.png", ".4bpp", "-num_tiles 512 -Wnum_tiles");
+
+static s32 FirstBadTile(const u32 *comp, const u32 *raw)
+{
+    u32 size = GetDecompressedDataSize(comp);
+    u32 *buf = Alloc(size);
+    s32 bad = -1;
+    u32 i;
+    DecompressDataWithHeaderWram(comp, buf);
+    for (i = 0; i < size / 4; i++)
+    {
+        if (buf[i] != raw[i])
+        {
+            bad = i / 8;
+            break;
+        }
+    }
+    Free(buf);
+    return bad;
+}
+
+TEST("Ashen: Rustline tiles decompress")
+{
+    EXPECT_EQ(GetDecompressedDataSize(gTilesetTiles_Rustline), 16384);
+    EXPECT_EQ(FirstBadTile(gTilesetTiles_Rustline, sRawRustline), -1);
+}
+
+TEST("Ashen: Old Rail Bridge tiles decompress")
+{
+    EXPECT_EQ(GetDecompressedDataSize(gTilesetTiles_OldRailBridge), 16384);
+    EXPECT_EQ(FirstBadTile(gTilesetTiles_OldRailBridge, sRawOldRailBridge), -1);
+}
+
+#include "bg.h"
+#include "dma3.h"
+#include "fieldmap.h"
+#include "overworld.h"
+#include "tileset_anims.h"
+#include "task.h"
+#include "constants/map_groups.h"
+
+static const struct BgTemplate sAshenBg2Template[] =
+{
+    {.bg = 2, .charBaseIndex = 0, .mapBaseIndex = 28, .screenSize = 0, .paletteMode = 0, .priority = 2, .baseTile = 0},
+};
+
+static s32 FirstBadVramTile(const u32 *raw)
+{
+    const u32 *vram = (const u32 *)(BG_VRAM + 512 * 32);
+    u32 i;
+    for (i = 0; i < 16384 / 4; i++)
+        if (vram[i] != raw[i] && !(i / 8 >= 96 && i / 8 < 160))   // Mauville flower animation slots
+            return i / 8;
+    return -1;
+}
+
+static s32 LoadMapTilesAndCheck(u16 group, u16 num, const u32 *raw, u32 frames)
+{
+    u32 i;
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sAshenBg2Template, 1);
+    ShowBg(2);
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(group, num);
+    CopyMapTilesetsToVram(gMapHeader.mapLayout);
+    for (i = 0; i < 100000 && CheckForSpaceForDma3Request(-1) != 0; i++)
+        ProcessDma3Requests();
+    InitTilesetAnimations();
+    for (i = 0; i < frames; i++)
+    {
+        UpdateTilesetAnimations();
+        TransferTilesetAnimsBuffer();
+        while (CheckForSpaceForDma3Request(-1) != 0)
+            ProcessDma3Requests();
+    }
+    for (i = 0; i < 4; i++)
+        RunTasks();
+    return FirstBadVramTile(raw);
+}
+
+TEST("Ashen: Rustline tiles reach VRAM")
+{
+    EXPECT_EQ(LoadMapTilesAndCheck(MAP_GROUP(MAP_RUSTLINE), MAP_NUM(MAP_RUSTLINE), sRawRustline, 0), -1);
+}
+
+TEST("Ashen: Rustline tiles survive animations")
+{
+    EXPECT_EQ(LoadMapTilesAndCheck(MAP_GROUP(MAP_RUSTLINE), MAP_NUM(MAP_RUSTLINE), sRawRustline, 300), -1);
+}
+
+TEST("Ashen: Old Rail Bridge tiles reach VRAM")
+{
+    EXPECT_EQ(LoadMapTilesAndCheck(MAP_GROUP(MAP_OLD_RAIL_BRIDGE), MAP_NUM(MAP_OLD_RAIL_BRIDGE), sRawOldRailBridge, 300), -1);
+}
