@@ -1,7 +1,7 @@
 {
   "id": "MAP_RUSTLINE_RAILCAR",
   "name": "Rustline_RailCar",
-  "layout": "LAYOUT_ABANDONED_SHIP_ROOMS_B1F",
+  "layout": "LAYOUT_RUSTLINE_RAILCAR",
   "music": "MUS_ABANDONED_SHIP",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_RUSTLINE",
@@ -19,13 +19,13 @@
       "local_id": "LOCALID_RAILCAR_ASSESSOR",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
       "x": 4,
-      "y": 4,
+      "y": 3,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "2",
+      "trainer_sight_or_berry_tree_id": "3",
       "script": "Rustline_RailCar_EventScript_Assessor",
       "flag": "FLAG_HIDE_RAILCAR_ASSESSOR"
     },
@@ -33,7 +33,7 @@
       "local_id": "LOCALID_RAILCAR_NADIA",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
       "x": 6,
-      "y": 5,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -47,8 +47,15 @@
   "warp_events": [
     {
       "x": 4,
-      "y": 1,
-      "elevation": 0,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_RUSTLINE",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
       "dest_map": "MAP_RUSTLINE",
       "dest_warp_id": "4"
     }
@@ -58,7 +65,7 @@
     {
       "type": "sign",
       "x": 1,
-      "y": 6,
+      "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Rustline_RailCar_EventScript_Wreckage"

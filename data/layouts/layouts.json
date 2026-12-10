@@ -9356,6 +9356,17 @@
       "border_filepath": "data/layouts/SaltgateDocks_PlayerFlat/border.bin",
       "blockdata_filepath": "data/layouts/SaltgateDocks_PlayerFlat/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUSTLINE_RAILCAR",
+      "name": "Rustline_RailCar_Layout",
+      "width": 9,
+      "height": 8,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_InsideShip",
+      "border_filepath": "data/layouts/Rustline_RailCar/border.bin",
+      "blockdata_filepath": "data/layouts/Rustline_RailCar/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
