@@ -58,6 +58,8 @@ void LoadMapTilesetPalettes(struct MapLayout const *mapLayout);
 void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout, bool8 skipFaded);
 void ReloadPrimaryTilesetPaletteUnfaded(struct MapLayout const *mapLayout);
 void AshenTintBgPalettes(u32 startPal, u32 numPals, bool32 alsoFaded);
+void AshenTintBeginConnectionBlend(void);
+void AshenTintSetBlendMap(void);
 void CopySecondaryTilesetToVramUsingHeap(struct MapLayout const *mapLayout);
 void CopyPrimaryTilesetToVram(struct MapLayout const *mapLayout);
 void CopySecondaryTilesetToVram(struct MapLayout const *mapLayout);

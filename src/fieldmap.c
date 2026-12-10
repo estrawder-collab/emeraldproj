@@ -10,6 +10,8 @@
 #include "mirage_tower.h"
 #include "overworld.h"
 #include "palette.h"
+#include "field_weather.h"
+#include "task.h"
 #include "pokenav.h"
 #include "script.h"
 #include "secret_base.h"
@@ -1080,21 +1082,31 @@ static void UNUSED ApplyGlobalTintToPaletteSlot(u8 slot, u8 count)
 enum { ASHEN_TINT_WITHERED, ASHEN_TINT_MEMORY, ASHEN_TINT_NONE };
 struct AshenTint
 {
-    u16 sat;        // 0 keeps colors, 256 is full grey
-    u16 r, g, b;    // channel multipliers out of 256
+    s16 sat;        // 0 keeps colors, 256 is full grey
+    s16 r, g, b;    // channel multipliers out of 256
 };
 
 static const struct AshenTint sAshenTints[] =
 {
     [ASHEN_TINT_WITHERED] = {200, 250, 205, 170}, // dry brown, a little darker
     [ASHEN_TINT_MEMORY]   = {256, 240, 228, 200}, // sepia-grey flashback
+    [ASHEN_TINT_NONE]     = {0, 256, 256, 256},
 };
 
-static u32 GetAshenTint(void)
+// How strongly a map takes its tint, out of 256. The towns on the edge of the burn zone take part of it, so walking
+// into the withered maps is a gradient rather than a switch (Saltgate 0 -> Old Rail Bridge -> Rustline -> full).
+static u32 GetAshenTint(u32 *strength)
 {
     u32 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    *strength = 256;
     switch (map)
     {
+    case MAP_OLD_RAIL_BRIDGE:
+        *strength = 80;
+        return ASHEN_TINT_WITHERED;
+    case MAP_RUSTLINE:
+        *strength = 160;
+        return ASHEN_TINT_WITHERED;
     case MAP_WITHERED_WALK:
     case MAP_GARDENSHADE:
     case MAP_GLASSFIELDS:
@@ -1114,7 +1126,95 @@ static u32 GetAshenTint(void)
     case MAP_CORE_MEMORY:
         return ASHEN_TINT_MEMORY;
     }
+    *strength = 0;
     return ASHEN_TINT_NONE;
+}
+
+static void GetAshenTargetTint(struct AshenTint *out)
+{
+    u32 strength, id = GetAshenTint(&strength);
+    const struct AshenTint *full = &sAshenTints[id], *none = &sAshenTints[ASHEN_TINT_NONE];
+    out->sat = none->sat + (((full->sat - none->sat) * (s32)strength) >> 8);
+    out->r = none->r + (((full->r - none->r) * (s32)strength) >> 8);
+    out->g = none->g + (((full->g - none->g) * (s32)strength) >> 8);
+    out->b = none->b + (((full->b - none->b) * (s32)strength) >> 8);
+}
+
+// Crossing a map connection blends from the old map's tint to the new one over ASHEN_TINT_FRAMES instead of snapping.
+#define ASHEN_TINT_FRAMES 48
+static EWRAM_DATA struct AshenTint sAshenTintFrom = {0};
+static EWRAM_DATA struct AshenTint sAshenTintShown = {0};
+static EWRAM_DATA bool8 sAshenTintBlending = FALSE;
+static EWRAM_DATA bool8 sAshenTintShownValid = FALSE;
+
+static void GetAshenTintNow(struct AshenTint *out)
+{
+    if (sAshenTintBlending)
+        *out = sAshenTintShown;
+    else
+        GetAshenTargetTint(out);
+}
+
+static void Task_AshenTintBlend(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    struct AshenTint target;
+    u32 location = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    s32 t;
+
+    // a warp, a battle or a menu fade: stop and let the normal palette loads use the map's own tint
+    if (!sAshenTintBlending || (u16)data[1] != location || gPaletteFade.active)
+    {
+        sAshenTintBlending = FALSE;
+        DestroyTask(taskId);
+        return;
+    }
+    t = ++data[0];
+    GetAshenTargetTint(&target);
+    if (t >= ASHEN_TINT_FRAMES)
+    {
+        sAshenTintBlending = FALSE;
+        DestroyTask(taskId);
+    }
+    else
+    {
+        sAshenTintShown.sat = sAshenTintFrom.sat + (target.sat - sAshenTintFrom.sat) * t / ASHEN_TINT_FRAMES;
+        sAshenTintShown.r = sAshenTintFrom.r + (target.r - sAshenTintFrom.r) * t / ASHEN_TINT_FRAMES;
+        sAshenTintShown.g = sAshenTintFrom.g + (target.g - sAshenTintFrom.g) * t / ASHEN_TINT_FRAMES;
+        sAshenTintShown.b = sAshenTintFrom.b + (target.b - sAshenTintFrom.b) * t / ASHEN_TINT_FRAMES;
+    }
+    ReloadPrimaryTilesetPaletteUnfaded(gMapHeader.mapLayout);
+    LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE);
+    ApplyWeatherColorMapToPals(0, NUM_PALS_TOTAL);
+}
+
+// Call before a connection crossing loads the new map's palettes: remembers the tint on screen and starts the blend.
+void AshenTintBeginConnectionBlend(void)
+{
+    struct AshenTint before = sAshenTintShown;
+    if (!sAshenTintBlending)
+    {
+        if (sAshenTintShownValid)
+            before = sAshenTintShown;
+        else
+            GetAshenTargetTint(&before);
+    }
+    sAshenTintFrom = before;
+    sAshenTintShown = before;
+    sAshenTintBlending = TRUE;
+    if (!FuncIsActiveTask(Task_AshenTintBlend))
+        CreateTask(Task_AshenTintBlend, 80);
+}
+
+// Called once the new map is current, so the task knows which map it is blending into.
+void AshenTintSetBlendMap(void)
+{
+    u8 taskId = FindTaskIdByFunc(Task_AshenTintBlend);
+    if (taskId != TASK_NONE)
+    {
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].data[1] = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    }
 }
 
 static s32 AshenTintChannel(s32 c, s32 luma, s32 sat, s32 mult)
@@ -1127,11 +1227,14 @@ static s32 AshenTintChannel(s32 c, s32 luma, s32 sat, s32 mult)
 // Tints BG palette slots [startPal, startPal + numPals) of gPlttBufferUnfaded (and gPlttBufferFaded if alsoFaded).
 void AshenTintBgPalettes(u32 startPal, u32 numPals, bool32 alsoFaded)
 {
-    u32 i, tintId = GetAshenTint();
-    const struct AshenTint *tint;
-    if (tintId == ASHEN_TINT_NONE)
+    u32 i;
+    struct AshenTint now;
+    const struct AshenTint *tint = &now;
+    GetAshenTintNow(&now);
+    sAshenTintShown = now;
+    sAshenTintShownValid = TRUE;
+    if (now.sat == 0 && now.r == 256 && now.g == 256 && now.b == 256)
         return;
-    tint = &sAshenTints[tintId];
     for (i = BG_PLTT_ID(startPal); i < BG_PLTT_ID(startPal + numPals); i++)
     {
         u32 color = gPlttBufferUnfaded[i];

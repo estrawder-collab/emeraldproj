@@ -872,6 +872,7 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
+    AshenTintBeginConnectionBlend(); // Ashen Requiem: fade between the two maps' tints
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
 
     // Dont transition map music between BF Outside West/East
@@ -905,6 +906,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ReloadPrimaryTilesetPaletteUnfaded(gMapHeader.mapLayout); // Ashen Requiem: withered tint follows the map
 
     ApplyWeatherColorMapToPals(0, NUM_PALS_TOTAL); // palettes [0,12]
+    AshenTintSetBlendMap();
 
     InitSecondaryTilesetAnimation();
     UpdateLocationHistoryForRoamer();
