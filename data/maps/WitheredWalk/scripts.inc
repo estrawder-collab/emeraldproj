@@ -144,6 +144,9 @@ WitheredWalk_Text_DayCareSign:
 	.string "across the sign.$"
 
 WitheredWalk_Text_DayCareDoor:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is locked. A note is\n"
-	.string "pinned to it: GONE FISHING.\l"
-	.string "FOR GOOD.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is locked. A note in\n"
+	.string "shaky handwriting is pinned to it:\p"
+	.string "NO DROP-OFFS. NO EGGS.\n"
+	.string "NOT SINCE THE CORE.\p"
+	.string "If it's about your POKéMON,\n"
+	.string "I'm out front.$"
