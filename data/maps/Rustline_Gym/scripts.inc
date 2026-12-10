@@ -168,7 +168,7 @@ Rustline_Gym_EventScript_GiveSteelWing::
 
 @ ---------------- gym trainers ----------------
 Rustline_Gym_EventScript_Kirk::
-	trainerbattle_single TRAINER_RUSTLINE_GYM_KIRK, Rustline_Gym_Text_KirkIntro, Rustline_Gym_Text_KirkDefeat
+	trainerbattle_single TRAINER_RUSTLINE_GYM_KIRK, Rustline_Gym_Text_KirkIntro, Rustline_Gym_Text_KirkDefeat, Rustline_Gym_EventScript_KirkBackToPost
 	msgbox Rustline_Gym_Text_KirkPost, MSGBOX_AUTOCLOSE
 	end
 
@@ -178,12 +178,12 @@ Rustline_Gym_EventScript_Shawn::
 	end
 
 Rustline_Gym_EventScript_Ben::
-	trainerbattle_single TRAINER_RUSTLINE_GYM_BEN, Rustline_Gym_Text_BenIntro, Rustline_Gym_Text_BenDefeat
+	trainerbattle_single TRAINER_RUSTLINE_GYM_BEN, Rustline_Gym_Text_BenIntro, Rustline_Gym_Text_BenDefeat, Rustline_Gym_EventScript_BenBackToPost
 	msgbox Rustline_Gym_Text_BenPost, MSGBOX_AUTOCLOSE
 	end
 
 Rustline_Gym_EventScript_Vivian::
-	trainerbattle_single TRAINER_RUSTLINE_GYM_VIVIAN, Rustline_Gym_Text_VivianIntro, Rustline_Gym_Text_VivianDefeat
+	trainerbattle_single TRAINER_RUSTLINE_GYM_VIVIAN, Rustline_Gym_Text_VivianIntro, Rustline_Gym_Text_VivianDefeat, Rustline_Gym_EventScript_VivianBackToPost
 	msgbox Rustline_Gym_Text_VivianPost, MSGBOX_AUTOCLOSE
 	end
 
@@ -327,3 +327,63 @@ Rustline_Gym_Text_StatueBeaten:
 	.string "LEADER: NADIA KURZ\p"
 	.string "CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
+
+@ Kirk walked a tile to reach you; after the battle he steps back to his post so he can't wall off the switch lanes.
+Rustline_Gym_EventScript_KirkBackToPost::
+	getobjectxy LOCALID_RUSTLINE_GYM_KIRK, CURRENT_POSITION, VAR_0x8004, VAR_0x8005
+	getobjectxy LOCALID_RUSTLINE_GYM_KIRK, TRUE, VAR_0x8006, VAR_0x8007
+	goto_if_ne VAR_0x8004, VAR_0x8006, Rustline_Gym_EventScript_KirkStepBack
+	goto_if_ne VAR_0x8005, VAR_0x8007, Rustline_Gym_EventScript_KirkStepBack
+	release
+	end
+
+Rustline_Gym_EventScript_KirkStepBack::
+	applymovement LOCALID_RUSTLINE_GYM_KIRK, Rustline_Gym_Movement_KirkStepBack
+	waitmovement 0
+	release
+	end
+
+Rustline_Gym_Movement_KirkStepBack:
+	walk_up
+	face_down
+	step_end
+
+@ Ben walked a tile to reach you; after the battle he steps back to his post so he can't wall off the switch lanes.
+Rustline_Gym_EventScript_BenBackToPost::
+	getobjectxy LOCALID_RUSTLINE_GYM_BEN, CURRENT_POSITION, VAR_0x8004, VAR_0x8005
+	getobjectxy LOCALID_RUSTLINE_GYM_BEN, TRUE, VAR_0x8006, VAR_0x8007
+	goto_if_ne VAR_0x8004, VAR_0x8006, Rustline_Gym_EventScript_BenStepBack
+	goto_if_ne VAR_0x8005, VAR_0x8007, Rustline_Gym_EventScript_BenStepBack
+	release
+	end
+
+Rustline_Gym_EventScript_BenStepBack::
+	applymovement LOCALID_RUSTLINE_GYM_BEN, Rustline_Gym_Movement_BenStepBack
+	waitmovement 0
+	release
+	end
+
+Rustline_Gym_Movement_BenStepBack:
+	walk_right
+	face_left
+	step_end
+
+@ Vivian walked a tile to reach you; after the battle he steps back to his post so he can't wall off the switch lanes.
+Rustline_Gym_EventScript_VivianBackToPost::
+	getobjectxy LOCALID_RUSTLINE_GYM_VIVIAN, CURRENT_POSITION, VAR_0x8004, VAR_0x8005
+	getobjectxy LOCALID_RUSTLINE_GYM_VIVIAN, TRUE, VAR_0x8006, VAR_0x8007
+	goto_if_ne VAR_0x8004, VAR_0x8006, Rustline_Gym_EventScript_VivianStepBack
+	goto_if_ne VAR_0x8005, VAR_0x8007, Rustline_Gym_EventScript_VivianStepBack
+	release
+	end
+
+Rustline_Gym_EventScript_VivianStepBack::
+	applymovement LOCALID_RUSTLINE_GYM_VIVIAN, Rustline_Gym_Movement_VivianStepBack
+	waitmovement 0
+	release
+	end
+
+Rustline_Gym_Movement_VivianStepBack:
+	walk_down
+	face_up
+	step_end
