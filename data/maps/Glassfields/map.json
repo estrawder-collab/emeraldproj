@@ -1,7 +1,7 @@
 {
   "id": "MAP_GLASSFIELDS",
   "name": "Glassfields",
-  "layout": "LAYOUT_ROUTE111",
+  "layout": "LAYOUT_GLASSFIELDS",
   "music": "MUS_ROUTE113",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GLASSFIELDS",

@@ -44,7 +44,7 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 
 #if !IS_FRLG
 
-const u32 gTilesetTiles_Petalburg[] = INCGFX_U32("data/tilesets/secondary/petalburg/tiles.png", ".4bpp.fastSmol", "-num_tiles 159 -Wnum_tiles");
+const u32 gTilesetTiles_Petalburg[] = INCGFX_U32("data/tilesets/secondary/petalburg/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Petalburg[][16] =
 {
@@ -110,7 +110,7 @@ const u16 gTilesetPalettes_Dewford[][16] =
     INCGFX_U16("data/tilesets/secondary/dewford/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Slateport[] = INCGFX_U32("data/tilesets/secondary/slateport/tiles.png", ".4bpp.fastSmol", "-num_tiles 504 -Wnum_tiles");
+const u32 gTilesetTiles_Slateport[] = INCGFX_U32("data/tilesets/secondary/slateport/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Slateport[][16] =
 {
@@ -221,7 +221,7 @@ const u16 gTilesetPalettes_Fallarbor[][16] =
     INCGFX_U16("data/tilesets/secondary/fallarbor/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Fortree[] = INCGFX_U32("data/tilesets/secondary/fortree/tiles.png", ".4bpp.fastSmol", "-num_tiles 493 -Wnum_tiles");
+const u32 gTilesetTiles_Fortree[] = INCGFX_U32("data/tilesets/secondary/fortree/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Fortree[][16] =
 {
@@ -3061,3 +3061,141 @@ const u16 ALIGNED(4) gTilesetPalettes_General_Frlg[][16] =
 const u32 gTilesetTiles_General_Frlg[] = INCGFX_U32("data/tilesets/primary/general_frlg/tiles.png", ".4bpp.smol");
 
 #endif // IS_FRLG
+
+// Ashen Requiem: OldRailBridge's own copy of gTileset_Mauville (tools/ashen/own_tileset.py)
+const u32 gTilesetTiles_OldRailBridge[] = INCGFX_U32("data/tilesets/secondary/old_rail_bridge/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_OldRailBridge[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_rail_bridge/palettes/15.pal", ".gbapal"),
+};
+
+// Ashen Requiem: WitheredWalk's own copy of gTileset_Mauville (tools/ashen/own_tileset.py)
+const u32 gTilesetTiles_WitheredWalk[] = INCGFX_U32("data/tilesets/secondary/withered_walk/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WitheredWalk[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/withered_walk/palettes/15.pal", ".gbapal"),
+};
+
+// Ashen Requiem: Gardenshade's own copy of gTileset_Mauville (tools/ashen/own_tileset.py)
+const u32 gTilesetTiles_Gardenshade[] = INCGFX_U32("data/tilesets/secondary/gardenshade/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Gardenshade[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/gardenshade/palettes/15.pal", ".gbapal"),
+};
+
+// Ashen Requiem: Glassfields's own copy of gTileset_Mauville (tools/ashen/own_tileset.py)
+const u32 gTilesetTiles_Glassfields[] = INCGFX_U32("data/tilesets/secondary/glassfields/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Glassfields[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/glassfields/palettes/15.pal", ".gbapal"),
+};
+
+// Ashen Requiem: Brineworks's own copy of gTileset_Rustboro (tools/ashen/own_tileset.py)
+const u32 gTilesetTiles_Brineworks[] = INCGFX_U32("data/tilesets/secondary/brineworks/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Brineworks[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/brineworks/palettes/15.pal", ".gbapal"),
+};
+
+// Ashen Requiem: HollowRoad's own copy of gTileset_Rustboro (tools/ashen/own_tileset.py)
+const u32 gTilesetTiles_HollowRoad[] = INCGFX_U32("data/tilesets/secondary/hollow_road/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_HollowRoad[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/15.pal", ".gbapal"),
+};

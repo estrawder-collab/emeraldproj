@@ -1225,11 +1225,36 @@ static const struct DoorAnimFrame *GetLastDoorFrame(const struct DoorAnimFrame *
     return frame - 1;
 }
 
+// Ashen Requiem: per-map copies of a secondary tileset (tools/ashen/own_tileset.py) use the original's door animations.
+static const struct Tileset *const sAshenTilesetCopies[][2] =
+{
+    {&gTileset_Rustline, &gTileset_Mauville},
+    {&gTileset_OldRailBridge, &gTileset_Mauville},
+    {&gTileset_WitheredWalk, &gTileset_Mauville},
+    {&gTileset_Gardenshade, &gTileset_Mauville},
+    {&gTileset_Glassfields, &gTileset_Mauville},
+    {&gTileset_Brineworks, &gTileset_Rustboro},
+    {&gTileset_HollowRoad, &gTileset_Rustboro},
+    // ASHEN_TILESET_COPIES (own_tileset.py adds lines above this marker)
+};
+
+static const struct Tileset *AshenTilesetOrigin(const struct Tileset *tileset)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sAshenTilesetCopies); i++)
+    {
+        if (sAshenTilesetCopies[i][0] == tileset)
+            return sAshenTilesetCopies[i][1];
+    }
+    return tileset;
+}
+
 static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx, u16 metatileNum)
 {
+    const struct Tileset *secondary = AshenTilesetOrigin(gMapHeader.mapLayout->secondaryTileset);
     while (gfx->tiles != NULL)
     {
-        if (gfx->metatileNum == metatileNum && (gfx->tileset == gMapHeader.mapLayout->primaryTileset || gfx->tileset == gMapHeader.mapLayout->secondaryTileset))
+        if (gfx->metatileNum == metatileNum && (gfx->tileset == gMapHeader.mapLayout->primaryTileset || gfx->tileset == secondary))
             return gfx;
         gfx++;
     }

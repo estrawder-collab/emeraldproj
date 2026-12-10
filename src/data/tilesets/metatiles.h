@@ -410,3 +410,15 @@ const u16 gMetatiles_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_
 const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame_frlg/metatile_attributes.bin");
 
 #endif // IS_FRLG
+const u16 gMetatiles_OldRailBridge[] = INCBIN_U16("data/tilesets/secondary/old_rail_bridge/metatiles.bin");
+const u16 gMetatileAttributes_OldRailBridge[] = INCBIN_U16("data/tilesets/secondary/old_rail_bridge/metatile_attributes.bin");
+const u16 gMetatiles_WitheredWalk[] = INCBIN_U16("data/tilesets/secondary/withered_walk/metatiles.bin");
+const u16 gMetatileAttributes_WitheredWalk[] = INCBIN_U16("data/tilesets/secondary/withered_walk/metatile_attributes.bin");
+const u16 gMetatiles_Gardenshade[] = INCBIN_U16("data/tilesets/secondary/gardenshade/metatiles.bin");
+const u16 gMetatileAttributes_Gardenshade[] = INCBIN_U16("data/tilesets/secondary/gardenshade/metatile_attributes.bin");
+const u16 gMetatiles_Glassfields[] = INCBIN_U16("data/tilesets/secondary/glassfields/metatiles.bin");
+const u16 gMetatileAttributes_Glassfields[] = INCBIN_U16("data/tilesets/secondary/glassfields/metatile_attributes.bin");
+const u16 gMetatiles_Brineworks[] = INCBIN_U16("data/tilesets/secondary/brineworks/metatiles.bin");
+const u16 gMetatileAttributes_Brineworks[] = INCBIN_U16("data/tilesets/secondary/brineworks/metatile_attributes.bin");
+const u16 gMetatiles_HollowRoad[] = INCBIN_U16("data/tilesets/secondary/hollow_road/metatiles.bin");
+const u16 gMetatileAttributes_HollowRoad[] = INCBIN_U16("data/tilesets/secondary/hollow_road/metatile_attributes.bin");

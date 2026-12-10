@@ -1,7 +1,7 @@
 {
   "id": "MAP_GARDENSHADE",
   "name": "Gardenshade",
-  "layout": "LAYOUT_VERDANTURF_TOWN",
+  "layout": "LAYOUT_GARDENSHADE",
   "music": "MUS_FALLARBOR",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GARDENSHADE",

@@ -108,6 +108,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   PokemonToBattleMon, both switch-in spots (battle_main.c, Cmd_switchindataupdate) and the summary screen.
   DEMON in the player's flat (LOCALID_FLAT_STAT_EDITOR at 8,3) gives it (FLAG_RECEIVED_MON_TOOLS), so does the
   Lanternrow fence; the bible wants it unlocked by the Demon cheat code later.
+- Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
+  Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
+  (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are
+  MB_NON_ANIMATED_DOOR step-ins). RUINS: 32 unused buildings look wrecked (`tools/ashen/gen_ruins.py`: holes, scorch,
+  cracks, smashed windows, boarded doors; heavier in the tinted maps; edits tilesets IN PLACE, so re-run only from a
+  clean checkout of the files it touches). Maps with their own tileset copy (`tools/ashen/own_tileset.py`, also listed in
+  field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
+  Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
+  preview helpers (render with tint='withered').
 - The main story is complete. Open: postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL (Wren runs the Brineworks
   gym in the postgame per the bible); Demon cheat code (should unlock the stat editor); Waterfall/Dive/Flash tools; playtesting;
   removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32); Brineworks north.

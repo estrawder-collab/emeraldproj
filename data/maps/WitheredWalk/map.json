@@ -1,7 +1,7 @@
 {
   "id": "MAP_WITHERED_WALK",
   "name": "WitheredWalk",
-  "layout": "LAYOUT_ROUTE117",
+  "layout": "LAYOUT_WITHERED_WALK",
   "music": "MUS_ROUTE119",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_WITHERED_WALK",

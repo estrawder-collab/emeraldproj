@@ -1552,3 +1552,69 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+const struct Tileset gTileset_OldRailBridge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OldRailBridge,
+    .palettes = gTilesetPalettes_OldRailBridge,
+    .metatiles = gMetatiles_OldRailBridge,
+    .metatileAttributes = gMetatileAttributes_OldRailBridge,
+    .callback = InitTilesetAnim_Mauville, // copy of gTileset_Mauville
+};
+
+const struct Tileset gTileset_WitheredWalk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WitheredWalk,
+    .palettes = gTilesetPalettes_WitheredWalk,
+    .metatiles = gMetatiles_WitheredWalk,
+    .metatileAttributes = gMetatileAttributes_WitheredWalk,
+    .callback = InitTilesetAnim_Mauville, // copy of gTileset_Mauville
+};
+
+const struct Tileset gTileset_Gardenshade =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gardenshade,
+    .palettes = gTilesetPalettes_Gardenshade,
+    .metatiles = gMetatiles_Gardenshade,
+    .metatileAttributes = gMetatileAttributes_Gardenshade,
+    .callback = InitTilesetAnim_Mauville, // copy of gTileset_Mauville
+};
+
+const struct Tileset gTileset_Glassfields =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Glassfields,
+    .palettes = gTilesetPalettes_Glassfields,
+    .metatiles = gMetatiles_Glassfields,
+    .metatileAttributes = gMetatileAttributes_Glassfields,
+    .callback = InitTilesetAnim_Mauville, // copy of gTileset_Mauville
+};
+
+const struct Tileset gTileset_Brineworks =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Brineworks,
+    .palettes = gTilesetPalettes_Brineworks,
+    .metatiles = gMetatiles_Brineworks,
+    .metatileAttributes = gMetatileAttributes_Brineworks,
+    .callback = InitTilesetAnim_Rustboro, // copy of gTileset_Rustboro
+};
+
+const struct Tileset gTileset_HollowRoad =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HollowRoad,
+    .palettes = gTilesetPalettes_HollowRoad,
+    .metatiles = gMetatiles_HollowRoad,
+    .metatileAttributes = gMetatileAttributes_HollowRoad,
+    .callback = InitTilesetAnim_Rustboro, // copy of gTileset_Rustboro
+};

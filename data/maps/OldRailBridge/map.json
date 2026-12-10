@@ -1,7 +1,7 @@
 {
   "id": "MAP_OLD_RAIL_BRIDGE",
   "name": "OldRailBridge",
-  "layout": "LAYOUT_ROUTE110",
+  "layout": "LAYOUT_OLD_RAIL_BRIDGE",
   "music": "MUS_ROUTE113",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_OLD_RAIL_BRIDGE",

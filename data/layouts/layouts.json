@@ -9378,6 +9378,72 @@
       "border_filepath": "data/layouts/Rustline/border.bin",
       "blockdata_filepath": "data/layouts/Rustline/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_RAIL_BRIDGE",
+      "name": "OldRailBridge_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_OldRailBridge",
+      "border_filepath": "data/layouts/OldRailBridge/border.bin",
+      "blockdata_filepath": "data/layouts/OldRailBridge/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WITHERED_WALK",
+      "name": "WitheredWalk_Layout",
+      "width": 60,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_WitheredWalk",
+      "border_filepath": "data/layouts/WitheredWalk/border.bin",
+      "blockdata_filepath": "data/layouts/WitheredWalk/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GARDENSHADE",
+      "name": "Gardenshade_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Gardenshade",
+      "border_filepath": "data/layouts/Gardenshade/border.bin",
+      "blockdata_filepath": "data/layouts/Gardenshade/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GLASSFIELDS",
+      "name": "Glassfields_Layout",
+      "width": 40,
+      "height": 140,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Glassfields",
+      "border_filepath": "data/layouts/Glassfields/border.bin",
+      "blockdata_filepath": "data/layouts/Glassfields/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BRINEWORKS",
+      "name": "Brineworks_Layout",
+      "width": 40,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Brineworks",
+      "border_filepath": "data/layouts/Brineworks/border.bin",
+      "blockdata_filepath": "data/layouts/Brineworks/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLLOW_ROAD",
+      "name": "HollowRoad_Layout",
+      "width": 40,
+      "height": 80,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_HollowRoad",
+      "border_filepath": "data/layouts/HollowRoad/border.bin",
+      "blockdata_filepath": "data/layouts/HollowRoad/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "MAP_HOLLOW_ROAD",
   "name": "HollowRoad",
-  "layout": "LAYOUT_ROUTE104",
+  "layout": "LAYOUT_HOLLOW_ROAD",
   "music": "MUS_ROUTE119",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HOLLOW_ROAD",
