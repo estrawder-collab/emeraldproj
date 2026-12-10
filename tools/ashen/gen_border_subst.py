@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from mapedit import Tilesets, Layout, _ts_dir
 from gen_boards import reachable_maps, behaviors
 
-DEPTH = 7          # MAP_OFFSET
+DEPTH = 8          # MAP_OFFSET, +1 for the east strip (FillEastConnection copies MAP_OFFSET + 1 columns)
 OUT = 'src/data/ashen_border_subst.h'
 SHAPE = float(os.environ.get("BS_SHAPE", 25000))
 CAP = float(os.environ.get('BS_CAP', 80))

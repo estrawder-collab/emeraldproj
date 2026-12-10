@@ -223,7 +223,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   connection or door). Save states from an older build can still show stale tiles until the next map load.
   Crossing a map connection redraws the whole view (`CameraUpdate`, field_camera.c): vanilla only redrew the new edge,
   so cells drawn with the previous map's metatiles stayed on screen (garbage when the two maps' secondary tilesets differ).
-- `gen_border_subst.py` — a connected map's 7-cell strip is drawn with the CURRENT map's tilesets, so where two joined maps
+- `gen_border_subst.py` — a connected map's 7-cell strip (8 on the east side) is drawn with the CURRENT map's tilesets, so where two joined maps
   have different secondary tilesets the neighbour's secondary metatiles are swapped for look-alikes from the current
   tilesets (colour + shape match, same behaviour; structures with no look-alike such as rail cars fall back to the edge's
   own ground). Writes `src/data/ashen_border_subst.h`, applied in `MapGridGetMetatileIdAt` (fieldmap.c) for cells in a
