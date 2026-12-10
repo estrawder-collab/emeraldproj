@@ -1114,8 +1114,18 @@ void DespawnOWEOnBattleStart(void)
     gSpecialVar_LastTalked = LOCALID_NONE;
 }
 
+static EWRAM_DATA u16 sLastMap = 0;    // map id + 1 when the camera last moved, 0 = none yet
+
 void TryDespawnOWEsCrossingMapConnection(void)
 {
+    // Ashen Requiem: this runs on every camera step, so only act when the player has just crossed into another map;
+    // otherwise every step in a town or city with grass (Saltgate Docks) wiped and re-rolled all the OWEs.
+    u16 map = ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum) + 1;
+
+    if (map == sLastMap)
+        return;
+    sLastMap = map;
+
     if (!WE_OWE_DESPAWN_ON_ENTER_TOWN)
         return;
 
@@ -1373,6 +1383,11 @@ bool32 CanAwareOWESeePlayer(struct ObjectEvent *owe)
     enum Species speciesId = OW_SPECIES(owe);
     u32 viewDistance = OWE_GetViewDistanceFromSpecies(speciesId);
     u32 viewWidth = OWE_GetViewWidthFromSpecies(speciesId);
+
+    // Ashen Requiem: walking through tall grass halves how far a Pokemon can see you, so you can sneak up on it.
+    u32 playerBehavior = MapGridGetMetatileBehaviorAt(player->currentCoords.x, player->currentCoords.y);
+    if (MetatileBehavior_IsTallGrass(playerBehavior) || MetatileBehavior_IsLongGrass(playerBehavior))
+        viewDistance = (viewDistance + 1) / 2;
     s32 halfWidth = (viewWidth - 1) / 2;
     enum Direction direction = owe->facingDirection;
 

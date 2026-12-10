@@ -168,6 +168,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   must do the same.
 - Family name: `gSaveBlock2Ptr->playerSurname`; scripts `special BufferPlayerSurname` → `{STR_VAR_1}`.
 - Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.
+- Wild Pokemon are overworld-only: `WE_VANILLA_RANDOM` FALSE (no random grass/cave/surf battles; fishing and Rock Smash
+  stay). `TryDespawnOWEsCrossingMapConnection` (wild_encounter_ow.c) only clears OWEs when you cross INTO a town/city
+  (upstream ran it every step, wiping Saltgate's spawns); standing in tall grass halves an OWE's view distance (sneaking).
 - L in the battle action menu runs from a wild battle (`HandleInputChooseAction`, battle_controller_player.c; off in
   L=A button mode); R throws the last used Ball.
 - Running is always available (B to run; `FLAG_SYS_B_DASH` check bypassed in `field_player_avatar.c`), and
