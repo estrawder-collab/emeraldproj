@@ -1058,6 +1058,9 @@ enum __attribute__((packed)) Item
     ITEM_HAUL_GLOVES = 876,
     ITEM_RAFT = 877,
 
+    // Ashen Requiem: portable Mon Tools menu (data/scripts/ashen_mon_tools.inc), registerable to SELECT
+    ITEM_MON_TOOLS = 878,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

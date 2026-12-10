@@ -2417,6 +2417,12 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 }
             }
             break;
+        case MON_DATA_ASHEN_ABILITY:
+            {
+                struct PokemonSubstruct0 *substruct0 = GetSubstruct0(boxMon);
+                retVal = substruct0->ashenAbilityLo | (substruct0->ashenAbilityHi << 6);
+            }
+            break;
         case MON_DATA_EVOLUTION_TRACKER:
             {
                 struct PokemonSubstruct1 *substruct1 = GetSubstruct1(boxMon);
@@ -2849,6 +2855,15 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         case MON_DATA_TERA_TYPE:
             SET8(GetSubstruct0(boxMon)->teraType);
             break;
+        case MON_DATA_ASHEN_ABILITY:
+        {
+            u16 ability;
+            struct PokemonSubstruct0 *substruct0 = GetSubstruct0(boxMon);
+            SET16(ability);
+            substruct0->ashenAbilityLo = ability & 0x3F;
+            substruct0->ashenAbilityHi = (ability >> 6) & 0x7;
+            break;
+        }
         case MON_DATA_EVOLUTION_TRACKER:
         {
             union EvolutionTracker evoTracker;
@@ -3106,7 +3121,17 @@ enum Ability GetMonAbility(struct Pokemon *mon)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
     u8 abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
-    return GetAbilityBySpecies(species, abilityNum);
+    return ApplyAshenAbilityOverride(mon, species, GetAbilityBySpecies(species, abilityNum));
+}
+
+// Ashen Requiem: Mon Tools can give a POKéMON any ability (MON_DATA_ASHEN_ABILITY). It applies while the
+// POKéMON is the species it was set on or anything it evolves into (it is stored on the POKéMON itself).
+enum Ability ApplyAshenAbilityOverride(struct Pokemon *mon, enum Species species, enum Ability ability)
+{
+    u32 override = GetMonData(mon, MON_DATA_ASHEN_ABILITY);
+    if (override != ABILITY_NONE && override < ABILITIES_COUNT && species == GetMonData(mon, MON_DATA_SPECIES))
+        return override;
+    return ability;
 }
 
 void CreateSecretBaseEnemyParty(struct SecretBase *secretBaseRecord)
@@ -3402,7 +3427,7 @@ void PokemonToBattleMon(struct Pokemon *src, struct BattlePokemon *dst)
     dst->types[2] = TYPE_MYSTERY;
     dst->isShiny = IsMonShiny(src);
     dst->affectionHearts = GetMonAffectionHearts(src);
-    dst->ability = GetAbilityBySpecies(dst->species, dst->abilityNum);
+    dst->ability = ApplyAshenAbilityOverride(src, dst->species, GetAbilityBySpecies(dst->species, dst->abilityNum));
     GetMonData(src, MON_DATA_NICKNAME, nickname);
     StringCopy_Nickname(dst->nickname, nickname);
     GetMonData(src, MON_DATA_OT_NAME, dst->otName);

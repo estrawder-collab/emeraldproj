@@ -95,9 +95,17 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Imperium's full-screen Stat Editor ported from iriv24's pokeemerald-expansion `release` branch (`src/ui_stat_editor.c`,
   graphics in `graphics/ashen_stat_editor/`): mon pic + Stat/Actual/EV/IV table, L/R cycle party, A edit, Left/Right
   +-1 (hold), Up/R max, Down/L zero, plus a Nature row (MON_DATA_HIDDEN_NATURE, like a mint) and SELECT = all IVs 31.
-  NPC "DEMON" in the player's flat (LOCALID_FLAT_STAT_EDITOR at 8,3), open from the start for testing; the bible wants
-  it unlocked by the Demon cheat code later. Imperium's Demon QoL build also has a "Mon Tools" menu (moves, ability,
-  any move, add mon, customize, friendship, wonder trade...) that is NOT ported.
+- Done: MON TOOLS (ITEM_MON_TOOLS = 878, key item, registerable to SELECT; `ItemUseOutOfBattle_MonTools` runs
+  `EventScript_AshenMonTools` in `data/scripts/ashen_mon_tools.inc`, specials `AshenMT_*` in `src/ashen_mon_tools.c`):
+  port of the user's Imperium Demon QoL "Mon Tools" menu: Stat Editor, Moves (relearn/forget, vanilla flows), Ability
+  (species slots or any ability), Any Move, Customize (nature/shiny/ball/nickname/gender/form), Add POKeMON (+ level,
+  learn move, customize), Friendship, Field (wild encounters on/off = FLAG_ASHEN_NO_WILD via WE_FLAG_NO_ENCOUNTER;
+  time of day via RtcCalcLocalTimeOffset, forward only), Wonder Trade, Release Box. Long lists = first letter then a
+  dynmultistack (ids + 0x1000 so MULTI_B_PRESSED can't clash). "Any ability" is stored in MON_DATA_ASHEN_ABILITY
+  (9 spare bits of PokemonSubstruct0, 0 = none) and applied by `ApplyAshenAbilityOverride` in GetMonAbility,
+  PokemonToBattleMon, both switch-in spots (battle_main.c, Cmd_switchindataupdate) and the summary screen.
+  DEMON in the player's flat (LOCALID_FLAT_STAT_EDITOR at 8,3) gives it (FLAG_RECEIVED_MON_TOOLS), so does the
+  Lanternrow fence; the bible wants it unlocked by the Demon cheat code later.
 - The main story is complete. Open: postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL (Wren runs the Brineworks
   gym in the postgame per the bible); Demon cheat code (should unlock the stat editor); Waterfall/Dive/Flash tools; playtesting;
   removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32); Brineworks north.
@@ -123,7 +131,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x26D are used now; next free: 0x26E+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x26F are used now; next free: 0x270+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

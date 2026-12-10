@@ -102,6 +102,12 @@ Lanternrow_Tutor_EventScript_Fence::
 	msgbox Lanternrow_Tutor_Text_FencePitch, MSGBOX_DEFAULT
 	giveitem ITEM_RARE_CANDY, 99
 	goto_if_eq VAR_RESULT, FALSE, Lanternrow_Tutor_EventScript_FenceFull
+	goto_if_set FLAG_RECEIVED_MON_TOOLS, Lanternrow_Tutor_EventScript_FenceBye
+	msgbox Lanternrow_Tutor_Text_FenceMonTools, MSGBOX_DEFAULT
+	giveitem ITEM_MON_TOOLS
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_Tutor_EventScript_FenceBye
+	setflag FLAG_RECEIVED_MON_TOOLS
+Lanternrow_Tutor_EventScript_FenceBye::
 	msgbox Lanternrow_Tutor_Text_FenceBye, MSGBOX_DEFAULT
 	release
 	end
@@ -114,6 +120,10 @@ Lanternrow_Tutor_EventScript_FenceFull::
 Lanternrow_Tutor_Text_FencePitch:
 	.string "These fell off a HALCYON truck.\n"
 	.string "Take them. On the house.$"
+
+Lanternrow_Tutor_Text_FenceMonTools:
+	.string "Oh, and DEMON left this kit here\n"
+	.string "for you. MON TOOLS. Register it.$"
 
 Lanternrow_Tutor_Text_FenceBye:
 	.string "Come back when you run out.$"

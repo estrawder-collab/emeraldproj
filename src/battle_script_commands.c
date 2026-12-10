@@ -3258,7 +3258,8 @@ static void Cmd_switchindataupdate(void)
     gBattleMons[battler].types[0] = GetSpeciesType(gBattleMons[battler].species, 0);
     gBattleMons[battler].types[1] = GetSpeciesType(gBattleMons[battler].species, 1);
     gBattleMons[battler].types[2] = TYPE_MYSTERY;
-    gBattleMons[battler].ability = GetAbilityBySpecies(gBattleMons[battler].species, gBattleMons[battler].abilityNum);
+    gBattleMons[battler].ability = ApplyAshenAbilityOverride(&GetBattlerParty(battler)[gBattlerPartyIndexes[battler]], gBattleMons[battler].species,
+                                                             GetAbilityBySpecies(gBattleMons[battler].species, gBattleMons[battler].abilityNum));
     #if TESTING
     if (gTestRunnerEnabled)
     {

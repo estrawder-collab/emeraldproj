@@ -102,33 +102,24 @@ SaltgateDocks_PlayerFlat_Text_Rested:
 	.string "LANDLADY: There. Now go on, before\n"
 	.string "the ash settles on you again.$"
 
-@ The Demon stat editor: IVs, EVs and (hidden) nature of one party POKeMON (src/ashen_stat_editor.c).
+@ DEMON gives the MON TOOLS key item (portable Mon Tools menu, data/scripts/ashen_mon_tools.inc), then opens it
+@ for you if you talk again.
 SaltgateDocks_PlayerFlat_EventScript_StatEditor::
 	lock
 	faceplayer
-	msgbox SaltgateDocks_PlayerFlat_Text_EditorWhich, MSGBOX_DEFAULT
-	special ChoosePartyMon
-	goto_if_ge VAR_0x8004, PARTY_SIZE, SaltgateDocks_PlayerFlat_EventScript_EditorCancel
-	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
-	goto_if_eq VAR_RESULT, SPECIES_EGG, SaltgateDocks_PlayerFlat_EventScript_EditorEgg
-	msgbox SaltgateDocks_PlayerFlat_Text_EditorHowTo, MSGBOX_DEFAULT
-	closemessage
-	special OpenAshenStatEditor
-	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_EditorCancel
-	faceplayer
-	msgbox SaltgateDocks_PlayerFlat_Text_EditorDone, MSGBOX_DEFAULT
+	goto_if_set FLAG_RECEIVED_MON_TOOLS, SaltgateDocks_PlayerFlat_EventScript_OpenMonTools
+	msgbox SaltgateDocks_PlayerFlat_Text_MonToolsPitch, MSGBOX_DEFAULT
+	giveitem ITEM_MON_TOOLS
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_MonToolsDone
+	setflag FLAG_RECEIVED_MON_TOOLS
+	msgbox SaltgateDocks_PlayerFlat_Text_MonToolsHowTo, MSGBOX_DEFAULT
+SaltgateDocks_PlayerFlat_EventScript_MonToolsDone::
 	release
 	end
 
-SaltgateDocks_PlayerFlat_EventScript_EditorCancel::
-	msgbox SaltgateDocks_PlayerFlat_Text_EditorCancel, MSGBOX_DEFAULT
-	release
-	end
-
-SaltgateDocks_PlayerFlat_EventScript_EditorEgg::
-	msgbox SaltgateDocks_PlayerFlat_Text_EditorEgg, MSGBOX_DEFAULT
-	release
-	end
+SaltgateDocks_PlayerFlat_EventScript_OpenMonTools::
+	msgbox SaltgateDocks_PlayerFlat_Text_MonToolsAgain, MSGBOX_DEFAULT
+	goto EventScript_AshenMonTools
 
 @ TESTING ONLY: 99 Rare Candy every time. Remove before release (same as the Lanternrow fence).
 SaltgateDocks_PlayerFlat_EventScript_Candy::
@@ -145,28 +136,21 @@ SaltgateDocks_PlayerFlat_EventScript_CandyFull::
 	release
 	end
 
-SaltgateDocks_PlayerFlat_Text_EditorWhich:
+SaltgateDocks_PlayerFlat_Text_MonToolsPitch:
 	.string "DEMON: Heh. I tune POKéMON. Their\n"
-	.string "potential, their training, even\l"
-	.string "their nature.\p"
-	.string "Which one?$"
+	.string "stats, their moves, their nature…\p"
+	.string "Here. Take my kit. Saves you\n"
+	.string "walking back to me.$"
 
-SaltgateDocks_PlayerFlat_Text_EditorHowTo:
-	.string "Pick an EV or IV and press A, then\n"
-	.string "left and right change it. Up maxes\l"
-	.string "it, down zeroes it.\p"
-	.string "The nature's at the bottom. L and R\n"
-	.string "flip through your party. SELECT\l"
-	.string "maxes every IV. B when you're done.$"
+SaltgateDocks_PlayerFlat_Text_MonToolsHowTo:
+	.string "Use the MON TOOLS from your bag.\n"
+	.string "Better yet, register them to SELECT.\p"
+	.string "Stats, moves, abilities, new\n"
+	.string "POKéMON, even the time of day.$"
 
-SaltgateDocks_PlayerFlat_Text_EditorDone:
-	.string "DEMON: Done. Feel the difference?$"
-
-SaltgateDocks_PlayerFlat_Text_EditorCancel:
-	.string "DEMON: Suit yourself.$"
-
-SaltgateDocks_PlayerFlat_Text_EditorEgg:
-	.string "DEMON: An EGG? Hatch it first.$"
+SaltgateDocks_PlayerFlat_Text_MonToolsAgain:
+	.string "DEMON: Forgot how the kit works?\n"
+	.string "Fine. I'll open it for you.$"
 
 SaltgateDocks_PlayerFlat_Text_CandyPitch:
 	.string "These fell off a HALCYON truck.\n"

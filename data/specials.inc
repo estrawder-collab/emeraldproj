@@ -177,6 +177,31 @@ gSpecials::
 	def_special ChooseStarter, waitstate=1
 	def_special ChooseStarterNoBattle, waitstate=1
 	def_special OpenAshenStatEditor, waitstate=1
+	def_special AshenMT_PushNames
+	def_special AshenMT_TakePick
+	def_special AshenMT_BufferMon
+	def_special AshenMT_PushAbilitySlots
+	def_special AshenMT_SetAbilitySlot
+	def_special AshenMT_SetAnyAbility
+	def_special AshenMT_TeachMove
+	def_special AshenMT_ChooseMoveToReplace
+	def_special AshenMT_ReplaceMove
+	def_special AshenMT_GiveMon
+	def_special AshenMT_SetLevel
+	def_special AshenMT_ChooseLevel, waitstate=1
+	def_special AshenMT_PushNatures
+	def_special AshenMT_SetNature
+	def_special AshenMT_ToggleShiny
+	def_special AshenMT_PushBalls
+	def_special AshenMT_SetBall
+	def_special AshenMT_ToggleGender
+	def_special AshenMT_NextForm
+	def_special AshenMT_SetFriendship
+	def_special AshenMT_CountBox
+	def_special AshenMT_ReleaseBox
+	def_special AshenMT_CheckWonderTrade
+	def_special AshenMT_DoWonderTrade
+	def_special AshenMT_SetTimeOfDay
 	def_special BufferPlayerSurname
 	def_special StartWallyTutorialBattle, waitstate=1
 	def_special ChangePokemonNickname, waitstate=1

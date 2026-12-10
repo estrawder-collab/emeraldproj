@@ -16164,6 +16164,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_WoodMail,
         .iconPalette = gItemIconPalette_WoodMail,
     },
+
+    [ITEM_MON_TOOLS] =
+    {
+        .name = ITEM_NAME("Mon Tools"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "DEMON's kit. Tune\n"
+            "stats, moves and\n"
+            "more. Register it!"),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_MonTools,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
 };
 
 #undef ITEM_NAME

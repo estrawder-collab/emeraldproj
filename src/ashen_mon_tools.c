@@ -1,0 +1,666 @@
+// Ashen Requiem: MON TOOLS. The portable version of the Demon QoL "Mon Tools" menu from the user's
+// Emerald Imperium build. The menus live in data/scripts/ashen_mon_tools.inc; this file holds the specials.
+//
+// Conventions (all specials):
+//   VAR_0x8004 = party slot being worked on (from ChoosePartyMon)
+//   VAR_0x8005 = picker kind / move slot (summary screen result)
+//   VAR_0x8006 = picked id (species, move, ability, nature, ball, ...)
+//   VAR_0x8007 = number (level)
+//
+// Long lists use the dynamic multichoice: a special pushes the entries (ids offset by PICK_OFFSET so that
+// MULTI_B_PRESSED can't clash with a real id), the script shows them with dynmultistack, then
+// AshenMT_TakePick turns VAR_RESULT back into an id in VAR_0x8006.
+#include "global.h"
+#include "ashen_mon_tools.h"
+#include "event_data.h"
+#include "field_screen_effect.h"
+#include "item.h"
+#include "list_menu.h"
+#include "main.h"
+#include "malloc.h"
+#include "menu.h"
+#include "move.h"
+#include "overworld.h"
+#include "party_menu.h"
+#include "pokeball.h"
+#include "pokedex.h"
+#include "pokemon.h"
+#include "pokemon_storage_system.h"
+#include "pokemon_summary_screen.h"
+#include "random.h"
+#include "rtc.h"
+#include "script.h"
+#include "script_menu.h"
+#include "script_pokemon_util.h"
+#include "sound.h"
+#include "string_util.h"
+#include "strings.h"
+#include "task.h"
+#include "text.h"
+#include "window.h"
+#include "battle_dynamax.h"
+#include "battle_z_move.h"
+#include "constants/abilities.h"
+#include "constants/moves.h"
+#include "constants/pokeball.h"
+#include "constants/rtc.h"
+#include "constants/script_menu.h"
+#include "constants/songs.h"
+
+// MON_DATA_ASHEN_ABILITY is 9 bits wide (see struct PokemonSubstruct0)
+STATIC_ASSERT(ABILITIES_COUNT <= 512, AshenAbilityOverrideFits);
+
+#define PICK_OFFSET 0x1000
+STATIC_ASSERT(NUM_SPECIES < PICK_OFFSET && MOVES_COUNT < PICK_OFFSET && ABILITIES_COUNT < PICK_OFFSET, AshenPickIdsFit);
+
+enum
+{
+    PICK_SPECIES,
+    PICK_MOVE,
+    PICK_ABILITY,
+};
+
+#define OTHER_ABILITY_SLOT 3 // the "Other ability..." entry in the ability slot list
+
+static struct Pokemon *SelectedMon(void)
+{
+    return &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+}
+
+static void BufferNickname(void)
+{
+    GetMonData(SelectedMon(), MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+}
+
+static s32 FirstLetterIndex(const u8 *name)
+{
+    if (name[0] >= CHAR_A && name[0] <= CHAR_Z)
+        return name[0] - CHAR_A;
+    if (name[0] >= CHAR_a && name[0] <= CHAR_z)
+        return name[0] - CHAR_a;
+    return -1;
+}
+
+static void PushEntry(const u8 *name, const u8 *suffix, u32 id)
+{
+    struct ListMenuItem item;
+    u32 length = StringLength(name) + (suffix ? StringLength(suffix) : 0) + 1;
+    u8 *buffer = Alloc(length);
+    u8 *end;
+
+    if (buffer == NULL)
+        return;
+    end = StringCopy(buffer, name);
+    if (suffix)
+        StringCopy(end, suffix);
+    item.name = buffer;
+    item.id = id + PICK_OFFSET;
+    MultichoiceDynamic_PushElement(item);
+}
+
+static bool32 IsPickableSpecies(enum Species species)
+{
+    return species != SPECIES_NONE
+        && species != SPECIES_EGG
+        && IsSpeciesEnabled(species)
+        && GET_BASE_SPECIES_ID(species) == species;
+}
+
+static bool32 IsPickableMove(enum Move move)
+{
+    return move != MOVE_NONE && !IsZMove(move) && !IsMaxMove(move);
+}
+
+// VAR_0x8005 = PICK_SPECIES / PICK_MOVE / PICK_ABILITY, VAR_0x8006 = letter (0 = A ... 25 = Z).
+// VAR_RESULT = how many entries were pushed.
+void AshenMT_PushNames(void)
+{
+    u32 i, count = 0;
+    s32 letter = gSpecialVar_0x8006;
+
+    switch (gSpecialVar_0x8005)
+    {
+    case PICK_SPECIES:
+        for (i = 1; i < NUM_SPECIES; i++)
+        {
+            if (IsPickableSpecies(i) && FirstLetterIndex(GetSpeciesName(i)) == letter)
+            {
+                PushEntry(GetSpeciesName(i), NULL, i);
+                count++;
+            }
+        }
+        break;
+    case PICK_MOVE:
+        for (i = 1; i < MOVES_COUNT; i++)
+        {
+            if (IsPickableMove(i) && FirstLetterIndex(GetMoveName(i)) == letter)
+            {
+                PushEntry(GetMoveName(i), NULL, i);
+                count++;
+            }
+        }
+        break;
+    case PICK_ABILITY:
+        for (i = 1; i < ABILITIES_COUNT; i++)
+        {
+            if (FirstLetterIndex(gAbilitiesInfo[i].name) == letter)
+            {
+                PushEntry(gAbilitiesInfo[i].name, NULL, i);
+                count++;
+            }
+        }
+        break;
+    }
+    gSpecialVar_Result = count;
+}
+
+// After a dynmultistack of pushed entries: VAR_RESULT = TRUE and VAR_0x8006 = id, or VAR_RESULT = FALSE (B).
+void AshenMT_TakePick(void)
+{
+    if (gSpecialVar_Result != MULTI_B_PRESSED && gSpecialVar_Result >= PICK_OFFSET)
+    {
+        gSpecialVar_0x8006 = gSpecialVar_Result - PICK_OFFSET;
+        gSpecialVar_Result = TRUE;
+    }
+    else
+    {
+        gSpecialVar_Result = FALSE;
+    }
+}
+
+// STR_VAR_1 = nickname, STR_VAR_2 = species, STR_VAR_3 = level; VAR_0x8007 = level
+void AshenMT_BufferMon(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    gSpecialVar_0x8007 = GetMonData(mon, MON_DATA_LEVEL);
+    BufferNickname();
+    StringCopy(gStringVar2, GetSpeciesName(GetMonData(mon, MON_DATA_SPECIES)));
+    ConvertIntToDecimalStringN(gStringVar3, GetMonData(mon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
+// ---------------------------------------------------------------------------
+// Ability
+
+static const u8 sText_HiddenMark[] = _(" (H)");
+static const u8 sText_OtherAbility[] = _("Other ability…");
+
+// Pushes the species' abilities (slot ids 0-2, hidden marked "(H)") and "Other ability..." (id 3).
+// VAR_RESULT = number of different species abilities.
+void AshenMT_PushAbilitySlots(void)
+{
+    enum Species species = GetMonData(SelectedMon(), MON_DATA_SPECIES);
+    enum Ability seen[NUM_ABILITY_SLOTS];
+    u32 i, j, count = 0;
+
+    for (i = 0; i < NUM_ABILITY_SLOTS; i++)
+    {
+        enum Ability ability = GetSpeciesAbility(species, i);
+        bool32 duplicate = FALSE;
+
+        if (ability == ABILITY_NONE)
+            continue;
+        for (j = 0; j < count; j++)
+        {
+            if (seen[j] == ability)
+                duplicate = TRUE;
+        }
+        if (duplicate)
+            continue;
+        seen[count++] = ability;
+        PushEntry(gAbilitiesInfo[ability].name, i >= NUM_NORMAL_ABILITY_SLOTS ? sText_HiddenMark : NULL, i);
+    }
+    PushEntry(sText_OtherAbility, NULL, OTHER_ABILITY_SLOT);
+    gSpecialVar_Result = count;
+}
+
+static void BufferAbilityResult(void)
+{
+    BufferNickname();
+    StringCopy(gStringVar2, gAbilitiesInfo[GetMonAbility(SelectedMon())].name);
+}
+
+// VAR_0x8006 = ability slot (0-2). Clears any "any ability" override.
+void AshenMT_SetAbilitySlot(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    u32 slot = gSpecialVar_0x8006;
+    u16 none = ABILITY_NONE;
+
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &slot);
+    SetMonData(mon, MON_DATA_ASHEN_ABILITY, &none);
+    BufferAbilityResult();
+}
+
+// VAR_0x8006 = any ability. Uses the species slot instead when the species has that ability.
+void AshenMT_SetAnyAbility(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    u16 ability = gSpecialVar_0x8006;
+    u32 i;
+
+    for (i = 0; i < NUM_ABILITY_SLOTS; i++)
+    {
+        if (GetSpeciesAbility(species, i) == ability)
+        {
+            gSpecialVar_0x8006 = i;
+            AshenMT_SetAbilitySlot();
+            return;
+        }
+    }
+    SetMonData(mon, MON_DATA_ASHEN_ABILITY, &ability);
+    BufferAbilityResult();
+}
+
+// ---------------------------------------------------------------------------
+// Moves
+
+// VAR_0x8006 = move. VAR_RESULT: 0 = already knows it, 1 = learned it, 2 = needs to forget a move.
+// STR_VAR_1 = nickname, STR_VAR_2 = move.
+void AshenMT_TeachMove(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    enum Move move = gSpecialVar_0x8006;
+    u32 i;
+
+    BufferNickname();
+    StringCopy(gStringVar2, GetMoveName(move));
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (GetMonData(mon, MON_DATA_MOVE1 + i) == move)
+        {
+            gSpecialVar_Result = 0;
+            return;
+        }
+    }
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (GetMonData(mon, MON_DATA_MOVE1 + i) == MOVE_NONE)
+        {
+            SetMonMoveSlot(mon, move, i);
+            gSpecialVar_Result = 1;
+            return;
+        }
+    }
+    gSpecialVar_Result = 2;
+}
+
+// Summary screen "pick a move to forget" showing the new move (VAR_0x8006). Result in VAR_0x8005
+// (slot, or MAX_MON_MOVES if cancelled). Script: fadescreen FADE_TO_BLACK / special / fadescreen FADE_FROM_BLACK.
+void AshenMT_ChooseMoveToReplace(void)
+{
+    ShowSelectMovePokemonSummaryScreen(gParties[B_TRAINER_PLAYER], gSpecialVar_0x8004, CB2_ReturnToField, gSpecialVar_0x8006);
+    gFieldCallback = FieldCB_ContinueScriptHandleMusic;
+}
+
+// Replaces move slot VAR_0x8005 with VAR_0x8006.
+// STR_VAR_1 = nickname, STR_VAR_2 = new move, STR_VAR_3 = the forgotten move (the summary screen used the buffers).
+void AshenMT_ReplaceMove(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    u32 slot = gSpecialVar_0x8005;
+
+    if (slot >= MAX_MON_MOVES)
+        return;
+    BufferNickname();
+    StringCopy(gStringVar2, GetMoveName(gSpecialVar_0x8006));
+    StringCopy(gStringVar3, GetMoveName(GetMonData(mon, MON_DATA_MOVE1 + slot)));
+    RemoveMonPPBonus(mon, slot);
+    SetMonMoveSlot(mon, gSpecialVar_0x8006, slot);
+}
+
+// ---------------------------------------------------------------------------
+// Add Mon
+
+// VAR_0x8006 = species, VAR_0x8007 = level. VAR_RESULT = MON_GIVEN_TO_PARTY / _PC / MON_CANT_GIVE.
+// On MON_GIVEN_TO_PARTY, VAR_0x8004 = its party slot. STR_VAR_2 = species name.
+void AshenMT_GiveMon(void)
+{
+    enum Species species = gSpecialVar_0x8006;
+    u32 level = gSpecialVar_0x8007;
+
+    if (level < 1)
+        level = 1;
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+    StringCopy(gStringVar2, GetSpeciesName(species));
+    gSpecialVar_Result = ScriptGiveMon(species, level, ITEM_NONE);
+    if (gSpecialVar_Result == MON_GIVEN_TO_PARTY)
+        gSpecialVar_0x8004 = gPartiesCount[B_TRAINER_PLAYER] - 1;
+}
+
+// VAR_0x8007 = level
+void AshenMT_SetLevel(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 level = gSpecialVar_0x8007;
+    u32 exp;
+
+    if (level < 1)
+        level = 1;
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+    exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+    SetMonData(mon, MON_DATA_EXP, &exp);
+    CalculateMonStats(mon);
+    AshenMT_BufferMon();
+}
+
+// Number picker (used for levels): Up/Down +-1, Left/Right +-10, A = OK, B = cancel.
+// VAR_0x8007 = start value and result; VAR_RESULT = TRUE on A. Special with waitstate.
+#define tValue    data[0]
+#define tWindowId data[1]
+
+static const u8 sText_LevelPicker[] = _("{UP_ARROW}Lv. {STR_VAR_1}{DOWN_ARROW}");
+
+static void PrintLevelPicker(u8 taskId)
+{
+    u8 windowId = gTasks[taskId].tWindowId;
+    ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tValue, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    StringExpandPlaceholders(gStringVar4, sText_LevelPicker);
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar4, 4, 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(windowId, COPYWIN_GFX);
+}
+
+static void Task_LevelPicker(u8 taskId)
+{
+    s16 value = gTasks[taskId].tValue;
+
+    if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        gSpecialVar_Result = JOY_NEW(A_BUTTON) ? TRUE : FALSE;
+        if (gSpecialVar_Result)
+            gSpecialVar_0x8007 = value;
+        ClearStdWindowAndFrameToTransparent(gTasks[taskId].tWindowId, TRUE);
+        RemoveWindow(gTasks[taskId].tWindowId);
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+        return;
+    }
+
+    if (JOY_REPEAT(DPAD_UP))
+        value++;
+    else if (JOY_REPEAT(DPAD_DOWN))
+        value--;
+    else if (JOY_REPEAT(DPAD_RIGHT))
+        value += 10;
+    else if (JOY_REPEAT(DPAD_LEFT))
+        value -= 10;
+    else
+        return;
+
+    if (value > MAX_LEVEL)
+        value = (gTasks[taskId].tValue == MAX_LEVEL) ? 1 : MAX_LEVEL;
+    else if (value < 1)
+        value = (gTasks[taskId].tValue == 1) ? MAX_LEVEL : 1;
+    PlaySE(SE_SELECT);
+    gTasks[taskId].tValue = value;
+    PrintLevelPicker(taskId);
+}
+
+void AshenMT_ChooseLevel(void)
+{
+    u8 taskId = CreateTask(Task_LevelPicker, 80);
+    u32 value = gSpecialVar_0x8007;
+
+    if (value < 1 || value > MAX_LEVEL)
+        value = 5;
+    gTasks[taskId].tValue = value;
+    LoadMessageBoxAndBorderGfx();
+    gTasks[taskId].tWindowId = CreateWindowFromRect(20, 9, 8, 2);
+    SetStandardWindowBorderStyle(gTasks[taskId].tWindowId, FALSE);
+    PrintLevelPicker(taskId);
+    PutWindowTilemap(gTasks[taskId].tWindowId);
+    CopyWindowToVram(gTasks[taskId].tWindowId, COPYWIN_FULL);
+}
+
+#undef tValue
+#undef tWindowId
+
+// ---------------------------------------------------------------------------
+// Customize
+
+void AshenMT_PushNatures(void)
+{
+    u32 i;
+    for (i = 0; i < NUM_NATURES; i++)
+        PushEntry(gNaturesInfo[i].name, NULL, i);
+    gSpecialVar_Result = NUM_NATURES;
+}
+
+// VAR_0x8006 = nature (as a hidden nature, like a mint). STR_VAR_2 = nature name.
+void AshenMT_SetNature(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    u32 nature = gSpecialVar_0x8006;
+
+    SetMonData(mon, MON_DATA_HIDDEN_NATURE, &nature);
+    CalculateMonStats(mon);
+    BufferNickname();
+    StringCopy(gStringVar2, gNaturesInfo[nature].name);
+}
+
+static const u8 sText_Shiny[] = _("shiny");
+static const u8 sText_NotShiny[] = _("not shiny");
+static const u8 sText_Male[] = _("male");
+static const u8 sText_Female[] = _("female");
+
+void AshenMT_ToggleShiny(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    u32 shiny = !GetMonData(mon, MON_DATA_IS_SHINY);
+
+    SetMonData(mon, MON_DATA_IS_SHINY, &shiny);
+    BufferNickname();
+    StringCopy(gStringVar2, shiny ? sText_Shiny : sText_NotShiny);
+}
+
+void AshenMT_PushBalls(void)
+{
+    u32 i, count = 0;
+    for (i = BALL_POKE; i < POKEBALL_COUNT; i++)
+    {
+        if (gPokeBalls[i].itemId != ITEM_NONE)
+        {
+            PushEntry(GetItemName(gPokeBalls[i].itemId), NULL, i);
+            count++;
+        }
+    }
+    gSpecialVar_Result = count;
+}
+
+// VAR_0x8006 = ball id. STR_VAR_2 = ball name.
+void AshenMT_SetBall(void)
+{
+    u32 ball = gSpecialVar_0x8006;
+    SetMonData(SelectedMon(), MON_DATA_POKEBALL, &ball);
+    BufferNickname();
+    StringCopy(gStringVar2, GetItemName(gPokeBalls[ball].itemId));
+}
+
+// VAR_RESULT = FALSE if the species only has one gender. STR_VAR_2 = new gender.
+// Keeps the nature, shininess and ability slot (UpdateMonPersonality keeps nature + shiny).
+void AshenMT_ToggleGender(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 ratio = gSpeciesInfo[species].genderRatio;
+    u32 target, personality, tries;
+
+    BufferNickname();
+    if (ratio == MON_MALE || ratio == MON_FEMALE || ratio == MON_GENDERLESS)
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+
+    target = (GetMonGender(mon) == MON_MALE) ? MON_FEMALE : MON_MALE;
+    personality = GetMonData(mon, MON_DATA_PERSONALITY);
+    for (tries = 0; tries < 10000; tries++)
+    {
+        // Only the low byte decides gender; keep the rest so little else changes.
+        personality = (personality & 0xFFFFFF00) | (Random() & 0xFF);
+        if (GetGenderFromSpeciesAndPersonality(species, personality) == target)
+            break;
+    }
+    UpdateMonPersonality(&mon->box, personality);
+    CalculateMonStats(mon);
+    StringCopy(gStringVar2, target == MON_MALE ? sText_Male : sText_Female);
+    gSpecialVar_Result = TRUE;
+}
+
+static bool32 IsBattleOnlyForm(enum Species species)
+{
+    return gSpeciesInfo[species].isMegaEvolution
+        || gSpeciesInfo[species].isPrimalReversion
+        || gSpeciesInfo[species].isUltraBurst
+        || gSpeciesInfo[species].isGigantamax
+        || gSpeciesInfo[species].isTeraForm
+        || gSpeciesInfo[species].isTotem
+        || !IsSpeciesEnabled(species);
+}
+
+// Switches to the next form (skipping battle-only ones). VAR_RESULT = FALSE if there is none.
+void AshenMT_NextForm(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    const u16 *forms = GetSpeciesFormTable(species);
+    u32 count = 0, current = 0, i;
+
+    BufferNickname();
+    gSpecialVar_Result = FALSE;
+    if (forms == NULL)
+        return;
+    while (forms[count] != FORM_SPECIES_END)
+    {
+        if (forms[count] == species)
+            current = count;
+        count++;
+    }
+    for (i = 1; i < count; i++)
+    {
+        enum Species next = forms[(current + i) % count];
+        if (next != species && !IsBattleOnlyForm(next))
+        {
+            SetMonData(mon, MON_DATA_SPECIES, &next);
+            CalculateMonStats(mon);
+            GetSetPokedexFlag(SpeciesToNationalPokedexNum(next), FLAG_SET_SEEN);
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Friendship, PC box, Wonder Trade, time
+
+// VAR_0x8006 = friendship
+void AshenMT_SetFriendship(void)
+{
+    u32 friendship = gSpecialVar_0x8006;
+    if (friendship > MAX_FRIENDSHIP)
+        friendship = MAX_FRIENDSHIP;
+    SetMonData(SelectedMon(), MON_DATA_FRIENDSHIP, &friendship);
+    BufferNickname();
+}
+
+// VAR_RESULT = POKéMON in the current box. STR_VAR_1 = box name, STR_VAR_2 = count.
+void AshenMT_CountBox(void)
+{
+    u32 box = StorageGetCurrentBox();
+    u32 i, count = 0;
+
+    for (i = 0; i < IN_BOX_COUNT; i++)
+    {
+        if (GetBoxMonDataAt(box, i, MON_DATA_SPECIES) != SPECIES_NONE)
+            count++;
+    }
+    StringCopy(gStringVar1, GetBoxNamePtr(box));
+    ConvertIntToDecimalStringN(gStringVar2, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = count;
+}
+
+void AshenMT_ReleaseBox(void)
+{
+    u32 box = StorageGetCurrentBox();
+    u32 i;
+
+    for (i = 0; i < IN_BOX_COUNT; i++)
+    {
+        if (GetBoxMonDataAt(box, i, MON_DATA_SPECIES) != SPECIES_NONE)
+            ZeroBoxMonAt(box, i);
+    }
+}
+
+// VAR_RESULT = FALSE if this is the last POKéMON that isn't an EGG. STR_VAR_1 = nickname.
+void AshenMT_CheckWonderTrade(void)
+{
+    u32 i, others = 0;
+
+    BufferNickname();
+    for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+    {
+        if (i != gSpecialVar_0x8004
+         && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+            others++;
+    }
+    gSpecialVar_Result = (others > 0);
+}
+
+// Swaps the selected POKéMON for a random one at the same level. STR_VAR_2 = what you got.
+void AshenMT_DoWonderTrade(void)
+{
+    struct Pokemon *mon = SelectedMon();
+    struct Pokemon newMon;
+    u32 level = GetMonData(mon, MON_DATA_LEVEL);
+    enum Species species = SPECIES_NONE;
+    u32 tries;
+
+    for (tries = 0; tries < 2000; tries++)
+    {
+        enum Species candidate = 1 + Random() % (NUM_SPECIES - 1);
+        if (IsPickableSpecies(candidate))
+        {
+            species = candidate;
+            break;
+        }
+    }
+    if (species == SPECIES_NONE)
+        species = SPECIES_ZIGZAGOON;
+
+    CreateRandomMon(&newMon, species, level);
+    *mon = newMon;
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
+    StringCopy(gStringVar2, GetSpeciesName(species));
+}
+
+// VAR_0x8006 = TIME_MORNING / TIME_DAY / TIME_EVENING / TIME_NIGHT. Moves the clock forward to the middle
+// of that part of the day (never backward, so day-based events don't rewind).
+void AshenMT_SetTimeOfDay(void)
+{
+    static const u8 sHours[] =
+    {
+        [TIME_MORNING] = (MORNING_HOUR_BEGIN + MORNING_HOUR_END) / 2,
+        [TIME_DAY]     = (DAY_HOUR_BEGIN + DAY_HOUR_END) / 2,
+        [TIME_EVENING] = (EVENING_HOUR_BEGIN + EVENING_HOUR_END) / 2,
+        [TIME_NIGHT]   = 0, // midnight
+    };
+    u32 hour = (gSpecialVar_0x8006 < ARRAY_COUNT(sHours)) ? sHours[gSpecialVar_0x8006] : 12;
+    s32 days;
+
+    RtcCalcLocalTime();
+    days = gLocalTime.days;
+    if (hour <= (u32)gLocalTime.hours)
+        days++;
+    RtcCalcLocalTimeOffset(days, hour, 0, 0);
+    RtcCalcLocalTime();
+    UpdateTimeOfDay(TRUE);
+}

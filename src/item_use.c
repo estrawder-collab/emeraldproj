@@ -1580,4 +1580,27 @@ void ItemUseOutOfBattle_TownMap(u8 taskId)
     }
 }
 
+// Ashen Requiem: MON TOOLS opens EventScript_AshenMonTools (from the bag, or SELECT when registered).
+static void ItemUseOnFieldCB_MonTools(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_AshenMonTools);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_MonTools(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_MonTools;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gTasks[taskId].func = ItemUseOnFieldCB_MonTools;
+    }
+}
+
 #undef tUsingRegisteredKeyItem
