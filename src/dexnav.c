@@ -63,6 +63,13 @@
 #if DEXNAV_ENABLED
 STATIC_ASSERT(DN_FLAG_SEARCHING != 0, DNFlagSearching_Must_Not_Be_Zero);
 STATIC_ASSERT(DN_FLAG_DETECTOR_MODE != 0, DNFlagDetectorMode_Must_Not_Be_Zero);
+
+// Ashen Requiem: the detector (hidden Pokemon rustling in the grass, the hidden row in the DexNav) comes with the
+// DexNav itself, as in Radical Red.
+static bool32 DexNavDetectorOn(void)
+{
+    return FlagGet(DN_FLAG_DETECTOR_MODE) || FlagGet(DN_FLAG_DEXNAV_GET);
+}
 STATIC_ASSERT(DN_VAR_SPECIES != 0, DNVarSpecies_Must_Not_Be_Zero);
 STATIC_ASSERT(DN_VAR_STEP_COUNTER != 0, DNVarStepCounter_Must_Not_Be_Zero);
 #endif
@@ -1990,7 +1997,7 @@ static void DrawSpeciesIcons(void)
         species = sDexNavUiDataPtr->hiddenSpecies[i];
         x = ROW_HIDDEN_ICON_X + 24 * i;
         y = ROW_HIDDEN_ICON_Y;
-        if (FlagGet(DN_FLAG_DETECTOR_MODE))
+        if (DexNavDetectorOn())
             TryDrawIconInSlot(species, x, y);
        else if (species == SPECIES_NONE || species > NUM_SPECIES)
             CreateNoDataIcon(x, y);
@@ -2015,7 +2022,7 @@ static enum Species DexNavGetSpecies(void)
         species = sDexNavUiDataPtr->landSpecies[sDexNavUiDataPtr->cursorCol + COL_LAND_COUNT];
         break;
     case ROW_HIDDEN:
-        if (!FlagGet(DN_FLAG_DETECTOR_MODE))
+        if (!DexNavDetectorOn())
             species = SPECIES_NONE;
         else
             species = sDexNavUiDataPtr->hiddenSpecies[sDexNavUiDataPtr->cursorCol];
@@ -2470,9 +2477,11 @@ bool32 TryFindHiddenPokemon(void)
 {
     u16 *stepPtr = GetVarPointer(DN_VAR_STEP_COUNTER);
 
+    // Ashen Requiem: was `sDexNavSearchDataPtr == NULL`, which made hidden Pokemon never appear (the search data only
+    // exists during a search, and this allocates it below).
     if (DEXNAV_ENABLED == 0
-            || sDexNavSearchDataPtr == NULL
-            || !FlagGet(DN_FLAG_DETECTOR_MODE)
+            || sDexNavSearchDataPtr != NULL
+            || !DexNavDetectorOn()
             || FlagGet(DN_FLAG_SEARCHING)
             || GetFlashLevel() > 0)
     {

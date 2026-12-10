@@ -173,6 +173,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Wild Pokemon are overworld-only: `WE_VANILLA_RANDOM` FALSE (no random grass/cave/surf battles; fishing and Rock Smash
   stay). `TryDespawnOWEsCrossingMapConnection` (wild_encounter_ow.c) only clears OWEs when you cross INTO a town/city
   (upstream ran it every step, wiping Saltgate's spawns); standing in tall grass halves an OWE's view distance (sneaking).
+- DexNav (expansion's port of the CFRU DexNav Radical Red uses; Start menu after Dex Harrow gives it, FLAG_DEXNAV_GET):
+  search levels on (`USE_DEXNAV_SEARCH_LEVELS`, SaveBlock3 1574/1624 bytes), detector on whenever the DexNav is owned
+  (`DexNavDetectorOn`; fixed upstream's inverted sDexNavSearchDataPtr check that kept hidden Pokemon from ever appearing),
+  hidden row = `hidden_mons` (3 per route, 50/40/10) in wild_encounters.json, hidden check every 50 steps, opens on maps
+  with no wild data (empty grid). R in the field searches the registered species; chain bonus as upstream.
 - L in the battle action menu runs from a wild battle (`HandleInputChooseAction`, battle_controller_player.c; off in
   L=A button mode); R throws the last used Ball.
 - Running is always available (B to run; `FLAG_SYS_B_DASH` check bypassed in `field_player_avatar.c`), and

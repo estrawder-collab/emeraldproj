@@ -73,6 +73,14 @@
               9
             ]
           }
+        },
+        {
+          "type": "hidden_mons",
+          "encounter_rates": [
+            50,
+            40,
+            10
+          ]
         }
       ],
       "encounters": [
@@ -36730,6 +36738,26 @@
                 "species": "SPECIES_DHELMISE"
               }
             ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 4,
+                "max_level": 8,
+                "species": "SPECIES_SHELLOS"
+              },
+              {
+                "min_level": 4,
+                "max_level": 8,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 4,
+                "max_level": 8,
+                "species": "SPECIES_ZORUA"
+              }
+            ]
           }
         },
         {
@@ -36882,6 +36910,26 @@
                 "min_level": 25,
                 "max_level": 30,
                 "species": "SPECIES_LANTURN"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 11,
+                "max_level": 15,
+                "species": "SPECIES_TOGEDEMARU"
+              },
+              {
+                "min_level": 11,
+                "max_level": 15,
+                "species": "SPECIES_CUFANT"
+              },
+              {
+                "min_level": 11,
+                "max_level": 15,
+                "species": "SPECIES_ROTOM"
               }
             ]
           }
@@ -37038,6 +37086,26 @@
                 "species": "SPECIES_CRAWDAUNT"
               }
             ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 18,
+                "max_level": 22,
+                "species": "SPECIES_MORELULL"
+              },
+              {
+                "min_level": 18,
+                "max_level": 22,
+                "species": "SPECIES_BRAMBLIN"
+              },
+              {
+                "min_level": 18,
+                "max_level": 22,
+                "species": "SPECIES_SCYTHER"
+              }
+            ]
           }
         },
         {
@@ -37137,6 +37205,26 @@
                 "species": "SPECIES_BOLDORE"
               }
             ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 25,
+                "max_level": 29,
+                "species": "SPECIES_SILICOBRA"
+              },
+              {
+                "min_level": 25,
+                "max_level": 29,
+                "species": "SPECIES_DWEBBLE"
+              },
+              {
+                "min_level": 25,
+                "max_level": 29,
+                "species": "SPECIES_GIBLE"
+              }
+            ]
           }
         },
         {
@@ -37204,6 +37292,26 @@
                 "min_level": 29,
                 "max_level": 30,
                 "species": "SPECIES_TRUBBISH"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 26,
+                "max_level": 30,
+                "species": "SPECIES_SALANDIT"
+              },
+              {
+                "min_level": 26,
+                "max_level": 30,
+                "species": "SPECIES_HOUNDOUR"
+              },
+              {
+                "min_level": 26,
+                "max_level": 30,
+                "species": "SPECIES_TURTONATOR"
               }
             ]
           }
@@ -37275,6 +37383,26 @@
                 "species": "SPECIES_GOTHITA"
               }
             ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 31,
+                "max_level": 35,
+                "species": "SPECIES_ELGYEM"
+              },
+              {
+                "min_level": 31,
+                "max_level": 35,
+                "species": "SPECIES_HATENNA"
+              },
+              {
+                "min_level": 31,
+                "max_level": 35,
+                "species": "SPECIES_ABSOL"
+              }
+            ]
           }
         },
         {
@@ -37342,6 +37470,26 @@
                 "min_level": 40,
                 "max_level": 41,
                 "species": "SPECIES_ELECTABUZZ"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 37,
+                "max_level": 41,
+                "species": "SPECIES_TADBULB"
+              },
+              {
+                "min_level": 37,
+                "max_level": 41,
+                "species": "SPECIES_BLITZLE"
+              },
+              {
+                "min_level": 37,
+                "max_level": 41,
+                "species": "SPECIES_HELIOPTILE"
               }
             ]
           }
@@ -37413,6 +37561,26 @@
                 "species": "SPECIES_MISMAGIUS"
               }
             ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 43,
+                "max_level": 47,
+                "species": "SPECIES_HONEDGE"
+              },
+              {
+                "min_level": 43,
+                "max_level": 47,
+                "species": "SPECIES_MIMIKYU"
+              },
+              {
+                "min_level": 43,
+                "max_level": 47,
+                "species": "SPECIES_DREEPY"
+              }
+            ]
           }
         },
         {
@@ -37480,6 +37648,26 @@
                 "min_level": 46,
                 "max_level": 47,
                 "species": "SPECIES_MISMAGIUS"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 43,
+                "max_level": 47,
+                "species": "SPECIES_HONEDGE"
+              },
+              {
+                "min_level": 43,
+                "max_level": 47,
+                "species": "SPECIES_MIMIKYU"
+              },
+              {
+                "min_level": 43,
+                "max_level": 47,
+                "species": "SPECIES_DREEPY"
               }
             ]
           }
@@ -37551,6 +37739,26 @@
                 "species": "SPECIES_SPIRITOMB"
               }
             ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 44,
+                "max_level": 48,
+                "species": "SPECIES_CUBONE"
+              },
+              {
+                "min_level": 44,
+                "max_level": 48,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 44,
+                "max_level": 48,
+                "species": "SPECIES_GIMMIGHOUL"
+              }
+            ]
           }
         },
         {
@@ -37618,6 +37826,26 @@
                 "min_level": 47,
                 "max_level": 48,
                 "species": "SPECIES_SPIRITOMB"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 44,
+                "max_level": 48,
+                "species": "SPECIES_CUBONE"
+              },
+              {
+                "min_level": 44,
+                "max_level": 48,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 44,
+                "max_level": 48,
+                "species": "SPECIES_GIMMIGHOUL"
               }
             ]
           }
@@ -37774,6 +38002,26 @@
                 "species": "SPECIES_WHISCASH"
               }
             ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 53,
+                "species": "SPECIES_NOIBAT"
+              },
+              {
+                "min_level": 49,
+                "max_level": 53,
+                "species": "SPECIES_HAWLUCHA"
+              },
+              {
+                "min_level": 49,
+                "max_level": 53,
+                "species": "SPECIES_AERODACTYL"
+              }
+            ]
           }
         },
         {
@@ -37926,6 +38174,26 @@
                 "min_level": 58,
                 "max_level": 59,
                 "species": "SPECIES_WHISCASH"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_COMFEY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_HATTREM"
+              },
+              {
+                "min_level": 55,
+                "max_level": 59,
+                "species": "SPECIES_EEVEE"
               }
             ]
           }
