@@ -215,6 +215,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Map tiles load straight into VRAM (`DecompressTilesetDirectToVram`, fieldmap.c). The vanilla path needed a free 16 KB heap
   block and silently skipped the load without one, leaving the previous map's tiles (glitched custom art after a
   connection or door). Save states from an older build can still show stale tiles until the next map load.
+  Crossing a map connection redraws the whole view (`CameraUpdate`, field_camera.c): vanilla only redrew the new edge,
+  so cells drawn with the previous map's metatiles stayed on screen (garbage when the two maps' secondary tilesets differ).
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
