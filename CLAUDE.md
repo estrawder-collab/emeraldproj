@@ -168,6 +168,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   must do the same.
 - Family name: `gSaveBlock2Ptr->playerSurname`; scripts `special BufferPlayerSurname` → `{STR_VAR_1}`.
 - Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.
+- L in the battle action menu runs from a wild battle (`HandleInputChooseAction`, battle_controller_player.c; off in
+  L=A button mode); R throws the last used Ball.
 - Running is always available (B to run; `FLAG_SYS_B_DASH` check bypassed in `field_player_avatar.c`), and
   `B_MOVE_REARRANGEMENT_IN_BATTLE` is GEN_3 so SELECT reorders moves in battle.
 - Starter choice without the Zigzagoon battle: `special ChooseStarterNoBattle`.
