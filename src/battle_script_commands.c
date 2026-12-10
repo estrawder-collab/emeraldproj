@@ -15333,7 +15333,7 @@ static void Cmd_handleballthrow(void)
 
     gBattlerTarget = GetCatchingBattler();
 
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !Demon_CanCatchTrainerMon())
     {
         BtlController_EmitBallThrowAnim(gBattlerAttacker, BUFFER_A, BALL_TRAINER_BLOCK);
         MarkBattlerForControllerExec(gBattlerAttacker);
@@ -15710,6 +15710,8 @@ static void Cmd_displaydexinfo(void)
         {
             struct Pokemon *mon = &gEnemyParty[gBattlerPartyIndexes[GetCatchingBattler()]];
             FreeAllWindowBuffers();
+            if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                gDemonDexPageShown = TRUE;   // Demon QoL: its memory is freed once the trainer battle resumes
             gBattleCommunication[TASK_ID] = DisplayCaughtMonDexPage(species,
                                                                     GetMonData(mon, MON_DATA_IS_SHINY),
                                                                     GetMonData(mon, MON_DATA_PERSONALITY));
@@ -15813,6 +15815,17 @@ void BattleDestroyYesNoCursorAt(u8 cursorPosition)
     CopyBgTilemapBufferToVram(0);
 }
 
+// Demon QoL: after "No" to a nickname, a trainer battle fades out and rebuilds its screen (states 5-6)
+static u32 Demon_NoNicknameState(void)
+{
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    {
+        BeginFastPaletteFade(3);
+        return 5;
+    }
+    return 4;
+}
+
 static void Cmd_trygivecaughtmonnick(void)
 {
     CMD_ARGS(const u8 *successInstr);
@@ -15851,14 +15864,27 @@ static void Cmd_trygivecaughtmonnick(void)
             }
             else
             {
-                gBattleCommunication[MULTIUSE_STATE] = 4;
+                gBattleCommunication[MULTIUSE_STATE] = Demon_NoNicknameState();
             }
         }
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            gBattleCommunication[MULTIUSE_STATE] = 4;
+            gBattleCommunication[MULTIUSE_STATE] = Demon_NoNicknameState();
         }
+        break;
+    // Demon QoL: a trainer battle goes on after the catch, so put the battle screen back
+    case 5:
+        if (!gPaletteFade.active)
+        {
+            FreeAllWindowBuffers();
+            ReshowBattleScreenAfterMenu();
+            gBattleCommunication[MULTIUSE_STATE]++;
+        }
+        break;
+    case 6:
+        if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
+            gBattleCommunication[MULTIUSE_STATE] = 4;
         break;
     case 2:
         if (!gPaletteFade.active)
@@ -15870,7 +15896,8 @@ static void Cmd_trygivecaughtmonnick(void)
                            GetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_SPECIES),
                            GetMonGender(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]]),
                            GetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_PERSONALITY, NULL),
-                           BattleMainCB2);
+                           // Demon QoL: a trainer battle goes on after the catch, so its screen has to be rebuilt
+                           (gBattleTypeFlags & BATTLE_TYPE_TRAINER) ? ReshowBattleScreenAfterMenu : BattleMainCB2);
 
             gBattleCommunication[MULTIUSE_STATE]++;
         }

@@ -357,3 +357,20 @@ u16 PlayerGenderToFrontTrainerPicId_Debug(u8 gender, bool8 getClass)
     }
     return gender;
 }
+
+// Demon QoL: the "caught" Pokedex page leaves its Pokemon picture allocated because a battle normally
+// ends right after. When a trainer battle carries on, free those buffers (their sprites are already gone).
+void Demon_FreeLeftoverPicSprites(void)
+{
+    int i;
+
+    for (i = 0; i < PICS_COUNT; i++)
+    {
+        if (sSpritePics[i].active)
+        {
+            Free(sSpritePics[i].frames);
+            Free(sSpritePics[i].images);
+            sSpritePics[i] = sDummyPicData;
+        }
+    }
+}

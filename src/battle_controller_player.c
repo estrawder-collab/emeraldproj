@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
@@ -2081,7 +2082,8 @@ static void PlayerHandleChooseAction(u32 battler)
 
     gBattlerControllerFuncs[battler] = HandleChooseActionAfterDma3;
     BattleTv_ClearExplosionFaintCause();
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && VarGet(VAR_GAME_SETTING_DIFFICULTY_MODE) != GAME_SETTING_DIFFICULTY_EASY_MODE)
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && VarGet(VAR_GAME_SETTING_DIFFICULTY_MODE) != GAME_SETTING_DIFFICULTY_EASY_MODE
+     && !Demon_CanCatchTrainerMon())
         BattlePutTextOnWindow(gText_BattleMenu2, B_WIN_ACTION_MENU);
     else
         BattlePutTextOnWindow(gText_BattleMenu, B_WIN_ACTION_MENU);

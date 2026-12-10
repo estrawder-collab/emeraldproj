@@ -3636,10 +3636,27 @@ void CopyMon(void *dest, void *src, size_t size)
     memcpy(dest, src, size);
 }
 
+// Demon QoL: changes a Pokemon's OT ID safely. The stored data is encrypted with the OT ID, so writing
+// a new one directly (as SetMonData does) turns another trainer's Pokemon into a Bad Egg.
+static void Demon_SetBoxMonOtId(struct BoxPokemon *boxMon, u32 otId)
+{
+    bool32 isShiny;
+
+    if (boxMon->otId == otId)
+        return;
+    isShiny = GetBoxMonData(boxMon, MON_DATA_IS_SHINY, NULL);
+    DecryptBoxMon(boxMon);
+    boxMon->otId = otId;
+    EncryptBoxMon(boxMon);
+    SetBoxMonData(boxMon, MON_DATA_IS_SHINY, &isShiny);
+}
+
 u8 GiveMonToPlayer(struct Pokemon *mon)
 {
     s32 i;
 
+    Demon_SetBoxMonOtId(&mon->box, gSaveBlock2Ptr->playerTrainerId[0] | (gSaveBlock2Ptr->playerTrainerId[1] << 8)
+                                 | (gSaveBlock2Ptr->playerTrainerId[2] << 16) | (gSaveBlock2Ptr->playerTrainerId[3] << 24));
     SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
     SetMonData(mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);

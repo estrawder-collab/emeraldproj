@@ -8885,3 +8885,14 @@ static void ClearSearchParameterBoxText(void)
 {
     ClearSearchMenuRect(144, 8, 96, 96);
 }
+
+// Demon QoL: the "caught" page allocates its PokedexView and never frees it, because the battle
+// normally ends right after. A trainer battle that carries on frees it here.
+void Demon_FreeCaughtMonDexView(void)
+{
+    if (sPokedexView != NULL)
+    {
+        Free(sPokedexView);
+        sPokedexView = NULL;
+    }
+}

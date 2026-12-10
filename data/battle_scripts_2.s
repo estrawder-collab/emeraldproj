@@ -203,7 +203,14 @@ BattleScript_TryNicknameCaughtMon::
 BattleScript_GiveCaughtMonEnd::
 	givecaughtmon
 BattleScript_SuccessBallThrowEnd::
+	jumpifbattletype BATTLE_TYPE_TRAINER, BattleScript_DemonTrainerCatch
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
+	finishturn
+
+@ Demon QoL: a caught trainer's Pokemon counts as knocked out, and the battle goes on
+BattleScript_DemonTrainerCatch::
+	callnative Demon_BS_TrainerCatch
+	cleareffectsonfaint BS_TARGET
 	finishturn
 
 BattleScript_WallyBallThrow::

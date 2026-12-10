@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -2758,3 +2759,17 @@ static void CB_CriticalCaptureThrownBallMovement(struct Sprite *sprite)
     }
 }
 
+
+// Demon QoL: TRUE while a caught Pokemon's ball is still finishing its capture animation
+// (that animation removes the caught Pokemon's sprite when it ends)
+bool32 Demon_IsBallCaptureAnimActive(void)
+{
+    u32 i;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse
+         && (gSprites[i].callback == SpriteCB_Ball_Capture_Step || gSprites[i].callback == SpriteCB_Ball_FadeOut))
+            return TRUE;
+    }
+    return FALSE;
+}

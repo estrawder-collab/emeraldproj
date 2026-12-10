@@ -155,7 +155,7 @@ DemonQoL_EventScript_MonTools::
 	setvar VAR_0x800A, 0
 	message DemonQoL_Text_ToolsWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptCustomize, DemonQoL_Text_OptFly, DemonQoL_Text_OptField, DemonQoL_Text_OptAddMon, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEditStats, DemonQoL_Text_OptMoves, DemonQoL_Text_OptAbility, DemonQoL_Text_OptCustomize, DemonQoL_Text_OptFly, DemonQoL_Text_OptField, DemonQoL_Text_OptAddMon, DemonQoL_Text_OptAddItem, DemonQoL_Text_OptWonderTrade, DemonQoL_Text_OptCancel
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEditStats
 	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_ToolsMoves
@@ -164,7 +164,8 @@ DemonQoL_EventScript_MonTools::
 	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_ToolsFly
 	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_ToolsField
 	goto_if_eq VAR_RESULT, 6, DemonQoL_EventScript_ToolsAddMon
-	goto_if_eq VAR_RESULT, 7, DemonQoL_EventScript_ToolsWonderTrade
+	goto_if_eq VAR_RESULT, 7, DemonQoL_EventScript_ToolsAddItem
+	goto_if_eq VAR_RESULT, 8, DemonQoL_EventScript_ToolsWonderTrade
 	releaseall
 	end
 
@@ -401,7 +402,7 @@ DemonQoL_EventScript_CustomizeMenu::
 	bufferpartymonnick STR_VAR_1, VAR_0x8004
 	message DemonQoL_Text_CustomizeWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptNature, DemonQoL_Text_OptShiny, DemonQoL_Text_OptBall, DemonQoL_Text_OptNickname, DemonQoL_Text_OptGender, DemonQoL_Text_OptForm, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptDone
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptNature, DemonQoL_Text_OptShiny, DemonQoL_Text_OptBall, DemonQoL_Text_OptNickname, DemonQoL_Text_OptGender, DemonQoL_Text_OptForm, DemonQoL_Text_OptLevel, DemonQoL_Text_OptEvolve, DemonQoL_Text_OptFriendship, DemonQoL_Text_OptClone, DemonQoL_Text_OptDone
 	closemessage
 	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_CustNature
 	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_CustShiny
@@ -409,8 +410,58 @@ DemonQoL_EventScript_CustomizeMenu::
 	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_CustNickname
 	goto_if_eq VAR_RESULT, 4, DemonQoL_EventScript_CustGender
 	goto_if_eq VAR_RESULT, 5, DemonQoL_EventScript_CustForm
-	goto_if_eq VAR_RESULT, 6, DemonQoL_EventScript_FriendshipPick
+	goto_if_eq VAR_RESULT, 6, DemonQoL_EventScript_CustLevel
+	goto_if_eq VAR_RESULT, 7, DemonQoL_EventScript_CustEvolve
+	goto_if_eq VAR_RESULT, 8, DemonQoL_EventScript_FriendshipPick
+	goto_if_eq VAR_RESULT, 9, DemonQoL_EventScript_CustClone
 	goto DemonQoL_EventScript_ToolsEnd
+
+DemonQoL_EventScript_CustLevel::
+	callnative Demon_ScriptBufferAddedMon
+	message DemonQoL_Text_PickLevel
+	waitmessage
+	callnative Demon_ScriptPickLevel
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_CustomizeMenu
+	copyvar VAR_0x8005, VAR_RESULT
+	callnative Demon_ScriptSetLevel
+	callnative Demon_ScriptBufferAddedMon
+	msgbox DemonQoL_Text_LevelSet, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
+
+DemonQoL_EventScript_CustEvolve::
+	callnative Demon_ScriptChooseEvolution
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_CustNoEvo
+	goto_if_eq VAR_RESULT, 3, DemonQoL_EventScript_CustDoEvolve
+	waitstate
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_CustomizeMenu
+DemonQoL_EventScript_CustDoEvolve::
+	fadescreen FADE_TO_BLACK
+	callnative Demon_ScriptStartEvolution
+	waitstate
+	goto DemonQoL_EventScript_CustomizeMenu
+DemonQoL_EventScript_CustNoEvo::
+	msgbox DemonQoL_Text_NoEvo, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
+
+DemonQoL_EventScript_CustClone::
+	callnative Demon_ScriptCloneMon
+	goto_if_eq VAR_RESULT, 2, DemonQoL_EventScript_CustCloneNoRoom
+	playfanfare MUS_OBTAIN_ITEM
+	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_CustClonePC
+	message DemonQoL_Text_CloneParty
+	goto DemonQoL_EventScript_CustCloneDone
+DemonQoL_EventScript_CustClonePC::
+	message DemonQoL_Text_ClonePC
+DemonQoL_EventScript_CustCloneDone::
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	goto DemonQoL_EventScript_CustomizeMenu
+DemonQoL_EventScript_CustCloneNoRoom::
+	msgbox DemonQoL_Text_AddNoRoom, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_CustomizeMenu
 
 DemonQoL_EventScript_CustNature::
 	callnative Demon_ScriptChooseNature
@@ -459,30 +510,29 @@ DemonQoL_EventScript_CustNoForms::
 
 @ ---- Field: wild encounters and time of day ----
 DemonQoL_EventScript_ToolsField::
-	callnative Demon_ScriptBufferEncounterState
+	setvar VAR_0x8006, 0
+DemonQoL_EventScript_FieldList::
 	message DemonQoL_Text_FieldWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptEncounters, DemonQoL_Text_OptTime, DemonQoL_Text_OptCancel
+	callnative Demon_ScriptFieldMenu
+	waitstate
 	closemessage
-	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_FieldEncounters
-	goto_if_eq VAR_RESULT, 1, DemonQoL_EventScript_FieldTime
-	goto DemonQoL_EventScript_ToolsEnd
-
-DemonQoL_EventScript_FieldEncounters::
-	callnative Demon_ScriptToggleEncounters
-	msgbox DemonQoL_Text_EncountersNow, MSGBOX_DEFAULT
-	goto DemonQoL_EventScript_ToolsEnd
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEnd
+	goto_if_eq VAR_0x8006, 1, DemonQoL_EventScript_FieldTime
+	callnative Demon_ScriptFieldToggle
+	goto DemonQoL_EventScript_FieldList
 
 DemonQoL_EventScript_FieldTime::
 	message DemonQoL_Text_TimeWhat
 	waitmessage
 	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, DemonQoL_Text_OptMorning, DemonQoL_Text_OptDay, DemonQoL_Text_OptEvening, DemonQoL_Text_OptNight, DemonQoL_Text_OptCancel
 	closemessage
-	goto_if_ge VAR_RESULT, 4, DemonQoL_EventScript_ToolsEnd
+	goto_if_ge VAR_RESULT, 4, DemonQoL_EventScript_FieldTimeBack
 	copyvar VAR_0x8005, VAR_RESULT
 	callnative Demon_ScriptSetTimeOfDay
 	msgbox DemonQoL_Text_TimeSet, MSGBOX_DEFAULT
-	goto DemonQoL_EventScript_ToolsEnd
+	setvar VAR_0x8006, 1
+	goto DemonQoL_EventScript_FieldList
 
 @ ---- Add Mon: letter -> species -> level, then customize it ----
 DemonQoL_EventScript_ToolsAddMon::
@@ -558,6 +608,69 @@ DemonQoL_EventScript_AddNoRoom::
 	msgbox DemonQoL_Text_AddNoRoom, MSGBOX_DEFAULT
 	goto DemonQoL_EventScript_ToolsEnd
 
+DemonQoL_EventScript_FieldTimeBack::
+	setvar VAR_0x8006, 1
+	goto DemonQoL_EventScript_FieldList
+
+@ ---- Add Item: letter -> item -> how many ----
+DemonQoL_EventScript_ToolsAddItem::
+	message DemonQoL_Text_AddItemLetter
+	waitmessage
+	setvar VAR_0x8007, 2
+	callnative Demon_ScriptChooseLetter
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsEnd
+	message DemonQoL_Text_AddItemWhich
+	waitmessage
+	callnative Demon_ScriptChooseItem
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_AddItemNone
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsAddItem
+	message DemonQoL_Text_AddItemHowMany
+	waitmessage
+	callnative Demon_ScriptPickQuantity
+	waitstate
+	closemessage
+	goto_if_eq VAR_RESULT, 0, DemonQoL_EventScript_ToolsAddItem
+	copyvar VAR_0x8005, VAR_RESULT
+	callnative Demon_ScriptAddItem
+	goto_if_eq VAR_RESULT, FALSE, DemonQoL_EventScript_AddItemFull
+	playfanfare MUS_OBTAIN_ITEM
+	message DemonQoL_Text_AddItemDone
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	goto DemonQoL_EventScript_ToolsAddItem
+DemonQoL_EventScript_AddItemNone::
+	closemessage
+	goto DemonQoL_EventScript_ToolsAddItem
+DemonQoL_EventScript_AddItemFull::
+	msgbox DemonQoL_Text_AddItemFull, MSGBOX_DEFAULT
+	goto DemonQoL_EventScript_ToolsAddItem
+
+@ ---- Rematch (Field toggle): a beaten trainer offers another battle ----
+DemonQoL_EventScript_AskRematchSingle::
+	goto_if_unset FLAG_UNUSED_0x40, DemonQoL_EventScript_NoRematch
+	specialvar VAR_RESULT, GetTrainerBattleMode
+	goto_if_ne VAR_RESULT, TRAINER_BATTLE_SINGLE, DemonQoL_EventScript_NoRematch
+	goto DemonQoL_EventScript_AskRematch
+DemonQoL_EventScript_AskRematchDouble::
+	goto_if_unset FLAG_UNUSED_0x40, DemonQoL_EventScript_NoRematch
+	specialvar VAR_RESULT, GetTrainerBattleMode
+	goto_if_ne VAR_RESULT, TRAINER_BATTLE_DOUBLE, DemonQoL_EventScript_NoRematch
+	special HasEnoughMonsForDoubleBattle
+	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, DemonQoL_EventScript_NoRematch
+DemonQoL_EventScript_AskRematch::
+	msgbox DemonQoL_Text_RematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DemonQoL_EventScript_NoRematch
+	closemessage
+	special PlayTrainerEncounterMusic
+	goto EventScript_DoTrainerBattle
+DemonQoL_EventScript_NoRematch::
+	gotopostbattlescript
+
 DemonQoL_EventScript_ToolsEnd::
 	goto_if_eq VAR_0x800A, 1, DemonQoL_EventScript_AddMonMenu
 	releaseall
@@ -605,6 +718,32 @@ DemonQoL_Text_AnyMoveForget:
 	.string "{STR_VAR_1} already knows four moves.\nPick one to forget for {STR_VAR_2}.$"
 DemonQoL_Text_AnyMoveReplaced:
 	.string "{STR_VAR_1} forgot {STR_VAR_3}\nand learned {STR_VAR_2}!$"
+DemonQoL_Text_OptAddItem:
+	.string "Add Item$"
+DemonQoL_Text_OptEvolve:
+	.string "Evolve$"
+DemonQoL_Text_OptClone:
+	.string "Clone$"
+DemonQoL_Text_AddItemLetter:
+	.string "Add which item?\nPick its first letter.$"
+DemonQoL_Text_AddItemWhich:
+	.string "Add which item?$"
+DemonQoL_Text_AddItemHowMany:
+	.string "How many?\n{UP_ARROW}{DOWN_ARROW}: 1   {LEFT_ARROW}{RIGHT_ARROW}: 10   A: OK$"
+DemonQoL_Text_AddItemDone:
+	.string "Put {STR_VAR_2} {STR_VAR_1}\nin the Bag.$"
+DemonQoL_Text_AddItemFull:
+	.string "There's no room in the Bag\nfor that.$"
+DemonQoL_Text_LevelSet:
+	.string "{STR_VAR_1} is now Lv. {STR_VAR_2}.$"
+DemonQoL_Text_NoEvo:
+	.string "{STR_VAR_1} can't evolve\nany further.$"
+DemonQoL_Text_CloneParty:
+	.string "A copy of {STR_VAR_1}\njoined your party!$"
+DemonQoL_Text_ClonePC:
+	.string "A copy of {STR_VAR_1}\nwas sent to the PC!$"
+DemonQoL_Text_RematchAsk:
+	.string "Battle this trainer again?$"
 DemonQoL_Text_OptAddMon:
 	.string "Add Mon$"
 DemonQoL_Text_OptLevel:
@@ -658,7 +797,7 @@ DemonQoL_Text_FormSet:
 DemonQoL_Text_NoForms:
 	.string "{STR_VAR_1} has no other forms.$"
 DemonQoL_Text_FieldWhat:
-	.string "Wild encounters: {STR_VAR_1}\nWhat would you like to change?$"
+	.string "Field options$"
 DemonQoL_Text_OptEncounters:
 	.string "Encounters$"
 DemonQoL_Text_OptTime:

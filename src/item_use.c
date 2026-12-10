@@ -1,5 +1,6 @@
 #include "global.h"
 #include "demon_qol.h"
+#include "constants/game_settings.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -1256,6 +1257,15 @@ bool32 CannotUseItemsInBattle(u16 itemId, struct Pokemon *mon)
         return TRUE;
     }
 
+    // Demon QoL: Imperium blocks items in trainer battles; "Catch trainers" only lets Poke Balls through
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     && VarGet(VAR_GAME_SETTING_DIFFICULTY_MODE) != GAME_SETTING_DIFFICULTY_EASY_MODE
+     && battleUsage != EFFECT_ITEM_THROW_BALL)
+    {
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Only Poké Balls can be used in\na Trainer battle.{PAUSE_UNTIL_PRESS}"));
+        return TRUE;
+    }
+
     // battleUsage checks
     switch (battleUsage)
     {
@@ -1363,7 +1373,7 @@ void ItemUseInBattle_BagMenu(u8 taskId)
     else
     {
         PlaySE(SE_SELECT);
-        if (!ItemId_GetImportance(gSpecialVar_ItemId) && !(B_TRY_CATCH_TRAINER_BALL >= GEN_4 && (ItemId_GetBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL) && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)))
+        if (!ItemId_GetImportance(gSpecialVar_ItemId) && !(B_TRY_CATCH_TRAINER_BALL >= GEN_4 && (ItemId_GetBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL) && (gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !Demon_CanCatchTrainerMon()))
             RemoveUsedItem();
         ScheduleBgCopyTilemapToVram(2);
         if (!InBattlePyramid())

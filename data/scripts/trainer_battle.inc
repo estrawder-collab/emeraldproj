@@ -21,7 +21,7 @@ EventScript_TryDoNormalTrainerBattle::
 	goto EventScript_ShowTrainerIntroMsg
 
 EventScript_NoNormalTrainerBattle::
-	gotopostbattlescript
+	goto DemonQoL_EventScript_AskRematchSingle
 
 EventScript_TryDoDoubleTrainerBattle::
 	lock
@@ -43,7 +43,7 @@ EventScript_NotEnoughMonsForDoubleBattle::
 	end
 
 EventScript_NoDoubleTrainerBattle::
-	gotopostbattlescript
+	goto DemonQoL_EventScript_AskRematchDouble
 
 EventScript_DoNoIntroTrainerBattle::
 	setflag FLAG_SAFE_FOLLOWER_MOVEMENT

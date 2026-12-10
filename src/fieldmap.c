@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "fieldmap.h"
@@ -944,4 +945,10 @@ void LoadMapTilesetPalettes(struct MapLayout const *mapLayout)
         LoadPrimaryTilesetPalette(mapLayout);
         LoadSecondaryTilesetPalette(mapLayout);
     }
+}
+
+// Demon QoL: walking through walls is only allowed onto real map tiles (this map or a connected one)
+bool32 Demon_NoClipAllows(s16 x, s16 y)
+{
+    return AreCoordsWithinMapGridBounds(x, y) && gBackupMapLayout.map[x + gBackupMapLayout.width * y] != MAPGRID_UNDEFINED;
 }

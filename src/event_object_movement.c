@@ -1,4 +1,5 @@
 #include "global.h"
+#include "demon_qol.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -6121,6 +6122,9 @@ u8 GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 y, u32 dir)
     if (FlagGet(OW_FLAG_NO_COLLISION))
         return COLLISION_NONE;
     #endif
+    // Demon QoL: the player walks through walls (but never off the edge of the map)
+    if (objectEvent->isPlayer && FlagGet(FLAG_DEMON_NOCLIP) && Demon_NoClipAllows(x, y))
+        return COLLISION_NONE;
 
     objectEvent->directionOverwrite = DIR_NONE;
 

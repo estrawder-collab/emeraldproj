@@ -47,6 +47,13 @@
 #include "rtc.h"
 #include "pokeball.h"
 #include "battle_message.h"
+#include "battle_interface.h"
+#include "battle_script_commands.h"
+#include "battle_scripts.h"
+#include "evolution_scene.h"
+#include "script_pokemon_util.h"
+#include "constants/items.h"
+#include "constants/vars.h"
 
 
 extern void Task_OpenStatEditorFromLMenu(u8 taskId);
@@ -130,6 +137,7 @@ static bool32 Demon_PlayerOwnsFamily(u16 species)
 // Called when any battle is about to start
 void Demon_NuzlockeBattleStart(void)
 {
+    gDemonDexPageShown = FALSE;
     bool32 block = FALSE;
 
     if (Demon_NuzlockeOn() && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
@@ -152,7 +160,15 @@ void Demon_NuzlockeBattleStart(void)
 }
 
 // Called when any battle ends (before returning to the overworld)
+static void Demon_AutoHealAfterBattle(void);
+static void Demon_NuzlockeBattleEndInner(void);
 void Demon_NuzlockeBattleEnd(void)
+{
+    Demon_NuzlockeBattleEndInner();
+    Demon_AutoHealAfterBattle();
+}
+
+static void Demon_NuzlockeBattleEndInner(void)
 {
     u32 i;
 
@@ -421,17 +437,16 @@ bool32 Demon_ToggleDemonCode(void)
 
 // ---------------------------------------------------------------- item description when finding an item
 // VAR_0x8006 = item id. Description lines after the first scroll so they fit the message box.
-void Demon_ScriptBufferItemDesc(void)
+// Re-wraps text written for the narrow Bag window to `width` characters per line.
+// boxStyle: line 2 onward scrolls like a message box; otherwise plain newlines.
+static bool32 Demon_WrapText(u8 *dst, const u8 *desc, u32 width, bool32 boxStyle)
 {
-    // re-wrap the bag description (short lines) to message-box width
-    const u8 *desc = ItemId_GetDescription(gSpecialVar_0x8006);
     u8 flat[200];
-    u8 *dst = gStringVar4;
     u32 n = 0, i, lineStart, lastSpace, lines = 0;
 
-    gSpecialVar_Result = FALSE;
+    *dst = EOS;
     if (desc == NULL || *desc == EOS)
-        return;
+        return FALSE;
     while (*desc != EOS && n < sizeof(flat) - 1)
     {
         u8 c = *desc++;
@@ -444,7 +459,7 @@ void Demon_ScriptBufferItemDesc(void)
     lineStart = 0;
     while (lineStart < n)
     {
-        u32 end = lineStart + 34;
+        u32 end = lineStart + width;
         if (end >= n)
         {
             end = n;
@@ -458,7 +473,7 @@ void Demon_ScriptBufferItemDesc(void)
                 end = lastSpace;
         }
         if (lines > 0)
-            *dst++ = (lines == 1) ? CHAR_NEWLINE : CHAR_PROMPT_SCROLL;
+            *dst++ = (lines == 1 || !boxStyle) ? CHAR_NEWLINE : CHAR_PROMPT_SCROLL;
         for (i = lineStart; i < end; i++)
             *dst++ = flat[i];
         lines++;
@@ -467,7 +482,12 @@ void Demon_ScriptBufferItemDesc(void)
             lineStart++;
     }
     *dst = EOS;
-    gSpecialVar_Result = TRUE;
+    return TRUE;
+}
+
+void Demon_ScriptBufferItemDesc(void)
+{
+    gSpecialVar_Result = Demon_WrapText(gStringVar4, ItemId_GetDescription(gSpecialVar_0x8006), 34, TRUE);
 }
 
 // ---------------------------------------------------------------- Team Preview
@@ -671,7 +691,10 @@ EWRAM_DATA static u8 sListRow = 0;
 EWRAM_DATA static u8 sSuggestedNature = 0;
 static u32 Demon_SuggestNature(struct Pokemon *mon);
 EWRAM_DATA static u8 sSuggestReason = 0;
-enum { DEMON_LIST_SPECIES_ABILITY, DEMON_LIST_ANY_ABILITY, DEMON_LIST_NATURE, DEMON_LIST_BALL, DEMON_LIST_FORM, DEMON_LIST_LETTER, DEMON_LIST_SPECIES, DEMON_LIST_MOVE_LETTER, DEMON_LIST_MOVE };
+enum { DEMON_LIST_SPECIES_ABILITY, DEMON_LIST_ANY_ABILITY, DEMON_LIST_NATURE, DEMON_LIST_BALL, DEMON_LIST_FORM, DEMON_LIST_LETTER, DEMON_LIST_SPECIES, DEMON_LIST_MOVE_LETTER, DEMON_LIST_MOVE, DEMON_LIST_ITEM_LETTER, DEMON_LIST_ITEM, DEMON_LIST_FIELD };
+static bool32 Demon_IsAddableItem(u16 item);
+static void Demon_FieldCursor(s32 id);
+EWRAM_DATA static u8 sListWidth = 0;
 static bool32 Demon_IsTeachableAnyMove(u16 move);
 
 // Like StringCompare, but a shorter name sorts before a longer one ("Acid" before "Acid Spray")
@@ -791,12 +814,18 @@ static void Demon_OpenAbilityList(u32 count, u32 maxShowed)
     struct WindowTemplate template;
     u8 taskId, windowId;
 
-    template = CreateWindowTemplate(0, 1, 1, 13, maxShowed * 2, 15, 0x64);
+    u32 width = sListWidth ? sListWidth : 13;
+    u32 descBase = 0x64 + width * maxShowed * 2;   // keep the two windows' tiles apart
+
+    if (descBase < 0x100)
+        descBase = 0x100;
+    sListWidth = 0;
+    template = CreateWindowTemplate(0, 1, 1, width, maxShowed * 2, 15, 0x64);
     windowId = AddWindow(&template);
     DrawStdWindowFrame(windowId, FALSE);
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
 
-    template = CreateWindowTemplate(0, 1, 13, 28, 6, 15, 0x100);
+    template = CreateWindowTemplate(0, 1, 13, 28, 6, 15, descBase);
     sAbilityDescWindow = AddWindow(&template);
     DrawStdWindowFrame(sAbilityDescWindow, FALSE);
     FillWindowPixelBuffer(sAbilityDescWindow, PIXEL_FILL(1));
@@ -934,7 +963,8 @@ static void Demon_PickerCursor(s32 id)
     else if (sListMode == DEMON_LIST_BALL)
     {
         AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, ItemId_GetName(id), 0, 1, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, ItemId_GetDescription(id), 0, 17, TEXT_SKIP_DRAW, NULL);
+        Demon_WrapText(gStringVar4, ItemId_GetDescription(id), 44, FALSE);
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 17, TEXT_SKIP_DRAW, NULL);
     }
     else if (sListMode == DEMON_LIST_LETTER)
     {
@@ -955,6 +985,26 @@ static void Demon_PickerCursor(s32 id)
         ConvertIntToDecimalStringN(gStringVar4, n, STR_CONV_MODE_LEFT_ALIGN, 4);
         StringAppend(gStringVar4, COMPOUND_STRING(" moves start with this letter."));
         AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
+    }
+    else if (sListMode == DEMON_LIST_ITEM_LETTER)
+    {
+        u32 i, n = 0;
+        for (i = 1; i < ITEMS_COUNT; i++)
+            if (Demon_IsAddableItem(i) && ItemId_GetName(i)[0] == CHAR_A + id)
+                n++;
+        ConvertIntToDecimalStringN(gStringVar4, n, STR_CONV_MODE_LEFT_ALIGN, 4);
+        StringAppend(gStringVar4, COMPOUND_STRING(" items start with this letter."));
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 1, TEXT_SKIP_DRAW, NULL);
+    }
+    else if (sListMode == DEMON_LIST_ITEM)
+    {
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, ItemId_GetName(id), 0, 1, TEXT_SKIP_DRAW, NULL);
+        Demon_WrapText(gStringVar4, ItemId_GetDescription(id), 44, FALSE);
+        AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, gStringVar4, 0, 17, TEXT_SKIP_DRAW, NULL);
+    }
+    else if (sListMode == DEMON_LIST_FIELD)
+    {
+        Demon_FieldCursor(id);
     }
     else if (sListMode == DEMON_LIST_MOVE)
     {
@@ -1023,7 +1073,8 @@ static bool32 Demon_PickerApply(s32 id)
         SetMonData(mon, MON_DATA_POKEBALL, &ball);
         StringCopy(gStringVar2, ItemId_GetName(id));
     }
-    else if (sListMode == DEMON_LIST_LETTER || sListMode == DEMON_LIST_SPECIES || sListMode == DEMON_LIST_MOVE_LETTER)
+    else if (sListMode == DEMON_LIST_LETTER || sListMode == DEMON_LIST_SPECIES || sListMode == DEMON_LIST_MOVE_LETTER
+          || sListMode == DEMON_LIST_ITEM_LETTER || sListMode == DEMON_LIST_ITEM || sListMode == DEMON_LIST_FIELD)
     {
         gSpecialVar_0x8006 = id;
     }
@@ -1252,7 +1303,7 @@ void Demon_ScriptChooseLetter(void)
         sAbilityItems[i].name = &sFormLabels[i * 2];
         sAbilityItems[i].id = i;
     }
-    sListMode = gSpecialVar_0x8007 ? DEMON_LIST_MOVE_LETTER : DEMON_LIST_LETTER;
+    sListMode = gSpecialVar_0x8007 == 2 ? DEMON_LIST_ITEM_LETTER : gSpecialVar_0x8007 ? DEMON_LIST_MOVE_LETTER : DEMON_LIST_LETTER;
     gSpecialVar_0x8007 = 0;
     Demon_OpenAbilityList(26, 5);
 }
@@ -1381,9 +1432,11 @@ void Demon_ScriptChooseAddSpecies(void)
 // Level picker: VAR_0x8005 = starting level; VAR_RESULT = chosen level, 0 = cancel (use waitstate)
 #define tLevel  data[0]
 #define tWin    data[1]
+#define tMax    data[2]
+#define tIsQty  data[3]
 static void Demon_DrawLevel(u8 taskId)
 {
-    u8 *buf = StringCopy(gStringVar4, COMPOUND_STRING("Lv. "));
+    u8 *buf = StringCopy(gStringVar4, gTasks[taskId].tIsQty ? COMPOUND_STRING("x ") : COMPOUND_STRING("Lv. "));
     ConvertIntToDecimalStringN(buf, gTasks[taskId].tLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
     FillWindowPixelBuffer(gTasks[taskId].tWin, PIXEL_FILL(1));
     AddTextPrinterParameterized(gTasks[taskId].tWin, FONT_NORMAL, gStringVar4, 4, 1, TEXT_SKIP_DRAW, NULL);
@@ -1413,8 +1466,8 @@ static void Task_DemonLevelPicker(u8 taskId)
     }
     if (lv < 1)
         lv = 1;
-    if (lv > MAX_LEVEL)
-        lv = MAX_LEVEL;
+    if (lv > gTasks[taskId].tMax)
+        lv = gTasks[taskId].tMax;
     if (lv != gTasks[taskId].tLevel)
     {
         PlaySE(SE_SELECT);
@@ -1429,6 +1482,24 @@ void Demon_ScriptPickLevel(void)
     u8 taskId = CreateTask(Task_DemonLevelPicker, 80);
     gTasks[taskId].tWin = AddWindow(&template);
     gTasks[taskId].tLevel = (gSpecialVar_0x8005 >= 1 && gSpecialVar_0x8005 <= MAX_LEVEL) ? gSpecialVar_0x8005 : 50;
+    gTasks[taskId].tMax = MAX_LEVEL;
+    gTasks[taskId].tIsQty = FALSE;
+    DrawStdWindowFrame(gTasks[taskId].tWin, FALSE);
+    PutWindowTilemap(gTasks[taskId].tWin);
+    Demon_DrawLevel(taskId);
+    CopyWindowToVram(gTasks[taskId].tWin, COPYWIN_FULL);
+}
+
+// How many of item VAR_0x8006 to add: VAR_RESULT = quantity, 0 = cancel (use waitstate)
+void Demon_ScriptPickQuantity(void)
+{
+    struct WindowTemplate template = CreateWindowTemplate(0, 22, 1, 7, 2, 15, 0x64);
+    u8 taskId = CreateTask(Task_DemonLevelPicker, 80);
+    u8 pocket = ItemId_GetPocket(gSpecialVar_0x8006);
+    gTasks[taskId].tWin = AddWindow(&template);
+    gTasks[taskId].tLevel = 1;
+    gTasks[taskId].tMax = (pocket == POCKET_KEY_ITEMS || pocket == POCKET_TM_HM) ? 1 : 99;
+    gTasks[taskId].tIsQty = TRUE;
     DrawStdWindowFrame(gTasks[taskId].tWin, FALSE);
     PutWindowTilemap(gTasks[taskId].tWin);
     Demon_DrawLevel(taskId);
@@ -1436,6 +1507,8 @@ void Demon_ScriptPickLevel(void)
 }
 #undef tLevel
 #undef tWin
+#undef tMax
+#undef tIsQty
 
 // Creates species VAR_0x8006 at level VAR_0x8005 (perfect IVs) and gives it to the player.
 // VAR_RESULT: 0 party (VAR_0x8004 = its slot), 1 sent to PC, 2 no room
@@ -1486,6 +1559,271 @@ void Demon_ScriptSetLevel(void)
 void Demon_ScriptCountRelearnable(void)
 {
     gSpecialVar_0x8005 = GetNumberOfRelearnableMoves(&gPlayerParty[gSpecialVar_0x8004]);
+}
+
+// ---------------------------------------------------------------- Add Item
+static bool32 Demon_IsAddableItem(u16 item)
+{
+    const u8 *name;
+    if (item == ITEM_NONE || item >= ITEMS_COUNT)
+        return FALSE;
+    name = ItemId_GetName(item);
+    return name[0] >= CHAR_A && name[0] <= CHAR_Z;
+}
+
+// Items starting with letter VAR_0x8006, alphabetical. VAR_RESULT 1 = list opened (then VAR_0x8006 = item), 0 = none
+void Demon_ScriptChooseItem(void)
+{
+    u32 i, j, n = 0, total = 0;
+    u8 letter = CHAR_A + gSpecialVar_0x8006;
+
+    gSpecialVar_Result = 0;
+    for (i = 1; i < ITEMS_COUNT; i++)
+        if (Demon_IsAddableItem(i) && ItemId_GetName(i)[0] == letter)
+            total++;
+    if (total == 0)
+        return;
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * total);
+    if (sAbilityItems == NULL)
+        return;
+    for (i = 1; i < ITEMS_COUNT; i++)
+    {
+        const u8 *name = ItemId_GetName(i);
+        if (!Demon_IsAddableItem(i) || name[0] != letter)
+            continue;
+        for (j = n; j > 0 && Demon_NameCompare(sAbilityItems[j - 1].name, name) > 0; j--)
+            sAbilityItems[j] = sAbilityItems[j - 1];
+        sAbilityItems[j].name = name;
+        sAbilityItems[j].id = i;
+        n++;
+    }
+    sListMode = DEMON_LIST_ITEM;
+    gSpecialVar_Result = 1;
+    Demon_OpenAbilityList(n, 5);
+}
+
+// Adds VAR_0x8005 of item VAR_0x8006 to the Bag. VAR_RESULT: TRUE if it fit
+void Demon_ScriptAddItem(void)
+{
+    StringCopy(gStringVar1, ItemId_GetName(gSpecialVar_0x8006));
+    ConvertIntToDecimalStringN(gStringVar2, gSpecialVar_0x8005, STR_CONV_MODE_LEFT_ALIGN, 3);
+    gSpecialVar_Result = AddBagItem(gSpecialVar_0x8006, gSpecialVar_0x8005);
+}
+
+// ---------------------------------------------------------------- Customize: evolve / clone
+// VAR_RESULT: 2 = can't evolve, 3 = one evolution (VAR_0x8006 = it), 1 = list opened (waitstate; then 1/0 + VAR_0x8006)
+void Demon_ScriptChooseEvolution(void)
+{
+    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    const struct Evolution *evos = GetSpeciesEvolutions(GetMonData(mon, MON_DATA_SPECIES));
+    u16 targets[16];
+    u32 i, j, n = 0;
+
+    GetMonNickname(mon, gStringVar1);
+    gSpecialVar_Result = 2;
+    if (evos == NULL)
+        return;
+    for (i = 0; evos[i].method != EVOLUTIONS_END && n < ARRAY_COUNT(targets); i++)
+    {
+        u16 t = evos[i].targetSpecies;
+        if (t == SPECIES_NONE || t >= NUM_SPECIES || gSpeciesInfo[t].speciesName[0] == EOS)
+            continue;
+        for (j = 0; j < n && targets[j] != t; j++);
+        if (j == n)
+            targets[n++] = t;
+    }
+    if (n == 0)
+        return;
+    if (n == 1)
+    {
+        gSpecialVar_0x8006 = targets[0];
+        gSpecialVar_Result = 3;
+        return;
+    }
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * n);
+    if (sAbilityItems == NULL)
+        return;
+    for (i = 0; i < n; i++)
+    {
+        sAbilityItems[i].name = gSpeciesInfo[targets[i]].speciesName;
+        sAbilityItems[i].id = targets[i];
+    }
+    sListMode = DEMON_LIST_SPECIES;
+    gSpecialVar_Result = 1;
+    Demon_OpenAbilityList(n, n < 5 ? n : 5);
+}
+
+// Plays the real evolution scene for party mon VAR_0x8004 -> species VAR_0x8006 (fade out first, waitstate after)
+void Demon_ScriptStartEvolution(void)
+{
+    gCB2_AfterEvolution = CB2_ReturnToFieldContinueScriptPlayMapMusic;
+    BeginEvolutionScene(&gPlayerParty[gSpecialVar_0x8004], gSpecialVar_0x8006, FALSE, gSpecialVar_0x8004);
+}
+
+// Copies party mon VAR_0x8004. VAR_RESULT: 0 party, 1 PC, 2 no room
+void Demon_ScriptCloneMon(void)
+{
+    struct Pokemon *copy = Alloc(sizeof(struct Pokemon));
+    GetMonNickname(&gPlayerParty[gSpecialVar_0x8004], gStringVar1);
+    gSpecialVar_Result = 2;
+    if (copy == NULL)
+        return;
+    *copy = gPlayerParty[gSpecialVar_0x8004];
+    gSpecialVar_Result = GiveMonToPlayer(copy);
+    Free(copy);
+}
+
+// ---------------------------------------------------------------- Field menu (toggles with descriptions)
+enum { FIELD_ENCOUNTERS, FIELD_TIME, FIELD_REMATCH, FIELD_AUTOHEAL, FIELD_NOCLIP, FIELD_SNAG, FIELD_COUNT };
+#define FIELD_LABEL_LEN 28
+
+static bool32 Demon_FieldState(u32 id)
+{
+    switch (id)
+    {
+    case FIELD_ENCOUNTERS: return !FlagGet(FLAG_STOP_ENCOUNTERS);
+    case FIELD_REMATCH:    return FlagGet(FLAG_DEMON_REMATCH);
+    case FIELD_AUTOHEAL:   return FlagGet(FLAG_DEMON_AUTOHEAL);
+    case FIELD_NOCLIP:     return FlagGet(FLAG_DEMON_NOCLIP);
+    case FIELD_SNAG:       return FlagGet(FLAG_DEMON_SNAG);
+    }
+    return FALSE;
+}
+
+static void Demon_FieldCursor(s32 id)
+{
+    const u8 *const titles[FIELD_COUNT] = {
+        [FIELD_ENCOUNTERS] = COMPOUND_STRING("Wild encounters"),
+        [FIELD_TIME]       = COMPOUND_STRING("Time of day"),
+        [FIELD_REMATCH]    = COMPOUND_STRING("Trainer rematches"),
+        [FIELD_AUTOHEAL]   = COMPOUND_STRING("Auto-heal"),
+        [FIELD_NOCLIP]     = COMPOUND_STRING("Walk through walls"),
+        [FIELD_SNAG]       = COMPOUND_STRING("Catch trainers' Pokémon"),
+    };
+    const u8 *const descs[FIELD_COUNT] = {
+        [FIELD_ENCOUNTERS] = COMPOUND_STRING("Wild Pokémon appear in grass, caves\nand water."),
+        [FIELD_TIME]       = COMPOUND_STRING("Set the clock to morning, day,\nevening or night."),
+        [FIELD_REMATCH]    = COMPOUND_STRING("Talk to a trainer you already beat to\nbattle again. Not for Gym Leaders."),
+        [FIELD_AUTOHEAL]   = COMPOUND_STRING("Your party is fully healed after every\nbattle you don't lose."),
+        [FIELD_NOCLIP]     = COMPOUND_STRING("Walk through walls, trees, water and\npeople. Turn it off when you're done."),
+        [FIELD_SNAG]       = COMPOUND_STRING("Poké Balls work on a trainer's Pokémon.\nA caught one counts as knocked out."),
+    };
+    if (id < 0 || id >= FIELD_COUNT)
+        return;
+    AddTextPrinterParameterized(sAbilityDescWindow, FONT_NORMAL, titles[id], 0, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(sAbilityDescWindow, FONT_NARROW, descs[id], 0, 17, TEXT_SKIP_DRAW, NULL);
+}
+
+// Opens the Field list with the cursor on VAR_0x8006 (waitstate). VAR_RESULT 1 = picked (VAR_0x8006), 0 = closed
+void Demon_ScriptFieldMenu(void)
+{
+    const u8 *const names[FIELD_COUNT] = {
+        [FIELD_ENCOUNTERS] = COMPOUND_STRING("Encounters: "),
+        [FIELD_TIME]       = COMPOUND_STRING("Time of day"),
+        [FIELD_REMATCH]    = COMPOUND_STRING("Rematches: "),
+        [FIELD_AUTOHEAL]   = COMPOUND_STRING("Auto-heal: "),
+        [FIELD_NOCLIP]     = COMPOUND_STRING("Wall walk: "),
+        [FIELD_SNAG]       = COMPOUND_STRING("Catch trainers: "),
+    };
+    u32 i;
+
+    sAbilityItems = Alloc(sizeof(struct ListMenuItem) * FIELD_COUNT);
+    sFormLabels = Alloc(FIELD_COUNT * FIELD_LABEL_LEN);
+    if (sAbilityItems == NULL || sFormLabels == NULL)
+    {
+        TRY_FREE_AND_SET_NULL(sAbilityItems);
+        TRY_FREE_AND_SET_NULL(sFormLabels);
+        gSpecialVar_Result = 0;
+        ScriptContext_Enable();
+        return;
+    }
+    for (i = 0; i < FIELD_COUNT; i++)
+    {
+        u8 *label = StringCopy(&sFormLabels[i * FIELD_LABEL_LEN], names[i]);
+        if (i != FIELD_TIME)
+            StringCopy(label, Demon_FieldState(i) ? COMPOUND_STRING("ON") : COMPOUND_STRING("OFF"));
+        sAbilityItems[i].name = &sFormLabels[i * FIELD_LABEL_LEN];
+        sAbilityItems[i].id = i;
+    }
+    if (gSpecialVar_0x8006 < FIELD_COUNT)
+    {
+        // same shape the list itself scrolls into: cursor near the middle unless at either end
+        sListScroll = gSpecialVar_0x8006 > 2 ? gSpecialVar_0x8006 - 2 : 0;
+        if (sListScroll > FIELD_COUNT - 5)
+            sListScroll = FIELD_COUNT - 5;
+        sListRow = gSpecialVar_0x8006 - sListScroll;
+    }
+    sListMode = DEMON_LIST_FIELD;
+    sListWidth = 16;
+    Demon_OpenAbilityList(FIELD_COUNT, 5);
+}
+
+// Flips the toggle VAR_0x8006 picked in the Field list
+void Demon_ScriptFieldToggle(void)
+{
+    switch (gSpecialVar_0x8006)
+    {
+    case FIELD_ENCOUNTERS: FlagToggle(FLAG_STOP_ENCOUNTERS); break;
+    case FIELD_REMATCH:    FlagToggle(FLAG_DEMON_REMATCH);   break;
+    case FIELD_AUTOHEAL:   FlagToggle(FLAG_DEMON_AUTOHEAL);  break;
+    case FIELD_NOCLIP:     FlagToggle(FLAG_DEMON_NOCLIP);    break;
+    case FIELD_SNAG:       FlagToggle(FLAG_DEMON_SNAG);      break;
+    }
+}
+
+// ---------------------------------------------------------------- Catch trainers' Pokemon
+EWRAM_DATA bool8 gDemonDexPageShown = FALSE;
+bool32 Demon_CanCatchTrainerMon(void)
+{
+    return FlagGet(FLAG_DEMON_SNAG)
+        && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER
+                               | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE
+                               | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_MULTI));
+}
+
+// Battle script native: the caught trainer's Pokemon is treated as knocked out, so the trainer
+// sends out the next one (or loses). Waits for the ball animation, which removes the caught sprite.
+void Demon_BS_TrainerCatch(void)
+{
+    NATIVE_ARGS();
+    u32 battler = gBattlerTarget, i;
+    u16 zero = 0;
+    bool32 hasMore = FALSE;
+
+    if (Demon_IsBallCaptureAnimActive())
+        return;
+    gBattleMons[battler].hp = 0;
+    SetMonData(&gEnemyParty[gBattlerPartyIndexes[battler]], MON_DATA_HP, &zero);
+    gHitMarker |= HITMARKER_FAINTED(battler);
+    gBattleScripting.monCaught = FALSE;
+    Demon_FreeLeftoverPicSprites();
+    if (gDemonDexPageShown)
+    {
+        Demon_FreeCaughtMonDexView();
+        gDemonDexPageShown = FALSE;
+    }
+    SetHealthboxSpriteInvisible(gHealthboxSpriteIds[battler]);
+    if (gBattleResults.opponentFaintCounter < 255)
+        gBattleResults.opponentFaintCounter++;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gEnemyParty[i], MON_DATA_IS_EGG)
+         && GetMonData(&gEnemyParty[i], MON_DATA_HP) != 0)
+            hasMore = TRUE;
+    }
+    if (hasMore)
+        PlayBGM(GetBattleBGM());   // the catch jingle replaced the battle music
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Auto-heal toggle: called when a battle returns to the field
+static void Demon_AutoHealAfterBattle(void)
+{
+    if (FlagGet(FLAG_DEMON_AUTOHEAL)
+     && gBattleOutcome != B_OUTCOME_LOST && gBattleOutcome != B_OUTCOME_DREW
+     && !FlagGet(FLAG_ENTERED_ELITE_4) && VarGet(VAR_HOT_HOUSE_STATE) == 0)
+        HealPlayerParty();
 }
 
 // ---------------------------------------------------------------- Customize: toggles
