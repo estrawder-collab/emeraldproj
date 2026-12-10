@@ -12,7 +12,9 @@
 #define DN_VAR_STEP_COUNTER           VAR_DEXNAV_STEP_COUNTER // Steps for finding hidden Pokémon
 
 // Search parameters
-#define DEXNAV_TIMEOUT                  15  // 15 seconds is the time out. Max of 1092 seconds allowed
+#define DEXNAV_TIMEOUT                  30  // Ashen Requiem: 15 -> 30 seconds. Max of 1092 seconds allowed
+#define DEXNAV_REQUIRE_CREEPING         FALSE // Ashen Requiem: walking normally is sneaking; only running or biking within
+                                            // SNEAKING_PROXIMITY scares it (TRUE = vanilla: hold A to creep within 2 tiles)
 #define SNEAKING_PROXIMITY              4   // Tile amount
 #define CREEPING_PROXIMITY              2
 #define MAX_PROXIMITY                   20
