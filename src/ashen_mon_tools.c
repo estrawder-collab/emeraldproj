@@ -20,6 +20,7 @@
 #include "malloc.h"
 #include "menu.h"
 #include "move.h"
+#include "move_relearner.h"
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokeball.h"
@@ -295,6 +296,14 @@ void AshenMT_ChooseMoveToReplace(void)
 {
     ShowSelectMovePokemonSummaryScreen(gParties[B_TRAINER_PLAYER], gSpecialVar_0x8004, CB2_ReturnToField, gSpecialVar_0x8006);
     gFieldCallback = FieldCB_ContinueScriptHandleMusic;
+}
+
+// Before TeachMoveRelearnerMove: the next relearner visit lists every learnable move (gAshenRelearnAll).
+// Uses the POKeMON picked by chooseboxmon. VAR_RESULT = TRUE if there is anything to learn.
+void AshenMT_SetRelearnAll(void)
+{
+    gSpecialVar_Result = AshenCountAllLearnableMoves(GetSelectedBoxMonFromPcOrParty()) > 0;
+    gAshenRelearnAll = gSpecialVar_Result;
 }
 
 // Replaces move slot VAR_0x8005 with VAR_0x8006.

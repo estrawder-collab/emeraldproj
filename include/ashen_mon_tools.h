@@ -10,6 +10,7 @@ void AshenMT_SetAnyAbility(void);
 void AshenMT_TeachMove(void);
 void AshenMT_ChooseMoveToReplace(void);
 void AshenMT_ReplaceMove(void);
+void AshenMT_SetRelearnAll(void);
 void AshenMT_GiveMon(void);
 void AshenMT_SetLevel(void);
 void AshenMT_ChooseLevel(void);

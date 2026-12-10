@@ -102,7 +102,7 @@ AshenMT_EventScript_Relearn::
 	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, AshenMT_EventScript_Moves
 	special IsSelectedMonEgg
 	goto_if_eq VAR_RESULT, TRUE, AshenMT_EventScript_MovesEgg
-	special Special_HasMoveToRelearn
+	special AshenMT_SetRelearnAll
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_NoMovesToRelearn
 	special TeachMoveRelearnerMove
 	goto AshenMT_EventScript_Main
@@ -451,9 +451,9 @@ AshenMT_Text_NoneWithLetter:
 	.string "Nothing starts with that letter.$"
 
 AshenMT_Text_RelearnOrForget:
-	.string "Relearn a move, or forget one?$"
+	.string "Learn a move, or forget one?$"
 AshenMT_Text_RelearnMoves:
-	.string "Relearn moves$"
+	.string "Learnable moves$"
 AshenMT_Text_ForgetMove:
 	.string "Forget a move$"
 AshenMT_Text_NoMovesToRelearn:

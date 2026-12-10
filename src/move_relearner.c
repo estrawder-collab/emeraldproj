@@ -81,6 +81,10 @@ static EWRAM_DATA struct {
 
 EWRAM_DATA enum MoveRelearnerStates gMoveRelearnerState = MOVE_RELEARNER_LEVEL_UP_MOVES;
 EWRAM_DATA enum RelearnMode gRelearnMode = RELEARN_MODE_NONE;
+// Ashen Requiem: set by Mon Tools (AshenMT_SetRelearnAll) for one relearner visit: the list holds every move the
+// POKeMON can learn (all level-up moves at any level incl. pre-evolutions, egg moves, every compatible TM/HM
+// whether or not it's in the bag, tutor moves). Cleared when the relearner closes.
+EWRAM_DATA bool8 gAshenRelearnAll = FALSE;
 
 static const u16 sUI_Pal[] = INCGFX_U16("graphics/interface/ui_learn_move.png", ".gbapal");
 
@@ -268,6 +272,7 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerEggMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTMMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves);
+static u32 GetAshenAllLearnableMoves(struct BoxPokemon *boxMon, u16 *moves);
 
 static void Task_MoveRelearner_HandleInput(u8 taskId);
 static void Task_MoveRelearner_LearnMove(u8 taskId);
@@ -436,7 +441,9 @@ static bool32 GameHasDifferentRelearners(void)
 
 static void StoreMoveText(void)
 {
-    if (GameHasDifferentRelearners() || gRelearnMode == RELEARN_MODE_SCRIPT)
+    if (gAshenRelearnAll)
+        StringCopy(gStringVar3, MoveRelearner_Text_MoveLWR);
+    else if (GameHasDifferentRelearners() || gRelearnMode == RELEARN_MODE_SCRIPT)
         StringCopy(gStringVar3, sRelearnTypes[gMoveRelearnerState].moveText);
     else
         StringCopy(gStringVar3, MoveRelearner_Text_MoveLWR);
@@ -577,6 +584,7 @@ static void Task_MoveRelearner_Quit(u8 taskId)
 
     FreeMoveRelearnerResources();
     gRelearnMode = RELEARN_MODE_NONE;
+    gAshenRelearnAll = FALSE;
     DestroyTask(taskId);
 }
 
@@ -786,7 +794,9 @@ static void CreateLearnableMovesList(void)
     s32 i;
 
     struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
-    if (gRelearnMode == RELEARN_MODE_SCRIPT || sRelearnTypes[gMoveRelearnerState].isActive())
+    if (gAshenRelearnAll)
+        sMoveRelearnerStruct->numMenuChoices = GetAshenAllLearnableMoves(boxmon, sMoveRelearnerStruct->movesToLearn);
+    else if (gRelearnMode == RELEARN_MODE_SCRIPT || sRelearnTypes[gMoveRelearnerState].isActive())
         sMoveRelearnerStruct->numMenuChoices = sRelearnTypes[gMoveRelearnerState].getMoves(boxmon, sMoveRelearnerStruct->movesToLearn);
 
     if (P_SORT_MOVES)
@@ -1008,6 +1018,71 @@ static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves)
     }
 
     return numMoves;
+}
+
+// Ashen Requiem: every move the POKeMON could learn, deduplicated (see gAshenRelearnAll).
+static void AddAshenMove(struct BoxPokemon *boxMon, u16 *moves, u32 *numMoves, enum Move move)
+{
+    u32 i;
+
+    if (move == MOVE_NONE || *numMoves >= MAX_RELEARNER_MOVES || BoxMonKnowsMove(boxMon, move))
+        return;
+    for (i = 0; i < *numMoves; i++)
+    {
+        if (moves[i] == move)
+            return;
+    }
+    moves[(*numMoves)++] = move;
+}
+
+static u32 GetAshenAllLearnableMoves(struct BoxPokemon *boxMon, u16 *moves)
+{
+    enum Species species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
+    enum Species base = species;
+    u32 numMoves = 0, i;
+    const u16 *eggMoves;
+
+    // Level-up moves at every level, for this species and everything before it
+    for (enum Species s = species; s != SPECIES_NONE; s = GetSpeciesPreEvolution(s))
+    {
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(s);
+        for (i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+            AddAshenMove(boxMon, moves, &numMoves, learnset[i].move);
+        base = s;
+    }
+
+    // Egg moves of the first stage
+    eggMoves = GetSpeciesEggMoves(base);
+    for (i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
+        AddAshenMove(boxMon, moves, &numMoves, eggMoves[i]);
+
+    // Every compatible TM/HM, owned or not
+    for (i = 0; i < NUM_ALL_MACHINES; i++)
+    {
+        enum Move move = GetTMHMMoveId(i + 1);
+        if (move != MOVE_NONE && CanLearnTeachableMove(species, move))
+            AddAshenMove(boxMon, moves, &numMoves, move);
+    }
+
+    // Tutor moves
+    for (i = 0; gTutorMoves[i] != MOVE_UNAVAILABLE; i++)
+    {
+        if (CanLearnTeachableMove(species, gTutorMoves[i]))
+            AddAshenMove(boxMon, moves, &numMoves, gTutorMoves[i]);
+    }
+    return numMoves;
+}
+
+u32 AshenCountAllLearnableMoves(struct BoxPokemon *boxMon)
+{
+    u16 *moves = Alloc(MAX_RELEARNER_MOVES * sizeof(u16));
+    u32 count;
+
+    if (moves == NULL)
+        return 0;
+    count = GetAshenAllLearnableMoves(boxMon, moves);
+    Free(moves);
+    return count;
 }
 
 void Special_HasMoveToRelearn(void)

@@ -97,7 +97,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   +-1 (hold), Up/R max, Down/L zero, plus a Nature row (MON_DATA_HIDDEN_NATURE, like a mint) and SELECT = all IVs 31.
 - Done: MON TOOLS (ITEM_MON_TOOLS = 878, key item, registerable to SELECT; `ItemUseOutOfBattle_MonTools` runs
   `EventScript_AshenMonTools` in `data/scripts/ashen_mon_tools.inc`, specials `AshenMT_*` in `src/ashen_mon_tools.c`):
-  port of the user's Imperium Demon QoL "Mon Tools" menu: Stat Editor, Moves (relearn/forget, vanilla flows), Ability
+  port of the user's Imperium Demon QoL "Mon Tools" menu: Stat Editor, Moves ("Learnable moves" = vanilla relearner with gAshenRelearnAll set: every level-up move at any
+  level incl. pre-evos, egg moves, all compatible TMs/HMs owned or not, tutors; MAX_RELEARNER_MOVES raised to 300; forget = vanilla), Ability
   (species slots or any ability), Any Move, Customize (nature/shiny/ball/nickname/gender/form), Add POKeMON (+ level,
   learn move, customize), Friendship, Field (wild encounters on/off = FLAG_ASHEN_NO_WILD via WE_FLAG_NO_ENCOUNTER;
   time of day via RtcCalcLocalTimeOffset, forward only), Wonder Trade, Release Box. Long lists = first letter then a
