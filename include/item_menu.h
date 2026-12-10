@@ -2,7 +2,6 @@
 #define GUARD_ITEM_MENU_H
 
 #include "item.h"
-#include "main.h"
 #include "menu_helpers.h"
 
 enum {
@@ -19,7 +18,6 @@ enum {
     ITEMMENULOCATION_WALLY,
     ITEMMENULOCATION_PCBOX,
     ITEMMENULOCATION_BERRY_TREE_MULCH,
-    ITEMMENULOCATION_RAIDEND,
     ITEMMENULOCATION_LAST,
 };
 
@@ -38,15 +36,6 @@ enum {
     ITEMWIN_COUNT
 };
 
-//bag sort
-enum BagSortOptions
-{
-    SORT_ALPHABETICALLY,
-    SORT_BY_TYPE,
-    SORT_BY_AMOUNT, //greatest->least
-    SORT_BY_INDEX,
-};
-
 #define ITEMMENU_SWAP_LINE_LENGTH 8  // Swap line is 8 sprites long
 enum {
     ITEMMENUSPRITE_BAG,
@@ -59,7 +48,7 @@ enum {
 
 struct BagPosition
 {
-    MainCallback exitCallback;
+    void (*exitCallback)(void);
     u8 location;
     u8 pocket;
     u16 pocketSwitchArrowPos;
@@ -71,7 +60,7 @@ extern struct BagPosition gBagPosition;
 
 struct BagMenu
 {
-    MainCallback newScreenCallback;
+    void (*newScreenCallback)(void);
     u8 tilemapBuffer[BG_SCREEN_SIZE];
     u8 spriteIds[ITEMMENUSPRITE_COUNT];
     u8 windowIds[ITEMWIN_COUNT];
@@ -95,7 +84,7 @@ struct BagMenu
 };
 
 extern struct BagMenu *gBagMenu;
-extern enum Item gSpecialVar_ItemId;
+extern u16 gSpecialVar_ItemId;
 
 void CB2_GoToItemDepositMenu(void);
 void FavorLadyOpenBagMenu(void);
@@ -106,22 +95,21 @@ void UpdatePocketListPosition(u8 pocketId);
 void CB2_ReturnToBagMenuPocket(void);
 void CB2_BagMenuFromStartMenu(void);
 u8 GetItemListPosition(u8 pocketId);
-bool8 UseRegisteredKeyItemOnField(void);
+bool8 UseRegisteredKeyItemOnField(u8 button);
 void CB2_GoToSellMenu(void);
-void GoToBagMenu(u8 location, u8 pocket, MainCallback exitCallback);
+void GoToBagMenu(u8 bagMenuType, u8 pocketId, void ( *exitCallback)());
 void DoWallyTutorialBagMenu(void);
-void InitOldManBag(void);
 void ResetBagScrollPositions(void);
-void ChooseBerryForMachine(MainCallback exitCallback);
+void ChooseBerryForMachine(void (*exitCallback)(void));
 void CB2_ChooseBerry(void);
 void CB2_ChooseMulch(void);
 void Task_FadeAndCloseBagMenu(u8 taskId);
-void BagMenu_YesNo(u8 taskId, u8 windowType, const struct YesNoFuncTable *funcTable);
-void UpdatePocketItemList(enum Pocket pocketId);
-void DisplayItemMessage(u8 taskId, u8 fontId, const u8 *str, TaskFunc callback);
-void DisplayItemMessageOnField(u8 taskId, const u8 *string, TaskFunc callback);
+void BagMenu_YesNo(u8 taskId, u8 windowType, const struct YesNoFuncTable* funcTable);
+void UpdatePocketItemList(u8 pocketId);
+void DisplayItemMessage(u8 taskId, u8 fontId, const u8 *str, void ( *callback)(u8 taskId));
+void DisplayItemMessageOnField(u8 taskId, const u8 *src, TaskFunc callback);
 void CloseItemMessage(u8 taskId);
-void CB2_ChooseBall(void);
-void SortItemsInBag(struct BagPocket *pocket, enum BagSortOptions type);
+void ItemMenu_RotomCatalog(u8 taskId);
+void ShowRegisteredItemsMenu(void);
 
 #endif //GUARD_ITEM_MENU_H

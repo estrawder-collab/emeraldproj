@@ -12,20 +12,18 @@
 #include "field_screen_effect.h"
 #include "field_special_scene.h"
 #include "field_weather.h"
-#include "follower_npc.h"
 #include "gpu_regs.h"
 #include "heal_location.h"
 #include "io_reg.h"
+#include "l_menu.h"
 #include "link.h"
 #include "link_rfu.h"
 #include "load_save.h"
 #include "main.h"
-#include "map_preview_screen.h"
 #include "menu.h"
 #include "mirage_tower.h"
 #include "metatile_behavior.h"
 #include "palette.h"
-#include "oras_dowse.h"
 #include "overworld.h"
 #include "scanline_effect.h"
 #include "script.h"
@@ -42,7 +40,6 @@
 #include "constants/rgb.h"
 #include "trainer_hill.h"
 #include "fldeff.h"
-#include "battle.h"
 
 static void Task_ExitNonAnimDoor(u8);
 static void Task_ExitNonDoor(u8);
@@ -51,6 +48,8 @@ static void FillPalBufferWhite(void);
 static void Task_ExitDoor(u8);
 static bool32 WaitForWeatherFadeIn(void);
 static void Task_SpinEnterWarp(u8 taskId);
+static void Task_WarpAndLoadMap(u8 taskId);
+static void Task_DoDoorWarp(u8 taskId);
 static void Task_EnableScriptAfterMusicFade(u8 taskId);
 
 static void ExitStairsMovement(s16*, s16*, s16*, s16*, s16*);
@@ -60,11 +59,6 @@ static bool8 WaitStairExitMovementFinished(s16*, s16*, s16*, s16*, s16*);
 static void UpdateStairsMovement(s16, s16, s16*, s16*, s16*);
 static void Task_StairWarp(u8);
 static void ForceStairsMovement(u32, s16*, s16*);
-
-static const u8 sText_PlayerScurriedToCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
-static const u8 sText_PlayerScurriedBackHome[] = _("{PLAYER} scurried back home, protecting\nthe exhausted and fainted POKéMON from\nfurther harm…\p");
-static const u8 sText_PlayerRegroupCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nto regroup and reconsider the battle\nstrategy…\p");
-static const u8 sText_PlayerRegroupHome[] = _("{PLAYER} scurried back home, to regroup\nand reconsider the battle strategy…\p");
 
 // data[0] is used universally by tasks in this file as a state for switches
 #define tState       data[0]
@@ -93,7 +87,7 @@ static void FillPalBufferBlack(void)
 
 void WarpFadeInScreen(void)
 {
-    enum MapType previousMapType = GetLastUsedWarpMapType();
+    u8 previousMapType = GetLastUsedWarpMapType();
     switch (GetMapPairFadeFromType(previousMapType, GetCurrentMapType()))
     {
     case 0:
@@ -120,7 +114,7 @@ void FadeInFromBlack(void)
 
 void WarpFadeOutScreen(void)
 {
-    enum MapType currentMapType = GetCurrentMapType();
+    u8 currentMapType = GetCurrentMapType();
     switch (GetMapPairFadeToType(currentMapType, GetDestinationWarpMapHeader()->mapType))
     {
     case 0:
@@ -131,7 +125,7 @@ void WarpFadeOutScreen(void)
     }
 }
 
-void SetPlayerVisibility(bool8 visible)
+static void SetPlayerVisibility(bool8 visible)
 {
     SetPlayerInvisibility(!visible);
 }
@@ -299,7 +293,6 @@ void FieldCB_DefaultWarpExit(void)
     Overworld_PlaySpecialMapMusic();
     WarpFadeInScreen();
     SetUpWarpExitTask();
-    FollowerNPC_WarpSetEnd();
     LockPlayerFieldControls();
 }
 
@@ -348,7 +341,6 @@ static void Task_ExitDoor(u8 taskId)
     switch (task->tState)
     {
     case 0:
-        HideNPCFollower();
         SetPlayerVisibility(FALSE);
         FreezeObjectEvents();
         PlayerGetDestCoords(x, y);
@@ -360,7 +352,7 @@ static void Task_ExitDoor(u8 taskId)
         {
             u8 objEventId;
             SetPlayerVisibility(TRUE);
-            objEventId = GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0);
+            objEventId = GetObjectEventIdByLocalIdAndMap(OBJ_EVENT_ID_PLAYER, 0, 0);
             ObjectEventSetHeldMovement(&gObjectEvents[objEventId], MOVEMENT_ACTION_WALK_NORMAL_DOWN);
             task->tState = 2;
         }
@@ -370,7 +362,7 @@ static void Task_ExitDoor(u8 taskId)
         {
             u8 objEventId;
             task->data[1] = FieldAnimateDoorClose(*x, *y);
-            objEventId = GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0);
+            objEventId = GetObjectEventIdByLocalIdAndMap(OBJ_EVENT_ID_PLAYER, 0, 0);
             ObjectEventClearHeldMovementIfFinished(&gObjectEvents[objEventId]);
             task->tState = 3;
         }
@@ -378,17 +370,12 @@ static void Task_ExitDoor(u8 taskId)
     case 3:
         if (task->data[1] < 0 || gTasks[task->data[1]].isActive != TRUE)
         {
-            FollowerNPC_SetIndicatorToComeOutDoor();
-            FollowerNPC_WarpSetEnd();
             UnfreezeObjectEvents();
             task->tState = 4;
         }
         break;
     case 4:
-        // Don't unlock controls until the map preview has finished.
-        if (!FadeInMapPreviewScreenIsRunning())
-            UnlockPlayerFieldControls();
-
+        UnlockPlayerFieldControls();
         DestroyTask(taskId);
         break;
     }
@@ -403,7 +390,6 @@ static void Task_ExitNonAnimDoor(u8 taskId)
     switch (task->tState)
     {
     case 0:
-        HideNPCFollower();
         SetPlayerVisibility(FALSE);
         FreezeObjectEvents();
         PlayerGetDestCoords(x, y);
@@ -414,7 +400,7 @@ static void Task_ExitNonAnimDoor(u8 taskId)
         {
             u8 objEventId;
             SetPlayerVisibility(TRUE);
-            objEventId = GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0);
+            objEventId = GetObjectEventIdByLocalIdAndMap(OBJ_EVENT_ID_PLAYER, 0, 0);
             ObjectEventSetHeldMovement(&gObjectEvents[objEventId], GetWalkNormalMovementAction(GetPlayerFacingDirection()));
             task->tState = 2;
         }
@@ -422,23 +408,12 @@ static void Task_ExitNonAnimDoor(u8 taskId)
     case 2:
         if (IsPlayerStandingStill())
         {
-            s16 x, y;
-
-            PlayerGetDestCoords(&x, &y);
-            if (!MetatileBehavior_IsDeepSouthWarp(MapGridGetMetatileBehaviorAt(x, y + 1)))
-                FollowerNPC_SetIndicatorToComeOutDoor();
-            // TODO: Add specific follower door warp behavior for MB_DEEP_SOUTH_WARP.
-
-            FollowerNPC_WarpSetEnd();
             UnfreezeObjectEvents();
             task->tState = 3;
         }
         break;
     case 3:
-        // Don't unlock controls until the map preview has finished.
-        if (!FadeInMapPreviewScreenIsRunning())
-            UnlockPlayerFieldControls();
-
+        UnlockPlayerFieldControls();
         DestroyTask(taskId);
         break;
     }
@@ -457,10 +432,7 @@ static void Task_ExitNonDoor(u8 taskId)
         if (WaitForWeatherFadeIn())
         {
             UnfreezeObjectEvents();
-            // Don't unlock controls until the map preview has finished.
-            if (!FadeInMapPreviewScreenIsRunning())
-                UnlockPlayerFieldControls();
-
+            UnlockPlayerFieldControls();
             DestroyTask(taskId);
         }
         break;
@@ -486,6 +458,28 @@ void ReturnToFieldOpenStartMenu(void)
 bool8 FieldCB_ReturnToFieldOpenStartMenu(void)
 {
     ShowReturnToFieldStartMenu();
+    return FALSE;
+}
+
+static void Task_WaitForFadeShowLMenu(u8 taskId)
+{
+    if (WaitForWeatherFadeIn() == TRUE)
+    {
+        DestroyTask(taskId);
+        CreateTask(Task_ShowLMenu, 80);
+    }
+}
+
+void ReturnToFieldOpenLMenu(void)
+{
+    FadeInFromBlack();
+    CreateTask(Task_WaitForFadeShowLMenu, 0x50);
+    LockPlayerFieldControls();
+}
+
+bool8 FieldCB_ReturnToFieldOpenLMenu(void)
+{
+    ShowReturnToFieldLMenu();
     return FALSE;
 }
 
@@ -544,7 +538,6 @@ void DoDiveWarp(void)
     TryFadeOutOldMapMusic();
     WarpFadeOutScreen();
     PlayRainStoppingSoundEffect();
-    SetFollowerNPCData(FNPC_DATA_COME_OUT_DOOR, FNPC_DOOR_NONE);
     gFieldCallback = FieldCB_DefaultWarpExit;
     CreateTask(Task_WarpAndLoadMap, 10);
 }
@@ -610,7 +603,6 @@ void DoMossdeepGymWarp(void)
     SaveObjectEvents();
     TryFadeOutOldMapMusic();
     WarpFadeOutScreen();
-    SetFollowerNPCData(FNPC_DATA_WARP_END, FNPC_WARP_REAPPEAR);
     PlaySE(SE_WARP_IN);
     CreateTask(Task_WarpAndLoadMap, 10);
     gFieldCallback = FieldCB_MossdeepGymWarpExit;
@@ -691,7 +683,7 @@ void ReturnFromLinkRoom(void)
     CreateTask(Task_ReturnToWorldFromLinkRoom, 10);
 }
 
-void Task_WarpAndLoadMap(u8 taskId)
+static void Task_WarpAndLoadMap(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
@@ -700,7 +692,6 @@ void Task_WarpAndLoadMap(u8 taskId)
     case 0:
         FreezeObjectEvents();
         LockPlayerFieldControls();
-        EndORASDowsing();
         task->tState++;
         break;
     case 1:
@@ -723,35 +714,16 @@ void Task_WarpAndLoadMap(u8 taskId)
     }
 }
 
-#define tDoorTask   data[1]
-
-enum
-{
-    DOORWARP_OPEN_DOOR,
-    DOORWARP_START_WALK_UP,
-    DOORWARP_HIDE_PLAYER,
-    DOORWARP_WAIT_DOOR_ANIM_TASK,
-    DOORWARP_DO_WARP
-};
-
-void Task_DoDoorWarp(u8 taskId)
+static void Task_DoDoorWarp(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     s16 *x = &task->data[2];
     s16 *y = &task->data[3];
-    u8 playerObjId = gPlayerAvatar.objectEventId;
-    u8 followerObjId = GetFollowerNPCObjectId();
     struct ObjectEvent *followerObject = GetFollowerObject();
 
     switch (task->tState)
     {
-    case DOORWARP_OPEN_DOOR:
-        // Stop running.
-        if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH))
-            SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
-
-        // Just in case came out and went right back in, reset follower NPC door state.
-        SetFollowerNPCData(FNPC_DATA_COME_OUT_DOOR, FNPC_DOOR_NONE);
+    case 0:
         FreezeObjectEvents();
         PlayerGetDestCoords(x, y);
         PlaySE(GetDoorSoundEffect(*x, *y - 1));
@@ -761,50 +733,38 @@ void Task_DoDoorWarp(u8 taskId)
             ClearObjectEventMovement(followerObject, &gSprites[followerObject->spriteId]);
             ObjectEventSetHeldMovement(followerObject, MOVEMENT_ACTION_ENTER_POKEBALL);
         }
-        task->tDoorTask = FieldAnimateDoorOpen(*x, *y - 1);
-        EndORASDowsing();
-        task->tState = DOORWARP_START_WALK_UP;
+        task->data[1] = FieldAnimateDoorOpen(*x, *y - 1);
+        task->tState = 1;
         break;
-    case DOORWARP_START_WALK_UP:
-        if (task->tDoorTask < 0 || gTasks[task->tDoorTask].isActive != TRUE)
+    case 1:
+        if (task->data[1] < 0 || gTasks[task->data[1]].isActive != TRUE)
         {
-            ObjectEventClearHeldMovementIfActive(&gObjectEvents[playerObjId]);
-            ObjectEventSetHeldMovement(&gObjectEvents[playerObjId], MOVEMENT_ACTION_WALK_NORMAL_UP);
-
-            if (PlayerHasFollowerNPC() && !gObjectEvents[followerObjId].invisible)
-            {
-                u8 newState = DetermineFollowerNPCState(&gObjectEvents[followerObjId], MOVEMENT_ACTION_WALK_NORMAL_UP,
-                                                        DetermineFollowerNPCDirection(&gObjectEvents[playerObjId], &gObjectEvents[followerObjId]));
-                ObjectEventClearHeldMovementIfActive(&gObjectEvents[followerObjId]);
-                ObjectEventSetHeldMovement(&gObjectEvents[followerObjId], newState);
-            }
-
-            task->tState = DOORWARP_HIDE_PLAYER;
+            u8 objEventId;
+            objEventId = GetObjectEventIdByLocalIdAndMap(OBJ_EVENT_ID_PLAYER, 0, 0);
+            ObjectEventClearHeldMovementIfActive(&gObjectEvents[objEventId]);
+            objEventId = GetObjectEventIdByLocalIdAndMap(OBJ_EVENT_ID_PLAYER, 0, 0);
+            ObjectEventSetHeldMovement(&gObjectEvents[objEventId], MOVEMENT_ACTION_WALK_NORMAL_UP);
+            task->tState = 2;
         }
         break;
-    case DOORWARP_HIDE_PLAYER:
+    case 2:
         if (IsPlayerStandingStill())
         {
-            // Don't close door on NPC follower.
-            if (!PlayerHasFollowerNPC() || gObjectEvents[followerObjId].invisible)
-                task->tDoorTask = FieldAnimateDoorClose(*x, *y - 1);
-
-            ObjectEventClearHeldMovementIfFinished(&gObjectEvents[playerObjId]);
+            u8 objEventId;
+            task->data[1] = FieldAnimateDoorClose(*x, *y - 1);
+            objEventId = GetObjectEventIdByLocalIdAndMap(OBJ_EVENT_ID_PLAYER, 0, 0);
+            ObjectEventClearHeldMovementIfFinished(&gObjectEvents[objEventId]);
             SetPlayerVisibility(FALSE);
-            task->tState = DOORWARP_WAIT_DOOR_ANIM_TASK;
+            task->tState = 3;
         }
         break;
-    case DOORWARP_WAIT_DOOR_ANIM_TASK:
-        if (task->tDoorTask < 0 || gTasks[task->tDoorTask].isActive != TRUE)
-            task->tState = DOORWARP_DO_WARP;
-        break;
-    case DOORWARP_DO_WARP:
-        if (PlayerHasFollowerNPC())
+    case 3:
+        if (task->data[1] < 0 || gTasks[task->data[1]].isActive != TRUE)
         {
-            ObjectEventClearHeldMovementIfActive(&gObjectEvents[followerObjId]);
-            ObjectEventSetHeldMovement(&gObjectEvents[followerObjId], MOVEMENT_ACTION_WALK_NORMAL_UP);
+            task->tState = 4;
         }
-
+        break;
+    case 4:
         TryFadeOutOldMapMusic();
         WarpFadeOutScreen();
         PlayRainStoppingSoundEffect();
@@ -1097,7 +1057,6 @@ static void Task_SpinEnterWarp(u8 taskId)
     case 1:
         if (WaitForWeatherFadeIn() && IsPlayerSpinEntranceActive() != TRUE)
         {
-            FollowerNPC_WarpSetEnd();
             UnfreezeObjectEvents();
             UnlockPlayerFieldControls();
             DestroyTask(taskId);
@@ -1220,7 +1179,6 @@ static void Task_OrbEffect(u8 taskId)
         ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN1_ON);
         SetGpuRegBits(REG_OFFSET_BLDCNT, gOrbEffectBackgroundLayerFlags[0]);
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(12, 7));
-        UpdateShadowColor(RGB(9, 8, 8));
         SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR);
         SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ);
         SetBgTilemapPalette(0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT, 0xF);
@@ -1288,7 +1246,6 @@ static void Task_OrbEffect(u8 taskId)
         SetGpuReg(REG_OFFSET_DISPCNT, tDispCnt);
         SetGpuReg(REG_OFFSET_BLDCNT, tBldCnt);
         SetGpuReg(REG_OFFSET_BLDALPHA, tBldAlpha);
-        UpdateShadowColor(RGB_BLACK);
         SetGpuReg(REG_OFFSET_WININ, tWinIn);
         SetGpuReg(REG_OFFSET_WINOUT, tWinOut);
         ScriptContext_Enable();
@@ -1304,22 +1261,22 @@ void DoOrbEffect(void)
 
     if (gSpecialVar_Result == 0)
     {
-        tBlueOrb = FALSE;
-        tCenterX = 104;
+        tBlueOrb = TRUE;
+        tCenterX = 136;
     }
     else if (gSpecialVar_Result == 1)
     {
-        tBlueOrb = TRUE;
+        tBlueOrb = FALSE;
         tCenterX = 136;
     }
     else if (gSpecialVar_Result == 2)
     {
-        tBlueOrb = FALSE;
+        tBlueOrb = TRUE;
         tCenterX = 120;
     }
     else
     {
-        tBlueOrb = TRUE;
+        tBlueOrb = FALSE;
         tCenterX = 120;
     }
 
@@ -1391,7 +1348,7 @@ static bool32 PrintWhiteOutRecoveryMessage(u8 taskId, const u8 *text, u32 x, u32
         break;
     case 1:
         RunTextPrinters();
-        if (!IsTextPrinterActiveOnWindow(windowId))
+        if (!IsTextPrinterActive(windowId))
         {
             gTasks[taskId].tPrintState = 0;
             return TRUE;
@@ -1402,26 +1359,11 @@ static bool32 PrintWhiteOutRecoveryMessage(u8 taskId, const u8 *text, u32 x, u32
 }
 
 enum {
-    WHITEOUT_CUTSCENE_ENTER_MSG_SCREEN,
-    WHITEOUT_CUTSCENE_PRINT_MSG,
-    WHITEOUT_CUTSCENE_LEAVE_MSG_SCREEN,
-    WHITEOUT_CUTSCENE_HEAL_SCRIPT,
+    FRLG_WHITEOUT_ENTER_MSG_SCREEN,
+    FRLG_WHITEOUT_PRINT_MSG,
+    FRLG_WHITEOUT_LEAVE_MSG_SCREEN,
+    FRLG_WHITEOUT_HEAL_SCRIPT,
 };
-
-static const u8 *GenerateRecoveryMessage(u8 taskId)
-{
-    bool32 forfeitTrainer = DidPlayerForfeitNormalTrainerBattle();
-    bool32 destinationIsPlayersHouse = (gTasks[taskId].tIsPlayerHouse == TRUE);
-
-    if (forfeitTrainer && destinationIsPlayersHouse)
-        return sText_PlayerRegroupHome;
-    else if (forfeitTrainer && !destinationIsPlayersHouse)
-        return sText_PlayerRegroupCenter;
-    else if (!forfeitTrainer && destinationIsPlayersHouse)
-        return sText_PlayerScurriedBackHome;
-    else
-        return sText_PlayerScurriedToCenter;
-}
 
 static void Task_RushInjuredPokemonToCenter(u8 taskId)
 {
@@ -1429,7 +1371,7 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
 
     switch (gTasks[taskId].tState)
     {
-    case WHITEOUT_CUTSCENE_ENTER_MSG_SCREEN:
+    case FRLG_WHITEOUT_ENTER_MSG_SCREEN:
         windowId = AddWindow(&sWindowTemplate_WhiteoutText);
         gTasks[taskId].tWindowId = windowId;
         Menu_LoadStdPalAt(BG_PLTT_ID(15));
@@ -1438,47 +1380,35 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
         CopyWindowToVram(windowId, COPYWIN_FULL);
 
         gTasks[taskId].tIsPlayerHouse = IsLastHealLocationPlayerHouse();
-        gTasks[taskId].tState = WHITEOUT_CUTSCENE_PRINT_MSG;
+        gTasks[taskId].tState = FRLG_WHITEOUT_PRINT_MSG;
         break;
-    case WHITEOUT_CUTSCENE_PRINT_MSG:
+    case FRLG_WHITEOUT_PRINT_MSG:
     {
-        const u8 *recoveryMessage = GenerateRecoveryMessage(taskId);
-
+        const u8 *recoveryMessage = gTasks[taskId].tIsPlayerHouse == TRUE ? gText_PlayerScurriedBackHome : gText_PlayerScurriedToCenter;
         if (PrintWhiteOutRecoveryMessage(taskId, recoveryMessage, 2, 8))
         {
             ObjectEventTurn(&gObjectEvents[gPlayerAvatar.objectEventId], DIR_NORTH);
-            gTasks[taskId].tState = WHITEOUT_CUTSCENE_LEAVE_MSG_SCREEN;
+            gTasks[taskId].tState = FRLG_WHITEOUT_LEAVE_MSG_SCREEN;
         }
         break;
     }
-    case WHITEOUT_CUTSCENE_LEAVE_MSG_SCREEN:
+    case FRLG_WHITEOUT_LEAVE_MSG_SCREEN:
         windowId = gTasks[taskId].tWindowId;
         ClearWindowTilemap(windowId);
         CopyWindowToVram(windowId, COPYWIN_MAP);
         RemoveWindow(windowId);
+        FillPalBufferBlack();
         FadeInFromBlack();
-        gTasks[taskId].tState = WHITEOUT_CUTSCENE_HEAL_SCRIPT;
+        gTasks[taskId].tState = FRLG_WHITEOUT_HEAL_SCRIPT;
         break;
-    case WHITEOUT_CUTSCENE_HEAL_SCRIPT:
+    case FRLG_WHITEOUT_HEAL_SCRIPT:
         if (WaitForWeatherFadeIn() == TRUE)
         {
             DestroyTask(taskId);
             if (gTasks[taskId].tIsPlayerHouse)
-            {
-                if (IS_FRLG)
-                    StringCopy(gStringVar1, COMPOUND_STRING("PROF. OAK"));
-                else
-                    StringCopy(gStringVar1, COMPOUND_STRING("PROF. BIRCH"));
                 ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHeal);
-            }
-            else if (IS_FRLG)
-            {
-                ScriptContext_SetupScript(EventScript_AfterWhiteOutHeal_Frlg);
-            }
             else
-            {
                 ScriptContext_SetupScript(EventScript_AfterWhiteOutHeal);
-            }
         }
         break;
     }
@@ -1491,7 +1421,7 @@ void FieldCB_RushInjuredPokemonToCenter(void)
     LockPlayerFieldControls();
     FillPalBufferBlack();
     taskId = CreateTask(Task_RushInjuredPokemonToCenter, 10);
-    gTasks[taskId].tState = WHITEOUT_CUTSCENE_ENTER_MSG_SCREEN;
+    gTasks[taskId].tState = FRLG_WHITEOUT_ENTER_MSG_SCREEN;
 }
 
 static void GetStairsMovementDirection(u32 metatileBehavior, s16 *speedX, s16 *speedY)
@@ -1601,14 +1531,12 @@ static void Task_ExitStairs(u8 taskId)
             tState++;
         break;
     }
-    gObjectEvents[gPlayerAvatar.objectEventId].noShadow = FALSE;
 }
 
 static void ForceStairsMovement(u32 metatileBehavior, s16 *speedX, s16 *speedY)
 {
     ObjectEventForceSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], GetWalkInPlaceNormalMovementAction(GetPlayerFacingDirection()));
     GetStairsMovementDirection(metatileBehavior, speedX, speedY);
-    gObjectEvents[gPlayerAvatar.objectEventId].noShadow = TRUE;
 }
 #undef tSpeedX
 #undef tSpeedY
@@ -1652,7 +1580,6 @@ static void Task_StairWarp(u8 taskId)
         LockPlayerFieldControls();
         FreezeObjectEvents();
         CameraObjectFreeze();
-        HideFollowerForFieldEffect();
         tState++;
         break;
     case 1:
@@ -1712,7 +1639,7 @@ void DoStairWarp(u16 metatileBehavior, u16 delay)
 #undef tTimer
 #undef tDelay
 
-bool32 IsDirectionalStairWarpMetatileBehavior(u16 metatileBehavior, enum Direction playerDirection)
+bool32 IsDirectionalStairWarpMetatileBehavior(u16 metatileBehavior, u8 playerDirection)
 {
     if (playerDirection == DIR_WEST)
     {

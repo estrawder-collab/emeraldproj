@@ -2,10 +2,8 @@ Common_EventScript_PkmnCenterNurse::
 	lock
 	faceplayer
 	setvar VAR_0x8004, 0
-.if !IS_FRLG
 	specialvar VAR_RESULT, CountPlayerTrainerStars
 	goto_if_eq VAR_RESULT, 4, EventScript_PkmnCenterNurse_GoldCard
-.endif
 	msgbox gText_WouldYouLikeToRestYourPkmn, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_HealPkmn
 	goto_if_eq VAR_RESULT, NO, EventScript_PkmnCenterNurse_Goodbye
@@ -35,8 +33,7 @@ EventScript_PkmnCenterNurse_IllTakeYourPkmn2::
 	return
 
 EventScript_PkmnCenterNurse_TakeAndHealPkmn::
-	hidefollower 0
-	applymovement VAR_0x800B, Movement_PkmnCenterNurse_Turn
+	applymovement VAR_0x800B, Movement_PkmnCenterNurse_Turn @ Changed from Common_Movement_WalkInPlaceFasterLeft to force the follower to enter their Poké Ball
 	waitmovement 0
 	dofieldeffect FLDEFF_POKECENTER_HEAL
 .if OW_UNION_DISABLE_CHECK == FALSE && OW_FLAG_MOVE_UNION_ROOM_CHECK != 0
@@ -129,6 +126,31 @@ Movement_PkmnCenterNurse_Bow:
 	nurse_joy_bow
 	delay_4
 	step_end
+
+PokeVialHealScript::
+	special HealPlayerParty
+	callnative UpdateFollowingPokemon
+	msgbox PokeVialText, MSGBOX_SIGN
+	end
+
+PokeVialHealScript2::
+	special HealPlayerPartyNonDead
+	callnative UpdateFollowingPokemon
+	msgbox PokeVial2Text, MSGBOX_SIGN
+	end
+
+PokeVialHealScriptItem::
+	special HealPlayerParty
+	callnative UpdateFollowingPokemon
+	msgbox PokeVialText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PokeVialText::
+	.string "Your party was fully healed.$"
+
+PokeVial2Text::
+	.string "Your party was… almost fully healed.$"
 
 Movement_PkmnCenterNurse_Turn:
 	walk_in_place_faster_left

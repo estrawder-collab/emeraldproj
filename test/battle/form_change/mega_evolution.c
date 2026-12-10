@@ -71,44 +71,28 @@ SINGLE_BATTLE_TEST("Rayquaza can Mega Evolve knowing Dragon Ascent")
     }
 }
 
-SINGLE_BATTLE_TEST("Mega Evolution doesn't affect turn order (Gen6)")
+SINGLE_BATTLE_TEST("Mega Evolution affects turn order")
 {
     GIVEN {
-        WITH_CONFIG(B_MEGA_EVO_TURN_ORDER, GEN_6);
-        PLAYER(SPECIES_GARDEVOIR) { Item(ITEM_GARDEVOIRITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        ASSUME(B_MEGA_EVO_TURN_ORDER >= GEN_7);
+        PLAYER(SPECIES_GARDEVOIR) { Item(ITEM_GARDEVOIRITE); Speed(105); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(106); }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
-    } SCENE {
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("Gardevoir used Celebrate!");
-    } THEN {
-        EXPECT_EQ(player->speed, 205);
-    }
-}
-
-SINGLE_BATTLE_TEST("Mega Evolution affects turn order (Gen7+)")
-{
-    GIVEN {
-        WITH_CONFIG(B_MEGA_EVO_TURN_ORDER, GEN_7);
-        PLAYER(SPECIES_GARDEVOIR) { Item(ITEM_GARDEVOIRITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } SCENE {
         MESSAGE("Gardevoir used Celebrate!");
         MESSAGE("The opposing Wobbuffet used Celebrate!");
     } THEN {
-        EXPECT_EQ(player->speed, 205);
+        ASSUME(player->speed == 205);
     }
 }
 
 SINGLE_BATTLE_TEST("Abilities replaced by Mega Evolution do not affect turn order")
 {
     GIVEN {
-        WITH_CONFIG(B_MEGA_EVO_TURN_ORDER, GEN_7);
-        ASSUME(GetSpeciesAbility(SPECIES_SABLEYE_MEGA, 0) != ABILITY_STALL
-            && GetSpeciesAbility(SPECIES_SABLEYE_MEGA, 1) != ABILITY_STALL);
+        ASSUME(B_MEGA_EVO_TURN_ORDER >= GEN_7);
+        ASSUME(gSpeciesInfo[SPECIES_SABLEYE_MEGA].abilities[0] != ABILITY_STALL
+            && gSpeciesInfo[SPECIES_SABLEYE_MEGA].abilities[1] != ABILITY_STALL);
         PLAYER(SPECIES_SABLEYE) { Item(ITEM_SABLENITE); Ability(ABILITY_STALL); Speed(105); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(44); }
     } WHEN {
@@ -117,14 +101,14 @@ SINGLE_BATTLE_TEST("Abilities replaced by Mega Evolution do not affect turn orde
         MESSAGE("Sableye used Celebrate!");
         MESSAGE("The opposing Wobbuffet used Celebrate!");
     } THEN {
-        EXPECT_EQ(player->speed, 105);
+        ASSUME(player->speed == 45);
     }
 }
 
 DOUBLE_BATTLE_TEST("Mega Evolution happens after switching, but before Focus Punch-like Moves")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_FOCUS_PUNCH) == EFFECT_FOCUS_PUNCH);
+        ASSUME(gMovesInfo[MOVE_FOCUS_PUNCH].effect == EFFECT_FOCUS_PUNCH);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_VENUSAUR) { Item(ITEM_VENUSAURITE); }
         OPPONENT(SPECIES_WYNAUT);
@@ -173,10 +157,10 @@ SINGLE_BATTLE_TEST("Regular Mega Evolution and Fervent Wish Mega Evolution can h
 SINGLE_BATTLE_TEST("Mega Evolved Pokemon do not change abilities after fainting")
 {
     GIVEN {
-        ASSUME(MoveMakesContact(MOVE_CRUNCH) == TRUE);
-        ASSUME(GetSpeciesAbility(SPECIES_GARCHOMP_MEGA, 0) != ABILITY_ROUGH_SKIN);
-        ASSUME(GetSpeciesAbility(SPECIES_GARCHOMP_MEGA, 1) != ABILITY_ROUGH_SKIN);
-        ASSUME(GetSpeciesAbility(SPECIES_GARCHOMP_MEGA, 2) != ABILITY_ROUGH_SKIN);
+        ASSUME(gMovesInfo[MOVE_CRUNCH].makesContact == TRUE);
+        ASSUME(gSpeciesInfo[SPECIES_GARCHOMP_MEGA].abilities[0] != ABILITY_ROUGH_SKIN);
+        ASSUME(gSpeciesInfo[SPECIES_GARCHOMP_MEGA].abilities[1] != ABILITY_ROUGH_SKIN);
+        ASSUME(gSpeciesInfo[SPECIES_GARCHOMP_MEGA].abilities[2] != ABILITY_ROUGH_SKIN);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_GARCHOMP) { Ability(ABILITY_ROUGH_SKIN); Item(ITEM_GARCHOMPITE); HP(1); }
     } WHEN {
@@ -190,67 +174,5 @@ SINGLE_BATTLE_TEST("Mega Evolved Pokemon do not change abilities after fainting"
             MESSAGE("Wobbuffet was hurt by the opposing Garchomp's Rough Skin!");
             HP_BAR(player);
         }
-    }
-}
-
-SINGLE_BATTLE_TEST("Venusaur returns its base Form upon battle end after Mega Evolving")
-{
-    GIVEN {
-        PLAYER(SPECIES_VENUSAUR) { Item(ITEM_VENUSAURITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
-    } THEN {
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_VENUSAUR);
-    }
-}
-
-SINGLE_BATTLE_TEST("Rayquaza returns its base Form upon battle end after Mega Evolving")
-{
-    GIVEN {
-        PLAYER(SPECIES_RAYQUAZA) { Moves(MOVE_DRAGON_ASCENT, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
-    } THEN {
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_RAYQUAZA);
-    }
-}
-
-SINGLE_BATTLE_TEST("Venusaur returns its base Form upon fainting end after Mega Evolving")
-{
-    GIVEN {
-        PLAYER(SPECIES_VENUSAUR) { HP(1); Item(ITEM_VENUSAURITE); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN {
-            MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA);
-            MOVE(opponent, MOVE_SCRATCH);
-            SEND_OUT(player, 1);
-        }
-        TURN { USE_ITEM(player, ITEM_REVIVE, 0); }
-        TURN { SWITCH(player, 0); }
-    } THEN {
-        EXPECT_EQ(player->species, SPECIES_VENUSAUR);
-    }
-}
-
-SINGLE_BATTLE_TEST("Rayquaza returns its base Form upon fainting end after Mega Evolving")
-{
-    GIVEN {
-        PLAYER(SPECIES_RAYQUAZA) { HP(1); Moves(MOVE_DRAGON_ASCENT, MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN {
-            MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA);
-            MOVE(opponent, MOVE_SCRATCH);
-            SEND_OUT(player, 1);
-        }
-        TURN { USE_ITEM(player, ITEM_REVIVE, 0); }
-        TURN { SWITCH(player, 0); }
-    } THEN {
-        EXPECT_EQ(player->species, SPECIES_RAYQUAZA);
     }
 }

@@ -1,7 +1,6 @@
 #ifndef GUARD_CONSTANTS_PARTY_MENU_H
 #define GUARD_CONSTANTS_PARTY_MENU_H
 
-#define PC_MON_CHOSEN 0xFE
 #define PARTY_NOTHING_CHOSEN 0xFF
 
 #define AILMENT_NONE  0
@@ -13,6 +12,27 @@
 #define AILMENT_PKRS  6
 #define AILMENT_FNT   7
 #define AILMENT_FRB   8
+
+#define PARTY_LAYOUT_SINGLE          0
+#define PARTY_LAYOUT_DOUBLE          1
+#define PARTY_LAYOUT_MULTI           2
+#define PARTY_LAYOUT_MULTI_SHOWCASE  3  // The layout during the screen that appears just before a multi battle
+#define PARTY_LAYOUT_COUNT           4
+#define KEEP_PARTY_LAYOUT            0xFF
+
+#define PARTY_MENU_TYPE_FIELD                     0
+#define PARTY_MENU_TYPE_IN_BATTLE                 1
+#define PARTY_MENU_TYPE_CONTEST                   2
+#define PARTY_MENU_TYPE_CHOOSE_MON                3
+#define PARTY_MENU_TYPE_CHOOSE_HALF               4  // multi battles, eReader battles, and some battle facilities
+#define PARTY_MENU_TYPE_MULTI_SHOWCASE            5
+#define PARTY_MENU_TYPE_DAYCARE                   6
+#define PARTY_MENU_TYPE_MOVE_RELEARNER            7
+#define PARTY_MENU_TYPE_UNION_ROOM_REGISTER       8  // trading board
+#define PARTY_MENU_TYPE_UNION_ROOM_TRADE          9  // trading board
+#define PARTY_MENU_TYPE_SPIN_TRADE                10 // Unused beta for Gen IV's Spin Trade
+#define PARTY_MENU_TYPE_MINIGAME                  11
+#define PARTY_MENU_TYPE_STORE_PYRAMID_HELD_ITEMS  12
 
 #define PARTY_ACTION_CHOOSE_MON         0
 #define PARTY_ACTION_SEND_OUT           1
@@ -28,7 +48,7 @@
 #define PARTY_ACTION_CHOOSE_AND_CLOSE   11
 #define PARTY_ACTION_MOVE_TUTOR         12
 #define PARTY_ACTION_MINIGAME           13
-#define PARTY_ACTION_SEND_MON_TO_BOX    14
+#define PARTY_ACTION_REUSABLE_ITEM      14  // Unused. The only reusable items are handled separately
 #define PARTY_ACTION_CHOOSE_FAINTED_MON 15
 
 // IDs for DisplayPartyMenuStdMessage, to display the message at the bottom of the party menu
@@ -61,13 +81,11 @@
 #define PARTY_MSG_ALREADY_HOLDING_ONE       26
 #define PARTY_MSG_WHICH_APPLIANCE           27
 #define PARTY_MSG_CHOOSE_SECOND_FUSION      28
-#define PARTY_MSG_NO_POKEMON                29
-#define PARTY_MSG_CHOOSE_MON_FOR_BOX        30
-#define PARTY_MSG_MOVE_ITEM_WHERE           31
-
+#define PARTY_MSG_WHICH_TYPE_RELEARN        29
+#define PARTY_MSG_WHICH_STATUS              30 // hexorb Branch
 #define PARTY_MSG_NONE                      127
 
-// IDs for DisplayPartyPokemonDescriptionText, to display a message in the party Pokémon's box
+// IDs for DisplayPartyPokemonDescriptionText, to display a message in the party pokemon's box
 #define PARTYBOX_DESC_NO_USE      0
 #define PARTYBOX_DESC_ABLE_3      1
 #define PARTYBOX_DESC_FIRST       2
@@ -88,24 +106,8 @@
 #define SELECTWINDOW_MOVES       3
 #define SELECTWINDOW_CATALOG     4
 #define SELECTWINDOW_ZYGARDECUBE 5
-
-enum PcMonSelectionType
-{
-    SELECT_PC_MON_NORMAL,
-    SELECT_PC_MON_TRADE, // Also used for Lotad / Seedot size check
-    SELECT_PC_MON_DAYCARE,
-    SELECT_PC_MON_MOVE_TUTOR,
-    SELECT_PC_MON_MOVE_DELETER,
-    SELECT_PC_MON_MOVE_RELEARNER,
-    SELECT_PC_MON_EVOLUTION,
-};
-
-enum CanMoveBeLearned
-{
-    CAN_LEARN_MOVE,
-    CANNOT_LEARN_MOVE,
-    ALREADY_KNOWS_MOVE,
-    CANNOT_LEARN_MOVE_IS_EGG
-};
+#define SELECTWINDOW_MOVE_RELEARN_BOTH 6
+#define SELECTWINDOW_MOVE_RELEARN_ONE  7
+#define SELECTWINDOW_HEXORB            8 // hexorb Branch
 
 #endif // GUARD_CONSTANTS_PARTY_MENU_H

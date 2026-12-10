@@ -61,7 +61,7 @@ SINGLE_BATTLE_TEST("Sap Sipper does not increase Attack if already maxed")
 SINGLE_BATTLE_TEST("Sap Sipper blocks multi-hit grass type moves")
 {
     GIVEN {
-        ASSUME(IsMultiHitMove(MOVE_BULLET_SEED));
+        ASSUME(gMovesInfo[MOVE_BULLET_SEED].effect == EFFECT_MULTI_HIT);
         PLAYER(SPECIES_MARILL) { Ability(ABILITY_SAP_SIPPER); }
         OPPONENT(SPECIES_SHELLDER) { Ability(ABILITY_SKILL_LINK); }
     } WHEN {
@@ -74,7 +74,7 @@ SINGLE_BATTLE_TEST("Sap Sipper blocks multi-hit grass type moves")
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_BULLET_SEED, opponent);
             HP_BAR(player);
-            MESSAGE("The Pokémon was hit 5 times!");
+            MESSAGE("The Pokémon was hit 5 time(s)!");
         }
     }
 }

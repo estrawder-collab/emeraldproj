@@ -3,7 +3,7 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_REFRESH) == EFFECT_REFRESH);
+    ASSUME(gMovesInfo[MOVE_REFRESH].effect == EFFECT_REFRESH);
 }
 
 SINGLE_BATTLE_TEST("Refresh cures the user of burn, frostbite, poison, and paralysis")
@@ -15,44 +15,29 @@ SINGLE_BATTLE_TEST("Refresh cures the user of burn, frostbite, poison, and paral
     PARAMETRIZE { status1 = STATUS1_TOXIC_POISON; }
     PARAMETRIZE { status1 = STATUS1_FROSTBITE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status1); }
+        PLAYER(SPECIES_WOBBUFFET) { Status1(status1); };
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_REFRESH, WITH_RNG(RNG_PARALYSIS, FALSE)); }
+        TURN { MOVE(player, MOVE_REFRESH); }
     } SCENE {
-        switch (status1)
-        {
-            case STATUS1_POISON:
-            case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
-                break;
-            case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
-                break;
-            case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
-                break;
-            case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
-                break;
-        }
+        MESSAGE("Wobbuffet's status returned to normal!");
         STATUS_ICON(player, none: TRUE);
     }
 }
 
 SINGLE_BATTLE_TEST("Refresh does not cure the user of Freeze")
 {
+    PASSES_RANDOMLY(20, 100, RNG_FROZEN);
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FREEZE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_REFRESH, WITH_RNG(RNG_FROZEN, TRUE)); }
+        TURN { MOVE(player, MOVE_REFRESH); }
     } SCENE {
         MESSAGE("Wobbuffet used Refresh!");
-        NONE_OF {
+        NONE_OF { 
             ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
-            STATUS_ICON(player, none: TRUE);
-        }
+            STATUS_ICON(player, none: TRUE); }
         MESSAGE("But it failed!");
     }
 }
@@ -60,9 +45,8 @@ SINGLE_BATTLE_TEST("Refresh does not cure the user of Freeze")
 SINGLE_BATTLE_TEST("Refresh does not cure sleep when used by Sleep Talk")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_SPORE) == EFFECT_NON_VOLATILE_STATUS);
-        ASSUME(GetMoveNonVolatileStatus(MOVE_SPORE) == MOVE_EFFECT_SLEEP);
-        ASSUME(GetMoveEffect(MOVE_SLEEP_TALK) == EFFECT_SLEEP_TALK);
+        ASSUME(gMovesInfo[MOVE_SPORE].effect == EFFECT_SLEEP);
+        ASSUME(gMovesInfo[MOVE_SLEEP_TALK].effect == EFFECT_SLEEP_TALK);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SLEEP_TALK, MOVE_REFRESH); }
     } WHEN {
@@ -76,10 +60,9 @@ SINGLE_BATTLE_TEST("Refresh does not cure sleep when used by Sleep Talk")
         MESSAGE("The opposing Wobbuffet used Sleep Talk!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
         MESSAGE("The opposing Wobbuffet used Refresh!");
-        NONE_OF {
+        NONE_OF { 
             ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
-            STATUS_ICON(player, none: TRUE);
-        }
+            STATUS_ICON(player, none: TRUE); }
         MESSAGE("But it failed!");
     }
 }

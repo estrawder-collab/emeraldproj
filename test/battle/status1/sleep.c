@@ -22,30 +22,20 @@ SINGLE_BATTLE_TEST("Sleep prevents the battler from using a move")
     }
 }
 
-SINGLE_BATTLE_TEST("Sleep: Spore affects grass types (Gen1-5)")
+AI_SINGLE_BATTLE_TEST("AI avoids hypnosis when it can not put target to sleep")
 {
-    GIVEN {
-        WITH_CONFIG(B_POWDER_GRASS, GEN_5);
-        ASSUME(IsPowderMove(MOVE_SPORE));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_CHIKORITA);
-    } WHEN {
-        TURN { MOVE(player, MOVE_SPORE); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
-    }
-}
+    u32 species, ability;
 
-SINGLE_BATTLE_TEST("Sleep: Spore doesn't affect grass types (Gen6+)")
-{
+    PARAMETRIZE { species = SPECIES_HOOTHOOT; ability = ABILITY_INSOMNIA; }
+    PARAMETRIZE { species = SPECIES_MANKEY; ability = ABILITY_VITAL_SPIRIT; }
+    PARAMETRIZE { species = SPECIES_KOMALA; ability = ABILITY_COMATOSE; }
+    PARAMETRIZE { species = SPECIES_NACLI; ability = ABILITY_PURIFYING_SALT; }
+
     GIVEN {
-        WITH_CONFIG(B_POWDER_GRASS, GEN_6);
-        ASSUME(IsPowderMove(MOVE_SPORE));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_CHIKORITA);
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
+        PLAYER(species) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_HYPNOSIS); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SPORE); }
-    } SCENE {
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
+        TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_HYPNOSIS); } // Both get -10
     }
 }

@@ -37,7 +37,7 @@ static void SetArenaPrize(void);
 static void GiveArenaPrize(void);
 static void BufferArenaOpponentName(void);
 static void SpriteCB_JudgmentIcon(struct Sprite *sprite);
-static void ShowJudgmentSprite(u8 x, u8 y, u8 category, enum BattlerId battler);
+static void ShowJudgmentSprite(u8 x, u8 y, u8 category, u8 battler);
 
 #define JUDGMENT_STATE_FINISHED 8
 
@@ -105,6 +105,8 @@ static const struct SpriteTemplate sSpriteTemplate_JudgmentIcon =
     .paletteTag = TAG_NONE,
     .oam = &sOam_JudgmentIcon,
     .anims = sAnims_JudgmentIcon,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_JudgmentIcon,
 };
 
@@ -114,7 +116,7 @@ static const struct CompressedSpriteSheet sBattleArenaJudgmentSymbolsSpriteSheet
     {0}
 };
 
-static void (*const sArenaFunctions[])(void) =
+static void (* const sArenaFunctions[])(void) =
 {
     [BATTLE_ARENA_FUNC_INIT]             = InitArenaChallenge,
     [BATTLE_ARENA_FUNC_GET_DATA]         = GetArenaData,
@@ -163,7 +165,7 @@ u8 BattleArena_ShowJudgmentWindow(u8 *state)
         BeginNormalPaletteFade(0x7FFFFF1C, 4, 0, 8, RGB_BLACK);
         SetGpuReg(REG_OFFSET_WININ, (WININ_WIN0_ALL & ~WININ_WIN0_BG0) | WININ_WIN1_ALL);
         LoadCompressedSpriteSheet(sBattleArenaJudgmentSymbolsSpriteSheet);
-        LoadPalette(gBattleArenaJudgmentSymbolsPalette, OBJ_PLTT_ID(15), PLTT_SIZE_4BPP);
+        LoadCompressedPalette(gBattleArenaJudgmentSymbolsPalette, OBJ_PLTT_ID(15), PLTT_SIZE_4BPP);
         gBattle_WIN0H = 0xFF;
         gBattle_WIN0V = 0x70;
         (*state)++;
@@ -212,8 +214,8 @@ u8 BattleArena_ShowJudgmentWindow(u8 *state)
         break;
     case 4:
         PlaySE(SE_ARENA_TIMEUP1);
-        ShowJudgmentSprite(80, 40, ARENA_CATEGORY_MIND, GetBattlerAtPosition(B_POSITION_PLAYER_LEFT));
-        ShowJudgmentSprite(160, 40, ARENA_CATEGORY_MIND, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT));
+        ShowJudgmentSprite(80, 40, ARENA_CATEGORY_MIND, B_POSITION_PLAYER_LEFT);
+        ShowJudgmentSprite(160, 40, ARENA_CATEGORY_MIND, B_POSITION_OPPONENT_LEFT);
         BattleStringExpandPlaceholdersToDisplayedString(gText_Judgment);
         BattlePutTextOnWindow(gDisplayedStringBattle, ARENA_WIN_JUDGMENT_TITLE);
         (*state)++;
@@ -221,8 +223,8 @@ u8 BattleArena_ShowJudgmentWindow(u8 *state)
         break;
     case 5:
         PlaySE(SE_ARENA_TIMEUP1);
-        ShowJudgmentSprite(80, 56, ARENA_CATEGORY_SKILL, GetBattlerAtPosition(B_POSITION_PLAYER_LEFT));
-        ShowJudgmentSprite(160, 56, ARENA_CATEGORY_SKILL, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT));
+        ShowJudgmentSprite(80, 56, ARENA_CATEGORY_SKILL, B_POSITION_PLAYER_LEFT);
+        ShowJudgmentSprite(160, 56, ARENA_CATEGORY_SKILL, B_POSITION_OPPONENT_LEFT);
         BattleStringExpandPlaceholdersToDisplayedString(gText_Judgment);
         BattlePutTextOnWindow(gDisplayedStringBattle, ARENA_WIN_JUDGMENT_TITLE);
         (*state)++;
@@ -230,8 +232,8 @@ u8 BattleArena_ShowJudgmentWindow(u8 *state)
         break;
     case 6:
         PlaySE(SE_ARENA_TIMEUP1);
-        ShowJudgmentSprite(80, 72, ARENA_CATEGORY_BODY, GetBattlerAtPosition(B_POSITION_PLAYER_LEFT));
-        ShowJudgmentSprite(160, 72, ARENA_CATEGORY_BODY, GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT));
+        ShowJudgmentSprite(80, 72, ARENA_CATEGORY_BODY, B_POSITION_PLAYER_LEFT);
+        ShowJudgmentSprite(160, 72, ARENA_CATEGORY_BODY, B_POSITION_OPPONENT_LEFT);
         BattleStringExpandPlaceholdersToDisplayedString(gText_Judgment);
         BattlePutTextOnWindow(gDisplayedStringBattle, ARENA_WIN_JUDGMENT_TITLE);
         (*state)++;
@@ -281,7 +283,7 @@ u8 BattleArena_ShowJudgmentWindow(u8 *state)
     return result;
 }
 
-static void ShowJudgmentSprite(u8 x, u8 y, u8 category, enum BattlerId battler)
+static void ShowJudgmentSprite(u8 x, u8 y, u8 category, u8 battler)
 {
     int animNum = 0;
     int pointsPlayer = 0;
@@ -294,15 +296,15 @@ static void ShowJudgmentSprite(u8 x, u8 y, u8 category, enum BattlerId battler)
     {
     case ARENA_CATEGORY_MIND:
         pointsPlayer = mindPoints[battler];
-        pointsOpponent = mindPoints[GetOppositeBattler(battler)];
+        pointsOpponent = mindPoints[BATTLE_OPPOSITE(battler)];
         break;
     case ARENA_CATEGORY_SKILL:
         pointsPlayer = skillPoints[battler];
-        pointsOpponent = skillPoints[GetOppositeBattler(battler)];
+        pointsOpponent = skillPoints[BATTLE_OPPOSITE(battler)];
         break;
     case ARENA_CATEGORY_BODY:
         pointsPlayer = (gBattleMons[battler].hp * 100) / hpAtStart[battler];
-        pointsOpponent = (gBattleMons[GetOppositeBattler(battler)].hp * 100) / hpAtStart[GetOppositeBattler(battler)];
+        pointsOpponent = (gBattleMons[BATTLE_OPPOSITE(battler)].hp * 100) / hpAtStart[BATTLE_OPPOSITE(battler)];
         break;
     }
 
@@ -310,7 +312,7 @@ static void ShowJudgmentSprite(u8 x, u8 y, u8 category, enum BattlerId battler)
     {
         animNum = ANIM_ICON_CIRCLE;
         // +2 to score total for winning
-        if (battler != B_BATTLER_0)
+        if (battler != 0)
             gBattleTextBuff2[0] += 2;
         else
             gBattleTextBuff1[0] += 2;
@@ -319,7 +321,7 @@ static void ShowJudgmentSprite(u8 x, u8 y, u8 category, enum BattlerId battler)
     {
         animNum = ANIM_ICON_TRIANGLE;
         // +1 to score total for a tie
-        if (battler != B_BATTLER_0)
+        if (battler != 0)
             gBattleTextBuff2[0] += 1;
         else
             gBattleTextBuff1[0] += 1;
@@ -353,70 +355,67 @@ void BattleArena_InitPoints(void)
     hpAtStart[1] = gBattleMons[1].hp;
 }
 
-void BattleArena_AddMindPoints(enum BattlerId battler)
+void BattleArena_AddMindPoints(u8 battler)
 {
 // All moves with power != 0 give 1 point, with the following exceptions:
 //    - Counter, Mirror Coat, and Bide give 0 points
 //    - Fake Out subtracts 1 point
-// All status moves give 0 points, with the following exceptions:
+// All moves with power == 0 give 0 points, with the following exceptions:
 //    - Protect, Detect, and Endure subtract 1 point
-    enum BattleMoveEffects effect = GetMoveEffect(gCurrentMove);
 
-    if (effect == EFFECT_FIRST_TURN_ONLY
-     || effect == EFFECT_PROTECT
-     || effect == EFFECT_ENDURE)
+    if (gMovesInfo[gCurrentMove].effect == EFFECT_FIRST_TURN_ONLY
+     || gMovesInfo[gCurrentMove].effect == EFFECT_PROTECT
+     || gMovesInfo[gCurrentMove].effect == EFFECT_ENDURE)
     {
         gBattleStruct->arenaMindPoints[battler]--;
     }
-    else if (!IsBattleMoveStatus(gCurrentMove)
-          && effect != EFFECT_REFLECT_DAMAGE
-          && effect != EFFECT_BIDE)
+    else if (gMovesInfo[gCurrentMove].power != 0
+          && gMovesInfo[gCurrentMove].effect != EFFECT_COUNTER
+          && gMovesInfo[gCurrentMove].effect != EFFECT_MIRROR_COAT
+          && gMovesInfo[gCurrentMove].effect != EFFECT_METAL_BURST
+          && gMovesInfo[gCurrentMove].effect != EFFECT_BIDE)
     {
         gBattleStruct->arenaMindPoints[battler]++;
     }
 }
 
-void BattleArena_AddSkillPoints(enum BattlerId battlerAtk)
+void BattleArena_AddSkillPoints(u8 battler)
 {
     s8 *skillPoints = gBattleStruct->arenaSkillPoints;
 
-    if (gBattleStruct->unableToUseMove)
-        return;
-
-    if (gBattleStruct->battlerState[battlerAtk].alreadyStatusedMoveAttempt)
+    if (gHitMarker & HITMARKER_OBEYS)
     {
-        gBattleStruct->battlerState[battlerAtk].alreadyStatusedMoveAttempt = FALSE;
-        skillPoints[battlerAtk] -= 2;
-        return;
-    }
-
-    for (enum BattlerId battlerDef = 0; battlerDef < gBattlersCount; battlerDef++)
-    {
-        if (IsBattlerUnaffectedByMove(battlerDef))
+        u8 *failedMoveBits = &gBattleStruct->alreadyStatusedMoveAttempt;
+        if (*failedMoveBits & (1u << battler))
         {
-            if (!(gBattleStruct->moveResultFlags[battlerDef] & MOVE_RESULT_MISSED))
-                skillPoints[battlerAtk] -= 2;
+            *failedMoveBits &= ~((1u << battler));
+            skillPoints[battler] -= 2;
         }
-        else if ((gBattleStruct->moveResultFlags[battlerDef] & MOVE_RESULT_HIGH_EFFECTIVENESS) && (gBattleStruct->moveResultFlags[battlerDef] & MOVE_RESULT_LOW_EFFECTIVENESS))
+        else if (gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
         {
-            skillPoints[battlerAtk] += 1;
+            if (!(gMoveResultFlags & MOVE_RESULT_MISSED) || gBattleCommunication[MISS_TYPE] != B_MSG_PROTECTED)
+                skillPoints[battler] -= 2;
         }
-        else if (gBattleStruct->moveResultFlags[battlerDef] & MOVE_RESULT_HIGH_EFFECTIVENESS)
+        else if ((gMoveResultFlags & MOVE_RESULT_SUPER_EFFECTIVE) && (gMoveResultFlags & MOVE_RESULT_NOT_VERY_EFFECTIVE))
         {
-            skillPoints[battlerAtk] += 2;
+            skillPoints[battler] += 1;
         }
-        else if (gBattleStruct->moveResultFlags[battlerDef] & MOVE_RESULT_LOW_EFFECTIVENESS)
+        else if (gMoveResultFlags & MOVE_RESULT_SUPER_EFFECTIVE)
         {
-            skillPoints[battlerAtk] -= 1;
+            skillPoints[battler] += 2;
         }
-        else if (!gProtectStructs[battlerDef].protected)
+        else if (gMoveResultFlags & MOVE_RESULT_NOT_VERY_EFFECTIVE)
         {
-            skillPoints[battlerAtk] += 1;
+            skillPoints[battler] -= 1;
+        }
+        else if (!gProtectStructs[battler].protected)
+        {
+            skillPoints[battler] += 1;
         }
     }
 }
 
-void BattleArena_DeductSkillPoints(enum BattlerId battler, enum StringID stringId)
+void BattleArena_DeductSkillPoints(u8 battler, u16 stringId)
 {
     s8 *skillPoints = gBattleStruct->arenaSkillPoints;
 
@@ -425,36 +424,40 @@ void BattleArena_DeductSkillPoints(enum BattlerId battler, enum StringID stringI
     case STRINGID_PKMNSXMADEYUSELESS:
     case STRINGID_PKMNSXMADEITINEFFECTIVE:
     case STRINGID_PKMNSXPREVENTSFLINCHING:
-    case STRINGID_PKMNSXBLOCKSY:
+    case STRINGID_PKMNSXBLOCKSY2:
+    case STRINGID_PKMNSXPREVENTSYLOSS:
     case STRINGID_PKMNSXMADEYINEFFECTIVE:
+    case STRINGID_PKMNSXPREVENTSBURNS:
+    case STRINGID_PKMNSXBLOCKSY:
     case STRINGID_PKMNPROTECTEDBY:
     case STRINGID_PKMNPREVENTSUSAGE:
     case STRINGID_PKMNRESTOREDHPUSING:
+    case STRINGID_PKMNPREVENTSPARALYSISWITH:
     case STRINGID_PKMNPREVENTSROMANCEWITH:
+    case STRINGID_PKMNPREVENTSPOISONINGWITH:
     case STRINGID_PKMNPREVENTSCONFUSIONWITH:
     case STRINGID_PKMNRAISEDFIREPOWERWITH:
     case STRINGID_PKMNANCHORSITSELFWITH:
+    case STRINGID_PKMNPREVENTSSTATLOSSWITH:
     case STRINGID_PKMNSTAYEDAWAKEUSING:
         skillPoints[battler] -= 3;
-        break;
-    default:
         break;
     }
 }
 
-static void UNUSED UpdateHPAtStart(enum BattlerId battler)
+static void UNUSED UpdateHPAtStart(u8 battler)
 {
     u16 *hpAtStart = gBattleStruct->arenaStartHp;
 
     hpAtStart[battler] = gBattleMons[battler].hp;
-    if (hpAtStart[GetOppositeBattler(battler)] > gBattleMons[GetOppositeBattler(battler)].hp)
-        hpAtStart[GetOppositeBattler(battler)] = gBattleMons[GetOppositeBattler(battler)].hp;
+    if (hpAtStart[BATTLE_OPPOSITE(battler)] > gBattleMons[BATTLE_OPPOSITE(battler)].hp)
+        hpAtStart[BATTLE_OPPOSITE(battler)] = gBattleMons[BATTLE_OPPOSITE(battler)].hp;
 }
 
 static void InitArenaChallenge(void)
 {
     bool32 isCurrent;
-    enum FrontierLevelMode lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
+    u32 lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
 
     gSaveBlock2Ptr->frontier.challengeStatus = 0;
     gSaveBlock2Ptr->frontier.curChallengeBattleNum = 0;
@@ -469,12 +472,12 @@ static void InitArenaChallenge(void)
         gSaveBlock2Ptr->frontier.arenaWinStreaks[lvlMode] = 0;
 
     SetDynamicWarp(0, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, WARP_ID_NONE);
-    TRAINER_BATTLE_PARAM.opponentA = 0;
+    gTrainerBattleOpponent_A = 0;
 }
 
 static void GetArenaData(void)
 {
-    enum FrontierLevelMode lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
+    u32 lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
 
     switch (gSpecialVar_0x8005)
     {
@@ -495,7 +498,7 @@ static void GetArenaData(void)
 
 static void SetArenaData(void)
 {
-    enum FrontierLevelMode lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
+    u32 lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
 
     switch (gSpecialVar_0x8005)
     {
@@ -535,7 +538,7 @@ static void SaveArenaChallenge(void)
 
 static void SetArenaPrize(void)
 {
-    enum FrontierLevelMode lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
+    u32 lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
 
     if (gSaveBlock2Ptr->frontier.arenaWinStreaks[lvlMode] > 41)
         gSaveBlock2Ptr->frontier.arenaPrize = sLongStreakPrizeItems[Random() % ARRAY_COUNT(sLongStreakPrizeItems)];
@@ -559,7 +562,7 @@ static void GiveArenaPrize(void)
 
 static void BufferArenaOpponentName(void)
 {
-    GetFrontierTrainerName(gStringVar1, TRAINER_BATTLE_PARAM.opponentA);
+    GetFrontierTrainerName(gStringVar1, gTrainerBattleOpponent_A);
 }
 
 void DrawArenaRefereeTextBox(void)

@@ -4,11 +4,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_util.h"
-#include "battle_ai_items.h"
-#include "battle_ai_switch.h"
 #include "battle_ai_main.h"
-#include "battle_ai_record.h"
-#include "battle_stat_change.h"
 #include "battle_controllers.h"
 #include "battle_factory.h"
 #include "battle_setup.h"
@@ -27,184 +23,88 @@
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
 #include "constants/battle_move_effects.h"
+#include "constants/hold_effects.h"
 #include "constants/moves.h"
 #include "constants/items.h"
 #include "constants/trainers.h"
-
-#if TESTING
-#include "test/battle.h"
-#endif
 
 #define AI_ACTION_DONE          (1 << 0)
 #define AI_ACTION_FLEE          (1 << 1)
 #define AI_ACTION_WATCH         (1 << 2)
 #define AI_ACTION_DO_NOT_ATTACK (1 << 3)
 
-struct ChosenAction
-{
-    u8 moveIndex;
-    enum BattlerId target;
-};
-
-static struct ChosenAction ChooseMoveOrAction(enum BattlerId battler);
-static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler);
-static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk);
-static inline void BattleAI_DoAIProcessing(struct AiThinkingStruct *aiThink, enum BattlerId battlerAtk, enum BattlerId battlerDef);
-static inline void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink, struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef);
-static bool32 IsPinchBerryItemEffect(enum HoldEffect holdEffect);
-static bool32 DoesAbilityBenefitFromSunOrRain(enum BattlerId battler, enum Ability ability, u32 weather);
-static void AI_CompareDamagingMoves(enum BattlerId battlerAtk, enum BattlerId battlerDef);
-static u32 GetWindAbilityScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct AiLogicData *aiData);
+static u32 ChooseMoveOrAction_Singles(u32 battlerAi);
+static u32 ChooseMoveOrAction_Doubles(u32 battlerAi);
+static inline void BattleAI_DoAIProcessing(struct AI_ThinkingStruct *aiThink, u32 battlerAi, u32 battlerDef);
+static bool32 IsPinchBerryItemEffect(u32 holdEffect);
+static void AI_CompareDamagingMoves(u32 battlerAtk, u32 battlerDef);
 
 // ewram
 EWRAM_DATA const u8 *gAIScriptPtr = NULL;   // Still used in contests
+EWRAM_DATA u8 sBattler_AI = 0;
 EWRAM_DATA AiScoreFunc sDynamicAiFunc = NULL;
-EWRAM_DATA AiSwitchFunc gDynamicAiSwitchFunc = NULL;
 
 // const rom data
-static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_TryToFaint(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_CheckViability(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_ForceSetupFirstTurn(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_Risky(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_TryTo2HKO(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_AttacksPartner(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_PreferBatonPass(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_Roaming(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_Safari(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_FirstBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static bool32 ShouldTriggerPartnerAbility(enum BattlerId battlerAtk, enum Move move, enum Ability ability);
-static s32 AI_PowerfulStatus(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_DynamicFunc(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_PredictSwitch(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
-static s32 AI_CheckPpStall(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
+static s32 AI_CheckBadMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_TryToFaint(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_CheckViability(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_ForceSetupFirstTurn(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_Risky(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_PreferStrongestMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_PreferBatonPass(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_HPAware(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_Roaming(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_Safari(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_FirstBattle(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_DoubleBattle(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_PowerfulStatus(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
+static s32 AI_DynamicFunc(u32 battlerAtk, u32 battlerDef, u32 move, s32 score);
 
-static s32 (*const sBattleAiFuncTable[])(enum BattlerId, enum BattlerId, enum Move, s32) =
+
+static s32 (*const sBattleAiFuncTable[])(u32, u32, u32, s32) =
 {
     [0] = AI_CheckBadMove,           // AI_FLAG_CHECK_BAD_MOVE
     [1] = AI_TryToFaint,             // AI_FLAG_TRY_TO_FAINT
     [2] = AI_CheckViability,         // AI_FLAG_CHECK_VIABILITY
     [3] = AI_ForceSetupFirstTurn,    // AI_FLAG_FORCE_SETUP_FIRST_TURN
     [4] = AI_Risky,                  // AI_FLAG_RISKY
-    [5] = AI_TryTo2HKO,              // AI_FLAG_TRY_TO_2HKO
+    [5] = AI_PreferStrongestMove,    // AI_FLAG_PREFER_STRONGEST_MOVE
     [6] = AI_PreferBatonPass,        // AI_FLAG_PREFER_BATON_PASS
     [7] = AI_DoubleBattle,           // AI_FLAG_DOUBLE_BATTLE
     [8] = AI_HPAware,                // AI_FLAG_HP_AWARE
     [9] = AI_PowerfulStatus,         // AI_FLAG_POWERFUL_STATUS
     [10] = NULL,                     // AI_FLAG_NEGATE_UNAWARE
     [11] = NULL,                     // AI_FLAG_WILL_SUICIDE
-    [12] = NULL,                     // AI_FLAG_PREFER_STATUS_MOVES
-    [13] = NULL,                     // AI_FLAG_STALL
-    [14] = NULL,                     // AI_FLAG_SMART_SWITCHING
-    [15] = NULL,                     // AI_FLAG_ACE_POKEMON
-    [16] = NULL,                     // AI_FLAG_OMNISCIENT
-    [17] = NULL,                     // AI_FLAG_SMART_MON_CHOICES
-    [18] = NULL,                     // AI_FLAG_CONSERVATIVE
-    [19] = NULL,                     // AI_FLAG_SEQUENCE_SWITCHING
-    [20] = NULL,                     // AI_FLAG_DOUBLE_ACE_POKEMON
-    [21] = NULL,                     // AI_FLAG_WEIGH_ABILITY_PREDICTION
-    [22] = NULL,                     // AI_FLAG_PREFER_HIGHEST_DAMAGE_MOVE
-    [23] = AI_PredictSwitch,         // AI_FLAG_PREDICT_SWITCH
-    [24] = NULL,                     // AI_FLAG_PREDICT_INCOMING_MON
-    [25] = AI_CheckPpStall,          // AI_FLAG_PP_STALL_PREVENTION
-    [26] = NULL,                     // AI_FLAG_PREDICT_MOVE
-    [27] = NULL,                     // AI_FLAG_SMART_TERA
-    [28] = NULL,                     // AI_FLAG_ASSUME_STAB
-    [29] = NULL,                     // AI_FLAG_ASSUME_STATUS_MOVES
-    [30] = AI_AttacksPartner,        // AI_FLAG_ATTACKS_PARTNER
-    [31] = NULL,                     // AI_FLAG_KNOW_OPPONENT_PARTY
-    [32] = NULL,                     // AI_FLAG_RANDOMIZE_SWITCHIN
-    [33] = NULL,                     // AI_FLAG_RANDOMIZE_PARTY_INDICES
-    [34] = NULL,                     // AI_FLAG_ABILITY_OMNISCIENCE
-    [35] = NULL,                     // AI_FLAG_ITEM_OMNISCIENCE
-    [36] = NULL,                     // AI_FLAG_MOVE_OMNISCIENCE
-    [37] = NULL,                     // Unused
-    [38] = NULL,                     // Unused
-    [39] = NULL,                     // Unused
-    [40] = NULL,                     // Unused
-    [41] = NULL,                     // Unused
-    [42] = NULL,                     // Unused
-    [43] = NULL,                     // Unused
-    [44] = NULL,                     // Unused
-    [45] = NULL,                     // Unused
-    [46] = NULL,                     // Unused
-    [47] = NULL,                     // Unused
-    [48] = NULL,                     // Unused
-    [49] = NULL,                     // Unused
-    [50] = NULL,                     // Unused
-    [51] = NULL,                     // Unused
-    [52] = NULL,                     // Unused
-    [53] = NULL,                     // Unused
-    [54] = NULL,                     // Unused
-    [55] = NULL,                     // Unused
-    [56] = NULL,                     // Unused
-    [57] = NULL,                     // Unused
-    [58] = NULL,                     // Unused
-    [59] = NULL,                     // Unused
-    [60] = AI_DynamicFunc,          // AI_FLAG_DYNAMIC_FUNC
-    [61] = AI_Roaming,              // AI_FLAG_ROAMING
-    [62] = AI_Safari,               // AI_FLAG_SAFARI
-    [63] = AI_FirstBattle,          // AI_FLAG_FIRST_BATTLE
+    [12] = NULL,                     // Unused
+    [13] = NULL,                     // Unused
+    [14] = NULL,                     // Unused
+    [15] = NULL,                     // Unused
+    [16] = NULL,                     // Unused
+    [17] = NULL,                     // Unused
+    [18] = NULL,                     // Unused
+    [19] = NULL,                     // Unused
+    [20] = NULL,                     // Unused
+    [21] = NULL,                     // Unused
+    [22] = NULL,                     // Unused
+    [23] = NULL,                     // Unused
+    [24] = NULL,                     // Unused
+    [25] = NULL,                     // Unused
+    [26] = NULL,                     // Unused
+    [27] = NULL,                     // Unused
+    [28] = AI_DynamicFunc,          // AI_FLAG_DYNAMIC_FUNC
+    [29] = AI_Roaming,              // AI_FLAG_ROAMING
+    [30] = AI_Safari,               // AI_FLAG_SAFARI
+    [31] = AI_FirstBattle,          // AI_FLAG_FIRST_BATTLE
 };
 
 // Functions
-void AIDebugTimerStart()
-{
-    // Set delay timer to count how long it takes for AI to choose action/move
-    if ((TESTING && gBattleTurnCounter == 0) || DEBUG_AI_DELAY_TIMER)
-        gBattleStruct->aiDelayTimer = gMain.vblankCounter1;
-    if (!TESTING && DEBUG_AI_DELAY_TIMER)
-        CycleCountStart();
-}
-
-void AIDebugTimerEnd()
-{
-    // We add to existing to compound multiple calls
-    if ((TESTING && gBattleTurnCounter == 0) || DEBUG_AI_DELAY_TIMER)
-        gBattleStruct->aiDelayFrames += gMain.vblankCounter1 - gBattleStruct->aiDelayTimer;
-    if (!TESTING && DEBUG_AI_DELAY_TIMER)
-        gBattleStruct->aiDelayCycles += CycleCountEnd();
-}
-
-void BattleAI_SetupAIData(u8 defaultScoreMoves, enum BattlerId battler)
-{
-    u32 moveLimitations;
-    u64 flags[MAX_BATTLERS_COUNT];
-
-    // Clear AI data but preserve the flags.
-    memcpy(&flags[0], &gAiThinkingStruct->aiFlags[0], sizeof(u64) * MAX_BATTLERS_COUNT);
-    memset(gAiThinkingStruct, 0, sizeof(struct AiThinkingStruct));
-    memcpy(&gAiThinkingStruct->aiFlags[0], &flags[0], sizeof(u64) * MAX_BATTLERS_COUNT);
-
-    moveLimitations = gAiLogicData->moveLimitations[battler];
-
-    // Conditional score reset, unlike Ruby.
-    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-    {
-        if (moveLimitations & (1u << moveIndex))
-            SET_SCORE(battler, moveIndex, 0);
-        else if (defaultScoreMoves & 1)
-            SET_SCORE(battler, moveIndex, AI_SCORE_DEFAULT);
-        else
-            SET_SCORE(battler, moveIndex, 0);
-
-        defaultScoreMoves >>= 1;
-    }
-
-    gAiBattleData->chosenTarget[battler] = SetRandomTarget(battler);
-}
-
 void BattleAI_SetupItems(void)
 {
-    u8 *data = (u8 *)gBattleHistory;
-    u32 trainerId = TRAINER_BATTLE_PARAM.opponentA;
-    if (IsSpecialTrainer(trainerId))
-        trainerId = TRAINER_NONE;
-    const enum Item *items = GetTrainerItemsFromId(trainerId);
+    s32 i;
+    u8 *data = (u8 *)BATTLE_HISTORY;
+    const u16 *items = GetTrainerItemsFromId(gTrainerBattleOpponent_A);
 
-    for (u32 i = 0; i < sizeof(struct BattleHistory); i++)
+    for (i = 0; i < sizeof(struct BattleHistory); i++)
         data[i] = 0;
 
     // Items are allowed to use in ONLY trainer battles.
@@ -215,30 +115,30 @@ void BattleAI_SetupItems(void)
             )
        )
     {
-        for (u32 itemIndex = 0; itemIndex < MAX_TRAINER_ITEMS; itemIndex++)
+        for (i = 0; i < MAX_TRAINER_ITEMS; i++)
         {
-            if (items[itemIndex] != ITEM_NONE)
+            if (items[i] != ITEM_NONE)
             {
-                gBattleHistory->trainerItems[gBattleHistory->itemsNo] = items[itemIndex];
-                gBattleHistory->itemsNo++;
+                BATTLE_HISTORY->trainerItems[BATTLE_HISTORY->itemsNo] = items[i];
+                BATTLE_HISTORY->itemsNo++;
             }
         }
     }
 }
 
-static u64 GetWildAiFlags(void)
+static u32 GetWildAiFlags(void)
 {
-    u32 avgLevel = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL);
-    u64 flags = 0;
+    u32 avgLevel = GetMonData(&gEnemyParty[0], MON_DATA_LEVEL);
+    u32 flags = 0;
 
     if (IsDoubleBattle())
-        avgLevel = (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_LEVEL) + GetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_LEVEL)) / 2;
+        avgLevel = (GetMonData(&gEnemyParty[0], MON_DATA_LEVEL) + GetMonData(&gEnemyParty[1], MON_DATA_LEVEL)) / 2;
 
     flags |= AI_FLAG_CHECK_BAD_MOVE;
     if (avgLevel >= 20)
         flags |= AI_FLAG_CHECK_VIABILITY;
     if (avgLevel >= 60)
-        flags |= AI_FLAG_TRY_TO_2HKO;
+        flags |= AI_FLAG_PREFER_STRONGEST_MOVE;
     if (avgLevel >= 80)
         flags |= AI_FLAG_HP_AWARE;
 
@@ -248,22 +148,12 @@ static u64 GetWildAiFlags(void)
     return flags;
 }
 
-static bool32 IsSmartBattle(void)
+static u32 GetAiFlags(u16 trainerId)
 {
-    if (IsSpecialTrainer(TRAINER_BATTLE_PARAM.opponentA))
-        return FALSE; // Don't set flags for link battle unless Battle Tower link multi mode
+    u32 flags = 0;
 
-    return gBattleTypeFlags & BATTLE_TYPE_HAS_AI || IsWildMonSmart();
-}
-
-static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
-{
-    u64 flags = 0;
-
-    if (!IsSmartBattle())
-    {
+    if (!(gBattleTypeFlags & BATTLE_TYPE_HAS_AI) && !IsWildMonSmart())
         return 0;
-    }
     if (trainerId == 0xFFFF)
     {
         flags = GetWildAiFlags();
@@ -271,7 +161,7 @@ static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
     else
     {
         if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
-            flags = GetAiScriptsInRecordedBattle(battler);
+            flags = GetAiScriptsInRecordedBattle();
         else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
             flags = AI_FLAG_SAFARI;
         else if (gBattleTypeFlags & BATTLE_TYPE_ROAMER)
@@ -286,7 +176,7 @@ static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
             flags = GetTrainerAIFlagsFromId(trainerId);
     }
 
-    if (IsDoubleBattle() && flags != 0)
+    if (IsDoubleBattle())
     {
         flags |= AI_FLAG_DOUBLE_BATTLE;
     }
@@ -294,10 +184,6 @@ static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
     // Automatically includes AI_FLAG_SMART_MON_CHOICES to improve smart switching
     if (flags & AI_FLAG_SMART_SWITCHING)
         flags |= AI_FLAG_SMART_MON_CHOICES;
-
-    // Automatically includes AI_FLAG_PREDICT_SWITCH if AI_FLAG_PREDICT_INCOMING_MON is being used
-    if (flags & AI_FLAG_PREDICT_INCOMING_MON)
-        flags |= AI_FLAG_PREDICT_SWITCH;
 
     if (sDynamicAiFunc != NULL)
         flags |= AI_FLAG_DYNAMIC_FUNC;
@@ -308,306 +194,104 @@ static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
 void BattleAI_SetupFlags(void)
 {
     if (IsAiVsAiBattle())
-        gAiThinkingStruct->aiFlags[B_BATTLER_0] = GetAiFlags(gPartnerTrainerId, B_BATTLER_0);
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_PLAYER_LEFT] = GetAiFlags(gPartnerTrainerId);
     else
-        gAiThinkingStruct->aiFlags[B_BATTLER_0] = 0; // player has no AI
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_PLAYER_LEFT] = 0; // player has no AI
 
     if (DEBUG_OVERWORLD_MENU && gIsDebugBattle)
     {
-        gAiThinkingStruct->aiFlags[B_BATTLER_1] = gDebugAIFlags;
-        gAiThinkingStruct->aiFlags[B_BATTLER_3] = gDebugAIFlags;
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_LEFT] = gDebugAIFlags;
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_RIGHT] = gDebugAIFlags;
         return;
     }
 
     if (IsWildMonSmart() && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER)))
     {
         // smart wild AI
-        gAiThinkingStruct->aiFlags[B_BATTLER_1] = GetAiFlags(0xFFFF, B_BATTLER_1);
-        gAiThinkingStruct->aiFlags[B_BATTLER_3] = GetAiFlags(0xFFFF, B_BATTLER_3);
-
-        // The check is here because wild natural enemies are not symmetrical.
-        if (WE_WILD_NATURAL_ENEMIES && IsDoubleBattle())
-        {
-            enum Species speciesLeft = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
-            enum Species speciesRight = GetMonData(&gParties[B_TRAINER_OPPONENT_A][1], MON_DATA_SPECIES);
-            if (IsNaturalEnemy(speciesLeft, speciesRight))
-                gAiThinkingStruct->aiFlags[B_BATTLER_1] |= AI_FLAG_ATTACKS_PARTNER;
-            if (IsNaturalEnemy(speciesRight, speciesLeft))
-                gAiThinkingStruct->aiFlags[B_BATTLER_3] |= AI_FLAG_ATTACKS_PARTNER;
-        }
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_LEFT] = GetAiFlags(0xFFFF);
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_RIGHT] = GetAiFlags(0xFFFF);
     }
     else
     {
-        gAiThinkingStruct->aiFlags[B_BATTLER_1] = GetAiFlags(TRAINER_BATTLE_PARAM.opponentA, B_BATTLER_1);
-        if ((TRAINER_BATTLE_PARAM.opponentB != 0) && (TRAINER_BATTLE_PARAM.opponentB != 0xFFFF))
-            gAiThinkingStruct->aiFlags[B_BATTLER_3] = GetAiFlags(TRAINER_BATTLE_PARAM.opponentB, B_BATTLER_3);
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_LEFT] = GetAiFlags(gTrainerBattleOpponent_A);
+        if (gTrainerBattleOpponent_B != 0)
+            AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_RIGHT] = GetAiFlags(gTrainerBattleOpponent_B);
         else
-            gAiThinkingStruct->aiFlags[B_BATTLER_3] = gAiThinkingStruct->aiFlags[B_BATTLER_1];
+            AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_RIGHT] = AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_LEFT];
     }
 
     if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
     {
-        gAiThinkingStruct->aiFlags[B_BATTLER_2] = GetAiFlags(gPartnerTrainerId, B_BATTLER_2);
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_PLAYER_RIGHT] = GetAiFlags(gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE));
     }
     else if (IsDoubleBattle() && IsAiVsAiBattle())
     {
-        gAiThinkingStruct->aiFlags[B_BATTLER_2] = gAiThinkingStruct->aiFlags[B_BATTLER_0];
-    }
-    else // Assign ai flags for player for prediction
-    {
-        u64 aiFlags = GetAiFlags(TRAINER_BATTLE_PARAM.opponentA, B_BATTLER_1)
-                    | GetAiFlags(TRAINER_BATTLE_PARAM.opponentB, B_BATTLER_3);
-        gAiThinkingStruct->aiFlags[B_BATTLER_2] = aiFlags;
-        gAiThinkingStruct->aiFlags[B_BATTLER_0] = aiFlags;
-    }
-}
-
-bool32 BattlerChooseNonMoveAction(void)
-{
-    if (gAiThinkingStruct->aiAction & AI_ACTION_FLEE)
-    {
-        gAiBattleData->actionFlee = TRUE;
-        return TRUE;
-    }
-
-    if (gAiThinkingStruct->aiAction & AI_ACTION_WATCH)
-    {
-        gAiBattleData->choiceWatch = TRUE;
-        return TRUE;
-    }
-
-    return FALSE;
-}
-
-void SetupAIPredictionData(enum BattlerId battler, enum SwitchType switchType)
-{
-    gAiLogicData->aiPredictionInProgress = TRUE;
-
-    // Switch prediction
-    if (IsAiFlagPresent(AI_FLAG_PREDICT_SWITCH))
-    {
-        enum SwitchType switchType = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
-        gAiLogicData->mostSuitableMonId[battler] = GetMostSuitableMonToSwitchInto(battler, switchType);
-        if (ShouldSwitch(battler))
-            gAiLogicData->shouldSwitch |= (1u << battler);
-        gBattleStruct->prevTurnSpecies[battler] = gBattleMons[battler].species;
-    }
-
-    // Move prediction
-    if (IsAiFlagPresent(AI_FLAG_PREDICT_MOVE))
-    {
-        gAiBattleData->chosenMoveIndex[battler] = BattleAI_ChooseMoveIndex(battler);
-        gAiLogicData->predictedMove[battler] = gBattleMons[battler].moves[gAiBattleData->chosenMoveIndex[battler]];
-        ModifySwitchAfterMoveScoring(battler);
-    }
-
-    gAiLogicData->aiPredictionInProgress = FALSE;
-}
-
-void ComputeAiBattlerDecisions(enum BattlerId battler)
-{
-    gAiLogicData->aiCalcInProgress = TRUE;
-
-        AIDebugTimerStart();
-
-    // Setup battler data
-    BattleAI_SetupAIData(0xF, battler);
-
-    // Determine whether AI will use predictions this turn
-
-    gAiLogicData->predictingSwitch = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_SWITCH) ? RandomPercentage(RNG_AI_PREDICT_SWITCH, PREDICT_SWITCH_CHANCE) : FALSE;
-    gAiLogicData->predictingMove = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_MOVE) ? RandomPercentage(RNG_AI_PREDICT_MOVE, PREDICT_MOVE_CHANCE) : FALSE;
-
-    // AI's switching data
-    enum SwitchType switchType = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
-    gAiLogicData->mostSuitableMonId[battler] = GetMostSuitableMonToSwitchInto(battler, switchType);
-
-    if (ShouldSwitch(battler))
-        gAiLogicData->shouldSwitch |= (1u << battler);
-
-    gBattleStruct->prevTurnSpecies[battler] = gBattleMons[battler].species;
-
-    // AI's move scoring
-    gAiBattleData->chosenMoveIndex[battler] = BattleAI_ChooseMoveIndex(battler); // Calculate score and chose move index
-    BattlerChooseNonMoveAction();
-    ModifySwitchAfterMoveScoring(battler);
-    gAiLogicData->battlerMovesScored |= 1u << battler;
-
-        AIDebugTimerEnd();
-
-    gAiLogicData->aiCalcInProgress = FALSE;
-}
-
-void ReconsiderGimmick(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
-{
-    // After choosing a move for battlerAtk assuming that a gimmick will be used, reconsider whether the gimmick is necessary.
-
-    if (gBattleStruct->gimmick.usableGimmick[battlerAtk] == GIMMICK_Z_MOVE && !ShouldUseZMove(battlerAtk, battlerDef, move))
-        SetAIUsingGimmick(battlerAtk, NO_GIMMICK);
-
-    if (gBattleStruct->gimmick.usableGimmick[battlerAtk] == GIMMICK_TERA && GetMoveEffect(move) == EFFECT_PROTECT)
-        SetAIUsingGimmick(battlerAtk, NO_GIMMICK);
-}
-
-static bool32 IsThinkingBeforePartner(enum BattlerId battler, enum BattlerId battlerPartner)
-{
-    if (!BattlerHasAi(battlerPartner))
-        return TRUE;
-
-    if (gAiLogicData->reverseBattlerLogicOrder)
-        return (battlerPartner < battler);
-
-    return (battlerPartner > battler);
-}
-
-static void SetAllyMove(u32 battler)
-{
-    enum BattlerId partnerBattler = GetPartnerBattler(battler);
-    gAiLogicData->partnerMove = MOVE_NONE; // Make sure no garbage is stored for simulation
-
-    if (!IsBattlerAlive(partnerBattler) || !IsAiBattlerAware(partnerBattler))
-    {
-        gAiLogicData->partnerMove = MOVE_NONE;
-    }
-    else if (IsThinkingBeforePartner(battler, partnerBattler))
-    {
-        // DebugPrintf("partnerBattler %d", partnerBattler );
-        gAiLogicData->partnerMoveSimulation = TRUE;
-        struct ChosenAction chosen = ChooseMoveOrAction_Doubles(partnerBattler);
-        gAiLogicData->partnerMoveSimulation = FALSE;
-        gAiLogicData->partnerMove = gBattleMons[partnerBattler].moves[chosen.moveIndex];
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_PLAYER_RIGHT] = AI_THINKING_STRUCT->aiFlags[B_POSITION_PLAYER_LEFT];
     }
     else
     {
-        // Move for battler has already been calculated so set as partner move
-        u32 moveIndex = gAiBattleData->chosenMoveIndex[partnerBattler];
-        gAiLogicData->partnerMove = gBattleMons[partnerBattler].moves[moveIndex];
+        AI_THINKING_STRUCT->aiFlags[B_POSITION_PLAYER_RIGHT] = 0; // player
     }
 }
 
-static struct ChosenAction ChooseMoveOrAction(enum BattlerId battler)
+void BattleAI_SetupAIData(u8 defaultScoreMoves, u32 battler)
 {
-    if (IsDoubleBattle())
+    s32 i;
+    u8 moveLimitations;
+    u32 flags[MAX_BATTLERS_COUNT];
+
+    // Clear AI data but preserve the flags.
+    memcpy(&flags[0], &AI_THINKING_STRUCT->aiFlags[0], sizeof(u32) * MAX_BATTLERS_COUNT);
+    memset(AI_THINKING_STRUCT, 0, sizeof(struct AI_ThinkingStruct));
+    memcpy(&AI_THINKING_STRUCT->aiFlags[0], &flags[0], sizeof(u32) * MAX_BATTLERS_COUNT);
+
+    // Conditional score reset, unlike Ruby.
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        SetAllyMove(battler);
-        return ChooseMoveOrAction_Doubles(battler);
+        if (defaultScoreMoves & 1)
+            SET_SCORE(battler, i, AI_SCORE_DEFAULT);
+        else
+            SET_SCORE(battler, i, 0);
+
+        defaultScoreMoves >>= 1;
     }
-    return ChooseMoveOrAction_Singles(battler);
-}
 
-static void SetupRandomRollsForAIMoveSelection(enum BattlerId battler)
-{
-    gAiLogicData->shouldConsiderExplosion = RandomPercentage(RNG_AI_CONSIDER_EXPLOSION, GetAIExplosionChanceFromHP(gAiLogicData->hpPercents[battler]));
-    gAiLogicData->shouldConsiderFinalGambit = RandomPercentage(RNG_AI_FINAL_GAMBIT, FINAL_GAMBIT_CHANCE);
-}
+    moveLimitations = AI_DATA->moveLimitations[battler];
 
-void AI_TrySwitchOrUseItem(enum BattlerId battler)
-{
-    struct Pokemon *party;
-    enum BattlerId battlerIn1, battlerIn2;
-    s32 lastId = GetAILastPartyIndex(battler); // + 1
-    party = GetBattlerParty(battler);
-
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    // Ignore moves that aren't possible to use.
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (gAiLogicData->shouldSwitch & (1u << battler) && IsSwitchinValid(battler))
-        {
-            if (gBattleStruct->AI_monToSwitchIntoId[battler] == PARTY_SIZE)
-            {
-                s32 monToSwitchId = gAiLogicData->mostSuitableMonId[battler];
-                if (monToSwitchId == PARTY_SIZE)
-                {
-                    GetActiveBattlerIds(battler, &battlerIn1, &battlerIn2);
-
-                    for (monToSwitchId = (lastId-1); monToSwitchId >= 0; monToSwitchId--)
-                    {
-                        if (!IsValidForBattle(&party[monToSwitchId]))
-                            continue;
-                        if (IsPartyMonOnFieldOrChosenToSwitch(battler, monToSwitchId, battlerIn1, battlerIn2))
-                            continue;
-                        if (IsPartyMonPlannedToBeSwitchedInByPartner(monToSwitchId, battler))
-                            continue;
-                        if (IsAceMon(battler, monToSwitchId))
-                            continue;
-                        break;
-                    }
-
-                }
-
-
-                if (monToSwitchId < 0)
-                {
-                    enum BattlerId battler1, battler2;
-                    s32 lastId = GetAILastPartyIndex(battler); // + 1
-
-                    if (!IsDoubleBattle())
-                    {
-                        battler2 = battler1 = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-                    }
-                    else
-                    {
-                        battler1 = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-                        battler2 = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
-                    }
-
-                    for (monToSwitchId = 0; monToSwitchId < lastId; monToSwitchId ++)
-                    {
-                        if (IsValidForBattle(&gParties[GetBattlerTrainer(battler)][monToSwitchId])
-                         && !IsPartyMonOnFieldOrChosenToSwitch(battler, monToSwitchId, battler1, battler2))
-                            break;
-                    }
-                }
-
-                gBattleStruct->AI_monToSwitchIntoId[battler] = monToSwitchId;
-            }
-
-            if (gBattleStruct->AI_monToSwitchIntoId[battler] != PARTY_SIZE)
-            {
-                BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
-                SetAIUsingGimmick(battler, NO_GIMMICK);
-                gBattleStruct->monToSwitchIntoId[battler] = gBattleStruct->AI_monToSwitchIntoId[battler];
-                gAiLogicData->monToSwitchInId[battler] = gBattleStruct->AI_monToSwitchIntoId[battler];
-                return;
-            }
-        }
-        else if (ShouldUseItem(battler))
-        {
-            SetAIUsingGimmick(battler, NO_GIMMICK);
-            return;
-        }
+        if ((1u << i) & moveLimitations)
+            SET_SCORE(battler, i, 0);
     }
 
-    BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_USE_MOVE, GetOppositeBattler(battler) << 8);
+    //sBattler_AI = battler;
+    gBattlerTarget = SetRandomTarget(sBattler_AI);
+    gBattleStruct->aiChosenTarget[sBattler_AI] = gBattlerTarget;
 }
 
-u32 BattleAI_ChooseMoveIndex(enum BattlerId battler)
+u32 BattleAI_ChooseMoveOrAction(void)
 {
-    SetAIUsingGimmick(battler, USE_GIMMICK);
-    SetupRandomRollsForAIMoveSelection(battler);
+    u32 ret;
 
-    if (gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_TERA && (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_TERA))
-        DecideTerastal(battler);
-
-    struct ChosenAction chosen = ChooseMoveOrAction(battler);
-    gAiBattleData->chosenTarget[battler] = chosen.target;
-
-    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE)
-        ReconsiderGimmick(battler, chosen.target, gBattleMons[battler].moves[chosen.moveIndex]);
+    if (!IsDoubleBattle())
+        ret = ChooseMoveOrAction_Singles(sBattler_AI);
+    else
+        ret = ChooseMoveOrAction_Doubles(sBattler_AI);
 
     // Clear protect structures, some flags may be set during AI calcs
-    // e.g. pranksterElevated from GetBattleMovePriority
+    // e.g. pranksterElevated from GetMovePriority
     memset(&gProtectStructs, 0, MAX_BATTLERS_COUNT * sizeof(struct ProtectStruct));
     #if TESTING
-    TestRunner_Battle_CheckAiMoveScores(battler);
+    TestRunner_Battle_CheckAiMoveScores(sBattler_AI);
     #endif // TESTING
-
-    return chosen.moveIndex;
+    return ret;
 }
 
-static void CopyBattlerDataToAIParty(u32 bPosition, enum BattleTrainer trainer)
+static void CopyBattlerDataToAIParty(u32 bPosition, u32 side)
 {
-    enum BattlerId battler = GetBattlerAtPosition(bPosition);
-    struct AiPartyMon *aiMon = &gAiPartyData->mons[trainer][gBattlerPartyIndexes[battler]];
+    u32 battler = GetBattlerAtPosition(bPosition);
+    struct AiPartyMon *aiMon = &AI_PARTY->mons[side][gBattlerPartyIndexes[battler]];
     struct BattlePokemon *bMon = &gBattleMons[battler];
 
     aiMon->species = bMon->species;
@@ -621,80 +305,61 @@ static void CopyBattlerDataToAIParty(u32 bPosition, enum BattleTrainer trainer)
 
 void Ai_InitPartyStruct(void)
 {
-    bool32 isOmniscient = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_OMNISCIENT) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_OMNISCIENT);
-    bool32 isAbilityOmniscient = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_ABILITY_OMNISCIENCE) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_ABILITY_OMNISCIENCE);
-    bool32 isItemOmniscient = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_ITEM_OMNISCIENCE) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_ITEM_OMNISCIENCE);
-    bool32 isMoveOmniscient = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_MOVE_OMNISCIENCE) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_MOVE_OMNISCIENCE);
-    bool32 hasPartyKnowledge = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_KNOW_OPPONENT_PARTY) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_KNOW_OPPONENT_PARTY);
+    u32 i;
+    bool32 isOmniscient = (AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_OMNISCIENT) || (AI_THINKING_STRUCT->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_OMNISCIENT);
     struct Pokemon *mon;
 
-    for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
-        gAiPartyData->count[trainer] = TrainerHasParty(trainer) ? CalculatePartyCount(trainer) : 0;
+    AI_PARTY->count[B_SIDE_PLAYER] = CalculatePlayerPartyCount();
+    AI_PARTY->count[B_SIDE_OPPONENT] = CalculateEnemyPartyCount();
 
     // Save first 2 or 4(in doubles) mons
-    CopyBattlerDataToAIParty(B_POSITION_PLAYER_LEFT, GetTrainerFromBattlePosition(B_POSITION_PLAYER_LEFT));
+    CopyBattlerDataToAIParty(B_POSITION_PLAYER_LEFT, B_SIDE_PLAYER);
     if (IsDoubleBattle())
-        CopyBattlerDataToAIParty(B_POSITION_PLAYER_RIGHT, GetTrainerFromBattlePosition(B_POSITION_PLAYER_RIGHT));
+        CopyBattlerDataToAIParty(B_POSITION_PLAYER_RIGHT, B_SIDE_PLAYER);
 
     // If player's partner is AI, save opponent mons
     if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
     {
-        CopyBattlerDataToAIParty(B_POSITION_OPPONENT_LEFT, GetTrainerFromBattlePosition(B_POSITION_OPPONENT_LEFT));
-        CopyBattlerDataToAIParty(B_POSITION_OPPONENT_RIGHT, GetTrainerFromBattlePosition(B_POSITION_OPPONENT_RIGHT));
+        CopyBattlerDataToAIParty(B_POSITION_OPPONENT_LEFT, B_SIDE_OPPONENT);
+        CopyBattlerDataToAIParty(B_POSITION_OPPONENT_RIGHT, B_SIDE_OPPONENT);
     }
 
     // Find fainted mons
-    for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
+    for (i = 0; i < AI_PARTY->count[B_SIDE_PLAYER]; i++)
     {
-        if (!TrainerHasParty(trainer))
-            continue;
+        if (GetMonData(&gPlayerParty[i], MON_DATA_HP) == 0)
+            AI_PARTY->mons[B_SIDE_PLAYER][i].isFainted = TRUE;
 
-        for (u32 monIndex = 0; monIndex < PARTY_SIZE; monIndex++)
+        if (isOmniscient)
         {
-            mon = &gParties[trainer][monIndex];
-            if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
-            {
-                if (GetMonData(mon, MON_DATA_HP) == 0)
-                    gAiPartyData->mons[trainer][monIndex].isFainted = TRUE;
-
-                if (isOmniscient || hasPartyKnowledge)
-                    gAiPartyData->mons[trainer][monIndex].species = GetMonData(mon, MON_DATA_SPECIES);
-
-                if (isOmniscient || isAbilityOmniscient)
-                    gAiPartyData->mons[trainer][monIndex].ability = GetMonAbility(mon);
-
-                if (isOmniscient || isItemOmniscient)
-                {
-                    gAiPartyData->mons[trainer][monIndex].item = GetMonData(mon, MON_DATA_HELD_ITEM);
-                    gAiPartyData->mons[trainer][monIndex].heldEffect = GetItemHoldEffect(gAiPartyData->mons[trainer][monIndex].item);
-                }
-
-                if (isOmniscient || isMoveOmniscient)
-                {
-                    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-                        gAiPartyData->mons[trainer][monIndex].moves[moveIndex] = GetMonData(mon, MON_DATA_MOVE1 + moveIndex);
-                }
-            }
+            u32 j;
+            mon = &gPlayerParty[i];
+            AI_PARTY->mons[B_SIDE_PLAYER][i].item = GetMonData(mon, MON_DATA_HELD_ITEM);
+            AI_PARTY->mons[B_SIDE_PLAYER][i].heldEffect = ItemId_GetHoldEffect(AI_PARTY->mons[B_SIDE_PLAYER][i].item);
+            AI_PARTY->mons[B_SIDE_PLAYER][i].ability = GetMonAbility(mon);
+            for (j = 0; j < MAX_MON_MOVES; j++)
+                AI_PARTY->mons[B_SIDE_PLAYER][i].moves[j] = GetMonData(mon, MON_DATA_MOVE1 + j);
         }
     }
 }
 
-void Ai_UpdateSwitchInData(enum BattlerId battler)
+void Ai_UpdateSwitchInData(u32 battler)
 {
-    enum BattleTrainer trainer = GetBattlerTrainer(battler);
-    struct AiPartyMon *aiMon = &gAiPartyData->mons[trainer][gBattlerPartyIndexes[battler]];
+    u32 i;
+    u32 side = GetBattlerSide(battler);
+    struct AiPartyMon *aiMon = &AI_PARTY->mons[side][gBattlerPartyIndexes[battler]];
 
     // See if the switched-in mon has been already in battle
     if (aiMon->wasSentInBattle)
     {
         if (aiMon->ability)
-            gBattleHistory->abilities[battler] = aiMon->ability;
+            BATTLE_HISTORY->abilities[battler] = aiMon->ability;
         if (aiMon->heldEffect)
-            gBattleHistory->itemEffects[battler] = aiMon->heldEffect;
-        for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+            BATTLE_HISTORY->itemEffects[battler] = aiMon->heldEffect;
+        for (i = 0; i < MAX_MON_MOVES; i++)
         {
-            if (aiMon->moves[moveIndex])
-                gBattleHistory->usedMoves[battler][moveIndex] = aiMon->moves[moveIndex];
+            if (aiMon->moves[i])
+                BATTLE_HISTORY->usedMoves[battler][i] = aiMon->moves[i];
         }
         aiMon->switchInCount++;
         aiMon->status = gBattleMons[battler].status1; // Copy status, because it could've been changed in battle.
@@ -704,149 +369,85 @@ void Ai_UpdateSwitchInData(enum BattlerId battler)
         ClearBattlerMoveHistory(battler);
         ClearBattlerAbilityHistory(battler);
         ClearBattlerItemEffectHistory(battler);
-        CopyBattlerDataToAIParty(GetBattlerPosition(battler), trainer);
+        CopyBattlerDataToAIParty(GetBattlerPosition(battler), side);
     }
 }
 
-void Ai_UpdateFaintData(enum BattlerId battler)
+void Ai_UpdateFaintData(u32 battler)
 {
-    struct AiPartyMon *aiMon = &gAiPartyData->mons[GetBattlerSide(battler)][gBattlerPartyIndexes[battler]];
+    struct AiPartyMon *aiMon = &AI_PARTY->mons[GetBattlerSide(battler)][gBattlerPartyIndexes[battler]];
     ClearBattlerMoveHistory(battler);
     ClearBattlerAbilityHistory(battler);
     ClearBattlerItemEffectHistory(battler);
     aiMon->isFainted = TRUE;
 }
 
-void RecordMovesBasedOnStab(enum BattlerId battler)
+void SetBattlerAiData(u32 battler, struct AiLogicData *aiData)
 {
-    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-    {
-        enum Move playerMove = gBattleMons[battler].moves[moveIndex];
-        if (IsSpeciesOfType(gBattleMons[battler].species, GetMoveType(playerMove)) && GetMovePower(playerMove) != 0)
-            RecordKnownMove(battler, playerMove);
-    }
-}
-
-void RecordStatusMoves(enum BattlerId battler)
-{
-    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-    {
-        enum Move playerMove = gBattleMons[battler].moves[moveIndex];
-        if (ShouldRecordStatusMove(playerMove))
-            RecordKnownMove(battler, playerMove);
-    }
-}
-
-void SetBattlerAiData(enum BattlerId battler, struct AiLogicData *aiData)
-{
-    enum Ability ability;
-    enum HoldEffect holdEffect;
+    u32 ability, holdEffect;
 
     ability = aiData->abilities[battler] = AI_DecideKnownAbilityForTurn(battler);
     aiData->items[battler] = gBattleMons[battler].item;
     holdEffect = aiData->holdEffects[battler] = AI_DecideHoldEffectForTurn(battler);
-    aiData->lastUsedMove[battler] = (gLastMoves[battler] == MOVE_UNAVAILABLE) ? MOVE_NONE : gLastMoves[battler];
+    aiData->holdEffectParams[battler] = GetBattlerHoldEffectParam(battler);
+    aiData->lastUsedMove[battler] = gLastMoves[battler];
     aiData->hpPercents[battler] = GetHealthPercentage(battler);
-    aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, ~(MOVE_LIMITATION_UNUSABLE));
-    aiData->speedStats[battler] = GetBattlerTotalSpeedStat(battler, ability, holdEffect);
-    aiData->dragonDartsHitsBothTarget = 0;
-
-    if (IsAiBattlerAssumingStab(battler))
-        RecordMovesBasedOnStab(battler);
-
-    if (IsAiBattlerAssumingStatusMoves(battler))
-        RecordStatusMoves(battler);
+    aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, MOVE_LIMITATIONS_ALL);
+    aiData->speedStats[battler] = GetBattlerTotalSpeedStatArgs(battler, ability, holdEffect);
 }
 
-#define BYPASSES_ACCURACY_CALC 101 // 101 indicates for ai that the move will always hit
-static u32 Ai_SetMoveAccuracy(struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+static u32 Ai_SetMoveAccuracy(struct AiLogicData *aiData, u32 battlerAtk, u32 battlerDef, u32 move)
 {
     u32 accuracy;
-
-    struct BattleCalcValues cv = {
-        .battlerAtk = battlerAtk,
-        .battlerDef = battlerDef,
-        .move = move,
-    };
-
-    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
-    {
-        if (battler == battlerAtk)
-            cv.abilities[battler] = aiData->abilities[battler];
-        else
-            cv.abilities[battler] = AI_GetMoldBreakerSanitizedAbility(battlerAtk, aiData->abilities[battlerAtk], aiData->abilities[battler], aiData->holdEffects[battler], move);
-
-        cv.holdEffects[battler] = aiData->holdEffects[battler];
-    }
-
-    u32 weather = AI_GetWeather();
-    if (CanMoveSkipAccuracyCalc(&cv, weather, AI_CHECK))
-    {
-        accuracy = BYPASSES_ACCURACY_CALC;
-    }
+    u32 abilityAtk = aiData->abilities[battlerAtk];
+    u32 abilityDef = aiData->abilities[battlerDef];
+    if (abilityAtk == ABILITY_NO_GUARD || abilityDef == ABILITY_NO_GUARD || gMovesInfo[move].accuracy == 0) // Moves with accuracy 0 or no guard ability always hit.
+        accuracy = 100;
     else
-    {
-        accuracy = GetTotalAccuracy(&cv, weather);
-
-        // Cap normal accuracy at 100 for ai calcs.
-        // Done for comparison with moves that bypass accuracy checks (will be seen as 101 for ai calcs))
-        accuracy = (accuracy > 100) ? 100 : accuracy;
-    }
+        accuracy = GetTotalAccuracy(battlerAtk, battlerDef, move, abilityAtk, abilityDef, aiData->holdEffects[battlerAtk], aiData->holdEffects[battlerDef]);
 
     return accuracy;
 }
-#undef BYPASSES_ACCURACY_CALC
 
-void CalcBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 weather, enum BattleTerrain terrain)
+static void CalcBattlerAiMovesData(struct AiLogicData *aiData, u32 battlerAtk, u32 battlerDef, u32 weather)
 {
-    enum Move *moves = GetMovesArray(battlerAtk);
+    u32 moveIndex, move;
+    u16 *moves = GetMovesArray(battlerAtk);
     u32 moveLimitations = aiData->moveLimitations[battlerAtk];
 
-    struct AiCalcValues aiCalc = {
-        .gimmickAtk = gBattleStruct->gimmick.usableGimmick[battlerAtk],
-        .gimmickDef = GIMMICK_NONE,
-        .weather = weather,
-        .terrain = terrain,
-    };
-
-    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+    for (moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         struct SimulatedDamage dmg = {0};
-        aiCalc.typeEffectiveness = Q_4_12(0.0);
-        aiCalc.move = moves[moveIndex];
+        uq4_12_t effectiveness = Q_4_12(0.0);
+        move = moves[moveIndex];
 
-        // Move data is reused for consecutive switch-in candidates, so reset every slot before skipping unusable moves.
-        aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = dmg;
-        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = aiCalc.typeEffectiveness;
-        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = 0;
-        aiData->resistBerryAffected[battlerAtk][battlerDef][moveIndex] = FALSE;
-
-        if (IsMoveUnusable(moveIndex, aiCalc.move, moveLimitations))
+        if (IsMoveUnusable(moveIndex, move, moveLimitations))
             continue;
 
         // Also get effectiveness of status moves
-        dmg = AI_CalcDamage(&aiCalc, battlerAtk, battlerDef);
-        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = Ai_SetMoveAccuracy(aiData, battlerAtk, battlerDef, aiCalc.move);
+        dmg = AI_CalcDamage(move, battlerAtk, battlerDef, &effectiveness, TRUE, weather);
+        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = Ai_SetMoveAccuracy(aiData, battlerAtk, battlerDef, move);
 
         aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = dmg;
-        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = aiCalc.typeEffectiveness;
+        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = effectiveness;
     }
 }
 
-static void SetBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId battlerAtk, u32 battlersCount, u32 weather)
+static void SetBattlerAiMovesData(struct AiLogicData *aiData, u32 battlerAtk, u32 battlersCount, u32 weather)
 {
+    u32 battlerDef;
     SaveBattlerData(battlerAtk);
     SetBattlerData(battlerAtk);
 
     // Simulate dmg for both ai controlled mons and for player controlled mons.
-    for (enum BattlerId battlerDef = 0; battlerDef < battlersCount; battlerDef++)
+    for (battlerDef = 0; battlerDef < battlersCount; battlerDef++)
     {
         if (battlerAtk == battlerDef || !IsBattlerAlive(battlerDef))
             continue;
 
         SaveBattlerData(battlerDef);
         SetBattlerData(battlerDef);
-        CalcBattlerAiMovesData(aiData, battlerAtk, battlerDef, weather, gFieldTimers.terrain);
+        CalcBattlerAiMovesData(aiData, battlerAtk, battlerDef, weather);
         RestoreBattlerData(battlerDef);
     }
     RestoreBattlerData(battlerAtk);
@@ -854,179 +455,107 @@ static void SetBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId bat
 
 void SetAiLogicDataForTurn(struct AiLogicData *aiData)
 {
-    memset(aiData, 0, sizeof(struct AiLogicData));
-    gAiBattleData->aiUsingGimmick = 0;
-    if (IsDoubleBattle())
-    {
-        aiData->reverseBattlerLogicOrder = RandomPercentage(RNG_AI_REVERSE_BATTLER_LOGIC_ORDER, GetConfig(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE));
-    }
+    u32 battlerAtk, battlersCount, weather;
 
-    if (!IsSmartBattle())
+    memset(aiData, 0, sizeof(struct AiLogicData));
+    if (!(gBattleTypeFlags & BATTLE_TYPE_HAS_AI) && !IsWildMonSmart())
         return;
 
-    gAiLogicData->aiCalcInProgress = TRUE;
-    AIDebugTimerStart();
+    // Set delay timer to count how long it takes for AI to choose action/move
+    gBattleStruct->aiDelayTimer = gMain.vblankCounter1;
+
+    aiData->weatherHasEffect = WEATHER_HAS_EFFECT;
+    weather = AI_GetWeather(aiData);
 
     // get/assume all battler data and simulate AI damage
-    u32 battlersCount = gBattlersCount;
+    battlersCount = gBattlersCount;
 
-    for (enum BattlerId battler = 0; battler < battlersCount; battler++)
+    AI_DATA->aiCalcInProgress = TRUE;
+    for (battlerAtk = 0; battlerAtk < battlersCount; battlerAtk++)
     {
-        if (!IsBattlerAlive(battler))
+        if (!IsBattlerAlive(battlerAtk))
             continue;
 
-        SetBattlerAiData(battler, aiData);
+        SetBattlerAiData(battlerAtk, aiData);
     }
 
-    u32 weather = AI_GetWeather(); // Needs SetBattlerAiData
-
-    for (enum BattlerId battler = 0; battler < battlersCount; battler++)
+    for (battlerAtk = 0; battlerAtk < battlersCount; battlerAtk++)
     {
-        if (!IsBattlerAlive(battler))
+        if (!IsBattlerAlive(battlerAtk))
             continue;
 
-        SetBattlerAiMovesData(aiData, battler, battlersCount, weather);
+        SetBattlerAiMovesData(aiData, battlerAtk, battlersCount, weather);
     }
-
-    for (enum BattlerId battler = 0; battler < battlersCount; battler++)
-    {
-        // Prediction limited to player side but can be expanded to read partners move in the future
-        if (!IsOnPlayerSide(battler))
-            continue;
-
-        BattleAI_SetupAIData(0xF, battler);
-        SetupAIPredictionData(battler, SWITCH_MID_BATTLE_OPTIONAL);
-    }
-
-    gBattleStruct->dynamicMoveType = TYPE_NONE;
-    gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
-
-    AIDebugTimerEnd();
-    gAiLogicData->aiCalcInProgress = FALSE;
+    AI_DATA->aiCalcInProgress = FALSE;
 }
 
-static u32 PpStallReduction(enum Move move, enum BattlerId battlerAtk, enum BattlerId battlerDef)
+static u32 ChooseMoveOrAction_Singles(u32 battlerAi)
 {
-    if (move == MOVE_NONE)
-        return 0;
-    u32 tempBattleMonIndex = 0;
-    u32 totalStallValue = 0;
-    u32 returnValue = 0;
-    struct Pokemon *party = GetBattlerParty(battlerDef);
-    struct BattlePokemon backupBattleMon;
-    struct DamageContext ctx = {0};
-    ctx.battlerAtk = battlerAtk;
-    ctx.abilities[ctx.battlerAtk] = gAiLogicData->abilities[battlerAtk];
-    ctx.move = ctx.chosenMove = ctx.baseMove = move;
-    ctx.moveType = GetBattleMoveType(move); //  Probably doesn't handle dynamic types right now
-    ctx.weather = GetWeather();
-    ctx.terrain = gFieldTimers.terrain;
-    memcpy(&backupBattleMon, &gBattleMons[tempBattleMonIndex], sizeof(struct BattlePokemon));
-    for (u32 partyIndex = 0; partyIndex < PARTY_SIZE; partyIndex++)
-    {
-        u32 currentStallValue = gAiBattleData->playerStallMons[partyIndex];
-        if (currentStallValue == 0 || GetMonData(&party[partyIndex], MON_DATA_HP) == 0)
-            continue;
-        PokemonToBattleMon(&party[partyIndex], &gBattleMons[tempBattleMonIndex]);
-        ctx.battlerDef = tempBattleMonIndex;
-        ctx.abilities[ctx.battlerDef] = AI_DecideKnownAbilityForTurn(ctx.battlerDef);
-        ctx.holdEffects[ctx.battlerDef] = AI_DecideHoldEffectForTurn(ctx.battlerDef);
-        if (AI_CanMoveBeBlockedByTarget(&ctx)
-         || CalcTypeEffectivenessMultiplier(&ctx) == UQ_4_12(0.0))
-            totalStallValue += currentStallValue;
-    }
+    u8 currentMoveArray[MAX_MON_MOVES];
+    u8 consideredMoveArray[MAX_MON_MOVES];
+    u32 numOfBestMoves;
+    s32 i;
+    u32 flags = AI_THINKING_STRUCT->aiFlags[battlerAi];
+    u32 opposingBattler = GetBattlerAtPosition(BATTLE_OPPOSITE(GetBattlerPosition(battlerAi)));
+    AI_DATA->shouldConsiderExpolsion = AI_RandLessThan(GetAIExplosionChanceFromHP(AI_DATA->hpPercents[battlerAi]));
 
-    for (u32 i = 0; returnValue == 0 && i < totalStallValue; i++)
-    {
-        if (RandomPercentage(RNG_AI_PP_STALL_DISREGARD_MOVE, (100 - PP_STALL_DISREGARD_MOVE_PERCENTAGE)))
-            returnValue = PP_STALL_SCORE_REDUCTION;
-    }
-
-    memcpy(&gBattleMons[tempBattleMonIndex], &backupBattleMon, sizeof(struct BattlePokemon));
-
-    return returnValue;
-}
-
-static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battlerDef)
-{
-    u64 flags = gAiThinkingStruct->aiFlags[battlerAtk];
-    gAiThinkingStruct->aiLogicId = 0;
-    gAiThinkingStruct->movesetIndex = 0;
-
-    if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
-        BattleAI_SetupAIData(gBattleStruct->palaceFlags >> 4, battlerAtk);
-    else
-        BattleAI_SetupAIData(0xF, battlerAtk);
+    AI_THINKING_STRUCT->aiLogicId = 0;
+    AI_THINKING_STRUCT->movesetIndex = 0;
+    AI_DATA->partnerMove = 0;   // no ally
 
     while (flags != 0)
     {
         if (flags & 1)
         {
-            if (IsBattlerPredictedToSwitch(battlerDef) && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREDICT_INCOMING_MON))
-                BattleAI_DoAIProcessing_PredictedSwitchin(gAiThinkingStruct, gAiLogicData, battlerAtk, battlerDef);
-            else
-                BattleAI_DoAIProcessing(gAiThinkingStruct, battlerAtk, battlerDef);
+            BattleAI_DoAIProcessing(AI_THINKING_STRUCT, battlerAi, gBattlerTarget);
         }
-        flags >>= (u64)1;
-        gAiThinkingStruct->aiLogicId++;
+        flags >>= 1;
+        AI_THINKING_STRUCT->aiLogicId++;
     }
 
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CHECK_VIABILITY)
-        AI_CompareDamagingMoves(battlerAtk, battlerDef);
-}
+    if (AI_THINKING_STRUCT->aiFlags[battlerAi] & AI_FLAG_CHECK_VIABILITY)
+        AI_CompareDamagingMoves(battlerAi, opposingBattler);
 
-static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler)
-{
-    u8 currentMoveArray[MAX_MON_MOVES];
-    u8 consideredMoveArray[MAX_MON_MOVES];
-    u32 numOfBestMoves;
-    enum BattlerId opposingBattler = GetOppositeBattler(battler);
-    gAiLogicData->partnerMove = MOVE_NONE;   // no ally
-
-    DoAIScoreProcessing(battler, opposingBattler);
-
-    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        gAiBattleData->finalScore[battler][opposingBattler][moveIndex] = gAiThinkingStruct->score[moveIndex];
+        gBattleStruct->aiFinalScore[battlerAi][gBattlerTarget][i] = AI_THINKING_STRUCT->score[i];
     }
+
+    // Check special AI actions.
+    if (AI_THINKING_STRUCT->aiAction & AI_ACTION_FLEE)
+        return AI_CHOICE_FLEE;
+    if (AI_THINKING_STRUCT->aiAction & AI_ACTION_WATCH)
+        return AI_CHOICE_WATCH;
 
     numOfBestMoves = 1;
-    currentMoveArray[0] = gAiThinkingStruct->score[0];
+    currentMoveArray[0] = AI_THINKING_STRUCT->score[0];
     consideredMoveArray[0] = 0;
 
-    for (u32 moveIndex = 1; moveIndex < MAX_MON_MOVES; moveIndex++)
+    for (i = 1; i < MAX_MON_MOVES; i++)
     {
-        if (gBattleMons[battler].moves[moveIndex] != MOVE_NONE)
+        if (gBattleMons[battlerAi].moves[i] != MOVE_NONE)
         {
             // In ruby, the order of these if statements is reversed.
-            if (currentMoveArray[0] == gAiThinkingStruct->score[moveIndex])
+            if (currentMoveArray[0] == AI_THINKING_STRUCT->score[i])
             {
-                currentMoveArray[numOfBestMoves] = gAiThinkingStruct->score[moveIndex];
-                consideredMoveArray[numOfBestMoves++] = moveIndex;
+                currentMoveArray[numOfBestMoves] = AI_THINKING_STRUCT->score[i];
+                consideredMoveArray[numOfBestMoves++] = i;
             }
-            if (currentMoveArray[0] < gAiThinkingStruct->score[moveIndex])
+            if (currentMoveArray[0] < AI_THINKING_STRUCT->score[i])
             {
                 numOfBestMoves = 1;
-                currentMoveArray[0] = gAiThinkingStruct->score[moveIndex];
-                consideredMoveArray[0] = moveIndex;
+                currentMoveArray[0] = AI_THINKING_STRUCT->score[i];
+                consideredMoveArray[0] = i;
             }
         }
     }
-
-    #if TESTING
-    gBattleTestRunnerState->data.trial.scoreTieCount = numOfBestMoves;
-    #endif
-
-    struct ChosenAction chosen = {
-        .moveIndex = consideredMoveArray[RandomUniform(RNG_AI_SCORE_TIE_SINGLES, 0, numOfBestMoves - 1)],
-        .target = opposingBattler,
-    };
-
-    return chosen;
+    return consideredMoveArray[Random() % numOfBestMoves];
 }
 
-static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk)
+static u32 ChooseMoveOrAction_Doubles(u32 battlerAi)
 {
+    s32 i, j;
+    u32 flags;
     s32 bestMovePointsForTarget[MAX_BATTLERS_COUNT];
     u8 mostViableTargetsArray[MAX_BATTLERS_COUNT];
     u8 actionOrMoveIndex[MAX_BATTLERS_COUNT];
@@ -1036,58 +565,87 @@ static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk)
     u32 mostViableMovesNo;
     s32 mostMovePoints;
 
-    for (enum BattlerId battlerDef = 0; battlerDef < MAX_BATTLERS_COUNT; battlerDef++)
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
     {
-        if (gBattleMons[battlerDef].hp == 0 || battlerAtk == battlerDef)
+        if (i == battlerAi || gBattleMons[i].hp == 0)
         {
-            actionOrMoveIndex[battlerDef] = 0xFF;
-            bestMovePointsForTarget[battlerDef] = -1;
+            actionOrMoveIndex[i] = 0xFF;
+            bestMovePointsForTarget[i] = -1;
         }
         else
         {
-            DoAIScoreProcessing(battlerAtk, battlerDef);
+            if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
+                BattleAI_SetupAIData(gBattleStruct->palaceFlags >> 4, battlerAi);
+            else
+                BattleAI_SetupAIData(0xF, battlerAi);
 
-            mostViableMovesScores[0] = gAiThinkingStruct->score[0];
-            mostViableMovesIndices[0] = 0;
-            mostViableMovesNo = 1;
-            for (u32 moveIndex = 1; moveIndex < MAX_MON_MOVES; moveIndex++)
+            gBattlerTarget = i;
+
+            AI_DATA->partnerMove = GetAllyChosenMove(battlerAi);
+            AI_THINKING_STRUCT->aiLogicId = 0;
+            AI_THINKING_STRUCT->movesetIndex = 0;
+            flags = AI_THINKING_STRUCT->aiFlags[sBattler_AI];
+
+            while (flags != 0)
             {
-                if (gBattleMons[battlerAtk].moves[moveIndex] != 0)
+                if (flags & 1)
                 {
-                    if (!CanTargetBattler(battlerAtk, battlerDef, gBattleMons[battlerAtk].moves[moveIndex]))
-                        continue;
+                    BattleAI_DoAIProcessing(AI_THINKING_STRUCT, battlerAi, gBattlerTarget);
+                }
+                flags >>= 1;
+                AI_THINKING_STRUCT->aiLogicId++;
+            }
 
-                    if (mostViableMovesScores[0] == gAiThinkingStruct->score[moveIndex])
+            if (AI_THINKING_STRUCT->aiAction & AI_ACTION_FLEE)
+            {
+                actionOrMoveIndex[i] = AI_CHOICE_FLEE;
+            }
+            else if (AI_THINKING_STRUCT->aiAction & AI_ACTION_WATCH)
+            {
+                actionOrMoveIndex[i] = AI_CHOICE_WATCH;
+            }
+            else
+            {
+                if (AI_THINKING_STRUCT->aiFlags[battlerAi] & AI_FLAG_CHECK_VIABILITY)
+                    AI_CompareDamagingMoves(battlerAi, gBattlerTarget);
+                
+                mostViableMovesScores[0] = AI_THINKING_STRUCT->score[0];
+                mostViableMovesIndices[0] = 0;
+                mostViableMovesNo = 1;
+                for (j = 1; j < MAX_MON_MOVES; j++)
+                {
+                    if (gBattleMons[battlerAi].moves[j] != 0)
                     {
-                        mostViableMovesScores[mostViableMovesNo] = gAiThinkingStruct->score[moveIndex];
-                        mostViableMovesIndices[mostViableMovesNo] = moveIndex;
-                        mostViableMovesNo++;
+                        if (!CanTargetBattler(battlerAi, i, gBattleMons[battlerAi].moves[j]))
+                            continue;
+
+                        if (mostViableMovesScores[0] == AI_THINKING_STRUCT->score[j])
+                        {
+                            mostViableMovesScores[mostViableMovesNo] = AI_THINKING_STRUCT->score[j];
+                            mostViableMovesIndices[mostViableMovesNo] = j;
+                            mostViableMovesNo++;
+                        }
+                        if (mostViableMovesScores[0] < AI_THINKING_STRUCT->score[j])
+                        {
+                            mostViableMovesScores[0] = AI_THINKING_STRUCT->score[j];
+                            mostViableMovesIndices[0] = j;
+                            mostViableMovesNo = 1;
+                        }
                     }
-                    if (mostViableMovesScores[0] < gAiThinkingStruct->score[moveIndex])
-                    {
-                        mostViableMovesScores[0] = gAiThinkingStruct->score[moveIndex];
-                        mostViableMovesIndices[0] = moveIndex;
-                        mostViableMovesNo = 1;
-                    }
+                }
+                actionOrMoveIndex[i] = mostViableMovesIndices[Random() % mostViableMovesNo];
+                bestMovePointsForTarget[i] = mostViableMovesScores[0];
+
+                // Don't use a move against ally if it has less than 100 points.
+                if (i == BATTLE_PARTNER(battlerAi) && bestMovePointsForTarget[i] < AI_SCORE_DEFAULT)
+                {
+                    bestMovePointsForTarget[i] = -1;
                 }
             }
 
-            #if TESTING
-            gBattleTestRunnerState->data.trial.scoreTieCount = mostViableMovesNo;
-            #endif
-
-            actionOrMoveIndex[battlerDef] = mostViableMovesIndices[RandomUniform(RNG_AI_SCORE_TIE_DOUBLES_MOVE, 0, mostViableMovesNo - 1)];
-            bestMovePointsForTarget[battlerDef] = mostViableMovesScores[0];
-
-            // Don't use a move against ally if it has less than 100 points.
-            if (battlerDef == GetPartnerBattler(battlerAtk) && bestMovePointsForTarget[battlerDef] < AI_SCORE_DEFAULT)
+            for (j = 0; j < MAX_MON_MOVES; j++)
             {
-                bestMovePointsForTarget[battlerDef] = -1;
-            }
-
-            for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-            {
-                gAiBattleData->finalScore[battlerAtk][battlerDef][moveIndex] = gAiThinkingStruct->score[moveIndex];
+                gBattleStruct->aiFinalScore[battlerAi][gBattlerTarget][j] = AI_THINKING_STRUCT->score[j];
             }
         }
     }
@@ -1096,68 +654,56 @@ static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk)
     mostViableTargetsArray[0] = 0;
     mostViableTargetsNo = 1;
 
-    for (enum BattlerId battler = 1; battler < MAX_BATTLERS_COUNT; battler++)
+    for (i = 1; i < MAX_BATTLERS_COUNT; i++)
     {
-        if (mostMovePoints == bestMovePointsForTarget[battler])
+        if (mostMovePoints == bestMovePointsForTarget[i])
         {
-            mostViableTargetsArray[mostViableTargetsNo] = battler;
+            mostViableTargetsArray[mostViableTargetsNo] = i;
             mostViableTargetsNo++;
         }
-        if (mostMovePoints < bestMovePointsForTarget[battler])
+        if (mostMovePoints < bestMovePointsForTarget[i])
         {
-            mostMovePoints = bestMovePointsForTarget[battler];
-            mostViableTargetsArray[0] = battler;
+            mostMovePoints = bestMovePointsForTarget[i];
+            mostViableTargetsArray[0] = i;
             mostViableTargetsNo = 1;
         }
     }
 
-    #if TESTING
-    gBattleTestRunnerState->data.trial.targetTieCount = mostViableTargetsNo;
-    #endif
-
-    struct ChosenAction chosen = {0};
-    chosen.target = mostViableTargetsArray[RandomUniform(RNG_AI_SCORE_TIE_DOUBLES_TARGET, 0, mostViableTargetsNo - 1)];
-    chosen.moveIndex = actionOrMoveIndex[chosen.target];
-
-    return chosen;
+    gBattlerTarget = mostViableTargetsArray[Random() % mostViableTargetsNo];
+    gBattleStruct->aiChosenTarget[battlerAi] = gBattlerTarget;
+    return actionOrMoveIndex[gBattlerTarget];
 }
 
-static inline bool32 ShouldConsiderMoveForBattler(enum BattlerId battlerAi, enum BattlerId battlerDef, enum Move move)
+static inline bool32 ShouldConsiderMoveForBattler(u32 battlerAi, u32 battlerDef, u32 move)
 {
-    enum MoveTarget target = AI_GetBattlerMoveTargetType(battlerAi, move);
-    if (battlerAi == GetPartnerBattler(battlerDef))
+    if (battlerAi == BATTLE_PARTNER(battlerDef))
     {
-        if (target == TARGET_OPPONENT
-         || target == TARGET_RANDOM
-         || target == TARGET_BOTH
-         || target == TARGET_OPPONENTS_FIELD)
+        if (gMovesInfo[move].target == MOVE_TARGET_BOTH || gMovesInfo[move].target == MOVE_TARGET_OPPONENTS_FIELD)
             return FALSE;
     }
-    if (!IsBattlerAlly(battlerAi, battlerDef) && target == TARGET_USER_OR_ALLY)
-        return FALSE;
     return TRUE;
 }
 
-static inline void BattleAI_DoAIProcessing(struct AiThinkingStruct *aiThink, enum BattlerId battlerAtk, enum BattlerId battlerDef)
+static inline void BattleAI_DoAIProcessing(struct AI_ThinkingStruct *aiThink, u32 battlerAi, u32 battlerDef)
 {
     do
     {
-        if (gBattleMons[battlerAtk].pp[aiThink->movesetIndex] == 0)
+        if (gBattleMons[battlerAi].pp[aiThink->movesetIndex] == 0)
             aiThink->moveConsidered = MOVE_NONE;
         else
-            aiThink->moveConsidered = gBattleMons[battlerAtk].moves[aiThink->movesetIndex];
+            aiThink->moveConsidered = gBattleMons[battlerAi].moves[aiThink->movesetIndex];
 
         // There is no point in calculating scores for all 3 battlers(2 opponents + 1 ally) with certain moves.
         if (aiThink->moveConsidered != MOVE_NONE
           && aiThink->score[aiThink->movesetIndex] > 0
-          && ShouldConsiderMoveForBattler(battlerAtk, battlerDef, aiThink->moveConsidered))
+          && ShouldConsiderMoveForBattler(battlerAi, battlerDef, aiThink->moveConsidered))
         {
             if (aiThink->aiLogicId < ARRAY_COUNT(sBattleAiFuncTable)
               && sBattleAiFuncTable[aiThink->aiLogicId] != NULL)
             {
                 // Call AI function
                 aiThink->score[aiThink->movesetIndex] =
-                    sBattleAiFuncTable[aiThink->aiLogicId](battlerAtk,
+                    sBattleAiFuncTable[aiThink->aiLogicId](battlerAi,
                       battlerDef,
                       aiThink->moveConsidered,
                       aiThink->score[aiThink->movesetIndex]);
@@ -1173,204 +719,55 @@ static inline void BattleAI_DoAIProcessing(struct AiThinkingStruct *aiThink, enu
     aiThink->movesetIndex = 0;
 }
 
-void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink, struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef)
-{
-    struct BattlePokemon switchoutCandidate = gBattleMons[battlerDef];
-    struct SimulatedDamage simulatedDamageSwitchout[MAX_MON_MOVES];
-    uq4_12_t effectivenessSwitchout[MAX_MON_MOVES];
-    u8 moveAccuracySwitchout[MAX_MON_MOVES];
-
-    struct BattlePokemon switchinCandidate;
-    struct SimulatedDamage simulatedDamageSwitchin[MAX_MON_MOVES];
-    uq4_12_t effectivenessSwitchin[MAX_MON_MOVES];
-    u8 moveAccuracySwitchin[MAX_MON_MOVES];
-
-    struct Pokemon *party = GetBattlerParty(battlerDef);
-    struct BattlePokemon *savedBattleMons = AllocSaveBattleMons();
-
-    // Store battler moves data to save time over recalculating it
-    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-    {
-        simulatedDamageSwitchout[moveIndex] = aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex];
-        effectivenessSwitchout[moveIndex] = aiData->effectiveness[battlerAtk][battlerDef][moveIndex];
-        moveAccuracySwitchout[moveIndex] = aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex];
-    }
-
-    // Get battler and move data for predicted switchin
-    PokemonToBattleMon(&party[aiData->mostSuitableMonId[battlerDef]], &switchinCandidate);
-    gBattleMons[battlerDef] = switchinCandidate;
-    gAiThinkingStruct->saved[battlerDef].saved = TRUE;
-    SetBattlerAiData(battlerDef, aiData);
-    CalcBattlerAiMovesData(aiData, battlerAtk, battlerDef, AI_GetWeather(), gFieldTimers.terrain);
-    gAiThinkingStruct->saved[battlerDef].saved = FALSE;
-
-    // Regular processing with new battler
-    do
-    {
-        if (gBattleMons[battlerAtk].pp[aiThink->movesetIndex] == 0)
-            aiThink->moveConsidered = MOVE_NONE;
-        else
-            aiThink->moveConsidered = gBattleMons[battlerAtk].moves[aiThink->movesetIndex];
-
-        // There is no point in calculating scores for all 3 battlers(2 opponents + 1 ally) with certain moves.
-        if (aiThink->moveConsidered != MOVE_NONE
-          && aiThink->score[aiThink->movesetIndex] > 0
-          && ShouldConsiderMoveForBattler(battlerAtk, battlerDef, aiThink->moveConsidered))
-        {
-            if (IsChaseEffect(GetMoveEffect(aiThink->moveConsidered)))
-            {
-                // Save new switchin data
-                simulatedDamageSwitchin[aiThink->movesetIndex] = aiData->simulatedDmg[battlerAtk][battlerDef][aiThink->movesetIndex];
-                effectivenessSwitchin[aiThink->movesetIndex] = aiData->effectiveness[battlerAtk][battlerDef][aiThink->movesetIndex];
-                moveAccuracySwitchin[aiThink->movesetIndex] = aiData->moveAccuracy[battlerAtk][battlerDef][aiThink->movesetIndex];
-
-                // Restore old switchout data
-                gBattleMons[battlerDef] = switchoutCandidate;
-                SetBattlerAiData(battlerDef, aiData);
-                aiData->simulatedDmg[battlerAtk][battlerDef][aiThink->movesetIndex] = simulatedDamageSwitchout[aiThink->movesetIndex];
-                aiData->effectiveness[battlerAtk][battlerDef][aiThink->movesetIndex] = effectivenessSwitchout[aiThink->movesetIndex];
-                aiData->moveAccuracy[battlerAtk][battlerDef][aiThink->movesetIndex] = moveAccuracySwitchout[aiThink->movesetIndex];
-
-                if (aiThink->aiLogicId < ARRAY_COUNT(sBattleAiFuncTable)
-                && sBattleAiFuncTable[aiThink->aiLogicId] != NULL)
-                {
-                    // Call AI function
-                    aiThink->score[aiThink->movesetIndex] =
-                        sBattleAiFuncTable[aiThink->aiLogicId](battlerAtk,
-                        battlerDef,
-                        aiThink->moveConsidered,
-                        aiThink->score[aiThink->movesetIndex]);
-                }
-
-                // Restore new switchin data
-                gBattleMons[battlerDef] = switchinCandidate;
-                SetBattlerAiData(battlerDef, aiData);
-                aiData->simulatedDmg[battlerAtk][battlerDef][aiThink->movesetIndex] = simulatedDamageSwitchin[aiThink->movesetIndex];
-                aiData->effectiveness[battlerAtk][battlerDef][aiThink->movesetIndex] = effectivenessSwitchin[aiThink->movesetIndex];
-                aiData->moveAccuracy[battlerAtk][battlerDef][aiThink->movesetIndex] = moveAccuracySwitchin[aiThink->movesetIndex];
-            }
-
-            else
-            {
-                if (aiThink->aiLogicId < ARRAY_COUNT(sBattleAiFuncTable)
-                && sBattleAiFuncTable[aiThink->aiLogicId] != NULL)
-                {
-                    // Call AI function
-                    aiThink->score[aiThink->movesetIndex] =
-                        sBattleAiFuncTable[aiThink->aiLogicId](battlerAtk,
-                        battlerDef,
-                        aiThink->moveConsidered,
-                        aiThink->score[aiThink->movesetIndex]);
-                }
-            }
-        }
-        else
-        {
-            aiThink->score[aiThink->movesetIndex] = 0;
-        }
-        aiThink->movesetIndex++;
-    } while (aiThink->movesetIndex < MAX_MON_MOVES && !(aiThink->aiAction & AI_ACTION_DO_NOT_ATTACK));
-
-    aiThink->movesetIndex = 0;
-
-    // Restore original battler data and moves
-    FreeRestoreBattleMons(savedBattleMons);
-    SetBattlerAiData(battlerDef, aiData);
-    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-    {
-        aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = simulatedDamageSwitchout[moveIndex];
-        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = effectivenessSwitchout[moveIndex];
-        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = moveAccuracySwitchout[moveIndex];
-    }
-}
-
 // AI Score Functions
 // AI_FLAG_CHECK_BAD_MOVE - decreases move scores
-static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_CheckBadMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    if (IsTargetingPartner(battlerAtk, battlerDef))
+    // move data
+    s8 atkPriority = GetMovePriority(battlerAtk, move);
+    u32 moveEffect = gMovesInfo[move].effect;
+    s32 moveType;
+    u32 moveTarget = GetBattlerMoveTargetType(battlerAtk, move);
+    struct AiLogicData *aiData = AI_DATA;
+    uq4_12_t effectiveness = aiData->effectiveness[battlerAtk][battlerDef][AI_THINKING_STRUCT->movesetIndex];
+    bool32 isDoubleBattle = IsValidDoubleBattle(battlerAtk);
+    u32 i;
+    u32 weather;
+    u32 predictedMove = aiData->lastUsedMove[battlerDef];
+
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
         return score;
 
-    // move data
-    enum BattleMoveEffects moveEffect = GetMoveEffect(move);
-    enum MoveEffect nonVolatileStatus = GetMoveNonVolatileStatus(move);
-    enum Type moveType;
-    enum MoveTarget moveTarget = AI_GetBattlerMoveTargetType(battlerAtk, move);
-    struct AiLogicData *aiData = gAiLogicData;
-    uq4_12_t effectiveness = aiData->effectiveness[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex];
-    bool32 isBattle1v1 = IsBattle1v1();
-    bool32 hasTwoOpponents = HasTwoOpponents(battlerAtk);
-    bool32 hasPartner = HasPartner(battlerAtk);
-    u32 weather = AI_GetWeather();
-    enum Move incomingMove = GetIncomingMove(battlerAtk, battlerDef, gAiLogicData);
-    enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
-    enum Ability abilityAtk = aiData->abilities[battlerAtk];
-    enum Ability abilityDef = aiData->abilities[battlerDef];
-    s32 atkPriority = GetBattleMovePriority(battlerAtk, abilityAtk, move);
+    SetTypeBeforeUsingMove(move, battlerAtk);
+    moveType = GetMoveType(move);
 
-    SetTypeBeforeUsingMove(move, battlerAtk, abilityAtk, aiData->holdEffects[battlerAtk]);
-    moveType = GetBattleMoveType(move);
+    if (gMovesInfo[move].powderMove && !IsAffectedByPowder(battlerDef, aiData->abilities[battlerDef], aiData->holdEffects[battlerDef]))
+        RETURN_SCORE_MINUS(10);
 
-    if (gBattleStruct->battlerState[battlerDef].commandingDondozo)
+    if (IsSemiInvulnerable(battlerDef, move) && moveEffect != EFFECT_SEMI_INVULNERABLE && AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
+        RETURN_SCORE_MINUS(10);
+
+    if (IsTwoTurnNotSemiInvulnerableMove(battlerAtk, move))
+        RETURN_SCORE_MINUS(10);
+
+    if (gBattleStruct->commandingDondozo & (1u << battlerDef))
         RETURN_SCORE_MINUS(20);
 
-    if (IsPowderMove(move) && !IsAffectedByPowderMove(battlerDef, aiData->abilities[battlerDef], aiData->holdEffects[battlerDef]))
-        RETURN_SCORE_MINUS(10);
-
-    // Don't use moves that miss against already semi-invulnerable targets when we move first.
-    if (!CanBreakThroughSemiInvulnerablity(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], move)
-     && moveEffect != EFFECT_SEMI_INVULNERABLE && AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
-     && abilityAtk != ABILITY_NO_GUARD && abilityDef != ABILITY_NO_GUARD)
-    {
-        RETURN_SCORE_MINUS(10);
-    }
-
-    // Don't use moves that miss if a faster foe is predicted to enter a semi-invulnerable state this turn.
-    if (!IsSemiInvulnerable(battlerDef, CHECK_ALL)
-     && IsMoveValid(predictedMove)
-     && (GetMoveEffect(predictedMove) == EFFECT_SEMI_INVULNERABLE || GetMoveEffect(predictedMove) == EFFECT_SKY_DROP)
-     && AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
-     && moveEffect != EFFECT_SEMI_INVULNERABLE
-     && aiData->holdEffects[battlerDef] != HOLD_EFFECT_POWER_HERB)
-    {
-        if (!BreaksThroughSemiInvulnerableState(battlerAtk, battlerDef, abilityAtk, abilityDef, move, GetTwoTurnMoveSemiInvulnerability(predictedMove)))
-            RETURN_SCORE_MINUS(10);
-    }
-
-    // Don't choose slow two-turn moves or semi-invulnerable moves that fail under No Guard if the foe can KO us.
-    if (CanTargetFaintAi(battlerDef, battlerAtk))
-    {
-        if (IsTwoTurnNotSemiInvulnerableMove(battlerAtk, move))
-            RETURN_SCORE_MINUS(10);
-
-        if (moveEffect == EFFECT_SEMI_INVULNERABLE && aiData->holdEffects[battlerAtk] != HOLD_EFFECT_POWER_HERB)
-        {
-            if (abilityAtk == ABILITY_NO_GUARD || abilityDef == ABILITY_NO_GUARD)
-                RETURN_SCORE_MINUS(10);
-        }
-    }
-
-    // Don't setup into expected Focus Punch.
-    if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS
-     && nonVolatileStatus != MOVE_EFFECT_SLEEP
-     && GetMoveEffect(incomingMove) != EFFECT_FOCUS_PUNCH
-     && BestDmgMoveHasEffect(battlerDef, battlerAtk, AI_DEFENDING, EFFECT_FOCUS_PUNCH)
-     && RandomPercentage(RNG_AI_STATUS_FOCUS_PUNCH, STATUS_MOVE_FOCUS_PUNCH_CHANCE))
+    // Don't setup into expected Focus Punch. Revisit alongside predictedMove with move prediction
+    if (gMovesInfo[move].category == DAMAGE_CATEGORY_STATUS && moveEffect != EFFECT_SLEEP 
+        && gMovesInfo[GetBestDmgMoveFromBattler(battlerDef, battlerAtk, AI_DEFENDING_NORMAL)].effect == EFFECT_FOCUS_PUNCH)
     {
         RETURN_SCORE_MINUS(20);
     }
 
     // Don't use anything but super effective thawing moves if target is frozen if any other attack available
-    if ((CanFireMoveThawTarget(move, moveType) || CanBurnHitThaw(move) || CanMoveThawTarget(abilityAtk, move))
-     && effectiveness < UQ_4_12(2.0) && (gBattleMons[battlerDef].status1 & STATUS1_ICY_ANY))
+    if (((GetMoveType(move) == TYPE_FIRE && gMovesInfo[move].power != 0) || CanBurnHitThaw(move)) && effectiveness < UQ_4_12(2.0) && (gBattleMons[battlerDef].status1 & (STATUS1_FROSTBITE | STATUS1_FREEZE)))
     {
-        enum Move aiMove;
-        for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+        u32 aiMove;
+        for (i = 0; i < MAX_MON_MOVES; i++)
         {
-            aiMove = gBattleMons[battlerAtk].moves[moveIndex];
-            if (!CanFireMoveThawTarget(aiMove, CheckDynamicMoveType(GetBattlerMon(battlerAtk), aiMove, battlerAtk, MON_IN_BATTLE))
-             && !CanBurnHitThaw(aiMove)
-             && !CanMoveThawTarget(abilityAtk, aiMove))
+            aiMove = gBattleMons[battlerAtk].moves[i];
+            if (GetMoveType(aiMove) != TYPE_FIRE && !CanBurnHitThaw(aiMove) && gMovesInfo[gBattleMons[battlerAtk].moves[i]].power != 0)
             {
                 ADJUST_SCORE(-1);
                 break;
@@ -1381,1678 +778,1839 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     if (effectiveness == UQ_4_12(0.0))
         RETURN_SCORE_MINUS(20);
 
-    if (DoesBattlerIgnoreAbilityChecks(battlerAtk, abilityAtk, move))
-        abilityDef = ABILITY_NONE;
-
-    // If a Pokémon can be guaranteed flinched, don't target the Pokémon that can't be flinched.
-    if (hasTwoOpponents
-     && !IsFlinchGuaranteed(battlerAtk, battlerDef, move) && IsFlinchGuaranteed(battlerAtk, GetPartnerBattler(battlerDef), move)
-     && aiData->effectiveness[battlerAtk][GetPartnerBattler(battlerDef)][gAiThinkingStruct->movesetIndex] != UQ_4_12(0.0))
-    {
-        ADJUST_SCORE(-5);
-    }
-
     // check non-user target
-    if (moveTarget != TARGET_USER)
+    if (!(moveTarget & MOVE_TARGET_USER))
     {
-        if (Ai_IsPriorityBlocked(battlerAtk, battlerDef, move, aiData))
-            RETURN_SCORE_MINUS(20);
-
-        struct DamageContext ctx = {0};
-        ctx.battlerAtk = battlerAtk;
-        ctx.battlerDef = battlerDef;
-        ctx.move = ctx.chosenMove = ctx.baseMove = move;
-        ctx.moveType = moveType;
-        ctx.weather = GetWeather();
-        ctx.terrain = gFieldTimers.terrain;
-        ctx.abilities[ctx.battlerAtk] = abilityAtk;
-        ctx.abilities[ctx.battlerDef] = abilityDef;
-        ctx.holdEffects[ctx.battlerAtk] = aiData->holdEffects[battlerAtk];
-        ctx.holdEffects[ctx.battlerDef] = aiData->holdEffects[battlerDef];
-
-        if (AI_CanMoveBeBlockedByTarget(&ctx))
-            RETURN_SCORE_MINUS(20);
-
-        switch (abilityDef)
+        // target ability checks
+        if (!DoesBattlerIgnoreAbilityChecks(aiData->abilities[battlerAtk], move))
         {
-        case ABILITY_MAGIC_GUARD:
-            switch (moveEffect)
+            if (CanAbilityBlockMove(battlerAtk, battlerDef, move, aiData->abilities[battlerDef]))
+                RETURN_SCORE_MINUS(20);
+
+            if (CanAbilityAbsorbMove(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, moveType))
+                RETURN_SCORE_MINUS(20);
+
+            switch (aiData->abilities[battlerDef])
             {
-            case EFFECT_LEECH_SEED:
-                ADJUST_SCORE(-5);
-                break;
-            case EFFECT_CURSE:
-                if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST)) // Don't use Curse if you're a ghost type vs a Magic Guard user, they'll take no damage.
+            case ABILITY_MAGIC_GUARD:
+                switch (moveEffect)
+                {
+                case EFFECT_POISON:
+                case EFFECT_WILL_O_WISP:
+                case EFFECT_TOXIC:
+                case EFFECT_LEECH_SEED:
                     ADJUST_SCORE(-5);
+                    break;
+                case EFFECT_CURSE:
+                    if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST)) // Don't use Curse if you're a ghost type vs a Magic Guard user, they'll take no damage.
+                        ADJUST_SCORE(-5);
+                    break;
+                }
                 break;
-            default:
-                break;
-            }
-
-            switch (nonVolatileStatus)
-            {
-            case MOVE_EFFECT_POISON:
-            case MOVE_EFFECT_TOXIC:
-            case MOVE_EFFECT_BURN:
-                ADJUST_SCORE(-5);
-                break;
-            default:
-                break;
-            }
-            break;
-        case ABILITY_WONDER_GUARD:
-            if (effectiveness < UQ_4_12(2.0))
-                RETURN_SCORE_MINUS(20);
-            break;
-        case ABILITY_JUSTIFIED:
-            if (moveType == TYPE_DARK && !IsBattleMoveStatus(move) && !IsTargetingPartner(battlerAtk, battlerDef))
-                RETURN_SCORE_MINUS(10);
-            break;
-        case ABILITY_RATTLED:
-            if (!IsBattleMoveStatus(move)
-              && (moveType == TYPE_DARK || moveType == TYPE_GHOST || moveType == TYPE_BUG))
-                RETURN_SCORE_MINUS(10);
-            break;
-        case ABILITY_AROMA_VEIL:
-            if (IsAromaVeilProtectedEffect(moveEffect))
-                RETURN_SCORE_MINUS(10);
-            break;
-        case ABILITY_SWEET_VEIL:
-            if (nonVolatileStatus == MOVE_EFFECT_SLEEP)
-                RETURN_SCORE_MINUS(10);
-            break;
-        case ABILITY_FLOWER_VEIL:
-            if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS) && (IsNonVolatileStatusMove(move)))
-                RETURN_SCORE_MINUS(10);
-            break;
-        case ABILITY_MAGIC_BOUNCE:
-            if (MoveCanBeBouncedBack(move))
-                RETURN_SCORE_MINUS(20);
-            break;
-        case ABILITY_CONTRARY:
-            if (IsStatLoweringMove(move))
-                RETURN_SCORE_MINUS(20);
-            break;
-        case ABILITY_COMATOSE:
-            if (IsNonVolatileStatusMove(move))
-                RETURN_SCORE_MINUS(10);
-            break;
-        case ABILITY_SHIELDS_DOWN:
-            if (IsShieldsDownProtected(battlerAtk, aiData->abilities[battlerAtk]) && IsNonVolatileStatusMove(move))
-                RETURN_SCORE_MINUS(10);
-            break;
-        case ABILITY_LEAF_GUARD:
-            if ((AI_GetWeather() & B_WEATHER_SUN)
-              && aiData->holdEffects[battlerDef] != HOLD_EFFECT_UTILITY_UMBRELLA
-              && IsNonVolatileStatusMove(move))
-                RETURN_SCORE_MINUS(10);
-            break;
-        default:
-            break;
-        } // def ability checks
-
-        // target partner ability checks & not attacking partner
-        if (hasTwoOpponents)
-        {
-            switch (aiData->abilities[GetPartnerBattler(battlerDef)])
-            {
-            case ABILITY_LIGHTNING_ROD:
-                if (moveType == TYPE_ELECTRIC && !IsMoveRedirectionPrevented(battlerAtk, move, aiData->abilities[battlerAtk]))
+            case ABILITY_WONDER_GUARD:
+                if (effectiveness < UQ_4_12(2.0))
                     RETURN_SCORE_MINUS(20);
                 break;
-            case ABILITY_STORM_DRAIN:
-                if (moveType == TYPE_WATER && !IsMoveRedirectionPrevented(battlerAtk, move, aiData->abilities[battlerAtk]))
-                    RETURN_SCORE_MINUS(20);
+            case ABILITY_JUSTIFIED:
+                if (moveType == TYPE_DARK && !IS_MOVE_STATUS(move))
+                    RETURN_SCORE_MINUS(10);
                 break;
-            case ABILITY_MAGIC_BOUNCE:
-                if (CanMoveBeBouncedBack(battlerAtk, move))
-                    RETURN_SCORE_MINUS(20);
-                break;
-            case ABILITY_SWEET_VEIL:
-                if (nonVolatileStatus == MOVE_EFFECT_SLEEP)
-                    RETURN_SCORE_MINUS(20);
-                break;
-            case ABILITY_FLOWER_VEIL:
-                if ((IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS)) && (IsNonVolatileStatusMove(move) || IsStatLoweringMove(move)))
+            case ABILITY_RATTLED:
+                if (!IS_MOVE_STATUS(move)
+                  && (moveType == TYPE_DARK || moveType == TYPE_GHOST || moveType == TYPE_BUG))
                     RETURN_SCORE_MINUS(10);
                 break;
             case ABILITY_AROMA_VEIL:
-                if (IsAromaVeilProtectedEffect(moveEffect))
+                if (IsAromaVeilProtectedMove(move))
                     RETURN_SCORE_MINUS(10);
                 break;
-            default:
+            case ABILITY_SWEET_VEIL:
+                if (moveEffect == EFFECT_SLEEP || moveEffect == EFFECT_YAWN)
+                    RETURN_SCORE_MINUS(10);
                 break;
-            }
-        } // def partner ability checks
+            case ABILITY_FLOWER_VEIL:
+                if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS) && (IsNonVolatileStatusMoveEffect(moveEffect) || IsStatLoweringEffect(moveEffect)))
+                    RETURN_SCORE_MINUS(10);
+                break;
+            case ABILITY_MAGIC_BOUNCE:
+                if (gMovesInfo[move].magicCoatAffected)
+                    RETURN_SCORE_MINUS(20);
+                break;
+            case ABILITY_CONTRARY:
+                if (IsStatLoweringEffect(moveEffect))
+                    RETURN_SCORE_MINUS(20);
+                break;
+            case ABILITY_CLEAR_BODY:
+            case ABILITY_FULL_METAL_BODY:
+            case ABILITY_WHITE_SMOKE:
+                if (IsStatLoweringEffect(moveEffect))
+                    RETURN_SCORE_MINUS(10);
+                break;
+            case ABILITY_HYPER_CUTTER:
+                if ((moveEffect == EFFECT_ATTACK_DOWN ||  moveEffect == EFFECT_ATTACK_DOWN_2)
+                  && move != MOVE_PLAY_NICE && move != MOVE_NOBLE_ROAR && move != MOVE_TEARFUL_LOOK && move != MOVE_VENOM_DRENCH)
+                    RETURN_SCORE_MINUS(10);
+                break;
+            case ABILITY_KEEN_EYE:
+            case ABILITY_MINDS_EYE:
+                if (moveEffect == EFFECT_ACCURACY_DOWN || moveEffect == EFFECT_ACCURACY_DOWN_2)
+                    RETURN_SCORE_MINUS(10);
+                break;
+            case ABILITY_BIG_PECKS:
+                if (moveEffect == EFFECT_DEFENSE_DOWN || moveEffect == EFFECT_DEFENSE_DOWN_2)
+                    RETURN_SCORE_MINUS(10);
+                break;
+            case ABILITY_DEFIANT:
+            case ABILITY_COMPETITIVE:
+                if (IsStatLoweringEffect(moveEffect) && !IS_TARGETING_PARTNER(battlerAtk, battlerDef))
+                    RETURN_SCORE_MINUS(8);
+                break;
+            case ABILITY_COMATOSE:
+                if (IsNonVolatileStatusMoveEffect(moveEffect))
+                    RETURN_SCORE_MINUS(10);
+                break;
+            case ABILITY_SHIELDS_DOWN:
+                if (IsShieldsDownProtected(battlerAtk) && IsNonVolatileStatusMoveEffect(moveEffect))
+                    RETURN_SCORE_MINUS(10);
+                break;
+            case ABILITY_LEAF_GUARD:
+                if ((AI_GetWeather(aiData) & B_WEATHER_SUN)
+                  && aiData->holdEffects[battlerDef] != HOLD_EFFECT_UTILITY_UMBRELLA
+                  && IsNonVolatileStatusMoveEffect(moveEffect))
+                    RETURN_SCORE_MINUS(10);
+                break;
+            } // def ability checks
+
+            // target partner ability checks & not attacking partner
+            if (isDoubleBattle)
+            {
+                if (CanPartnerAbilityBlockMove(battlerAtk, battlerDef, move, aiData->abilities[BATTLE_PARTNER(battlerDef)]))
+                    RETURN_SCORE_MINUS(20);
+
+                switch (aiData->abilities[BATTLE_PARTNER(battlerDef)])
+                {
+                case ABILITY_LIGHTNING_ROD:
+                    if (moveType == TYPE_ELECTRIC && !IsMoveRedirectionPrevented(move, aiData->abilities[battlerAtk]))
+                        RETURN_SCORE_MINUS(20);
+                    break;
+                case ABILITY_STORM_DRAIN:
+                    if (moveType == TYPE_WATER && !IsMoveRedirectionPrevented(move, aiData->abilities[battlerAtk]))
+                        RETURN_SCORE_MINUS(20);
+                    break;
+                case ABILITY_MAGIC_BOUNCE:
+                    if (gMovesInfo[move].magicCoatAffected && moveTarget & (MOVE_TARGET_BOTH | MOVE_TARGET_FOES_AND_ALLY | MOVE_TARGET_OPPONENTS_FIELD))
+                        RETURN_SCORE_MINUS(20);
+                    break;
+                case ABILITY_SWEET_VEIL:
+                    if (moveEffect == EFFECT_SLEEP || moveEffect == EFFECT_YAWN)
+                        RETURN_SCORE_MINUS(20);
+                    break;
+                case ABILITY_FLOWER_VEIL:
+                    if ((IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS)) && (IsNonVolatileStatusMoveEffect(moveEffect) || IsStatLoweringEffect(moveEffect)))
+                        RETURN_SCORE_MINUS(10);
+                    break;
+                case ABILITY_AROMA_VEIL:
+                    if (IsAromaVeilProtectedMove(move))
+                        RETURN_SCORE_MINUS(10);
+                    break;
+                }
+            } // def partner ability checks
+        } // ignore def ability check
 
         // gen7+ dark type mons immune to priority->elevated moves from prankster
-        if (GetConfig(B_PRANKSTER_DARK_TYPES) >= GEN_7 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_DARK)
-          && aiData->abilities[battlerAtk] == ABILITY_PRANKSTER && IsBattleMoveStatus(move)
-          && moveTarget != TARGET_OPPONENTS_FIELD
-          && moveTarget != TARGET_USER)
+        if (B_PRANKSTER_DARK_TYPES >= GEN_7 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_DARK)
+          && aiData->abilities[battlerAtk] == ABILITY_PRANKSTER && IS_MOVE_STATUS(move)
+          && !(moveTarget & (MOVE_TARGET_OPPONENTS_FIELD | MOVE_TARGET_USER)))
             RETURN_SCORE_MINUS(10);
 
         // terrain & effect checks
-        if (IsElectricTerrainAffected(battlerDef, abilityDef, aiData->holdEffects[battlerDef], gFieldTimers.terrain))
+        if (IsBattlerTerrainAffected(battlerDef, STATUS_FIELD_ELECTRIC_TERRAIN))
         {
-            if (nonVolatileStatus == MOVE_EFFECT_SLEEP)
+            if (moveEffect == EFFECT_SLEEP || moveEffect == EFFECT_YAWN)
                 RETURN_SCORE_MINUS(20);
         }
 
-        if (IsMistyTerrainAffected(battlerDef, abilityDef, aiData->holdEffects[battlerDef], gFieldTimers.terrain))
+        if (IsBattlerTerrainAffected(battlerDef, STATUS_FIELD_MISTY_TERRAIN))
         {
-            if (IsNonVolatileStatusMove(move) || IsConfusionMoveEffect(moveEffect))
+            if (IsNonVolatileStatusMoveEffect(moveEffect) || IsConfusionMoveEffect(moveEffect))
                 RETURN_SCORE_MINUS(20);
         }
 
-        if (atkPriority > 0 && IsPsychicTerrainAffected(battlerAtk, abilityAtk, aiData->holdEffects[battlerAtk], gFieldTimers.terrain))
+        if (IsBattlerTerrainAffected(battlerAtk, STATUS_FIELD_PSYCHIC_TERRAIN) && atkPriority > 0)
         {
             RETURN_SCORE_MINUS(20);
         }
-    } // end check TARGET_USER
+    } // end check MOVE_TARGET_USER
 
 // the following checks apply to any target (including user)
 
     // throat chop check
-    if (gBattleMons[battlerAtk].volatiles.throatChopTimer > 0 && IsSoundMove(move))
+    if (gDisableStructs[battlerAtk].throatChopTimer && gMovesInfo[move].soundMove)
         return 0; // Can't even select move at all
     // heal block check
-    if (IsHealBlockPreventingMove(battlerAtk, move))
+    if (gStatuses3[battlerAtk] & STATUS3_HEAL_BLOCK && IsHealBlockPreventingMove(battlerAtk, move))
         return 0; // Can't even select heal blocked move
 
-    if (IsExplosionMove(move))
+    // primal weather check
+    weather = AI_GetWeather(aiData);
+    if (weather & B_WEATHER_PRIMAL_ANY || !WEATHER_HAS_EFFECT)
     {
-        if (!aiData->shouldConsiderExplosion)
-            ADJUST_SCORE(-5);
-        if (effectiveness == UQ_4_12(0.0))
+        switch (move)
         {
-            ADJUST_SCORE(-10);
+            case MOVE_SUNNY_DAY:
+            case MOVE_RAIN_DANCE:
+            case MOVE_HAIL:
+            case MOVE_SANDSTORM:
+                RETURN_SCORE_MINUS(30);
         }
-        else if (IsAbilityOnField(ABILITY_DAMP) && !DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move))
+
+        if (!IS_MOVE_STATUS(move))
         {
-            ADJUST_SCORE(-10);
-        }
-        else if (CountUsablePartyMons(battlerAtk) == 0 && LAST_MON_PREFERS_NOT_SACRIFICE)
-        {
-            if (CountUsablePartyMons(battlerDef) != 0)
-                ADJUST_SCORE(-10);
-            else
-                ADJUST_SCORE(-1);
+            if (weather & B_WEATHER_SUN_PRIMAL)
+            {
+                if (moveType == TYPE_WATER)
+                    RETURN_SCORE_MINUS(30);
+            }
+            else if (weather & B_WEATHER_RAIN_PRIMAL)
+            {
+                if (moveType == TYPE_FIRE)
+                    RETURN_SCORE_MINUS(30);
+            }
         }
     }
 
     // check move effects
     switch (moveEffect)
     {
-    default:
-        break;
-    case EFFECT_HIT: // only applies to Vital Throw - This probably should not be here
-        if (GetBattleMovePriority(battlerAtk, aiData->abilities[battlerAtk], move) < 0 && AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY) && aiData->hpPercents[battlerAtk] < 40)
-            ADJUST_SCORE(-2);    // don't want to move last
-        break;
-    case EFFECT_FINAL_GAMBIT:
-        if (!aiData->shouldConsiderFinalGambit)
-        {
-            ADJUST_SCORE(-5);
-        }
-        if (DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-        {
-            ADJUST_SCORE(-10);
-        }
-        else if (CountUsablePartyMons(battlerAtk) == 0 && LAST_MON_PREFERS_NOT_SACRIFICE)
-        {
-            if (CountUsablePartyMons(battlerDef) != 0)
-                ADJUST_SCORE(-10);
-            else
-                ADJUST_SCORE(-1);
-        }
-        break;
-    case EFFECT_ROTOTILLER:
-    case EFFECT_FLOWER_SHIELD:
-    {
-        bool32 decreaseScore = TRUE;
-        for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
-        {
-            if (!IsBattlerAlly(battlerAtk, battler) || !IsBattlerAlive(battler))
-                continue; // ignore foes for score decrease
-
-            if (moveEffect == EFFECT_ROTOTILLER && !AI_IsBattlerGrounded(battler))
-                continue;
-
-            if (!IS_BATTLER_OF_TYPE(battler, TYPE_GRASS))
-                continue;
-
-            if (AI_CanAnyStatChange(battlerAtk, battler, move))
-                decreaseScore = FALSE;
-        }
-
-        if (decreaseScore)
-            ADJUST_SCORE(-10);
-    }
-        break;
-    case EFFECT_STAT_CHANGE_MAGNETIC:
-    {
-        bool32 decreaseScore = TRUE;
-        for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
-        {
-            if (!IsBattlerAlly(battlerAtk, battler) || !IsBattlerAlive(battler))
-                continue; // ignore targets for score decrease
-
-            if (gAiLogicData->abilities[battler] != ABILITY_PLUS
-             && gAiLogicData->abilities[battler] != ABILITY_MINUS)
-                continue;
-
-            if (AI_CanAnyStatChange(battlerAtk, battler, move))
-                decreaseScore = FALSE;
-        }
-
-        if (decreaseScore)
-            ADJUST_SCORE(-10);
-    }
-        break;
-    case EFFECT_STUFF_CHEEKS:
-        if (GetItemPocket(gBattleMons[battlerAtk].item) != POCKET_BERRIES)
-            return 0;   // cannot even select
-        if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_CHARGE:
-        if (gBattleMons[battlerAtk].volatiles.chargeTimer > 0)
-            ADJUST_SCORE(-20);
-        else if (!HasMoveWithType(battlerAtk, TYPE_ELECTRIC))
-            ADJUST_SCORE(-10);
-        if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_STAT_CHANGE_ON_STATUS:
-        if (!(gBattleMons[battlerDef].status1 & GetMoveStatusOnStatChange(move)))
-        {
-            ADJUST_SCORE(-10);
-        }
-        else if (!AI_CanAnyStatChange(battlerAtk, battlerDef, move))
-        {
-            ADJUST_SCORE(-10);
-        }
-        break;
-    case EFFECT_TAR_SHOT:
-        if (!AI_CanAnyStatChange(battlerAtk, battlerDef, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_EXTREME_EVOBOOST:
-    case EFFECT_GROWTH:
-    case EFFECT_MINIMIZE:
-    case EFFECT_DEFENSE_CURL:
-    case EFFECT_TIDY_UP:
-    case EFFECT_GEOMANCY:
-        if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_NO_RETREAT:
-        if (gBattleMons[battlerAtk].volatiles.noRetreat)
-            ADJUST_SCORE(-10);
-        else if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_TOXIC_THREAD:
-        if (!AI_CanAnyStatChange(battlerAtk, battlerDef, move)
-         && !AI_CanPoison(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_CURSE:
-        if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST))
-        {
-            if (gBattleMons[battlerDef].volatiles.cursed
-             || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            {
-                ADJUST_SCORE(-10);
-            }
-            else if (aiData->hpPercents[battlerAtk] <= 50)
-            {
-                ADJUST_SCORE(-10);
-            }
-        }
-        else if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
-        {
-            ADJUST_SCORE(-10);
-        }
-        break;
-    case EFFECT_STOCKPILE:
-        if (gBattleMons[battlerAtk].volatiles.stockpileCounter >= 3)
-            ADJUST_SCORE(-10);
-        else if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_CLANGOROUS_SOUL:
-        if (aiData->hpPercents[battlerAtk] <= 50)
-            ADJUST_SCORE(-10);
-        else if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_STAT_CHANGE_HALF_HP:
-    case EFFECT_BELLY_DRUM:
-        if (AI_IsAbilityOnSide(battlerDef, ABILITY_UNAWARE))
-            ADJUST_SCORE(-10);
-        else if (aiData->hpPercents[battlerAtk] <= 60 && !IsConsideringZMove(battlerAtk, battlerDef, move))
-            ADJUST_SCORE(-10);
-        else if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_AUTOTOMIZE:
-    case EFFECT_STAT_CHANGE:
-        if (AI_GetBattlerMoveTargetType(battlerAtk, move) == TARGET_USER)
-        {
-            if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
-                ADJUST_SCORE(-10);
-        }
-        else
-        {
-            if (!AI_CanAnyStatChange(battlerAtk, battlerDef, move))
-            {
-                ADJUST_SCORE(-10);
-            }
-        }
-        break;
-    case EFFECT_ACUPRESSURE:
-        if (DoesSubstituteBlockMove(battlerAtk, battlerDef, move) || AreBattlersStatsMaxed(battlerDef))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_CAPTIVATE:
-        if (!AreBattlersOfOppositeGender(battlerAtk, battlerDef))
-            ADJUST_SCORE(-10);
-        else if (!AI_CanAnyStatChange(battlerAtk, battlerDef, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_HAZE:
-        if (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-        {
-            ADJUST_SCORE(-10);    // partner already using haze
-        }
-        else
-        {
-            for (enum Stat statId = STAT_ATK; statId < NUM_BATTLE_STATS; statId++)
-            {
-                if (gBattleMons[battlerAtk].statStages[statId] > DEFAULT_STAT_STAGE || gBattleMons[GetPartnerBattler(battlerAtk)].statStages[statId] > DEFAULT_STAT_STAGE)
-                    ADJUST_SCORE(-10);  // Don't want to reset our boosted stats
-            }
-            for (enum Stat statId = STAT_ATK; statId < NUM_BATTLE_STATS; statId++)
-            {
-                if (gBattleMons[battlerDef].statStages[statId] < DEFAULT_STAT_STAGE || gBattleMons[GetPartnerBattler(battlerDef)].statStages[statId] < DEFAULT_STAT_STAGE)
-                    ADJUST_SCORE(-10); //Don't want to reset enemy lowered stats
-            }
-        }
-        break;
-    case EFFECT_PRESENT:
-    case EFFECT_FIXED_HP_DAMAGE:
-        if (aiData->abilities[battlerDef] == ABILITY_WONDER_GUARD && effectiveness < UQ_4_12(2.0))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_FOCUS_PUNCH:
-        // AI_CBM_HighRiskForDamage
-        if (aiData->abilities[battlerDef] == ABILITY_WONDER_GUARD && effectiveness < UQ_4_12(2.0))
-            ADJUST_SCORE(-10);
-        if (HasDamagingMove(battlerDef) && !(gBattleMons[battlerAtk].volatiles.substitute
-         || IsBattlerIncapacitated(battlerDef, abilityDef)
-         || gBattleMons[battlerDef].volatiles.infatuation
-         || gBattleMons[battlerDef].volatiles.confusionTimer))
-            ADJUST_SCORE(-10);
-        if (HasMoveWithEffect(battlerAtk, EFFECT_SUBSTITUTE) && !gBattleMons[battlerAtk].volatiles.substitute)
-            ADJUST_SCORE(-10);
-        if (HasNonVolatileMoveEffect(battlerAtk, MOVE_EFFECT_SLEEP) && ! (gBattleMons[battlerDef].status1 & STATUS1_SLEEP))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_REFLECT_DAMAGE:
-        if (IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef])
-        || gBattleMons[battlerDef].volatiles.infatuation
-        || gBattleMons[battlerDef].volatiles.confusionTimer > 0)
-            ADJUST_SCORE(-1);
-        if ((incomingMove == MOVE_NONE || GetBattleMoveCategory(incomingMove) == DAMAGE_CATEGORY_STATUS
-          || DoesSubstituteBlockMove(battlerAtk, GetPartnerBattler(battlerDef), incomingMove))
-          && !(incomingMove == MOVE_NONE && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY))) // Let Risky AI predict blindly based on stats
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_ROAR:
-        if (CountUsablePartyMons(battlerDef) == 0)
-            ADJUST_SCORE(-10);
-        else if (aiData->abilities[battlerDef] == ABILITY_SUCTION_CUPS)
-            ADJUST_SCORE(-10);
-        else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_LIGHT_SCREEN:
-        if (gSideStatuses[GetBattlerSide(battlerAtk)] & (SIDE_STATUS_LIGHTSCREEN | SIDE_STATUS_AURORA_VEIL)
-         || (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove)))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_REFLECT:
-        if (gSideStatuses[GetBattlerSide(battlerAtk)] & (SIDE_STATUS_REFLECT | SIDE_STATUS_AURORA_VEIL)
-         || (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove)))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_AURORA_VEIL:
-        if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_AURORA_VEIL
-         || (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-         || !(weather & (B_WEATHER_ICY_ANY)))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_OHKO:
-        if (!ShouldTryOHKO(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], move))
-            ADJUST_SCORE(-10);
-        else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_MIST:
-        if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_MIST
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_FOCUS_ENERGY:
-        if (gBattleMons[battlerAtk].volatiles.dragonCheer || gBattleMons[battlerAtk].volatiles.focusEnergy)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_NON_VOLATILE_STATUS:
-        if (DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_CONFUSE:
-    case EFFECT_SWAGGER:
-        if (DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove)
-        || !AI_CanConfuse(battlerAtk, battlerDef, aiData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_SUBSTITUTE:
-        if (gBattleMons[battlerAtk].volatiles.substitute || aiData->abilities[battlerDef] == ABILITY_INFILTRATOR)
-            ADJUST_SCORE(-8);
-        else if (aiData->hpPercents[battlerAtk] <= 25)
-            ADJUST_SCORE(-10);
-        else if (HasMoveWithFlag(battlerDef, MoveIgnoresSubstitute))
-            ADJUST_SCORE(-8);
-        break;
-    case EFFECT_SHED_TAIL:
-        if (CountUsablePartyMons(battlerAtk) == 0)
-            ADJUST_SCORE(-10);
-        if (gBattleMons[battlerAtk].volatiles.substitute || aiData->abilities[battlerDef] == ABILITY_INFILTRATOR)
-            ADJUST_SCORE(-8);
-        else if (aiData->hpPercents[battlerAtk] <= 50)
-            ADJUST_SCORE(-10);
-        else if (HasMoveWithFlag(battlerDef, MoveIgnoresSubstitute))
-            ADJUST_SCORE(-8);
-        break;
-    case EFFECT_LEECH_SEED:
-        if (gBattleMons[battlerDef].volatiles.leechSeed
-         || IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS)
-         || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        else if (aiData->abilities[battlerDef] == ABILITY_LIQUID_OOZE)
-            ADJUST_SCORE(-3);
-        break;
-    case EFFECT_DISABLE:
-        if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerDef].volatiles.disableTimer == 0
-            && (B_MENTAL_HERB < GEN_5 || aiData->holdEffects[battlerDef] != HOLD_EFFECT_MENTAL_HERB)
-            && !DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-        {
-            if (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) // Attacker should go first
-            {
-                if (aiData->lastUsedMove[battlerDef] == MOVE_NONE)
-                    ADJUST_SCORE(-10);    // no anticipated move to disable
-            }
-            else if (incomingMove == MOVE_NONE)
-            {
-                ADJUST_SCORE(-10);
-            }
-        }
-        else
-        {
-            ADJUST_SCORE(-10);
-        }
-        break;
-    case EFFECT_ENCORE:
-        if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerDef].volatiles.encoreTimer == 0
-            && (B_MENTAL_HERB < GEN_5 || aiData->holdEffects[battlerDef] != HOLD_EFFECT_MENTAL_HERB)
-            && !DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-        {
-            if (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) // Attacker should go first
-            {
-                if (aiData->lastUsedMove[battlerDef] == MOVE_NONE)
-                    ADJUST_SCORE(-10);    // no anticipated move to encore
-            }
-            else if (incomingMove == MOVE_NONE)
-            {
-                ADJUST_SCORE(-10);
-            }
-        }
-        else
-        {
-            ADJUST_SCORE(-10);
-        }
-        break;
-    case EFFECT_SNORE:
-    case EFFECT_SLEEP_TALK:
-        if (IsWakeupTurn(battlerAtk) || !IsAsleepOrComatose(battlerAtk, aiData->abilities[battlerAtk]))
-            ADJUST_SCORE(-10);    // if mon will wake up, is not asleep, or is not comatose
-        break;
-    case EFFECT_MEAN_LOOK:
-        if (AI_CanBattlerEscape(battlerDef)
-            || IsBattlerTrapped(battlerAtk, battlerDef)
-            || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_NIGHTMARE:
-        if (gBattleMons[battlerDef].volatiles.nightmare)
-            ADJUST_SCORE(-10);
-        else if (!IsAsleepOrComatose(battlerDef, aiData->abilities[battlerDef]))
-            ADJUST_SCORE(-8);
-        else if (DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_SPIKES:
-        if (gSideTimers[GetBattlerSide(battlerDef)].spikesAmount >= 3)
-            ADJUST_SCORE(-10);
-        else if (PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove)
-          && gSideTimers[GetBattlerSide(battlerDef)].spikesAmount == 2)
-            ADJUST_SCORE(-10); // only one mon needs to set up the last layer of Spikes
-        break;
-    case EFFECT_STEALTH_ROCK:
-        if (IsHazardOnSide(GetBattlerSide(battlerDef), HAZARDS_STEALTH_ROCK)
-          || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove)) //Only one mon needs to set up Stealth Rocks
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_TOXIC_SPIKES:
-        if (gSideTimers[GetBattlerSide(battlerDef)].toxicSpikesAmount >= 2)
-            ADJUST_SCORE(-10);
-        else if (PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove) && gSideTimers[GetBattlerSide(battlerDef)].toxicSpikesAmount == 1)
-            ADJUST_SCORE(-10); // only one mon needs to set up the last layer of Toxic Spikes
-        break;
-    case EFFECT_STICKY_WEB:
-        if (IsHazardOnSide(GetBattlerSide(battlerDef), HAZARDS_STICKY_WEB))
-            ADJUST_SCORE(-10);
-        if (DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10); // only one mon needs to set up Sticky Web
-        break;
-    case EFFECT_FORESIGHT:
-        if (gBattleMons[battlerDef].volatiles.foresight)
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerDef].statStages[STAT_EVASION] <= DEFAULT_STAT_STAGE - 2
-          || !(IS_BATTLER_OF_TYPE(battlerDef, TYPE_GHOST))
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-9);
-        break;
-    case EFFECT_PERISH_SONG:
-        if (!isBattle1v1)
-        {
-            if (CountUsablePartyMons(battlerAtk) == 0
-              && aiData->abilities[battlerAtk] != ABILITY_SOUNDPROOF
-              && CountUsablePartyMons(battlerDef) >= 1
-              && (aiData->abilities[GetPartnerBattler(battlerAtk)] != ABILITY_SOUNDPROOF || !IsBattlerAlive(GetPartnerBattler(battlerAtk))))
-            {
-                ADJUST_SCORE(-10); //Don't wipe your team if you're going to lose
-            }
-            else if ((!IsBattlerAlive(GetBattlerLeftFoe(battlerAtk)) || aiData->abilities[GetBattlerLeftFoe(battlerAtk)] == ABILITY_SOUNDPROOF
-              || gBattleMons[GetBattlerLeftFoe(battlerAtk)].volatiles.perishSong)
-              && (!IsBattlerAlive(GetBattlerRightFoe(battlerAtk)) || aiData->abilities[GetBattlerRightFoe(battlerAtk)] == ABILITY_SOUNDPROOF
-              || gBattleMons[GetBattlerRightFoe(battlerAtk)].volatiles.perishSong))
-            {
-                ADJUST_SCORE(-10); //Both enemies are perish songed
-            }
-            else if (DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            {
-                ADJUST_SCORE(-10);
-            }
-        }
-        else
-        {
-            if (CountUsablePartyMons(battlerAtk) == 0 && aiData->abilities[battlerAtk] != ABILITY_SOUNDPROOF
-              && CountUsablePartyMons(battlerDef) >= 1)
-                ADJUST_SCORE(-10);
-
-            if (gBattleMons[battlerDef].volatiles.perishSong || aiData->abilities[battlerDef] == ABILITY_SOUNDPROOF)
-                ADJUST_SCORE(-10);
-        }
-        break;
-    case EFFECT_WEATHER_AND_SWITCH:
-        if (CountUsablePartyMons(battlerAtk) == 0)
-        {
-            ADJUST_SCORE(-10);
-            break;
-        }
-        // fallthrough
-    case EFFECT_WEATHER:
-        switch (GetMoveWeatherType(move))
-        {
-        case BATTLE_WEATHER_RAIN:
-            if (weather & (B_WEATHER_RAIN | B_WEATHER_PRIMAL_ANY))
-                ADJUST_SCORE(-8);
-            break;
-        case BATTLE_WEATHER_SUN:
-            if (weather & (B_WEATHER_SUN | B_WEATHER_PRIMAL_ANY))
-                ADJUST_SCORE(-8);
-            break;
-        case BATTLE_WEATHER_SANDSTORM:
-            if (weather & (B_WEATHER_SANDSTORM | B_WEATHER_PRIMAL_ANY))
-                ADJUST_SCORE(-8);
-            break;
-        case BATTLE_WEATHER_HAIL:
-        case BATTLE_WEATHER_SNOW:
-            if (weather & (B_WEATHER_ICY_ANY | B_WEATHER_PRIMAL_ANY))
-                ADJUST_SCORE(-8);
+        case EFFECT_HIT: // only applies to Vital Throw
+            if (gMovesInfo[move].priority < 0 && AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY) && aiData->hpPercents[battlerAtk] < 40)
+                ADJUST_SCORE(-2);    // don't want to move last
             break;
         default:
-            break;
-        }
-        if (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-8);
-        break;
-    case EFFECT_ATTRACT:
-        if (!AI_CanBeInfatuated(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_SAFEGUARD:
-        if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_SAFEGUARD
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_PARTING_SHOT:
-        if (CountUsablePartyMons(battlerAtk) == 0)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_BATON_PASS:
-        if (CountUsablePartyMons(battlerAtk) == 0)
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerAtk].volatiles.substitute
-              || gBattleMons[battlerAtk].volatiles.powerTrick
-              || gBattleMons[battlerAtk].volatiles.magnetRiseTimer > 0
-              || gBattleMons[battlerAtk].volatiles.aquaRing
-              || gBattleMons[battlerAtk].volatiles.root
-              || AnyStatIsRaised(battlerAtk))
-            break;
-        else
-            ADJUST_SCORE(-6);
-        break;
-    case EFFECT_HIT_ESCAPE:
-        break;
-    case EFFECT_FUTURE_SIGHT:
-        if (gBattleStruct->futureSight[GetBattlerLeftFoe(battlerAtk)].counter > 0
-         || gBattleStruct->futureSight[GetBattlerRightFoe(battlerAtk)].counter > 0)
-            ADJUST_SCORE(-12);
-        else
-            ADJUST_SCORE(GOOD_EFFECT);
-        break;
-    case EFFECT_TELEPORT:
-        ADJUST_SCORE(-10);
-        break;
-    case EFFECT_FIRST_TURN_ONLY:
-        if (!IsBattlersFirstTurn(battlerAtk))
-            ADJUST_SCORE(-10);
-        if (HasChoiceEffect(battlerAtk))
-            ADJUST_SCORE(-5);
-        break;
-    case EFFECT_SWALLOW:
-        if (gBattleMons[battlerAtk].volatiles.stockpileCounter == 0)
-        {
-            ADJUST_SCORE(-10);
-        }
-        else
-        {
-            if (AI_BattlerAtMaxHp(battlerAtk))
+            break;  // check move damage
+        case EFFECT_SLEEP:
+            if (!AI_CanPutToSleep(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
                 ADJUST_SCORE(-10);
-            else if (aiData->hpPercents[battlerAtk] >= 80)
-                ADJUST_SCORE(-5); // do it if nothing better
-        }
-        break;
-    case EFFECT_TORMENT:
-        if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerDef].volatiles.torment
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-        {
-            ADJUST_SCORE(-10);
+            if (PartnerMoveActivatesSleepClause(aiData->partnerMove))
+                ADJUST_SCORE(-20);
             break;
-        }
-        if (B_MENTAL_HERB >= GEN_5 && aiData->holdEffects[battlerDef] == HOLD_EFFECT_MENTAL_HERB)
-            ADJUST_SCORE(-6);
-        break;
-    case EFFECT_MEMENTO:
-        if (CountUsablePartyMons(battlerAtk) == 0 || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerDef].statStages[STAT_ATK] == MIN_STAT_STAGE && gBattleMons[battlerDef].statStages[STAT_SPATK] == MIN_STAT_STAGE)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_FOLLOW_ME:
-        if (!hasPartner
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove)
-          || (aiData->partnerMove != MOVE_NONE && IsBattleMoveStatus(aiData->partnerMove))
-          || gBattleStruct->monToSwitchIntoId[GetPartnerBattler(battlerAtk)] != PARTY_SIZE)
-            ADJUST_SCORE(-20);
-        break;
-    case EFFECT_HELPING_HAND:
-        if (!hasPartner
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove)
-          || aiData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_GOOD_AS_GOLD
-          || (aiData->partnerMove != MOVE_NONE && IsBattleMoveStatus(aiData->partnerMove))
-          || gBattleStruct->monToSwitchIntoId[GetPartnerBattler(battlerAtk)] != PARTY_SIZE) //Partner is switching out.
-            ADJUST_SCORE(-20);
-        break;
-    case EFFECT_TRICK:
-        if ((gBattleMons[battlerAtk].item == ITEM_NONE && aiData->items[battlerDef] == ITEM_NONE)
-          || !CanBattlerGetOrLoseItem(battlerAtk, battlerDef, gBattleMons[battlerAtk].item)
-          || !CanBattlerGetOrLoseItem(battlerAtk, battlerDef, aiData->items[battlerDef])
-          || !CanBattlerGetOrLoseItem(battlerDef, battlerAtk, aiData->items[battlerDef])
-          || !CanBattlerGetOrLoseItem(battlerDef, battlerAtk, gBattleMons[battlerAtk].item)
-          || DoesSubstituteBlockMove(battlerAtk, battlerDef, move))
-            ADJUST_SCORE(-10);
-    case EFFECT_KNOCK_OFF:
-    case EFFECT_CORROSIVE_GAS:
-        if (aiData->abilities[battlerDef] == ABILITY_STICKY_HOLD)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_INGRAIN:
-        if (gBattleMons[battlerAtk].volatiles.root)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_AQUA_RING:
-        if (gBattleMons[battlerAtk].volatiles.aquaRing)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_RECYCLE:
-        if (GetBattlerPartyState(battlerAtk)->usedHeldItem == 0 || gBattleMons[battlerAtk].item != 0)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_IMPRISON:
-        if (gBattleMons[battlerAtk].volatiles.imprison)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_REFRESH:
-        if (!(gBattleMons[battlerAtk].status1 & STATUS1_CAN_MOVE)
-         || !ShouldCureStatus(battlerAtk, battlerAtk, aiData))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_PSYCHO_SHIFT:
-        if (gBattleMons[battlerAtk].status1 & STATUS1_PSN_ANY && !AI_CanPoison(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerAtk].status1 & STATUS1_BURN && !AI_CanBurn(battlerAtk, battlerDef,
-          aiData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerAtk].status1 & STATUS1_FROSTBITE && !AI_CanGiveFrostbite(battlerAtk, battlerDef,
-          aiData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerAtk].status1 & STATUS1_PARALYSIS && !AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerAtk].status1 & STATUS1_SLEEP && !AI_CanPutToSleep(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        else if (!(gBattleMons[battlerAtk].status1 & STATUS1_ANY))
-            ADJUST_SCORE(-10);    // attacker has no status to transmit
-        break;
-    case EFFECT_MUD_SPORT:
-        if (gFieldStatuses & STATUS_FIELD_MUDSPORT
-          || gBattleMons[battlerAtk].volatiles.mudSport
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_WATER_SPORT:
-        if (gFieldStatuses & STATUS_FIELD_WATERSPORT
-          || gBattleMons[battlerAtk].volatiles.waterSport
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_STRENGTH_SAP:
-        if (aiData->abilities[battlerDef] == ABILITY_CONTRARY)
-            ADJUST_SCORE(-10);
-        else if (!CanLowerStat(battlerAtk, battlerDef, aiData, STAT_ATK))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_COPYCAT:
-    case EFFECT_MIRROR_MOVE:
-        if (incomingMove && GetMoveEffect(incomingMove) != GetMoveEffect(move))
-            return AI_CheckBadMove(battlerAtk, battlerDef, incomingMove, score);
-        else
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_BIDE:
-        if (!HasDamagingMove(battlerDef)
-          || aiData->hpPercents[battlerAtk] < 30 //Close to death
-          || gBattleMons[battlerDef].status1 & STATUS1_INCAPACITATED) //No point in biding if can't take damage
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_HIT_SWITCH_TARGET:
-        if (DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10); // don't scare away Pokémon twice
-        else if (aiData->hpPercents[battlerDef] < 10 && GetBattlerSecondaryDamage(battlerDef))
-            ADJUST_SCORE(-10);    // don't blow away mon that will faint soon
-        else if (gBattleMons[battlerDef].volatiles.perishSong)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_CONVERSION:
-        //Check first move type
-        if (IS_BATTLER_OF_TYPE(battlerAtk, GetMoveType(gBattleMons[battlerAtk].moves[0])))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_REST:
-        if (!CanBeSlept(battlerAtk, battlerAtk, aiData->abilities[battlerAtk], NOT_BLOCKED_BY_SLEEP_CLAUSE))
-            ADJUST_SCORE(-10);
-        //fallthrough
-    case EFFECT_RESTORE_HP:
-    case EFFECT_SOFTBOILED:
-    case EFFECT_ROOST:
-        if (AI_BattlerAtMaxHp(battlerAtk))
-            ADJUST_SCORE(-10);
-        else if (aiData->hpPercents[battlerAtk] >= 90)
-            ADJUST_SCORE(-9); //No point in healing, but should at least do it if nothing better
-        break;
-    case EFFECT_MORNING_SUN:
-    case EFFECT_SYNTHESIS:
-    case EFFECT_MOONLIGHT:
-        if (AI_BattlerAtMaxHp(battlerAtk))
-            ADJUST_SCORE(-10);
-        else if (aiData->hpPercents[battlerAtk] >= 90)
-            ADJUST_SCORE(-9); //No point in healing, but should at least do it if nothing better
-        else if ((AI_GetWeather() & (B_WEATHER_LOW_LIGHT)))
-            ADJUST_SCORE(-3);
-        break;
-    case EFFECT_LIFE_DEW:
-        if (AI_BattlerAtMaxHp(battlerAtk))
-        {
-            if (hasPartner)
+        case EFFECT_EXPLOSION:
+            if(!aiData->shouldConsiderExpolsion)
             {
-                if (AI_BattlerAtMaxHp(GetPartnerBattler(battlerAtk)))
+                ADJUST_SCORE(-10);
+            }
+            else if (effectiveness == UQ_4_12(0.0))
+            {
+                ADJUST_SCORE(-10);
+            }
+            else if (IsAbilityOnField(ABILITY_DAMP) && !DoesBattlerIgnoreAbilityChecks(aiData->abilities[battlerAtk], move))
+            {
+                ADJUST_SCORE(-10);
+            }
+            break;
+    // stat raising effects
+        case EFFECT_ATTACK_UP:
+        case EFFECT_ATTACK_UP_2:
+        case EFFECT_ATTACK_UP_USER_ALLY:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_STUFF_CHEEKS:
+            if (ItemId_GetPocket(gBattleMons[battlerAtk].item) != POCKET_BERRIES)
+                return 0;   // cannot even select
+            //fallthrough
+        case EFFECT_DEFENSE_UP:
+        case EFFECT_DEFENSE_UP_2:
+        case EFFECT_DEFENSE_UP_3:
+        case EFFECT_DEFENSE_CURL:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_DEF))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SPECIAL_ATTACK_UP:
+        case EFFECT_SPECIAL_ATTACK_UP_2:
+        case EFFECT_SPECIAL_ATTACK_UP_3:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_SPECIAL))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SPECIAL_DEFENSE_UP:
+        case EFFECT_SPECIAL_DEFENSE_UP_2:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ACCURACY_UP:
+        case EFFECT_ACCURACY_UP_2:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ACC))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_EVASION_UP:
+        case EFFECT_EVASION_UP_2:
+        case EFFECT_MINIMIZE:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_EVASION))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_COSMIC_POWER:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_DEF))
+                ADJUST_SCORE(-10);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_BULK_UP:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                ADJUST_SCORE(-10);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_DEF))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_CALM_MIND:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK))
+                ADJUST_SCORE(-10);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_DRAGON_DANCE:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                ADJUST_SCORE(-10);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPEED))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_COIL:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ACC))
+                ADJUST_SCORE(-10);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                ADJUST_SCORE(-8);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_DEF))
+                ADJUST_SCORE(-6);
+            break;
+        case EFFECT_ATTACK_ACCURACY_UP: //hone claws
+            if (aiData->abilities[battlerAtk] != ABILITY_CONTRARY)
+            {
+                if (gBattleMons[battlerAtk].statStages[STAT_ATK] >= MAX_STAT_STAGE
+                  && (gBattleMons[battlerAtk].statStages[STAT_ACC] >= MAX_STAT_STAGE || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL)))
+                    ADJUST_SCORE(-10);
+                break;
+            }
+            else
+            {
+                ADJUST_SCORE(-10);
+            }
+            break;
+        case EFFECT_CHARGE:
+            if (gStatuses3[battlerAtk] & STATUS3_CHARGED_UP)
+                ADJUST_SCORE(-20);
+            else if (!HasMoveWithType(battlerAtk, TYPE_ELECTRIC))
+                ADJUST_SCORE(-10);
+            else if (B_CHARGE_SPDEF_RAISE >= GEN_5
+              && !BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
+                ADJUST_SCORE(-5);
+            break;
+        case EFFECT_QUIVER_DANCE:
+        case EFFECT_GEOMANCY:
+            if (HasBattlerSideAbility(battlerDef, ABILITY_UNAWARE, aiData))
+                ADJUST_SCORE(-10);
+            if (gBattleMons[battlerAtk].statStages[STAT_SPATK] >= MAX_STAT_STAGE || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_SPECIAL))
+                ADJUST_SCORE(-10);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPEED))
+                ADJUST_SCORE(-8);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
+                ADJUST_SCORE(-6);
+            break;
+        case EFFECT_VICTORY_DANCE:
+            if (gBattleMons[battlerAtk].statStages[STAT_ATK] >= MAX_STAT_STAGE || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                ADJUST_SCORE(-10);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPEED))
+                ADJUST_SCORE(-8);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_DEF))
+                ADJUST_SCORE(-6);
+            break;
+        case EFFECT_SHIFT_GEAR:
+            if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                ADJUST_SCORE(-10);
+            else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPEED))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_SHELL_SMASH:
+            if (aiData->abilities[battlerAtk] == ABILITY_CONTRARY)
+            {
+                if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_DEF))
+                    ADJUST_SCORE(-10);
+                else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
                     ADJUST_SCORE(-10);
             }
             else
             {
+                if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK))
+                    ADJUST_SCORE(-10);
+                else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK))
+                    ADJUST_SCORE(-10);
+                else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPEED))
+                    ADJUST_SCORE(-10);
+                else if (gBattleMons[battlerAtk].statStages[STAT_DEF] < (DEFAULT_STAT_STAGE - 2))
+                    ADJUST_SCORE(-4);
+                else if (gBattleMons[battlerAtk].statStages[STAT_SPDEF] < (DEFAULT_STAT_STAGE - 2))
+                    ADJUST_SCORE(-4);
+            }
+            break;
+        case EFFECT_GROWTH:
+        case EFFECT_ATTACK_SPATK_UP:    // work up
+            if ((!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) && !BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK))
+             || (!HasDamagingMove(battlerAtk)))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ROTOTILLER:
+            if (isDoubleBattle)
+            {
+                if (!(IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GRASS)
+                  && IsBattlerGrounded(battlerAtk)
+                  && (BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) || BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK)))
+                  && !(IS_BATTLER_OF_TYPE(BATTLE_PARTNER(battlerAtk), TYPE_GRASS)
+                  && IsBattlerGrounded(BATTLE_PARTNER(battlerAtk))
+                  && aiData->abilities[BATTLE_PARTNER(battlerAtk)] != ABILITY_CONTRARY
+                  && (BattlerStatCanRise(BATTLE_PARTNER(battlerAtk), aiData->abilities[BATTLE_PARTNER(battlerAtk)], STAT_ATK)
+                   || BattlerStatCanRise(BATTLE_PARTNER(battlerAtk), aiData->abilities[BATTLE_PARTNER(battlerAtk)], STAT_SPATK))))
+                {
+                    ADJUST_SCORE(-10);
+                }
+            }
+            else if (!(IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GRASS)
+              && IsBattlerGrounded(battlerAtk)
+              && (BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) || BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK))))
+            {
                 ADJUST_SCORE(-10);
             }
-        }
-        break;
-    case EFFECT_PURIFY:
-        if (!(gBattleMons[battlerDef].status1 & STATUS1_ANY))
+            break;
+        case EFFECT_GEAR_UP:
+            if (aiData->abilities[battlerAtk] == ABILITY_PLUS || aiData->abilities[battlerAtk] == ABILITY_MINUS)
+            {
+                // same as growth, work up
+                if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                    ADJUST_SCORE(-10);
+                else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_SPECIAL))
+                    ADJUST_SCORE(-8);
+                break;
+            }
+            else if (!isDoubleBattle)
+            {
+                ADJUST_SCORE(-10);    // no partner and our stats wont rise, so don't use
+            }
+
+            if (isDoubleBattle)
+            {
+                if (aiData->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_PLUS || aiData->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_MINUS)
+                {
+                    if ((!BattlerStatCanRise(BATTLE_PARTNER(battlerAtk), aiData->abilities[BATTLE_PARTNER(battlerAtk)], STAT_ATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                      && (!BattlerStatCanRise(BATTLE_PARTNER(battlerAtk), aiData->abilities[BATTLE_PARTNER(battlerAtk)], STAT_SPATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_SPECIAL)))
+                        ADJUST_SCORE(-10);
+                }
+                else if (aiData->abilities[battlerAtk] != ABILITY_PLUS && aiData->abilities[battlerAtk] != ABILITY_MINUS)
+                {
+                    ADJUST_SCORE(-10);    // nor our or our partner's ability is plus/minus
+                }
+            }
+            break;
+        case EFFECT_ACUPRESSURE:
+            if (DoesSubstituteBlockMove(battlerAtk, battlerDef, move) || AreBattlersStatsMaxed(battlerDef))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_MAGNETIC_FLUX:
+            if (aiData->abilities[battlerAtk] == ABILITY_PLUS || aiData->abilities[battlerAtk] == ABILITY_MINUS)
+            {
+                if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_DEF))
+                    ADJUST_SCORE(-10);
+                else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
+                    ADJUST_SCORE(-8);
+            }
+            else if (!isDoubleBattle)
+            {
+                ADJUST_SCORE(-10);    // our stats wont rise from this move
+            }
+
+            if (isDoubleBattle)
+            {
+                if (aiData->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_PLUS || aiData->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_MINUS)
+                {
+                    if (!BattlerStatCanRise(BATTLE_PARTNER(battlerAtk), aiData->abilities[BATTLE_PARTNER(battlerAtk)], STAT_DEF))
+                        ADJUST_SCORE(-10);
+                    else if (!BattlerStatCanRise(BATTLE_PARTNER(battlerAtk), aiData->abilities[BATTLE_PARTNER(battlerAtk)], STAT_SPDEF))
+                        ADJUST_SCORE(-8);
+                }
+                else if (aiData->abilities[battlerAtk] != ABILITY_PLUS && aiData->abilities[battlerAtk] != ABILITY_MINUS)
+                {
+                    ADJUST_SCORE(-10);    // nor our or our partner's ability is plus/minus
+                }
+            }
+            break;
+    // stat lowering effects
+        case EFFECT_ATTACK_DOWN:
+        case EFFECT_ATTACK_DOWN_2:
+            if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_ATK)) //|| !HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL))
+                ADJUST_SCORE(-10);
+            else if (aiData->abilities[battlerDef] == ABILITY_HYPER_CUTTER)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_DEFENSE_DOWN:
+        case EFFECT_DEFENSE_DOWN_2:
+            if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_DEF))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SPEED_DOWN:
+        case EFFECT_SPEED_DOWN_2:
+            if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_SPEED))
+                ADJUST_SCORE(-10);
+            else if (aiData->abilities[battlerDef] == ABILITY_SPEED_BOOST)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SPECIAL_ATTACK_DOWN:
+        case EFFECT_SPECIAL_ATTACK_DOWN_2:
+            if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_SPATK)) //|| !HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SPECIAL_DEFENSE_DOWN:
+        case EFFECT_SPECIAL_DEFENSE_DOWN_2:
+            if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_SPDEF))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ACCURACY_DOWN:
+        case EFFECT_ACCURACY_DOWN_2:
+            if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_ACC))
+                ADJUST_SCORE(-10);
+            else if (aiData->abilities[battlerDef] == ABILITY_KEEN_EYE || aiData->abilities[battlerDef] == ABILITY_MINDS_EYE)
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_EVASION_DOWN:
+        case EFFECT_EVASION_DOWN_2:
+        case EFFECT_TICKLE:
+            if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_ATK))
+                ADJUST_SCORE(-10);
+            else if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_DEF))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_VENOM_DRENCH:
+            if (!(gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY))
+            {
+                ADJUST_SCORE(-10);
+            }
+            else
+            {
+                if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_SPEED))
+                    ADJUST_SCORE(-10);
+                else if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_SPATK))
+                    ADJUST_SCORE(-8);
+                else if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_ATK))
+                    ADJUST_SCORE(-6);
+            }
+            break;
+        case EFFECT_NOBLE_ROAR:
+            if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_SPATK))
+                ADJUST_SCORE(-10);
+            else if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_ATK))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_CAPTIVATE:
+            if (!AreBattlersOfOppositeGender(battlerAtk, battlerDef))
+                ADJUST_SCORE(-10);
+            break;
+    // other
+        case EFFECT_HAZE:
+            if (PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+            {
+                ADJUST_SCORE(-10);    // partner already using haze
+            }
+            else
+            {
+                for (i = STAT_ATK; i < NUM_BATTLE_STATS; i++)
+                {
+                    if (gBattleMons[battlerAtk].statStages[i] > DEFAULT_STAT_STAGE || gBattleMons[BATTLE_PARTNER(battlerAtk)].statStages[i] > DEFAULT_STAT_STAGE)
+                        ADJUST_SCORE(-10);  // Don't want to reset our boosted stats
+                }
+                for (i = STAT_ATK; i < NUM_BATTLE_STATS; i++)
+                {
+                    if (gBattleMons[battlerDef].statStages[i] < DEFAULT_STAT_STAGE || gBattleMons[BATTLE_PARTNER(battlerDef)].statStages[i] < DEFAULT_STAT_STAGE)
+                        ADJUST_SCORE(-10); //Don't want to reset enemy lowered stats
+                }
+            }
+            break;
+        case EFFECT_PRESENT:
+        case EFFECT_FIXED_DAMAGE_ARG:
+        case EFFECT_FOCUS_PUNCH:
+            // AI_CBM_HighRiskForDamage
+            if (aiData->abilities[battlerDef] == ABILITY_WONDER_GUARD && effectiveness < UQ_4_12(2.0))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_COUNTER:
+        case EFFECT_MIRROR_COAT:
+            if (IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef]) || gBattleMons[battlerDef].status2 & (STATUS2_INFATUATION | STATUS2_CONFUSION))
+                ADJUST_SCORE(-1);
+            if ((predictedMove == MOVE_NONE || GetBattleMoveCategory(predictedMove) == DAMAGE_CATEGORY_STATUS
+              || DoesSubstituteBlockMove(battlerAtk, BATTLE_PARTNER(battlerDef), predictedMove))
+              && !(predictedMove == MOVE_NONE && (AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_RISKY))) // Let Risky AI predict blindly based on stats
+                ADJUST_SCORE(-10);
+            break;
+
+        case EFFECT_ROAR:
+            if (CountUsablePartyMons(battlerDef) == 0)
+                ADJUST_SCORE(-10);
+            else if (aiData->abilities[battlerDef] == ABILITY_SUCTION_CUPS)
+                ADJUST_SCORE(-10);
+            else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_TOXIC_THREAD:
+            if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_SPEED))
+                ADJUST_SCORE(-1);    // may still want to just poison
+            //fallthrough
+        case EFFECT_POISON:
+        case EFFECT_TOXIC:
+            if (!AI_CanPoison(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            if (!ShouldPoison(battlerAtk, battlerDef))
+                ADJUST_SCORE(-5);
+            break;
+        case EFFECT_LIGHT_SCREEN:
+            if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_LIGHTSCREEN
+              || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_REFLECT:
+            if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_REFLECT
+              || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_AURORA_VEIL:
+            if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_AURORA_VEIL
+              || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove)
+              || !(weather & (B_WEATHER_HAIL | B_WEATHER_SNOW)))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_OHKO:
+            if (B_SHEER_COLD_IMMUNITY >= GEN_7 && move == MOVE_SHEER_COLD && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ICE))
+                RETURN_SCORE_MINUS(20);
+            if (!ShouldTryOHKO(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], move))
+                ADJUST_SCORE(-10);
+            else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_MIST:
+            if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_MIST
+              || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_FOCUS_ENERGY:
+            if (gBattleMons[battlerAtk].status2 & STATUS2_FOCUS_ENERGY_ANY)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_CONFUSE:
+        case EFFECT_SWAGGER:
+        case EFFECT_FLATTER:
+            if (!AI_CanConfuse(battlerAtk, battlerDef, aiData->abilities[battlerDef], BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_PARALYZE:
+            if (!AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            if (!ShouldParalyze(battlerAtk, battlerDef))
+                ADJUST_SCORE(-5);
+            break;
+        case EFFECT_SUBSTITUTE:
+            if (gBattleMons[battlerAtk].status2 & STATUS2_SUBSTITUTE || aiData->abilities[battlerDef] == ABILITY_INFILTRATOR)
+                ADJUST_SCORE(-8);
+            else if (aiData->hpPercents[battlerAtk] <= 25)
+                ADJUST_SCORE(-10);
+            else if (HasSubstituteIgnoringMove(battlerDef))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_SHED_TAIL:
+            if (CountUsablePartyMons(battlerAtk) == 0)
+                ADJUST_SCORE(-10);
+            if (gBattleMons[battlerAtk].status2 & STATUS2_SUBSTITUTE || aiData->abilities[battlerDef] == ABILITY_INFILTRATOR)
+                ADJUST_SCORE(-8);
+            else if (aiData->hpPercents[battlerAtk] <= 50)
+                ADJUST_SCORE(-10);
+            else if (HasSubstituteIgnoringMove(battlerDef))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_LEECH_SEED:
+            if (gStatuses3[battlerDef] & STATUS3_LEECHSEED
+             || IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS)
+             || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            else if (aiData->abilities[battlerDef] == ABILITY_LIQUID_OOZE)
+                ADJUST_SCORE(-3);
+            break;
+        case EFFECT_DISABLE:
+            if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                ADJUST_SCORE(-10);
+            else if (gDisableStructs[battlerDef].disableTimer == 0
+                && (B_MENTAL_HERB < GEN_5 || aiData->holdEffects[battlerDef] != HOLD_EFFECT_MENTAL_HERB)
+                && !PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+            {
+                if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)) // Attacker should go first
+                {
+                    if (gLastMoves[battlerDef] == MOVE_NONE || gLastMoves[battlerDef] == 0xFFFF)
+                        ADJUST_SCORE(-10);    // no anticipated move to disable
+                }
+                else if (predictedMove == MOVE_NONE)
+                {
+                    ADJUST_SCORE(-10);
+                }
+            }
+            else
+            {
+                ADJUST_SCORE(-10);
+            }
+            break;
+        case EFFECT_ENCORE:
+            if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                ADJUST_SCORE(-10);
+            else if (gDisableStructs[battlerDef].encoreTimer == 0
+                && (B_MENTAL_HERB < GEN_5 || aiData->holdEffects[battlerDef] != HOLD_EFFECT_MENTAL_HERB)
+                && !DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+            {
+                if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)) // Attacker should go first
+                {
+                    if (gLastMoves[battlerDef] == MOVE_NONE || gLastMoves[battlerDef] == 0xFFFF)
+                        ADJUST_SCORE(-10);    // no anticipated move to encore
+                }
+                else if (predictedMove == MOVE_NONE)
+                {
+                    ADJUST_SCORE(-10);
+                }
+            }
+            else
+            {
+                ADJUST_SCORE(-10);
+            }
+            break;
+        case EFFECT_SNORE:
+        case EFFECT_SLEEP_TALK:
+            if (IsWakeupTurn(battlerAtk) || !AI_IsBattlerAsleepOrComatose(battlerAtk))
+                ADJUST_SCORE(-10);    // if mon will wake up, is not asleep, or is not comatose
+            break;
+        case EFFECT_MEAN_LOOK:
+            if (IsBattlerTrapped(battlerDef, TRUE) || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_NIGHTMARE:
+            if (gBattleMons[battlerDef].status2 & STATUS2_NIGHTMARE)
+                ADJUST_SCORE(-10);
+            else if (!AI_IsBattlerAsleepOrComatose(battlerDef))
+                ADJUST_SCORE(-8);
+            else if (DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_CURSE:
+            if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST))
+            {
+                if (gBattleMons[battlerDef].status2 & STATUS2_CURSED
+                  || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                    ADJUST_SCORE(-10);
+                else if (aiData->hpPercents[battlerAtk] <= 50)
+                    ADJUST_SCORE(-6);
+            }
+            else // regular curse
+            {
+                if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_ATK) || !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                    ADJUST_SCORE(-10);
+                else if (!BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_DEF))
+                    ADJUST_SCORE(-8);
+            }
+            break;
+        case EFFECT_SPIKES:
+            if (gSideTimers[GetBattlerSide(battlerDef)].spikesAmount >= 3)
+                ADJUST_SCORE(-10);
+            else if (PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove)
+              && gSideTimers[GetBattlerSide(battlerDef)].spikesAmount == 2)
+                ADJUST_SCORE(-10); // only one mon needs to set up the last layer of Spikes
+            break;
+        case EFFECT_STEALTH_ROCK:
+            if (gSideTimers[GetBattlerSide(battlerDef)].stealthRockAmount > 0
+              || PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove)) //Only one mon needs to set up Stealth Rocks
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_TOXIC_SPIKES:
+            if (gSideTimers[GetBattlerSide(battlerDef)].toxicSpikesAmount >= 2)
+                ADJUST_SCORE(-10);
+            else if (PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove) && gSideTimers[GetBattlerSide(battlerDef)].toxicSpikesAmount == 1)
+                ADJUST_SCORE(-10); // only one mon needs to set up the last layer of Toxic Spikes
+            break;
+        case EFFECT_STICKY_WEB:
+            if (gSideTimers[GetBattlerSide(battlerDef)].stickyWebAmount)
+                ADJUST_SCORE(-10);
+            else if (PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove) && gSideTimers[GetBattlerSide(battlerDef)].stickyWebAmount)
+                ADJUST_SCORE(-10); // only one mon needs to set up Sticky Web
+            break;
+        case EFFECT_FORESIGHT:
+            if (gBattleMons[battlerDef].status2 & STATUS2_FORESIGHT)
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerDef].statStages[STAT_EVASION] <= 4
+              || !(IS_BATTLER_OF_TYPE(battlerDef, TYPE_GHOST))
+              || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-9);
+            break;
+        case EFFECT_PERISH_SONG:
+            if (isDoubleBattle)
+            {
+                if (CountUsablePartyMons(battlerAtk) == 0
+                  && aiData->abilities[battlerAtk] != ABILITY_SOUNDPROOF
+                  && aiData->abilities[BATTLE_PARTNER(battlerAtk)] != ABILITY_SOUNDPROOF
+                  && CountUsablePartyMons(FOE(battlerAtk)) >= 1)
+                {
+                    ADJUST_SCORE(-10); //Don't wipe your team if you're going to lose
+                }
+                else if ((!IsBattlerAlive(FOE(battlerAtk)) || aiData->abilities[FOE(battlerAtk)] == ABILITY_SOUNDPROOF
+                  || gStatuses3[FOE(battlerAtk)] & STATUS3_PERISH_SONG)
+                  && (!IsBattlerAlive(BATTLE_PARTNER(FOE(battlerAtk))) || aiData->abilities[BATTLE_PARTNER(FOE(battlerAtk))] == ABILITY_SOUNDPROOF
+                  || gStatuses3[BATTLE_PARTNER(FOE(battlerAtk))] & STATUS3_PERISH_SONG))
+                {
+                    ADJUST_SCORE(-10); //Both enemies are perish songed
+                }
+                else if (DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                {
+                    ADJUST_SCORE(-10);
+                }
+            }
+            else
+            {
+                if (CountUsablePartyMons(battlerAtk) == 0 && aiData->abilities[battlerAtk] != ABILITY_SOUNDPROOF
+                  && CountUsablePartyMons(battlerDef) >= 1)
+                    ADJUST_SCORE(-10);
+
+                if (gStatuses3[FOE(battlerAtk)] & STATUS3_PERISH_SONG || aiData->abilities[FOE(battlerAtk)] == ABILITY_SOUNDPROOF)
+                    ADJUST_SCORE(-10);
+            }
+            break;
+        case EFFECT_SANDSTORM:
+            if (weather & (B_WEATHER_SANDSTORM | B_WEATHER_PRIMAL_ANY)
+             || IsMoveEffectWeather(aiData->partnerMove))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_SUNNY_DAY:
+            if (weather & (B_WEATHER_SUN | B_WEATHER_PRIMAL_ANY)
+             || IsMoveEffectWeather(aiData->partnerMove))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_RAIN_DANCE:
+            if (weather & (B_WEATHER_RAIN | B_WEATHER_PRIMAL_ANY)
+             || IsMoveEffectWeather(aiData->partnerMove))
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_HAIL:
+            if (weather & (B_WEATHER_HAIL | B_WEATHER_PRIMAL_ANY)
+             || IsMoveEffectWeather(aiData->partnerMove))
+                ADJUST_SCORE(-8);
+            else if (weather & B_WEATHER_SNOW)
+                ADJUST_SCORE(-2); // mainly to prevent looping between hail and snow
+            break;
+        case EFFECT_SNOWSCAPE:
+            if (weather & (B_WEATHER_SNOW | B_WEATHER_PRIMAL_ANY)
+             || IsMoveEffectWeather(aiData->partnerMove))
+                ADJUST_SCORE(-8);
+            else if (weather & B_WEATHER_HAIL)
+                ADJUST_SCORE(-2); // mainly to prevent looping between hail and snow
+            break;
+        case EFFECT_ATTRACT:
+            if (!AI_CanBeInfatuated(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SAFEGUARD:
+            if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_SAFEGUARD
+              || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_MAGNITUDE:
+            if (aiData->abilities[battlerDef] == ABILITY_LEVITATE)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_PARTING_SHOT:
+            if (CountUsablePartyMons(battlerAtk) == 0)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_BATON_PASS:
+            if (CountUsablePartyMons(battlerAtk) == 0)
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerAtk].status2 & STATUS2_SUBSTITUTE
+              || (gStatuses3[battlerAtk] & (STATUS3_ROOTED | STATUS3_AQUA_RING | STATUS3_MAGNET_RISE | STATUS3_POWER_TRICK))
+              || AnyStatIsRaised(battlerAtk))
+                break;
+            else
+                ADJUST_SCORE(-6);
+            break;
+        case EFFECT_HIT_ESCAPE:
+            break;
+        case EFFECT_CHILLY_RECEPTION:
+            if (CountUsablePartyMons(battlerAtk) == 0)
+                ADJUST_SCORE(-10);
+            else if (weather & (B_WEATHER_SNOW | B_WEATHER_PRIMAL_ANY) || IsMoveEffectWeather(aiData->partnerMove))
+                ADJUST_SCORE(-8);
+            else if (weather & B_WEATHER_HAIL)
+                ADJUST_SCORE(-2); // mainly to prevent looping between hail and snow
+            break;
+        case EFFECT_BELLY_DRUM:
+        case EFFECT_FILLET_AWAY:
+            if (HasBattlerSideAbility(battlerDef, ABILITY_UNAWARE, aiData))
+                ADJUST_SCORE(-10);
+            if (aiData->abilities[battlerAtk] == ABILITY_CONTRARY)
+                ADJUST_SCORE(-10);
+            else if (aiData->hpPercents[battlerAtk] <= 60)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_FUTURE_SIGHT:
+            if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_FUTUREATTACK
+              || gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_FUTUREATTACK)
+                ADJUST_SCORE(-12);
+            else
+                ADJUST_SCORE(GOOD_EFFECT);
+            break;
+        case EFFECT_TELEPORT:
             ADJUST_SCORE(-10);
-        else if (battlerDef == GetPartnerBattler(battlerAtk))
-            break; //Always heal your ally
-        else if (!ShouldCureStatus(battlerAtk, battlerDef, aiData))
-        {
-            if (AI_BattlerAtMaxHp(battlerAtk))
+            break;
+        case EFFECT_FIRST_TURN_ONLY:
+            if (!gDisableStructs[battlerAtk].isFirstTurn)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_STOCKPILE:
+            if (gDisableStructs[battlerAtk].stockpileCounter >= 3)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SWALLOW:
+            if (gDisableStructs[battlerAtk].stockpileCounter == 0)
+            {
+                ADJUST_SCORE(-10);
+            }
+            else
+            {
+                if (AtMaxHp(battlerAtk))
+                    ADJUST_SCORE(-10);
+                else if (aiData->hpPercents[battlerAtk] >= 80)
+                    ADJUST_SCORE(-5); // do it if nothing better
+            }
+            break;
+        case EFFECT_TORMENT:
+            if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerDef].status2 & STATUS2_TORMENT
+              || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+            {
+                ADJUST_SCORE(-10);
+                break;
+            }
+            if (B_MENTAL_HERB >= GEN_5 && aiData->holdEffects[battlerDef] == HOLD_EFFECT_MENTAL_HERB)
+                ADJUST_SCORE(-6);
+            break;
+        case EFFECT_WILL_O_WISP:
+            if (!AI_CanBurn(battlerAtk, battlerDef, aiData->abilities[battlerDef], BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            if (!ShouldBurn(battlerAtk, battlerDef))
+                ADJUST_SCORE(-5);
+            break;
+        case EFFECT_MEMENTO:
+            if (CountUsablePartyMons(battlerAtk) == 0 || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerDef].statStages[STAT_ATK] == MIN_STAT_STAGE && gBattleMons[battlerDef].statStages[STAT_SPATK] == MIN_STAT_STAGE)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_FOLLOW_ME:
+        case EFFECT_HELPING_HAND:
+            if (!isDoubleBattle
+              || !IsBattlerAlive(BATTLE_PARTNER(battlerAtk))
+              || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove)
+              || (aiData->partnerMove != MOVE_NONE && IS_MOVE_STATUS(aiData->partnerMove))
+              || *(gBattleStruct->monToSwitchIntoId + BATTLE_PARTNER(battlerAtk)) != PARTY_SIZE) //Partner is switching out.
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_TRICK:
+        case EFFECT_KNOCK_OFF:
+        case EFFECT_CORROSIVE_GAS:
+            if (aiData->abilities[battlerDef] == ABILITY_STICKY_HOLD)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_INGRAIN:
+            if (gStatuses3[battlerAtk] & STATUS3_ROOTED)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_AQUA_RING:
+            if (gStatuses3[battlerAtk] & STATUS3_AQUA_RING)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_RECYCLE:
+            if (GetUsedHeldItem(battlerAtk) == 0 || gBattleMons[battlerAtk].item != 0)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_IMPRISON:
+            if (gStatuses3[battlerAtk] & STATUS3_IMPRISONED_OTHERS)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_REFRESH:
+            if (!(gBattleMons[battlerDef].status1 & (STATUS1_PSN_ANY | STATUS1_BURN | STATUS1_PARALYSIS | STATUS1_FROSTBITE)))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_PSYCHO_SHIFT:
+            if (gBattleMons[battlerAtk].status1 & STATUS1_PSN_ANY && !AI_CanPoison(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerAtk].status1 & STATUS1_BURN && !AI_CanBurn(battlerAtk, battlerDef,
+              aiData->abilities[battlerDef], BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerAtk].status1 & STATUS1_FROSTBITE && !AI_CanGiveFrostbite(battlerAtk, battlerDef,
+              aiData->abilities[battlerDef], BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerAtk].status1 & STATUS1_PARALYSIS && !AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerAtk].status1 & STATUS1_SLEEP && !AI_CanPutToSleep(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            else
+                ADJUST_SCORE(-10);    // attacker has no status to transmit
+            break;
+        case EFFECT_MUD_SPORT:
+            if (gFieldStatuses & STATUS_FIELD_MUDSPORT
+              || gStatuses4[battlerAtk] & STATUS4_MUD_SPORT
+              || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_WATER_SPORT:
+            if (gFieldStatuses & STATUS_FIELD_WATERSPORT
+              || gStatuses4[battlerAtk] & STATUS4_WATER_SPORT
+              || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ABSORB:
+            if (aiData->abilities[battlerDef] == ABILITY_LIQUID_OOZE)
+                ADJUST_SCORE(-6);
+            break;
+        case EFFECT_STRENGTH_SAP:
+            if (aiData->abilities[battlerDef] == ABILITY_CONTRARY)
+                ADJUST_SCORE(-10);
+            else if (!ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], STAT_ATK))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_COPYCAT:
+        case EFFECT_MIRROR_MOVE:
+            return AI_CheckBadMove(battlerAtk, battlerDef, predictedMove, score);
+        case EFFECT_FLOWER_SHIELD:
+            if (!IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GRASS)
+              && !(isDoubleBattle && IS_BATTLER_OF_TYPE(BATTLE_PARTNER(battlerAtk), TYPE_GRASS)))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_AROMATIC_MIST:
+            if (!isDoubleBattle || gBattleMons[BATTLE_PARTNER(battlerAtk)].hp == 0 || !BattlerStatCanRise(BATTLE_PARTNER(battlerAtk), aiData->abilities[BATTLE_PARTNER(battlerAtk)], STAT_SPDEF))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_BIDE:
+            if (!HasDamagingMove(battlerDef)
+              || aiData->hpPercents[battlerAtk] < 30 //Close to death
+              || gBattleMons[battlerDef].status1 & (STATUS1_SLEEP | STATUS1_FREEZE)) //No point in biding if can't take damage
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_HIT_SWITCH_TARGET:
+            if (DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10); // don't scare away pokemon twice
+            else if (aiData->hpPercents[battlerDef] < 10 && GetBattlerSecondaryDamage(battlerDef))
+                ADJUST_SCORE(-10);    // don't blow away mon that will faint soon
+            else if (gStatuses3[battlerDef] & STATUS3_PERISH_SONG)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_CONVERSION:
+            //Check first move type
+            if (IS_BATTLER_OF_TYPE(battlerAtk, gMovesInfo[gBattleMons[battlerAtk].moves[0]].type))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_REST:
+            if (!CanBeSlept(battlerAtk, aiData->abilities[battlerAtk], FALSE))
+                ADJUST_SCORE(-10);
+            //fallthrough
+        case EFFECT_RESTORE_HP:
+        case EFFECT_SOFTBOILED:
+        case EFFECT_ROOST:
+            if (AtMaxHp(battlerAtk))
+                ADJUST_SCORE(-10);
+            else if (aiData->hpPercents[battlerAtk] >= 90)
+                ADJUST_SCORE(-9); //No point in healing, but should at least do it if nothing better
+            break;
+        case EFFECT_MORNING_SUN:
+        case EFFECT_SYNTHESIS:
+        case EFFECT_MOONLIGHT:
+            if ((AI_GetWeather(aiData) & (B_WEATHER_RAIN | B_WEATHER_SANDSTORM | B_WEATHER_HAIL | B_WEATHER_SNOW | B_WEATHER_FOG)))
+                ADJUST_SCORE(-3);
+            else if (AtMaxHp(battlerAtk))
+                ADJUST_SCORE(-10);
+            else if (aiData->hpPercents[battlerAtk] >= 90)
+                ADJUST_SCORE(-9); //No point in healing, but should at least do it if nothing better
+            break;
+        case EFFECT_PURIFY:
+            if (!(gBattleMons[battlerDef].status1 & STATUS1_ANY))
+                ADJUST_SCORE(-10);
+            else if (battlerDef == BATTLE_PARTNER(battlerAtk))
+                break; //Always heal your ally
+            else if (AtMaxHp(battlerAtk))
                 ADJUST_SCORE(-10);
             else if (aiData->hpPercents[battlerAtk] >= 90)
                 ADJUST_SCORE(-8); //No point in healing, but should at least do it if nothing better
-        }
-        break;
-    case EFFECT_RECOIL_IF_MISS:
-        if (aiData->abilities[battlerAtk] != ABILITY_MAGIC_GUARD && gAiLogicData->moveAccuracy[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex] < 75
-        && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY))
-            ADJUST_SCORE(-6);
-        break;
-    case EFFECT_TRANSFORM:
-        if (gBattleMons[battlerAtk].volatiles.transformed
-          || gBattleMons[battlerDef].volatiles.transformed
-          || gBattleMons[battlerDef].volatiles.substitute) //Leave out Illusion b/c AI is supposed to be fooled
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_SPITE:
-    case EFFECT_MIMIC:
-        if (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) // Attacker should go first
-        {
-            if (aiData->lastUsedMove[battlerDef] == MOVE_NONE)
+            break;
+        case EFFECT_RECOIL_IF_MISS:
+            if (aiData->abilities[battlerAtk] != ABILITY_MAGIC_GUARD && AI_DATA->moveAccuracy[battlerAtk][battlerDef][AI_THINKING_STRUCT->movesetIndex] < 75
+            && !(AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_RISKY))
+                ADJUST_SCORE(-6);
+            break;
+        case EFFECT_TRANSFORM:
+            if (gBattleMons[battlerAtk].status2 & STATUS2_TRANSFORMED
+              || (gBattleMons[battlerDef].status2 & (STATUS2_TRANSFORMED | STATUS2_SUBSTITUTE))) //Leave out Illusion b/c AI is supposed to be fooled
                 ADJUST_SCORE(-10);
-        }
-        else if (incomingMove == MOVE_NONE)
-        {
-            // TODO predicted move separate from aiData->lastUsedMove
-            ADJUST_SCORE(-10);
-        }
-        break;
-    case EFFECT_METRONOME:
-        break;
-
-    case EFFECT_CONVERSION_2:
-        //TODO
-        break;
-    case EFFECT_LOCK_ON:
-        if (gBattleMons[battlerAtk].volatiles.battlerWithSureHit != 0
-          || aiData->abilities[battlerAtk] == ABILITY_NO_GUARD
-          || aiData->abilities[battlerDef] == ABILITY_NO_GUARD
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_LASER_FOCUS:
-        if (gBattleMons[battlerAtk].volatiles.laserFocusTimer > 0)
-            ADJUST_SCORE(-10);
-        else if (aiData->abilities[battlerDef] == ABILITY_SHELL_ARMOR || aiData->abilities[battlerDef] == ABILITY_BATTLE_ARMOR)
-            ADJUST_SCORE(-8);
-        break;
-    case EFFECT_SKETCH:
-        if (aiData->lastUsedMove[battlerDef] == MOVE_NONE)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_DESTINY_BOND:
-        if (DoesDestinyBondFail(battlerAtk))
-            ADJUST_SCORE(-10);
-        if (gBattleMons[battlerAtk].volatiles.destinyBond)
-            ADJUST_SCORE(-10);
-        else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_HEAL_BELL:
-        if (!AnyPartyMemberStatused(battlerAtk, IsSoundMove(move)) || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_ENDURE:
-        if (gBattleMons[battlerAtk].hp == 1 || GetBattlerSecondaryDamage(battlerAtk)) //Don't use Endure if you'll die after using it
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_PROTECT:
-        {
-            bool32 decreased = FALSE;
-            enum ProtectMethod protectMethod = GetMoveProtectMethod(move);
-            switch (protectMethod)
+            break;
+        case EFFECT_SPITE:
+        case EFFECT_MIMIC:
+            if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)) // Attacker should go first
             {
-            case PROTECT_QUICK_GUARD:
-                if (GetMovePriority(incomingMove) <= 0)
-                {
+                if (gLastMoves[battlerDef] == MOVE_NONE
+                  || gLastMoves[battlerDef] == 0xFFFF)
                     ADJUST_SCORE(-10);
-                    decreased = TRUE;
-                }
-                break;
-            case PROTECT_WIDE_GUARD:
-            {
-                enum MoveTarget predictedTargetType = AI_GetBattlerMoveTargetType(battlerDef, incomingMove);
-                if (!(predictedTargetType == TARGET_BOTH || predictedTargetType == TARGET_FOES_AND_ALLY))
-                {
-                    ADJUST_SCORE(-10);
-                    decreased = TRUE;
-                }
-                break;
             }
-            case PROTECT_CRAFTY_SHIELD:
-                if (!hasPartner)
-                {
-                    ADJUST_SCORE(-10);
-                    decreased = TRUE;
-                }
-                break;
-            case PROTECT_MAT_BLOCK:
-                if (!IsBattlersFirstTurn(battlerAtk))
-                {
-                    ADJUST_SCORE(-10);
-                    decreased = TRUE;
-                }
-                break;
-            default:
-                break;
-            } // move check
-
-            if (decreased)
-                break;
-            if (IsMoveValid(incomingMove))
+            else if (predictedMove == MOVE_NONE)
             {
-                if (MoveIgnoresProtect(incomingMove))
+                // TODO predicted move separate from gLastMoves
+                ADJUST_SCORE(-10);
+            }
+            break;
+        case EFFECT_METRONOME:
+            break;
+
+        case EFFECT_CONVERSION_2:
+            //TODO
+            break;
+        case EFFECT_LOCK_ON:
+            if (gStatuses3[battlerDef] & STATUS3_ALWAYS_HITS
+              || aiData->abilities[battlerAtk] == ABILITY_NO_GUARD
+              || aiData->abilities[battlerDef] == ABILITY_NO_GUARD
+              || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_LASER_FOCUS:
+            if (gStatuses3[battlerAtk] & STATUS3_LASER_FOCUS)
+                ADJUST_SCORE(-10);
+            else if (aiData->abilities[battlerDef] == ABILITY_SHELL_ARMOR || aiData->abilities[battlerDef] == ABILITY_BATTLE_ARMOR)
+                ADJUST_SCORE(-8);
+            break;
+        case EFFECT_SKETCH:
+            if (gLastMoves[battlerDef] == MOVE_NONE)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_DESTINY_BOND:
+            if (DoesDestinyBondFail(battlerAtk))
+                ADJUST_SCORE(-10);
+            if (gBattleMons[battlerDef].status2 & STATUS2_DESTINY_BOND)
+                ADJUST_SCORE(-10);
+            else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_HEAL_BELL:
+            if (!AnyPartyMemberStatused(battlerAtk, gMovesInfo[move].soundMove) || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ENDURE:
+            if (gBattleMons[battlerAtk].hp == 1 || GetBattlerSecondaryDamage(battlerAtk)) //Don't use Endure if you'll die after using it
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_PROTECT:
+            {
+                bool32 decreased = FALSE;
+                switch (move)
+                {
+                case MOVE_QUICK_GUARD:
+                case MOVE_WIDE_GUARD:
+                case MOVE_CRAFTY_SHIELD:
+                    if (!isDoubleBattle)
+                    {
+                        ADJUST_SCORE(-10);
+                        decreased = TRUE;
+                    }
+                    break;
+                case MOVE_MAT_BLOCK:
+                    if (!gDisableStructs[battlerAtk].isFirstTurn)
+                    {
+                        ADJUST_SCORE(-10);
+                        decreased = TRUE;
+                    }
+                    break;
+                } // move check
+
+                if (decreased)
+                    break;
+                if (IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef]))
                 {
                     ADJUST_SCORE(-10);
                     break;
                 }
+
+                if (move != MOVE_QUICK_GUARD
+                  && move != MOVE_WIDE_GUARD
+                  && move != MOVE_CRAFTY_SHIELD) //These moves have infinite usage
+                {
+                    if (GetBattlerSecondaryDamage(battlerAtk) >= gBattleMons[battlerAtk].hp
+                      && aiData->abilities[battlerDef] != ABILITY_MOXIE
+                      && aiData->abilities[battlerDef] != ABILITY_BEAST_BOOST)
+                    {
+                        ADJUST_SCORE(-10); //Don't protect if you're going to faint after protecting
+                    }
+                    else if (gDisableStructs[battlerAtk].protectUses == 1 && Random() % 100 < 50)
+                    {
+                        if (!isDoubleBattle)
+                            ADJUST_SCORE(-6);
+                        else
+                            ADJUST_SCORE(-10); //Don't try double protecting in doubles
+                    }
+                    else if (gDisableStructs[battlerAtk].protectUses >= 2)
+                    {
+                        ADJUST_SCORE(-10);
+                    }
+                }
+
+                /*if (AI_THINKING_STRUCT->aiFlags[battlerAtk] == AI_SCRIPT_CHECK_BAD_MOVE //Only basic AI
+                && IsDoubleBattle()) //Make the regular AI know how to use Protect minimally in Doubles
+                {
+                    u8 shouldProtect = ShouldProtect(battlerAtk, battlerDef, move);
+                    if (shouldProtect == USE_PROTECT || shouldProtect == PROTECT_FROM_FOES)
+                        IncreaseFoeProtectionViability(&viability, 0xFF, battlerAtk, battlerDef);
+                    else if (shouldProtect == PROTECT_FROM_ALLIES)
+                        IncreaseAllyProtectionViability(&viability, 0xFF);
+                }*/
             }
-            if (protectMethod != PROTECT_MAX_GUARD
-             && AI_CanContactBypassProtect(battlerDef, battlerAtk, incomingMove))
-            {
+            break;
+        case EFFECT_MIRACLE_EYE:
+            if (gStatuses3[battlerDef] & STATUS3_MIRACLE_EYED)
                 ADJUST_SCORE(-10);
-                break;
+
+            if (gBattleMons[battlerDef].statStages[STAT_EVASION] <= 4
+              || !(IS_BATTLER_OF_TYPE(battlerDef, TYPE_DARK))
+              || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-9);
+            break;
+        case EFFECT_DEFOG:
+            if (gSideStatuses[GetBattlerSide(battlerDef)]
+             & (SIDE_STATUS_REFLECT | SIDE_STATUS_LIGHTSCREEN | SIDE_STATUS_AURORA_VEIL | SIDE_STATUS_SAFEGUARD | SIDE_STATUS_MIST)
+              || gSideTimers[GetBattlerSide(battlerDef)].auroraVeilTimer != 0
+              || gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_HAZARDS_ANY)
+            {
+                if (PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                {
+                    ADJUST_SCORE(-10); //Only need one hazards removal
+                    break;
+                }
             }
-            if (IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef]))
+
+            if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_HAZARDS_ANY)
             {
-                ADJUST_SCORE(-10);
+                ADJUST_SCORE(-10); //Don't blow away opposing hazards
                 break;
             }
 
-            if (protectMethod != PROTECT_QUICK_GUARD
-             && protectMethod != PROTECT_WIDE_GUARD
-             && protectMethod != PROTECT_CRAFTY_SHIELD) //These moves have infinite usage
+            if (isDoubleBattle)
             {
-                if (GetBattlerSecondaryDamage(battlerAtk) >= gBattleMons[battlerAtk].hp
-                  && !(IsMoxieTypeAbility(aiData->abilities[battlerDef])))
-                {
-                    ADJUST_SCORE(-10); //Don't protect if you're going to faint after protecting
-                }
-                else if (gBattleMons[battlerAtk].volatiles.consecutiveMoveUses == 1 && Random() % 100 < 50)
-                {
-                    if (isBattle1v1)
-                        ADJUST_SCORE(-6);
-                    else
-                        ADJUST_SCORE(-10); //Don't try double protecting in doubles
-                }
-                else if (gBattleMons[battlerAtk].volatiles.consecutiveMoveUses >= 2)
+                if (IsHazardMove(aiData->partnerMove) // partner is going to set up hazards
+                  && AI_IsFaster(BATTLE_PARTNER(battlerAtk), battlerAtk, aiData->partnerMove, MOVE_NONE, CONSIDER_PRIORITY)) // partner is going to set up before the potential Defog
                 {
                     ADJUST_SCORE(-10);
+                    break; // Don't use Defog if partner is going to set up hazards
                 }
             }
 
-            /*if (gAiThinkingStruct->aiFlags[battlerAtk] == AI_SCRIPT_CHECK_BAD_MOVE //Only basic AI
-            && IsDoubleBattle()) //Make the regular AI know how to use Protect minimally in Doubles
-            {
-                u8 shouldProtect = ShouldProtect(battlerAtk, battlerDef, move);
-                if (shouldProtect == USE_PROTECT || shouldProtect == PROTECT_FROM_FOES)
-                    IncreaseFoeProtectionViability(&viability, 0xFF, battlerAtk, battlerDef);
-                else if (shouldProtect == PROTECT_FROM_ALLIES)
-                    IncreaseAllyProtectionViability(&viability, 0xFF);
-            }*/
-        }
-        break;
-    case EFFECT_MIRACLE_EYE:
-        if (gBattleMons[battlerDef].volatiles.miracleEye)
-            ADJUST_SCORE(-10);
-
-        if (gBattleMons[battlerDef].statStages[STAT_EVASION] <= DEFAULT_STAT_STAGE - 2
-          || !(IS_BATTLER_OF_TYPE(battlerDef, TYPE_DARK))
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-9);
-        break;
-    case EFFECT_COURT_CHANGE:
-        if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_BAD_COURT)
-            ADJUST_SCORE(BAD_EFFECT);
-        if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_GOOD_COURT)
-            ADJUST_SCORE(BAD_EFFECT);
-        if (AreAnyHazardsOnSide(GetBattlerSide(battlerDef)) && CountUsablePartyMons(battlerAtk) != 0)
-            ADJUST_SCORE(WORST_EFFECT);
-        if (hasPartner)
-        {
-            if (IsHazardMove(aiData->partnerMove) // partner is going to set up hazards
-              && AI_IsFaster(GetPartnerBattler(battlerAtk), battlerAtk, aiData->partnerMove, incomingMove, CONSIDER_PRIORITY)) // partner is going to set up before the Court Change
-            {
-                ADJUST_SCORE(-10);
-                break; // Don't use Defog if partner is going to set up hazards
-            }
-        }
-        break;
-    case EFFECT_DEFOG:
-        if (gSideStatuses[GetBattlerSide(battlerDef)] & (SIDE_STATUS_SCREEN_ANY | SIDE_STATUS_SAFEGUARD | SIDE_STATUS_MIST)
-         || AreAnyHazardsOnSide(GetBattlerSide(battlerAtk)))
-        {
-            if (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            {
-                ADJUST_SCORE(-10); //Only need one hazards removal
-                break;
-            }
-        }
-
-        if (AreAnyHazardsOnSide(GetBattlerSide(battlerDef)))
-        {
-            ADJUST_SCORE(-10); //Don't blow away opposing hazards
-            break;
-        }
-
-        if (hasPartner)
-        {
-            if (IsHazardMove(aiData->partnerMove) // partner is going to set up hazards
-              && AI_IsFaster(GetPartnerBattler(battlerAtk), battlerAtk, aiData->partnerMove, predictedMove, CONSIDER_PRIORITY)) // partner is going to set up before the potential Defog
-            {
-                ADJUST_SCORE(-10);
-                break; // Don't use Defog if partner is going to set up hazards
-            }
-        }
-
-        // evasion check
-        if (gBattleMons[battlerDef].statStages[STAT_EVASION] == MIN_STAT_STAGE
-          || ((aiData->abilities[battlerDef] == ABILITY_CONTRARY) && !IsTargetingPartner(battlerAtk, battlerDef))) // don't want to raise target stats unless its your partner
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_PSYCH_UP:   // haze stats check
-        {
-            for (enum Stat statId = STAT_ATK; statId < NUM_BATTLE_STATS; statId++)
-            {
-                if (gBattleMons[battlerAtk].statStages[statId] > DEFAULT_STAT_STAGE || gBattleMons[GetPartnerBattler(battlerAtk)].statStages[statId] > DEFAULT_STAT_STAGE)
-                    ADJUST_SCORE(-10);  // Don't want to reset our boosted stats
-            }
-            for (enum Stat statId = STAT_ATK; statId < NUM_BATTLE_STATS; statId++)
-            {
-                if (gBattleMons[battlerDef].statStages[statId] < DEFAULT_STAT_STAGE || gBattleMons[GetPartnerBattler(battlerDef)].statStages[statId] < DEFAULT_STAT_STAGE)
-                    ADJUST_SCORE(-10); //Don't want to copy enemy lowered stats
-            }
-        }
-        break;
-    case EFFECT_SEMI_INVULNERABLE:
-        if (incomingMove != MOVE_NONE
-          && AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
-          && GetMoveEffect(incomingMove) == EFFECT_SEMI_INVULNERABLE)
-            ADJUST_SCORE(-10); // Don't Fly/dig/etc if opponent is going to fly/dig/etc after you
-
-        if (BattlerWillFaintFromWeather(battlerAtk, aiData->abilities[battlerAtk])
-          && GetTwoTurnMoveSemiInvulnerability(move) == STATE_ON_AIR)
-            ADJUST_SCORE(-10); // Attacker will faint while in the air
-        break;
-    case EFFECT_HEALING_WISH:   //healing wish, lunar dance
-        if (CountUsablePartyMons(battlerAtk) == 0 || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        else if (IsPartyFullyHealedExceptBattler(battlerAtk))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_NATURE_POWER:
-        incomingMove = GetNaturePowerMove();
-        if (GetMoveEffect(incomingMove) != GetMoveEffect(move))
-            return AI_CheckBadMove(battlerAtk, battlerDef, GetNaturePowerMove(), score);
-        break;
-    case EFFECT_TAUNT:
-        if (gBattleMons[battlerDef].volatiles.tauntTimer > 0
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_BESTOW:
-        if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_NONE
-          || aiData->items[battlerDef] != ITEM_NONE
-          || !CanBattlerGetOrLoseItem(battlerAtk, battlerDef, gBattleMons[battlerAtk].item)    // AI knows its own item
-          || !CanBattlerGetOrLoseItem(battlerDef, battlerAtk, gBattleMons[battlerAtk].item)
-          || DoesSubstituteBlockMove(battlerAtk, battlerDef, move))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_WISH:
-        if (gBattleStruct->wish[battlerAtk].counter > 0)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_ASSIST:
-        if (CountUsablePartyMons(battlerAtk) == 0)
-            ADJUST_SCORE(-10);    // no teammates to assist from
-        break;
-    case EFFECT_MAGIC_COAT:
-        if (!HasMoveWithFlag(battlerDef, MoveCanBeBouncedBack))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_YAWN:
-        if (gBattleMons[battlerDef].volatiles.yawn)
-            ADJUST_SCORE(-10);
-        else if ((aiData->holdEffects[battlerDef] == HOLD_EFFECT_FLAME_ORB && CanBeBurned(battlerDef, battlerDef, abilityDef))
-              || (aiData->holdEffects[battlerDef] == HOLD_EFFECT_TOXIC_ORB && CanBePoisoned(battlerDef, battlerDef, abilityDef, abilityDef)))
-            ADJUST_SCORE(-10);
-        else if (!AI_CanPutToSleep(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        if (PartnerMoveActivatesSleepClause(aiData->partnerMove))
-            ADJUST_SCORE(-20);
-        break;
-    case EFFECT_DOODLE:
-    case EFFECT_ENTRAINMENT:
-    case EFFECT_GASTRO_ACID:
-    case EFFECT_ROLE_PLAY:
-    case EFFECT_SKILL_SWAP:
-    case EFFECT_OVERWRITE_ABILITY:
-        if (!CanEffectChangeAbility(battlerAtk, battlerDef, move, aiData)
-         || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS);
-        break;
-    case EFFECT_SNATCH:
-        if (!HasMoveWithFlag(battlerDef, MoveCanBeSnatched)
-         || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_POWER_TRICK:
-        if (IsTargetingPartner(battlerAtk, battlerDef))
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerAtk].defense >= gBattleMons[battlerAtk].attack && !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_POWER_SWAP: // Don't use if attacker's stat stages are higher than opponents
-        if (IsTargetingPartner(battlerAtk, battlerDef))
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerAtk].statStages[STAT_ATK] >= gBattleMons[battlerDef].statStages[STAT_ATK]
-          && gBattleMons[battlerAtk].statStages[STAT_SPATK] >= gBattleMons[battlerDef].statStages[STAT_SPATK])
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_GUARD_SWAP: // Don't use if attacker's stat stages are higher than opponents
-        if (IsTargetingPartner(battlerAtk, battlerDef))
-            ADJUST_SCORE(-10);
-        else if (gBattleMons[battlerAtk].statStages[STAT_DEF] >= gBattleMons[battlerDef].statStages[STAT_DEF]
-          && gBattleMons[battlerAtk].statStages[STAT_SPDEF] >= gBattleMons[battlerDef].statStages[STAT_SPDEF])
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_SPEED_SWAP:
-        if (IsTargetingPartner(battlerAtk, battlerDef))
-        {
-            ADJUST_SCORE(-10);
-        }
-        else
-        {
-            if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && (gBattleMons[battlerAtk].speed <= gBattleMons[battlerDef].speed))
-                ADJUST_SCORE(-10);
-            else if (gBattleMons[battlerAtk].speed >= gBattleMons[battlerDef].speed)
-                ADJUST_SCORE(-10);
-        }
-        break;
-    case EFFECT_HEART_SWAP:
-        if (IsTargetingPartner(battlerAtk, battlerDef))
-        {
-            ADJUST_SCORE(-10);
-        }
-        else
-        {
-            u32 atkPositiveStages = CountPositiveStatStages(battlerAtk);
-            u32 atkNegativeStages = CountNegativeStatStages(battlerAtk);
-            u32 defPositiveStages = CountPositiveStatStages(battlerDef);
-            u32 defNegativeStages = CountNegativeStatStages(battlerDef);
-
-            if (atkPositiveStages >= defPositiveStages && atkNegativeStages <= defNegativeStages)
+            // evasion check
+            if (gBattleMons[battlerDef].statStages[STAT_EVASION] == MIN_STAT_STAGE
+              || ((aiData->abilities[battlerDef] == ABILITY_CONTRARY) && !IS_TARGETING_PARTNER(battlerAtk, battlerDef))) // don't want to raise target stats unless its your partner
                 ADJUST_SCORE(-10);
             break;
-        }
-        break;
-    case EFFECT_POWER_SPLIT:
-        if (!IsTargetingPartner(battlerAtk, battlerDef))
-        {
-            u32 atkAttack = gBattleMons[battlerAtk].attack;
-            u32 defAttack = gBattleMons[battlerDef].attack;
-            u32 atkSpAttack = gBattleMons[battlerAtk].spAttack;
-            u32 defSpAttack = gBattleMons[battlerDef].spAttack;
-
-            if (atkAttack + atkSpAttack >= defAttack + defSpAttack) // Combined attacker stats are > than combined target stats
-                ADJUST_SCORE(-10);
-            break;
-        }
-        break;
-    case EFFECT_GUARD_SPLIT:
-        if (!IsTargetingPartner(battlerAtk, battlerDef))
-        {
-            u32 atkDefense = gBattleMons[battlerAtk].defense;
-            u32 defDefense = gBattleMons[battlerDef].defense;
-            u32 atkSpDefense = gBattleMons[battlerAtk].spDefense;
-            u32 defSpDefense = gBattleMons[battlerDef].spDefense;
-
-            if (atkDefense + atkSpDefense >= defDefense + defSpDefense) //Combined attacker stats are > than combined target stats
-                ADJUST_SCORE(-10);
-            break;
-        }
-        break;
-    case EFFECT_ME_FIRST:
-        if (incomingMove != MOVE_NONE)
-        {
-            if (AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))
-                ADJUST_SCORE(-10);    // Target is predicted to go first, Me First will fail
-            else if (GetMoveEffect(incomingMove) != GetMoveEffect(move))
-                return AI_CheckBadMove(battlerAtk, battlerDef, incomingMove, score);
-        }
-        else
-        {
-            ADJUST_SCORE(-10); //Target is predicted to switch most likely
-        }
-        break;
-    case EFFECT_NATURAL_GIFT:
-        if (!IsBattlerItemEnabled(battlerAtk) || GetItemPocket(gBattleMons[battlerAtk].item) != POCKET_BERRIES)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_TERRAIN:
-        if (gFieldTimers.terrain == GetMoveTerrainType(move)
-         || (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove)))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_STEEL_ROLLER:
-        if (gFieldTimers.terrain == B_TERRAIN_NONE
-         || (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove)))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_PLEDGE:
-        if (hasPartner && gBattleMons[GetPartnerBattler(battlerAtk)].hp > 0)
-        {
-            if (aiData->partnerMove != MOVE_NONE
-              && GetMoveEffect(aiData->partnerMove) == EFFECT_PLEDGE
-              && move != aiData->partnerMove) // Different pledge moves
+        case EFFECT_PSYCH_UP:   // haze stats check
             {
-                if (gBattleMons[GetPartnerBattler(battlerAtk)].status1 & STATUS1_INCAPACITATED)
-                // && gBattleMons[GetPartnerBattler(battlerAtk)].status1 != 1) // Will wake up this turn - how would AI know
-                    ADJUST_SCORE(-10); // Don't use combo move if your partner will cause failure
+                for (i = STAT_ATK; i < NUM_BATTLE_STATS; i++)
+                {
+                    if (gBattleMons[battlerAtk].statStages[i] > DEFAULT_STAT_STAGE || gBattleMons[BATTLE_PARTNER(battlerAtk)].statStages[i] > DEFAULT_STAT_STAGE)
+                        ADJUST_SCORE(-10);  // Don't want to reset our boosted stats
+                }
+                for (i = STAT_ATK; i < NUM_BATTLE_STATS; i++)
+                {
+                    if (gBattleMons[battlerDef].statStages[i] < DEFAULT_STAT_STAGE || gBattleMons[BATTLE_PARTNER(battlerDef)].statStages[i] < DEFAULT_STAT_STAGE)
+                        ADJUST_SCORE(-10); //Don't want to copy enemy lowered stats
+                }
             }
-        }
-        break;
-    case EFFECT_TRICK_ROOM:
-        if (PartnerMoveEffectIs(GetPartnerBattler(battlerAtk), aiData->partnerMove, EFFECT_TRICK_ROOM))
-        {
-            // This only happens if the ally already rolled on double trick room on final turn.
-            // Both Pokemon use Trick Room on the final turn of Trick Room to anticipate both opponents Protecting to stall out.
-            if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer == 1)
-                ADJUST_SCORE(PERFECT_EFFECT);
-            else
-                ADJUST_SCORE(-10);
-        }
-        else if (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_POWERFUL_STATUS))
-        {
-            // Don't set a trick room you don't benefit from.
-            if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && !ShouldSetFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
-                    ADJUST_SCORE(-10);
-            // Don't unset a trick room that doesn't harm you unless it's about to expire.
-            else if ((gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && gFieldTimers.trickRoomTimer > 1 && !ShouldClearFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
-                    ADJUST_SCORE(-10);
-        }
-        break;
-    case EFFECT_MAGIC_ROOM:
-        if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_WONDER_ROOM:
-        if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_GRAVITY:
-        if ((gFieldStatuses & STATUS_FIELD_GRAVITY
-          && !IS_BATTLER_OF_TYPE(battlerAtk, TYPE_FLYING)
-          && aiData->holdEffects[battlerAtk] != HOLD_EFFECT_AIR_BALLOON) // Should revert Gravity in this case
-          || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_ION_DELUGE:
-        if (gFieldStatuses & STATUS_FIELD_ION_DELUGE
-          || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_FLING:
-        if (!CanFling(battlerAtk, abilityAtk))
-        {
-            ADJUST_SCORE(-10);
-        }
-        else
-        {
-            /* TODO Fling
-            u8 effect = gFlingTable[gBattleMons[battlerAtk].item].effect;
-            switch (effect)
-            {
-            case MOVE_EFFECT_BURN:
-                break;
-            case MOVE_EFFECT_PARALYSIS:
-                break;
-            case MOVE_EFFECT_POISON:
-                break;
-            case MOVE_EFFECT_TOXIC:
-                break;
-            case MOVE_EFFECT_FREEZE:
-                break;
-            }*/
-        }
-        break;
-    case EFFECT_EMBARGO:
-        if (!IsBattlerItemEnabled(battlerAtk)
-          || gBattleMons[battlerDef].volatiles.embargoTimer
-          || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_POWDER:
-        if (!HasMoveWithType(battlerDef, TYPE_FIRE)
-          || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_TELEKINESIS:
-        if (gBattleMons[battlerDef].volatiles.telekinesis
-         || gBattleMons[battlerDef].volatiles.root
-         || gBattleMons[battlerDef].volatiles.smackDown
-         || gFieldStatuses & STATUS_FIELD_GRAVITY
-         || aiData->holdEffects[battlerDef] == HOLD_EFFECT_IRON_BALL
-         || IsTelekinesisBannedSpecies(gBattleMons[battlerDef].species)
-         || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_HEAL_BLOCK:
-        if (gBattleMons[battlerDef].volatiles.healBlockTimer
-          || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_SOAK:
-    {
-        enum Type types[3];
-        enum Type typeArg = GetMoveArgType(move);
-
-        GetBattlerTypes(battlerDef, FALSE, types);
-        if (PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove)
-            || (types[0] == typeArg && types[1] == typeArg && types[2] == TYPE_MYSTERY))
-            ADJUST_SCORE(-10);    // target type is already the same
-        break;
-    }
-    case EFFECT_THIRD_TYPE:
-        if (IS_BATTLER_OF_TYPE(battlerDef, GetMoveArgType(move)) || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove) || GetActiveGimmick(battlerDef) == GIMMICK_TERA)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_HEAL_PULSE: // and floral healing
-        if (!IsTargetingPartner(battlerAtk, battlerDef)) // Don't heal enemies
-        {
-            ADJUST_SCORE(-10);
             break;
-        }
-        // fallthrough
-    case EFFECT_HIT_ENEMY_HEAL_ALLY:    // pollen puff
-        if (IsTargetingPartner(battlerAtk, battlerDef))
-        {
-            if (gBattleMons[battlerDef].volatiles.healBlockTimer)
-                return 0; // cannot even select
-            if (AI_BattlerAtMaxHp(battlerDef))
-                ADJUST_SCORE(-10);
-            else if (gBattleMons[battlerDef].hp > gBattleMons[battlerDef].maxHP / 2)
-                ADJUST_SCORE(-5);
-        }
-        break;
-    case EFFECT_ELECTRIFY:
-        if (AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
-          //|| GetMoveTypeSpecial(battlerDef, predictedMove) == TYPE_ELECTRIC // Move will already be electric type
-          || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_TOPSY_TURVY:
-        if (!IsTargetingPartner(battlerAtk, battlerDef))
-        {
-            u32 targetPositiveStages = CountPositiveStatStages(battlerDef);
-            u32 targetNegativeStages = CountNegativeStatStages(battlerDef);
+        case EFFECT_SEMI_INVULNERABLE:
+            if (predictedMove != MOVE_NONE
+              && AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)
+              && gMovesInfo[predictedMove].effect == EFFECT_SEMI_INVULNERABLE)
+                ADJUST_SCORE(-10); // Don't Fly/dig/etc if opponent is going to fly/dig/etc after you
 
-            if (targetPositiveStages == 0 //No good stat changes to make bad
-              || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-                ADJUST_SCORE(-10);
-
-            else if (targetNegativeStages < targetPositiveStages)
-                ADJUST_SCORE(-5); //More stages would be made positive than negative
-        }
-        break;
-    case EFFECT_FAIRY_LOCK:
-        if ((gFieldStatuses & STATUS_FIELD_FAIRY_LOCK) || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_DO_NOTHING:
-    case EFFECT_HOLD_HANDS:
-    case EFFECT_CELEBRATE:
-    case EFFECT_HAPPY_HOUR:
-        if (IsConsideringZMove(battlerAtk, battlerDef, move))
+            if (BattlerWillFaintFromWeather(battlerAtk, aiData->abilities[battlerAtk])
+              && (move == MOVE_FLY || move == MOVE_BOUNCE))
+                ADJUST_SCORE(-10); // Attacker will faint while in the air
             break;
-        ADJUST_SCORE(-10);
-        break;
-    case EFFECT_INSTRUCT:
-        {
-            u32 instructedMove;
-            if (AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))
-                instructedMove = incomingMove;
-            else
-                instructedMove = aiData->lastUsedMove[battlerDef];
-
-            if (instructedMove == MOVE_NONE
-             || IsMoveInstructBanned(instructedMove)
-             || MoveHasAdditionalEffectSelf(instructedMove, MOVE_EFFECT_RECHARGE)
-             || IsZMove(instructedMove)
-             || IsMoveValid(gLockedMoves[battlerDef])
-             || gBattleMons[battlerDef].volatiles.multipleTurns
-             || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            {
+        case EFFECT_HEALING_WISH:   //healing wish, lunar dance
+            if (CountUsablePartyMons(battlerAtk) == 0 || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
                 ADJUST_SCORE(-10);
-            }
+            else if (IsPartyFullyHealedExceptBattler(battlerAtk))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_FINAL_GAMBIT:
+            if (CountUsablePartyMons(battlerAtk) == 0 || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_NATURE_POWER:
+            return AI_CheckBadMove(battlerAtk, battlerDef, GetNaturePowerMove(battlerAtk), score);
+        case EFFECT_TAUNT:
+            if (gDisableStructs[battlerDef].tauntTimer > 0
+              || DoesPartnerHaveSameMoveEffect(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_BESTOW:
+            if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_NONE
+              || !CanBattlerGetOrLoseItem(battlerAtk, gBattleMons[battlerAtk].item))    // AI knows its own item
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ROLE_PLAY:
+            if (aiData->abilities[battlerAtk] == aiData->abilities[battlerDef]
+              || aiData->abilities[battlerDef] == ABILITY_NONE
+              || gAbilitiesInfo[aiData->abilities[battlerAtk]].cantBeSuppressed
+              || gAbilitiesInfo[aiData->abilities[battlerDef]].cantBeCopied)
+                ADJUST_SCORE(-10);
+            else if (IsAbilityOfRating(aiData->abilities[battlerAtk], 5))
+                ADJUST_SCORE(-4);
+            break;
+        case EFFECT_DOODLE: // Same as Role Play, but also check if the partner's ability should be replaced
+            if (aiData->abilities[battlerAtk] == aiData->abilities[battlerDef]
+             || aiData->abilities[BATTLE_PARTNER(battlerAtk)] == aiData->abilities[battlerDef]
+             || aiData->abilities[battlerDef] == ABILITY_NONE
+             || gAbilitiesInfo[aiData->abilities[battlerAtk]].cantBeSuppressed
+             || gAbilitiesInfo[aiData->abilities[BATTLE_PARTNER(battlerAtk)]].cantBeSuppressed
+             || gAbilitiesInfo[aiData->abilities[battlerDef]].cantBeCopied)
+                ADJUST_SCORE(-10);
+            else if (IsAbilityOfRating(aiData->abilities[battlerAtk], 5) || IsAbilityOfRating(aiData->abilities[BATTLE_PARTNER(battlerAtk)], 5))
+                ADJUST_SCORE(-4);
+            break;
+        case EFFECT_WISH:
+            if (gWishFutureKnock.wishCounter[battlerAtk] != 0)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ASSIST:
+            if (CountUsablePartyMons(battlerAtk) == 0)
+                ADJUST_SCORE(-10);    // no teammates to assist from
+            break;
+        case EFFECT_MAGIC_COAT:
+            if (!HasMagicCoatAffectedMove(battlerDef))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_YAWN:
+            if (gStatuses3[battlerDef] & STATUS3_YAWN)
+                ADJUST_SCORE(-10);
+            else if (!AI_CanPutToSleep(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            if (PartnerMoveActivatesSleepClause(aiData->partnerMove))
+                ADJUST_SCORE(-20);
+            break;
+        case EFFECT_SKILL_SWAP:
+            if (aiData->abilities[battlerAtk] == ABILITY_NONE || aiData->abilities[battlerDef] == ABILITY_NONE
+              || gAbilitiesInfo[aiData->abilities[battlerAtk]].cantBeSwapped
+              || gAbilitiesInfo[aiData->abilities[battlerDef]].cantBeSwapped
+              || aiData->holdEffects[battlerDef] == HOLD_EFFECT_ABILITY_SHIELD)
+                ADJUST_SCORE(-10);
             else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_WORRY_SEED:
+            if (aiData->abilities[battlerDef] == ABILITY_INSOMNIA
+              || gAbilitiesInfo[aiData->abilities[battlerDef]].cantBeOverwritten
+              || aiData->holdEffects[battlerDef] == HOLD_EFFECT_ABILITY_SHIELD)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_GASTRO_ACID:
+            if (gStatuses3[battlerDef] & STATUS3_GASTRO_ACID
+              || gAbilitiesInfo[aiData->abilities[battlerDef]].cantBeSuppressed)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ENTRAINMENT:
+            if (aiData->abilities[battlerAtk] == ABILITY_NONE
+              || gAbilitiesInfo[aiData->abilities[battlerAtk]].cantBeCopied
+              || gAbilitiesInfo[aiData->abilities[battlerDef]].cantBeOverwritten
+              || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_ABILITY_SHIELD)
+                ADJUST_SCORE(-10);
+            else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SIMPLE_BEAM:
+            if (aiData->abilities[battlerDef] == ABILITY_SIMPLE
+              || gAbilitiesInfo[aiData->abilities[battlerDef]].cantBeOverwritten
+              || aiData->holdEffects[battlerDef] == HOLD_EFFECT_ABILITY_SHIELD)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SNATCH:
+            if (!HasSnatchAffectedMove(battlerDef)
+              || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_POWER_TRICK:
+            if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerAtk].defense >= gBattleMons[battlerAtk].attack && !HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_POWER_SWAP: // Don't use if attacker's stat stages are higher than opponents
+            if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerAtk].statStages[STAT_ATK] >= gBattleMons[battlerDef].statStages[STAT_ATK]
+              && gBattleMons[battlerAtk].statStages[STAT_SPATK] >= gBattleMons[battlerDef].statStages[STAT_SPATK])
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_GUARD_SWAP: // Don't use if attacker's stat stages are higher than opponents
+            if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
+                ADJUST_SCORE(-10);
+            else if (gBattleMons[battlerAtk].statStages[STAT_DEF] >= gBattleMons[battlerDef].statStages[STAT_DEF]
+              && gBattleMons[battlerAtk].statStages[STAT_SPDEF] >= gBattleMons[battlerDef].statStages[STAT_SPDEF])
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SPEED_SWAP:
+            if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
             {
                 ADJUST_SCORE(-10);
             }
-            else if (hasPartner)
+            else
             {
-                if (!IsTargetingPartner(battlerAtk, battlerDef))
+                if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && (gBattleMons[battlerAtk].speed <= gBattleMons[battlerDef].speed))
+                    ADJUST_SCORE(-10);
+                else if (gBattleMons[battlerAtk].speed >= gBattleMons[battlerDef].speed)
                     ADJUST_SCORE(-10);
             }
-            else if (ShouldInstructPartner(battlerDef, instructedMove))
+            break;
+        case EFFECT_HEART_SWAP:
+            if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
             {
-                ADJUST_SCORE(-10); //Don't force the enemy to attack you again unless it can kill itself with Mind Blown
-            }
-        }
-        break;
-    case EFFECT_QUASH:
-        if (!hasPartner
-        || AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
-        || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_AFTER_YOU:
-        if (!IsTargetingPartner(battlerAtk, battlerDef)
-          || !hasPartner
-          || AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
-          || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_SUCKER_PUNCH:
-        if ((HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_STATUS) && RandomPercentage(RNG_AI_SUCKER_PUNCH, SUCKER_PUNCH_CHANCE)) // Player has a status move
-        || (IsBattleMoveStatus(incomingMove) && RandomPercentage(RNG_AI_SUCKER_PUNCH, SUCKER_PUNCH_PREDICTION_CHANCE) && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREDICT_MOVE)) // AI actively predicting incoming status move
-        || AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) // Opponent going first
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_TAILWIND:
-        if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_TAILWIND
-         || PartnerMoveEffectIs(GetPartnerBattler(battlerAtk), aiData->partnerMove, EFFECT_TAILWIND)
-         || (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer == 1))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_LUCKY_CHANT:
-        if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_LUCKY_CHANT
-          || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_MAGNET_RISE:
-        if (gFieldStatuses & STATUS_FIELD_GRAVITY
-          || gBattleMons[battlerAtk].volatiles.magnetRiseTimer > 0
-          || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_IRON_BALL
-          || gBattleMons[battlerAtk].volatiles.smackDown
-          || gBattleMons[battlerAtk].volatiles.root
-          || !AI_IsBattlerGrounded(battlerAtk))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_CAMOUFLAGE:
-        if (!CanCamouflage(battlerAtk))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_SYNCHRONOISE:
-        //Check holding ring target or is of same type
-        if (aiData->holdEffects[battlerDef] != HOLD_EFFECT_RING_TARGET
-        && !DoBattlersShareType(battlerAtk, battlerDef))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_FLAIL:
-        if (AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY) // Opponent should go first
-            || aiData->hpPercents[battlerAtk] > 50)
-            ADJUST_SCORE(-4);
-        break;
-    //TODO
-    //case EFFECT_SHELL_TRAP:
-        //break;
-    //case EFFECT_BEAK_BLAST:
-        //break;
-    case EFFECT_SKY_DROP:
-        if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_FLYING))
-            ADJUST_SCORE(-10);
-        if (BattlerWillFaintFromWeather(battlerAtk, aiData->abilities[battlerAtk])
-        ||  DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
-        ||  GetBattlerWeight(battlerDef, aiData->abilities[battlerDef], aiData->holdEffects[battlerDef]) >= 2000) //200.0 kg
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_REVIVAL_BLESSING:
-        if (GetFirstFaintedPartyIndex(battlerAtk) == PARTY_SIZE)
-            ADJUST_SCORE(-10);
-        else if (CanAIFaintTarget(battlerAtk, battlerDef, 0))
-            ADJUST_SCORE(-10);
-        else if (CanTargetFaintAi(battlerDef, battlerAtk)
-         && AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_JUNGLE_HEALING:
-    {
-        bool32 canCureSelf = (gBattleMons[battlerAtk].status1 & STATUS1_ANY) && ShouldCureStatus(battlerAtk, battlerAtk, aiData);
-        bool32 canCurePartner = (gBattleMons[GetPartnerBattler(battlerAtk)].status1 & STATUS1_ANY) && ShouldCureStatus(battlerAtk, GetPartnerBattler(battlerAtk), aiData);
-
-        if (AI_BattlerAtMaxHp(battlerAtk)
-            && AI_BattlerAtMaxHp(GetPartnerBattler(battlerAtk))
-            && !canCureSelf
-            && !canCurePartner)
-            ADJUST_SCORE(-10);
-        break;
-    }
-    case EFFECT_TAKE_HEART:
-        if ((!(gBattleMons[battlerAtk].status1 & STATUS1_ANY)
-         || PartnerMoveEffectIs(GetPartnerBattler(battlerAtk), aiData->partnerMove, EFFECT_JUNGLE_HEALING)
-         || PartnerMoveEffectIs(GetPartnerBattler(battlerAtk), aiData->partnerMove, EFFECT_HEAL_BELL))
-         && !BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK)
-         && !BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_UPPER_HAND:
-        {
-            u32 defPrio = GetBattleMovePriority(battlerDef, aiData->abilities[battlerDef], incomingMove);
-            if (incomingMove == MOVE_NONE
-             || IsBattleMoveStatus(incomingMove)
-             || AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
-             || defPrio < 1
-             || defPrio > 3) // Opponent going first or not using priority move
                 ADJUST_SCORE(-10);
+            }
+            else
+            {
+                u32 atkPositiveStages = CountPositiveStatStages(battlerAtk);
+                u32 atkNegativeStages = CountNegativeStatStages(battlerAtk);
+                u32 defPositiveStages = CountPositiveStatStages(battlerDef);
+                u32 defNegativeStages = CountNegativeStatStages(battlerDef);
+
+                if (atkPositiveStages >= defPositiveStages && atkNegativeStages <= defNegativeStages)
+                    ADJUST_SCORE(-10);
+                break;
+            }
+            break;
+        case EFFECT_POWER_SPLIT:
+            if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
+            {
+                ADJUST_SCORE(-10);
+            }
+            else
+            {
+                u32 atkAttack = gBattleMons[battlerAtk].attack;
+                u32 defAttack = gBattleMons[battlerDef].attack;
+                u32 atkSpAttack = gBattleMons[battlerAtk].spAttack;
+                u32 defSpAttack = gBattleMons[battlerDef].spAttack;
+
+                if (atkAttack + atkSpAttack >= defAttack + defSpAttack) // Combined attacker stats are > than combined target stats
+                    ADJUST_SCORE(-10);
+                break;
+            }
+            break;
+        case EFFECT_GUARD_SPLIT:
+            if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
+            {
+                ADJUST_SCORE(-10);
+            }
+            else
+            {
+                u32 atkDefense = gBattleMons[battlerAtk].defense;
+                u32 defDefense = gBattleMons[battlerDef].defense;
+                u32 atkSpDefense = gBattleMons[battlerAtk].spDefense;
+                u32 defSpDefense = gBattleMons[battlerDef].spDefense;
+
+                if (atkDefense + atkSpDefense >= defDefense + defSpDefense) //Combined attacker stats are > than combined target stats
+                    ADJUST_SCORE(-10);
+                break;
+            }
+            break;
+        case EFFECT_ME_FIRST:
+            if (predictedMove != MOVE_NONE)
+            {
+                if (AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
+                    ADJUST_SCORE(-10);    // Target is predicted to go first, Me First will fail
+                else
+                    return AI_CheckBadMove(battlerAtk, battlerDef, predictedMove, score);
+            }
+            else
+            {
+                ADJUST_SCORE(-10); //Target is predicted to switch most likely
+            }
+            break;
+        case EFFECT_NATURAL_GIFT:
+            if (!IsBattlerItemEnabled(battlerAtk) || GetPocketByItemId(gBattleMons[battlerAtk].item) != POCKET_BERRIES)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_GRASSY_TERRAIN:
+            if (PartnerMoveEffectIsTerrain(BATTLE_PARTNER(battlerAtk), aiData->partnerMove) || gFieldStatuses & STATUS_FIELD_GRASSY_TERRAIN)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ELECTRIC_TERRAIN:
+            if (PartnerMoveEffectIsTerrain(BATTLE_PARTNER(battlerAtk), aiData->partnerMove) || gFieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_PSYCHIC_TERRAIN:
+            if (PartnerMoveEffectIsTerrain(BATTLE_PARTNER(battlerAtk), aiData->partnerMove) || gFieldStatuses & STATUS_FIELD_PSYCHIC_TERRAIN)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_MISTY_TERRAIN:
+            if (PartnerMoveEffectIsTerrain(BATTLE_PARTNER(battlerAtk), aiData->partnerMove) || gFieldStatuses & STATUS_FIELD_MISTY_TERRAIN)
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_PLEDGE:
+            if (isDoubleBattle && gBattleMons[BATTLE_PARTNER(battlerAtk)].hp > 0)
+            {
+                if (aiData->partnerMove != MOVE_NONE
+                  && gMovesInfo[aiData->partnerMove].effect == EFFECT_PLEDGE
+                  && move != aiData->partnerMove) // Different pledge moves
+                {
+                    if (gBattleMons[BATTLE_PARTNER(battlerAtk)].status1 & (STATUS1_SLEEP | STATUS1_FREEZE))
+                    // && gBattleMons[BATTLE_PARTNER(battlerAtk)].status1 != 1) // Will wake up this turn - how would AI know
+                        ADJUST_SCORE(-10); // Don't use combo move if your partner will cause failure
+                }
+            }
+            break;
+        case EFFECT_TRICK_ROOM:
+            if (PartnerMoveIs(BATTLE_PARTNER(battlerAtk), aiData->partnerMove, MOVE_TRICK_ROOM))
+            {
+                ADJUST_SCORE(-10);
+            }
+            else if (!(AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_POWERFUL_STATUS))
+            {
+                if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM) // Trick Room Up
+                {
+                    if (GetBattlerSideSpeedAverage(battlerAtk) < GetBattlerSideSpeedAverage(battlerDef)) // Attacker side slower than target side
+                        ADJUST_SCORE(-10); // Keep the Trick Room up
+                }
+                else
+                {
+                    if (GetBattlerSideSpeedAverage(battlerAtk) >= GetBattlerSideSpeedAverage(battlerDef)) // Attacker side faster than target side
+                        ADJUST_SCORE(-10); // Keep the Trick Room down
+                }
+            }
+            break;
+        case EFFECT_MAGIC_ROOM:
+            if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM || PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_WONDER_ROOM:
+            if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM || PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_GRAVITY:
+            if ((gFieldStatuses & STATUS_FIELD_GRAVITY
+              && !IS_BATTLER_OF_TYPE(battlerAtk, TYPE_FLYING)
+              && aiData->holdEffects[battlerAtk] != HOLD_EFFECT_AIR_BALLOON) // Should revert Gravity in this case
+              || PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_ION_DELUGE:
+            if (gFieldStatuses & STATUS_FIELD_ION_DELUGE
+              || PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_FLING:
+            if (!CanFling(battlerAtk))
+            {
+                ADJUST_SCORE(-10);
+            }
+            else
+            {
+                /* TODO Fling
+                u8 effect = gFlingTable[gBattleMons[battlerAtk].item].effect;
+                switch (effect)
+                {
+                case MOVE_EFFECT_BURN:
+                    if (!AI_CanBurn(battlerAtk, battlerDef, BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                        ADJUST_SCORE(-10);
+                    break;
+                case MOVE_EFFECT_PARALYSIS:
+                    if (!AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+                        ADJUST_SCORE(-10);
+                    break;
+                case MOVE_EFFECT_POISON:
+                    if (!AI_CanPoison(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+                        ADJUST_SCORE(-10);
+                    break;
+                case MOVE_EFFECT_TOXIC:
+                    if (!AI_CanPoison(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
+                        ADJUST_SCORE(-10);
+                    break;
+                case MOVE_EFFECT_FREEZE:
+                    if (!CanBeFrozen(battlerDef, TRUE)
+                     || MoveBlockedBySubstitute(move, battlerAtk, battlerDef))
+                        ADJUST_SCORE(-10);
+                    break;
+                }*/
+            }
+            break;
+        case EFFECT_EMBARGO:
+            if (!IsBattlerItemEnabled(battlerAtk)
+              || gDisableStructs[battlerDef].embargoTimer != 0
+              || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_POWDER:
+            if (!HasMoveWithType(battlerDef, TYPE_FIRE)
+              || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_TELEKINESIS:
+            if (gStatuses3[battlerDef] & (STATUS3_TELEKINESIS | STATUS3_ROOTED | STATUS3_SMACKED_DOWN)
+              || gFieldStatuses & STATUS_FIELD_GRAVITY
+              || aiData->holdEffects[battlerDef] == HOLD_EFFECT_IRON_BALL
+              || IsTelekinesisBannedSpecies(gBattleMons[battlerDef].species)
+              || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_HEAL_BLOCK:
+            if (gDisableStructs[battlerDef].healBlockTimer != 0
+              || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SOAK:
+        {
+            u32 types[3];
+            GetBattlerTypes(battlerDef, FALSE, types);
+            // TODO: Use the type of the move like 'VARIOUS_TRY_SOAK'?
+            if (PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove)
+              || (types[0] == TYPE_WATER && types[1] == TYPE_WATER && types[2] == TYPE_MYSTERY))
+                ADJUST_SCORE(-10);    // target is already water-only
+            break;
         }
-        break;
-    case EFFECT_TEATIME:
-        if (DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
+        case EFFECT_THIRD_TYPE:
+            switch (move)
+            {
+            case MOVE_TRICK_OR_TREAT:
+                if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_GHOST) || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove) || GetActiveGimmick(battlerDef) == GIMMICK_TERA)
+                    ADJUST_SCORE(-10);
+                break;
+            case MOVE_FORESTS_CURSE:
+                if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS) || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove) || GetActiveGimmick(battlerDef) == GIMMICK_TERA)
+                    ADJUST_SCORE(-10);
+                break;
+            }
+            break;
+        case EFFECT_HEAL_PULSE: // and floral healing
+            if (!IS_TARGETING_PARTNER(battlerAtk, battlerDef)) // Don't heal enemies
+            {
+                ADJUST_SCORE(-10);
+                break;
+            }
+            // fallthrough
+        case EFFECT_HIT_ENEMY_HEAL_ALLY:    // pollen puff
+            if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
+            {
+                if (gStatuses3[battlerDef] & STATUS3_HEAL_BLOCK)
+                    return 0; // cannot even select
+                if (AtMaxHp(battlerDef))
+                    ADJUST_SCORE(-10);
+                else if (gBattleMons[battlerDef].hp > gBattleMons[battlerDef].maxHP / 2)
+                    ADJUST_SCORE(-5);
+            }
+            break;
+        case EFFECT_ELECTRIFY:
+            if (AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)
+              //|| GetMoveTypeSpecial(battlerDef, predictedMove) == TYPE_ELECTRIC // Move will already be electric type
+              || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_TOPSY_TURVY:
+            if (!IS_TARGETING_PARTNER(battlerAtk, battlerDef))
+            {
+                u32 targetPositiveStages = CountPositiveStatStages(battlerDef);
+                u32 targetNegativeStages = CountNegativeStatStages(battlerDef);
+
+                if (targetPositiveStages == 0 //No good stat changes to make bad
+                  || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                    ADJUST_SCORE(-10);
+
+                else if (targetNegativeStages < targetPositiveStages)
+                    ADJUST_SCORE(-5); //More stages would be made positive than negative
+            }
+            break;
+        case EFFECT_FAIRY_LOCK:
+            if ((gFieldStatuses & STATUS_FIELD_FAIRY_LOCK) || PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_DO_NOTHING:
             ADJUST_SCORE(-10);
-        break;
-    case EFFECT_DARK_VOID:
-        if (GetConfig(B_DARK_VOID_FAIL) >= GEN_7 && gBattleMons[battlerAtk].species != SPECIES_DARKRAI)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_HYPERSPACE_FURY:
-        if (gBattleMons[battlerAtk].species != SPECIES_HOOPA_UNBOUND)
-            ADJUST_SCORE(-10);
-        break;
-    case EFFECT_PLACEHOLDER:
-        return 0;   // cannot even select
+            break;
+        case EFFECT_INSTRUCT:
+            {
+                u16 instructedMove;
+                if (AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
+                    instructedMove = predictedMove;
+                else
+                    instructedMove = gLastMoves[battlerDef];
+
+                if (instructedMove == MOVE_NONE
+                  || gMovesInfo[instructedMove].instructBanned
+                  || MoveHasAdditionalEffectSelf(instructedMove, MOVE_EFFECT_RECHARGE)
+                  || IsZMove(instructedMove)
+                  || (gLockedMoves[battlerDef] != 0 && gLockedMoves[battlerDef] != 0xFFFF)
+                  || gBattleMons[battlerDef].status2 & STATUS2_MULTIPLETURNS
+                  || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                {
+                    ADJUST_SCORE(-10);
+                }
+                else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+                    ADJUST_SCORE(-10);
+                else if (isDoubleBattle)
+                {
+                    if (!IS_TARGETING_PARTNER(battlerAtk, battlerDef))
+                        ADJUST_SCORE(-10);
+                }
+                else
+                {
+                    if (GetBattlerMoveTargetType(battlerDef, instructedMove) & (MOVE_TARGET_SELECTED
+                                                             | MOVE_TARGET_DEPENDS
+                                                             | MOVE_TARGET_RANDOM
+                                                             | MOVE_TARGET_BOTH
+                                                             | MOVE_TARGET_FOES_AND_ALLY
+                                                             | MOVE_TARGET_OPPONENTS_FIELD)
+                      && instructedMove != MOVE_MIND_BLOWN && instructedMove != MOVE_STEEL_BEAM)
+                        ADJUST_SCORE(-10); //Don't force the enemy to attack you again unless it can kill itself with Mind Blown
+                    else if (instructedMove != MOVE_MIND_BLOWN)
+                        ADJUST_SCORE(-5); //Do something better
+                }
+            }
+            break;
+        case EFFECT_QUASH:
+            if (!isDoubleBattle
+            || AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)
+            || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_AFTER_YOU:
+            if (!IS_TARGETING_PARTNER(battlerAtk, battlerDef)
+              || !isDoubleBattle
+              || AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)
+              || PartnerMoveIsSameAsAttacker(BATTLE_PARTNER(battlerAtk), battlerDef, move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SUCKER_PUNCH:
+            if (predictedMove != MOVE_NONE)
+            {
+                if (IS_MOVE_STATUS(predictedMove) || AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) // Opponent going first
+                    ADJUST_SCORE(-10);
+            }
+            break;
+        case EFFECT_TAILWIND:
+            if (gSideTimers[GetBattlerSide(battlerAtk)].tailwindTimer != 0
+              || PartnerMoveIs(BATTLE_PARTNER(battlerAtk), aiData->partnerMove, MOVE_TAILWIND)
+              || (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer > 1)) // Trick Room active and not ending this turn
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_LUCKY_CHANT:
+            if (gSideTimers[GetBattlerSide(battlerAtk)].luckyChantTimer != 0
+              || PartnerMoveIsSameNoTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_MAGNET_RISE:
+            if (gFieldStatuses & STATUS_FIELD_GRAVITY
+              ||  gDisableStructs[battlerAtk].magnetRiseTimer != 0
+              || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_IRON_BALL
+              || gStatuses3[battlerAtk] & (STATUS3_ROOTED | STATUS3_MAGNET_RISE | STATUS3_SMACKED_DOWN)
+              || !IsBattlerGrounded(battlerAtk))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_CAMOUFLAGE:
+            if (!CanCamouflage(battlerAtk))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SYNCHRONOISE:
+            //Check holding ring target or is of same type
+            if (aiData->holdEffects[battlerDef] == HOLD_EFFECT_RING_TARGET
+              || DoBattlersShareType(battlerAtk, battlerDef))
+                break;
+            else
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_FLAIL:
+            if (AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY) // Opponent should go first
+             || aiData->hpPercents[battlerAtk] > 50)
+                ADJUST_SCORE(-4);
+            break;
+        //TODO
+        //case EFFECT_SHELL_TRAP:
+            //break;
+        //case EFFECT_BEAK_BLAST:
+            //break;
+        case EFFECT_SKY_DROP:
+            if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_FLYING))
+                ADJUST_SCORE(-10);
+            if (BattlerWillFaintFromWeather(battlerAtk, aiData->abilities[battlerAtk])
+            ||  DoesSubstituteBlockMove(battlerAtk, battlerDef, move)
+            ||  GetBattlerWeight(battlerDef) >= 2000) //200.0 kg
+                ADJUST_SCORE(-10);
+            break;
+        /*case EFFECT_NO_RETREAT:
+            if (TrappedByNoRetreat(battlerAtk))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_EXTREME_EVOBOOST:
+            if (MainStatsMaxed(battlerAtk))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_CLANGOROUS_SOUL:
+            if (gBattleMons[battlerAtk].hp <= gBattleMons[battlerAtk].maxHP / 3)
+                ADJUST_SCORE(-10);
+            break;*/
+        case EFFECT_REVIVAL_BLESSING:
+            if (GetFirstFaintedPartyIndex(battlerAtk) == PARTY_SIZE)
+                ADJUST_SCORE(-10);
+            else if (CanAIFaintTarget(battlerAtk, battlerDef, 0))
+                ADJUST_SCORE(-10);
+            else if (CanTargetFaintAi(battlerDef, battlerAtk)
+             && AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_JUNGLE_HEALING:
+           if (AtMaxHp(battlerAtk)
+            && AtMaxHp(BATTLE_PARTNER(battlerAtk))
+            && !(gBattleMons[battlerAtk].status1 & STATUS1_ANY)
+            && !(gBattleMons[BATTLE_PARTNER(battlerAtk)].status1 & STATUS1_ANY))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_TAKE_HEART:
+            if ((!(gBattleMons[battlerAtk].status1 & STATUS1_ANY)
+             || PartnerMoveIs(BATTLE_PARTNER(battlerAtk), aiData->partnerMove, MOVE_JUNGLE_HEALING)
+             || PartnerMoveIs(BATTLE_PARTNER(battlerAtk), aiData->partnerMove, MOVE_HEAL_BELL)
+             || PartnerMoveIs(BATTLE_PARTNER(battlerAtk), aiData->partnerMove, MOVE_AROMATHERAPY))
+             && !BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPATK)
+             && !BattlerStatCanRise(battlerAtk, aiData->abilities[battlerAtk], STAT_SPDEF))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_SPICY_EXTRACT:
+            if (battlerAtk != BATTLE_PARTNER(battlerDef)
+             && (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL)
+              || aiData->abilities[battlerDef] == ABILITY_CLEAR_BODY
+              || aiData->abilities[battlerDef] == ABILITY_GOOD_AS_GOLD
+              || aiData->holdEffects[battlerDef] == HOLD_EFFECT_CLEAR_AMULET))
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_UPPER_HAND:
+            if (predictedMove == MOVE_NONE || IS_MOVE_STATUS(predictedMove) || AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY) || GetMovePriority(battlerDef, predictedMove) < 1 || GetMovePriority(battlerDef, predictedMove) > 3) // Opponent going first or not using priority move
+                ADJUST_SCORE(-10);
+            break;
+        case EFFECT_PLACEHOLDER:
+            return 0;   // cannot even select
     } // move effect checks
 
-    // check non-volatile effects
-    switch (nonVolatileStatus)
-    {
-    case MOVE_EFFECT_POISON:
-    case MOVE_EFFECT_TOXIC:
-        if (!AI_CanPoison(battlerAtk, battlerDef, abilityDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        if (!ShouldPoison(battlerAtk, battlerDef))
-            ADJUST_SCORE(-5);
-        break;
-    case MOVE_EFFECT_SLEEP:
-        if (!AI_CanPutToSleep(battlerAtk, battlerDef, abilityDef, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        if (PartnerMoveActivatesSleepClause(aiData->partnerMove))
-            ADJUST_SCORE(-20);
-        break;
-    case MOVE_EFFECT_PARALYSIS:
-        if (!AI_CanParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        if (!ShouldParalyze(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
-            ADJUST_SCORE(-5);
-        break;
-    case MOVE_EFFECT_BURN:
-        if (!AI_CanBurn(battlerAtk, battlerDef, aiData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-        if (!ShouldBurn(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
-            ADJUST_SCORE(-5);
-        break;
-    default:
-        break;
-    }
-
     // Choice items
-    if (IsHoldEffectChoice(aiData->holdEffects[battlerAtk]) && IsBattlerItemEnabled(battlerAtk))
+    if (HOLD_EFFECT_CHOICE(aiData->holdEffects[battlerAtk]) && IsBattlerItemEnabled(battlerAtk))
     {
         // Don't use user-target moves ie. Swords Dance, with exceptions
-        if ((moveTarget == TARGET_USER)
+        if ((moveTarget & MOVE_TARGET_USER)
         && moveEffect != EFFECT_DESTINY_BOND && moveEffect != EFFECT_WISH && moveEffect != EFFECT_HEALING_WISH
-        && !(moveEffect == EFFECT_AURORA_VEIL && (AI_GetWeather() & B_WEATHER_ICY_ANY)))
+        && !(moveEffect == EFFECT_AURORA_VEIL && (AI_GetWeather(aiData) & (B_WEATHER_SNOW | B_WEATHER_HAIL))))
             ADJUST_SCORE(-30);
         // Don't use a status move if the mon is the last one in the party, has no good switchin, or is trapped
         else if (GetBattleMoveCategory(move) == DAMAGE_CATEGORY_STATUS
             && (CountUsablePartyMons(battlerAtk) < 1
-            || gAiLogicData->mostSuitableMonId[battlerAtk] == PARTY_SIZE
-            || IsBattlerTrapped(battlerDef, battlerAtk)))
+            || AI_DATA->mostSuitableMonId[battlerAtk] == PARTY_SIZE
+            || IsBattlerTrapped(battlerAtk, TRUE)))
             ADJUST_SCORE(-30);
     }
 
@@ -3062,44 +2620,37 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     return score;
 }
 
-static s32 AI_GetWhichBattlerFasterOrTies(enum BattlerId battlerAtk, enum BattlerId battlerDef, bool32 ignoreChosenMoves)
+static s32 AI_TryToFaint(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    struct BattleCalcValues calcValues = {0};
-    calcValues.battlerAtk = battlerAtk;
-    calcValues.battlerDef = battlerDef;
-    calcValues.abilities[battlerAtk]  = gAiLogicData->abilities[battlerAtk];
-    calcValues.abilities[battlerDef]  = gAiLogicData->abilities[battlerDef];
-    calcValues.holdEffects[battlerAtk] = gAiLogicData->holdEffects[battlerAtk];
-    calcValues.holdEffects[battlerDef] = gAiLogicData->holdEffects[battlerDef];
+    u32 movesetIndex = AI_THINKING_STRUCT->movesetIndex;
 
-    return GetWhichBattlerFasterOrTies(&calcValues, ignoreChosenMoves);
-}
-
-static s32 AI_TryToFaint(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
-{
-    u32 movesetIndex = gAiThinkingStruct->movesetIndex;
-    enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
-    bool32 aiIsFaster = AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY);
-
-    if (IsTargetingPartner(battlerAtk, battlerDef))
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
         return score;
-
-    if (IsBattleMoveStatus(move))
+    if (IS_MOVE_STATUS(move))
         return score; // status moves aren't accounted here
 
-    if (CanIndexMoveFaintTarget(battlerAtk, battlerDef, movesetIndex, AI_ATTACKING)
-        && (!IsSelfSacrificeEffect(move) || ShouldConsiderSelfSacrificeDamageEffect(battlerAtk, battlerDef, move, aiIsFaster)))
+    // If it is not an explosion move 
+    // OR it is in an explosion move AND
+    // we get a random number based on the remaining HP of the AI attacker
+    bool8 canIgnoreExplosionEffect = ((gMovesInfo[move].effect != EFFECT_EXPLOSION)
+                                    || (gMovesInfo[move].effect == EFFECT_EXPLOSION
+                                        && AI_DATA->shouldConsiderExpolsion));
+
+    if (CanIndexMoveFaintTarget(battlerAtk, battlerDef, movesetIndex, AI_ATTACKING_ON_FIELD) && canIgnoreExplosionEffect)
     {
-        if (aiIsFaster)
+        
+        //ADJUST_SCORE(IncreaseIndexMoveScoreBasedOnRolls(battlerAtk, battlerDef, movesetIndex));
+
+        if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
             ADJUST_SCORE(FAST_KILL);
         else
             ADJUST_SCORE(SLOW_KILL);
     }
     else if (CanTargetFaintAi(battlerDef, battlerAtk)
-            && AI_GetWhichBattlerFasterOrTies(battlerAtk, battlerDef, TRUE) != AI_IS_FASTER
-            && GetBattleMovePriority(battlerAtk, gAiLogicData->abilities[battlerAtk], move) > 0)
+            && GetWhichBattlerFasterOrTies(battlerAtk, battlerDef, TRUE) != AI_IS_FASTER
+            && GetMovePriority(battlerAtk, move) > 0)
     {
-        if (RandomPercentage(RNG_AI_PRIORITIZE_LAST_CHANCE, PRIORITIZE_LAST_CHANCE_CHANCE) && !IsDoubleBattle()) // Last Chance behaviour is too easily abused in doubles
+        if (RandomPercentage(RNG_AI_PRIORITIZE_LAST_CHANCE, PRIORITIZE_LAST_CHANCE_CHANCE))
             ADJUST_SCORE(SLOW_KILL + 2); // Don't outscore Fast Kill (which gets a bonus point in AI_CompareDamagingMoves), but do outscore Slow Kill getting the same
         else
             ADJUST_SCORE(LAST_CHANCE);
@@ -3108,98 +2659,65 @@ static s32 AI_TryToFaint(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
     return score;
 }
 
-static bool32 ShouldTriggerPartnerAbility(enum BattlerId battlerAtk, enum Move move, enum Ability ability)
-{
-    enum BattlerId partner = GetPartnerBattler(battlerAtk);
-    enum BattlerId leftFoe = GetBattlerLeftFoe(battlerAtk);
-    enum BattlerId rightFoe = GetBattlerRightFoe(battlerAtk);
-
-    switch (ability)
-    {
-    case ABILITY_DRY_SKIN:
-    case ABILITY_EARTH_EATER:
-    case ABILITY_VOLT_ABSORB:
-    case ABILITY_WATER_ABSORB:
-        if (IsBattlerAlive(leftFoe) && ShouldRecover(partner, leftFoe, move, 25))
-            return TRUE;
-        if (IsBattlerAlive(rightFoe) && ShouldRecover(partner, rightFoe, move, 25))
-            return TRUE;
-        return FALSE;
-    default:
-        return ShouldTriggerAbility(battlerAtk, partner, ability);
-    }
-}
-
 // double battle logic
-static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_DoubleBattle(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
     // move data
-    enum BattleMoveEffects effect = GetMoveEffect(move);
-    enum MoveTarget moveTarget = AI_GetBattlerMoveTargetType(battlerAtk, move);
+    u32 moveType = gMovesInfo[move].type;
+    u32 effect = gMovesInfo[move].effect;
+    u32 moveTarget = GetBattlerMoveTargetType(battlerAtk, move);
     // ally data
-    enum BattlerId battlerAtkPartner = GetPartnerBattler(battlerAtk);
-    struct AiLogicData *aiData = gAiLogicData;
-    enum Ability atkPartnerAbility = aiData->abilities[GetPartnerBattler(battlerAtk)];
-    enum HoldEffect atkPartnerHoldEffect = aiData->holdEffects[GetPartnerBattler(battlerAtk)];
-    enum BattleMoveEffects partnerEffect = GetMoveEffect(aiData->partnerMove);
-    bool32 partnerProtecting = IsAllyProtectingFromMove(battlerAtk, move, aiData->partnerMove) && !MoveIgnoresProtect(move);
+    u32 battlerAtkPartner = BATTLE_PARTNER(battlerAtk);
+    struct AiLogicData *aiData = AI_DATA;
+    u32 atkPartnerAbility = aiData->abilities[BATTLE_PARTNER(battlerAtk)];
+    u32 atkPartnerHoldEffect = aiData->holdEffects[BATTLE_PARTNER(battlerAtk)];
+    bool32 partnerProtecting = (gMovesInfo[aiData->partnerMove].effect == EFFECT_PROTECT);
+    bool32 attackerHasBadAbility = (gAbilitiesInfo[aiData->abilities[battlerAtk]].aiRating < 0);
     bool32 partnerHasBadAbility = (gAbilitiesInfo[atkPartnerAbility].aiRating < 0);
-    enum Move incomingMove = GetIncomingMove(battlerAtk, battlerDef, gAiLogicData);
-    enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
+    u32 predictedMove = aiData->lastUsedMove[battlerDef];
 
-    SetTypeBeforeUsingMove(move, battlerAtk, aiData->abilities[battlerAtk], aiData->holdEffects[battlerAtk]);
-    enum Type moveType = GetBattleMoveType(move);
-
-    bool32 hasTwoOpponents = HasTwoOpponents(battlerAtk);
-    bool32 hasPartner = HasPartner(battlerAtk);
-    u32 friendlyFireThreshold = GetFriendlyFireKOThreshold(battlerAtk);
-    u32 noOfHitsToKOPartner = GetNoOfHitsToKOBattler(battlerAtk, battlerAtkPartner, gAiThinkingStruct->movesetIndex, AI_ATTACKING_PARTNER, CONSIDER_ENDURE);
-    bool32 wouldPartnerFaint = hasPartner && CanIndexMoveFaintTarget(battlerAtk, battlerAtkPartner, gAiThinkingStruct->movesetIndex, AI_ATTACKING_PARTNER) && !partnerProtecting;
-    bool32 isFriendlyFireOK = !wouldPartnerFaint && (noOfHitsToKOPartner == 0 || noOfHitsToKOPartner > friendlyFireThreshold);
+    SetTypeBeforeUsingMove(move, battlerAtk);
+    moveType = GetMoveType(move);
 
     // check what effect partner is using
-    if (aiData->partnerMove != MOVE_NONE && hasPartner)
+    if (aiData->partnerMove != 0)
     {
-        // This catches weather, terrain, screens, etc
-        if (AreMovesEquivalent(battlerAtk, battlerAtkPartner, move, aiData->partnerMove))
-            ADJUST_SCORE(-10);
-
-        switch (partnerEffect)
+        switch (gMovesInfo[aiData->partnerMove].effect)
         {
         case EFFECT_HELPING_HAND:
-            if (IsBattleMoveStatus(move))
+            if (IS_MOVE_STATUS(move))
                 ADJUST_SCORE(-7);
             break;
         case EFFECT_PERISH_SONG:
-            if (!(gBattleMons[battlerDef].volatiles.escapePrevention || gBattleMons[battlerDef].volatiles.wrapped))
+            if (!(gBattleMons[battlerDef].status2 & (STATUS2_ESCAPE_PREVENTION | STATUS2_WRAPPED)))
             {
-                if (IsTrappingMove(aiData->partnerMove) || incomingMove == MOVE_INGRAIN)
+                if (IsTrappingMove(aiData->partnerMove) || predictedMove == MOVE_INGRAIN)
                     ADJUST_SCORE(WEAK_EFFECT);
             }
             break;
-        case EFFECT_AFTER_YOU:
-            if (effect == EFFECT_TRICK_ROOM && !(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && ShouldSetFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
-                ADJUST_SCORE(DECENT_EFFECT);
+        // Don't change weather if ally already decided to do so.
+        case EFFECT_SUNNY_DAY:
+        case EFFECT_HAIL:
+        case EFFECT_SNOWSCAPE:
+        case EFFECT_RAIN_DANCE:
+        case EFFECT_SANDSTORM:
+        case EFFECT_CHILLY_RECEPTION:
+            if (IsMoveEffectWeather(move))
+                ADJUST_SCORE(-10);
             break;
-        case EFFECT_TRICK_ROOM:
-            if (effect == EFFECT_AFTER_YOU && !(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && ShouldSetFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
-                ADJUST_SCORE(DECENT_EFFECT);
-            break;
-        default:
-            break;
-        }
+        }   
     } // check partner move effect
 
     // Adjust for always crit moves
-    if (MoveAlwaysCrits(aiData->partnerMove) && aiData->abilities[battlerAtk] == ABILITY_ANGER_POINT)
+    if (gMovesInfo[aiData->partnerMove].alwaysCriticalHit && aiData->abilities[battlerAtk] == ABILITY_ANGER_POINT)
     {
-        if (AI_IsSlower(battlerAtk, battlerAtkPartner, move, predictedMove, CONSIDER_PRIORITY))   // Partner moving first
+        if (AI_IsSlower(battlerAtk, battlerAtkPartner, move, MOVE_NONE, CONSIDER_PRIORITY))   // Partner moving first
         {
             // discourage raising our attack since it's about to be maxed out
-            if (IsStatChangeStatusMove(move, IsAtkStatUpMove))
+            if (IsAttackBoostMoveEffect(effect))
                 ADJUST_SCORE(-3);
             // encourage moves hitting multiple opponents
-            if (!IsBattleMoveStatus(move) && IsSpreadMove(moveTarget))
+            if (!IS_MOVE_STATUS(move) && (moveTarget & (MOVE_TARGET_BOTH | MOVE_TARGET_FOES_AND_ALLY)))
                 ADJUST_SCORE(GOOD_EFFECT);
         }
     }
@@ -3207,481 +2725,184 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     // consider our move effect relative to partner state
     switch (effect)
     {
-    case EFFECT_FUSION_COMBO:
-        if (ShouldUseFusionMove(battlerAtk))
-        {
-            ADJUST_SCORE(BEST_EFFECT);
-        }
-    case EFFECT_ROUND:
-        if (ShouldUseRound(battlerAtk, EFFECT_ROUND))
-        {
-            ADJUST_SCORE(BEST_EFFECT);
-        }
-        break;
-    case EFFECT_PLEDGE:
-        if (ShouldUsePledgeMove(battlerAtk, battlerDef, move))
-        {
-            ADJUST_SCORE(BEST_EFFECT);
-        }
-        break;
     case EFFECT_HELPING_HAND:
-        if (!hasPartner
-         || !HasDamagingMove(battlerAtkPartner)
-         || aiData->abilities[battlerAtkPartner] == ABILITY_GOOD_AS_GOLD
-         || (aiData->partnerMove != MOVE_NONE && IsBattleMoveStatus(aiData->partnerMove)))
-        {
-            ADJUST_SCORE(WORST_EFFECT);
-        }
-        else
-        {
-            u32 ownHitsToKOFoe1 = GetBestNoOfHitsToKO(battlerAtk, GetBattlerLeftFoe(battlerAtk), AI_ATTACKING);
-            u32 partnerHitsToKOFoe1 = GetBestNoOfHitsToKO(battlerAtkPartner, GetBattlerLeftFoe(battlerAtk), AI_ATTACKING);
-            u32 ownHitsToKOFoe2 = GetBestNoOfHitsToKO(battlerAtk, GetBattlerRightFoe(battlerAtk), AI_ATTACKING);
-            u32 partnerHitsToKOFoe2 = GetBestNoOfHitsToKO(battlerAtkPartner, GetBattlerRightFoe(battlerAtk), AI_ATTACKING);
-
-            if (hasTwoOpponents)
-            {
-                // Might be about to die
-                if (CanTargetFaintAi(GetBattlerLeftFoe(battlerAtk), battlerAtk) && CanTargetFaintAi(GetBattlerRightFoe(battlerAtk), battlerAtk)
-                 && AI_IsSlower(battlerAtk, GetBattlerLeftFoe(battlerAtk), move, incomingMove, DONT_CONSIDER_PRIORITY)
-                 && AI_IsSlower(battlerAtk, GetBattlerRightFoe(battlerAtk), move, incomingMove, DONT_CONSIDER_PRIORITY))
-                    ADJUST_SCORE(GOOD_EFFECT);
-
-                if (ownHitsToKOFoe1 > partnerHitsToKOFoe1 && partnerHitsToKOFoe1 > 1
-                 && ownHitsToKOFoe2 > partnerHitsToKOFoe2 && partnerHitsToKOFoe2 > 1)
-                    ADJUST_SCORE(GOOD_EFFECT);
-            }
-            else if (IsBattlerAlive(GetBattlerLeftFoe(battlerAtk)))
-            {
-                // Might be about to die
-                if (CanTargetFaintAi(GetBattlerLeftFoe(battlerAtk), battlerAtk)
-                 && AI_IsSlower(battlerAtk, GetBattlerLeftFoe(battlerAtk), move, incomingMove, DONT_CONSIDER_PRIORITY))
-                    ADJUST_SCORE(GOOD_EFFECT);
-
-                if (ownHitsToKOFoe1 > partnerHitsToKOFoe1 && partnerHitsToKOFoe1 > 1)
-                    ADJUST_SCORE(GOOD_EFFECT);
-            }
-            else if (IsBattlerAlive(GetBattlerRightFoe(battlerAtk)))
-            {
-                // Might be about to die
-                if (CanTargetFaintAi(GetBattlerRightFoe(battlerAtk), battlerAtk)
-                 && AI_IsSlower(battlerAtk, GetBattlerRightFoe(battlerAtk), move, incomingMove, DONT_CONSIDER_PRIORITY))
-                    ADJUST_SCORE(GOOD_EFFECT);
-
-                if (ownHitsToKOFoe2 > partnerHitsToKOFoe2 && partnerHitsToKOFoe2 > 1)
-                    ADJUST_SCORE(GOOD_EFFECT);
-
-            }
-        }
+        if (!IsBattlerAlive(battlerAtkPartner) || !HasDamagingMove(battlerAtkPartner))
+            ADJUST_SCORE(-5);
         break;
     case EFFECT_PERISH_SONG:
         if (aiData->partnerMove != 0 && HasTrappingMoveEffect(battlerAtkPartner))
             ADJUST_SCORE(WEAK_EFFECT);
         break;
     case EFFECT_MAGNET_RISE:
-        if (AI_IsBattlerGrounded(battlerAtk)
-          && (HasMoveWithEffect(battlerAtkPartner, EFFECT_EARTHQUAKE) || HasMoveWithEffect(battlerAtkPartner, EFFECT_MAGNITUDE))
+        if (IsBattlerGrounded(battlerAtk)
+          && (HasMove(battlerAtkPartner, MOVE_EARTHQUAKE) || HasMove(battlerAtkPartner, MOVE_MAGNITUDE))
           && (AI_GetMoveEffectiveness(MOVE_EARTHQUAKE, battlerAtk, battlerAtkPartner) != UQ_4_12(0.0))) // Doesn't resist ground move
         {
             RETURN_SCORE_PLUS(DECENT_EFFECT);   // partner has earthquake or magnitude -> good idea to use magnet rise
         }
         break;
     case EFFECT_DRAGON_CHEER:
-        if (gBattleMons[battlerAtkPartner].volatiles.dragonCheer
-         || gBattleMons[battlerAtkPartner].volatiles.focusEnergy
-         || !HasDamagingMove(battlerAtkPartner))
-        {
+        if (gBattleMons[battlerAtkPartner].status2 & STATUS2_FOCUS_ENERGY_ANY || !HasDamagingMove(battlerAtkPartner))
             ADJUST_SCORE(-5);
-        }
-        else if (!partnerProtecting
-         && (atkPartnerHoldEffect == HOLD_EFFECT_SCOPE_LENS
-          || IS_BATTLER_OF_TYPE(battlerAtkPartner, TYPE_DRAGON)
-          || GetMoveCriticalHitStage(aiData->partnerMove) > 0
-          || HasMoveWithCriticalHitChance(battlerAtkPartner)))
-        {
+        else if (atkPartnerHoldEffect == HOLD_EFFECT_SCOPE_LENS
+              || IS_BATTLER_OF_TYPE(battlerAtkPartner, TYPE_DRAGON)
+              || gMovesInfo[aiData->partnerMove].criticalHitStage > 0
+              || HasMoveWithCriticalHitChance(battlerAtkPartner))
             ADJUST_SCORE(GOOD_EFFECT);
-        }
-        break;
-    default:
         break;
     } // our effect relative to partner
 
     // consider global move effects
     switch (effect)
     {
-    // Both Pokemon use Trick Room on the final turn of Trick Room to anticipate both opponents Protecting to stall out.
-    // This unsets Trick Room and resets it with a full timer.
-    case EFFECT_TRICK_ROOM:
-        if (hasPartner && gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer == 1
-         && ShouldSetFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM)
-         && HasMoveWithEffect(battlerAtkPartner, EFFECT_TRICK_ROOM)
-         && RandomPercentage(RNG_AI_REFRESH_TRICK_ROOM_ON_LAST_TURN, DOUBLE_TRICK_ROOM_ON_LAST_TURN_CHANCE))
-            ADJUST_SCORE(PERFECT_EFFECT);
+    case EFFECT_SANDSTORM:
+        if (ShouldSetSandstorm(battlerAtkPartner, atkPartnerAbility, atkPartnerHoldEffect))
+        {
+            RETURN_SCORE_PLUS(WEAK_EFFECT);   // our partner benefits from sandstorm
+        }
         break;
-    case EFFECT_TAILWIND:
-        // Anticipate both opponents protecting to stall out Trick Room, and apply Tailwind.
-        if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer == 1
-         && RandomPercentage(RNG_AI_APPLY_TAILWIND_ON_LAST_TURN_OF_TRICK_ROOM, TAILWIND_IN_TRICK_ROOM_CHANCE))
-            ADJUST_SCORE(BEST_EFFECT);
+    case EFFECT_RAIN_DANCE:
+        if (ShouldSetRain(battlerAtkPartner, atkPartnerAbility, atkPartnerHoldEffect))
+        {
+            RETURN_SCORE_PLUS(WEAK_EFFECT);   // our partner benefits from rain
+        }
         break;
-    default:
+    case EFFECT_SUNNY_DAY:
+        if (ShouldSetSun(battlerAtkPartner, atkPartnerAbility, atkPartnerHoldEffect))
+        {
+            RETURN_SCORE_PLUS(WEAK_EFFECT);   // our partner benefits from sun
+        }
+        break;
+    case EFFECT_HAIL:
+        if (IsBattlerAlive(battlerAtkPartner)
+         && ShouldSetHail(battlerAtkPartner, atkPartnerAbility, atkPartnerHoldEffect))
+        {
+            RETURN_SCORE_PLUS(DECENT_EFFECT);   // our partner benefits from hail
+        }
+        break;
+    case EFFECT_SNOWSCAPE:
+    case EFFECT_CHILLY_RECEPTION:
+        if (IsBattlerAlive(battlerAtkPartner)
+         && ShouldSetSnow(battlerAtkPartner, atkPartnerAbility, atkPartnerHoldEffect))
+        {
+            RETURN_SCORE_PLUS(DECENT_EFFECT);   // our partner benefits from snow
+        }
         break;
     } // global move effect check
 
-    // Specific logic for spread moves.
-    if (moveTarget == TARGET_FOES_AND_ALLY)
-    {
-        // Don't kill your partner for no reason.
-        if (wouldPartnerFaint)
-        {
-            // If it kills both opponents, that's a good reason.
-            if (CanIndexMoveFaintTarget(battlerAtk, GetOppositeBattler(battlerAtk), gAiThinkingStruct->movesetIndex, AI_ATTACKING)
-                && CanIndexMoveFaintTarget(battlerAtk, GetOppositeBattler(battlerAtkPartner), gAiThinkingStruct->movesetIndex, AI_ATTACKING))
-            {
-                if (IsExplosionMove(move))
-                {
-                    if (gAiThinkingStruct->aiFlags[battlerAtk] & (AI_FLAG_RISKY | AI_FLAG_WILL_SUICIDE))
-                    {
-                        RETURN_SCORE_PLUS(10);
-                    }
-                }
-                else
-                {
-                    RETURN_SCORE_PLUS(10);
-                }
-            }
-            // Both opponents can kill the partner
-            else if (CanTargetFaintAi(GetOppositeBattler(battlerAtk), battlerAtkPartner)
-                && (CanTargetFaintAi(GetOppositeBattler(battlerAtkPartner), battlerAtkPartner)))
-            {
-                // The spread move should kill an opponent.
-                if (CanIndexMoveFaintTarget(battlerAtk, GetOppositeBattler(battlerAtk), gAiThinkingStruct->movesetIndex, AI_ATTACKING)
-                    || CanIndexMoveFaintTarget(battlerAtk, GetOppositeBattler(battlerAtkPartner), gAiThinkingStruct->movesetIndex, AI_ATTACKING))
-                {
-                    ADJUST_SCORE(WEAK_EFFECT);
-                }
-
-                // Alternatively, it benefits from the ally's death, and it will probably die anyway.
-                if (IsMoxieTypeAbility(aiData->abilities[battlerAtk]))
-                {
-                    ADJUST_SCORE(GOOD_EFFECT);
-                }
-                if ((aiData->abilities[battlerAtk] == ABILITY_RECEIVER) && !partnerHasBadAbility)
-                {
-                    ADJUST_SCORE(GOOD_EFFECT);
-                }
-                if (HasMove(battlerAtk, MOVE_LAST_RESPECTS))
-                {
-                    ADJUST_SCORE(GOOD_EFFECT);
-                }
-                if (ShouldTriggerSpicySprayForBurn(battlerAtk, move, noOfHitsToKOPartner, aiData))
-                {
-                    ADJUST_SCORE(WEAK_EFFECT);
-                }
-            }
-            // It can kill one opponent when killing its ally, and its ally is not in extreme danger.
-            // This is easy for the player to cheese.
-            else if (CanIndexMoveFaintTarget(battlerAtk, GetOppositeBattler(battlerAtk), gAiThinkingStruct->movesetIndex, AI_ATTACKING)
-                || CanIndexMoveFaintTarget(battlerAtk, GetOppositeBattler(battlerAtkPartner), gAiThinkingStruct->movesetIndex, AI_ATTACKING))
-            {
-                if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE)
-                {
-                    RETURN_SCORE_PLUS(10);
-                }
-                else
-                {
-                    ADJUST_SCORE(AWFUL_EFFECT);
-                }
-            }
-            // No reason to kill partner has been found.
-            else
-            {
-                RETURN_SCORE_MINUS(10);
-            }
-        }
-
-        // Partner will not faint.
-        else {
-
-            // Triggering your ally's hold item should only be done deliberately with a spread move.
-            switch (atkPartnerHoldEffect)
-            {
-            case HOLD_EFFECT_WEAKNESS_POLICY:
-                if (!partnerProtecting
-                 && aiData->effectiveness[battlerAtk][battlerAtkPartner][gAiThinkingStruct->movesetIndex] >= UQ_4_12(2.0)
-                 && isFriendlyFireOK)
-                {
-                    ADJUST_SCORE(GOOD_EFFECT);
-                }
-                break;
-            default:
-                break;
-            }
-
-            if (!partnerProtecting
-             && isFriendlyFireOK
-             && ShouldTriggerSpicySprayForBurn(battlerAtk, move, noOfHitsToKOPartner, aiData))
-                ADJUST_SCORE(DECENT_EFFECT);
-        }
-    }
-
     // check specific target
-    if (IsTargetingPartner(battlerAtk, battlerDef))
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
     {
-        bool32 isMoveAffectedByPartnerAbility = TRUE;
-
-        if (wouldPartnerFaint)
-        {
-            RETURN_SCORE_MINUS(30);
-        }
-
         // partner ability checks
-        if (!partnerProtecting && moveTarget != TARGET_BOTH && !DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move))
+        if (!partnerProtecting && moveTarget != MOVE_TARGET_BOTH && !DoesBattlerIgnoreAbilityChecks(aiData->abilities[battlerAtk], move))
         {
             switch (atkPartnerAbility)
             {
             case ABILITY_ANGER_POINT:
-                if (MoveAlwaysCrits(move)
+                if (gMovesInfo[move].alwaysCriticalHit == TRUE
                     && BattlerStatCanRise(battlerAtkPartner, atkPartnerAbility, STAT_ATK)
-                    && AI_IsFaster(battlerAtk, battlerAtkPartner, move, predictedMove, CONSIDER_PRIORITY)
-                    && isFriendlyFireOK)
+                    && AI_IsFaster(battlerAtk, battlerAtkPartner, move, MOVE_NONE, CONSIDER_PRIORITY)
+                    && !CanIndexMoveFaintTarget(battlerAtk, battlerAtkPartner, AI_THINKING_STRUCT->movesetIndex, AI_ATTACKING_PARTNER))
                 {
-                    if (MoveAlwaysCrits(move))
-                    {
-                        if (moveTarget == TARGET_FOES_AND_ALLY)
-                        {
-                            ADJUST_SCORE(DECENT_EFFECT);
-                        }
-                        RETURN_SCORE_PLUS(GOOD_EFFECT);
-                    }
-                // todo: figuring out a non-guaranteed crit roll that's useful
+                    RETURN_SCORE_PLUS(GOOD_EFFECT);
                 }
-                else
+                break;
+            case ABILITY_VOLT_ABSORB:
+                if (!(AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_HP_AWARE))
                 {
-                    isMoveAffectedByPartnerAbility = FALSE;
+                    RETURN_SCORE_MINUS(10);
+                }
+                break;  // handled in AI_HPAware
+            case ABILITY_MOTOR_DRIVE:
+                if (moveType == TYPE_ELECTRIC && BattlerStatCanRise(battlerAtkPartner, atkPartnerAbility, STAT_SPEED))
+                {
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
             case ABILITY_LIGHTNING_ROD:
-            case ABILITY_MOTOR_DRIVE:
-            case ABILITY_VOLT_ABSORB:
-                if (moveType == TYPE_ELECTRIC)
+                if (B_REDIRECT_ABILITY_IMMUNITY >= GEN_5
+                    && moveType == TYPE_ELECTRIC
+                    && HasMoveWithCategory(battlerAtkPartner, DAMAGE_CATEGORY_SPECIAL)
+                    && BattlerStatCanRise(battlerAtkPartner, atkPartnerAbility, STAT_SPATK))
                 {
-                    if (GetConfig(B_REDIRECT_ABILITY_IMMUNITY) < GEN_5 && atkPartnerAbility == ABILITY_LIGHTNING_ROD)
-                    {
-                        RETURN_SCORE_MINUS(10);
-                    }
-
-                    if (moveTarget == TARGET_FOES_AND_ALLY)
-                    {
-                        if (ShouldTriggerPartnerAbility(battlerAtk, move, atkPartnerAbility))
-                            ADJUST_SCORE(DECENT_EFFECT);
-                    }
-                    else if (ShouldTriggerAbility(battlerAtk, battlerAtkPartner, atkPartnerAbility))
-                    {
-                        RETURN_SCORE_PLUS(WEAK_EFFECT);
-                    }
-                    else
-                    {
-                        RETURN_SCORE_MINUS(10);
-                    }
-                }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
-            case ABILITY_EARTH_EATER:
-                if (moveType == TYPE_GROUND)
+            case ABILITY_WATER_ABSORB:
+            case ABILITY_DRY_SKIN:
+                if (!(AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_HP_AWARE))
                 {
-                    if (moveTarget == TARGET_FOES_AND_ALLY)
-                    {
-                        if (ShouldTriggerPartnerAbility(battlerAtk, move, atkPartnerAbility))
-                            ADJUST_SCORE(DECENT_EFFECT);
-                    }
-                    else if (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_HP_AWARE))
-                    {
-                        RETURN_SCORE_MINUS(10);
-                    }
-                }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
+                    RETURN_SCORE_MINUS(10);
                 }
                 break;  // handled in AI_HPAware
-            case ABILITY_LEVITATE:
-            case ABILITY_EELEVATE:
-                if (moveType != TYPE_GROUND)
-                    isMoveAffectedByPartnerAbility = FALSE;
-                break;
-            case ABILITY_DRY_SKIN:
-            case ABILITY_WATER_ABSORB:
-            case ABILITY_STORM_DRAIN:
-                if (moveType == TYPE_WATER)
+            case ABILITY_EARTH_EATER:
+                if (!(AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_HP_AWARE))
                 {
-                    if (GetConfig(B_REDIRECT_ABILITY_IMMUNITY) < GEN_5 && atkPartnerAbility == ABILITY_STORM_DRAIN)
-                    {
-                        RETURN_SCORE_MINUS(10);
-                    }
-
-                    if (moveTarget == TARGET_FOES_AND_ALLY)
-                    {
-                        if (ShouldTriggerPartnerAbility(battlerAtk, move, atkPartnerAbility))
-                            ADJUST_SCORE(DECENT_EFFECT);
-                    }
-                    else if (ShouldTriggerAbility(battlerAtk, battlerAtkPartner, atkPartnerAbility))
-                    {
-                        RETURN_SCORE_PLUS(WEAK_EFFECT);
-                    }
-                    else
-                    {
-                        RETURN_SCORE_MINUS(10);
-                    }
+                    RETURN_SCORE_MINUS(10);
                 }
-                else
+                break;  // handled in AI_HPAware
+            case ABILITY_ICE_EATER:
+                if (!(AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_HP_AWARE))
                 {
-                    isMoveAffectedByPartnerAbility = FALSE;
+                    RETURN_SCORE_MINUS(10);
+                }
+                break;  // handled in AI_HPAware
+            case ABILITY_STORM_DRAIN:
+                if (B_REDIRECT_ABILITY_IMMUNITY >= GEN_5
+                    && moveType == TYPE_WATER
+                    && HasMoveWithCategory(battlerAtkPartner, DAMAGE_CATEGORY_SPECIAL)
+                    && BattlerStatCanRise(battlerAtkPartner, atkPartnerAbility, STAT_SPATK))
+                {
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
             case ABILITY_WATER_COMPACTION:
-                if (moveType == TYPE_WATER && isFriendlyFireOK
-                    && ShouldTriggerAbility(battlerAtk, battlerAtkPartner, atkPartnerAbility))
+                if (moveType == TYPE_WATER && GetNoOfHitsToKOBattler(battlerAtk, battlerDef, AI_THINKING_STRUCT->movesetIndex, AI_ATTACKING_PARTNER) >= 4)
                 {
-                    if (moveTarget == TARGET_FOES_AND_ALLY)
-                    {
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    }
-
-                    if (GetMoveStrikeCount(move) > 1 && moveTarget != TARGET_SMART)
-                    {
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    }
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);   // only mon with this ability is weak to water so only make it okay if we do very little damage
                 }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
-                }
-                break;
-            case ABILITY_STEAM_ENGINE:
-                if (isFriendlyFireOK && (moveType == TYPE_WATER || moveType == TYPE_FIRE)
-                    && ShouldTriggerAbility(battlerAtk, battlerAtkPartner, atkPartnerAbility))
-                {
-                    if (moveTarget == TARGET_FOES_AND_ALLY)
-                    {
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    }
-                    RETURN_SCORE_PLUS(WEAK_EFFECT);
-                }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
-                }
-                break;
-            case ABILITY_THERMAL_EXCHANGE:
-                if (moveType == TYPE_FIRE && isFriendlyFireOK
-                    && !IsBattleMoveStatus(move)
-                    && ShouldTriggerAbility(battlerAtk, battlerAtkPartner, atkPartnerAbility))
-                {
-                    if (moveTarget == TARGET_FOES_AND_ALLY)
-                    {
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    }
-
-                    if (GetMoveStrikeCount(move) > 1 && moveTarget != TARGET_SMART)
-                    {
-                        ADJUST_SCORE(WEAK_EFFECT);
-                    }
-
-                    RETURN_SCORE_PLUS(WEAK_EFFECT);
-                }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
-                }
+                RETURN_SCORE_MINUS(10);
                 break;
             case ABILITY_FLASH_FIRE:
-            case ABILITY_WELL_BAKED_BODY:
-                if (moveType == TYPE_FIRE)
+                if (moveType == TYPE_FIRE
+                    && HasMoveWithType(battlerAtkPartner, TYPE_FIRE)
+                    && !(gBattleResources->flags->flags[battlerAtkPartner] & RESOURCE_FLAG_FLASH_FIRE))
                 {
-                    if (ShouldTriggerPartnerAbility(battlerAtk, move, atkPartnerAbility))
-                    {
-                        if (moveTarget == TARGET_FOES_AND_ALLY)
-                            ADJUST_SCORE(DECENT_EFFECT);
-                        RETURN_SCORE_PLUS(WEAK_EFFECT);
-                    }
-                }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
             case ABILITY_SAP_SIPPER:
-                if (moveType == TYPE_GRASS)
+                if (moveType == TYPE_GRASS
+                    && HasMoveWithCategory(battlerAtkPartner, DAMAGE_CATEGORY_PHYSICAL)
+                    && BattlerStatCanRise(battlerAtkPartner, atkPartnerAbility, STAT_ATK))
                 {
-                    if (ShouldTriggerPartnerAbility(battlerAtk, move, atkPartnerAbility))
-                    {
-                        if (moveTarget == TARGET_FOES_AND_ALLY)
-                            ADJUST_SCORE(DECENT_EFFECT);
-                        RETURN_SCORE_PLUS(WEAK_EFFECT);
-                    }
-                }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
             case ABILITY_JUSTIFIED:
-                if (moveType == TYPE_DARK && isFriendlyFireOK
-                    && !IsBattleMoveStatus(move)
-                    && ShouldTriggerAbility(battlerAtk, battlerAtkPartner, atkPartnerAbility))
+                if (moveType == TYPE_DARK
+                    && !IS_MOVE_STATUS(move)
+                    && HasMoveWithCategory(battlerAtkPartner, DAMAGE_CATEGORY_PHYSICAL)
+                    && BattlerStatCanRise(battlerAtkPartner, atkPartnerAbility, STAT_ATK)
+                    && !CanIndexMoveFaintTarget(battlerAtk, battlerAtkPartner, AI_THINKING_STRUCT->movesetIndex, AI_ATTACKING_PARTNER))
                 {
-                    if (moveTarget == TARGET_FOES_AND_ALLY)
-                    {
-                        ADJUST_SCORE(GOOD_EFFECT);
-                    }
-
-                    if (GetMoveStrikeCount(move) > 1 && moveTarget != TARGET_SMART)
-                    {
-                        ADJUST_SCORE(WEAK_EFFECT);
-                    }
-
-                    ADJUST_SCORE(WEAK_EFFECT); // Beat Up is handled later
-                }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
             case ABILITY_RATTLED:
-                if (!IsBattleMoveStatus(move) && isFriendlyFireOK
+                if (!IS_MOVE_STATUS(move)
                     && (moveType == TYPE_DARK || moveType == TYPE_GHOST || moveType == TYPE_BUG)
-                    && ShouldTriggerAbility(battlerAtk, battlerAtkPartner, atkPartnerAbility))
+                    && BattlerStatCanRise(battlerAtkPartner, atkPartnerAbility, STAT_SPEED)
+                    && !CanIndexMoveFaintTarget(battlerAtk, battlerAtkPartner, AI_THINKING_STRUCT->movesetIndex, AI_ATTACKING_PARTNER))
                 {
-                    if (moveTarget == TARGET_FOES_AND_ALLY)
-                    {
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    }
                     RETURN_SCORE_PLUS(WEAK_EFFECT);
-                }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
                 }
                 break;
             case ABILITY_CONTRARY:
-                if (IsStatLoweringMove(move) && isFriendlyFireOK && ShouldTriggerAbility(battlerAtk, battlerAtkPartner, atkPartnerAbility))
+                if (IsStatLoweringEffect(effect))
                 {
-                    if (moveTarget == TARGET_FOES_AND_ALLY)
-                    {
-                        ADJUST_SCORE(GOOD_EFFECT);
-                    }
-                    RETURN_SCORE_PLUS(WEAK_EFFECT);
+                    RETURN_SCORE_PLUS(DECENT_EFFECT);
                 }
-                else
-                {
-                    isMoveAffectedByPartnerAbility = FALSE;
-                }
-                break;
-            default:
                 break;
             }
         } // ability checks
@@ -3689,60 +2910,18 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         // attacker move effects specifically targeting partner
         if (!partnerProtecting)
         {
-            if (wouldPartnerFaint)
-            {
-                RETURN_SCORE_MINUS(30);
-            }
-
             switch (effect)
             {
-            case EFFECT_DOODLE:
-            case EFFECT_ENTRAINMENT:
-            case EFFECT_GASTRO_ACID:
-            case EFFECT_ROLE_PLAY:
-            case EFFECT_SKILL_SWAP:
-            case EFFECT_OVERWRITE_ABILITY:
-                AbilityChangeScore(battlerAtk, battlerAtkPartner, move, &score, aiData);
-                return score;
-            case EFFECT_STAT_CHANGE:
-            case EFFECT_STAT_CHANGE_MAGNETIC:
-                switch (moveTarget)
+            case EFFECT_SPICY_EXTRACT:
+                if (AI_ShouldSpicyExtract(battlerAtk, battlerAtkPartner, move, aiData))
                 {
-                case TARGET_USER_AND_ALLY:
-                case TARGET_USER_OR_ALLY:
-                case TARGET_ALLY:
-                case TARGET_SELECTED:
-                    if (AI_CanAnyStatChange(battlerAtk, battlerAtkPartner, move))
-                    {
-                        ADJUST_SCORE(GetAllyStatChangeScore(battlerAtk, battlerAtkPartner, move));
-                    }
-                    break;
-                default:
-                    break;
+                    RETURN_SCORE_PLUS(GOOD_EFFECT);
                 }
                 break;
-            case EFFECT_ACUPRESSURE: // probably not good AI but just kept the same
-            {
-                ADJUST_SCORE(IncreaseStatUpScore(battlerAtkPartner, GetOppositeBattler(battlerAtkPartner), STAT_ATK, 2));
-                ADJUST_SCORE(IncreaseStatUpScore(battlerAtkPartner, GetOppositeBattler(battlerAtkPartner), STAT_SPATK, 2));
-                break;
-            }
             case EFFECT_PURIFY:
                 if (gBattleMons[battlerAtkPartner].status1 & STATUS1_ANY)
                 {
-                    if (gBattleMons[battlerAtkPartner].status1 & STATUS1_CAN_MOVE)
-                    {
-                        if (ShouldCureStatus(battlerAtk, battlerAtkPartner, aiData))
-                            ADJUST_SCORE(DECENT_EFFECT);
-                    }
-                    else
-                    {
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    }
-
-                    if ((!IsBattlerAlive(GetBattlerLeftFoe(battlerAtk)) || ShouldRecover(battlerAtk, GetBattlerLeftFoe(battlerAtk), move, 50))
-                     && (!IsBattlerAlive(GetBattlerRightFoe(battlerAtk)) || ShouldRecover(battlerAtk, GetBattlerRightFoe(battlerAtk), move, 50)))
-                        RETURN_SCORE_PLUS(WEAK_EFFECT);
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
             case EFFECT_SWAGGER:
@@ -3755,20 +2934,75 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                     RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
-            case EFFECT_BEAT_UP:
-                if (ShouldBeatUpForJustified(battlerAtk, battlerAtkPartner, move, moveType, wouldPartnerFaint, aiData)
-                 || ShouldBeatUpForRageFist(battlerAtk, battlerAtkPartner, move, wouldPartnerFaint, aiData))
+            case EFFECT_FLATTER:
+                if (gBattleMons[battlerAtkPartner].statStages[STAT_SPATK] < MAX_STAT_STAGE
+                 && HasMoveWithCategory(battlerAtkPartner, DAMAGE_CATEGORY_SPECIAL)
+                 && (!AI_CanBeConfused(battlerAtk, battlerAtkPartner, move, atkPartnerAbility)
+                  || atkPartnerHoldEffect == HOLD_EFFECT_CURE_CONFUSION
+                  || atkPartnerHoldEffect == HOLD_EFFECT_CURE_STATUS))
                 {
-                    if (isFriendlyFireOK)
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
+                }
+                break;
+            case EFFECT_BEAT_UP:
+                if (atkPartnerAbility == ABILITY_JUSTIFIED
+                  && moveType == TYPE_DARK
+                  && !IS_MOVE_STATUS(move)
+                  && HasMoveWithCategory(battlerAtkPartner, DAMAGE_CATEGORY_PHYSICAL)
+                  && BattlerStatCanRise(battlerAtkPartner, atkPartnerAbility, STAT_ATK)
+                  && !CanIndexMoveFaintTarget(battlerAtk, battlerAtkPartner, AI_THINKING_STRUCT->movesetIndex, AI_ATTACKING_PARTNER))
+                {
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
+                }
+                break;
+            case EFFECT_SKILL_SWAP:
+                if (aiData->abilities[battlerAtk] != aiData->abilities[BATTLE_PARTNER(battlerAtk)] && !attackerHasBadAbility)
+                {
+                    // Partner abilities
+                    if (aiData->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_TRUANT)
+                    {
+                        ADJUST_SCORE(10);
+                    }
+                    else if (aiData->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_INTIMIDATE)
                     {
                         ADJUST_SCORE(DECENT_EFFECT);
                     }
+                    // Active mon abilities
+                    if ((aiData->abilities[battlerAtk] == ABILITY_COMPOUND_EYES || aiData->abilities[battlerAtk] == ABILITY_ILLUMINATE)
+                        && HasMoveWithLowAccuracy(battlerAtkPartner, FOE(battlerAtkPartner), 90, TRUE, atkPartnerAbility, aiData->abilities[FOE(battlerAtkPartner)], atkPartnerHoldEffect, aiData->holdEffects[FOE(battlerAtkPartner)]))
+                    {
+                        ADJUST_SCORE(GOOD_EFFECT);
+                    }
+                    else if (aiData->abilities[battlerAtk] == ABILITY_CONTRARY && HasMoveThatLowersOwnStats(battlerAtkPartner))
+                    {
+                        ADJUST_SCORE(GOOD_EFFECT);
+                    }
+                    return score;
+                }
+                break;
+            case EFFECT_ROLE_PLAY:
+                if (attackerHasBadAbility && !partnerHasBadAbility)
+                {
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
+                }
+                break;
+            case EFFECT_WORRY_SEED:
+            case EFFECT_GASTRO_ACID:
+            case EFFECT_SIMPLE_BEAM:
+                if (partnerHasBadAbility)
+                {
+                    RETURN_SCORE_PLUS(DECENT_EFFECT);
+                }
+                break;
+            case EFFECT_ENTRAINMENT:
+                if (partnerHasBadAbility && IsAbilityOfRating(aiData->abilities[battlerAtk], 0))
+                {
                     RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
             case EFFECT_SOAK:
                 if (atkPartnerAbility == ABILITY_WONDER_GUARD
-                 && !IS_BATTLER_OF_TYPE(battlerAtkPartner, GetMoveArgType(move))
+                 && !IS_BATTLER_OF_TYPE(battlerAtkPartner, TYPE_WATER)
                  && GetActiveGimmick(battlerAtkPartner) != GIMMICK_TERA)
                 {
                     RETURN_SCORE_PLUS(WEAK_EFFECT);
@@ -3776,104 +3010,44 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 break;
             case EFFECT_INSTRUCT:
                 {
-                    enum Move instructedMove = aiData->lastUsedMove[battlerAtkPartner];
-                    if (AI_IsFaster(battlerAtk, battlerAtkPartner, move, predictedMove, CONSIDER_PRIORITY))
+                    u16 instructedMove;
+                    if (AI_IsFaster(battlerAtk, battlerAtkPartner, move, MOVE_NONE, CONSIDER_PRIORITY))
                         instructedMove = aiData->partnerMove;
+                    else
+                        instructedMove = gLastMoves[battlerAtkPartner];
 
                     if (instructedMove != MOVE_NONE
-                     && !IsBattleMoveStatus(instructedMove)
-                     && IsSpreadMove(AI_GetBattlerMoveTargetType(battlerAtkPartner, instructedMove)))
+                      && !IS_MOVE_STATUS(instructedMove)
+                      && (GetBattlerMoveTargetType(battlerAtkPartner, instructedMove) & (MOVE_TARGET_BOTH | MOVE_TARGET_FOES_AND_ALLY))) // Use instruct on multi-target moves
                     {
                         RETURN_SCORE_PLUS(WEAK_EFFECT);
                     }
                 }
                 break;
             case EFFECT_AFTER_YOU:
-                if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && HasMoveWithEffect(battlerAtkPartner, EFFECT_TRICK_ROOM))
-                    ADJUST_SCORE(DECENT_EFFECT);
-
-                if (AI_IsSlower(battlerAtkPartner, GetBattlerLeftFoe(battlerAtk), aiData->partnerMove, predictedMove, CONSIDER_PRIORITY)  // Opponent mon 1 goes before partner
-                 && AI_IsSlower(battlerAtkPartner, GetBattlerRightFoe(battlerAtk), aiData->partnerMove, predictedMove, CONSIDER_PRIORITY)) // Opponent mon 2 goes before partner
+                if (AI_IsSlower(battlerAtkPartner, FOE(battlerAtkPartner), aiData->partnerMove, MOVE_NONE, CONSIDER_PRIORITY)  // Opponent mon 1 goes before partner
+                 && AI_IsSlower(battlerAtkPartner, BATTLE_PARTNER(FOE(battlerAtkPartner)), aiData->partnerMove, MOVE_NONE, CONSIDER_PRIORITY)) // Opponent mon 2 goes before partner
                 {
-                    if (partnerEffect == EFFECT_REFLECT_DAMAGE)
+                    if (gMovesInfo[aiData->partnerMove].effect == EFFECT_COUNTER || gMovesInfo[aiData->partnerMove].effect == EFFECT_MIRROR_COAT)
                         break; // These moves need to go last
-                    ADJUST_SCORE(WEAK_EFFECT);
+                    RETURN_SCORE_PLUS(WEAK_EFFECT);
                 }
                 break;
             case EFFECT_HEAL_PULSE:
             case EFFECT_HIT_ENEMY_HEAL_ALLY:
-                if (AI_IsFaster(battlerAtk, GetBattlerLeftFoe(battlerAtk), move, predictedMove, CONSIDER_PRIORITY)
-                 && AI_IsFaster(battlerAtk, GetBattlerRightFoe(battlerAtk), move, predictedMove, CONSIDER_PRIORITY)
+                if (AI_IsFaster(battlerAtk, FOE(battlerAtk), move, MOVE_NONE, CONSIDER_PRIORITY)
+                 && AI_IsFaster(battlerAtk, BATTLE_PARTNER(FOE(battlerAtk)), move, MOVE_NONE, CONSIDER_PRIORITY)
                  && gBattleMons[battlerAtkPartner].hp < gBattleMons[battlerAtkPartner].maxHP / 2)
                     RETURN_SCORE_PLUS(WEAK_EFFECT);
                 break;
-            case EFFECT_SPEED_SWAP:
-                break;
-            case EFFECT_GUARD_SPLIT:
-            {
-                u32 atkDefense = gBattleMons[battlerAtk].defense;
-                u32 defDefense = gBattleMons[battlerDef].defense;
-                u32 atkSpDefense = gBattleMons[battlerAtk].spDefense;
-                u32 defSpDefense = gBattleMons[battlerDef].spDefense;
-
-                // It's actually * 100 and / 2
-                u32 newDefense = (atkDefense + defDefense) * 50;
-                u32 newSpDefense = (atkSpDefense + defSpDefense) * 50;
-
-                // We want to massively raise our defense.
-                if (newDefense > atkDefense * GUARD_SPLIT_ALLY_PERCENTAGE)
-                    ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-                if (newSpDefense > atkSpDefense * GUARD_SPLIT_ALLY_PERCENTAGE)
-                    ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-                if (newDefense > defDefense * GUARD_SPLIT_ALLY_PERCENTAGE)
-                    ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-                if (newSpDefense > defSpDefense * GUARD_SPLIT_ALLY_PERCENTAGE)
-                    ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-
-                ADJUST_SCORE(WORST_EFFECT);
-                break;
-            }
-            case EFFECT_POWER_SPLIT:
-            {
-                u32 atkAttack = gBattleMons[battlerAtk].attack;
-                u32 defAttack = gBattleMons[battlerDef].attack;
-                u32 atkSpAttack = gBattleMons[battlerAtk].spAttack;
-                u32 defSpAttack = gBattleMons[battlerDef].spAttack;
-
-                // * 100 and / 2
-                u32 newAttack = (atkAttack + defAttack) * 50;
-                u32 newSpAtk = (atkSpAttack + defSpAttack) * 50;
-
-                if (HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL) && newAttack > atkAttack * POWER_SPLIT_ALLY_PERCENTAGE)
-                    ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-                if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL) && newAttack > defAttack * POWER_SPLIT_ALLY_PERCENTAGE)
-                    ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-                if (HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_SPECIAL) && newSpAtk > atkSpAttack * POWER_SPLIT_ALLY_PERCENTAGE)
-                    ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-                if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL) && newSpAtk > defSpAttack * POWER_SPLIT_ALLY_PERCENTAGE)
-                    ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-
-                ADJUST_SCORE(WORST_EFFECT);
-                break;
-            default:
-                break;
-            }
             } // attacker move effects
         } // check partner protecting
 
-        if ((isMoveAffectedByPartnerAbility && (score <= AI_SCORE_DEFAULT)) || !isMoveAffectedByPartnerAbility)
-        {
-            RETURN_SCORE_MINUS(10);
-        }
-
-
+        ADJUST_SCORE(-30); // otherwise, don't target partner
     }
     else // checking opponent
     {
         // these checks mostly handled in AI_CheckBadMove and AI_CheckViability
-/*
-        IF WE FULLY RETIRE THIS CODEBLOCK LATER, ALSO REMOVE THE IsAbilityOfRating FUNCTION
-
         switch (effect)
         {
         case EFFECT_SKILL_SWAP:
@@ -3882,17 +3056,15 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             else if (IsAbilityOfRating(aiData->abilities[battlerAtk], 0) || IsAbilityOfRating(aiData->abilities[battlerDef], 10))
                 ADJUST_SCORE(DECENT_EFFECT); // we want to transfer our bad ability or take their awesome ability
             break;
-        default:
-            break;
         }
-*/
+
         // lightning rod, flash fire against enemy handled in AI_CheckBadMove
     }
 
     return score;
 }
 
-static bool32 IsPinchBerryItemEffect(enum HoldEffect holdEffect)
+static bool32 IsPinchBerryItemEffect(u32 holdEffect)
 {
     switch (holdEffect)
     {
@@ -3906,62 +3078,15 @@ static bool32 IsPinchBerryItemEffect(enum HoldEffect holdEffect)
     case HOLD_EFFECT_CUSTAP_BERRY:
     case HOLD_EFFECT_MICLE_BERRY:
         return TRUE;
-    default:
-        return FALSE;
     }
-}
 
-static bool32 DoesAbilityBenefitFromSunOrRain(enum BattlerId battler, enum Ability ability, u32 weather)
-{
-    switch (ability)
-    {
-    case ABILITY_DRY_SKIN:
-    case ABILITY_HYDRATION:
-    case ABILITY_RAIN_DISH:
-    case ABILITY_SWIFT_SWIM:
-        return (weather & B_WEATHER_RAIN);
-    case ABILITY_HARVEST:
-        if (GetItemPocket(gAiLogicData->items[battler]) != POCKET_BERRIES
-            && GetItemPocket(GetBattlerPartyState(battler)->usedHeldItem) != POCKET_BERRIES)
-        {
-            return FALSE;
-        }
-    case ABILITY_CHLOROPHYLL:
-    case ABILITY_FLOWER_GIFT:
-    case ABILITY_LEAF_GUARD:
-    case ABILITY_SOLAR_POWER:
-    case ABILITY_ORICHALCUM_PULSE:
-        return (weather & B_WEATHER_SUN);
-    default:
-        break;
-    }
     return FALSE;
 }
 
-static u32 GetWindAbilityScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct AiLogicData *aiData)
+static enum MoveComparisonResult CompareMoveAccuracies(u32 battlerAtk, u32 battlerDef, u32 moveSlot1, u32 moveSlot2)
 {
-    u32 score = 0;
-
-    if (aiData->abilities[battlerAtk] == ABILITY_WIND_RIDER)
-    {
-        score = IncreaseStatUpScore(battlerAtk, battlerDef, STAT_ATK, 1);
-    }
-    else if (aiData->abilities[battlerAtk] == ABILITY_WIND_POWER)
-    {
-        if (gBattleMons[battlerAtk].volatiles.chargeTimer == 0
-         && HasDamagingMoveOfType(battlerAtk, TYPE_ELECTRIC))
-        {
-            score = DECENT_EFFECT;
-        }
-    }
-
-    return score;
-}
-
-static enum MoveComparisonResult CompareMoveAccuracies(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 moveSlot1, u32 moveSlot2)
-{
-    u32 acc1 = gAiLogicData->moveAccuracy[battlerAtk][battlerDef][moveSlot1];
-    u32 acc2 = gAiLogicData->moveAccuracy[battlerAtk][battlerDef][moveSlot2];
+    u32 acc1 = AI_DATA->moveAccuracy[battlerAtk][battlerDef][moveSlot1];
+    u32 acc2 = AI_DATA->moveAccuracy[battlerAtk][battlerDef][moveSlot2];
 
     if (acc1 > acc2)
         return MOVE_WON_COMPARISON;
@@ -3970,278 +3095,279 @@ static enum MoveComparisonResult CompareMoveAccuracies(enum BattlerId battlerAtk
     return MOVE_NEUTRAL_COMPARISON;
 }
 
-static enum MoveComparisonResult CompareMoveSpeeds(enum BattlerId battlerAtk, enum BattlerId battlerDef, bool32 move1Faster, bool32 move2Faster)
+static enum MoveComparisonResult CompareMoveSpeeds(u32 battlerAtk, u32 battlerDef, u16 move1, u16 move2)
 {
-    if (move1Faster && !move2Faster)
+    u32 predictedMove = AI_DATA->lastUsedMove[battlerDef];
+    u32 speed1 = AI_WhoStrikesFirst(battlerAtk, battlerDef, move1, predictedMove, CONSIDER_PRIORITY);
+    u32 speed2 = AI_WhoStrikesFirst(battlerAtk, battlerDef, move2, predictedMove, CONSIDER_PRIORITY);
+
+    if (speed1 == AI_IS_FASTER && speed2 == AI_IS_SLOWER)
         return MOVE_WON_COMPARISON;
-    if (move2Faster && !move1Faster)
+    if (speed2 == AI_IS_FASTER && speed1 == AI_IS_SLOWER)
         return MOVE_LOST_COMPARISON;
     return MOVE_NEUTRAL_COMPARISON;
 }
 
-static enum MoveComparisonResult CompareGuaranteeFaintTarget(enum BattlerId battlerAtk, enum BattlerId battlerDef, u16 moveSlot1, u16 moveSlot2, u16 *moves)
+static enum MoveComparisonResult CompareGuaranteeFaintTarget(u32 battlerAtk, u32 battlerDef, u16 moveSlot1, u16 moveSlot2, u16 *moves)
 {
     s32 dmg1, dmg2;
     bool32 guarantee1, guarantee2;
 
-    if (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT))
-        return 0;
-
     // Explictly care about guaranteed KOs universally
-    dmg1 = gAiLogicData->simulatedDmg[battlerAtk][battlerDef][moveSlot1].minimum;
+    dmg1 = AI_DATA->simulatedDmg[battlerAtk][battlerDef][moveSlot1].minimum;
     guarantee1 = (gBattleMons[battlerDef].hp <= dmg1 && !CanEndureHit(battlerAtk, battlerDef, moves[moveSlot1]));
-    dmg2 = gAiLogicData->simulatedDmg[battlerAtk][battlerDef][moveSlot2].minimum;
+    dmg2 = AI_DATA->simulatedDmg[battlerAtk][battlerDef][moveSlot2].minimum;
     guarantee2 = (gBattleMons[battlerDef].hp <= dmg2 && !CanEndureHit(battlerAtk, battlerDef, moves[moveSlot2]));
 
     if (guarantee1 && !guarantee2)
         return MOVE_WON_COMPARISON;
     if (guarantee2 && !guarantee1)
         return MOVE_LOST_COMPARISON;
+    if (guarantee1 && guarantee2)
+        return MOVE_DOUBLE_OHKO_COMPARISON;
+
     return MOVE_NEUTRAL_COMPARISON;
 }
 
-static enum MoveComparisonResult CompareResistBerryEffects(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 moveSlot1, u32 moveSlot2)
+static enum MoveComparisonResult CompareResistBerryEffects(u32 battlerAtk, u32 battlerDef, u32 move1, u32 moveSlot1, u32 move2, u32 moveSlot2)
 {
     // Check for resist berries in OHKOs
-    if (gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_RESIST_BERRY)
+    if (AI_DATA->holdEffects[battlerDef] == HOLD_EFFECT_RESIST_BERRY)
     {
-        if (gAiLogicData->resistBerryAffected[battlerAtk][battlerDef][moveSlot2] && !gAiLogicData->resistBerryAffected[battlerAtk][battlerDef][moveSlot1])
+        if(AI_DATA->resistBerryAffected[battlerAtk][battlerDef][moveSlot2] && !AI_DATA->resistBerryAffected[battlerAtk][battlerDef][moveSlot1])
             return MOVE_WON_COMPARISON;
-
-        if (gAiLogicData->resistBerryAffected[battlerAtk][battlerDef][moveSlot1] && !gAiLogicData->resistBerryAffected[battlerAtk][battlerDef][moveSlot2])
-            return MOVE_LOST_COMPARISON;
+        
+        if(AI_DATA->resistBerryAffected[battlerAtk][battlerDef][moveSlot1] && !AI_DATA->resistBerryAffected[battlerAtk][battlerDef][moveSlot2])
+            return MOVE_LOST_COMPARISON;        
     }
 
     return MOVE_NEUTRAL_COMPARISON;
 }
 
-bool32 DoesBattlerKOItselfWithRecoil(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+static enum MoveComparisonResult CompareMoveDamageRolls(u32 battlerAtk, u32 battlerDef, u32 moveSlot1, u32 moveSlot2)
 {
-    u32 recoilDmg = 0;
-    u32 monHP = GetNonDynamaxMaxHP(battlerAtk);
-    enum BattleMoveEffects effect = GetMoveEffect(move);
+    u32 minRoll1 = AI_DATA->simulatedDmg[battlerAtk][battlerDef][moveSlot1].minimum;
+    u32 highRoll1 = AI_DATA->simulatedDmg[battlerAtk][battlerDef][moveSlot1].maximum;
+    u32 minRoll2 = AI_DATA->simulatedDmg[battlerAtk][battlerDef][moveSlot2].minimum;
+    u32 highRoll2 = AI_DATA->simulatedDmg[battlerAtk][battlerDef][moveSlot2].maximum;
 
-    // Is recoil applicable
-    if (!IsRecoilDamageEffect(effect) || !AI_IsDamagedByRecoil(battlerAtk))
-        return FALSE;
-
-    // Get recoil damage
-    if (effect == EFFECT_CHLOROBLAST || effect == EFFECT_MAX_HP_50_RECOIL)
-        recoilDmg = (monHP + 1) / 2; // Half of max HP rounded up
-    if (GetMoveEffect(move) == EFFECT_RECOIL)
-        recoilDmg = monHP * GetMoveRecoil(move) / 100; // Recoil damage
-
-    // Does recoil KO attacker
-    s32 opposingMons = 0;
-    if ((GetConfig(B_MULTI_BATTLE_WHITEOUT) == GEN_3) && BattlerIsPlayer(battlerDef))
-        opposingMons = CountUsablePartyMons(battlerDef);
-    else
-        opposingMons = CountUsableSideMons(battlerDef);
-
-    if (recoilDmg >= gBattleMons[battlerAtk].hp && opposingMons != 0)
-        return TRUE;
-
-    return FALSE;
-}
-
-static enum MoveComparisonResult CompareMoveSelfSacrifice(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move1, enum Move move2)
-{
-    bool32 selfSacrifice1 = IsSelfSacrificeEffect(move1) || DoesBattlerKOItselfWithRecoil(battlerAtk, battlerDef, move1);
-    bool32 selfSacrifice2 = IsSelfSacrificeEffect(move2) || DoesBattlerKOItselfWithRecoil(battlerAtk, battlerDef, move2);
-
-    if (selfSacrifice1 && !selfSacrifice2)
-        return MOVE_LOST_COMPARISON;
-    if (selfSacrifice2 && !selfSacrifice1)
+    // if min roll of move 1 is higher than high roll of move 2 then move 1 is better
+    
+    if (minRoll1 > highRoll2)
         return MOVE_WON_COMPARISON;
+    
+    // else if min roll of move 2 is higher than high roll of move 1 then move 2 is better
+    else if (minRoll2 > highRoll1)
+        return MOVE_LOST_COMPARISON;
+    
     return MOVE_NEUTRAL_COMPARISON;
 }
 
-static enum MoveComparisonResult CompareMoveTwoTurnEffect(enum BattlerId battlerAtk, enum Move move1, enum Move move2)
+static inline bool32 ShouldUseSpreadDamageMove(u32 battlerAtk, u32 move, u32 moveIndex, u32 hitsToFaintOpposingBattler)
 {
-    bool32 twoTurn1 = IsTwoTurnNotSemiInvulnerableMove(battlerAtk, move1);
-    bool32 twoTurn2 = IsTwoTurnNotSemiInvulnerableMove(battlerAtk, move2);
-
-    if (twoTurn1 && !twoTurn2)
-        return MOVE_LOST_COMPARISON;
-    if (twoTurn2 && !twoTurn1)
-        return MOVE_WON_COMPARISON;
-    return MOVE_NEUTRAL_COMPARISON;
-}
-
-static inline bool32 ShouldUseSpreadDamageMove(enum BattlerId battlerAtk, enum Move move, u32 moveIndex, u32 hitsToFaintOpposingBattler)
-{
-    enum BattlerId partnerBattler = GetPartnerBattler(battlerAtk);
-    u32 noOfHitsToFaintPartner = GetNoOfHitsToKOBattler(battlerAtk, partnerBattler, moveIndex, AI_ATTACKING_PARTNER, CONSIDER_ENDURE);
-    u32 friendlyFireThreshold = GetFriendlyFireKOThreshold(battlerAtk);
-    return (HasPartnerIgnoreFlags(battlerAtk)
+    u32 partnerBattler = BATTLE_PARTNER(battlerAtk);
+    u32 noOfHitsToFaintPartner = GetNoOfHitsToKOBattler(battlerAtk, partnerBattler, moveIndex, AI_ATTACKING_PARTNER);
+    return (IsDoubleBattle()
          && noOfHitsToFaintPartner != 0 // Immunity check
-         && AI_GetBattlerMoveTargetType(battlerAtk, move) == TARGET_FOES_AND_ALLY
-         && !(noOfHitsToFaintPartner < friendlyFireThreshold && hitsToFaintOpposingBattler == 1)
-         && noOfHitsToFaintPartner < (friendlyFireThreshold * 2));
+         && IsBattlerAlive(partnerBattler)
+         && gMovesInfo[move].target == MOVE_TARGET_FOES_AND_ALLY
+         && !(noOfHitsToFaintPartner < 4 && hitsToFaintOpposingBattler == 1)
+         && noOfHitsToFaintPartner < 7);
 }
 
-static bool32 ShouldCompareMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 moveIndex, enum Move move)
+static bool32 ShouldCompareMove(u32 battlerAtk, u32 battlerDef, u32 moveIndex, u16 move)
 {
-    if (IsTargetingPartner(battlerAtk, battlerDef))
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
         return FALSE;
-    if (GetMovePower(move) == 0)
+    if (gMovesInfo[move].power == 0)
         return FALSE;
-    if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, moveIndex, AI_ATTACKING, DONT_CONSIDER_ENDURE) == 0)
+    if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, moveIndex, AI_ATTACKING_ON_FIELD) == 0)
         return FALSE;
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & (AI_FLAG_RISKY | AI_FLAG_PREFER_HIGHEST_DAMAGE_MOVE) && IsBestDmgMove(battlerAtk, battlerDef, AI_ATTACKING, move))
-        return FALSE;
+    
     return TRUE;
 }
 
-static void AI_CompareDamagingMoves(enum BattlerId battlerAtk, enum BattlerId battlerDef)
+static void AI_CompareDamagingMoves(u32 battlerAtk, u32 battlerDef)
 {
+    u32 i, currId;
     u32 tempMoveScores[MAX_MON_MOVES];
     u32 moveComparisonScores[MAX_MON_MOVES];
     u32 bestScore = AI_SCORE_DEFAULT;
+    u32 shouldCompareDamageRolls = SHOULD_COMPARE_DAMAGE_ROLLS;
+
     bool32 multipleBestMoves = FALSE;
     s32 noOfHits[MAX_MON_MOVES];
     s32 leastHits = 1000;
-    enum Move *moves = GetMovesArray(battlerAtk);
-    enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
-    bool32 moveIsFaster[MAX_MON_MOVES];
+    u16 *moves = GetMovesArray(battlerAtk);
+    bool8 isTwoTurnNotSemiInvulnerableMove[MAX_MON_MOVES];
 
-    for (u32 currId = 0; currId < MAX_MON_MOVES; currId++)
+    for (currId = 0; currId < MAX_MON_MOVES; currId++)
     {
         moveComparisonScores[currId] = 0;
         if (!ShouldCompareMove(battlerAtk, battlerDef, currId, moves[currId]))
             continue;
-        for (u32 compareId = 0; compareId < MAX_MON_MOVES; compareId++)
+        for (i = 0; i < MAX_MON_MOVES; i++)
         {
-            if (moves[compareId] != MOVE_NONE && GetMovePower(moves[compareId]) != 0)
+            if (moves[i] != MOVE_NONE && gMovesInfo[moves[i]].power)
             {
-                noOfHits[compareId] = GetNoOfHitsToKOBattler(battlerAtk, battlerDef, compareId, AI_ATTACKING, CONSIDER_ENDURE);
-                moveIsFaster[compareId] = AI_IsFaster(battlerAtk, battlerDef, moves[compareId], predictedMove, CONSIDER_PRIORITY);
-                tempMoveScores[compareId] = AI_SCORE_DEFAULT;
-                if (ShouldUseSpreadDamageMove(battlerAtk,moves[compareId], compareId, noOfHits[compareId]))
+                noOfHits[i] = GetNoOfHitsToKOBattler(battlerAtk, battlerDef, i, AI_ATTACKING_ON_FIELD);
+                if (ShouldUseSpreadDamageMove(battlerAtk,moves[i], i, noOfHits[i]))
                 {
-                    noOfHits[compareId] = -1;
+                    noOfHits[i] = -1;
+                    tempMoveScores[i] = 0;
+                    isTwoTurnNotSemiInvulnerableMove[i] = FALSE;
                 }
-                else if (noOfHits[compareId] < leastHits && noOfHits[compareId] != 0)
+                else if (noOfHits[i] < leastHits && noOfHits[i] != 0)
                 {
-                    leastHits = noOfHits[compareId];
+                    leastHits = noOfHits[i];
                 }
-                // Decided against using self sacrifice effect this turn
-                if (IsSelfSacrificeEffect(moves[compareId]) && !ShouldConsiderSelfSacrificeDamageEffect(battlerAtk, battlerDef, moves[compareId], moveIsFaster[compareId]))
-                {
-                    noOfHits[compareId] = gBattleMons[battlerDef].maxHP;
-                    tempMoveScores[compareId] = 0;
-                }
+                tempMoveScores[i] = AI_SCORE_DEFAULT;
+                isTwoTurnNotSemiInvulnerableMove[i] = IsTwoTurnNotSemiInvulnerableMove(battlerAtk, moves[i]);
             }
             else
             {
-                noOfHits[compareId] = -1;
-                tempMoveScores[compareId] = 0;
+                noOfHits[i] = -1;
+                tempMoveScores[i] = 0;
+                isTwoTurnNotSemiInvulnerableMove[i] = FALSE;
             }
+            /*
+            Test_MgbaPrintf("%S: required hits: %d Dmg: %d", gMoveNames[moves[i]], noOfHits[i], AI_DATA->simulatedDmg[battlerAtk][battlerDef][i]);
+            */
         }
 
+        // Higher priority at the bottom; note that these are used in the formula MAX_MON_MOVES ^ AiCompareMovesPriority, which must fit within a u32.
+        // In expansion where MAX_MON_MOVES is 4, this means that AiCompareMovesPriority can range from 0 - 15 inclusive.
+        // enum AiCompareMovesPriority
+        // {
+        //     PRIORITY_EFFECT,
+        //     PRIORITY_ACCURACY,
+        //     PRIORITY_SIGNIFICANTLY_MORE_DAMAGE,
+        //     PRIORITY_GUARANTEE,
+        //     PRIORITY_NOT_CHARGING,
+        //     PRIORITY_SPEED,
+        //     PRIORITY_RESIST_BERRY,
+        // };
         // Priority list:
-        // 1. Lower number of hits to KO
-            // 2. Move not affected by resist berry (if two moves OHKO)
-        // 3. Not charging
-            // 4. Priority if outsped and a OHKO (if two moves OHKO)
-        // 5. Not self sacrificing
-            // 6. Guaranteed KO (if two moves OHKO)
+        // 1. Less no of hits to ko
+            // only if 2 moves that OHKO
+            // 2. Move not affected by a resist berry
+            // 3. Priority if outsped and a OHKO
+        // 4. Not charging
+            // only if 2 moves that OHKO
+            // 5. Guaranteed KO
+        // 6. Significantly more damage than another move (minimum roll of one move higher than highest roll of another)
         // 7. More accuracy
         // 8. Better effect
 
         // Current move requires the least hits to KO. Compare with other moves.
         if (leastHits == noOfHits[currId])
         {
-            for (u32 compareId = 0; compareId < MAX_MON_MOVES; compareId++)
+            for (i = 0; i < MAX_MON_MOVES; i++)
             {
-                if (compareId == currId)
+                if (i == currId)
                     continue;
-                if (noOfHits[currId] == noOfHits[compareId])
+                if (noOfHits[currId] == noOfHits[i])
                 {
                     multipleBestMoves = TRUE;
-                    // Comparing KOs
+                    // We need to make sure it's the current move which is objectively better.
+                    if (isTwoTurnNotSemiInvulnerableMove[i] && !isTwoTurnNotSemiInvulnerableMove[currId])
+                        tempMoveScores[currId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_NOT_CHARGING);
+                    else if (!isTwoTurnNotSemiInvulnerableMove[i] && isTwoTurnNotSemiInvulnerableMove[currId])
+                        tempMoveScores[i] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_NOT_CHARGING);
+
+                    // THE FOLLOWING COMPARISONS ONLY APPLY TO MOVES THAT KO!
                     if (noOfHits[currId] == 1)
                     {
-                        // If one move is berry-resisted, use the other one
-                        switch (CompareResistBerryEffects(battlerAtk, battlerDef, currId, compareId))
+                        // If both moves KO, check to see if one of them is resist-berry affected
+                        switch (CompareResistBerryEffects(battlerAtk, battlerDef, moves[currId], currId, moves[i], i))
                         {
                         case MOVE_WON_COMPARISON:
                             tempMoveScores[currId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_RESIST_BERRY);
                             break;
                         case MOVE_LOST_COMPARISON:
-                            tempMoveScores[compareId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_RESIST_BERRY);
+                            tempMoveScores[i] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_RESIST_BERRY);
                             break;
-                        case MOVE_NEUTRAL_COMPARISON:
+                        default:
                             break;
                         }
-                        // Use priority to get fast KO if outsped
-                        switch (CompareMoveSpeeds(battlerAtk, battlerDef, moveIsFaster[currId], moveIsFaster[compareId]))
+
+                        // If both moves KO, use priority to get fast KO if outsped
+                        switch (CompareMoveSpeeds(battlerAtk, battlerDef, moves[currId], moves[i]))
                         {
                         case MOVE_WON_COMPARISON:
                             tempMoveScores[currId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_SPEED);
                             break;
                         case MOVE_LOST_COMPARISON:
-                            tempMoveScores[compareId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_SPEED);
+                            tempMoveScores[i] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_SPEED);
                             break;
-                        case MOVE_NEUTRAL_COMPARISON:
+                        default:
                             break;
                         }
-                        // Min roll KOs
-                        switch (CompareGuaranteeFaintTarget(battlerAtk, battlerDef, currId, compareId, moves))
+
+                        // // If both moves KO, check to see if any min rolls KO
+                        switch (CompareGuaranteeFaintTarget(battlerAtk, battlerDef, currId, i, moves))
                         {
                         case MOVE_WON_COMPARISON:
+                            shouldCompareDamageRolls = SHOULDNT_COMPARE_DAMAGE_ROLLS;
                             tempMoveScores[currId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_GUARANTEE);
                             break;
                         case MOVE_LOST_COMPARISON:
-                            tempMoveScores[compareId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_GUARANTEE);
+                            shouldCompareDamageRolls = SHOULDNT_COMPARE_DAMAGE_ROLLS;
+                            tempMoveScores[i] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_GUARANTEE);
                             break;
                         case MOVE_NEUTRAL_COMPARISON:
+                            shouldCompareDamageRolls = SHOULD_COMPARE_DAMAGE_ROLLS;
+                            break;
+                        case MOVE_DOUBLE_OHKO_COMPARISON:
+                            shouldCompareDamageRolls = SHOULDNT_COMPARE_DAMAGE_ROLLS;
                             break;
                         }
                     }
-                    switch (CompareMoveTwoTurnEffect(battlerAtk, moves[currId], moves[compareId]))
+                    // END OF COMPARISONS THAT ONLY APPLY TO MOVES THAT ARE KOs!
+                    
+                    // The rest will compare to any moves with the same number of hits to KO!
+
+                    // If we have determined that neither move has a guaranteed OHKO
+                    // Then compare the damage rolls to see if one of the moves does significantly more damage 
+                    if (shouldCompareDamageRolls == SHOULD_COMPARE_DAMAGE_ROLLS)
                     {
-                    case MOVE_WON_COMPARISON:
-                        tempMoveScores[currId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_NOT_CHARGING);
-                        break;
-                    case MOVE_LOST_COMPARISON:
-                        tempMoveScores[compareId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_NOT_CHARGING);
-                        break;
-                    case MOVE_NEUTRAL_COMPARISON:
-                        break;
+                        switch (CompareMoveDamageRolls(battlerAtk, battlerDef, currId, i))
+                        {
+                        case MOVE_WON_COMPARISON:
+                            tempMoveScores[currId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_SIGNIFICANTLY_MORE_DAMAGE);
+                            break;
+                        case MOVE_LOST_COMPARISON:
+                            tempMoveScores[i] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_SIGNIFICANTLY_MORE_DAMAGE);
+                            break;
+                        default:
+                            break;
+                        }
                     }
-                    switch (CompareMoveAccuracies(battlerAtk, battlerDef, currId, compareId))
+
+                    // See if one move is more accurate than another
+                    switch (CompareMoveAccuracies(battlerAtk, battlerDef, currId, i))
                     {
                     case MOVE_WON_COMPARISON:
                         tempMoveScores[currId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_ACCURACY);
                         break;
                     case MOVE_LOST_COMPARISON:
-                        tempMoveScores[compareId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_ACCURACY);
+                        tempMoveScores[i] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_ACCURACY);
                         break;
-                    case MOVE_NEUTRAL_COMPARISON:
-                        break;
-                    }
-                    switch (CompareMoveSelfSacrifice(battlerAtk, battlerDef, moves[currId], moves[compareId]))
-                    {
-                    case MOVE_WON_COMPARISON:
-                        tempMoveScores[currId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_AVOID_SELF_SACRIFICE);
-                        break;
-                    case MOVE_LOST_COMPARISON:
-                        tempMoveScores[compareId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_AVOID_SELF_SACRIFICE);
-                        break;
-                    case MOVE_NEUTRAL_COMPARISON:
+                    default:
                         break;
                     }
-                    switch (CompareMoveEffects(moves[currId], moves[compareId], battlerAtk, battlerDef, noOfHits[currId]))
+
+                    // Check secondary effects
+                    switch (AI_WhichMoveBetter(moves[currId], moves[i], battlerAtk, battlerDef, noOfHits[currId]))
                     {
                     case MOVE_WON_COMPARISON:
                         tempMoveScores[currId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_EFFECT);
                         break;
                     case MOVE_LOST_COMPARISON:
-                        tempMoveScores[compareId] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_EFFECT);
+                        tempMoveScores[i] += MathUtil_Exponent(MAX_MON_MOVES, PRIORITY_EFFECT);
                         break;
-                    case MOVE_NEUTRAL_COMPARISON:
-                        break;
+                    default:
+                            break;
                     }
                 }
             }
@@ -4252,145 +3378,100 @@ static void AI_CompareDamagingMoves(enum BattlerId battlerAtk, enum BattlerId ba
                 moveComparisonScores[currId] = tempMoveScores[currId];
         }
     }
-
+    
     // Find highest comparison score
-    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+    for (int i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (moveComparisonScores[moveIndex] > bestScore)
-            bestScore = moveComparisonScores[moveIndex];
+        if (moveComparisonScores[i] > bestScore)
+            bestScore = moveComparisonScores[i];
     }
     // Increase score for corresponding move(s), accomodating ties
-    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+    for (int i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (moveComparisonScores[moveIndex] == bestScore)
-            gAiThinkingStruct->score[moveIndex] += BEST_DAMAGE_MOVE;
+        if (moveComparisonScores[i] == bestScore)
+            AI_THINKING_STRUCT->score[i] += BEST_DAMAGE_MOVE;
     }
 }
 
-static s32 AI_CalcHoldEffectMoveScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, struct AiLogicData *aiData)
+static u32 GetStatBeingLoweredFromMoveEffect(u32 statChange)
 {
-    enum HoldEffect holdEffect = aiData->holdEffects[battlerAtk];
-
-    s32 score = 0;
-
-    switch (holdEffect)
+    switch(statChange)
     {
-    case HOLD_EFFECT_BLUNDER_POLICY:
-    {
-        u32 moveAcc = aiData->moveAccuracy[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex];
-
-        if (moveAcc <= LOW_ACCURACY_THRESHOLD)
-        {
-            ADJUST_SCORE(GOOD_EFFECT);
-        }
-        else
-        {
-            ADJUST_SCORE(AWFUL_EFFECT);
-        }
+        case MOVE_EFFECT_ATK_MINUS_1:
+        case MOVE_EFFECT_ATK_MINUS_2:
+            return STAT_ATK;
+        case MOVE_EFFECT_DEF_MINUS_1:
+        case MOVE_EFFECT_DEF_MINUS_2:
+            return STAT_DEF;
+        case MOVE_EFFECT_SPD_MINUS_1:
+        case MOVE_EFFECT_SPD_MINUS_2:
+            return STAT_SPEED;
+        case MOVE_EFFECT_SP_ATK_MINUS_1:
+        case MOVE_EFFECT_SP_ATK_MINUS_2:
+            return STAT_SPATK;
+        case MOVE_EFFECT_SP_DEF_MINUS_1:
+        case MOVE_EFFECT_SP_DEF_MINUS_2:
+            return STAT_SPDEF;
+        case MOVE_EFFECT_ACC_MINUS_1:
+        case MOVE_EFFECT_ACC_MINUS_2:
+            return STAT_ACC;
+        case MOVE_EFFECT_EVS_MINUS_1:
+        case MOVE_EFFECT_EVS_MINUS_2:
+            return STAT_EVASION;
     }
-    break;
-    default:
-        break;
-    }
-
-    return score;
+    return 0; // STAT_HP, should never be getting changed
 }
 
-static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, struct AiLogicData *aiData)
+static u32 AI_CalcMoveEffectScore(u32 battlerAtk, u32 battlerDef, u32 move)
 {
     // move data
-    enum BattleMoveEffects moveEffect = GetMoveEffect(move);
-    u32 movesetIndex = gAiThinkingStruct->movesetIndex;
+    u32 moveEffect = gMovesInfo[move].effect;
+    struct AiLogicData *aiData = AI_DATA;
+    u32 movesetIndex = AI_THINKING_STRUCT->movesetIndex;
     uq4_12_t effectiveness = aiData->effectiveness[battlerAtk][battlerDef][movesetIndex];
 
     s32 score = 0;
-    enum Move incomingMove = GetIncomingMove(battlerAtk, battlerDef, aiData);
-    enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, aiData);
-    enum Type predictedType = GetMoveType(incomingMove);
-    u32 predictedMoveSlot = GetMoveSlot(GetMovesArray(battlerDef), incomingMove);
-    bool32 isBattle1v1 = IsBattle1v1();
-    bool32 hasTwoOpponents = HasTwoOpponents(battlerAtk);
-    bool32 hasPartner = HasPartner(battlerAtk);
-    enum BattlerId battlerAtkPartner = GetPartnerBattler(battlerAtk);
-    enum BattlerId battlerDefPartner = GetPartnerBattler(battlerDef);
-    enum MoveTarget moveTarget = AI_GetBattlerMoveTargetType(battlerAtk, move);
-    bool32 moveTargetsBothOpponents = hasTwoOpponents && (IsSpreadMove(moveTarget) || moveTarget == TARGET_ALL_BATTLERS || moveTarget == TARGET_FIELD);
+    u32 predictedMove = aiData->lastUsedMove[battlerDef];
+    u32 predictedMoveSlot = GetMoveSlot(GetMovesArray(battlerDef), predictedMove);
+    bool32 isDoubleBattle = IsValidDoubleBattle(battlerAtk);
+    u32 i;
 
     // The AI should understand that while Dynamaxed, status moves function like Protect.
-    if (GetActiveGimmick(battlerAtk) == GIMMICK_DYNAMAX && GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
-    {
-        move = MOVE_MAX_GUARD;
+    if (GetActiveGimmick(battlerAtk) == GIMMICK_DYNAMAX && gMovesInfo[move].category == DAMAGE_CATEGORY_STATUS)
         moveEffect = EFFECT_PROTECT;
-    }
 
     // check status move preference
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREFER_STATUS_MOVES && IsBattleMoveStatus(move) && effectiveness != UQ_4_12(0.0))
+    if (AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_PREFER_STATUS_MOVES && IS_MOVE_STATUS(move) && effectiveness != UQ_4_12(0.0))
         ADJUST_SCORE(10);
 
-    // don't get baited into encore
-    if (gBattleMoveEffects[moveEffect].encourageEncore
-     && HasBattlerSideMoveWithEffect(battlerDef, EFFECT_ENCORE)
-     && (B_MENTAL_HERB < GEN_5 || aiData->holdEffects[battlerAtk] != HOLD_EFFECT_MENTAL_HERB))
-     {
-        enum BattlerId partnerDef = GetPartnerBattler(battlerDef);
-        if (!AI_IsAbilityOnSide(battlerAtk, ABILITY_AROMA_VEIL)
-         || IsMoldBreakerTypeAbility(battlerDef, aiData->abilities[battlerDef], MOVE_NONE)
-         || aiData->abilities[battlerDef] == ABILITY_MYCELIUM_MIGHT
-         || IsMoldBreakerTypeAbility(partnerDef, aiData->abilities[partnerDef], MOVE_NONE)
-         || aiData->abilities[partnerDef] == ABILITY_MYCELIUM_MIGHT)
-            return score;
-     }
-
     // check thawing moves
-    if (gBattleMons[battlerAtk].status1 & STATUS1_ICY_ANY && MoveThawsUser(move))
+    if ((gBattleMons[battlerAtk].status1 & (STATUS1_FREEZE | STATUS1_FROSTBITE)) && gMovesInfo[move].thawsUser)
         ADJUST_SCORE(10);
 
     // check burn / frostbite
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_SMART_SWITCHING && aiData->abilities[battlerAtk] == ABILITY_NATURAL_CURE)
+    if (AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_SMART_SWITCHING && AI_DATA->abilities[battlerAtk] == ABILITY_NATURAL_CURE)
     {
         if ((gBattleMons[battlerAtk].status1 & STATUS1_BURN && HasOnlyMovesWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL, TRUE))
         || (gBattleMons[battlerAtk].status1 & STATUS1_FROSTBITE && HasOnlyMovesWithCategory(battlerAtk, DAMAGE_CATEGORY_SPECIAL, TRUE)))
             ADJUST_SCORE(-20); // Force switch if all your attacking moves are physical and you have Natural Cure.
     }
 
-    // check guaranteed flinch, a la Fake Out
-    if (IsFlinchGuaranteed(battlerAtk, battlerDef, move) && !IsDoubleBattle())
-        ADJUST_SCORE(BEST_EFFECT);
+    // med hp
+    if (AI_DATA->hpPercents[battlerAtk] < 40 && IsStatRaisingEffect(moveEffect))
+        ADJUST_SCORE(-2);
 
-    if (IsExplosionMove(move) && gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE && gBattleMons[battlerDef].statStages[STAT_EVASION] <= DEFAULT_STAT_STAGE)
-        ADJUST_SCORE(DECENT_EFFECT);
-
-    // Non-volatile statuses
-    switch (GetMoveNonVolatileStatus(move))
-    {
-    case MOVE_EFFECT_POISON:
-    case MOVE_EFFECT_TOXIC:
-        IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
-        break;
-    case MOVE_EFFECT_SLEEP:
-        IncreaseSleepScore(battlerAtk, battlerDef, move, &score);
-        break;
-    case MOVE_EFFECT_PARALYSIS:
-        IncreaseParalyzeScore(battlerAtk, battlerDef, move, &score);
-        break;
-    case MOVE_EFFECT_BURN:
-        IncreaseBurnScore(battlerAtk, battlerDef, move, &score);
-        break;
-    default:
-        break;
-    }
     // move effect checks
     switch (moveEffect)
     {
+    case EFFECT_SLEEP:
     case EFFECT_YAWN:
         IncreaseSleepScore(battlerAtk, battlerDef, move, &score);
         break;
-    case EFFECT_AQUA_RING:
-        if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_BIG_ROOT)
+    case EFFECT_ABSORB:
+        if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_BIG_ROOT && effectiveness >= UQ_4_12(1.0))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_STRENGTH_SAP:
-    {
         u32 atkStat = gBattleMons[battlerDef].attack;
         u32 atkStage = gBattleMons[battlerDef].statStages[STAT_ATK];
         atkStat *= gStatStageRatios[atkStage][0];
@@ -4403,164 +3484,195 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 ADJUST_SCORE(WEAK_EFFECT);
         }
         break;
-    }
-    case EFFECT_MEMENTO:
-        if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE && gBattleMons[battlerDef].statStages[STAT_EVASION] <= DEFAULT_STAT_STAGE)
-            ADJUST_SCORE(DECENT_EFFECT);
-        break;
     case EFFECT_FINAL_GAMBIT:
-        if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE)
+        if (aiData->hpPercents[battlerAtk] > 60 && AI_RandLessThan(128))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_MIRROR_MOVE:
-        if (incomingMove && GetMoveEffect(incomingMove) != GetMoveEffect(move))
-            return AI_CheckViability(battlerAtk, battlerDef, incomingMove, score);
+        if (predictedMove != MOVE_NONE)
+            return AI_CheckViability(battlerAtk, battlerDef, predictedMove, score);
         break;
-
-    case EFFECT_STAT_CHANGE_HALF_HP: // CheckBadMove check for failure
-    case EFFECT_BELLY_DRUM:
-        if (HasHPForDamagingSetup(battlerAtk, battlerDef, 50))
-            ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+    case EFFECT_ATTACK_UP:
+    case EFFECT_ATTACK_UP_USER_ALLY:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ATK));
         break;
-    case EFFECT_CLANGOROUS_SOUL:
-        if (HasHPForDamagingSetup(battlerAtk, battlerDef, 33))
-            ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+    case EFFECT_ATTACK_UP_2:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ATK_2));
         break;
-    case EFFECT_STUFF_CHEEKS:
-    case EFFECT_STAT_CHANGE_MAGNETIC:
-    case EFFECT_MINIMIZE:
-    case EFFECT_GROWTH:
-    case EFFECT_AUTOTOMIZE:
-    case EFFECT_STAT_CHANGE:
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+    case EFFECT_DEFENSE_UP:
+    case EFFECT_DEFENSE_UP_3:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_DEF));
         break;
-    case EFFECT_STOCKPILE:
-        if (HasMoveWithEffect(battlerAtk, EFFECT_SWALLOW) || HasMoveWithEffect(battlerAtk, EFFECT_SPIT_UP))
+    case EFFECT_DEFENSE_UP_2:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_DEF_2));
+        break;
+    case EFFECT_SPEED_UP:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPEED));
+        break;
+    case EFFECT_SPEED_UP_2:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPEED_2));
+        break;
+    case EFFECT_SPECIAL_ATTACK_UP:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPATK));
+        break;
+    case EFFECT_SPECIAL_ATTACK_UP_2:
+    case EFFECT_SPECIAL_ATTACK_UP_3:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPATK_2));
+        break;
+    case EFFECT_SPECIAL_DEFENSE_UP:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPDEF));
+        break;
+    case EFFECT_SPECIAL_DEFENSE_UP_2:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPDEF_2));
+        break;
+    case EFFECT_ACCURACY_UP:
+    case EFFECT_ACCURACY_UP_2:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ACC));
+        break;
+    case EFFECT_EVASION_UP:
+    case EFFECT_EVASION_UP_2:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_EVASION));
+        break;
+    case EFFECT_ATTACK_DOWN:
+    case EFFECT_ATTACK_DOWN_2:
+        if (!ShouldLowerAttack(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+            ADJUST_SCORE(-2);
+        if (gBattleMons[battlerDef].statStages[STAT_ATK] < DEFAULT_STAT_STAGE)
+            ADJUST_SCORE(-1);
+        else if (aiData->hpPercents[battlerAtk] <= 90)
+            ADJUST_SCORE(-1);
+        if (gBattleMons[battlerDef].statStages[STAT_ATK] > 3 && !AI_RandLessThan(50))
+            ADJUST_SCORE(-2);
+        else if (aiData->hpPercents[battlerDef] < 70)
+            ADJUST_SCORE(-2);
+        break;
+    case EFFECT_DEFENSE_DOWN:
+    case EFFECT_DEFENSE_DOWN_2:
+        if (!ShouldLowerDefense(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+            ADJUST_SCORE(-2);
+        if ((aiData->hpPercents[battlerAtk] < 70 && !AI_RandLessThan(50)) || (gBattleMons[battlerDef].statStages[STAT_DEF] <= 3 && !AI_RandLessThan(50)))
+            ADJUST_SCORE(-2);
+        if (aiData->hpPercents[battlerDef] <= 70)
+            ADJUST_SCORE(-2);
+        break;
+    case EFFECT_SPEED_DOWN:
+    case EFFECT_SPEED_DOWN_2:
+        if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
+            ADJUST_SCORE(-3);
+        else if (!AI_RandLessThan(70))
             ADJUST_SCORE(DECENT_EFFECT);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
         break;
-    case EFFECT_CHARGE:
-        if (HasDamagingMoveOfType(battlerAtk, TYPE_ELECTRIC))
+    case EFFECT_SPECIAL_ATTACK_DOWN:
+    case EFFECT_SPECIAL_ATTACK_DOWN_2:
+        if (!ShouldLowerSpAtk(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+            ADJUST_SCORE(-2);
+        if (gBattleMons[battlerDef].statStages[STAT_SPATK] < DEFAULT_STAT_STAGE)
+            ADJUST_SCORE(-1);
+        else if (aiData->hpPercents[battlerAtk] <= 90)
+            ADJUST_SCORE(-1);
+        if (gBattleMons[battlerDef].statStages[STAT_SPATK] > 3 && !AI_RandLessThan(50))
+            ADJUST_SCORE(-2);
+        else if (aiData->hpPercents[battlerDef] < 70)
+            ADJUST_SCORE(-2);
+        break;
+    case EFFECT_SPECIAL_DEFENSE_DOWN:
+    case EFFECT_SPECIAL_DEFENSE_DOWN_2:
+        if (!ShouldLowerSpDef(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+            ADJUST_SCORE(-2);
+        if ((aiData->hpPercents[battlerAtk] < 70 && !AI_RandLessThan(50))
+          || (gBattleMons[battlerDef].statStages[STAT_SPDEF] <= 3 && !AI_RandLessThan(50)))
+            ADJUST_SCORE(-2);
+        if (aiData->hpPercents[battlerDef] <= 70)
+            ADJUST_SCORE(-2);
+        break;
+    case EFFECT_ACCURACY_DOWN:
+    case EFFECT_ACCURACY_DOWN_2:
+        if (ShouldLowerAccuracy(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+            ADJUST_SCORE(-2);
+        if ((aiData->hpPercents[battlerAtk] < 70 || aiData->hpPercents[battlerDef] < 70) && AI_RandLessThan(100))
+            ADJUST_SCORE(-1);
+        if (gBattleMons[battlerDef].statStages[STAT_ACC] <= 4 && !AI_RandLessThan(80))
+            ADJUST_SCORE(-2);
+        if (gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY && !AI_RandLessThan(70))
             ADJUST_SCORE(DECENT_EFFECT);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_ROTOTILLER:
-    case EFFECT_FLOWER_SHIELD:
-    {
-        s32 totalScore = 0;
-        for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
-        {
-            if (moveEffect == EFFECT_ROTOTILLER && !AI_IsBattlerGrounded(battler))
-                continue;
-
-            if (!IS_BATTLER_OF_TYPE(battler, TYPE_GRASS))
-                continue;
-
-            if (battler == battlerAtk || battler == GetPartnerBattler(battlerAtk))
-                totalScore = GetStatChangeScore(battlerAtk, battler, move);
-            else
-                totalScore = -1 * GetStatChangeScore(battlerAtk, battler, move); // Decrease score for opposing mons
-        }
-        ADJUST_SCORE(totalScore);
-        break;
-    }
-    case EFFECT_EXTREME_EVOBOOST:
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_DEFENSE_CURL:
-        if (HasMoveWithEffect(battlerAtk, EFFECT_ROLLOUT) && !gBattleMons[battlerAtk].volatiles.defenseCurl)
+        if (gStatuses3[battlerDef] & STATUS3_LEECHSEED && !AI_RandLessThan(70))
             ADJUST_SCORE(DECENT_EFFECT);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_NO_RETREAT:
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_TIDY_UP:
-        IncreaseTidyUpScore(battlerAtk, battlerDef, move, &score);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_TOXIC_THREAD:
-        IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_GEOMANCY:
-        if (aiData->holdEffects[battlerAtk] != HOLD_EFFECT_POWER_HERB)
-            break; // Don't incrase stats if no Power Herb
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_CURSE:
-        if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST))
-        {
-            if (IsBattlerTrapped(battlerAtk, battlerDef))
-                ADJUST_SCORE(GOOD_EFFECT);
-            else
-                ADJUST_SCORE(WEAK_EFFECT);
-        }
-        else
-        {
-            ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        }
-        break;
-    case EFFECT_STAT_CHANGE_ON_STATUS:
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_TAR_SHOT:
-        // do score increase for volatile
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
-        break;
-    case EFFECT_SWAGGER:
-        if (HasBattlerSideMoveWithEffect(battlerAtk, EFFECT_FOUL_PLAY)
-         || HasBattlerSideMoveWithEffect(battlerAtk, EFFECT_PSYCH_UP)
-         || HasBattlerSideMoveWithAdditionalEffect(battlerAtk, MOVE_EFFECT_STEAL_STATS))
-        {
+        if (gStatuses3[battlerDef] & STATUS3_ROOTED && AI_RandLessThan(128))
+            ADJUST_SCORE(WEAK_EFFECT);
+        if (gBattleMons[battlerDef].status2 & STATUS2_CURSED && !AI_RandLessThan(70))
             ADJUST_SCORE(DECENT_EFFECT);
-        }
-
-        if (aiData->abilities[battlerDef] == ABILITY_CONTRARY)
-            ADJUST_SCORE(GOOD_EFFECT);
-        IncreaseConfusionScore(battlerAtk, battlerDef, move, &score);
+        if (aiData->hpPercents[battlerAtk] > 70 || gBattleMons[battlerDef].statStages[STAT_ACC] < DEFAULT_STAT_STAGE)
+            break;
+        else if (aiData->hpPercents[battlerAtk] < 40 || aiData->hpPercents[battlerDef] < 40 || !AI_RandLessThan(70))
+            ADJUST_SCORE(-2);
+        break;
+    case EFFECT_EVASION_DOWN:
+    case EFFECT_EVASION_DOWN_2:
+        if (!ShouldLowerEvasion(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+            ADJUST_SCORE(-2);
+        if ((aiData->hpPercents[battlerAtk] < 70 || gBattleMons[battlerDef].statStages[STAT_EVASION] <= 3) && !AI_RandLessThan(50))
+            ADJUST_SCORE(-2);
+        if (aiData->hpPercents[battlerDef] <= 70)
+            ADJUST_SCORE(-2);
+        if (gBattleMons[battlerAtk].statStages[STAT_ACC] < DEFAULT_STAT_STAGE)
+            ADJUST_SCORE(WEAK_EFFECT);
+        if (gBattleMons[battlerDef].statStages[STAT_EVASION] < 7 || aiData->abilities[battlerAtk] == ABILITY_NO_GUARD)
+            ADJUST_SCORE(-2);
+        break;
+    case EFFECT_SPICY_EXTRACT:
+        // TODO: Make IncreaseStatDownScore function, just like IncreaseStatUpScore
         break;
     case EFFECT_BIDE:
         if (aiData->hpPercents[battlerAtk] < 90)
             ADJUST_SCORE(-2); // Should be either removed or turned into increasing score
-        break;
-    // treat as offense booster
     case EFFECT_ACUPRESSURE:
-        // the old logic didn't make any sense
+        break;
+    case EFFECT_ATTACK_ACCURACY_UP: // hone claws
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ATK));
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ACC));
+        break;
+    case EFFECT_GROWTH:
+    case EFFECT_ATTACK_SPATK_UP:    // work up
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ATK));
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPATK));
         break;
     case EFFECT_HAZE:
-        if (AnyStatIsRaised(GetPartnerBattler(battlerAtk))
-          || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
+        if (AnyStatIsRaised(BATTLE_PARTNER(battlerAtk))
+          || PartnerHasSameMoveEffectWithoutTarget(BATTLE_PARTNER(battlerAtk), move, aiData->partnerMove))
             break;
-        score += AI_TryToClearStats(battlerAtk, battlerDef, moveTargetsBothOpponents);
+        score += AI_TryToClearStats(battlerAtk, battlerDef, isDoubleBattle);
         break;
     case EFFECT_ROAR:
-        if ((IsSoundMove(move) && aiData->abilities[battlerDef] == ABILITY_SOUNDPROOF)
+        if ((gMovesInfo[move].soundMove && aiData->abilities[battlerDef] == ABILITY_SOUNDPROOF)
           || aiData->abilities[battlerDef] == ABILITY_SUCTION_CUPS)
             break;
         else if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
             break;
-        score += AI_TryToClearStats(battlerAtk, battlerDef, moveTargetsBothOpponents);
+        score += AI_TryToClearStats(battlerAtk, battlerDef, isDoubleBattle);
+        if(gSideStatuses[GetBattlerSide(battlerDef)] & (SIDE_STATUS_SPIKES | SIDE_STATUS_STEALTH_ROCK))
+            ADJUST_SCORE(5);
+        break;
+    case EFFECT_MULTI_HIT:
+    case EFFECT_TRIPLE_KICK:
+    case EFFECT_POPULATION_BOMB:
+        if (AI_MoveMakesContact(aiData->abilities[battlerAtk], aiData->holdEffects[battlerAtk], move)
+          && aiData->abilities[battlerAtk] != ABILITY_MAGIC_GUARD
+          && aiData->holdEffects[battlerDef] == HOLD_EFFECT_ROCKY_HELMET)
+            ADJUST_SCORE(-2);
         break;
     case EFFECT_CONVERSION:
-        if (!IS_BATTLER_OF_TYPE(battlerAtk, GetMoveType(gBattleMons[battlerAtk].moves[0])))
-        {
+        if (!IS_BATTLER_OF_TYPE(battlerAtk, gMovesInfo[gBattleMons[battlerAtk].moves[0]].type))
             ADJUST_SCORE(WEAK_EFFECT);
-            if (aiData->abilities[battlerAtk] == ABILITY_ADAPTABILITY)
-                ADJUST_SCORE(WEAK_EFFECT);
-            if (IsConsideringZMove(battlerAtk, battlerDef, move))
-                ADJUST_SCORE(BEST_EFFECT);
-        }
         break;
     case EFFECT_SWALLOW:
-        if (gBattleMons[battlerAtk].volatiles.stockpileCounter == 0)
+        if (gDisableStructs[battlerAtk].stockpileCounter == 0)
         {
             break;
         }
         else
         {
             u32 healPercent = 0;
-            switch (gBattleMons[battlerAtk].volatiles.stockpileCounter)
+            switch (gDisableStructs[battlerAtk].stockpileCounter)
             {
             case 1:
                 healPercent = 25;
@@ -4587,12 +3699,12 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_MOONLIGHT:
         if (ShouldRecover(battlerAtk, battlerDef, move, 50))
             ADJUST_SCORE(GOOD_EFFECT);
+        if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_BIG_ROOT)
+            ADJUST_SCORE(DECENT_EFFECT);
         break;
-    case EFFECT_LIFE_DEW:
-        if (ShouldRecover(battlerAtk, battlerDef, move, 25))
-            ADJUST_SCORE(GOOD_EFFECT);
-        if (ShouldRecover(GetPartnerBattler(battlerAtk), battlerDef, move, 25))
-            ADJUST_SCORE(GOOD_EFFECT);
+    case EFFECT_TOXIC:
+    case EFFECT_POISON:
+        IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_LIGHT_SCREEN:
     case EFFECT_REFLECT:
@@ -4605,162 +3717,146 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         }
         break;
     case EFFECT_REST:
-        if (!(CanBeSlept(battlerAtk, battlerAtk, aiData->abilities[battlerAtk], NOT_BLOCKED_BY_SLEEP_CLAUSE)))
+        if (!(CanBeSlept(battlerAtk, aiData->abilities[battlerAtk], FALSE)))
         {
             break;
         }
         else if (ShouldRecover(battlerAtk, battlerDef, move, 100))
         {
             if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_CURE_SLP
-             || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_CURE_STATUS
-             || (AI_GetWeather() & B_WEATHER_RAIN && gBattleStruct->weatherDuration != 1 && aiData->abilities[battlerAtk] == ABILITY_HYDRATION && aiData->holdEffects[battlerAtk] != HOLD_EFFECT_UTILITY_UMBRELLA))
-            {
-                ADJUST_SCORE(BEST_EFFECT);
-            }
-            else if (HasMoveUsableWhileAsleep(battlerAtk))
-            {
+              || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_CURE_STATUS
+              || HasMoveEffect(EFFECT_SLEEP_TALK, battlerAtk)
+              || HasMoveEffect(EFFECT_SNORE, battlerAtk)
+              || aiData->abilities[battlerAtk] == ABILITY_SHED_SKIN
+              || aiData->abilities[battlerAtk] == ABILITY_EARLY_BIRD
+              || (AI_GetWeather(aiData) & B_WEATHER_RAIN && gWishFutureKnock.weatherDuration != 1 && aiData->abilities[battlerAtk] == ABILITY_HYDRATION && aiData->holdEffects[battlerAtk] != HOLD_EFFECT_UTILITY_UMBRELLA))
                 ADJUST_SCORE(GOOD_EFFECT);
-            }
-            else if (aiData->abilities[battlerAtk] == ABILITY_SHED_SKIN
-                  || aiData->abilities[battlerAtk] == ABILITY_EARLY_BIRD)
-            {
-                ADJUST_SCORE(DECENT_EFFECT);
-            }
         }
         break;
     case EFFECT_OHKO:
         if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
             break;
-        else if (gBattleMons[battlerAtk].volatiles.battlerWithSureHit == battlerDef + 1)
+        else if (gStatuses3[battlerAtk] & STATUS3_ALWAYS_HITS)
             ADJUST_SCORE(BEST_EFFECT);
         break;
     case EFFECT_MEAN_LOOK:
-        if (ShouldTrap(battlerAtk, battlerDef, move, DONT_CONSIDER_WRAP_DAMAGE))
+        if (ShouldTrap(battlerAtk, battlerDef, move))
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_FOCUS_ENERGY:
-        if (aiData->abilities[battlerAtk] == ABILITY_SUPER_LUCK
-         || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_SCOPE_LENS
-         || HasMoveWithFlag(battlerAtk, GetMoveCriticalHitStage))
-            ADJUST_SCORE(GOOD_EFFECT);
-        //Fallthrough
     case EFFECT_LASER_FOCUS:
-        if (aiData->abilities[battlerAtk] == ABILITY_SNIPER)
+        if (aiData->abilities[battlerAtk] == ABILITY_SUPER_LUCK
+          || aiData->abilities[battlerAtk] == ABILITY_SNIPER
+          || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_SCOPE_LENS
+          || HasHighCritRatioMove(battlerAtk))
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_CONFUSE:
         IncreaseConfusionScore(battlerAtk, battlerDef, move, &score);
+        break;
+    case EFFECT_PARALYZE:
+        IncreaseParalyzeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_SUBSTITUTE:
     case EFFECT_SHED_TAIL:
         ADJUST_SCORE(IncreaseSubstituteMoveScore(battlerAtk, battlerDef, move));
         break;
     case EFFECT_MIMIC:
-        if (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))
+        if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
         {
-            if (aiData->lastUsedMove[battlerDef] != MOVE_NONE
-             && (GetMoveEffect(aiData->lastUsedMove[battlerDef]) != GetMoveEffect(move)))
-                return AI_CheckViability(battlerAtk, battlerDef, aiData->lastUsedMove[battlerDef], score);
+            if (gLastMoves[battlerDef] != MOVE_NONE && gLastMoves[battlerDef] != 0xFFFF)
+                return AI_CheckViability(battlerAtk, battlerDef, gLastMoves[battlerDef], score);
         }
         break;
     case EFFECT_LEECH_SEED:
         if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS)
-          || gBattleMons[battlerDef].volatiles.leechSeed
-          || HasMoveWithEffect(battlerDef, EFFECT_RAPID_SPIN)
+          || gStatuses3[battlerDef] & STATUS3_LEECHSEED
+          || HasMoveWithAdditionalEffect(battlerDef, MOVE_EFFECT_RAPID_SPIN)
           || aiData->abilities[battlerDef] == ABILITY_LIQUID_OOZE
           || aiData->abilities[battlerDef] == ABILITY_MAGIC_GUARD)
             break;
         ADJUST_SCORE(GOOD_EFFECT);
-        if (!HasDamagingMove(battlerDef)
-            || IsBattlerTrapped(battlerAtk, battlerDef)
-            || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_BIG_ROOT)
+        if (!HasDamagingMove(battlerDef) || IsBattlerTrapped(battlerDef, FALSE))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_DO_NOTHING:
-    case EFFECT_HOLD_HANDS:
-    case EFFECT_CELEBRATE:
-    case EFFECT_HAPPY_HOUR:
-    case EFFECT_LAST_RESORT:
-        if (IsConsideringZMove(battlerAtk, battlerDef, move))
-            ADJUST_SCORE(BEST_EFFECT);
+        //todo - check z splash, z celebrate, z happy hour (lol)
         break;
-    case EFFECT_TELEPORT:
-        if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+    case EFFECT_TELEPORT: // Either remove or add better logic
+        if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || GetBattlerSide(battlerAtk) != B_SIDE_PLAYER)
             break;
         //fallthrough
     case EFFECT_HIT_ESCAPE:
     case EFFECT_PARTING_SHOT:
-    case EFFECT_WEATHER_AND_SWITCH:
-        switch (ShouldPivot(battlerAtk, battlerDef, move))
+    case EFFECT_CHILLY_RECEPTION:
+        if (!IsDoubleBattle())
         {
-        case DONT_PIVOT:
-            ADJUST_SCORE(-5);    // technically should go in CheckBadMove, but this is easier/less computationally demanding
-            break;
-        case CAN_TRY_PIVOT:
-            break;
-        case SHOULD_PIVOT:
-            ADJUST_SCORE(BEST_EFFECT);
-            break;
+            switch (ShouldPivot(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, movesetIndex))
+            {
+            case DONT_PIVOT:
+                ADJUST_SCORE(-10);    // technically should go in CheckBadMove, but this is easier/less computationally demanding
+                break;
+            case CAN_TRY_PIVOT:
+                break;
+            case SHOULD_PIVOT:
+                ADJUST_SCORE(BEST_EFFECT);
+                break;
+            }
+        }
+        else //Double Battle
+        {
+            if (CountUsablePartyMons(battlerAtk) == 0)
+                break; // Can't switch
+
+            else if(gBattleMons[battlerAtk].species == SPECIES_EMPOLEON || gBattleMons[battlerAtk].species == SPECIES_EMPOLEON_MEGA_D)
+                ADJUST_SCORE(GOOD_EFFECT);
+
+            //if (switchAbility == ABILITY_INTIMIDATE && PartyHasMoveCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL))
+                //ADJUST_SCORE(7);
         }
         break;
     case EFFECT_BATON_PASS:
-        if ((aiData->shouldSwitch & (1u << battlerAtk)) && (gBattleMons[battlerAtk].volatiles.substitute
-          || gBattleMons[battlerAtk].volatiles.powerTrick
-          || gBattleMons[battlerAtk].volatiles.magnetRiseTimer > 0
-          || gBattleMons[battlerAtk].volatiles.aquaRing
-          || gBattleMons[battlerAtk].volatiles.root
+        if ((AI_DATA->shouldSwitch & (1u << battlerAtk)) && (gBattleMons[battlerAtk].status2 & STATUS2_SUBSTITUTE
+          || (gStatuses3[battlerAtk] & (STATUS3_ROOTED | STATUS3_AQUA_RING | STATUS3_MAGNET_RISE | STATUS3_POWER_TRICK))
           || AnyStatIsRaised(battlerAtk)))
             ADJUST_SCORE(BEST_EFFECT);
         break;
     case EFFECT_DISABLE:
         if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
             break;
-        else if (gBattleMons[battlerDef].volatiles.disableTimer == 0
-        && (aiData->lastUsedMove[battlerDef] != MOVE_NONE)
+        else if (gDisableStructs[battlerDef].disableTimer == 0
+        && (gLastMoves[battlerDef] != MOVE_NONE)
+        && (gLastMoves[battlerDef] != 0xFFFF)
         && (B_MENTAL_HERB < GEN_5 || aiData->holdEffects[battlerDef] != HOLD_EFFECT_MENTAL_HERB)
-        && (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)))
+        && (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)))
         {
-            if (CanTargetMoveFaintAi(aiData->lastUsedMove[battlerDef], battlerDef, battlerAtk, 1))
+            if (CanTargetMoveFaintAi(gLastMoves[battlerDef], battlerDef, battlerAtk, 1))
                 ADJUST_SCORE(GOOD_EFFECT); // Disable move that can kill attacker
         }
         break;
     case EFFECT_ENCORE:
-    {
         if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
             break;
-
-        bool32 encourage = gBattleMoveEffects[GetMoveEffect(aiData->lastUsedMove[battlerDef])].encourageEncore;
-
-        switch (GetMoveNonVolatileStatus(aiData->lastUsedMove[battlerDef]))
-        {
-        case MOVE_EFFECT_POISON:
-        case MOVE_EFFECT_PARALYSIS:
-            encourage = TRUE;
-            break;
-        default:
-            break;
-        }
-        if (gBattleMons[battlerDef].volatiles.encoreTimer == 0
-         && (B_MENTAL_HERB < GEN_5 || aiData->holdEffects[battlerDef] != HOLD_EFFECT_MENTAL_HERB)
-         && (encourage))
+        else if (gDisableStructs[battlerDef].encoreTimer == 0
+        && (B_MENTAL_HERB < GEN_5 || aiData->holdEffects[battlerDef] != HOLD_EFFECT_MENTAL_HERB)
+        && (gBattleMoveEffects[gMovesInfo[gLastMoves[battlerDef]].effect].encourageEncore))
             ADJUST_SCORE(BEST_EFFECT);
         break;
-    }
-    case EFFECT_SNORE:
     case EFFECT_SLEEP_TALK:
-        if (!IsWakeupTurn(battlerAtk) && IsAsleepOrComatose(battlerAtk, aiData->abilities[battlerAtk]))
+    case EFFECT_SNORE:
+        if (!IsWakeupTurn(battlerAtk) && gBattleMons[battlerAtk].status1 & STATUS1_SLEEP)
             ADJUST_SCORE(BEST_EFFECT);
         break;
     case EFFECT_LOCK_ON:
-        if (HasMoveWithEffect(battlerAtk, EFFECT_OHKO))
+        if (HasMoveEffect(battlerAtk, EFFECT_OHKO))
             ADJUST_SCORE(GOOD_EFFECT);
-        else if (HasMoveWithLowAccuracy(battlerAtk, battlerDef, 85, TRUE))
+        else if (HasMoveWithLowAccuracy(battlerAtk, battlerDef, 85, TRUE, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], aiData->holdEffects[battlerAtk], aiData->holdEffects[battlerDef]))
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_DESTINY_BOND:
         if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
             break;
-        else if (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY) && CanTargetFaintAi(battlerDef, battlerAtk))
+        else if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY) && CanTargetFaintAi(battlerDef, battlerAtk))
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_SPITE:
@@ -4771,52 +3867,51 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         if (ShouldUseWishAromatherapy(battlerAtk, battlerDef, move))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
-    case EFFECT_PURIFY:
-        if (gBattleMons[battlerDef].status1 & STATUS1_ANY)
+    case EFFECT_CURSE:
+        if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST))
         {
-            if (ShouldCureStatus(battlerAtk, battlerDef, aiData))
+            if (IsBattlerTrapped(battlerDef, TRUE))
                 ADJUST_SCORE(GOOD_EFFECT);
-            if (ShouldRecover(battlerAtk, battlerDef, move, 50))
-                RETURN_SCORE_PLUS(WEAK_EFFECT);
+            else
+                ADJUST_SCORE(WEAK_EFFECT);
+        }
+        else
+        {
+            ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ATK));
+            ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_DEF));
         }
         break;
     case EFFECT_PROTECT:
-        if (incomingMove == MOVE_UNAVAILABLE)
-            incomingMove = MOVE_NONE;
-        enum ProtectMethod protectMethod = GetMoveProtectMethod(move);
-        switch (protectMethod)
+        if (predictedMove == 0xFFFF)
+            predictedMove = MOVE_NONE;
+        switch (move)
         {
-        case PROTECT_QUICK_GUARD:
-            if (incomingMove != MOVE_NONE && GetMovePriority(incomingMove) > 0)
-            {
-                ADJUST_SCORE(ProtectChecks(battlerAtk, battlerDef, move, incomingMove));
-            }
+        case MOVE_QUICK_GUARD:
+            if (predictedMove != MOVE_NONE && gMovesInfo[predictedMove].priority > 0)
+                ProtectChecks(battlerAtk, battlerDef, move, predictedMove, &score);
             break;
-        case PROTECT_WIDE_GUARD:
-        {
-            enum MoveTarget predictedTargetType = AI_GetBattlerMoveTargetType(battlerDef, incomingMove);
-            if (incomingMove != MOVE_NONE && (predictedTargetType == TARGET_BOTH || predictedTargetType == TARGET_FOES_AND_ALLY))
+        case MOVE_WIDE_GUARD:
+            if (predictedMove != MOVE_NONE && GetBattlerMoveTargetType(battlerDef, predictedMove) & (MOVE_TARGET_FOES_AND_ALLY | MOVE_TARGET_BOTH))
             {
-                ADJUST_SCORE(ProtectChecks(battlerAtk, battlerDef, move, incomingMove));
+                ProtectChecks(battlerAtk, battlerDef, move, predictedMove, &score);
             }
-            else if (hasPartner && AI_GetBattlerMoveTargetType(GetPartnerBattler(battlerAtk), aiData->partnerMove) == TARGET_FOES_AND_ALLY)
+            else if (isDoubleBattle && GetBattlerMoveTargetType(BATTLE_PARTNER(battlerAtk), aiData->partnerMove) & MOVE_TARGET_FOES_AND_ALLY)
             {
                 if (aiData->abilities[battlerAtk] != ABILITY_TELEPATHY)
-                  ADJUST_SCORE(ProtectChecks(battlerAtk, battlerDef, move, incomingMove));
+                  ProtectChecks(battlerAtk, battlerDef, move, predictedMove, &score);
             }
             break;
-        }
-        case PROTECT_CRAFTY_SHIELD:
-            if (incomingMove != MOVE_NONE && IsBattleMoveStatus(incomingMove) && AI_GetBattlerMoveTargetType(battlerDef, incomingMove) != TARGET_USER)
-                ADJUST_SCORE(ProtectChecks(battlerAtk, battlerDef, move, incomingMove));
+        case MOVE_CRAFTY_SHIELD:
+            if (predictedMove != MOVE_NONE && IS_MOVE_STATUS(predictedMove) && !(GetBattlerMoveTargetType(battlerDef, predictedMove) & MOVE_TARGET_USER))
+                ProtectChecks(battlerAtk, battlerDef, move, predictedMove, &score);
             break;
 
-        case PROTECT_MAT_BLOCK:
-            if (IsBattlersFirstTurn(battlerAtk) && incomingMove != MOVE_NONE
-              && !IsBattleMoveStatus(incomingMove) && AI_GetBattlerMoveTargetType(battlerDef, incomingMove) != TARGET_USER)
-                ADJUST_SCORE(ProtectChecks(battlerAtk, battlerDef, move, incomingMove));
+        case MOVE_MAT_BLOCK:
+            if (gDisableStructs[battlerAtk].isFirstTurn && predictedMove != MOVE_NONE
+              && !IS_MOVE_STATUS(predictedMove) && !(GetBattlerMoveTargetType(battlerDef, predictedMove) & MOVE_TARGET_USER))
+                ProtectChecks(battlerAtk, battlerDef, move, predictedMove, &score);
             break;
-        case PROTECT_KINGS_SHIELD:
+        case MOVE_KINGS_SHIELD:
             if (aiData->abilities[battlerAtk] == ABILITY_STANCE_CHANGE //Special logic for Aegislash
              && gBattleMons[battlerAtk].species == SPECIES_AEGISLASH_BLADE
              && !IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef]))
@@ -4826,7 +3921,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             }
             //fallthrough
         default: // protect
-            ADJUST_SCORE(ProtectChecks(battlerAtk, battlerDef, move, incomingMove));
+            ProtectChecks(battlerAtk, battlerDef, move, predictedMove, &score);
             break;
         }
         break;
@@ -4837,19 +3932,17 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
              && IsPinchBerryItemEffect(aiData->holdEffects[battlerAtk]))
                 ADJUST_SCORE(GOOD_EFFECT);
             else if ((gBattleMons[battlerAtk].hp > 1) // Only spam endure for Flail/Reversal if you're not at Min Health
-             && (HasMoveWithEffect(battlerAtk, EFFECT_FLAIL) || HasMoveWithEffect(battlerAtk, EFFECT_ENDEAVOR)))
+             && (HasMoveEffect(battlerAtk, EFFECT_FLAIL) || HasMoveEffect(battlerAtk, EFFECT_ENDEAVOR)))
                 ADJUST_SCORE(GOOD_EFFECT);
         }
         break;
-    case EFFECT_CEASELESS_EDGE:
     case EFFECT_SPIKES:
     case EFFECT_STEALTH_ROCK:
     case EFFECT_STICKY_WEB:
-    case EFFECT_STONE_AXE:
     case EFFECT_TOXIC_SPIKES:
-        if (AI_ShouldSetUpHazards(battlerAtk, battlerDef, move, aiData))
+        if (AI_ShouldSetUpHazards(battlerAtk, battlerDef, aiData))
         {
-            if (IsBattlersFirstTurn(battlerAtk))
+            if (gDisableStructs[battlerAtk].isFirstTurn)
                 ADJUST_SCORE(BEST_EFFECT);
             else
                 ADJUST_SCORE(DECENT_EFFECT);
@@ -4870,172 +3963,207 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_PERISH_SONG:
-        if (IsBattlerTrapped(battlerAtk, battlerDef))
+        if (IsBattlerTrapped(battlerDef, TRUE))
             ADJUST_SCORE(GOOD_EFFECT);
         break;
-    case EFFECT_WEATHER:
-        ADJUST_SCORE(CalcWeatherScore(battlerAtk, battlerDef, move, aiData));
+    case EFFECT_SANDSTORM:
+        if (ShouldSetSandstorm(battlerAtk, aiData->abilities[battlerAtk], aiData->holdEffects[battlerAtk]))
+        {
+            ADJUST_SCORE(DECENT_EFFECT);
+            if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_SMOOTH_ROCK)
+                ADJUST_SCORE(WEAK_EFFECT);
+            if (HasMoveEffect(battlerDef, EFFECT_MORNING_SUN)
+              || HasMoveEffect(battlerDef, EFFECT_SYNTHESIS)
+              || HasMoveEffect(battlerDef, EFFECT_MOONLIGHT))
+                ADJUST_SCORE(WEAK_EFFECT);
+        }
+        break;
+    case EFFECT_HAIL:
+        if (ShouldSetHail(battlerAtk, aiData->abilities[battlerAtk], aiData->holdEffects[battlerAtk]))
+        {
+            if ((HasMoveEffect(battlerAtk, EFFECT_AURORA_VEIL) || HasMoveEffect(BATTLE_PARTNER(battlerAtk), EFFECT_AURORA_VEIL))
+              && ShouldSetScreen(battlerAtk, battlerDef, EFFECT_AURORA_VEIL))
+                ADJUST_SCORE(GOOD_EFFECT);
+
+            ADJUST_SCORE(DECENT_EFFECT);
+            if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_ICY_ROCK)
+                ADJUST_SCORE(WEAK_EFFECT);
+            if (HasMoveEffect(battlerDef, EFFECT_MORNING_SUN)
+              || HasMoveEffect(battlerDef, EFFECT_SYNTHESIS)
+              || HasMoveEffect(battlerDef, EFFECT_MOONLIGHT))
+                ADJUST_SCORE(WEAK_EFFECT);
+        }
+        break;
+    case EFFECT_SNOWSCAPE:
+        if (ShouldSetSnow(battlerAtk, aiData->abilities[battlerAtk], aiData->holdEffects[battlerAtk]))
+        {
+            if ((HasMoveEffect(battlerAtk, EFFECT_AURORA_VEIL) || HasMoveEffect(BATTLE_PARTNER(battlerAtk), EFFECT_AURORA_VEIL))
+              && ShouldSetScreen(battlerAtk, battlerDef, EFFECT_AURORA_VEIL))
+                ADJUST_SCORE(GOOD_EFFECT);
+
+            ADJUST_SCORE(DECENT_EFFECT);
+            if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_ICY_ROCK)
+                ADJUST_SCORE(WEAK_EFFECT);
+            if (HasMoveEffect(battlerDef, EFFECT_MORNING_SUN)
+              || HasMoveEffect(battlerDef, EFFECT_SYNTHESIS)
+              || HasMoveEffect(battlerDef, EFFECT_MOONLIGHT))
+                ADJUST_SCORE(WEAK_EFFECT);
+        }
+        break;
+    case EFFECT_RAIN_DANCE:
+        if (ShouldSetRain(battlerAtk, aiData->abilities[battlerAtk], aiData->holdEffects[battlerAtk]))
+        {
+            ADJUST_SCORE(DECENT_EFFECT);
+            if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_DAMP_ROCK)
+                ADJUST_SCORE(WEAK_EFFECT);
+            if (HasMoveEffect(battlerDef, EFFECT_MORNING_SUN)
+              || HasMoveEffect(battlerDef, EFFECT_SYNTHESIS)
+              || HasMoveEffect(battlerDef, EFFECT_SOLAR_BEAM)
+              || HasMoveEffect(battlerDef, EFFECT_MOONLIGHT))
+                ADJUST_SCORE(WEAK_EFFECT);
+            if (HasMoveWithType(battlerDef, TYPE_FIRE) || HasMoveWithType(BATTLE_PARTNER(battlerDef), TYPE_FIRE))
+                ADJUST_SCORE(WEAK_EFFECT);
+        }
+        break;
+    case EFFECT_SUNNY_DAY:
+        if (ShouldSetSun(battlerAtk, aiData->abilities[battlerAtk], aiData->holdEffects[battlerAtk]))
+        {
+            ADJUST_SCORE(DECENT_EFFECT);
+            if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_HEAT_ROCK)
+                ADJUST_SCORE(WEAK_EFFECT);
+            if (HasMoveWithType(battlerDef, TYPE_WATER) || HasMoveWithType(BATTLE_PARTNER(battlerDef), TYPE_WATER))
+                ADJUST_SCORE(WEAK_EFFECT);
+            if (HasMoveEffect(battlerDef, EFFECT_THUNDER) || HasMoveEffect(BATTLE_PARTNER(battlerDef), EFFECT_THUNDER))
+                ADJUST_SCORE(WEAK_EFFECT);
+        }
         break;
     case EFFECT_FELL_STINGER:
         if (gBattleMons[battlerAtk].statStages[STAT_ATK] < MAX_STAT_STAGE
         && aiData->abilities[battlerAtk] != ABILITY_CONTRARY
-        && CanIndexMoveFaintTarget(battlerAtk, battlerDef, movesetIndex, AI_ATTACKING))
+        && CanIndexMoveFaintTarget(battlerAtk, battlerDef, movesetIndex, AI_ATTACKING_ON_FIELD))
+            ADJUST_SCORE(BEST_EFFECT);
+        break;
+    case EFFECT_BELLY_DRUM:
+        if (!CanTargetFaintAi(battlerDef, battlerAtk)
+        && gBattleMons[battlerAtk].statStages[STAT_ATK] < MAX_STAT_STAGE - 2
+        && HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL)
+        && aiData->abilities[battlerAtk] != ABILITY_CONTRARY)
             ADJUST_SCORE(BEST_EFFECT);
         break;
     case EFFECT_PSYCH_UP:
         score += AI_ShouldCopyStatChanges(battlerAtk, battlerDef);
         break;
     case EFFECT_SEMI_INVULNERABLE:
-        if (incomingMove != MOVE_NONE && isBattle1v1)
+        if (predictedMove != MOVE_NONE && !isDoubleBattle)
         {
-            if (aiData->abilities[battlerAtk] == ABILITY_NO_GUARD || aiData->abilities[battlerDef] == ABILITY_NO_GUARD)
-                break;
-
-            enum BattleMoveEffects predictedEffect = GetMoveEffect(incomingMove);
-            if ((AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))
-             && (IsExplosionMove(incomingMove) || predictedEffect == EFFECT_PROTECT))
+            if ((AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
+             && (gMovesInfo[predictedMove].effect == EFFECT_EXPLOSION || gMovesInfo[predictedMove].effect == EFFECT_PROTECT))
                 ADJUST_SCORE(GOOD_EFFECT);
-            else if (predictedEffect == EFFECT_SEMI_INVULNERABLE && !IsSemiInvulnerable(battlerDef, CHECK_ALL))
+            else if (gMovesInfo[predictedMove].effect == EFFECT_SEMI_INVULNERABLE && !(gStatuses3[battlerDef] & STATUS3_SEMI_INVULNERABLE))
                 ADJUST_SCORE(GOOD_EFFECT);
         }
+        break;
+    case EFFECT_DEFENSE_CURL:
+        if (HasMoveEffect(battlerAtk, EFFECT_ROLLOUT) && !(gBattleMons[battlerAtk].status2 & STATUS2_DEFENSE_CURL))
+            ADJUST_SCORE(DECENT_EFFECT);
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_DEF));
         break;
     case EFFECT_FIRST_TURN_ONLY:
-        if (IsBattlersFirstTurn(battlerAtk) && !IsTargetingPartner(battlerAtk, battlerDef))
-        {
-            // Fake Out in doubles
-            if (IsDoubleBattle() && IsFlinchGuaranteed(battlerAtk, battlerDef, move))
-            {
-                bool32 atkKoDef = CanAIFaintTarget(battlerAtk, battlerDef, 1);
-                bool32 atkKoDefPartner = CanAIFaintTarget(battlerAtk, battlerDefPartner, 1);
-                bool32 defKoAtkPartner = CanAIFaintTarget(battlerDef, battlerAtkPartner, 1);
-                bool32 atkPartnerKoDef = CanAIFaintTarget(battlerAtkPartner, battlerDef, 1);
-                bool32 atkPartnerKoDefPartner = CanAIFaintTarget(battlerAtkPartner, battlerDefPartner, 1);
-                bool32 defPartnerKoAtkPartner = CanAIFaintTarget(battlerDefPartner, battlerAtkPartner, 1);
-                bool32 atkPartnerDoubleFastKOd = (defKoAtkPartner && AI_WhoStrikesFirst(battlerAtkPartner, battlerDef, gBattleMons[battlerAtkPartner].moves[gAiBattleData->chosenMoveIndex[battlerAtkPartner]], predictedMove, CONSIDER_PRIORITY) == AI_IS_SLOWER)
-                 && (defPartnerKoAtkPartner && AI_WhoStrikesFirst(battlerAtkPartner, battlerDefPartner, gBattleMons[battlerAtkPartner].moves[gAiBattleData->chosenMoveIndex[battlerAtkPartner]], MOVE_SCRATCH, CONSIDER_PRIORITY) == AI_IS_SLOWER);
-
-                // If either opponent has Fake Out, it's their first turn but user is faster - incentivise Fake Out on both
-                if ((HasMove(battlerDef, MOVE_FAKE_OUT) && IsBattlersFirstTurn(battlerDef)
-                 && AI_WhoStrikesFirst(battlerAtk, battlerDef, MOVE_FAKE_OUT, MOVE_FAKE_OUT, CONSIDER_PRIORITY) == AI_IS_FASTER)
-                 || (HasMove(battlerDefPartner, MOVE_FAKE_OUT) && IsBattlersFirstTurn(battlerDefPartner)
-                 && AI_WhoStrikesFirst(battlerAtk, battlerDefPartner, MOVE_FAKE_OUT, MOVE_FAKE_OUT, CONSIDER_PRIORITY) == AI_IS_FASTER))
-                {
-                    ADJUST_SCORE(FAST_KILL + 2);
-                }
-                // If ally has KO on target's partner, but target can fast KO ally (checking move and priority combinations for everything likely gets a bit complicated)
-                else if (hasPartner && atkPartnerKoDefPartner
-                 && (defKoAtkPartner && AI_WhoStrikesFirst(battlerAtkPartner, battlerDef, gBattleMons[battlerAtkPartner].moves[gAiBattleData->chosenMoveIndex[battlerAtkPartner]], predictedMove, CONSIDER_PRIORITY) == AI_IS_SLOWER)
-                 && !(atkKoDef && AI_WhoStrikesFirst(battlerAtk, battlerDef, move, predictedMove, DONT_CONSIDER_PRIORITY) == AI_IS_FASTER))
-                {
-                    if (AI_WhoStrikesFirst(battlerAtkPartner, battlerDefPartner, gBattleMons[battlerAtkPartner].moves[gAiBattleData->chosenMoveIndex[battlerAtkPartner]], predictedMove, CONSIDER_PRIORITY) == AI_IS_FASTER)
-                        ADJUST_SCORE(FAST_KILL + 2); // No point fast KOing target's partner when user can save ally who will do it anyway
-                    else if (atkPartnerDoubleFastKOd)
-                    {
-                        if (RandomPercentage(RNG_AI_FAKE_OUT_SAVE_ALLY, FAKE_OUT_SAVE_ALLY_CHANCE))
-                            ADJUST_SCORE(FAST_KILL + 2); // Still Fake Out in case the ally is not double targeted
-                        else
-                            ADJUST_SCORE(SLOW_KILL + 2); // Prioritize fast KO
-                    }
-                    else
-                    {
-                        ADJUST_SCORE(SLOW_KILL + 2);
-                    }
-                }
-                // If ally has slow KO with their chosen move, user sees no KOs while outspeeding (checking move and priority combinations for everything likely gets a bit complicated)
-                else if (hasPartner
-                 && (atkPartnerKoDef && AI_WhoStrikesFirst(battlerAtkPartner, battlerDef, gBattleMons[battlerAtkPartner].moves[gAiBattleData->chosenMoveIndex[battlerAtkPartner]], predictedMove, CONSIDER_PRIORITY) == AI_IS_SLOWER)
-                 && !(atkKoDef && AI_WhoStrikesFirst(battlerAtk, battlerDef, move, predictedMove, DONT_CONSIDER_PRIORITY) == AI_IS_FASTER)
-                 && !(atkKoDefPartner && AI_WhoStrikesFirst(battlerAtk, battlerDefPartner, move, MOVE_SCRATCH, DONT_CONSIDER_PRIORITY) == AI_IS_FASTER))
-                {
-                    ADJUST_SCORE(GOOD_EFFECT);
-                }
-                else
-                {
-                    ADJUST_SCORE(DECENT_EFFECT);
-                }
-            }
-            else if (IsBestDmgMove(battlerAtk, battlerDef, AI_ATTACKING, move))
-            {
-                ADJUST_SCORE(BEST_EFFECT);
-            }
-        }
+        if (ShouldFakeOut(battlerAtk, battlerDef, move) && MoveHasAdditionalEffectWithChance(move, MOVE_EFFECT_FLINCH, 100))
+            ADJUST_SCORE(GOOD_EFFECT);
+        else if (gDisableStructs[battlerAtk].isFirstTurn && GetBestDmgMoveFromBattler(battlerAtk, battlerDef, AI_ATTACKING_ON_FIELD) == move)
+            ADJUST_SCORE(BEST_EFFECT);
+        break;
+    case EFFECT_STOCKPILE:
+        if (aiData->abilities[battlerAtk] == ABILITY_CONTRARY)
+            break;
+        if (HasMoveEffect(battlerAtk, EFFECT_SWALLOW) || HasMoveEffect(battlerAtk, EFFECT_SPIT_UP))
+            ADJUST_SCORE(DECENT_EFFECT);
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_DEF));
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPDEF));
+        break;
+    case EFFECT_SWAGGER:
+    case EFFECT_FLATTER:
+        if (HasMoveEffect(battlerAtk, EFFECT_FOUL_PLAY)
+         || HasMoveEffect(battlerAtk, EFFECT_PSYCH_UP)
+         || HasMoveEffect(battlerAtk, EFFECT_SPECTRAL_THIEF))
+            ADJUST_SCORE(DECENT_EFFECT);
+        if (aiData->abilities[battlerDef] == ABILITY_CONTRARY)
+            ADJUST_SCORE(GOOD_EFFECT);
+        IncreaseConfusionScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_FURY_CUTTER:
-        if (isBattle1v1 && aiData->holdEffects[battlerAtk] == HOLD_EFFECT_METRONOME)
+        if (!isDoubleBattle && aiData->holdEffects[battlerAtk] == HOLD_EFFECT_METRONOME)
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_ATTRACT:
-        if (isBattle1v1
-        && (AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))
+        if (!isDoubleBattle
+        && (AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
         && BattlerWillFaintFromSecondaryDamage(battlerDef, aiData->abilities[battlerDef]))
             break; // Don't use if the attract won't have a change to activate
         if (gBattleMons[battlerDef].status1 & STATUS1_ANY
-        || gBattleMons[battlerDef].volatiles.confusionTimer > 0
-        || IsBattlerTrapped(battlerAtk, battlerDef))
+        || (gBattleMons[battlerDef].status2 & STATUS2_CONFUSION)
+        || IsBattlerTrapped(battlerDef, TRUE))
             ADJUST_SCORE(GOOD_EFFECT);
         else
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_SAFEGUARD:
-        if (!IsMistyTerrainAffected(battlerAtk, aiData->abilities[battlerAtk], aiData->holdEffects[battlerAtk], gFieldTimers.terrain) || !AI_IsBattlerGrounded(battlerAtk))
+        if (!IsBattlerTerrainAffected(battlerAtk, STATUS_FIELD_MISTY_TERRAIN) || !IsBattlerGrounded(battlerAtk))
             ADJUST_SCORE(DECENT_EFFECT); // TODO: check if opp has status move?
         //if (CountUsablePartyMons(battlerDef) != 0)
             //ADJUST_SCORE(8);
         break;
-    case EFFECT_COURT_CHANGE:
-        if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_GOOD_COURT)
-            ADJUST_SCORE(WEAK_EFFECT);
-        if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_BAD_COURT)
-            ADJUST_SCORE(WEAK_EFFECT);
-
-        if (AreAnyHazardsOnSide(GetBattlerSide(battlerAtk)) && CountUsablePartyMons(battlerAtk) != 0)
-        {
-            ADJUST_SCORE(DECENT_EFFECT);
-        }
-
-        if (hasPartner)
-        {
-            if (IsHazardMove(aiData->partnerMove) // partner is going to set up hazards
-              && AI_IsFaster(GetPartnerBattler(battlerAtk), battlerAtk, aiData->partnerMove, incomingMove, CONSIDER_PRIORITY)) // partner is going to set up before the Court Change
-            {
-                ADJUST_SCORE(-10);
-                break;
-            }
-        }
-        break;
+    case EFFECT_PURSUIT:
+        // TODO
+        // if (IsPredictedToSwitch(battlerDef, battlerAtk))
+        //     ADJUST_SCORE(GOOD_EFFECT);
+        // else if (IsPredictedToUsePursuitableMove(battlerDef, battlerAtk) && !MoveWouldHitFirst(move, battlerAtk, battlerDef)) //Pursuit against fast U-Turn
+        //     ADJUST_SCORE(GOOD_EFFECT);
+        // break;
     case EFFECT_DEFOG:
-        if ((AreAnyHazardsOnSide(GetBattlerSide(battlerAtk)) && CountUsablePartyMons(battlerAtk) != 0)
-            || (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_GOOD_FOG))
+        if ((gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_HAZARDS_ANY && CountUsablePartyMons(battlerAtk) != 0)
+            || (gSideStatuses[GetBattlerSide(battlerDef)] & (SIDE_STATUS_SCREEN_ANY | SIDE_STATUS_SAFEGUARD | SIDE_STATUS_MIST)))
         {
             ADJUST_SCORE(GOOD_EFFECT);
         }
-        else if (!AreAnyHazardsOnSide(GetBattlerSide(battlerDef)) || CountUsablePartyMons(battlerDef) == 0) //Don't blow away hazards if you set them up
+        else if (!(gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_SPIKES)) //Don't blow away hazards if you set them up
         {
-            if (hasPartner)
+            if (isDoubleBattle)
             {
                 if (IsHazardMove(aiData->partnerMove) // Partner is going to set up hazards
-                    && AI_IsSlower(battlerAtk, GetPartnerBattler(battlerAtk), move, predictedMove, CONSIDER_PRIORITY)) // Partner going first
+                    && AI_IsSlower(battlerAtk, BATTLE_PARTNER(battlerAtk), move, MOVE_NONE, CONSIDER_PRIORITY)) // Partner going first
                     break; // Don't use Defog if partner is going to set up hazards
             }
-            ADJUST_SCORE(IncreaseStatDownScore(battlerAtk, battlerDef, STAT_EVASION));
+            if (ShouldLowerEvasion(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+                ADJUST_SCORE(DECENT_EFFECT);
         }
         break;
     case EFFECT_TORMENT:
         break;
+    case EFFECT_WILL_O_WISP:
+        IncreaseBurnScore(battlerAtk, battlerDef, move, &score);
+        break;
     case EFFECT_FOLLOW_ME:
-        if (hasPartner
-          && AI_GetBattlerMoveTargetType(battlerAtk, move) == TARGET_USER
+        if (isDoubleBattle
+          && move != MOVE_SPOTLIGHT
           && !IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef])
-          && (!IsPowderMove(move) || IsAffectedByPowderMove(battlerDef, aiData->abilities[battlerDef], aiData->holdEffects[battlerDef])))
-          // Rage Powder doesn't affect powder immunities
+          && (move != MOVE_RAGE_POWDER || IsAffectedByPowder(battlerDef, aiData->abilities[battlerDef], aiData->holdEffects[battlerDef])) // Rage Powder doesn't affect powder immunities
+          && IsBattlerAlive(BATTLE_PARTNER(battlerAtk)))
         {
-            enum Move predictedMoveOnPartner = aiData->lastUsedMove[GetPartnerBattler(battlerAtk)];
-            if (predictedMoveOnPartner != MOVE_NONE && !IsBattleMoveStatus(predictedMoveOnPartner))
+            u32 predictedMoveOnPartner = gLastMoves[BATTLE_PARTNER(battlerAtk)];
+            if (predictedMoveOnPartner != MOVE_NONE && !IS_MOVE_STATUS(predictedMoveOnPartner))
                 ADJUST_SCORE(GOOD_EFFECT);
         }
         break;
+    case EFFECT_CHARGE:
+        if (HasDamagingMoveOfType(battlerAtk, TYPE_ELECTRIC))
+            ADJUST_SCORE(DECENT_EFFECT);
+        if (B_CHARGE_SPDEF_RAISE >= GEN_5)
+            ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPDEF));
+        break;
     case EFFECT_TAUNT:
-        if (IsBattleMoveStatus(incomingMove))
+        if (IS_MOVE_STATUS(predictedMove))
             ADJUST_SCORE(GOOD_EFFECT);
         else if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_STATUS))
             ADJUST_SCORE(DECENT_EFFECT);
@@ -5056,25 +4184,19 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 ADJUST_SCORE(DECENT_EFFECT);
             break;
         case HOLD_EFFECT_TOXIC_ORB:
-            if (!ShouldPoison(battlerAtk, battlerAtk)
-             || (gBattleMons[battlerAtk].status1 & STATUS1_PSN_ANY))
-            {
+            if (!ShouldPoison(battlerAtk, battlerAtk))
                 ADJUST_SCORE(DECENT_EFFECT);
-            }
             break;
         case HOLD_EFFECT_FLAME_ORB:
-            if (!ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk])
-             || (gBattleMons[battlerAtk].status1 & STATUS1_BURN))
-            {
+            if (!ShouldBurn(battlerAtk, battlerAtk) && CanBeBurned(battlerAtk, aiData->abilities[battlerDef]))
                 ADJUST_SCORE(DECENT_EFFECT);
-            }
             break;
         case HOLD_EFFECT_BLACK_SLUDGE:
             if (!IS_BATTLER_OF_TYPE(battlerDef, TYPE_POISON) && aiData->abilities[battlerDef] != ABILITY_MAGIC_GUARD)
                 ADJUST_SCORE(DECENT_EFFECT);
             break;
         case HOLD_EFFECT_IRON_BALL:
-            if (!HasMoveWithEffect(battlerDef, EFFECT_FLING) || !AI_IsBattlerGrounded(battlerDef))
+            if (!HasMoveEffect(battlerDef, EFFECT_FLING) || !IsBattlerGrounded(battlerDef))
                 ADJUST_SCORE(DECENT_EFFECT);
             break;
         case HOLD_EFFECT_LAGGING_TAIL:
@@ -5082,22 +4204,30 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
             break;
         case HOLD_EFFECT_UTILITY_UMBRELLA:
-            if (!(AI_GetWeather() & B_WEATHER_SUN && aiData->abilities[battlerAtk] == ABILITY_DRY_SKIN)
-             && DoesAbilityBenefitFromSunOrRain(battlerDef, aiData->abilities[battlerDef], AI_GetWeather()))
+            if (aiData->abilities[battlerAtk] != ABILITY_SOLAR_POWER && aiData->abilities[battlerAtk] != ABILITY_DRY_SKIN)
             {
-                ADJUST_SCORE(DECENT_EFFECT); // Remove their weather benefit
+                switch (aiData->abilities[battlerDef])
+                {
+                case ABILITY_SWIFT_SWIM:
+                    if (AI_GetWeather(aiData) & B_WEATHER_RAIN)
+                        ADJUST_SCORE(DECENT_EFFECT); // Slow 'em down
+                    break;
+                case ABILITY_CHLOROPHYLL:
+                case ABILITY_FLOWER_GIFT:
+                    if (AI_GetWeather(aiData) & B_WEATHER_SUN)
+                        ADJUST_SCORE(DECENT_EFFECT); // Slow 'em down
+                    break;
+                }
             }
             break;
         case HOLD_EFFECT_EJECT_BUTTON:
             //if (!IsRaidBattle() && GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX && gNewBS->dynamaxData.timer[battlerDef] > 1 &&
             if (HasDamagingMove(battlerAtk)
-             || (hasPartner && HasDamagingMove(GetPartnerBattler(battlerAtk))))
-            {
+             || (isDoubleBattle && IsBattlerAlive(BATTLE_PARTNER(battlerAtk)) && HasDamagingMove(BATTLE_PARTNER(battlerAtk))))
                 ADJUST_SCORE(DECENT_EFFECT); // Force 'em out next turn
-            }
             break;
         default:
-            if (GetMoveEffect(move) != EFFECT_BESTOW && aiData->items[battlerAtk] == ITEM_NONE && aiData->items[battlerDef] != ITEM_NONE)
+            if (gMovesInfo[move].effect != EFFECT_BESTOW && aiData->items[battlerAtk] == ITEM_NONE && aiData->items[battlerDef] != ITEM_NONE)
             {
                 switch (aiData->holdEffects[battlerDef])
                 {
@@ -5108,7 +4238,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                         ADJUST_SCORE(DECENT_EFFECT);
                     break;
                 case HOLD_EFFECT_FLAME_ORB:
-                    if (ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
+                    if (ShouldBurn(battlerAtk, battlerAtk))
                         ADJUST_SCORE(DECENT_EFFECT);
                     break;
                 case HOLD_EFFECT_BLACK_SLUDGE:
@@ -5116,17 +4246,11 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                         ADJUST_SCORE(DECENT_EFFECT);
                     break;
                 case HOLD_EFFECT_IRON_BALL:
-                    if (HasMoveWithEffect(battlerAtk, EFFECT_FLING))
+                    if (HasMoveEffect(battlerAtk, EFFECT_FLING))
                         ADJUST_SCORE(DECENT_EFFECT);
                     break;
                 case HOLD_EFFECT_LAGGING_TAIL:
                 case HOLD_EFFECT_STICKY_BARB:
-                    break;
-                case HOLD_EFFECT_UTILITY_UMBRELLA:
-                    if ((AI_GetWeather() & B_WEATHER_SUN) && (aiData->abilities[battlerAtk] == ABILITY_DRY_SKIN || aiData->abilities[battlerDef] == ABILITY_DRY_SKIN))
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    else if (!DoesAbilityBenefitFromSunOrRain(battlerAtk, aiData->abilities[battlerAtk], AI_GetWeather()))
-                        ADJUST_SCORE(WEAK_EFFECT);
                     break;
                 default:
                     ADJUST_SCORE(WEAK_EFFECT);    //other hold effects generally universally good
@@ -5136,12 +4260,12 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         }
         break;
     case EFFECT_CORROSIVE_GAS:
-        if (CanKnockOffItem(battlerDef, battlerAtk, aiData->items[battlerDef]))
+        if (CanKnockOffItem(battlerDef, aiData->items[battlerDef]))
         {
             switch (aiData->holdEffects[battlerDef])
             {
             case HOLD_EFFECT_IRON_BALL:
-                if (HasMoveWithEffect(battlerDef, EFFECT_FLING))
+                if (HasMoveEffect(battlerDef, EFFECT_FLING))
                     ADJUST_SCORE(DECENT_EFFECT);
                 break;
             case HOLD_EFFECT_LAGGING_TAIL:
@@ -5153,50 +4277,74 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             }
         }
         break;
+    case EFFECT_ROLE_PLAY:
+    case EFFECT_DOODLE:
+        if (IsAbilityOfRating(aiData->abilities[battlerDef], 5))
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
     case EFFECT_INGRAIN:
         ADJUST_SCORE(WEAK_EFFECT);
         if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_BIG_ROOT)
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_MAGIC_COAT:
-        if (CanMoveBeBouncedBack(battlerDef, incomingMove))
+        if (IS_MOVE_STATUS(predictedMove) && GetBattlerMoveTargetType(battlerDef, predictedMove) & (MOVE_TARGET_SELECTED | MOVE_TARGET_OPPONENTS_FIELD | MOVE_TARGET_BOTH))
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_RECYCLE:
-        if (GetBattlerPartyState(battlerAtk)->usedHeldItem != ITEM_NONE)
+        if (GetUsedHeldItem(battlerAtk) != ITEM_NONE)
             ADJUST_SCORE(WEAK_EFFECT);
-        if (IsRecycleEncouragedItem(GetBattlerPartyState(battlerAtk)->usedHeldItem))
+        if (IsRecycleEncouragedItem(GetUsedHeldItem(battlerAtk)))
             ADJUST_SCORE(WEAK_EFFECT);
         if (aiData->abilities[battlerAtk] == ABILITY_RIPEN)
         {
-            enum Item item = GetBattlerPartyState(battlerAtk)->usedHeldItem;
-            u32 toHeal = (GetItemHoldEffectParam(item) == 10) ? 10 : gBattleMons[battlerAtk].maxHP / GetItemHoldEffectParam(item);
+            u32 item = GetUsedHeldItem(battlerAtk);
+            u32 toHeal = (ItemId_GetHoldEffectParam(item) == 10) ? 10 : gBattleMons[battlerAtk].maxHP / ItemId_GetHoldEffectParam(item);
 
             if (IsStatBoostingBerry(item) && aiData->hpPercents[battlerAtk] > 60)
                 ADJUST_SCORE(WEAK_EFFECT);
             else if (ShouldRestoreHpBerry(battlerAtk, item) && !CanAIFaintTarget(battlerAtk, battlerDef, 0)
-              && ((AI_GetWhichBattlerFasterOrTies(battlerAtk, battlerDef, TRUE) == 1 && CanTargetFaintAiWithMod(battlerDef, battlerAtk, 0, 0))
+              && ((GetWhichBattlerFasterOrTies(battlerAtk, battlerDef, TRUE) == 1 && CanTargetFaintAiWithMod(battlerDef, battlerAtk, 0, 0))
                || !CanTargetFaintAiWithMod(battlerDef, battlerAtk, toHeal, 0)))
-                ADJUST_SCORE(WEAK_EFFECT);    // Recycle healing berry if we can't otherwise faint the target and the target won't kill us after we activate the berry
+                ADJUST_SCORE(WEAK_EFFECT);    // Recycle healing berry if we can't otherwise faint the target and the target wont kill us after we activate the berry
         }
         break;
-    case EFFECT_DOODLE:
-    case EFFECT_ENTRAINMENT:
-    case EFFECT_GASTRO_ACID:
-    case EFFECT_ROLE_PLAY:
-    case EFFECT_SKILL_SWAP:
-    case EFFECT_OVERWRITE_ABILITY:
-        AbilityChangeScore(battlerAtk, battlerDef, move, &score, aiData);
-        return score;
-    case EFFECT_IMPRISON:
-        if (incomingMove != MOVE_NONE && HasMove(battlerAtk, incomingMove))
+    case EFFECT_RAGING_BULL:
+    case EFFECT_BRICK_BREAK:
+        if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_REFLECT)
             ADJUST_SCORE(DECENT_EFFECT);
-        else if (!IsBattlersFirstTurn(battlerAtk))
+        if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_LIGHTSCREEN)
+            ADJUST_SCORE(DECENT_EFFECT);
+        if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_AURORA_VEIL)
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_SKILL_SWAP:
+        if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+            break;
+        else if (gAbilitiesInfo[aiData->abilities[battlerDef]].aiRating > gAbilitiesInfo[aiData->abilities[battlerAtk]].aiRating)
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_WORRY_SEED:
+    case EFFECT_GASTRO_ACID:
+    case EFFECT_SIMPLE_BEAM:
+        if (IsAbilityOfRating(aiData->abilities[battlerDef], 5))
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_ENTRAINMENT:
+        if (GetActiveGimmick(battlerDef) == GIMMICK_DYNAMAX)
+            break;
+        else if ((IsAbilityOfRating(aiData->abilities[battlerDef], 5) || gAbilitiesInfo[aiData->abilities[battlerAtk]].aiRating <= 0)
+        && (aiData->abilities[battlerDef] != aiData->abilities[battlerAtk] && !(gStatuses3[battlerDef] & STATUS3_GASTRO_ACID)))
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_IMPRISON:
+        if (predictedMove != MOVE_NONE && HasMove(battlerAtk, predictedMove))
+            ADJUST_SCORE(DECENT_EFFECT);
+        else if (gDisableStructs[battlerAtk].isFirstTurn == 0)
             ADJUST_SCORE(WEAK_EFFECT);
         break;
     case EFFECT_REFRESH:
-        if ((gBattleMons[battlerAtk].status1 & STATUS1_CAN_MOVE)
-         && ShouldCureStatus(battlerAtk, battlerAtk, aiData))
+        if (gBattleMons[battlerAtk].status1 & STATUS1_ANY)
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_TAKE_HEART:
@@ -5220,7 +4368,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_GRUDGE:
         break;
     case EFFECT_SNATCH:
-        if (incomingMove != MOVE_NONE && MoveCanBeSnatched(incomingMove))
+        if (predictedMove != MOVE_NONE && gMovesInfo[predictedMove].snatchAffected)
             ADJUST_SCORE(GOOD_EFFECT); // Steal move
         break;
     case EFFECT_MUD_SPORT:
@@ -5230,6 +4378,53 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_WATER_SPORT:
         if (!HasMoveWithType(battlerAtk, TYPE_FIRE) && (HasMoveWithType(battlerDef, TYPE_FIRE)))
             ADJUST_SCORE(WEAK_EFFECT);
+        break;
+    case EFFECT_TICKLE:
+        if (gBattleMons[battlerDef].statStages[STAT_DEF] > 4 && HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL)
+         && aiData->abilities[battlerDef] != ABILITY_CONTRARY && ShouldLowerDefense(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+            ADJUST_SCORE(DECENT_EFFECT);
+        else if (ShouldLowerAttack(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_COSMIC_POWER:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_DEF));
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPDEF));
+        break;
+    case EFFECT_BULK_UP:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ATK));
+        //ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_DEF));
+        break;
+    case EFFECT_CALM_MIND:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPATK));
+        //ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPDEF));
+        break;
+    case EFFECT_GEOMANCY:
+        if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_POWER_HERB)
+            ADJUST_SCORE(GOOD_EFFECT);
+    case EFFECT_QUIVER_DANCE:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPEED));
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPATK));
+        //ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPDEF));
+        break;
+    case EFFECT_VICTORY_DANCE:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPEED));
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ATK));
+        //ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_DEF));
+        break;
+    case EFFECT_SHELL_SMASH:
+        if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_RESTORE_STATS)
+            ADJUST_SCORE(WEAK_EFFECT);
+
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPEED));
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPATK));
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ATK));
+        break;
+    case EFFECT_TIDY_UP:
+        IncreaseTidyUpScore(battlerAtk, battlerDef, move, &score);
+    case EFFECT_DRAGON_DANCE:
+    case EFFECT_SHIFT_GEAR:
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPEED));
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ATK));
         break;
     case EFFECT_GUARD_SWAP:
         if (gBattleMons[battlerDef].statStages[STAT_DEF] > gBattleMons[battlerAtk].statStages[STAT_DEF]
@@ -5248,24 +4443,23 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_POWER_TRICK:
-        if (!gBattleMons[battlerAtk].volatiles.powerTrick
-         && gBattleMons[battlerAtk].defense > gBattleMons[battlerAtk].attack
-         && HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
+        if (!(gStatuses3[battlerAtk] & STATUS3_POWER_TRICK)
+        && gBattleMons[battlerAtk].defense > gBattleMons[battlerAtk].attack
+        && HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_HEART_SWAP:
         {
             bool32 hasHigherStat = FALSE;
-            enum Stat statId;
             //Only use if all target stats are >= attacker stats to prevent infinite loop
-            for (statId = STAT_ATK; statId < NUM_BATTLE_STATS; statId++)
+            for (i = STAT_ATK; i < NUM_BATTLE_STATS; i++)
             {
-                if (gBattleMons[battlerDef].statStages[statId] < gBattleMons[battlerAtk].statStages[statId])
+                if (gBattleMons[battlerDef].statStages[i] < gBattleMons[battlerAtk].statStages[i])
                     break;
-                if (gBattleMons[battlerDef].statStages[statId] > gBattleMons[battlerAtk].statStages[statId])
+                if (gBattleMons[battlerDef].statStages[i] > gBattleMons[battlerAtk].statStages[i])
                     hasHigherStat = TRUE;
             }
-            if (hasHigherStat && statId == NUM_BATTLE_STATS)
+            if (hasHigherStat && i == NUM_BATTLE_STATS)
                 ADJUST_SCORE(DECENT_EFFECT);
         }
         break;
@@ -5274,102 +4468,45 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_GUARD_SPLIT:
-    {
-        u32 atkDefense = gBattleMons[battlerAtk].defense;
-        u32 defDefense = gBattleMons[battlerDef].defense;
-        u32 atkSpDefense = gBattleMons[battlerAtk].spDefense;
-        u32 defSpDefense = gBattleMons[battlerDef].spDefense;
+        {
+            u32 newDefense = (gBattleMons[battlerAtk].defense + gBattleMons[battlerDef].defense) / 2;
+            u32 newSpDef = (gBattleMons[battlerAtk].spDefense + gBattleMons[battlerDef].spDefense) / 2;
 
-        // It's actually * 100 and / 2;
-        u32 newDefense = (atkDefense + defDefense) * 50;
-        u32 newSpDefense = (atkSpDefense + defSpDefense) * 50;
-
-        // We want to massively raise our defense.
-        if (newDefense > atkDefense * GUARD_SPLIT_ALLY_PERCENTAGE)
-            ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-        if (newSpDefense > atkSpDefense * GUARD_SPLIT_ALLY_PERCENTAGE)
-            ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-
-        // We also want to massively lower theirs.
-        if (newDefense < defDefense * GUARD_SPLIT_ENEMY_PERCENTAGE)
-            ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-        if (newSpDefense < defSpDefense * GUARD_SPLIT_ENEMY_PERCENTAGE)
-            ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-
-        ADJUST_SCORE(WORST_EFFECT);
+            if ((newDefense > gBattleMons[battlerAtk].defense && newSpDef >= gBattleMons[battlerAtk].spDefense)
+            || (newSpDef > gBattleMons[battlerAtk].spDefense && newDefense >= gBattleMons[battlerAtk].defense))
+                ADJUST_SCORE(DECENT_EFFECT);
+        }
         break;
-    }
     case EFFECT_POWER_SPLIT:
-    {
-        u32 atkAttack = gBattleMons[battlerAtk].attack;
-        u32 defAttack = gBattleMons[battlerDef].attack;
-        u32 atkSpAttack = gBattleMons[battlerAtk].spAttack;
-        u32 defSpAttack = gBattleMons[battlerDef].spAttack;
-
-        // It's actually * 100 and / 2
-        u32 newAttack = (atkAttack + defAttack) * 50;
-        u32 newSpAtk = (atkSpAttack + defSpAttack) * 50;
-
-        if (HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL) && newAttack > atkAttack * POWER_SPLIT_ALLY_PERCENTAGE)
-            ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-        if (HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_SPECIAL) && newSpAtk > atkSpAttack * POWER_SPLIT_ALLY_PERCENTAGE)
-            ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-        if (newAttack < defAttack * POWER_SPLIT_ENEMY_PERCENTAGE)
-            ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-        if (newSpAtk < defSpAttack * POWER_SPLIT_ENEMY_PERCENTAGE)
-            ADJUST_AND_RETURN_SCORE(GOOD_EFFECT);
-
-        ADJUST_SCORE(WORST_EFFECT);
-        break;
-    }
-    case EFFECT_TERRAIN:
-    {
-        enum BattleTerrain terrain = GetMoveTerrainType(move);
-
-        if (ShouldSetTerrain(battlerAtk, terrain))
         {
+            u32 newAttack = (gBattleMons[battlerAtk].attack + gBattleMons[battlerDef].attack) / 2;
+            u32 newSpAtk = (gBattleMons[battlerAtk].spAttack + gBattleMons[battlerDef].spAttack) / 2;
+
+            if ((newAttack > gBattleMons[battlerAtk].attack && newSpAtk >= gBattleMons[battlerAtk].spAttack)
+            || (newSpAtk > gBattleMons[battlerAtk].spAttack && newAttack >= gBattleMons[battlerAtk].attack))
+                ADJUST_SCORE(DECENT_EFFECT);
+        }
+        break;
+    case EFFECT_ELECTRIC_TERRAIN:
+    case EFFECT_MISTY_TERRAIN:
+        if (gStatuses3[battlerAtk] & STATUS3_YAWN && IsBattlerGrounded(battlerAtk))
+            ADJUST_SCORE(BEST_EFFECT);
+    case EFFECT_GRASSY_TERRAIN:
+    case EFFECT_PSYCHIC_TERRAIN:
+        ADJUST_SCORE(GOOD_EFFECT);
+        if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_TERRAIN_EXTENDER)
             ADJUST_SCORE(GOOD_EFFECT);
-            if ((terrain == B_TERRAIN_ELECTRIC || terrain == B_TERRAIN_MISTY)
-             && gBattleMons[battlerAtk].volatiles.yawn
-             && AI_IsBattlerGrounded(battlerAtk))
-                ADJUST_SCORE(BEST_EFFECT);
-            if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_TERRAIN_EXTENDER || HasBattlerSideMoveWithEffect(battlerAtk, EFFECT_TERRAIN_PULSE))
-                ADJUST_SCORE(WEAK_EFFECT);
-        }
-        break;
-    }
-    case EFFECT_STEEL_ROLLER:
-        {
-            enum BattleTerrain terrain = gFieldTimers.terrain;
-            if (ShouldClearTerrain(battlerAtk, terrain))
-                ADJUST_SCORE(GOOD_EFFECT);
-            if (ShouldSetTerrain(battlerDef, terrain))
-                ADJUST_SCORE(DECENT_EFFECT);
-        }
-        break;
-    case EFFECT_ICE_SPINNER:
-        {
-            enum BattleTerrain terrain = gFieldTimers.terrain;
-            if (ShouldClearTerrain(battlerAtk, terrain))
-                ADJUST_SCORE(GOOD_EFFECT);
-            if (ShouldSetTerrain(battlerDef, terrain))
-                ADJUST_SCORE(DECENT_EFFECT);
-        }
         break;
     case EFFECT_PLEDGE:
-        if (hasPartner && HasMoveWithEffect(GetPartnerBattler(battlerAtk), EFFECT_PLEDGE))
+        if (isDoubleBattle && HasMoveEffect(BATTLE_PARTNER(battlerAtk), EFFECT_PLEDGE))
             ADJUST_SCORE(GOOD_EFFECT); // Partner might use pledge move
         break;
     case EFFECT_TRICK_ROOM:
-        if (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_POWERFUL_STATUS))
+        if (!(AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_POWERFUL_STATUS))
         {
-            if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && ShouldSetFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
+            if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && GetBattlerSideSpeedAverage(battlerAtk) < GetBattlerSideSpeedAverage(battlerDef))
                 ADJUST_SCORE(GOOD_EFFECT);
-            // Set it for next Pokémon in singles.
-            else if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && !hasPartner && (CountUsablePartyMons(battlerAtk) != 0))
-                ADJUST_SCORE(DECENT_EFFECT);
-            // Don't unset it on last turn.
-            else if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer > 1 && ShouldClearFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
+            else if ((gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && GetBattlerSideSpeedAverage(battlerAtk) >= GetBattlerSideSpeedAverage(battlerDef))
                 ADJUST_SCORE(GOOD_EFFECT);
         }
         break;
@@ -5377,7 +4514,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         ADJUST_SCORE(WEAK_EFFECT);
         if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_NONE && aiData->holdEffects[battlerDef] != HOLD_EFFECT_NONE)
             ADJUST_SCORE(WEAK_EFFECT);
-        if (!isBattle1v1 && aiData->holdEffects[GetPartnerBattler(battlerAtk)] == HOLD_EFFECT_NONE && aiData->holdEffects[GetPartnerBattler(battlerDef)] != HOLD_EFFECT_NONE)
+        if (isDoubleBattle && aiData->holdEffects[BATTLE_PARTNER(battlerAtk)] == HOLD_EFFECT_NONE && aiData->holdEffects[BATTLE_PARTNER(battlerDef)] != HOLD_EFFECT_NONE)
             ADJUST_SCORE(WEAK_EFFECT);
         break;
     case EFFECT_WONDER_ROOM:
@@ -5386,24 +4523,19 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_GRAVITY:
-        if (!(gFieldStatuses & STATUS_FIELD_GRAVITY || ShouldClearFieldStatus(battlerAtk, STATUS_FIELD_GRAVITY)))
+        if (!(gFieldStatuses & STATUS_FIELD_GRAVITY))
         {
-            // improve accuracy of Hypnosis
-            if (HasSleepMoveWithLowAccuracy(battlerAtk, battlerDef)
-             || HasSleepMoveWithLowAccuracy(GetPartnerBattler(battlerAtk), battlerDef))
+            if (HasSleepMoveWithLowAccuracy(battlerAtk, battlerDef)) // Has Gravity for a move like Hypnosis
                 IncreaseSleepScore(battlerAtk, battlerDef, move, &score);
-            if (HasMoveWithLowAccuracy(battlerAtk, battlerDef, 90, TRUE)
-             || HasMoveWithLowAccuracy(GetPartnerBattler(battlerAtk), battlerDef, 90, TRUE))
-                ADJUST_SCORE(WEAK_EFFECT);
-            if (ShouldSetFieldStatus(battlerAtk, STATUS_FIELD_GRAVITY))
+            if (HasMoveWithLowAccuracy(battlerAtk, battlerDef, 90, FALSE, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], aiData->holdEffects[battlerAtk], aiData->holdEffects[battlerDef]))
                 ADJUST_SCORE(DECENT_EFFECT);
         }
         break;
     case EFFECT_ION_DELUGE:
         if ((aiData->abilities[battlerAtk] == ABILITY_VOLT_ABSORB
           || aiData->abilities[battlerAtk] == ABILITY_MOTOR_DRIVE
-          || (GetConfig(B_REDIRECT_ABILITY_IMMUNITY) >= GEN_5 && aiData->abilities[battlerAtk] == ABILITY_LIGHTNING_ROD))
-          && predictedType == TYPE_NORMAL)
+          || (B_REDIRECT_ABILITY_IMMUNITY >= GEN_5 && aiData->abilities[battlerAtk] == ABILITY_LIGHTNING_ROD))
+          && gMovesInfo[predictedMove].type == TYPE_NORMAL)
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_FLING:
@@ -5414,8 +4546,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             IncreaseBurnScore(battlerAtk, battlerDef, move, &score);
             break;
         case MOVE_EFFECT_FLINCH:
-            if (ShouldTryToFlinch(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], move))
-                score += 2;
+            score += ShouldTryToFlinch(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], move);
             break;
         case MOVE_EFFECT_PARALYSIS:
             IncreaseParalyzeScore(battlerAtk, battlerDef, move, &score);
@@ -5435,22 +4566,23 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_POWDER:
-        if (incomingMove != MOVE_NONE && !IsBattleMoveStatus(incomingMove) && predictedType == TYPE_FIRE)
+        if (predictedMove != MOVE_NONE && !IS_MOVE_STATUS(predictedMove) && gMovesInfo[predictedMove].type == TYPE_FIRE)
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_TELEKINESIS:
-        if (HasMoveWithLowAccuracy(battlerAtk, battlerDef, 90, FALSE) || !AI_IsBattlerGrounded(battlerDef))
+        if (HasMoveWithLowAccuracy(battlerAtk, battlerDef, 90, FALSE, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], aiData->holdEffects[battlerAtk], aiData->holdEffects[battlerDef])
+          || !IsBattlerGrounded(battlerDef))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_HEAL_BLOCK:
-        if (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY) && incomingMove != MOVE_NONE && IsHealingMove(incomingMove))
+        if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY) && predictedMove != MOVE_NONE && IsHealingMove(predictedMove))
             ADJUST_SCORE(DECENT_EFFECT); // Try to cancel healing move
         else if (HasHealingEffect(battlerDef) || aiData->holdEffects[battlerDef] == HOLD_EFFECT_LEFTOVERS
           || (aiData->holdEffects[battlerDef] == HOLD_EFFECT_BLACK_SLUDGE && IS_BATTLER_OF_TYPE(battlerDef, TYPE_POISON)))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_SOAK:
-        if (HasBattlerSideMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, GetMoveArgType(move)))
+        if (HasMoveWithType(battlerAtk, TYPE_ELECTRIC) || HasMoveWithType(battlerAtk, TYPE_GRASS) || (HasMoveEffect(battlerAtk, EFFECT_SUPER_EFFECTIVE_ON_ARG) && gMovesInfo[move].argument == TYPE_WATER) )
             ADJUST_SCORE(DECENT_EFFECT); // Get some super effective moves
         break;
     case EFFECT_THIRD_TYPE:
@@ -5458,10 +4590,10 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT); // Give target more weaknesses
         break;
     case EFFECT_ELECTRIFY:
-        if (incomingMove != MOVE_NONE
+        if (predictedMove != MOVE_NONE
          && (aiData->abilities[battlerAtk] == ABILITY_VOLT_ABSORB
           || aiData->abilities[battlerAtk] == ABILITY_MOTOR_DRIVE
-          || (GetConfig(B_REDIRECT_ABILITY_IMMUNITY) >= GEN_5 && aiData->abilities[battlerAtk] == ABILITY_LIGHTNING_ROD)))
+          || (B_REDIRECT_ABILITY_IMMUNITY >= GEN_5 && aiData->abilities[battlerAtk] == ABILITY_LIGHTNING_ROD)))
         {
             ADJUST_SCORE(DECENT_EFFECT);
         }
@@ -5471,615 +4603,492 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_FAIRY_LOCK:
-        if (ShouldTrap(battlerAtk, battlerDef, move, DONT_CONSIDER_WRAP_DAMAGE))
+        if (ShouldTrap(battlerAtk, battlerDef, move))
             ADJUST_SCORE(BEST_EFFECT);
         break;
     case EFFECT_QUASH:
-        if (hasPartner && AI_IsSlower(GetPartnerBattler(battlerAtk), battlerDef, aiData->partnerMove, predictedMove, CONSIDER_PRIORITY))
+        if (isDoubleBattle && AI_IsSlower(BATTLE_PARTNER(battlerAtk), battlerDef, aiData->partnerMove, MOVE_NONE, CONSIDER_PRIORITY))
             ADJUST_SCORE(DECENT_EFFECT); // Attacker partner wouldn't go before target
         break;
     case EFFECT_TAILWIND:
-    {
-        if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer > 1)
-            break;
-
-        if (HasBattlerSideMoveWithEffect(battlerAtk, EFFECT_ELECTRO_BALL))
-            ADJUST_SCORE(WEAK_EFFECT);
-
-        if (isBattle1v1)
-        {
-            if (aiData->speedStats[battlerAtk] * 2 > aiData->speedStats[battlerDef])
-                ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_SPEED, 1));
-
-            if (CountUsablePartyMons(battlerAtk) != 0)
-                ADJUST_SCORE(WEAK_EFFECT);
-
-            if (!(gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_TAILWIND))
-            {
-                u32 windAbilityScore = GetWindAbilityScore(battlerAtk, battlerDef, aiData);
-
-                if (windAbilityScore > 0)
-                    ADJUST_SCORE(windAbilityScore);
-            }
-        }
-        else
-        {
-            u32 tailwindScore = 0;
-            u32 speed = aiData->speedStats[battlerAtk];
-            u32 partnerSpeed = aiData->speedStats[GetPartnerBattler(battlerAtk)];
-            u32 foe1Speed = aiData->speedStats[GetBattlerLeftFoe(battlerAtk)];
-            u32 foe2Speed = aiData->speedStats[GetBattlerRightFoe(battlerAtk)];
-
-            if (speed <= foe1Speed && (speed * 2) > foe1Speed)
-                tailwindScore += 1;
-            if (speed <= foe2Speed && (speed * 2) > foe2Speed)
-                tailwindScore += 1;
-            if (partnerSpeed <= foe1Speed && (partnerSpeed * 2) > foe1Speed)
-                tailwindScore += 1;
-            if (partnerSpeed <= foe2Speed && (partnerSpeed * 2) > foe2Speed)
-                tailwindScore += 1;
-
-            if (tailwindScore > 0)
-                tailwindScore += 1;
-
-            ADJUST_SCORE(tailwindScore);
-
-            if (!(gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_TAILWIND))
-            {
-                u32 windAbilityScore = GetWindAbilityScore(battlerAtk, battlerDef, aiData);
-
-                if (IsBattlerAlive(GetPartnerBattler(battlerAtk)))
-                    windAbilityScore += GetWindAbilityScore(GetPartnerBattler(battlerAtk), battlerDef, aiData);
-
-                if (windAbilityScore > 0)
-                    ADJUST_SCORE(windAbilityScore);
-            }
-        }
+        if (GetBattlerSideSpeedAverage(battlerAtk) < GetBattlerSideSpeedAverage(battlerDef))
+            ADJUST_SCORE(GOOD_EFFECT);
         break;
-    }
     case EFFECT_LUCKY_CHANT:
-        if (isBattle1v1 && CountUsablePartyMons(battlerDef) > 0)
+        if (!isDoubleBattle && CountUsablePartyMons(battlerDef) > 0)
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_MAGNET_RISE:
-        if (AI_IsBattlerGrounded(battlerAtk) && HasDamagingMoveOfType(battlerDef, TYPE_GROUND)
+        if (IsBattlerGrounded(battlerAtk) && HasDamagingMoveOfType(battlerDef, TYPE_ELECTRIC)
           && !(effectiveness == UQ_4_12(0.0))) // Doesn't resist ground move
         {
-            if (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) // Attacker goes first
+            if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)) // Attacker goes first
            {
-                if (predictedType == TYPE_GROUND)
+                if (gMovesInfo[predictedMove].type == TYPE_GROUND)
                     ADJUST_SCORE(GOOD_EFFECT); // Cause the enemy's move to fail
                 break;
             }
             else // Opponent Goes First
             {
-                ADJUST_SCORE(DECENT_EFFECT);
+                if (HasDamagingMoveOfType(battlerDef, TYPE_GROUND))
+                    ADJUST_SCORE(DECENT_EFFECT);
                 break;
             }
         }
         break;
     case EFFECT_CAMOUFLAGE:
-        if (incomingMove != MOVE_NONE && AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY) // Attacker goes first
-         && !IsBattleMoveStatus(move) && effectiveness != UQ_4_12(0.0))
+        if (predictedMove != MOVE_NONE && AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY) // Attacker goes first
+         && !IS_MOVE_STATUS(move) && effectiveness != UQ_4_12(0.0))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
-    case EFFECT_REFLECT_DAMAGE:
-        if ((!IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef]) && incomingMove != MOVE_NONE)
-         && (GetNoOfHitsToKOBattler(battlerDef, battlerAtk, predictedMoveSlot, AI_DEFENDING, CONSIDER_ENDURE) >= 2)
-         && GetMoveReflectDamage_DamageCategories(move) & (1u << GetBattleMoveCategory(incomingMove))) // Can reflect back damage
+    case EFFECT_TOXIC_THREAD:
+        IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
+        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_SPEED));
+        break;
+    case EFFECT_COUNTER:
+        if ((!IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef]) && predictedMove != MOVE_NONE)
+         && (GetNoOfHitsToKOBattler(battlerDef, battlerAtk, predictedMoveSlot, AI_DEFENDING_NORMAL) >= 2)
+         && (GetBattleMoveCategory(predictedMove) == DAMAGE_CATEGORY_PHYSICAL))
+            ADJUST_SCORE(GOOD_EFFECT);
+        break;
+    case EFFECT_MIRROR_COAT:
+        if ((!IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef]) && predictedMove != MOVE_NONE)
+         && (GetNoOfHitsToKOBattler(battlerDef, battlerAtk, predictedMoveSlot, AI_DEFENDING_NORMAL) >= 2)
+         && (GetBattleMoveCategory(predictedMove) == DAMAGE_CATEGORY_SPECIAL))
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_SHORE_UP:
-        if ((AI_GetWeather() & B_WEATHER_SANDSTORM) && ShouldRecover(battlerAtk, battlerDef, move, 67))
+        if ((AI_GetWeather(aiData) & B_WEATHER_SANDSTORM) && ShouldRecover(battlerAtk, battlerDef, move, 67))
             ADJUST_SCORE(DECENT_EFFECT);
         else if (ShouldRecover(battlerAtk, battlerDef, move, 50))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_ENDEAVOR:
-        if (AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY) && !CanTargetFaintAi(battlerDef, battlerAtk))
+        if (AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY) && !CanTargetFaintAi(battlerDef, battlerAtk))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_REVIVAL_BLESSING:
         if (GetFirstFaintedPartyIndex(battlerAtk) != PARTY_SIZE)
         {
             ADJUST_SCORE(DECENT_EFFECT);
-            if (aiData->shouldSwitch & (1u << battlerAtk)) // Bad matchup
+            if (AI_DATA->shouldSwitch & (1u << battlerAtk)) // Bad matchup
                 ADJUST_SCORE(WEAK_EFFECT);
-            if (aiData->mostSuitableMonId[battlerAtk] != PARTY_SIZE) // Good mon to send in after
+            if (AI_DATA->mostSuitableMonId[battlerAtk] != PARTY_SIZE) // Good mon to send in after
                 ADJUST_SCORE(WEAK_EFFECT);
         }
         break;
+    //case EFFECT_EXTREME_EVOBOOST: // TODO
+        //break;
+    //case EFFECT_CLANGOROUS_SOUL:  // TODO
+        //break;
+    //case EFFECT_NO_RETREAT:       // TODO
+        //break;
     //case EFFECT_SKY_DROP
         //break;
     case EFFECT_JUNGLE_HEALING:
-    {
-        bool32 canCureSelf = (gBattleMons[battlerAtk].status1 & STATUS1_ANY) && ShouldCureStatus(battlerAtk, battlerAtk, aiData);
-        bool32 canCurePartner = (gBattleMons[GetPartnerBattler(battlerAtk)].status1 & STATUS1_ANY) && ShouldCureStatus(battlerAtk, GetPartnerBattler(battlerAtk), aiData);
-
         if (ShouldRecover(battlerAtk, battlerDef, move, 25)
-         || ShouldRecover(GetPartnerBattler(battlerAtk), battlerDef, move, 25)
-         || canCureSelf
-         || canCurePartner)
+         || ShouldRecover(BATTLE_PARTNER(battlerAtk), battlerDef, move, 25)
+         || gBattleMons[battlerAtk].status1 & STATUS1_ANY
+         || gBattleMons[BATTLE_PARTNER(battlerAtk)].status1 & STATUS1_ANY)
             ADJUST_SCORE(GOOD_EFFECT);
-        break;
-    }
-    case EFFECT_RAPID_SPIN:
-        if ((AreAnyHazardsOnSide(GetBattlerSide(battlerAtk)) && CountUsablePartyMons(battlerAtk) != 0)
-         || (gBattleMons[battlerAtk].volatiles.leechSeed || gBattleMons[battlerAtk].volatiles.wrapped))
-            ADJUST_SCORE(GOOD_EFFECT);
-        break;
-    case EFFECT_SMACK_DOWN:
-        if (!AI_IsBattlerGrounded(battlerDef) && HasDamagingMoveOfType(battlerAtk, TYPE_GROUND) && !CanTargetFaintAi(battlerDef, battlerAtk))
-            ADJUST_SCORE(DECENT_EFFECT);
-        break;
-    case EFFECT_KNOCK_OFF:
-        if (CanKnockOffItem(battlerDef, battlerAtk, aiData->items[battlerDef]))
-        {
-            switch (aiData->holdEffects[battlerDef])
-            {
-            case HOLD_EFFECT_IRON_BALL:
-                if (HasMoveWithEffect(battlerDef, EFFECT_FLING))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case HOLD_EFFECT_LAGGING_TAIL:
-            case HOLD_EFFECT_STICKY_BARB:
-                break;
-            default:
-                ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            }
-        }
-        break;
-    case EFFECT_STEAL_ITEM:
-        {
-            bool32 canSteal = FALSE;
-
-            if (B_TRAINERS_KNOCK_OFF_ITEMS == TRUE)
-                canSteal = TRUE;
-
-            if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER || IsOnPlayerSide(battlerAtk))
-                canSteal = TRUE;
-
-            if (canSteal && aiData->items[battlerAtk] == ITEM_NONE
-             && aiData->items[battlerDef] != ITEM_NONE
-             && CanBattlerGetOrLoseItem(battlerDef, battlerAtk, aiData->items[battlerDef])
-             && CanBattlerGetOrLoseItem(battlerAtk, battlerDef, aiData->items[battlerDef])
-             && !HasMoveWithEffect(battlerAtk, EFFECT_ACROBATICS)
-             && aiData->abilities[battlerDef] != ABILITY_STICKY_HOLD)
-            {
-                switch (aiData->holdEffects[battlerDef])
-                {
-                case HOLD_EFFECT_NONE:
-                    break;
-                case HOLD_EFFECT_CHOICE_BAND:
-                case HOLD_EFFECT_CHOICE_SCARF:
-                case HOLD_EFFECT_CHOICE_SPECS:
-                    ADJUST_SCORE(DECENT_EFFECT);
-                    break;
-                case HOLD_EFFECT_TOXIC_ORB:
-                    if (ShouldPoison(battlerAtk, battlerAtk))
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    break;
-                case HOLD_EFFECT_FLAME_ORB:
-                    if (ShouldBurn(battlerAtk, battlerAtk, aiData->abilities[battlerAtk]))
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    break;
-                case HOLD_EFFECT_BLACK_SLUDGE:
-                    if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_POISON))
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    break;
-                case HOLD_EFFECT_IRON_BALL:
-                    if (HasMoveWithEffect(battlerAtk, EFFECT_FLING))
-                        ADJUST_SCORE(DECENT_EFFECT);
-                    break;
-                case HOLD_EFFECT_LAGGING_TAIL:
-                case HOLD_EFFECT_STICKY_BARB:
-                    break;
-                default:
-                    ADJUST_SCORE(WEAK_EFFECT);
-                    break;
-                }
-            }
-            break;
-        }
-        break;
-    default:
         break;
     } // move effect checks
 
-    return score;
-}
-
-static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, struct AiLogicData *aiData)
-{
-    // move data
-    s32 score = 0;
-
-    enum Move incomingMove = GetIncomingMove(battlerAtk, battlerDef, aiData);
-    u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);
-    enum Move defBestMoves[MAX_MON_MOVES] = {MOVE_NONE};
-
-    // Set battlerDef best dmg moves
-    GetBestDmgMovesFromBattler(battlerDef, battlerAtk, AI_DEFENDING, defBestMoves);
-
-    if (IsSheerForceAffected(move, aiData->abilities[battlerAtk])
-     && !(move == MOVE_ORDER_UP && gBattleStruct->battlerState[battlerAtk].commanderSpecies != SPECIES_NONE))
-    {
-        return score;
-    }
-
     // check move additional effects that are likely to happen
-    for (u32 effectId = 0; effectId < additionalEffectCount; effectId++)
+    for (i = 0; i < gMovesInfo[move].numAdditionalEffects; i++)
     {
-        const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectId);
-
         // Only consider effects with a guaranteed chance to happen
-        if (!MoveEffectIsGuaranteed(battlerAtk, aiData->abilities[battlerAtk], additionalEffect))
+        if (!MoveEffectIsGuaranteed(battlerAtk, aiData->abilities[battlerAtk], &gMovesInfo[move].additionalEffects[i]))
             continue;
 
         // Consider move effects that target self
-        if (additionalEffect->self)
+        if (gMovesInfo[move].additionalEffects[i].self)
         {
-            switch (additionalEffect->moveEffect)
+            u32 StageStatId;
+
+            if (aiData->abilities[battlerAtk] != ABILITY_CONTRARY)
             {
-            case MOVE_EFFECT_STAT_PLUS:
-            case MOVE_EFFECT_STAT_MINUS:
-                for (enum Stat i = STAT_ATK; i < NUM_BATTLE_STATS; i++)
+                switch (gMovesInfo[move].additionalEffects[i].moveEffect)
                 {
-                    enum Stat stat = sAccurateStatOrder[i];
-                    s32 stage = GetStatStage(stat, additionalEffect);
-
-                    if (stage == 0)
-                        continue;
-
-                    if (additionalEffect->moveEffect == MOVE_EFFECT_STAT_MINUS)
-                        stage = -1 * stage;
-
-                    stage = AI_GetAdjustedStatStage(battlerAtk, move, stage);
-
-                    if (stage < 0)
-                        continue;
-
-                    ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, stat, stage));
-                }
-                break;
-            case MOVE_EFFECT_ORDER_UP:
-            {
-                enum Stat stat = STAT_ATK;
-                bool32 commanderAffected = TRUE;
-
-                switch (gBattleStruct->battlerState[battlerAtk].commanderSpecies)
-                {
-                case SPECIES_TATSUGIRI_CURLY:
-                    stat = STAT_ATK;
+                case MOVE_EFFECT_ATK_PLUS_1:
+                case MOVE_EFFECT_DEF_PLUS_1:
+                case MOVE_EFFECT_SPD_PLUS_1:
+                case MOVE_EFFECT_SP_ATK_PLUS_1:
+                case MOVE_EFFECT_SP_DEF_PLUS_1:
+                    StageStatId = STAT_CHANGE_ATK + gMovesInfo[move].additionalEffects[i].moveEffect - MOVE_EFFECT_ATK_PLUS_1;
+                    ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, StageStatId));
                     break;
-                case SPECIES_TATSUGIRI_DROOPY:
-                    stat = STAT_DEF;
+                case MOVE_EFFECT_ATK_PLUS_2:
+                case MOVE_EFFECT_DEF_PLUS_2:
+                case MOVE_EFFECT_SPD_PLUS_2:
+                case MOVE_EFFECT_SP_ATK_PLUS_2:
+                case MOVE_EFFECT_SP_DEF_PLUS_2:
+                    StageStatId = STAT_CHANGE_ATK_2 + gMovesInfo[move].additionalEffects[i].moveEffect - MOVE_EFFECT_ATK_PLUS_1;
+                    ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, StageStatId));
                     break;
-                case SPECIES_TATSUGIRI_STRETCHY:
-                    stat = STAT_SPEED;
+                case MOVE_EFFECT_ACC_PLUS_1:
+                case MOVE_EFFECT_ACC_PLUS_2:
+                    ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_ACC));
                     break;
-                default:
-                    commanderAffected = FALSE;
+                case MOVE_EFFECT_EVS_PLUS_1:
+                case MOVE_EFFECT_EVS_PLUS_2:
+                    ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_CHANGE_EVASION));
+                    break;
+                case MOVE_EFFECT_RAPID_SPIN:
+                    if ((gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_HAZARDS_ANY && CountUsablePartyMons(battlerAtk) != 0)
+                    || (gStatuses3[battlerAtk] & STATUS3_LEECHSEED || gBattleMons[battlerAtk].status2 & STATUS2_WRAPPED))
+                        ADJUST_SCORE(GOOD_EFFECT);
                     break;
                 }
-
-                if (commanderAffected)
-                    ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, stat, 1));
-                break;
             }
-            default:
-                break;
+            else
+            {
+                switch (gMovesInfo[move].additionalEffects[i].moveEffect)
+                {
+                case MOVE_EFFECT_ATK_MINUS_1:
+                case MOVE_EFFECT_DEF_MINUS_1:
+                case MOVE_EFFECT_SPD_MINUS_1:
+                case MOVE_EFFECT_SP_ATK_MINUS_1:
+                case MOVE_EFFECT_SP_DEF_MINUS_1:
+                    StageStatId = STAT_CHANGE_ATK + gMovesInfo[move].additionalEffects[i].moveEffect - MOVE_EFFECT_ATK_MINUS_1;
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, StageStatId));
+                    break;
+                case MOVE_EFFECT_ATK_MINUS_2:
+                case MOVE_EFFECT_DEF_MINUS_2:
+                case MOVE_EFFECT_SPD_MINUS_2:
+                case MOVE_EFFECT_SP_ATK_MINUS_2:
+                case MOVE_EFFECT_SP_DEF_MINUS_2:
+                    StageStatId = STAT_CHANGE_ATK + gMovesInfo[move].additionalEffects[i].moveEffect - MOVE_EFFECT_ATK_MINUS_2;
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, StageStatId));
+                    break;
+                case MOVE_EFFECT_ACC_MINUS_1:
+                case MOVE_EFFECT_ACC_MINUS_2:
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_CHANGE_ACC));
+                    break;
+                case MOVE_EFFECT_EVS_MINUS_1:
+                case MOVE_EFFECT_EVS_MINUS_2:
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_CHANGE_EVASION));
+                    break;
+                case MOVE_EFFECT_DEF_SPDEF_DOWN:
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_CHANGE_DEF));
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_CHANGE_SPDEF));
+                    break;
+                case MOVE_EFFECT_ATK_DEF_DOWN:
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_CHANGE_ATK));
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_CHANGE_DEF));
+                    break;
+                case MOVE_EFFECT_V_CREATE:
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_CHANGE_DEF));
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_CHANGE_SPEED));
+                    ADJUST_SCORE(IncreaseStatUpScoreContrary(battlerAtk, battlerDef, STAT_CHANGE_SPDEF));
+                    break;
+                }
             }
         }
         else // consider move effects that hinder the target
         {
-            if (IsAdditionalEffectBlocked(battlerAtk, aiData->abilities[battlerAtk], battlerDef, aiData->abilities[battlerDef], move))
-                continue;
-
-            switch (additionalEffect->moveEffect)
+            switch (gMovesInfo[move].additionalEffects[i].moveEffect)
             {
-            case MOVE_EFFECT_ABSORB:
-                if (ShouldAbsorb(battlerAtk, battlerDef, move, additionalEffect->argument.absorbPercentage))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_STAT_PLUS:
-                for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
-                {
-                    s32 stage = GetStatStage(stat, additionalEffect);
-
-                    if (stage == 0)
-                        continue;
-
-                    if (aiData->abilities[battlerDef] == ABILITY_CONTRARY)
-                        stage = -1 * stage;
-
-                    if (stage > 0)
-                        continue;
-
-                    ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, stat, stage));
-                }
-                break;
-            case MOVE_EFFECT_STAT_MINUS:
-                for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
-                {
-                    s32 stage = -1 * GetStatStage(stat, additionalEffect);
-
-                    if (stage == 0)
-                        continue;
-
-                    if (aiData->abilities[battlerDef] == ABILITY_CONTRARY)
-                        stage = -1 * stage;
-
-                    if (stage > 0)
-                        continue;
-
-                    ADJUST_SCORE(IncreaseStatDownScore(battlerAtk, battlerDef, stat));
-                }
-                break;
-            case MOVE_EFFECT_FLINCH:
-                if (ShouldTryToFlinch(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], move))
-                    score += 2;
-                break;
-            case MOVE_EFFECT_POISON:
-                IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
-                break;
-            case MOVE_EFFECT_CLEAR_SMOG:
-            {
-                enum MoveTarget target = AI_GetBattlerMoveTargetType(battlerAtk, move);
-                bool32 moveTargetsBothOpponents = HasTwoOpponents(battlerAtk)
-                                               && (target == TARGET_FIELD || target == TARGET_ALL_BATTLERS || IsSpreadMove(target));
-
-                score += AI_TryToClearStats(battlerAtk, battlerDef, moveTargetsBothOpponents);
-                break;
-            }
-            case MOVE_EFFECT_BUG_BITE:   // And pluck
-                if (gBattleMons[battlerDef].volatiles.substitute || aiData->abilities[battlerDef] == ABILITY_STICKY_HOLD)
+                case MOVE_EFFECT_FLINCH:
+                    score += ShouldTryToFlinch(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], move);
                     break;
-                else if (GetItemPocket(aiData->items[battlerDef]) == POCKET_BERRIES)
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_INCINERATE:
-                if (gBattleMons[battlerDef].volatiles.substitute || aiData->abilities[battlerDef] == ABILITY_STICKY_HOLD)
-                    break;
-                else if (GetItemPocket(aiData->items[battlerDef]) == POCKET_BERRIES || aiData->holdEffects[battlerDef] == HOLD_EFFECT_GEMS)
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_STEALTH_ROCK:
-                if (AI_ShouldSetUpHazards(battlerAtk, battlerDef, move, aiData))
-                {
-                    if (IsBattlersFirstTurn(battlerAtk))
-                        ADJUST_SCORE(BEST_EFFECT);
-                    else
-                        ADJUST_SCORE(DECENT_EFFECT);
-                }
-                break;
-            case MOVE_EFFECT_FEINT:
-                if (GetMoveEffect(incomingMove) == EFFECT_PROTECT)
-                    ADJUST_SCORE(GOOD_EFFECT);
-                break;
-            case MOVE_EFFECT_THROAT_CHOP:
-                for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
-                {
-                    if (defBestMoves[moveIndex] == MOVE_NONE)
-                    {
+                case MOVE_EFFECT_SPD_MINUS_1:
+                case MOVE_EFFECT_SPD_MINUS_2:
+                    if (!ShouldLowerSpeed(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
                         break;
-                    }
-                    else
+                case MOVE_EFFECT_ATK_MINUS_1:
+                case MOVE_EFFECT_DEF_MINUS_1:
+                case MOVE_EFFECT_SP_ATK_MINUS_1:
+                case MOVE_EFFECT_SP_DEF_MINUS_1:
+                case MOVE_EFFECT_ACC_MINUS_1:
+                case MOVE_EFFECT_EVS_MINUS_1:
+                case MOVE_EFFECT_ATK_MINUS_2:
+                case MOVE_EFFECT_DEF_MINUS_2:
+                case MOVE_EFFECT_SP_ATK_MINUS_2:
+                case MOVE_EFFECT_SP_DEF_MINUS_2:
+                case MOVE_EFFECT_ACC_MINUS_2:
+                case MOVE_EFFECT_EVS_MINUS_2:
+                    if (ShouldLowerStat(battlerDef, aiData->abilities[battlerDef], GetStatBeingLoweredFromMoveEffect(gMovesInfo[move].additionalEffects[i].moveEffect)))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case MOVE_EFFECT_POISON:
+                    IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
+                    break;
+                case MOVE_EFFECT_CLEAR_SMOG:
+                    score += AI_TryToClearStats(battlerAtk, battlerDef, FALSE);
+                    break;
+                case MOVE_EFFECT_BUG_BITE:   // And pluck
+                    if (gBattleMons[battlerDef].status2 & STATUS2_SUBSTITUTE || aiData->abilities[battlerDef] == ABILITY_STICKY_HOLD)
+                        break;
+                    else if (ItemId_GetPocket(aiData->items[battlerDef]) == POCKET_BERRIES)
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case MOVE_EFFECT_INCINERATE:
+                    if (gBattleMons[battlerDef].status2 & STATUS2_SUBSTITUTE || aiData->abilities[battlerDef] == ABILITY_STICKY_HOLD)
+                        break;
+                    else if (ItemId_GetPocket(aiData->items[battlerDef]) == POCKET_BERRIES || aiData->holdEffects[battlerDef] == HOLD_EFFECT_GEMS)
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case MOVE_EFFECT_SMACK_DOWN:
+                    if (!IsBattlerGrounded(battlerDef) && HasDamagingMoveOfType(battlerAtk, TYPE_GROUND) && !CanTargetFaintAi(battlerDef, battlerAtk))
+                        ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                case MOVE_EFFECT_KNOCK_OFF:
+                    if (CanKnockOffItem(battlerDef, aiData->items[battlerDef]))
                     {
-                        if (IsSoundMove(defBestMoves[moveIndex]))
+                        switch (aiData->holdEffects[battlerDef])
                         {
-                            enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, aiData);
-
-                            if (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))
-                            {
-                                ADJUST_SCORE(GOOD_EFFECT);
-                                break;
-                            }
-                            else
-                            {
+                        case HOLD_EFFECT_IRON_BALL:
+                            if (HasMoveEffect(battlerDef, EFFECT_FLING))
                                 ADJUST_SCORE(DECENT_EFFECT);
+                            break;
+                        case HOLD_EFFECT_LAGGING_TAIL:
+                        case HOLD_EFFECT_STICKY_BARB:
+                            break;
+                        default:
+                            ADJUST_SCORE(DECENT_EFFECT);
+                            break;
+                        }
+                    }
+                    break;
+                case MOVE_EFFECT_STEAL_ITEM:
+                    {
+                        bool32 canSteal = FALSE;
+
+                        if (B_TRAINERS_KNOCK_OFF_ITEMS == TRUE)
+                            canSteal = TRUE;
+                        if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER || GetBattlerSide(battlerAtk) == B_SIDE_PLAYER)
+                            canSteal = TRUE;
+
+                        if (canSteal && aiData->items[battlerAtk] == ITEM_NONE
+                        && aiData->items[battlerDef] != ITEM_NONE
+                        && CanBattlerGetOrLoseItem(battlerDef, aiData->items[battlerDef])
+                        && CanBattlerGetOrLoseItem(battlerAtk, aiData->items[battlerDef])
+                        && !HasMoveEffect(battlerAtk, EFFECT_ACROBATICS)
+                        && aiData->abilities[battlerDef] != ABILITY_STICKY_HOLD)
+                        {
+                            switch (aiData->holdEffects[battlerDef])
+                            {
+                            case HOLD_EFFECT_NONE:
+                                break;
+                            case HOLD_EFFECT_CHOICE_BAND:
+                            case HOLD_EFFECT_CHOICE_SCARF:
+                            case HOLD_EFFECT_CHOICE_SPECS:
+                                ADJUST_SCORE(DECENT_EFFECT);
+                                break;
+                            case HOLD_EFFECT_TOXIC_ORB:
+                                if (ShouldPoison(battlerAtk, battlerAtk))
+                                    ADJUST_SCORE(DECENT_EFFECT);
+                                break;
+                            case HOLD_EFFECT_FLAME_ORB:
+                                if (ShouldBurn(battlerAtk, battlerAtk))
+                                    ADJUST_SCORE(DECENT_EFFECT);
+                                break;
+                            case HOLD_EFFECT_BLACK_SLUDGE:
+                                if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_POISON))
+                                    ADJUST_SCORE(DECENT_EFFECT);
+                                break;
+                            case HOLD_EFFECT_IRON_BALL:
+                                if (HasMoveEffect(battlerAtk, EFFECT_FLING))
+                                    ADJUST_SCORE(DECENT_EFFECT);
+                                break;
+                            case HOLD_EFFECT_LAGGING_TAIL:
+                            case HOLD_EFFECT_STICKY_BARB:
+                                break;
+                            default:
+                                ADJUST_SCORE(WEAK_EFFECT);
                                 break;
                             }
                         }
+                        break;
                     }
-                }
-                break;
-            case MOVE_EFFECT_WRAP:
-                if (!HasMoveWithEffect(battlerDef, EFFECT_RAPID_SPIN) && ShouldTrap(battlerAtk, battlerDef, move, CONSIDER_WRAP_DAMAGE))
-                    ADJUST_SCORE(BEST_EFFECT);
-                break;
-            case MOVE_EFFECT_SALT_CURE:
-                if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_WATER) || IS_BATTLER_OF_TYPE(battlerDef, TYPE_STEEL))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_SUN:
-                if (ShouldSetWeather(battlerAtk, B_WEATHER_SUN))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                if (ShouldClearWeather(battlerAtk, B_WEATHER_SUN))
-                    ADJUST_SCORE(BAD_EFFECT);
-                break;
-            case MOVE_EFFECT_RAIN:
-                if (ShouldSetWeather(battlerAtk, B_WEATHER_RAIN))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                if (ShouldClearWeather(battlerAtk, B_WEATHER_RAIN))
-                    ADJUST_SCORE(BAD_EFFECT);
-                break;
-            case MOVE_EFFECT_SANDSTORM:
-                if (ShouldSetWeather(battlerAtk, B_WEATHER_SANDSTORM))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                if (ShouldClearWeather(battlerAtk, B_WEATHER_SANDSTORM))
-                    ADJUST_SCORE(BAD_EFFECT);
-                break;
-            case MOVE_EFFECT_HAIL:
-                if (ShouldSetWeather(battlerAtk, B_WEATHER_HAIL))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                if (ShouldClearWeather(battlerAtk, B_WEATHER_HAIL))
-                    ADJUST_SCORE(BAD_EFFECT);
-                break;
-            case MOVE_EFFECT_MISTY_TERRAIN:
-                if (ShouldClearTerrain(battlerAtk, B_TERRAIN_MISTY))
-                {
-                    ADJUST_SCORE(BAD_EFFECT);
                     break;
-                }
-                if (ShouldSetTerrain(battlerAtk, B_TERRAIN_MISTY)
-                 || ShouldClearTerrain(battlerAtk, gFieldTimers.terrain))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_GRASSY_TERRAIN:
-                if (ShouldClearTerrain(battlerAtk, B_TERRAIN_GRASSY))
-                {
-                    ADJUST_SCORE(BAD_EFFECT);
+                case MOVE_EFFECT_STEALTH_ROCK:
+                case MOVE_EFFECT_SPIKES:
+                    if (AI_ShouldSetUpHazards(battlerAtk, battlerDef, aiData));
+                    {
+                        if (gDisableStructs[battlerAtk].isFirstTurn)
+                            ADJUST_SCORE(BEST_EFFECT);
+                        else
+                            ADJUST_SCORE(DECENT_EFFECT);
+                    }
                     break;
-                }
-                if (ShouldSetTerrain(battlerAtk, B_TERRAIN_GRASSY)
-                 || ShouldClearTerrain(battlerAtk, gFieldTimers.terrain))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_ELECTRIC_TERRAIN:
-                if (ShouldClearTerrain(battlerAtk, B_TERRAIN_ELECTRIC))
-                {
-                    ADJUST_SCORE(BAD_EFFECT);
+                case MOVE_EFFECT_FEINT:
+                    if (gMovesInfo[predictedMove].effect == EFFECT_PROTECT)
+                        ADJUST_SCORE(GOOD_EFFECT);
                     break;
-                }
-                if (ShouldSetTerrain(battlerAtk, B_TERRAIN_ELECTRIC)
-                 || ShouldClearTerrain(battlerAtk, gFieldTimers.terrain))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_PSYCHIC_TERRAIN:
-                if (ShouldClearTerrain(battlerAtk, B_TERRAIN_PSYCHIC))
-                {
-                    ADJUST_SCORE(BAD_EFFECT);
+                case MOVE_EFFECT_THROAT_CHOP:
+                    if (gMovesInfo[GetBestDmgMoveFromBattler(battlerDef, battlerAtk, AI_DEFENDING_NORMAL)].soundMove)
+                    {
+                        if (AI_IsFaster(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY))
+                            ADJUST_SCORE(GOOD_EFFECT);
+                        else
+                            ADJUST_SCORE(DECENT_EFFECT);
+                    }
                     break;
-                }
-                if (ShouldSetTerrain(battlerAtk, B_TERRAIN_PSYCHIC)
-                 || ShouldClearTerrain(battlerAtk, gFieldTimers.terrain))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_GRAVITY:
-                if (!(gFieldStatuses & STATUS_FIELD_GRAVITY) && ShouldSetFieldStatus(battlerAtk, STATUS_FIELD_GRAVITY))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_AURORA_VEIL:
-                if (ShouldSetScreen(battlerAtk, battlerDef, EFFECT_AURORA_VEIL))
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_REMOVE_STATUS:
-                if (gBattleMons[battlerDef].status1 & GetMoveEffectArg_Status(move))
-                {
-                    if (ShouldCureStatus(battlerAtk, battlerDef, aiData))
+                case MOVE_EFFECT_WRAP:
+                    if (!HasMoveWithAdditionalEffect(battlerDef, MOVE_EFFECT_RAPID_SPIN) && ShouldTrap(battlerAtk, battlerDef, move))
+                        ADJUST_SCORE(BEST_EFFECT);
+                    break;
+                case MOVE_EFFECT_SALT_CURE:
+                    if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_WATER) || IS_BATTLER_OF_TYPE(battlerDef, TYPE_STEEL))
                         ADJUST_SCORE(DECENT_EFFECT);
-                    else if (aiData->holdEffects[battlerDef] == HOLD_EFFECT_FLAME_ORB || aiData->holdEffects[battlerDef] == HOLD_EFFECT_TOXIC_ORB)
-                        ADJUST_SCORE(WEAK_EFFECT);
-                    else
-                        ADJUST_SCORE(BAD_EFFECT);
-                }
-                break;
-            case MOVE_EFFECT_BREAK_SCREEN:
-                if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_REFLECT)
-                    ADJUST_SCORE(DECENT_EFFECT);
-                if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_LIGHTSCREEN)
-                    ADJUST_SCORE(DECENT_EFFECT);
-                if (gSideStatuses[GetBattlerSide(battlerDef)] & SIDE_STATUS_AURORA_VEIL)
-                    ADJUST_SCORE(DECENT_EFFECT);
-                break;
-            case MOVE_EFFECT_STEAL_STATS:
-                ADJUST_SCORE(AI_ShouldCopyStatChanges(battlerAtk, battlerDef));
-                break;
-            default:
-                break;
+                    break;
+
             }
         }
     }
+
     return score;
 }
 
 // AI_FLAG_CHECK_VIABILITY - Chooses best possible move to hit player
-static s32 AI_CheckViability(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_CheckViability(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    struct AiLogicData *aiData = gAiLogicData;
-
     // Targeting partner, check benefits of doing that instead
-    if (IsTargetingPartner(battlerAtk, battlerDef))
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
         return score;
 
-    if (GetMovePower(move) != 0)
+    if (gMovesInfo[move].power)
     {
-        if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, gAiThinkingStruct->movesetIndex, AI_ATTACKING, CONSIDER_ENDURE) == 0)
+        if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, AI_THINKING_STRUCT->movesetIndex, AI_ATTACKING_ON_FIELD) == 0)
             ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS); // No point in checking the move further so return early
-        else
-        {
-            if (gAiThinkingStruct->aiFlags[battlerAtk] & (AI_FLAG_RISKY | AI_FLAG_PREFER_HIGHEST_DAMAGE_MOVE)
-                && IsBestDmgMove(battlerAtk, battlerDef, AI_ATTACKING, move))
-                ADJUST_SCORE(BEST_DAMAGE_MOVE);
-        }
+        // else
+        // {
+        //     if (AI_THINKING_STRUCT->aiFlags[battlerAtk] & (AI_FLAG_RISKY | AI_FLAG_PREFER_STRONGEST_MOVE)
+        //         && GetBestDmgMoveFromBattler(battlerAtk, battlerDef, AI_ATTACKING_ON_FIELD) == move)
+        //         ADJUST_SCORE(BEST_DAMAGE_MOVE);
+        // }
     }
 
-    if (IsDoubleBattle()
-     && AI_GetBattlerMoveTargetType(battlerAtk, move) == TARGET_SELECTED
-     && !IsBattleMoveStatus(move)
-     && gBattleMons[battlerAtk].volatiles.battlerWithSureHit == battlerDef + 1)
-        ADJUST_SCORE(WEAK_EFFECT);
-
-    ADJUST_SCORE(AI_CalcMoveEffectScore(battlerAtk, battlerDef, move, aiData));
-    ADJUST_SCORE(AI_CalcAdditionalEffectScore(battlerAtk, battlerDef, move, aiData));
-    ADJUST_SCORE(AI_CalcHoldEffectMoveScore(battlerAtk, battlerDef, move, aiData));
+    ADJUST_SCORE(AI_CalcMoveEffectScore(battlerAtk, battlerDef, move));
 
     return score;
 }
 
 // Effects that are encouraged on the first turn of battle
-static s32 AI_ForceSetupFirstTurn(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_ForceSetupFirstTurn(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    if (IsTargetingPartner(battlerAtk, battlerDef)
+    u8 i;
+
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef)
       || gBattleResults.battleTurnCounter != 0)
         return score;
 
-    enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
-
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_SMART_SWITCHING
-      && AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
+    if (AI_THINKING_STRUCT->aiFlags[battlerAtk] & AI_FLAG_SMART_SWITCHING
+      && AI_IsSlower(battlerAtk, battlerDef, move, MOVE_NONE, CONSIDER_PRIORITY)
       && CanTargetFaintAi(battlerDef, battlerAtk)
-      && GetBattleMovePriority(battlerAtk, gAiLogicData->abilities[battlerAtk], move) == 0)
+      && GetMovePriority(battlerAtk, move) == 0)
     {
         RETURN_SCORE_MINUS(20);    // No point in setting up if you will faint. Should just switch if possible..
     }
 
     // check effects to prioritize first turn
-    switch (GetMoveEffect(move))
+    switch (gMovesInfo[move].effect)
     {
+    case EFFECT_ATTACK_UP:
+    case EFFECT_ATTACK_UP_USER_ALLY:
+    case EFFECT_DEFENSE_UP:
+    case EFFECT_SPEED_UP:
+    case EFFECT_SPECIAL_ATTACK_UP:
+    case EFFECT_SPECIAL_DEFENSE_UP:
+    case EFFECT_ACCURACY_UP:
+    case EFFECT_EVASION_UP:
+    case EFFECT_ATTACK_DOWN:
+    case EFFECT_DEFENSE_DOWN:
+    case EFFECT_SPEED_DOWN:
+    case EFFECT_SPECIAL_ATTACK_DOWN:
+    case EFFECT_SPECIAL_DEFENSE_DOWN:
+    case EFFECT_ACCURACY_DOWN:
+    case EFFECT_EVASION_DOWN:
     case EFFECT_CONVERSION:
     case EFFECT_LIGHT_SCREEN:
     case EFFECT_FOCUS_ENERGY:
     case EFFECT_CONFUSE:
+    case EFFECT_ATTACK_UP_2:
+    case EFFECT_DEFENSE_UP_2:
+    case EFFECT_DEFENSE_UP_3:
+    case EFFECT_SPEED_UP_2:
+    case EFFECT_SPECIAL_ATTACK_UP_2:
+    case EFFECT_SPECIAL_ATTACK_UP_3:
+    case EFFECT_SPECIAL_DEFENSE_UP_2:
+    case EFFECT_ACCURACY_UP_2:
+    case EFFECT_EVASION_UP_2:
+    case EFFECT_ATTACK_DOWN_2:
+    case EFFECT_DEFENSE_DOWN_2:
+    case EFFECT_SPEED_DOWN_2:
+    case EFFECT_SPECIAL_ATTACK_DOWN_2:
+    case EFFECT_SPECIAL_DEFENSE_DOWN_2:
+    case EFFECT_ACCURACY_DOWN_2:
+    case EFFECT_EVASION_DOWN_2:
     case EFFECT_REFLECT:
-    case EFFECT_NON_VOLATILE_STATUS:
+    case EFFECT_POISON:
+    case EFFECT_PARALYZE:
     case EFFECT_SUBSTITUTE:
     case EFFECT_LEECH_SEED:
+    case EFFECT_MINIMIZE:
     case EFFECT_CURSE:
     case EFFECT_SWAGGER:
     case EFFECT_CAMOUFLAGE:
     case EFFECT_YAWN:
+    case EFFECT_DEFENSE_CURL:
     case EFFECT_TORMENT:
+    case EFFECT_FLATTER:
+    case EFFECT_WILL_O_WISP:
     case EFFECT_INGRAIN:
     case EFFECT_IMPRISON:
+    case EFFECT_TICKLE:
+    case EFFECT_COSMIC_POWER:
+    case EFFECT_BULK_UP:
+    case EFFECT_CALM_MIND:
     case EFFECT_ACUPRESSURE:
-    case EFFECT_TERRAIN:
+    case EFFECT_AUTOTOMIZE:
+    case EFFECT_SHIFT_GEAR:
+    case EFFECT_SHELL_SMASH:
+    case EFFECT_GROWTH:
+    case EFFECT_QUIVER_DANCE:
+    case EFFECT_ATTACK_SPATK_UP:
+    case EFFECT_ATTACK_ACCURACY_UP:
+    case EFFECT_PSYCHIC_TERRAIN:
+    case EFFECT_GRASSY_TERRAIN:
+    case EFFECT_ELECTRIC_TERRAIN:
+    case EFFECT_MISTY_TERRAIN:
     case EFFECT_STEALTH_ROCK:
     case EFFECT_TOXIC_SPIKES:
     case EFFECT_TRICK_ROOM:
     case EFFECT_WONDER_ROOM:
     case EFFECT_MAGIC_ROOM:
     case EFFECT_TAILWIND:
+    case EFFECT_DRAGON_DANCE:
     case EFFECT_TIDY_UP:
     case EFFECT_STICKY_WEB:
-    case EFFECT_WEATHER:
-    case EFFECT_WEATHER_AND_SWITCH:
-    case EFFECT_CEASELESS_EDGE:
-    case EFFECT_STONE_AXE:
+    case EFFECT_RAIN_DANCE:
+    case EFFECT_SUNNY_DAY:
+    case EFFECT_SANDSTORM:
+    case EFFECT_HAIL:
+    case EFFECT_SNOWSCAPE:
+    case EFFECT_CHILLY_RECEPTION:
+    case EFFECT_GEOMANCY:
+    case EFFECT_VICTORY_DANCE:
         ADJUST_SCORE(DECENT_EFFECT);
         break;
+    case EFFECT_HIT:
+    {
+        // TEMPORARY - should applied to all moves regardless of EFFECT
+        // Consider move effects
+        for (i = 0; i < gMovesInfo[move].numAdditionalEffects; i++)
+        {
+            switch (gMovesInfo[move].additionalEffects[i].moveEffect)
+            {
+                case MOVE_EFFECT_STEALTH_ROCK:
+                case MOVE_EFFECT_SPIKES:
+                    ADJUST_SCORE(DECENT_EFFECT);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
     default:
         break;
     }
@@ -6088,32 +5097,30 @@ static s32 AI_ForceSetupFirstTurn(enum BattlerId battlerAtk, enum BattlerId batt
 }
 
 // Adds score bonus to 'riskier' move effects and high crit moves
-static s32 AI_Risky(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_Risky(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    struct AiLogicData *aiData = gAiLogicData;
+    u8 i;
+    struct AiLogicData *aiData = AI_DATA;
 
-    if (IsTargetingPartner(battlerAtk, battlerDef))
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
         return score;
 
-    if (GetMoveCriticalHitStage(move) > 0)
+    if (gMovesInfo[move].criticalHitStage > 0)
         ADJUST_SCORE(DECENT_EFFECT);
 
-    if (IsExplosionMove(move))
-    {
-        ADJUST_SCORE(STRONG_RISKY_EFFECT);
-        return score;
-    }
-
     // +3 Score
-    switch (GetMoveEffect(move))
+    switch (gMovesInfo[move].effect)
     {
-    case EFFECT_REFLECT_DAMAGE:
-        if (GetMoveReflectDamage_DamageCategories(move) & (1u << DAMAGE_CATEGORY_PHYSICAL) // Can reflect physical damage
-         && GetSpeciesBaseAttack(gBattleMons[battlerDef].species) >= GetSpeciesBaseSpAttack(gBattleMons[battlerDef].species) + 10)
+    case EFFECT_COUNTER:
+        if (gSpeciesInfo[gBattleMons[battlerDef].species].baseAttack >= gSpeciesInfo[gBattleMons[battlerDef].species].baseSpAttack + 10)
             ADJUST_SCORE(STRONG_RISKY_EFFECT);
-        else if (GetMoveReflectDamage_DamageCategories(move) & (1u << DAMAGE_CATEGORY_SPECIAL) // Can reflect special damage
-              && GetSpeciesBaseSpAttack(gBattleMons[battlerDef].species) >= GetSpeciesBaseAttack(gBattleMons[battlerDef].species) + 10)
+        break;
+    case EFFECT_MIRROR_COAT:
+        if (gSpeciesInfo[gBattleMons[battlerDef].species].baseSpAttack >= gSpeciesInfo[gBattleMons[battlerDef].species].baseAttack + 10)
             ADJUST_SCORE(STRONG_RISKY_EFFECT);
+        break;
+    case EFFECT_EXPLOSION:
+        ADJUST_SCORE(STRONG_RISKY_EFFECT);
         break;
 
     // +2 Score
@@ -6122,21 +5129,17 @@ static s32 AI_Risky(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum M
             ADJUST_SCORE(AVERAGE_RISKY_EFFECT);
         break;
     case EFFECT_REVENGE:
-        if (GetSpeciesBaseSpeed(gBattleMons[battlerDef].species) >= GetSpeciesBaseSpeed(gBattleMons[battlerAtk].species) + 10)
+        if (gSpeciesInfo[gBattleMons[battlerDef].species].baseSpeed >= gSpeciesInfo[gBattleMons[battlerAtk].species].baseSpeed + 10)
             ADJUST_SCORE(AVERAGE_RISKY_EFFECT);
         break;
-    case EFFECT_STAT_CHANGE_HALF_HP:
     case EFFECT_BELLY_DRUM:
         if (aiData->hpPercents[battlerAtk] >= 90)
             ADJUST_SCORE(AVERAGE_RISKY_EFFECT);
         break;
-    case EFFECT_CLANGOROUS_SOUL:
-        if (aiData->hpPercents[battlerAtk] >= 70)
-            ADJUST_SCORE(AVERAGE_RISKY_EFFECT);
-        break;
     case EFFECT_MAX_HP_50_RECOIL:
-    case EFFECT_CHLOROBLAST:
+    case EFFECT_MIND_BLOWN:
     case EFFECT_SWAGGER:
+    case EFFECT_FLATTER:
     case EFFECT_ATTRACT:
     case EFFECT_OHKO:
         ADJUST_SCORE(AVERAGE_RISKY_EFFECT);
@@ -6145,18 +5148,16 @@ static s32 AI_Risky(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum M
     {
         // TEMPORARY - should applied to all moves regardless of EFFECT
         // Consider move effects
-        u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);
-        for (u32 effectIndex = 0; effectIndex < additionalEffectCount; effectIndex++)
+        for (i = 0; i < gMovesInfo[move].numAdditionalEffects; i++)
         {
-            const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(move, effectIndex);
-            switch (additionalEffect->moveEffect)
+            switch (gMovesInfo[move].additionalEffects[i].moveEffect)
             {
-            case MOVE_EFFECT_STAT_PLUS:
-                if (Random() & 1)
-                    ADJUST_SCORE(AVERAGE_RISKY_EFFECT);
-                break;
-            default:
-                break;
+                case MOVE_EFFECT_ALL_STATS_UP:
+                    if (Random() & 1)
+                        ADJUST_SCORE(AVERAGE_RISKY_EFFECT);
+                    break;
+                default:
+                    break;
             }
         }
     }
@@ -6167,88 +5168,61 @@ static s32 AI_Risky(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum M
     return score;
 }
 
-// Adds score bonus to OHKOs and 2HKOs
-static s32 AI_TryTo2HKO(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+// Adds score bonus to best powered move
+static s32 AI_PreferStrongestMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    if (IsTargetingPartner(battlerAtk, battlerDef))
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
         return score;
 
-    if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, gAiThinkingStruct->movesetIndex, AI_ATTACKING, CONSIDER_ENDURE) == 1)
+    if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, AI_THINKING_STRUCT->movesetIndex, AI_ATTACKING_ON_FIELD) == 1)
         ADJUST_SCORE(BEST_EFFECT);
-    else if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, gAiThinkingStruct->movesetIndex, AI_ATTACKING, CONSIDER_ENDURE) == 2)
+    else if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, AI_THINKING_STRUCT->movesetIndex, AI_ATTACKING_ON_FIELD) == 2)
         ADJUST_SCORE(DECENT_EFFECT);
 
     return score;
 }
 
-// Adds score bonus to targeting "partner"
-static s32 AI_AttacksPartner(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
-{
-    if (battlerDef == GetPartnerBattler(battlerAtk)
-       // natural enemies in wild battles try to kill each other
-       && ((IsNaturalEnemy(gBattleMons[battlerAtk].species, gBattleMons[battlerDef].species) && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER)))
-       || AI_FLAG_ATTACKS_PARTNER_FOCUSES_PARTNER))
-    {
-        u32 movesetIndex = gAiThinkingStruct->movesetIndex;
-
-        if (CanIndexMoveFaintTarget(battlerAtk, battlerDef, movesetIndex, AI_ATTACKING))
-            ADJUST_SCORE(BEST_EFFECT);
-
-        u32 hitsToKO = GetNoOfHitsToKOBattler(battlerAtk, battlerDef, gAiThinkingStruct->movesetIndex, AI_ATTACKING, CONSIDER_ENDURE);
-
-        if (AI_GetBattlerMoveTargetType(battlerAtk, move) == TARGET_FOES_AND_ALLY && hitsToKO > 0 &&
-           (GetNoOfHitsToKOBattler(battlerAtk, GetBattlerLeftFoe(battlerAtk), gAiThinkingStruct->movesetIndex, AI_ATTACKING, CONSIDER_ENDURE) > 0 || GetNoOfHitsToKOBattler(battlerAtk, GetBattlerLeftFoe(battlerDef), gAiThinkingStruct->movesetIndex, AI_ATTACKING, CONSIDER_ENDURE) > 0))
-            ADJUST_SCORE(BEST_EFFECT);
-
-        if (hitsToKO > 0)
-            ADJUST_SCORE(DECENT_EFFECT);
-    }
-    return score;
-}
-
 // Prefers moves that are good for baton pass
-static s32 AI_PreferBatonPass(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_PreferBatonPass(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    if (IsTargetingPartner(battlerAtk, battlerDef)
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef)
       || CountUsablePartyMons(battlerAtk) == 0
-      || !IsBattleMoveStatus(move)
-      || !HasMoveWithEffect(battlerAtk, EFFECT_BATON_PASS)
-      || IsBattlerTrapped(battlerAtk, battlerDef))
+      || gMovesInfo[move].power != 0
+      || !HasMoveEffect(battlerAtk, EFFECT_BATON_PASS)
+      || IsBattlerTrapped(battlerAtk, TRUE))
         return score;
 
-    enum BattleMoveEffects effect = GetMoveEffect(move);
-
-    if (IsStatRaisingMove(move))
+    if (IsStatRaisingEffect(gMovesInfo[move].effect))
     {
         if (gBattleResults.battleTurnCounter == 0)
             ADJUST_SCORE(GOOD_EFFECT);
-        else if (gAiLogicData->hpPercents[battlerAtk] < 60)
+        else if (AI_DATA->hpPercents[battlerAtk] < 60)
             ADJUST_SCORE(-10);
         else
             ADJUST_SCORE(WEAK_EFFECT);
     }
 
     // other specific checks
-    switch (effect)
+    switch (gMovesInfo[move].effect)
     {
     case EFFECT_INGRAIN:
-        if (!gBattleMons[battlerAtk].volatiles.root)
+        if (!(gStatuses3[battlerAtk] & STATUS3_ROOTED))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_AQUA_RING:
-        if (!gBattleMons[battlerAtk].volatiles.aquaRing)
+        if (!(gStatuses3[battlerAtk] & STATUS3_AQUA_RING))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_PROTECT:
-        if (GetProtectType(GetMoveProtectMethod(gAiLogicData->lastUsedMove[battlerAtk])) == PROTECT_TYPE_SINGLE)
+        if (gLastMoves[battlerAtk] == MOVE_PROTECT || gLastMoves[battlerAtk] == MOVE_DETECT)
             ADJUST_SCORE(-2);
         else
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_BATON_PASS:
-        if (gBattleMons[battlerAtk].volatiles.root || gBattleMons[battlerAtk].volatiles.aquaRing)
+        if (gStatuses3[battlerAtk] & (STATUS3_ROOTED | STATUS3_AQUA_RING))
             ADJUST_SCORE(DECENT_EFFECT);
-        if (gBattleMons[battlerAtk].volatiles.leechSeed)
+        if (gStatuses3[battlerAtk] & STATUS3_LEECHSEED)
             ADJUST_SCORE(-3);
         ADJUST_SCORE(CountPositiveStatStages(battlerAtk) - CountNegativeStatStages(battlerAtk));
         break;
@@ -6259,44 +5233,42 @@ static s32 AI_PreferBatonPass(enum BattlerId battlerAtk, enum BattlerId battlerD
     return score;
 }
 
-static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_HPAware(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    enum BattleMoveEffects effect = GetMoveEffect(move);
-    enum Type moveType = 0;
+    u32 effect = gMovesInfo[move].effect;
+    u32 moveType = 0;
 
-    SetTypeBeforeUsingMove(move, battlerAtk, gAiLogicData->abilities[battlerAtk], gAiLogicData->holdEffects[battlerAtk]);
-    moveType = GetBattleMoveType(move);
+    SetTypeBeforeUsingMove(move, battlerAtk);
+    moveType = GetMoveType(move);
 
-    if (IsTargetingPartner(battlerAtk, battlerDef))
+    if (IS_TARGETING_PARTNER(battlerAtk, battlerDef))
     {
         if ((effect == EFFECT_HEAL_PULSE || effect == EFFECT_HIT_ENEMY_HEAL_ALLY)
-         || (moveType == TYPE_ELECTRIC && gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_VOLT_ABSORB)
-         || (moveType == TYPE_GROUND && gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_EARTH_EATER)
-         || (moveType == TYPE_WATER && (gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_DRY_SKIN || gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_WATER_ABSORB)))
+         || (moveType == TYPE_ELECTRIC && AI_DATA->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_VOLT_ABSORB)
+         || (moveType == TYPE_WATER && (AI_DATA->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_DRY_SKIN || AI_DATA->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_WATER_ABSORB))
+         || (moveType == TYPE_GROUND && AI_DATA->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_EARTH_EATER)
+         || (moveType == TYPE_ICE && AI_DATA->abilities[BATTLE_PARTNER(battlerAtk)] == ABILITY_ICE_EATER))
         {
-            if (gBattleMons[battlerDef].volatiles.healBlockTimer)
+            if (gStatuses3[battlerDef] & STATUS3_HEAL_BLOCK)
                 return 0;
 
-            if (CanTargetFaintAi(GetBattlerLeftFoe(battlerAtk), GetPartnerBattler(battlerAtk))
-             || CanTargetFaintAi(GetBattlerRightFoe(battlerAtk), GetPartnerBattler(battlerAtk)))
+            if (CanTargetFaintAi(FOE(battlerAtk), BATTLE_PARTNER(battlerAtk))
+              || (CanTargetFaintAi(BATTLE_PARTNER(FOE(battlerAtk)), BATTLE_PARTNER(battlerAtk))))
                 ADJUST_SCORE(-1);
 
-            if (gAiLogicData->hpPercents[battlerDef] <= 50)
+            if (AI_DATA->hpPercents[battlerDef] <= 50)
                 ADJUST_SCORE(WEAK_EFFECT);
         }
     }
     else
     {
         // Consider AI HP
-        if (IsExplosionMove(move) && gAiLogicData->hpPercents[battlerAtk] > 70)
-        {
-            ADJUST_SCORE(-2);
-        }
-        else if (gAiLogicData->hpPercents[battlerAtk] > 70)
+        if (AI_DATA->hpPercents[battlerAtk] > 70)
         {
             // high hp
             switch (effect)
             {
+            case EFFECT_EXPLOSION:
             case EFFECT_RESTORE_HP:
             case EFFECT_REST:
             case EFFECT_DESTINY_BOND:
@@ -6316,16 +5288,15 @@ static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
                 break;
             }
         }
-        else if (gAiLogicData->hpPercents[battlerAtk] > 30)
+        else if (AI_DATA->hpPercents[battlerAtk] > 30)
         {
             // med hp
-            if (IsStatRaisingMove(move)
-             || IsStatLoweringMove(move)
-             || IsExplosionMove(move))
+            if (IsStatRaisingEffect(effect) || IsStatLoweringEffect(effect))
                 ADJUST_SCORE(-2);
 
             switch (effect)
             {
+            case EFFECT_EXPLOSION:
             case EFFECT_BIDE:
             case EFFECT_CONVERSION:
             case EFFECT_LIGHT_SCREEN:
@@ -6334,8 +5305,8 @@ static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
             case EFFECT_FOCUS_ENERGY:
             case EFFECT_CONVERSION_2:
             case EFFECT_SAFEGUARD:
-            case EFFECT_STAT_CHANGE_HALF_HP:
             case EFFECT_BELLY_DRUM:
+            case EFFECT_FILLET_AWAY:
                 ADJUST_SCORE(-2);
                 break;
             default:
@@ -6345,7 +5316,7 @@ static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
         else
         {
             // low hp
-            if (IsStatRaisingMove(move) || IsStatLoweringMove(move))
+            if (IsStatRaisingEffect(effect) || IsStatLoweringEffect(effect))
                 ADJUST_SCORE(-2);
 
             // check other discouraged low hp effects
@@ -6357,14 +5328,20 @@ static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
             case EFFECT_LIGHT_SCREEN:
             case EFFECT_MIST:
             case EFFECT_FOCUS_ENERGY:
+            case EFFECT_RAGE:
             case EFFECT_CONVERSION_2:
             case EFFECT_LOCK_ON:
             case EFFECT_SAFEGUARD:
-            case EFFECT_STAT_CHANGE_HALF_HP:
             case EFFECT_BELLY_DRUM:
             case EFFECT_PSYCH_UP:
-            case EFFECT_REFLECT_DAMAGE:
-            case EFFECT_WEATHER:
+            case EFFECT_MIRROR_COAT:
+            case EFFECT_TICKLE:
+            case EFFECT_SUNNY_DAY:
+            case EFFECT_SANDSTORM:
+            case EFFECT_HAIL:
+            case EFFECT_SNOWSCAPE:
+            case EFFECT_RAIN_DANCE:
+            case EFFECT_FILLET_AWAY:
                 ADJUST_SCORE(-2);
                 break;
             default:
@@ -6374,37 +5351,64 @@ static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
     }
 
     // consider target HP
-    if (CanIndexMoveFaintTarget(battlerAtk, battlerDef, gAiThinkingStruct->movesetIndex, AI_ATTACKING))
+    if (CanIndexMoveFaintTarget(battlerAtk, battlerDef, AI_THINKING_STRUCT->movesetIndex, AI_ATTACKING_ON_FIELD))
     {
         ADJUST_SCORE(DECENT_EFFECT);
     }
     else
     {
-        if (gAiLogicData->hpPercents[battlerDef] > 70)
+        if (AI_DATA->hpPercents[battlerDef] > 70)
         {
             // high HP
             ; // nothing yet
         }
-        else if (gAiLogicData->hpPercents[battlerDef] > 30)
+        else if (AI_DATA->hpPercents[battlerDef] > 30)
         {
             // med HP - check discouraged effects
             switch (effect)
             {
-            case EFFECT_STAT_CHANGE:
+            case EFFECT_ATTACK_UP:
+            case EFFECT_ATTACK_UP_USER_ALLY:
+            case EFFECT_DEFENSE_UP:
+            case EFFECT_SPEED_UP:
+            case EFFECT_SPECIAL_ATTACK_UP:
+            case EFFECT_SPECIAL_DEFENSE_UP:
+            case EFFECT_ACCURACY_UP:
+            case EFFECT_EVASION_UP:
+            case EFFECT_ATTACK_DOWN:
+            case EFFECT_DEFENSE_DOWN:
+            case EFFECT_SPEED_DOWN:
+            case EFFECT_SPECIAL_ATTACK_DOWN:
+            case EFFECT_SPECIAL_DEFENSE_DOWN:
+            case EFFECT_ACCURACY_DOWN:
+            case EFFECT_EVASION_DOWN:
             case EFFECT_MIST:
             case EFFECT_FOCUS_ENERGY:
+            case EFFECT_ATTACK_UP_2:
+            case EFFECT_DEFENSE_UP_2:
+            case EFFECT_SPEED_UP_2:
+            case EFFECT_SPECIAL_ATTACK_UP_2:
+            case EFFECT_SPECIAL_DEFENSE_UP_2:
+            case EFFECT_ACCURACY_UP_2:
+            case EFFECT_EVASION_UP_2:
+            case EFFECT_ATTACK_DOWN_2:
+            case EFFECT_DEFENSE_DOWN_2:
+            case EFFECT_SPEED_DOWN_2:
+            case EFFECT_SPECIAL_ATTACK_DOWN_2:
+            case EFFECT_SPECIAL_DEFENSE_DOWN_2:
+            case EFFECT_ACCURACY_DOWN_2:
+            case EFFECT_EVASION_DOWN_2:
+            case EFFECT_POISON:
             case EFFECT_PAIN_SPLIT:
             case EFFECT_PERISH_SONG:
             case EFFECT_SAFEGUARD:
-                ADJUST_SCORE(-2);
-                break;
-            default:
-                break;
-            }
-
-            switch (GetMoveNonVolatileStatus(move))
-            {
-            case MOVE_EFFECT_POISON:
+            case EFFECT_TICKLE:
+            case EFFECT_COSMIC_POWER:
+            case EFFECT_BULK_UP:
+            case EFFECT_CALM_MIND:
+            case EFFECT_DRAGON_DANCE:
+            case EFFECT_DEFENSE_UP_3:
+            case EFFECT_SPECIAL_ATTACK_UP_3:
                 ADJUST_SCORE(-2);
                 break;
             default:
@@ -6414,7 +5418,7 @@ static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
         else
         {
             // low HP
-            if (IsBattleMoveStatus(move))
+            if (IS_MOVE_STATUS(move))
                 ADJUST_SCORE(-2); // don't use status moves if target is at low health
         }
     }
@@ -6422,29 +5426,29 @@ static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
     return score;
 }
 
-static s32 AI_PowerfulStatus(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_PowerfulStatus(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    enum BattleMoveEffects moveEffect = GetMoveEffect(move);
+    u32 moveEffect = gMovesInfo[move].effect;
 
-    if (GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS || GetMoveEffect(gAiLogicData->partnerMove) == moveEffect)
+    if (gMovesInfo[move].category != DAMAGE_CATEGORY_STATUS || gMovesInfo[AI_DATA->partnerMove].effect == moveEffect)
         return score;
 
     switch (moveEffect)
     {
     case EFFECT_TAILWIND:
-        if (!gSideTimers[GetBattlerSide(battlerAtk)].tailwindTimer && !(gFieldStatuses & STATUS_FIELD_TRICK_ROOM))
+        if (!gSideTimers[GetBattlerSide(battlerAtk)].tailwindTimer && !(gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer > 1))
             ADJUST_SCORE(POWERFUL_STATUS_MOVE);
         break;
     case EFFECT_TRICK_ROOM:
-        if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && !HasMoveWithEffect(battlerDef, EFFECT_TRICK_ROOM))
+        if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && !HasMoveEffect(battlerDef, EFFECT_TRICK_ROOM))
             ADJUST_SCORE(POWERFUL_STATUS_MOVE);
         break;
     case EFFECT_MAGIC_ROOM:
-        if (!(gFieldStatuses & STATUS_FIELD_MAGIC_ROOM) && !HasMoveWithEffect(battlerDef, EFFECT_MAGIC_ROOM))
+        if (!(gFieldStatuses & STATUS_FIELD_MAGIC_ROOM) && !HasMoveEffect(battlerDef, EFFECT_MAGIC_ROOM))
             ADJUST_SCORE(POWERFUL_STATUS_MOVE);
         break;
     case EFFECT_WONDER_ROOM:
-        if (!(gFieldStatuses & STATUS_FIELD_WONDER_ROOM) && !HasMoveWithEffect(battlerDef, EFFECT_WONDER_ROOM))
+        if (!(gFieldStatuses & STATUS_FIELD_WONDER_ROOM) && !HasMoveEffect(battlerDef, EFFECT_WONDER_ROOM))
             ADJUST_SCORE(POWERFUL_STATUS_MOVE);
         break;
     case EFFECT_GRAVITY:
@@ -6469,250 +5473,71 @@ static s32 AI_PowerfulStatus(enum BattlerId battlerAtk, enum BattlerId battlerDe
     case EFFECT_STEALTH_ROCK:
     case EFFECT_STICKY_WEB:
     case EFFECT_TOXIC_SPIKES:
-        if (AI_ShouldSetUpHazards(battlerAtk, battlerDef, move, gAiLogicData))
+        if (AI_ShouldSetUpHazards(battlerAtk, battlerDef, AI_DATA))
             ADJUST_SCORE(POWERFUL_STATUS_MOVE);
         break;
-    case EFFECT_TERRAIN:
-        if (gFieldTimers.terrain != GetMoveTerrainType(move))
+    case EFFECT_GRASSY_TERRAIN:
+        if (!(gFieldStatuses & STATUS_FIELD_GRASSY_TERRAIN))
             ADJUST_SCORE(POWERFUL_STATUS_MOVE);
         break;
-    case EFFECT_WEATHER:
-        switch (GetMoveWeatherType(move))
-        {
-        case BATTLE_WEATHER_RAIN:
-            if (IsWeatherActive(B_WEATHER_RAIN | B_WEATHER_PRIMAL_ANY) == WEATHER_INACTIVE)
-                ADJUST_SCORE(POWERFUL_STATUS_MOVE);
-            break;
-        case BATTLE_WEATHER_SUN:
-            if (IsWeatherActive(B_WEATHER_SUN | B_WEATHER_PRIMAL_ANY) == WEATHER_INACTIVE)
-                ADJUST_SCORE(POWERFUL_STATUS_MOVE);
-            break;
-        case BATTLE_WEATHER_SANDSTORM:
-            if (IsWeatherActive(B_WEATHER_SANDSTORM | B_WEATHER_PRIMAL_ANY) == WEATHER_INACTIVE)
-                ADJUST_SCORE(POWERFUL_STATUS_MOVE);
-            break;
-        case BATTLE_WEATHER_HAIL:
-        case BATTLE_WEATHER_SNOW:
-            if (IsWeatherActive(B_WEATHER_ICY_ANY | B_WEATHER_PRIMAL_ANY) == WEATHER_INACTIVE)
-                ADJUST_SCORE(POWERFUL_STATUS_MOVE);
-            break;
-        default:
-            break;
-        }
-    default:
+    case EFFECT_ELECTRIC_TERRAIN:
+        if (!(gFieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN))
+            ADJUST_SCORE(POWERFUL_STATUS_MOVE);
         break;
+    case EFFECT_PSYCHIC_TERRAIN:
+        if (!(gFieldStatuses & STATUS_FIELD_PSYCHIC_TERRAIN))
+            ADJUST_SCORE(POWERFUL_STATUS_MOVE);
+        break;
+    case EFFECT_MISTY_TERRAIN:
+        if (!(gFieldStatuses & STATUS_FIELD_MISTY_TERRAIN))
+            ADJUST_SCORE(POWERFUL_STATUS_MOVE);
+        break;
+    case EFFECT_SANDSTORM:
+        if (!(AI_GetWeather(AI_DATA) & (B_WEATHER_SANDSTORM | B_WEATHER_PRIMAL_ANY)))
+            ADJUST_SCORE(POWERFUL_STATUS_MOVE);
+        break;
+    case EFFECT_SUNNY_DAY:
+        if (!(AI_GetWeather(AI_DATA) & (B_WEATHER_SUN | B_WEATHER_PRIMAL_ANY)))
+            ADJUST_SCORE(POWERFUL_STATUS_MOVE);
+        break;
+    case EFFECT_RAIN_DANCE:
+        if (!(AI_GetWeather(AI_DATA) & (B_WEATHER_RAIN | B_WEATHER_PRIMAL_ANY)))
+            ADJUST_SCORE(POWERFUL_STATUS_MOVE);
+        break;
+    case EFFECT_HAIL:
+        if (!(AI_GetWeather(AI_DATA) & (B_WEATHER_HAIL | B_WEATHER_PRIMAL_ANY)))
+            ADJUST_SCORE(POWERFUL_STATUS_MOVE);
+        break;
+    case EFFECT_SNOWSCAPE:
+        if (!(AI_GetWeather(AI_DATA) & (B_WEATHER_SNOW | B_WEATHER_PRIMAL_ANY)))
+            ADJUST_SCORE(POWERFUL_STATUS_MOVE);
     }
 
-    return score;
-}
-
-bool32 DoesSideHaveDamagingHazards(enum BattleSide side)
-{
-    for (enum Hazards counter = 0; counter < HAZARDS_MAX_COUNT; counter++)
-    {
-        switch (gBattleStruct->hazardsQueue[side][counter])
-        {
-        case HAZARDS_SPIKES:
-        case HAZARDS_TOXIC_SPIKES:
-        case HAZARDS_STEALTH_ROCK:
-        case HAZARDS_STEELSURGE:
-            return TRUE;
-        default:
-            break;
-        }
-    }
-    return FALSE;
-}
-
-static s32 AI_PredictSwitch(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
-{
-    u32 unmodifiedScore = score;
-    enum Ability ability = gBattleMons[battlerAtk].ability;
-    bool32 opposingHazardFlags = DoesSideHaveDamagingHazards(GetBattlerSide(battlerDef));
-    bool32 aiHazardFlags = AreAnyHazardsOnSide(GetBattlerSide(battlerAtk));
-    enum BattleMoveEffects moveEffect = GetMoveEffect(move);
-    struct AiLogicData *aiData = gAiLogicData;
-    uq4_12_t effectiveness = aiData->effectiveness[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex];
-    enum Move incomingMove = GetIncomingMove(battlerAtk, battlerDef, gAiLogicData);
-    enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
-
-    // Switch benefit
-    switch (moveEffect)
-    {
-    case EFFECT_PURSUIT:
-    {
-        u32 hitsToKO = GetNoOfHitsToKOBattler(battlerAtk, battlerDef, gAiThinkingStruct->movesetIndex, AI_ATTACKING, CONSIDER_ENDURE);
-        if (hitsToKO == 2)
-            ADJUST_SCORE(GOOD_EFFECT);
-        else if (hitsToKO == 1)
-            ADJUST_SCORE(BEST_EFFECT);
-        else if (IsSwitchOutEffect(GetMoveEffect(incomingMove)) && AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) // Pursuit against fast U-Turn
-            ADJUST_SCORE(DECENT_EFFECT);
-        break;
-    }
-
-    case EFFECT_FOCUS_PUNCH:
-        ADJUST_SCORE(DECENT_EFFECT);
-        if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CHECK_BAD_MOVE)
-        {
-            if (aiData->abilities[battlerDef] == ABILITY_WONDER_GUARD && effectiveness < UQ_4_12(2.0))
-                ADJUST_SCORE(10);
-            if (HasDamagingMove(battlerDef) && !(gBattleMons[battlerAtk].volatiles.substitute
-             || IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef])
-             || gBattleMons[battlerDef].volatiles.infatuation
-             || gBattleMons[battlerDef].volatiles.confusionTimer > 0))
-                ADJUST_SCORE(10);
-        }
-        break;
-
-    case EFFECT_TELEPORT:
-    case EFFECT_HIT_ESCAPE:
-    case EFFECT_PARTING_SHOT:
-    case EFFECT_WEATHER_AND_SWITCH:
-    case EFFECT_BOLT_BEAK:
-    case EFFECT_LIGHT_SCREEN:
-    case EFFECT_REFLECT:
-    case EFFECT_MAGNET_RISE:
-    case EFFECT_TRICK_ROOM:
-    case EFFECT_STEALTH_ROCK:
-    case EFFECT_SPIKES:
-    case EFFECT_TOXIC_SPIKES:
-        ADJUST_SCORE(BEST_EFFECT);
-        break;
-    case EFFECT_FUTURE_SIGHT:
-    case EFFECT_TELEKINESIS:
-    case EFFECT_GRAVITY:
-    case EFFECT_WEATHER:
-    case EFFECT_AQUA_RING:
-    case EFFECT_TERRAIN:
-        ADJUST_SCORE(GOOD_EFFECT);
-        break;
-    case EFFECT_HIT_SWITCH_TARGET:
-        if (opposingHazardFlags)
-            ADJUST_SCORE(BEST_EFFECT);
-        else
-            ADJUST_SCORE(GOOD_EFFECT);
-        break;
-    case EFFECT_ROAR:
-        if (opposingHazardFlags)
-            ADJUST_SCORE(GOOD_EFFECT);
-        break;
-    case EFFECT_RAPID_SPIN:
-        if (aiHazardFlags)
-            ADJUST_SCORE(BEST_EFFECT);
-        break;
-    case EFFECT_DEFOG:
-        if (aiHazardFlags)
-            ADJUST_SCORE(GOOD_EFFECT);
-        break;
-    case EFFECT_WISH:
-    case EFFECT_HEAL_BELL:
-        if (ShouldUseWishAromatherapy(battlerAtk, battlerDef, move))
-            ADJUST_SCORE(DECENT_EFFECT);
-        break;
-    case EFFECT_RESTORE_HP:
-        if (gAiLogicData->hpPercents[battlerAtk] < 60)
-            ADJUST_SCORE(GOOD_EFFECT);
-        break;
-
-    // Fails if opponent switches
-    case EFFECT_PROTECT:
-    case EFFECT_REFLECT_DAMAGE:
-    case EFFECT_SHELL_TRAP:
-    case EFFECT_SUCKER_PUNCH:
-    case EFFECT_UPPER_HAND:
-    case EFFECT_ENCORE:
-    case EFFECT_FOLLOW_ME:
-    case EFFECT_ME_FIRST:
-    case EFFECT_DISABLE:
-    case EFFECT_ELECTRIFY:
-    case EFFECT_ENDURE:
-    case EFFECT_HAZE:
-    case EFFECT_TOPSY_TURVY:
-    case EFFECT_ION_DELUGE:
-    case EFFECT_MAGIC_COAT:
-    case EFFECT_SNATCH:
-        ADJUST_SCORE(WORST_EFFECT);
-        break;
-
-    // Get stuck in bad matchup
-    case EFFECT_IMPRISON:
-    case EFFECT_EMBARGO:
-    case EFFECT_TAUNT:
-    case EFFECT_INGRAIN:
-    case EFFECT_NO_RETREAT:
-    case EFFECT_MEAN_LOOK:
-        ADJUST_SCORE(AWFUL_EFFECT);
-        break;
-
-    default:
-        break;
-    }
-
-    // Additional effects
-    for (u32 effectIndex = 0; effectIndex < GetMoveAdditionalEffectCount(move); effectIndex++)
-    {
-        switch (GetMoveAdditionalEffectById(move, effectIndex)->moveEffect)
-        {
-        case MOVE_EFFECT_WRAP:
-            ADJUST_SCORE(AWFUL_EFFECT);
-            break;
-        case MOVE_EFFECT_FEINT:
-            ADJUST_SCORE(WORST_EFFECT);
-            break;
-        default:
-            break;
-        }
-    }
-
-    // Take advantage of ability damage bonus
-    if ((ability == ABILITY_STAKEOUT || ability == ABILITY_ANALYTIC) && IsBattleMoveStatus(move))
-        ADJUST_SCORE(BAD_EFFECT);
-
-    // This must be last or the player can gauge whether the AI is predicting based on how long it thinks
-    if (!IsBattlerPredictedToSwitch(battlerDef))
-        return unmodifiedScore;
-    return score;
-}
-
-static s32 AI_CheckPpStall(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
-{
-    if (!IsOnPlayerSide(battlerAtk))
-        score -= PpStallReduction(move, battlerAtk, battlerDef);
     return score;
 }
 
 static void AI_Flee(void)
 {
-    gAiThinkingStruct->aiAction |= (AI_ACTION_DONE | AI_ACTION_FLEE | AI_ACTION_DO_NOT_ATTACK);
+    AI_THINKING_STRUCT->aiAction |= (AI_ACTION_DONE | AI_ACTION_FLEE | AI_ACTION_DO_NOT_ATTACK);
 }
 
 static void AI_Watch(void)
 {
-    gAiThinkingStruct->aiAction |= (AI_ACTION_DONE | AI_ACTION_WATCH | AI_ACTION_DO_NOT_ATTACK);
+    AI_THINKING_STRUCT->aiAction |= (AI_ACTION_DONE | AI_ACTION_WATCH | AI_ACTION_DO_NOT_ATTACK);
 }
 
-// Roaming Pokémon logic
-static s32 AI_Roaming(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+// Roaming pokemon logic
+static s32 AI_Roaming(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    bool32 roamerCanFlee = FALSE;
-
-    if (AI_CanBattlerEscape(battlerAtk))
-        roamerCanFlee = TRUE;
-    else if (gAiLogicData->abilities[battlerAtk] == ABILITY_RUN_AWAY)
-        roamerCanFlee = TRUE;
-    else if (gAiLogicData->holdEffects[battlerAtk] == HOLD_EFFECT_CAN_ALWAYS_RUN)
-        roamerCanFlee = TRUE;
-
-    if (!roamerCanFlee && IsBattlerTrapped(battlerDef, battlerAtk))
+    if (IsBattlerTrapped(battlerAtk, FALSE))
         return score;
 
     AI_Flee();
     return score;
 }
 
-// Safari Pokémon logic
-static s32 AI_Safari(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+// Safari pokemon logic
+static s32 AI_Safari(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
     u32 safariFleeRate = gBattleStruct->safariEscapeFactor * 5; // Safari flee rate, from 0-20.
 
@@ -6725,31 +5550,32 @@ static s32 AI_Safari(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
 }
 
 // First battle logic
-static s32 AI_FirstBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_FirstBattle(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
-    if (!IS_FRLG && gAiLogicData->hpPercents[battlerDef] <= 20)
+    if (AI_DATA->hpPercents[battlerDef] <= 20)
         AI_Flee();
 
     return score;
 }
 
+
 // Dynamic AI Functions
 // For specific battle scenarios
 
 // Example - prefer attacking opposite foe in a tag battle
-s32 AI_TagBattlePreferFoe(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+s32 AI_TagBattlePreferFoe(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
     if (!(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER))
     {
         /* not a partner battle */
         return score;
     }
-    else if (!IsBattlerAlive(GetOppositeBattler(battlerAtk)) || !IsBattlerAlive(GetPartnerBattler(GetOppositeBattler(battlerAtk))))
+    else if (!IsBattlerAlive(BATTLE_OPPOSITE(battlerAtk)) || !IsBattlerAlive(BATTLE_PARTNER(BATTLE_OPPOSITE(battlerAtk))))
     {
         /* partner is defeated so attack normally */
         return score;
     }
-    else if (battlerDef == GetOppositeBattler(battlerAtk))
+    else if (battlerDef == BATTLE_OPPOSITE(battlerAtk))
     {
         /* attacking along the diagonal */
         ADJUST_SCORE(-20);
@@ -6758,7 +5584,7 @@ s32 AI_TagBattlePreferFoe(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
     return score;
 }
 
-static s32 AI_DynamicFunc(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+static s32 AI_DynamicFunc(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
 {
     if (sDynamicAiFunc != NULL)
         score = sDynamicAiFunc(battlerAtk, battlerDef, move, score);
@@ -6767,22 +5593,11 @@ static s32 AI_DynamicFunc(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
 
 void ScriptSetDynamicAiFunc(struct ScriptContext *ctx)
 {
-    Script_RequestEffects(SCREFF_V1);
-
     AiScoreFunc func = (AiScoreFunc)ScriptReadWord(ctx);
     sDynamicAiFunc = func;
 }
 
-void ScriptSetDynamicAiSwitchFunc(struct ScriptContext *ctx)
-{
-    Script_RequestEffects(SCREFF_V1);
-
-    AiSwitchFunc func = (AiSwitchFunc)ScriptReadWord(ctx);
-    gDynamicAiSwitchFunc = func;
-}
-
-void ResetDynamicAiFunctions(void)
+void ResetDynamicAiFunc(void)
 {
     sDynamicAiFunc = NULL;
-    gDynamicAiSwitchFunc = NULL;
 }

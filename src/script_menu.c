@@ -17,14 +17,16 @@
 #include "malloc.h"
 #include "util.h"
 #include "item_icon.h"
-#include "pokemon_icon.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
 #include "constants/script_menu.h"
-#include "constants/seagallop.h"
 #include "constants/songs.h"
 
 #include "data/script_menu.h"
+#include "list_menu.h"
+#include "malloc.h"
+#include "util.h"
+#include "item_icon.h"
 
 struct DynamicListMenuEventArgs
 {
@@ -55,6 +57,7 @@ static void Task_HandleMultichoiceInput(u8 taskId);
 static void Task_HandleYesNoInput(u8 taskId);
 static void Task_HandleMultichoiceGridInput(u8 taskId);
 static void DrawMultichoiceMenuDynamic(u8 left, u8 top, u8 argc, struct ListMenuItem *items, bool8 ignoreBPress, u32 initialRow, u8 maxBeforeScroll, u32 callbackSet);
+static void DrawMultichoiceMenuDynamic(u8 left, u8 top, u8 argc, struct ListMenuItem *items, bool8 ignoreBPress, u32 initialRow, u8 maxBeforeScroll, u32 callbackSet);
 static void DrawMultichoiceMenu(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress, u8 cursorPos);
 static void InitMultichoiceCheckWrap(bool8 ignoreBPress, u8 count, u8 windowId, u8 multichoiceId);
 static void DrawLinkServicesMultichoiceMenu(u8 multichoiceId);
@@ -63,13 +66,13 @@ static void CreateLilycoveSSTidalMultichoice(void);
 static bool8 IsPicboxClosed(void);
 static void CreateStartMenuForPokenavTutorial(void);
 static void InitMultichoiceNoWrap(bool8 ignoreBPress, u8 unusedCount, u8 windowId, u8 multichoiceId);
+
 static void MultichoiceDynamicEventDebug_OnInit(struct DynamicListMenuEventArgs *eventArgs);
 static void MultichoiceDynamicEventDebug_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
 static void MultichoiceDynamicEventDebug_OnDestroy(struct DynamicListMenuEventArgs *eventArgs);
-static void MultichoiceDynamicEventShowSprite_OnInit(struct DynamicListMenuEventArgs *eventArgs);
+static void MultichoiceDynamicEventShowItem_OnInit(struct DynamicListMenuEventArgs *eventArgs);
 static void MultichoiceDynamicEventShowItem_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
-static void MultichoiceDynamicEventShowPkmn_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
-static void MultichoiceDynamicEventShowSprite_OnDestroy(struct DynamicListMenuEventArgs *eventArgs);
+static void MultichoiceDynamicEventShowItem_OnDestroy(struct DynamicListMenuEventArgs *eventArgs);
 
 static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollections[] =
 {
@@ -81,15 +84,9 @@ static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollecti
     },
     [DYN_MULTICHOICE_CB_SHOW_ITEM] =
     {
-        .OnInit = MultichoiceDynamicEventShowSprite_OnInit,
+        .OnInit = MultichoiceDynamicEventShowItem_OnInit,
         .OnSelectionChanged = MultichoiceDynamicEventShowItem_OnSelectionChanged,
-        .OnDestroy = MultichoiceDynamicEventShowSprite_OnDestroy
-    },
-    [DYN_MULTICHOICE_CB_SHOW_PKMN] =
-    {
-        .OnInit = MultichoiceDynamicEventShowSprite_OnInit,
-        .OnSelectionChanged = MultichoiceDynamicEventShowPkmn_OnSelectionChanged,
-        .OnDestroy = MultichoiceDynamicEventShowSprite_OnDestroy
+        .OnDestroy = MultichoiceDynamicEventShowItem_OnDestroy
     }
 };
 
@@ -134,20 +131,6 @@ bool8 ScriptMenu_Multichoice(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPre
     }
 }
 
-bool8 ScriptMenu_MultichoiceWithDefault(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress, u8 defaultChoice)
-{
-    if (FuncIsActiveTask(Task_HandleMultichoiceInput) == TRUE)
-    {
-        return FALSE;
-    }
-    else
-    {
-        gSpecialVar_Result = 0xFF;
-        DrawMultichoiceMenu(left, top, multichoiceId, ignoreBPress, defaultChoice);
-        return TRUE;
-    }
-}
-
 static void MultichoiceDynamicEventDebug_OnInit(struct DynamicListMenuEventArgs *eventArgs)
 {
     DebugPrintf("OnInit: %d", eventArgs->windowId);
@@ -164,10 +147,10 @@ static void MultichoiceDynamicEventDebug_OnDestroy(struct DynamicListMenuEventAr
 }
 
 #define sAuxWindowId sDynamicMenuEventScratchPad[0]
-#define sSpriteId sDynamicMenuEventScratchPad[1]
-#define TAG_CB_SPRITE_ICON 3000
+#define sItemSpriteId sDynamicMenuEventScratchPad[1]
+#define TAG_CB_ITEM_ICON 3000
 
-static void MultichoiceDynamicEventShowSprite_OnInit(struct DynamicListMenuEventArgs *eventArgs)
+static void MultichoiceDynamicEventShowItem_OnInit(struct DynamicListMenuEventArgs *eventArgs)
 {
     struct WindowTemplate *template = &gWindows[eventArgs->windowId].window;
     u32 baseBlock = template->baseBlock + template->width * template->height;
@@ -177,66 +160,44 @@ static void MultichoiceDynamicEventShowSprite_OnInit(struct DynamicListMenuEvent
     FillWindowPixelBuffer(auxWindowId, 0x11);
     CopyWindowToVram(auxWindowId, COPYWIN_FULL);
     sAuxWindowId = auxWindowId;
-    sSpriteId = MAX_SPRITES;
-}
-
-static void FreeSpriteIfUsed(void)
-{
-    if (sSpriteId != MAX_SPRITES)
-    {
-        FreeSpriteTilesByTag(TAG_CB_SPRITE_ICON);
-        FreeSpritePaletteByTag(TAG_CB_SPRITE_ICON);
-        DestroySprite(&gSprites[sSpriteId]);
-    }
-}
-
-static void ChangeSpriteOnSelection(struct DynamicListMenuEventArgs *eventArgs, u32 x, u32 y)
-{
-    struct WindowTemplate *template = &gWindows[eventArgs->windowId].window;
-    x += template->tilemapLeft * 8 + template->width * 8;
-    y += template->tilemapTop * 8;
-
-    gSprites[sSpriteId].oam.priority = 0;
-    gSprites[sSpriteId].x = x;
-    gSprites[sSpriteId].y = y;
+    sItemSpriteId = MAX_SPRITES;
 }
 
 static void MultichoiceDynamicEventShowItem_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs)
 {
-    FreeSpriteIfUsed();
-    sSpriteId = AddItemIconSprite(TAG_CB_SPRITE_ICON, TAG_CB_SPRITE_ICON, eventArgs->selectedItem);
-    if (sSpriteId != MAX_SPRITES)
+    struct WindowTemplate *template = &gWindows[eventArgs->windowId].window;
+    u32 x = template->tilemapLeft * 8 + template->width * 8 + 36;
+    u32 y = template->tilemapTop * 8 + 20;
+
+    if (sItemSpriteId != MAX_SPRITES)
     {
-        ChangeSpriteOnSelection(eventArgs, 36, 20);
+        FreeSpriteTilesByTag(TAG_CB_ITEM_ICON);
+        FreeSpritePaletteByTag(TAG_CB_ITEM_ICON);
+        DestroySprite(&gSprites[sItemSpriteId]);
     }
+
+    sItemSpriteId = AddItemIconSprite(TAG_CB_ITEM_ICON, TAG_CB_ITEM_ICON, eventArgs->selectedItem);
+    gSprites[sItemSpriteId].oam.priority = 0;
+    gSprites[sItemSpriteId].x = x;
+    gSprites[sItemSpriteId].y = y;
 }
 
-static void MultichoiceDynamicEventShowPkmn_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs)
-{
-    FreeSpriteIfUsed();
-    sSpriteId = CreateTaggedMonIcon(TAG_CB_SPRITE_ICON, TAG_CB_SPRITE_ICON, eventArgs->selectedItem);
-    if (sSpriteId != MAX_SPRITES)
-    {
-        ChangeSpriteOnSelection(eventArgs, 32, 14);
-    }
-}
-
-static void MultichoiceDynamicEventShowSprite_OnDestroy(struct DynamicListMenuEventArgs *eventArgs)
+static void MultichoiceDynamicEventShowItem_OnDestroy(struct DynamicListMenuEventArgs *eventArgs)
 {
     ClearStdWindowAndFrame(sAuxWindowId, TRUE);
     RemoveWindow(sAuxWindowId);
 
-    if (sSpriteId != MAX_SPRITES)
+    if (sItemSpriteId != MAX_SPRITES)
     {
-        FreeSpriteTilesByTag(TAG_CB_SPRITE_ICON);
-        FreeSpritePaletteByTag(TAG_CB_SPRITE_ICON);
-        DestroySprite(&gSprites[sSpriteId]);
+        FreeSpriteTilesByTag(TAG_CB_ITEM_ICON);
+        FreeSpritePaletteByTag(TAG_CB_ITEM_ICON);
+        DestroySprite(&gSprites[sItemSpriteId]);
     }
 }
 
 #undef sAuxWindowId
-#undef sSpriteId
-#undef TAG_CB_SPRITE_ICON
+#undef sItemSpriteId
+#undef TAG_CB_ITEM_ICON
 
 static void FreeListMenuItems(struct ListMenuItem *items, u32 count)
 {
@@ -247,6 +208,20 @@ static void FreeListMenuItems(struct ListMenuItem *items, u32 count)
         Free((void *)items[i].name);
     }
     Free(items);
+}
+
+bool8 ScriptMenu_MultichoiceWithDefault(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress, u8 defaultChoice)
+{
+    if (FuncIsActiveTask(Task_HandleMultichoiceInput) == TRUE)
+    {
+        return FALSE;
+    }
+    else
+    {
+        gSpecialVar_Result = 0xFF;
+        DrawMultichoiceMenu(left, top, multichoiceId, ignoreBPress, defaultChoice);
+        return TRUE;
+    }
 }
 
 static u16 UNUSED GetLengthWithExpandedPlayerName(const u8 *str)
@@ -626,6 +601,15 @@ bool8 ScriptMenu_YesNo(u8 left, u8 top)
     }
 }
 
+// Unused
+bool8 IsScriptActive(void)
+{
+    if (gSpecialVar_Result == 0xFF)
+        return FALSE;
+    else
+        return TRUE;
+}
+
 static void Task_HandleYesNoInput(u8 taskId)
 {
     if (gTasks[taskId].tRight < 5)
@@ -770,16 +754,9 @@ static void CreatePCMultichoice(void)
 
     // Change PC name if player has met Lanette
     if (FlagGet(FLAG_SYS_PC_LANETTE))
-    {
-        if (IS_FRLG)
-            AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_BillsPc, x, 1, TEXT_SKIP_DRAW, NULL);
-        else
-            AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LanettesPC, x, 1, TEXT_SKIP_DRAW, NULL);
-    }
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LanettesPC, x, 1, TEXT_SKIP_DRAW, NULL);
     else
-    {
         AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_SomeonesPC, x, 1, TEXT_SKIP_DRAW, NULL);
-    }
 
     StringExpandPlaceholders(gStringVar4, gText_PlayersPC);
     PrintPlayerNameOnWindow(windowId, gStringVar4, x, 17);
@@ -847,7 +824,7 @@ static void CreateLilycoveSSTidalMultichoice(void)
             selectionCount++;
         }
 
-        if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_EON_TICKET) == FALSE)
+        if ((gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_EON_TICKET) == FALSE) || gSpecialVar_0x8004 == 5)
         {
             sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_SOUTHERN_ISLAND;
             selectionCount++;
@@ -855,7 +832,7 @@ static void CreateLilycoveSSTidalMultichoice(void)
         }
     }
 
-    if (CheckBagHasItem(ITEM_MYSTIC_TICKET, 1) == TRUE && FlagGet(FLAG_ENABLE_SHIP_NAVEL_ROCK) == TRUE)
+    if ((CheckBagHasItem(ITEM_MYSTIC_TICKET, 1) == TRUE && FlagGet(FLAG_ENABLE_SHIP_NAVEL_ROCK) == TRUE))
     {
         if (gSpecialVar_0x8004 == 0)
         {
@@ -863,7 +840,7 @@ static void CreateLilycoveSSTidalMultichoice(void)
             selectionCount++;
         }
 
-        if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_MYSTIC_TICKET) == FALSE)
+        if ((gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_MYSTIC_TICKET) == FALSE) || gSpecialVar_0x8004 == 5)
         {
             sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_NAVEL_ROCK;
             selectionCount++;
@@ -879,7 +856,7 @@ static void CreateLilycoveSSTidalMultichoice(void)
             selectionCount++;
         }
 
-        if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_AURORA_TICKET) == FALSE)
+        if ((gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_AURORA_TICKET) == FALSE) || gSpecialVar_0x8004 == 5)
         {
             sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_BIRTH_ISLAND;
             selectionCount++;
@@ -895,7 +872,7 @@ static void CreateLilycoveSSTidalMultichoice(void)
             selectionCount++;
         }
 
-        if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_OLD_SEA_MAP) == FALSE)
+        if ((gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_OLD_SEA_MAP) == FALSE) || gSpecialVar_0x8004 == 5)
         {
             sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_FARAWAY_ISLAND;
             selectionCount++;
@@ -987,7 +964,7 @@ static void Task_PokemonPicWindow(u8 taskId)
     }
 }
 
-bool8 ScriptMenu_ShowPokemonPic(enum Species species, u8 x, u8 y)
+bool8 ScriptMenu_ShowPokemonPic(u16 species, u8 x, u8 y)
 {
     u8 taskId;
     u8 spriteId;
@@ -1176,153 +1153,11 @@ int ScriptMenu_AdjustLeftCoordFromWidth(int left, int width)
     return adjustedLeft;
 }
 
-// FRLG
-#define FOSSIL_PIC_PAL_NUM  13
-
-bool8 OpenMuseumFossilPic(void)
+// Uncomment Task_HandleScrollingMultichoiceInput if using expansion
+bool32 HandlingFieldDialogInput(void)
 {
-    // u8 spriteId;
-    // u8 taskId;
-    // if (QL_AvoidDisplay(QL_DestroyAbortedDisplay) == TRUE)
-    //     return TRUE;
-    // if (FindTaskIdByFunc(Task_WaitMuseumFossilPic) != TASK_NONE)
-    //     return FALSE;
-    // if (gSpecialVar_0x8004 == SPECIES_KABUTOPS)
-    // {
-    //     LoadSpriteSheets(sMuseumKabutopsSprSheets);
-    //     LoadPalette(sMuseumKabutopsSprPalette, OBJ_PLTT_ID(FOSSIL_PIC_PAL_NUM), sizeof(sMuseumKabutopsSprPalette));
-    // }
-    // else if (gSpecialVar_0x8004 == SPECIES_AERODACTYL)
-    // {
-    //     LoadSpriteSheets(sMuseumAerodactylSprSheets);
-    //     LoadPalette(sMuseumAerodactylSprPalette, OBJ_PLTT_ID(FOSSIL_PIC_PAL_NUM), sizeof(sMuseumAerodactylSprPalette));
-    // }
-    // else
-    // {
-    //     return FALSE;
-    // }
-    // spriteId = CreateSprite(&sMuseumFossilSprTemplate, gSpecialVar_0x8005 * 8 + 40, gSpecialVar_0x8006 * 8 + 40, 0);
-    // gSprites[spriteId].oam.paletteNum = FOSSIL_PIC_PAL_NUM;
-    // taskId = CreateTask(Task_WaitMuseumFossilPic, 80);
-    // gTasks[taskId].tWindowId = CreateWindowFromRect(gSpecialVar_0x8005, gSpecialVar_0x8006, 8, 8);
-    // gTasks[taskId].tState = 0;
-    // gTasks[taskId].tSpriteId = spriteId;
-    // SetStandardWindowBorderStyle(gTasks[taskId].tWindowId, TRUE);
-    // ScheduleBgCopyTilemapToVram(0);
-    return TRUE;
-}
-
-bool8 CloseMuseumFossilPic(void)
-{
-    // u8 taskId = FindTaskIdByFunc(Task_WaitMuseumFossilPic);
-    // if (taskId == TASK_NONE)
-    //     return FALSE;
-    // gTasks[taskId].tState++;
-    return TRUE;
-}
-
-static const u8 sText_Other[] = _("OTHER");
-
-void DrawSeagallopDestinationMenu(void)
-{
-    // 8004 = Starting location
-    // 8005 = Page (0: Verm, One, Two, Three, Four, Other, Exit; 1: Four, Five, Six, Seven, Other, Exit)
-    u8 destinationId;
-    u8 top;
-    u8 numItems;
-    u8 cursorWidth;
-    u8 windowId;
-    u8 i;
-    gSpecialVar_Result = 0xFF;
-
-    if (gSpecialVar_0x8005 == 1)
-    {
-        if (gSpecialVar_0x8004 < SEAGALLOP_FIVE_ISLAND)
-            destinationId = SEAGALLOP_FIVE_ISLAND;
-        else
-            destinationId = SEAGALLOP_FOUR_ISLAND;
-        numItems = 5;
-        top = 2;
-    }
-    else
-    {
-        destinationId = SEAGALLOP_VERMILION_CITY;
-        numItems = 6;
-        top = 0;
-    }
-    cursorWidth = GetMenuCursorDimensionByFont(FONT_NORMAL, 0);
-    windowId = CreateWindowFromRect(17, top, 11, numItems * 2);
-    SetStandardWindowBorderStyle(windowId, FALSE);
-
-    // -2 excludes "Other" and "Exit", appended after the loop
-    for (i = 0; i < numItems - 2; i++)
-    {
-        if (destinationId != gSpecialVar_0x8004)
-            AddTextPrinterParameterized(windowId, FONT_NORMAL, sSeagallopDestStrings[destinationId], cursorWidth, i * 16 + 2, TEXT_SKIP_DRAW, NULL);
-        else
-            i--;
-        destinationId++;
-
-        // Wrap around
-        if (destinationId == SEAGALLOP_SEVEN_ISLAND + 1)
-            destinationId = SEAGALLOP_VERMILION_CITY;
-    }
-    AddTextPrinterParameterized(windowId, FONT_NORMAL, sText_Other, cursorWidth, i * 16 + 2, TEXT_SKIP_DRAW, NULL);
-    i++;
-    AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_Exit, cursorWidth, i * 16 + 2, TEXT_SKIP_DRAW, NULL);
-    InitMenuNormal(windowId, FONT_NORMAL, 0, 2, 16, numItems, 0);
-    InitMultichoiceCheckWrap(FALSE, numItems, windowId, MULTI_NONE);
-    ScheduleBgCopyTilemapToVram(0);
-}
-
-u16 GetSelectedSeagallopDestination(void)
-{
-    // 8004 = Starting location
-    // 8005 = Page (0: Verm, One, Two, Three, Four, Other, Exit; 1: Four, Five, Six, Seven, Other, Exit)
-    if (gSpecialVar_Result == MULTI_B_PRESSED)
-        return MULTI_B_PRESSED;
-    if (gSpecialVar_0x8005 == 1)
-    {
-        if (gSpecialVar_Result == 3)
-        {
-            return SEAGALLOP_MORE;
-        }
-        else if (gSpecialVar_Result == 4)
-        {
-            return MULTI_B_PRESSED;
-        }
-        else if (gSpecialVar_Result == 0)
-        {
-            if (gSpecialVar_0x8004 > SEAGALLOP_FOUR_ISLAND)
-                return SEAGALLOP_FOUR_ISLAND;
-            else
-                return SEAGALLOP_FIVE_ISLAND;
-        }
-        else if (gSpecialVar_Result == 1)
-        {
-            if (gSpecialVar_0x8004 > SEAGALLOP_FIVE_ISLAND)
-                return SEAGALLOP_FIVE_ISLAND;
-            else
-                return SEAGALLOP_SIX_ISLAND;
-        }
-        else if (gSpecialVar_Result == 2)
-        {
-            if (gSpecialVar_0x8004 > SEAGALLOP_SIX_ISLAND)
-                return SEAGALLOP_SIX_ISLAND;
-            else
-                return SEAGALLOP_SEVEN_ISLAND;
-        }
-    }
-    else
-    {
-        if (gSpecialVar_Result == 4)
-            return SEAGALLOP_MORE;
-        else if (gSpecialVar_Result == 5)
-            return MULTI_B_PRESSED;
-        else if (gSpecialVar_Result >= gSpecialVar_0x8004)
-            return gSpecialVar_Result + 1;
-        else
-            return gSpecialVar_Result;
-    }
-    return SEAGALLOP_VERMILION_CITY;
+    if (FuncIsActiveTask(Task_HandleYesNoInput) || FuncIsActiveTask(Task_HandleMultichoiceInput) 
+     || FuncIsActiveTask(Task_HandleMultichoiceGridInput)/* || FuncIsActiveTask(Task_HandleScrollingMultichoiceInput) */)
+        return TRUE;
+    return FALSE;
 }

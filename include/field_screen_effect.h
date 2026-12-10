@@ -19,6 +19,8 @@ void FieldCB_WarpExitFadeFromWhite(void);
 void FieldCB_RushInjuredPokemonToCenter(void);
 bool8 FieldCB_ReturnToFieldOpenStartMenu(void);
 void ReturnToFieldOpenStartMenu(void);
+bool8 FieldCB_ReturnToFieldOpenLMenu(void);
+void ReturnToFieldOpenLMenu(void);
 void FieldCB_ReturnToFieldNoScript(void);
 void FieldCB_ReturnToFieldNoScriptCheckMusic(void);
 void DoWarp(void);
@@ -43,9 +45,6 @@ void FadeOutOrbEffect(void);
 void WriteFlashScanlineEffectBuffer(u8 flashLevel);
 bool8 IsPlayerStandingStill(void);
 void DoStairWarp(u16 metatileBehavior, u16 delay);
-bool32 IsDirectionalStairWarpMetatileBehavior(u16 metatileBehavior, enum Direction playerDirection);
-void SetPlayerVisibility(bool8 visible);
-void Task_WarpAndLoadMap(u8 taskId);
-void Task_DoDoorWarp(u8 taskId);
+bool32 IsDirectionalStairWarpMetatileBehavior(u16 metatileBehavior, u8 playerDirection);
 
 #endif // GUARD_FIELD_SCREEN_EFFECT_H

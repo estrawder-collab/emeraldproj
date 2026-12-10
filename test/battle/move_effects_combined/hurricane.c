@@ -3,9 +3,8 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveAccuracy(MOVE_HURRICANE) == 70);
-    ASSUME(MoveAlwaysHitsInRain(MOVE_HURRICANE) == TRUE);
-    ASSUME(MoveHas50AccuracyInSun(MOVE_HURRICANE) == TRUE);
+    ASSUME(gMovesInfo[MOVE_HURRICANE].effect == EFFECT_THUNDER);
+    ASSUME(gMovesInfo[MOVE_HURRICANE].accuracy == 70);
 }
 
 SINGLE_BATTLE_TEST("Hurricane's accuracy is lowered to 50% in Sunlight")
@@ -30,20 +29,20 @@ SINGLE_BATTLE_TEST("Hurricane bypasses accuracy checks in Rain")
     } WHEN {
         TURN { MOVE(opponent, MOVE_RAIN_DANCE); MOVE(player, MOVE_HURRICANE); }
     } SCENE {
-        NONE_OF { MESSAGE("The opposing Wobbuffet avoided the attack!"); }
+        NONE_OF { MESSAGE("Wobbuffet's attack missed!"); }
     }
 }
 
 SINGLE_BATTLE_TEST("Hurricane can hit airborne targets (Fly, Bounce)")
 {
-    enum Move move;
+    u16 move;
     PARAMETRIZE { move = MOVE_FLY; }
     PARAMETRIZE { move = MOVE_BOUNCE; }
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_FLY) == EFFECT_SEMI_INVULNERABLE);
-        ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_FLY) == STATE_ON_AIR);
-        ASSUME(GetMoveEffect(MOVE_BOUNCE) == EFFECT_SEMI_INVULNERABLE);
-        ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_BOUNCE) == STATE_ON_AIR);
+        ASSUME(gMovesInfo[MOVE_FLY].effect == EFFECT_SEMI_INVULNERABLE);
+        ASSUME(UNCOMPRESS_BITS(HIHALF(gMovesInfo[MOVE_FLY].argument)) == STATUS3_ON_AIR);
+        ASSUME(gMovesInfo[MOVE_BOUNCE].effect == EFFECT_SEMI_INVULNERABLE);
+        ASSUME(UNCOMPRESS_BITS(HIHALF(gMovesInfo[MOVE_BOUNCE].argument)) == STATUS3_ON_AIR);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Moves(move); }
     } WHEN {
@@ -51,15 +50,15 @@ SINGLE_BATTLE_TEST("Hurricane can hit airborne targets (Fly, Bounce)")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HURRICANE, player);
-        NONE_OF { MESSAGE("The opposing Wobbuffet avoided the attack!"); }
+        NONE_OF { MESSAGE("Wobbuffet's attack missed!"); }
     }
 }
 
 DOUBLE_BATTLE_TEST("Hurricane can hit airborne targets (Sky Drop)")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_SKY_DROP) == EFFECT_SKY_DROP);
-        ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_SKY_DROP) == STATE_ON_AIR);
+        ASSUME(gMovesInfo[MOVE_SKY_DROP].effect == EFFECT_SKY_DROP);
+        ASSUME(UNCOMPRESS_BITS(HIHALF(gMovesInfo[MOVE_SKY_DROP].argument)) == STATUS3_ON_AIR);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -69,6 +68,6 @@ DOUBLE_BATTLE_TEST("Hurricane can hit airborne targets (Sky Drop)")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKY_DROP, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HURRICANE, playerRight);
-        NONE_OF { MESSAGE("The opposing Wobbuffet avoided the attack!"); }
+        NONE_OF { MESSAGE("Wobbuffet's attack missed!"); }
     }
 }

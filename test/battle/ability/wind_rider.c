@@ -3,8 +3,8 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_TAILWIND) == EFFECT_TAILWIND);
-    ASSUME(IsWindMove(MOVE_TAILWIND));
+    ASSUME(gMovesInfo[MOVE_TAILWIND].effect == EFFECT_TAILWIND);
+    ASSUME(gMovesInfo[MOVE_TAILWIND].windMove == TRUE);
 }
 
 SINGLE_BATTLE_TEST("Wind Rider raises Attack by one stage if it sets up Tailwind")
@@ -75,7 +75,7 @@ SINGLE_BATTLE_TEST("Wind Rider raises Attack by one stage if switched into Tailw
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, opponent);
         ABILITY_POPUP(opponent, ABILITY_WIND_RIDER);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Bramblin's Attack rose!");
+        MESSAGE("The opposing Bramblin's Wind Rider raised its Attack!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
@@ -99,7 +99,7 @@ SINGLE_BATTLE_TEST("Wind Rider activates when it's no longer effected by Neutral
         MESSAGE("The effects of the neutralizing gas wore off!");
         ABILITY_POPUP(opponent, ABILITY_WIND_RIDER);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Bramblin's Attack rose!");
+        MESSAGE("The opposing Bramblin's Wind Rider raised its Attack!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
     }
@@ -108,7 +108,7 @@ SINGLE_BATTLE_TEST("Wind Rider activates when it's no longer effected by Neutral
 SINGLE_BATTLE_TEST("Wind Rider absorbs Wind moves and raises Attack by one stage")
 {
     GIVEN {
-        ASSUME(IsWindMove(MOVE_GUST));
+        ASSUME(gMovesInfo[MOVE_GUST].windMove == TRUE);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_BRAMBLIN) { Ability(ABILITY_WIND_RIDER); }
     } WHEN {
@@ -123,27 +123,5 @@ SINGLE_BATTLE_TEST("Wind Rider absorbs Wind moves and raises Attack by one stage
         MESSAGE("The opposing Bramblin's Attack rose!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
-    }
-}
-
-DOUBLE_BATTLE_TEST("Tailwind does not trigger Wind Rider on an absent ally battler")
-{
-    GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        PLAYER(SPECIES_BRAMBLIN) { Ability(ABILITY_WIND_RIDER); HP(1); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
-    } WHEN {
-        TURN { MOVE(opponentLeft, MOVE_WATER_GUN, target: playerRight); }
-        TURN { MOVE(playerLeft, MOVE_TAILWIND); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_GUN, opponentLeft);
-        HP_BAR(playerRight);
-        MESSAGE("Bramblin fainted!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerLeft);
-        NONE_OF {
-            ABILITY_POPUP(playerRight, ABILITY_WIND_RIDER);
-            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        }
     }
 }

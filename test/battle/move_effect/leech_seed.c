@@ -3,14 +3,14 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_LEECH_SEED) == EFFECT_LEECH_SEED);
+    ASSUME(gMovesInfo[MOVE_LEECH_SEED].effect == EFFECT_LEECH_SEED);
 }
 
 SINGLE_BATTLE_TEST("Leech Seed doesn't affect Grass-type Pokémon")
 {
     PASSES_RANDOMLY(90, 100, RNG_ACCURACY);
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_ODDISH, 0) == TYPE_GRASS);
+        ASSUME(gSpeciesInfo[SPECIES_ODDISH].types[0] == TYPE_GRASS);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_ODDISH);
     } WHEN {
@@ -58,80 +58,22 @@ SINGLE_BATTLE_TEST("Leech Seed recovery is prevented by Heal Block")
     }
 }
 
-DOUBLE_BATTLE_TEST("Leech Seed will drain HP based on speed of the drained mon")
+SINGLE_BATTLE_TEST("Leech Seed recovery will drain the hp of user if leech seeded mon has Liquid Ooze")
 {
-    GIVEN {
-        PLAYER(SPECIES_WYNAUT) { Speed(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WYNAUT) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(4); }
-    } WHEN {
-        TURN {
-            MOVE(playerLeft, MOVE_LEECH_SEED, target: opponentLeft);
-            MOVE(playerRight, MOVE_LEECH_SEED, target: opponentRight);
-            MOVE(opponentLeft, MOVE_LEECH_SEED, target: playerLeft);
-            MOVE(opponentRight, MOVE_LEECH_SEED, target: playerRight);
-        }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, opponentRight);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, opponentLeft);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, playerRight);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, playerLeft);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_LEECH_SEED_DRAIN, opponentRight);
-        HP_BAR(opponentRight);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_LEECH_SEED_DRAIN, opponentLeft);
-        HP_BAR(opponentLeft);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_LEECH_SEED_DRAIN, playerRight);
-        HP_BAR(playerRight);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_LEECH_SEED_DRAIN, playerLeft);
-        HP_BAR(playerLeft);
-    }
-}
+    s16 damage;
+    s16 healed;
 
-SINGLE_BATTLE_TEST("Leech Seeded recovers health through Substitute")
-{
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(player, MOVE_SUBSTITUTE); }
-        TURN { MOVE(player, MOVE_LEECH_SEED); }
-        TURN {}
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, player);
-        HP_BAR(player);
-        HP_BAR(opponent);
-        HP_BAR(player);
-    }
-}
-
-SINGLE_BATTLE_TEST("Leech Seed is blocked by Substitute")
-{
-    GIVEN {
-        PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(opponent, MOVE_SUBSTITUTE); }
-        TURN { MOVE(player, MOVE_LEECH_SEED); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, player);
-        MESSAGE("But it failed!");
-    }
-}
-
-SINGLE_BATTLE_TEST("Leech Seed's accuracy is 90%")
-{
-    PASSES_RANDOMLY(90, 100, RNG_ACCURACY);
-    GIVEN {
-        ASSUME(GetMoveAccuracy(MOVE_LEECH_SEED) == 90);
-        PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TENTACOOL) { Ability(ABILITY_LIQUID_OOZE); }
     } WHEN {
         TURN { MOVE(player, MOVE_LEECH_SEED); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, player);
+        HP_BAR(opponent, captureDamage: &damage);
+        HP_BAR(player, captureDamage: &healed);
+    } THEN {
+        EXPECT_EQ(damage, healed);
     }
 }
 

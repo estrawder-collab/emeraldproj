@@ -3,7 +3,6 @@
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
 #include "battle_controllers.h"
-#include "battle_environment.h"
 #include "battle_interface.h"
 #include "battle_util.h"
 #include "bg.h"
@@ -13,8 +12,6 @@
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "main.h"
-#include "malloc.h"
-#include "menu.h"
 #include "m4a.h"
 #include "palette.h"
 #include "pokemon.h"
@@ -31,8 +28,10 @@
     battle_anim_script.inc and used in battle_anim_scripts.s
 */
 
+#define ANIM_SPRITE_INDEX_COUNT 8
+
+static void Cmd_loadspritegfx(void);
 static void Cmd_unloadspritegfx(void);
-static void Cmd_unloadspritepal(void);
 static void Cmd_createsprite(void);
 static void Cmd_createvisualtask(void);
 static void Cmd_delay(void);
@@ -84,7 +83,6 @@ static void Cmd_createspriteontargets(void);
 static void Cmd_createspriteontargets_onpos(void);
 static void Cmd_jumpifmovetypeequal(void);
 static void Cmd_createdragondartsprite(void);
-static void Cmd_unloadallspritepals(void);
 static void RunAnimScriptCommand(void);
 static void Task_UpdateMonBg(u8 taskId);
 static void FlipBattlerBgTiles(void);
@@ -97,18 +95,16 @@ static void Task_WaitAndPlaySE(u8 taskId);
 static void LoadDefaultBg(void);
 
 EWRAM_DATA static const u8 *sBattleAnimScriptPtr = NULL;
-EWRAM_DATA static const u8 *sBattleAnimScriptRetAddr[MAX_ANIM_CALL_DEPTH] = {0};
-EWRAM_DATA static u8 sBattleAnimScriptCallDepth = 0;
+EWRAM_DATA static const u8 *sBattleAnimScriptRetAddr = NULL;
 EWRAM_DATA void (*gAnimScriptCallback)(void) = NULL;
 EWRAM_DATA static s8 sAnimFramesToWait = 0;
 EWRAM_DATA bool8 gAnimScriptActive = FALSE;
 EWRAM_DATA u8 gAnimVisualTaskCount = 0;
 EWRAM_DATA u8 gAnimSoundTaskCount = 0;
-EWRAM_DATA struct LinkBattleAnim *gAnimDisableStructPtr = NULL;
+EWRAM_DATA struct DisableStruct *gAnimDisableStructPtr = NULL;
 EWRAM_DATA s32 gAnimMoveDmg = 0;
 EWRAM_DATA u16 gAnimMovePower = 0;
-ALIGNED(4) EWRAM_DATA static u16 sAnimSpriteGfxTags[ANIM_SPRITE_GFX_COUNT] = {0};
-ALIGNED(4) EWRAM_DATA static u16 sAnimSpritePalTags[ANIM_SPRITE_GFX_COUNT] = {0};
+EWRAM_DATA static u16 sAnimSpriteIndexArray[ANIM_SPRITE_INDEX_COUNT] = {0};
 EWRAM_DATA u8 gAnimFriendship = 0;
 EWRAM_DATA u16 gWeatherMoveAnim = 0;
 EWRAM_DATA s16 gBattleAnimArgs[ANIM_ARGS_COUNT] = {0};
@@ -116,19 +112,19 @@ EWRAM_DATA static u16 sSoundAnimFramesToWait = 0;
 EWRAM_DATA static u8 sMonAnimTaskIdArray[2] = {0};
 EWRAM_DATA u8 gAnimMoveTurn = 0;
 EWRAM_DATA static u8 sAnimBackgroundFadeState = 0;
-EWRAM_DATA u16 gAnimMoveIndex = 0;
-EWRAM_DATA enum BattlerId gBattleAnimAttacker = 0;
-EWRAM_DATA enum BattlerId gBattleAnimTarget = 0;
-EWRAM_DATA enum Species gAnimBattlerSpecies[MAX_BATTLERS_COUNT] = {SPECIES_NONE};
+EWRAM_DATA u16 gAnimMoveIndex = 0; // Set but unused.
+EWRAM_DATA u8 gBattleAnimAttacker = 0;
+EWRAM_DATA u8 gBattleAnimTarget = 0;
+EWRAM_DATA u16 gAnimBattlerSpecies[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u8 gAnimCustomPanning = 0;
 EWRAM_DATA static bool8 sAnimHideHpBoxes = FALSE;
 
 #include "data/battle_anim.h"
 
-static void (*const sScriptCmdTable[])(void) =
+static void (* const sScriptCmdTable[])(void) =
 {
-    Cmd_unloadspritegfx,      // 0x00
-    Cmd_unloadspritepal,      // 0x01
+    Cmd_loadspritegfx,        // 0x00
+    Cmd_unloadspritegfx,      // 0x01
     Cmd_createsprite,         // 0x02
     Cmd_createvisualtask,     // 0x03
     Cmd_delay,                // 0x04
@@ -180,7 +176,6 @@ static void (*const sScriptCmdTable[])(void) =
     Cmd_createspriteontargets_onpos, // 0x32
     Cmd_jumpifmovetypeequal,         // 0x33
     Cmd_createdragondartsprite,      // 0x34
-    Cmd_unloadallspritepals,        // 0x35
 };
 
 static const u16 sMovesWithQuietBGM[] =
@@ -199,7 +194,6 @@ static const u8* const sBattleAnims_StatusConditions[NUM_B_ANIMS_STATUS] =
     [B_ANIM_STATUS_FRZ]         = gBattleAnimStatus_Freeze,
     [B_ANIM_STATUS_CURSED]      = gBattleAnimStatus_Curse,
     [B_ANIM_STATUS_NIGHTMARE]   = gBattleAnimStatus_Nightmare,
-    [B_ANIM_STATUS_FRB]         = gBattleAnimStatus_Frostbite,
 };
 
 static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
@@ -221,14 +215,14 @@ static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
     [B_ANIM_MON_HIT]                = gBattleAnimGeneral_MonHit,
     [B_ANIM_ITEM_STEAL]             = gBattleAnimGeneral_ItemSteal,
     [B_ANIM_SNATCH_MOVE]            = gBattleAnimGeneral_SnatchMove,
+    [B_ANIM_FUTURE_SIGHT_HIT]       = gBattleAnimGeneral_FutureSightHit,
+    [B_ANIM_DOOM_DESIRE_HIT]        = gBattleAnimGeneral_DoomDesireHit,
     [B_ANIM_FOCUS_PUNCH_SETUP]      = gBattleAnimGeneral_FocusPunchSetUp,
     [B_ANIM_INGRAIN_HEAL]           = gBattleAnimGeneral_IngrainHeal,
     [B_ANIM_WISH_HEAL]              = gBattleAnimGeneral_WishHeal,
     [B_ANIM_MEGA_EVOLUTION]         = gBattleAnimGeneral_MegaEvolution,
     [B_ANIM_ILLUSION_OFF]           = gBattleAnimGeneral_IllusionOff,
     [B_ANIM_FORM_CHANGE]            = gBattleAnimGeneral_FormChange,
-    [B_ANIM_FORM_CHANGE_INSTANT]    = gBattleAnimGeneral_FormChangeInstant,
-    [B_ANIM_FORM_CHANGE_DISGUISE]   = gBattleAnimGeneral_FormChangeDisguise,
     [B_ANIM_SLIDE_OFFSCREEN]        = gBattleAnimGeneral_SlideOffScreen,
     [B_ANIM_RESTORE_BG]             = gBattleAnimGeneral_RestoreBg,
     [B_ANIM_TOTEM_FLARE]            = gBattleAnimGeneral_TotemFlare,
@@ -257,16 +251,6 @@ static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
     [B_ANIM_TERA_CHARGE]            = gBattleAnimGeneral_TeraCharge,
     [B_ANIM_TERA_ACTIVATE]          = gBattleAnimGeneral_TeraActivate,
     [B_ANIM_SIMPLE_HEAL]            = gBattleAnimGeneral_SimpleHeal,
-    [B_ANIM_POWER_CONSTRUCT]        = gBattleAnimGeneral_PowerConstruct,
-    [B_ANIM_SWAP_TO_SUBSTITUTE]     = gBattleAnimGeneral_SwapToSubstitute,
-    [B_ANIM_SWAP_FROM_SUBSTITUTE]   = gBattleAnimGeneral_SwapFromSubstitute,
-    [B_ANIM_MON_SCARED]             = gBattleAnimGeneral_MonScared,
-    [B_ANIM_GHOST_GET_OUT]          = gBattleAnimGeneral_GhostGetOut,
-    [B_ANIM_SILPH_SCOPED]           = gBattleAnimGeneral_SilphScoped,
-    [B_ANIM_ROCK_THROW]             = gBattleAnimGeneral_SafariRockThrow,
-    [B_ANIM_SAFARI_REACTION]        = gBattleAnimGeneral_SafariReaction,
-    [B_ANIM_HELD_ITEM_BERRY]        = gBattleAnimGeneral_HeldItemBerry,
-    [B_ANIM_PROTECTED_ITSELF]       = gBattleAnimGeneral_ProtectedItself,
 };
 
 static const u8* const sBattleAnims_Special[NUM_B_ANIMS_SPECIAL] =
@@ -283,6 +267,8 @@ static const u8* const sBattleAnims_Special[NUM_B_ANIMS_SPECIAL] =
 
 void ClearBattleAnimationVars(void)
 {
+    s32 i;
+
     sAnimFramesToWait = 0;
     gAnimScriptActive = FALSE;
     gAnimVisualTaskCount = 0;
@@ -293,14 +279,11 @@ void ClearBattleAnimationVars(void)
     gAnimFriendship = 0;
 
     // Clear index array.
-    for (u32 i = 0; i < ANIM_SPRITE_GFX_COUNT; i++)
-        sAnimSpriteGfxTags[i] = 0xFFFF;
-
-    for (u32 i = 0; i < ANIM_SPRITE_PAL_COUNT; i++)
-        sAnimSpritePalTags[i] = 0xFFFF;
+    for (i = 0; i < ANIM_SPRITE_INDEX_COUNT; i++)
+        sAnimSpriteIndexArray[i] = 0xFFFF;
 
     // Clear anim args.
-    for (u32 i = 0; i < ANIM_ARGS_COUNT; i++)
+    for (i = 0; i < ANIM_ARGS_COUNT; i++)
         gBattleAnimArgs[i] = 0;
 
     sMonAnimTaskIdArray[0] = TASK_NONE;
@@ -313,14 +296,14 @@ void ClearBattleAnimationVars(void)
     gAnimCustomPanning = 0;
 }
 
-void DoMoveAnim(enum Move move)
+void DoMoveAnim(u16 move)
 {
     gBattleAnimAttacker = gBattlerAttacker;
     gBattleAnimTarget = gBattlerTarget;
     // Make sure the anim target of moves hitting everyone is at the opposite side.
-    if (GetBattlerMoveTargetType(gBattleAnimAttacker, move) == TARGET_FOES_AND_ALLY && IsDoubleBattle())
+    if (GetBattlerMoveTargetType(gBattlerAttacker, move) & MOVE_TARGET_FOES_AND_ALLY && IsDoubleBattle())
     {
-        while (IsBattlerAlly(gBattleAnimAttacker, gBattleAnimTarget))
+        while (GetBattlerSide(gBattleAnimAttacker) == GetBattlerSide(gBattleAnimTarget))
         {
             if (++gBattleAnimTarget >= MAX_BATTLERS_COUNT)
                 gBattleAnimTarget = 0;
@@ -340,37 +323,16 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
     if (gTestRunnerEnabled)
     {
         TestRunner_Battle_RecordAnimation(animType, animId);
-
-        bool32 forceMoveAnim = FALSE;
-        #if TESTING // Because gBattleTestRunnerState is not seen outside of test env.
-        forceMoveAnim = gBattleTestRunnerState->forceMoveAnim;
-        #endif
-        if (!forceMoveAnim)
+        // Play Transform and Ally Switch even in Headless as these move animations also change mon data.
+        if (gTestRunnerHeadless
+            #if TESTING // Because gBattleTestRunnerState is not seen outside of test env.
+             && !gBattleTestRunnerState->forceMoveAnim
+            #endif // TESTING
+            && !(animType == ANIM_TYPE_MOVE && (animId == MOVE_TRANSFORM || animId == MOVE_ALLY_SWITCH)))
         {
-            enum { DEFAULT, PLAY, SKIP } mode = DEFAULT;
-            if (animType == ANIM_TYPE_MOVE)
-            {
-                switch (animId)
-                {
-                // Play Transform and Ally Switch even in headless
-                // because the animations also change mon data.
-                case MOVE_TRANSFORM:
-                case MOVE_ALLY_SWITCH:
-                    mode = PLAY;
-                    break;
-                // Skip Celebrate even in non-headless because it's
-                // very noisy.
-                case MOVE_CELEBRATE:
-                    mode = SKIP;
-                    break;
-                }
-            }
-            if ((mode == DEFAULT && gTestRunnerHeadless) || mode == SKIP)
-            {
-                gAnimScriptCallback = Nop;
-                gAnimScriptActive = FALSE;
-                return;
-            }
+            gAnimScriptCallback = Nop;
+            gAnimScriptActive = FALSE;
+            return;
         }
     }
 
@@ -383,10 +345,11 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
         case B_ANIM_LEECH_SEED_DRAIN:
         case B_ANIM_MON_HIT:
         case B_ANIM_SNATCH_MOVE:
+        case B_ANIM_FUTURE_SIGHT_HIT:
+        case B_ANIM_DOOM_DESIRE_HIT:
         case B_ANIM_WISH_HEAL:
         case B_ANIM_MEGA_EVOLUTION:
         case B_ANIM_PRIMAL_REVERSION:
-        case B_ANIM_POWER_CONSTRUCT:
         case B_ANIM_ULTRA_BURST:
         case B_ANIM_GULP_MISSILE:
         case B_ANIM_RAINBOW:
@@ -406,7 +369,12 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
         InitPrioritiesForVisibleBattlers();
         UpdateOamPriorityInAllHealthboxes(0, sAnimHideHpBoxes);
         for (i = 0; i < MAX_BATTLERS_COUNT; i++)
-            gAnimBattlerSpecies[i] = GetMonData(GetBattlerMon(i), MON_DATA_SPECIES);
+        {
+            if (GetBattlerSide(i) != B_SIDE_PLAYER)
+                gAnimBattlerSpecies[i] = GetMonData(&gEnemyParty[gBattlerPartyIndexes[i]], MON_DATA_SPECIES);
+            else
+                gAnimBattlerSpecies[i] = GetMonData(&gPlayerParty[gBattlerPartyIndexes[i]], MON_DATA_SPECIES);
+        }
     }
     else
     {
@@ -433,14 +401,6 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
         break;
     case ANIM_TYPE_MOVE:
         sBattleAnimScriptPtr = GetMoveAnimationScript(animId);
-
-        if (sBattleAnimScriptPtr == gBattleAnimMove_SecretPower)
-        {
-            if (gFieldTimers.terrain != B_TERRAIN_NONE)
-                sBattleAnimScriptPtr = gBattleTerrainInfo[gFieldTimers.terrain].secretPowerAnimation;
-            else
-                sBattleAnimScriptPtr = gBattleEnvironmentInfo[gBattleEnvironment].secretPowerAnimation;
-        }
         break;
     case ANIM_TYPE_STATUS:
         sBattleAnimScriptPtr = sBattleAnims_StatusConditions[animId];
@@ -453,11 +413,8 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
     sAnimFramesToWait = 0;
     gAnimScriptCallback = RunAnimScriptCommand;
 
-    for (u32 i = 0; i < ANIM_SPRITE_GFX_COUNT; i++)
-        sAnimSpriteGfxTags[i] = 0xFFFF;
-
-    for (u32 i = 0; i < ANIM_SPRITE_PAL_COUNT; i++)
-        sAnimSpritePalTags[i] = 0xFFFF;
+    for (i = 0; i < ANIM_SPRITE_INDEX_COUNT; i++)
+        sAnimSpriteIndexArray[i] = 0xFFFF;
 
     if (animType == ANIM_TYPE_MOVE)
     {
@@ -496,109 +453,32 @@ void DestroyAnimSoundTask(u8 taskId)
     gAnimSoundTaskCount--;
 }
 
-bool32 StoreGfxTag(u32 tag)
+static void AddSpriteIndex(u16 index)
 {
-    for (u32 i = 0; i < ANIM_SPRITE_GFX_COUNT; i++)
+    s32 i;
+
+    for (i = 0; i < ANIM_SPRITE_INDEX_COUNT; i++)
     {
-        if (sAnimSpriteGfxTags[i] == 0xFFFF)
+        if (sAnimSpriteIndexArray[i] == 0xFFFF)
         {
-            sAnimSpriteGfxTags[i] = tag;
-            return TRUE;
+            sAnimSpriteIndexArray[i] = index;
+            return;
         }
-    }
-    return FALSE;
-}
-
-bool32 StorePalTag(u32 tag)
-{
-    for (u32 i = 0; i < ANIM_SPRITE_PAL_COUNT; i++)
-    {
-        if (sAnimSpritePalTags[i] == 0xFFFF)
-        {
-            sAnimSpritePalTags[i] = tag;
-            return TRUE;
-        }
-    }
-    return FALSE;
-}
-
-__attribute__((optimize("-O3"))) bool32 IsGfxLoaded(u32 tag)
-{
-    u32 tag2 = (tag << 16) | tag;
-    u32 *tag2s = (u32 *)sAnimSpriteGfxTags;
-
-    for (u32 i = 0; i < ANIM_SPRITE_GFX_COUNT / 2; i++)
-    {
-        u32 xor = tag2 ^ tag2s[i];
-        if ((xor << 16) == 0)
-            return 1;
-        if ((xor >> 16) == 0)
-            return 1;
-    }
-    return 0;
-}
-
-__attribute__((optimize("-O3"))) bool32 IsPalLoaded(u32 tag)
-{
-    u32 tag2 = (tag << 16) | tag;
-    u32 *tag2s = (u32 *)sAnimSpritePalTags;
-
-    for (u32 i = 0; i < ANIM_SPRITE_PAL_COUNT / 2; i++)
-    {
-        u32 xor = tag2 ^ tag2s[i];
-        if ((xor << 16) == 0)
-            return 1;
-        if ((xor >> 16) == 0)
-            return 1;
-    }
-    return 0;
-}
-
-bool32 TryLoadGfx(u32 tag)
-{
-    if (!IsGfxLoaded(tag))
-    {
-        if (StoreGfxTag(tag))
-        {
-            LoadCompressedSpriteSheetUsingHeap(&gBattleAnimTable[GET_TRUE_SPRITE_INDEX(tag)].pic);
-            return TRUE;
-        }
-        else
-        {
-            assertf(FALSE, "failed to store gfx: %u", tag);
-            return FALSE;
-        }
-    }
-    else
-    {
-        return TRUE;
     }
 }
 
-bool32 TryLoadPal(u32 tag)
+static void ClearSpriteIndex(u16 index)
 {
-    if (!IsPalLoaded(tag))
-    {
-        if (StorePalTag(tag))
-        {
-            LoadSpritePalette(&gBattleAnimTable[GET_TRUE_SPRITE_INDEX(tag)].palette);
-            return TRUE;
-        }
-        else
-        {
-            assertf(FALSE, "failed to store pal: %u", tag);
-            return FALSE;
-        }
-    }
-    else
-    {
-        return TRUE;
-    }
-}
+    s32 i;
 
-bool32 TryLoadSpriteAssets(const struct SpriteTemplate *template)
-{
-    return TryLoadPal(template->paletteTag) && TryLoadGfx(template->tileTag);
+    for (i = 0; i < ANIM_SPRITE_INDEX_COUNT; i++)
+    {
+        if (sAnimSpriteIndexArray[i] == index)
+        {
+            sAnimSpriteIndexArray[i] = 0xFFFF;
+            return;
+        }
+    }
 }
 
 static void WaitAnimFrameCount(void)
@@ -622,80 +502,39 @@ static void RunAnimScriptCommand(void)
     } while (sAnimFramesToWait == 0 && gAnimScriptActive);
 }
 
-static void ClearSpriteGfxIndex(u32 tag)
+static void Cmd_loadspritegfx(void)
 {
-    for (u32 i = 0; i < ANIM_SPRITE_GFX_COUNT; i++)
-    {
-        if (tag == sAnimSpriteGfxTags[i])
-        {
-            sAnimSpriteGfxTags[i] = 0xFFFF;
-            return;
-        }
-    }
-}
+    u16 index;
 
-static void ClearSpritePalIndex(u32 tag)
-{
-    for (u32 i = 0; i < ANIM_SPRITE_PAL_COUNT; i++)
-    {
-        if (tag == sAnimSpritePalTags[i])
-        {
-            sAnimSpritePalTags[i] = 0xFFFF;
-            return;
-        }
-    }
+    sBattleAnimScriptPtr++;
+    index = T1_READ_16(sBattleAnimScriptPtr);
+    LoadCompressedSpriteSheetUsingHeap(&gBattleAnimPicTable[GET_TRUE_SPRITE_INDEX(index)]);
+    LoadCompressedSpritePaletteUsingHeap(&gBattleAnimPaletteTable[GET_TRUE_SPRITE_INDEX(index)]);
+    sBattleAnimScriptPtr += 2;
+    AddSpriteIndex(GET_TRUE_SPRITE_INDEX(index));
+    sAnimFramesToWait = 1;
+    gAnimScriptCallback = WaitAnimFrameCount;
 }
 
 static void Cmd_unloadspritegfx(void)
 {
+    u16 index;
+
     sBattleAnimScriptPtr++;
-    u16 index = T1_READ_16(sBattleAnimScriptPtr);
+    index = T1_READ_16(sBattleAnimScriptPtr);
+    FreeSpriteTilesByTag(gBattleAnimPicTable[GET_TRUE_SPRITE_INDEX(index)].tag);
+    FreeSpritePaletteByTag(gBattleAnimPicTable[GET_TRUE_SPRITE_INDEX(index)].tag);
     sBattleAnimScriptPtr += 2;
-    if (IsGfxLoaded(index))
-    {
-        FreeSpriteTilesByTag(index);
-        ClearSpriteGfxIndex(index);
-    }
+    ClearSpriteIndex(GET_TRUE_SPRITE_INDEX(index));
 }
 
-static void Cmd_unloadspritepal(void)
-{
-    sBattleAnimScriptPtr++;
-    u16 index = T1_READ_16(sBattleAnimScriptPtr);
-    sBattleAnimScriptPtr += 2;
-    if (IsPalLoaded(index))
-    {
-        FreeSpritePaletteByTag(index);
-        ClearSpritePalIndex(index);
-    }
-}
-
-static void UnloadAllSpritePalettes(void)
-{
-    for (u32 i = 0; i < ANIM_SPRITE_PAL_COUNT; i++)
-    {
-        if (sAnimSpritePalTags[i] != 0xFFFF)
-        {
-            u32 index = sAnimSpritePalTags[i];
-            FreeSpritePaletteByTag(index);
-            sAnimSpritePalTags[i] = 0xFFFF;
-        }
-    }
-}
-
-static void Cmd_unloadallspritepals(void)
-{
-    sBattleAnimScriptPtr++;
-    UnloadAllSpritePalettes();
-}
-
-static u8 GetBattleAnimMoveTargets(u8 battlerArgIndex, enum BattlerId *targets)
+static u8 GetBattleAnimMoveTargets(u8 battlerArgIndex, u8 *targets)
 {
     u8 numTargets = 0;
-    enum AnimBattler battlerAnimId = gBattleAnimArgs[battlerArgIndex];   // ANIM_xx input
-    enum BattlerId i;
-    enum BattlerId ignoredTgt;
-    enum MoveTarget target = GetBattlerMoveTargetType(gBattleAnimAttacker, gAnimMoveIndex);
+    u32 battlerAnimId = gBattleAnimArgs[battlerArgIndex];   // ANIM_xx input
+    u32 i;
+    u32 ignoredTgt = gBattlerAttacker;
+    u32 target = GetBattlerMoveTargetType(gBattleAnimAttacker, gAnimMoveIndex);
 
     switch (battlerAnimId)
     {
@@ -705,14 +544,13 @@ static u8 GetBattleAnimMoveTargets(u8 battlerArgIndex, enum BattlerId *targets)
         break;
     case ANIM_TARGET:
     case ANIM_DEF_PARTNER:
-    default:
         ignoredTgt = gBattlerAttacker;
         break;
     }
 
     switch (target)
     {
-    case TARGET_FOES_AND_ALLY:
+    case MOVE_TARGET_FOES_AND_ALLY:
         if (battlerAnimId == ANIM_ATTACKER)
         {
             targets[numTargets++] = gBattleAnimAttacker;
@@ -726,10 +564,10 @@ static u8 GetBattleAnimMoveTargets(u8 battlerArgIndex, enum BattlerId *targets)
             }
         }
         break;
-    case TARGET_BOTH: // all opponents
+    case MOVE_TARGET_BOTH: // all opponents
         for (i = 0; i < gBattlersCount; i++)
         {
-            if (i != ignoredTgt && !IsBattlerAlly(i, ignoredTgt) && IS_ALIVE_AND_PRESENT(i))
+            if (i != ignoredTgt && !IsAlly(i, ignoredTgt) && IS_ALIVE_AND_PRESENT(i))
                 targets[numTargets++] = i + MAX_BATTLERS_COUNT;
         }
         break;
@@ -795,13 +633,6 @@ static void Cmd_createsprite(void)
         sBattleAnimScriptPtr += 2;
     }
 
-    if (template->tileTag != 0)
-        if (!TryLoadGfx(template->tileTag))
-            return;
-    if (template->paletteTag != 0)
-        if (!TryLoadPal(template->paletteTag))
-            return;
-
     subpriority = GetSubpriorityForMoveAnim(argVar);
 
     if (CreateSpriteAndAnimate(template,
@@ -815,9 +646,8 @@ static void Cmd_createsprite(void)
 
 static void CreateSpriteOnTargets(const struct SpriteTemplate *template, u8 argVar, u8 battlerArgIndex, u8 argsCount, bool32 overwriteAnimTgt)
 {
-    u32 i;
-    enum BattlerId battler;
-    enum BattlerId targets[MAX_BATTLERS_COUNT];
+    u32 i, battler;
+    u8 targets[MAX_BATTLERS_COUNT];
     int ntargets;
     s16 subpriority;
 
@@ -835,7 +665,7 @@ static void CreateSpriteOnTargets(const struct SpriteTemplate *template, u8 argV
 
     for (i = 0; i < ntargets; i++)
     {
-        battler = GetAnimBattlerId((enum AnimBattler)targets[i]);
+        battler = GetAnimBattlerId(targets[i]);
         if (overwriteAnimTgt)
             gBattleAnimArgs[battlerArgIndex] = targets[i];
 
@@ -870,12 +700,6 @@ static void Cmd_createspriteontargets_onpos(void)
     argsCount = sBattleAnimScriptPtr[0];
     sBattleAnimScriptPtr++;
 
-    if (!TryLoadSpriteAssets(template))
-    {
-        sBattleAnimScriptPtr += 2 * argsCount;
-        return;
-    }
-
     CreateSpriteOnTargets(template, argVar, battlerArgIndex, argsCount, FALSE);
 }
 
@@ -899,12 +723,6 @@ static void Cmd_createspriteontargets(void)
 
     argsCount = sBattleAnimScriptPtr[0];
     sBattleAnimScriptPtr++;
-
-    if (!TryLoadSpriteAssets(template))
-    {
-        sBattleAnimScriptPtr += 2 * argsCount;
-        return;
-    }
 
     CreateSpriteOnTargets(template, argVar, battlerArgIndex, argsCount, TRUE);
 }
@@ -947,7 +765,7 @@ static void Cmd_createvisualtaskontargets(void)
     u8 numArgs;
     u8 battlerArgIndex; // index in gBattleAnimArgs that has the battlerId
     s32 i;
-    enum BattlerId targets[MAX_BATTLERS_COUNT] = {0};
+    u8 targets[MAX_BATTLERS_COUNT] = {0};
 
     sBattleAnimScriptPtr++;
 
@@ -1018,9 +836,8 @@ static void Cmd_nop2(void)
 
 static void Cmd_end(void)
 {
+    s32 i;
     bool32 continuousAnim = FALSE;
-
-    assertf(sBattleAnimScriptCallDepth == 0, "Call depth not 0 at end of move animation");
 
     // Keep waiting as long as there are animations to be done.
     if (gAnimVisualTaskCount != 0 || gAnimSoundTaskCount != 0
@@ -1049,29 +866,21 @@ static void Cmd_end(void)
     // The SE has halted, so set the SE Frame Counter to 0 and continue.
     sSoundAnimFramesToWait = 0;
 
-    for (u32 i = 0; i < ANIM_SPRITE_GFX_COUNT; i++)
+    for (i = 0; i < ANIM_SPRITE_INDEX_COUNT; i++)
     {
-        if (sAnimSpriteGfxTags[i] != 0xFFFF)
+        if (sAnimSpriteIndexArray[i] != 0xFFFF)
         {
-            u32 index = sAnimSpriteGfxTags[i];
-            FreeSpriteTilesByTag(index);
-            sAnimSpriteGfxTags[i] = 0xFFFF;
-        }
-    }
-
-    for (u32 i = 0; i < ANIM_SPRITE_PAL_COUNT; i++)
-    {
-        if (sAnimSpritePalTags[i] != 0xFFFF)
-        {
-            u32 index = sAnimSpritePalTags[i];
-            FreeSpritePaletteByTag(index);
-            sAnimSpritePalTags[i] = 0xFFFF;
+            FreeSpriteTilesByTag(gBattleAnimPicTable[sAnimSpriteIndexArray[i]].tag);
+            FreeSpritePaletteByTag(gBattleAnimPicTable[sAnimSpriteIndexArray[i]].tag);
+            sAnimSpriteIndexArray[i] = 0xFFFF; // set terminator.
         }
     }
 
     if (!continuousAnim) // May have been used for debug?
     {
-        assertf(!FuncIsActiveTask(Task_UpdateMonBg), "move %d still has Task_UpdateMonBg active at the end", gAnimMoveIndex);
+        // Debugging - ensure no hanging mon bg tasks
+        if (FuncIsActiveTask(Task_UpdateMonBg))
+            DebugPrintf("Move %d animation still has Task_UpdateMonBg active at the end!", gAnimMoveIndex);
 
         m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 256);
         if (!IsContest())
@@ -1139,8 +948,6 @@ static void Task_InitUpdateMonBg(u8 taskId)
         gTasks[updateTaskId].t2_BgY = gBattle_BG2_Y;
     }
 
-    assertf(sMonAnimTaskIdArray[tIsPartner] == TASK_NONE, "Duplicate monbg without clearmonbg");
-
     gTasks[updateTaskId].t2_InBg2 = tInBg2;
     gTasks[updateTaskId].t2_BattlerId = tBattlerId;
     sMonAnimTaskIdArray[tIsPartner] = updateTaskId;
@@ -1151,30 +958,30 @@ static void Cmd_monbg(void)
 {
     bool8 toBG_2;
     u8 taskId;
-    enum BattlerId battler;
-    enum AnimBattler animBattler;
+    u8 battlerId;
+    u8 animBattler;
 
     sBattleAnimScriptPtr++;
 
     animBattler = sBattleAnimScriptPtr[0];
     if (animBattler & ANIM_TARGET)
-        battler = gBattleAnimTarget;
+        battlerId = gBattleAnimTarget;
     else
-        battler = gBattleAnimAttacker;
+        battlerId = gBattleAnimAttacker;
 
     // Move designated battler to background
-    if (IsBattlerSpriteVisible(battler))
+    if (IsBattlerSpriteVisible(battlerId))
     {
-        enum BattlerPosition position = GetBattlerPosition(battler);
+        u8 position = GetBattlerPosition(battlerId);
         if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
 
-        MoveBattlerSpriteToBG(battler, toBG_2, FALSE);
+        MoveBattlerSpriteToBG(battlerId, toBG_2, FALSE);
         taskId = CreateTask(Task_InitUpdateMonBg, 10);
         gAnimVisualTaskCount++;
-        gTasks[taskId].tBattlerId = battler;
+        gTasks[taskId].tBattlerId = battlerId;
         gTasks[taskId].tInBg2 = toBG_2;
         gTasks[taskId].tActive = TRUE;
         gTasks[taskId].tIsPartner = FALSE;
@@ -1182,19 +989,19 @@ static void Cmd_monbg(void)
     }
 
     // Move battler's partner to background
-    battler ^= BIT_FLANK;
-    if (IsBattlerSpriteVisible(battler))
+    battlerId ^= BIT_FLANK;
+    if (IsBattlerSpriteVisible(battlerId))
     {
-        enum BattlerPosition position = GetBattlerPosition(battler);
+        u8 position = GetBattlerPosition(battlerId);
         if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
 
-        MoveBattlerSpriteToBG(battler, toBG_2, FALSE);
+        MoveBattlerSpriteToBG(battlerId, toBG_2, FALSE);
         taskId = CreateTask(Task_InitUpdateMonBg, 10);
         gAnimVisualTaskCount++;
-        gTasks[taskId].tBattlerId = battler;
+        gTasks[taskId].tBattlerId = battlerId;
         gTasks[taskId].tInBg2 = toBG_2;
         gTasks[taskId].tActive = TRUE;
         gTasks[taskId].tIsPartner = TRUE;
@@ -1205,7 +1012,7 @@ static void Cmd_monbg(void)
     gAnimScriptCallback = WaitAnimFrameCount;
 }
 
-enum BattlerId GetAnimBattlerId(enum AnimBattler wantedBattler)
+u8 GetAnimBattlerId(u8 wantedBattler)
 {
     switch (wantedBattler)
     {
@@ -1215,41 +1022,41 @@ enum BattlerId GetAnimBattlerId(enum AnimBattler wantedBattler)
     case ANIM_TARGET:
         return gBattleAnimTarget;
     case ANIM_ATK_PARTNER:
-        return GetPartnerBattler(gBattleAnimAttacker);
+        return BATTLE_PARTNER(gBattleAnimAttacker);
     case ANIM_DEF_PARTNER:
-        return GetPartnerBattler(gBattleAnimTarget);
+        return BATTLE_PARTNER(gBattleAnimTarget);
     case ANIM_PLAYER_LEFT ... ANIM_OPPONENT_RIGHT:
         return wantedBattler - MAX_BATTLERS_COUNT;
     }
 }
 
-bool8 IsBattlerSpriteVisible(enum BattlerId battler)
+bool8 IsBattlerSpriteVisible(u8 battlerId)
 {
     if (IsContest())
     {
-        if (battler == gBattleAnimAttacker)
+        if (battlerId == gBattleAnimAttacker)
             return TRUE;
         else
             return FALSE;
     }
-    if (!IsBattlerSpritePresent(battler))
+    if (!IsBattlerSpritePresent(battlerId))
         return FALSE;
     if (IsContest())
         return TRUE; // This line won't ever be reached.
-    if (!gBattleSpritesDataPtr->battlerData[battler].invisible || !gSprites[gBattlerSpriteIds[battler]].invisible)
+    if (!gBattleSpritesDataPtr->battlerData[battlerId].invisible || !gSprites[gBattlerSpriteIds[battlerId]].invisible)
         return TRUE;
 
     return FALSE;
 }
 
-void MoveBattlerSpriteToBG(enum BattlerId battler, bool8 toBG_2, bool8 setSpriteInvisible)
+void MoveBattlerSpriteToBG(u8 battlerId, bool8 toBG_2, bool8 setSpriteInvisible)
 {
     struct BattleAnimBgData animBg;
     u8 battlerSpriteId;
 
     if (!toBG_2)
     {
-        enum BattlerPosition battlerPosition;
+        u8 battlerPosition;
 
         if (IsContest() == TRUE)
         {
@@ -1270,7 +1077,7 @@ void MoveBattlerSpriteToBG(enum BattlerId battler, bool8 toBG_2, bool8 setSprite
         SetAnimBgAttribute(1, BG_ANIM_SCREEN_SIZE, 1);
         SetAnimBgAttribute(1, BG_ANIM_AREA_OVERFLOW_MODE, 0);
 
-        battlerSpriteId = gBattlerSpriteIds[battler];
+        battlerSpriteId = gBattlerSpriteIds[battlerId];
 
         gBattle_BG1_X =  -(gSprites[battlerSpriteId].x + gSprites[battlerSpriteId].x2) + 0x20;
         if (IsContest() && IsSpeciesNotUnown(gContestResources->moveAnim->species))
@@ -1278,18 +1085,18 @@ void MoveBattlerSpriteToBG(enum BattlerId battler, bool8 toBG_2, bool8 setSprite
 
         gBattle_BG1_Y =  -(gSprites[battlerSpriteId].y + gSprites[battlerSpriteId].y2) + 0x20;
         if (setSpriteInvisible)
-            gSprites[gBattlerSpriteIds[battler]].invisible = TRUE;
+            gSprites[gBattlerSpriteIds[battlerId]].invisible = TRUE;
 
         SetGpuReg(REG_OFFSET_BG1HOFS, gBattle_BG1_X);
         SetGpuReg(REG_OFFSET_BG1VOFS, gBattle_BG1_Y);
 
-        LoadPalette(&gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
-        CpuCopy32(&gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], (void *)(BG_PLTT + PLTT_OFFSET_4BPP(animBg.paletteId)), PLTT_SIZE_4BPP);
+        LoadPalette(&gPlttBufferUnfaded[OBJ_PLTT_ID(battlerId)], BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
+        CpuCopy32(&gPlttBufferUnfaded[OBJ_PLTT_ID(battlerId)], (void *)(BG_PLTT + PLTT_OFFSET_4BPP(animBg.paletteId)), PLTT_SIZE_4BPP);
 
         if (IsContest())
             battlerPosition = 0;
         else
-            battlerPosition = GetBattlerPosition(battler);
+            battlerPosition = GetBattlerPosition(battlerId);
 
         DrawBattlerOnBg(1, 0, 0, battlerPosition, animBg.paletteId, animBg.bgTiles, animBg.bgTilemap, animBg.tilesOffset);
 
@@ -1307,21 +1114,21 @@ void MoveBattlerSpriteToBG(enum BattlerId battler, bool8 toBG_2, bool8 setSprite
         SetAnimBgAttribute(2, BG_ANIM_SCREEN_SIZE, 1);
         SetAnimBgAttribute(2, BG_ANIM_AREA_OVERFLOW_MODE, 0);
 
-        battlerSpriteId = gBattlerSpriteIds[battler];
+        battlerSpriteId = gBattlerSpriteIds[battlerId];
 
         gBattle_BG2_X =  -(gSprites[battlerSpriteId].x + gSprites[battlerSpriteId].x2) + 0x20;
         gBattle_BG2_Y =  -(gSprites[battlerSpriteId].y + gSprites[battlerSpriteId].y2) + 0x20;
 
         if (setSpriteInvisible)
-            gSprites[gBattlerSpriteIds[battler]].invisible = TRUE;
+            gSprites[gBattlerSpriteIds[battlerId]].invisible = TRUE;
 
         SetGpuReg(REG_OFFSET_BG2HOFS, gBattle_BG2_X);
         SetGpuReg(REG_OFFSET_BG2VOFS, gBattle_BG2_Y);
 
-        LoadPalette(&gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], BG_PLTT_ID(9), PLTT_SIZE_4BPP);
-        CpuCopy32(&gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], (void *)(BG_PLTT + PLTT_OFFSET_4BPP(9)), PLTT_SIZE_4BPP);
+        LoadPalette(&gPlttBufferUnfaded[OBJ_PLTT_ID(battlerId)], BG_PLTT_ID(9), PLTT_SIZE_4BPP);
+        CpuCopy32(&gPlttBufferUnfaded[OBJ_PLTT_ID(battlerId)], (void *)(BG_PLTT + PLTT_OFFSET_4BPP(9)), PLTT_SIZE_4BPP);
 
-        DrawBattlerOnBg(2, 0, 0, GetBattlerPosition(battler), animBg.paletteId, animBg.bgTiles + 0x1000, animBg.bgTilemap + 0x400, animBg.tilesOffset);
+        DrawBattlerOnBg(2, 0, 0, GetBattlerPosition(battlerId), animBg.paletteId, animBg.bgTiles + 0x1000, animBg.bgTilemap + 0x400, animBg.tilesOffset);
     }
 }
 
@@ -1389,12 +1196,12 @@ void ResetBattleAnimBg(bool8 toBG2)
 
 static void Task_UpdateMonBg(u8 taskId)
 {
-    u8 spriteId, battler;
+    u8 spriteId, battlerId;
     s16 x, y;
     struct BattleAnimBgData animBg;
 
     spriteId = gTasks[taskId].t2_SpriteId;
-    battler = gTasks[taskId].t2_BattlerId;
+    battlerId = gTasks[taskId].t2_BattlerId;
     GetBattleAnimBg1Data(&animBg);
     x = gTasks[taskId].t2_SpriteX - (gSprites[spriteId].x + gSprites[spriteId].x2);
     y = gTasks[taskId].t2_SpriteY - (gSprites[spriteId].y + gSprites[spriteId].y2);
@@ -1403,13 +1210,13 @@ static void Task_UpdateMonBg(u8 taskId)
     {
         gBattle_BG1_X = x + gTasks[taskId].t2_BgX;
         gBattle_BG1_Y = y + gTasks[taskId].t2_BgY;
-        CpuCopy32(&gPlttBufferFaded[OBJ_PLTT_ID(battler)], &gPlttBufferFaded[BG_PLTT_ID(animBg.paletteId)], PLTT_SIZE_4BPP);
+        CpuCopy32(&gPlttBufferFaded[OBJ_PLTT_ID(battlerId)], &gPlttBufferFaded[BG_PLTT_ID(animBg.paletteId)], PLTT_SIZE_4BPP);
     }
     else
     {
         gBattle_BG2_X = x + gTasks[taskId].t2_BgX;
         gBattle_BG2_Y = y + gTasks[taskId].t2_BgY;
-        CpuCopy32(&gPlttBufferFaded[OBJ_PLTT_ID(battler)], &gPlttBufferFaded[BG_PLTT_ID(9)], PLTT_SIZE_4BPP);
+        CpuCopy32(&gPlttBufferFaded[OBJ_PLTT_ID(battlerId)], &gPlttBufferFaded[BG_PLTT_ID(9)], PLTT_SIZE_4BPP);
     }
 }
 
@@ -1428,8 +1235,8 @@ static void Task_UpdateMonBg(u8 taskId)
 
 static void Cmd_clearmonbg(void)
 {
-    enum AnimBattler animBattlerId;
-    enum BattlerId battler;
+    u8 animBattlerId;
+    u8 battlerId;
     u8 taskId;
 
     sBattleAnimScriptPtr++;
@@ -1441,20 +1248,20 @@ static void Cmd_clearmonbg(void)
         animBattlerId = ANIM_DEF_PARTNER;
 
     if (animBattlerId == ANIM_ATTACKER || animBattlerId == ANIM_ATK_PARTNER)
-        battler = gBattleAnimAttacker;
+        battlerId = gBattleAnimAttacker;
     else
-        battler = gBattleAnimTarget;
+        battlerId = gBattleAnimTarget;
 
     if (sMonAnimTaskIdArray[0] != TASK_NONE)
-        gSprites[gBattlerSpriteIds[battler]].invisible = FALSE;
+        gSprites[gBattlerSpriteIds[battlerId]].invisible = FALSE;
     if (animBattlerId > 1 && sMonAnimTaskIdArray[1] != TASK_NONE)
-        gSprites[gBattlerSpriteIds[GetPartnerBattler(battler)]].invisible = FALSE;
+        gSprites[gBattlerSpriteIds[BATTLE_PARTNER(battlerId)]].invisible = FALSE;
     else
         animBattlerId = 0;
 
     taskId = CreateTask(Task_ClearMonBg, 5);
     gTasks[taskId].data[0] = animBattlerId;
-    gTasks[taskId].data[2] = battler;
+    gTasks[taskId].data[2] = battlerId;
 
     sBattleAnimScriptPtr++;
 }
@@ -1465,7 +1272,7 @@ static void Task_ClearMonBg(u8 taskId)
     if (gTasks[taskId].data[1] != 1)
     {
         u8 to_BG2;
-        enum BattlerPosition position = GetBattlerPosition(gTasks[taskId].data[2]);
+        u8 position = GetBattlerPosition(gTasks[taskId].data[2]);
         if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             to_BG2 = FALSE;
         else
@@ -1491,8 +1298,8 @@ static void Task_ClearMonBg(u8 taskId)
 static void Cmd_monbg_static(void)
 {
     bool8 toBG_2;
-    enum BattlerId battler;
-    enum AnimBattler animBattlerId;
+    u8 battlerId;
+    u8 animBattlerId;
 
     sBattleAnimScriptPtr++;
 
@@ -1504,31 +1311,31 @@ static void Cmd_monbg_static(void)
         animBattlerId = ANIM_DEF_PARTNER;
 
     if (animBattlerId == ANIM_ATTACKER || animBattlerId == ANIM_ATK_PARTNER)
-        battler = gBattleAnimAttacker;
+        battlerId = gBattleAnimAttacker;
     else
-        battler = gBattleAnimTarget;
+        battlerId = gBattleAnimTarget;
 
-    if (IsBattlerSpriteVisible(battler))
+    if (IsBattlerSpriteVisible(battlerId))
     {
-        enum BattlerPosition position = GetBattlerPosition(battler);
+        u8 position = GetBattlerPosition(battlerId);
         if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
 
-        MoveBattlerSpriteToBG(battler, toBG_2, FALSE);
+        MoveBattlerSpriteToBG(battlerId, toBG_2, FALSE);
     }
 
-    battler ^= BIT_FLANK;
-    if (animBattlerId > 1 && IsBattlerSpriteVisible(battler))
+    battlerId ^= BIT_FLANK;
+    if (animBattlerId > 1 && IsBattlerSpriteVisible(battlerId))
     {
-        enum BattlerPosition position = GetBattlerPosition(battler);
+        u8 position = GetBattlerPosition(battlerId);
         if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
 
-        MoveBattlerSpriteToBG(battler, toBG_2, FALSE);
+        MoveBattlerSpriteToBG(battlerId, toBG_2, FALSE);
     }
 
     sBattleAnimScriptPtr++;
@@ -1536,8 +1343,8 @@ static void Cmd_monbg_static(void)
 
 static void Cmd_clearmonbg_static(void)
 {
-    enum AnimBattler animBattlerId;
-    enum BattlerId battler;
+    u8 animBattlerId;
+    u8 battlerId;
     u8 taskId;
 
     sBattleAnimScriptPtr++;
@@ -1549,20 +1356,20 @@ static void Cmd_clearmonbg_static(void)
         animBattlerId = ANIM_DEF_PARTNER;
 
     if (animBattlerId == ANIM_ATTACKER || animBattlerId == ANIM_ATK_PARTNER)
-        battler = gBattleAnimAttacker;
+        battlerId = gBattleAnimAttacker;
     else
-        battler = gBattleAnimTarget;
+        battlerId = gBattleAnimTarget;
 
-    if (IsBattlerSpriteVisible(battler))
-        gSprites[gBattlerSpriteIds[battler]].invisible = FALSE;
-    if (animBattlerId > 1 && IsBattlerSpriteVisible(GetPartnerBattler(battler)))
-        gSprites[gBattlerSpriteIds[GetPartnerBattler(battler)]].invisible = FALSE;
+    if (IsBattlerSpriteVisible(battlerId))
+        gSprites[gBattlerSpriteIds[battlerId]].invisible = FALSE;
+    if (animBattlerId > 1 && IsBattlerSpriteVisible(BATTLE_PARTNER(battlerId)))
+        gSprites[gBattlerSpriteIds[BATTLE_PARTNER(battlerId)]].invisible = FALSE;
     else
         animBattlerId = 0;
 
     taskId = CreateTask(Task_ClearMonBgStatic, 5);
     gTasks[taskId].data[0] = animBattlerId;
-    gTasks[taskId].data[2] = battler;
+    gTasks[taskId].data[2] = battlerId;
 
     sBattleAnimScriptPtr++;
 }
@@ -1573,16 +1380,16 @@ static void Task_ClearMonBgStatic(u8 taskId)
     if (gTasks[taskId].data[1] != 1)
     {
         bool8 toBG_2;
-        enum BattlerId battler = gTasks[taskId].data[2];
-        enum BattlerPosition position = GetBattlerPosition(battler);
+        u8 battlerId = gTasks[taskId].data[2];
+        u8 position = GetBattlerPosition(battlerId);
         if (position == B_POSITION_OPPONENT_LEFT || position == B_POSITION_PLAYER_RIGHT || IsContest())
             toBG_2 = FALSE;
         else
             toBG_2 = TRUE;
 
-        if (IsBattlerSpriteVisible(battler))
+        if (IsBattlerSpriteVisible(battlerId))
             ResetBattleAnimBg(toBG_2);
-        if (gTasks[taskId].data[0] > 1 && IsBattlerSpriteVisible(GetPartnerBattler(battler)))
+        if (gTasks[taskId].data[0] > 1 && IsBattlerSpriteVisible(BATTLE_PARTNER(battlerId)))
             ResetBattleAnimBg(toBG_2 ^ 1);
 
         DestroyTask(taskId);
@@ -1619,18 +1426,14 @@ static void Cmd_blendoff(void)
 
 static void Cmd_call(void)
 {
-    assertf(sBattleAnimScriptCallDepth + 1 < MAX_ANIM_CALL_DEPTH, "Max animation call depth exceeded");
     sBattleAnimScriptPtr++;
-    sBattleAnimScriptRetAddr[sBattleAnimScriptCallDepth++] = sBattleAnimScriptPtr + 4;
+    sBattleAnimScriptRetAddr = sBattleAnimScriptPtr + 4;
     sBattleAnimScriptPtr = T2_READ_PTR(sBattleAnimScriptPtr);
 }
 
 static void Cmd_return(void)
 {
-    assertf(sBattleAnimScriptCallDepth > 0, "return with empty call stack");
-    sBattleAnimScriptPtr = sBattleAnimScriptRetAddr[sBattleAnimScriptCallDepth - 1];
-    sBattleAnimScriptRetAddr[sBattleAnimScriptCallDepth] = 0;
-    sBattleAnimScriptCallDepth--;
+    sBattleAnimScriptPtr = sBattleAnimScriptRetAddr;
 }
 
 static void Cmd_setarg(void)
@@ -1718,7 +1521,7 @@ static void Cmd_fadetobgfromset(void)
 
     if (IsContest())
         gTasks[taskId].tBackgroundId = bg3;
-    else if (IsOnPlayerSide(gBattleAnimTarget))
+    else if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
         gTasks[taskId].tBackgroundId = bg2;
     else
         gTasks[taskId].tBackgroundId = bg1;
@@ -1767,18 +1570,23 @@ void LoadMoveBg(u16 bgId)
 {
     if (IsContest())
     {
-        void *decompressionBuffer = malloc_and_decompress(gBattleAnimBackgroundTable[bgId].tilemap, NULL);
-        RelocateBattleBgPal(GetBattleBgPaletteNum(), decompressionBuffer, 0x100, FALSE);
-        DmaCopy32(3, decompressionBuffer, (void *)BG_SCREEN_ADDR(26), 0x800);
-        Free(decompressionBuffer);
-        DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].image, (void *)BG_SCREEN_ADDR(4));
-        LoadPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(GetBattleBgPaletteNum()), PLTT_SIZE_4BPP);
+        const u32 *tilemap = gBattleAnimBackgroundTable[bgId].tilemap;
+        void *dmaSrc;
+        void *dmaDest;
+
+        LZDecompressWram(tilemap, gDecompressionBuffer);
+        RelocateBattleBgPal(GetBattleBgPaletteNum(), (void *)gDecompressionBuffer, 0x100, FALSE);
+        dmaSrc = gDecompressionBuffer;
+        dmaDest = (void *)BG_SCREEN_ADDR(26);
+        DmaCopy32(3, dmaSrc, dmaDest, 0x800);
+        LZDecompressVram(gBattleAnimBackgroundTable[bgId].image, (void *)BG_SCREEN_ADDR(4));
+        LoadCompressedPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(GetBattleBgPaletteNum()), PLTT_SIZE_4BPP);
     }
     else
     {
-        DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].tilemap, (void *)BG_SCREEN_ADDR(26));
-        DecompressDataWithHeaderVram(gBattleAnimBackgroundTable[bgId].image, (void *)BG_CHAR_ADDR(2));
-        LoadPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
+        LZDecompressVram(gBattleAnimBackgroundTable[bgId].tilemap, (void *)BG_SCREEN_ADDR(26));
+        LZDecompressVram(gBattleAnimBackgroundTable[bgId].image, (void *)BG_CHAR_ADDR(2));
+        LoadCompressedPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
     }
 }
 
@@ -1786,7 +1594,7 @@ static void LoadDefaultBg(void)
 {
     if (IsContest())
         LoadContestBgAfterMoveAnim();
-    else if (B_TERRAIN_BG_CHANGE == TRUE && gFieldTimers.terrain != B_TERRAIN_NONE)
+    else if (B_TERRAIN_BG_CHANGE == TRUE && gFieldStatuses & STATUS_FIELD_TERRAIN_ANY)
         DrawTerrainTypeBattleBackground();
     else
         DrawMainBattleBackground();
@@ -1842,7 +1650,7 @@ s8 BattleAnimAdjustPanning(s8 pan)
 {
     if (!IsContest() && gBattleSpritesDataPtr->healthBoxesData[gBattleAnimAttacker].statusAnimActive)
     {
-        if (!IsOnPlayerSide(gBattleAnimAttacker))
+        if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
             pan = SOUND_PAN_TARGET;
         else
             pan = SOUND_PAN_ATTACKER;
@@ -1852,9 +1660,9 @@ s8 BattleAnimAdjustPanning(s8 pan)
         if (gBattleAnimAttacker != gBattleAnimTarget || gBattleAnimAttacker != 2 || pan != SOUND_PAN_TARGET)
             pan *= -1;
     }
-    else if (IsOnPlayerSide(gBattleAnimAttacker))
+    else if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
     {
-        if (IsOnPlayerSide(gBattleAnimTarget))
+        if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
         {
             if (pan == SOUND_PAN_TARGET)
                 pan = SOUND_PAN_ATTACKER;
@@ -1862,7 +1670,7 @@ s8 BattleAnimAdjustPanning(s8 pan)
                 pan *= -1;
         }
     }
-    else if (!IsOnPlayerSide(gBattleAnimTarget))
+    else if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_OPPONENT)
     {
         if (pan == SOUND_PAN_ATTACKER)
             pan = SOUND_PAN_TARGET;
@@ -1884,14 +1692,14 @@ s8 BattleAnimAdjustPanning2(s8 pan)
 {
     if (!IsContest() && gBattleSpritesDataPtr->healthBoxesData[gBattleAnimAttacker].statusAnimActive)
     {
-        if (!IsOnPlayerSide(gBattleAnimAttacker))
+        if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
             pan = SOUND_PAN_TARGET;
         else
             pan = SOUND_PAN_ATTACKER;
     }
     else
     {
-        if (!IsOnPlayerSide(gBattleAnimAttacker) || IsContest())
+        if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER || IsContest())
             pan = -pan;
     }
     return pan;
@@ -2264,20 +2072,20 @@ static void Cmd_jumpifcontest(void)
 
 static void Cmd_splitbgprio(void)
 {
-    enum AnimBattler wantedBattler;
-    enum BattlerId battler;
-    enum BattlerPosition battlerPosition;
+    u8 wantedBattler;
+    u8 battlerId;
+    u8 battlerPosition;
 
     wantedBattler = sBattleAnimScriptPtr[1];
     sBattleAnimScriptPtr += 2;
 
     if (wantedBattler != ANIM_ATTACKER)
-        battler = gBattleAnimTarget;
+        battlerId = gBattleAnimTarget;
     else
-        battler = gBattleAnimAttacker;
+        battlerId = gBattleAnimAttacker;
 
     // Apply only if the given battler is the lead (on left from team's perspective)
-    battlerPosition = GetBattlerPosition(battler);
+    battlerPosition = GetBattlerPosition(battlerId);
     if (!IsContest() && (battlerPosition == B_POSITION_PLAYER_LEFT || battlerPosition == B_POSITION_OPPONENT_RIGHT))
     {
         SetAnimBgAttribute(1, BG_ANIM_PRIORITY, 1);
@@ -2297,23 +2105,23 @@ static void Cmd_splitbgprio_all(void)
 
 static void Cmd_splitbgprio_foes(void)
 {
-    enum AnimBattler wantedBattler;
-    enum BattlerPosition battlerPosition;
-    enum BattlerId battler;
+    u8 wantedBattler;
+    u8 battlerPosition;
+    u8 battlerId;
 
     wantedBattler = sBattleAnimScriptPtr[1];
     sBattleAnimScriptPtr += 2;
 
     // Apply only if the attacking the opposing side
-    if (!IsBattlerAlly(gBattleAnimAttacker, gBattleAnimTarget))
+    if (GetBattlerSide(gBattleAnimAttacker) != GetBattlerSide(gBattleAnimTarget))
     {
         if (wantedBattler != ANIM_ATTACKER)
-            battler = gBattleAnimTarget;
+            battlerId = gBattleAnimTarget;
         else
-            battler = gBattleAnimAttacker;
+            battlerId = gBattleAnimAttacker;
 
         // Apply only if the given battler is the lead (on left from team's perspective)
-        battlerPosition = GetBattlerPosition(battler);
+        battlerPosition = GetBattlerPosition(battlerId);
         if (!IsContest() && (battlerPosition == B_POSITION_PLAYER_LEFT || battlerPosition == B_POSITION_OPPONENT_RIGHT))
         {
             SetAnimBgAttribute(1, BG_ANIM_PRIORITY, 1);
@@ -2324,8 +2132,9 @@ static void Cmd_splitbgprio_foes(void)
 
 static void Cmd_invisible(void)
 {
-    enum AnimBattler animBattler = sBattleAnimScriptPtr[1];
-    u8 spriteId = GetAnimBattlerSpriteId(animBattler);
+    u8 spriteId;
+
+    spriteId = GetAnimBattlerSpriteId(sBattleAnimScriptPtr[1]);
     if (spriteId != SPRITE_NONE)
         gSprites[spriteId].invisible = TRUE;
 
@@ -2334,8 +2143,9 @@ static void Cmd_invisible(void)
 
 static void Cmd_visible(void)
 {
-    enum AnimBattler animBattler = sBattleAnimScriptPtr[1];
-    u8 spriteId = GetAnimBattlerSpriteId(animBattler);
+    u8 spriteId;
+
+    spriteId = GetAnimBattlerSpriteId(sBattleAnimScriptPtr[1]);
     if (spriteId != SPRITE_NONE)
         gSprites[spriteId].invisible = FALSE;
 
@@ -2353,7 +2163,8 @@ static void Cmd_teamattack_moveback(void)
     sBattleAnimScriptPtr += 2;
 
     // Apply to double battles when attacking own side
-    if (!IsContest() && IsDoubleBattle() && IsBattlerAlly(gBattleAnimAttacker, gBattleAnimTarget))
+    if (!IsContest() && IsDoubleBattle()
+     && GetBattlerSide(gBattleAnimAttacker) == GetBattlerSide(gBattleAnimTarget))
     {
         if (wantedBattler == ANIM_ATTACKER)
         {
@@ -2390,7 +2201,7 @@ static void Cmd_teamattack_movefwd(void)
 
     // Apply to double battles when attacking own side
     if (!IsContest() && IsDoubleBattle()
-     && IsBattlerAlly(gBattleAnimAttacker, gBattleAnimTarget))
+     && GetBattlerSide(gBattleAnimAttacker) == GetBattlerSide(gBattleAnimTarget))
     {
         if (wantedBattler == ANIM_ATTACKER)
         {
@@ -2417,9 +2228,9 @@ static void Cmd_stopsound(void)
 
 static void Cmd_jumpifmovetypeequal(void)
 {
-    const enum Type *type = sBattleAnimScriptPtr + 1;
+    const u8 *type = sBattleAnimScriptPtr + 1;
     sBattleAnimScriptPtr += 2;
-    if (*type != GetBattleMoveType(gCurrentMove))
+    if (*type != GetMoveType(gCurrentMove))
         sBattleAnimScriptPtr += 4;
     else
         sBattleAnimScriptPtr = T2_READ_PTR(sBattleAnimScriptPtr);
@@ -2432,7 +2243,7 @@ static void Cmd_createdragondartsprite(void)
     u8 argVar;
     u8 argsCount;
     s16 subpriority;
-    struct Pokemon *mon = GetBattlerMon(gBattleAnimAttacker);
+    struct Pokemon *party = GetBattlerParty(gBattleAnimAttacker);
 
     sBattleAnimScriptPtr++;
 
@@ -2449,15 +2260,15 @@ static void Cmd_createdragondartsprite(void)
 
     subpriority = GetSubpriorityForMoveAnim(argVar);
 
-    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_DRAGAPULT)
+    if (GetMonData(&party[gBattlerPartyIndexes[gBattleAnimAttacker]], MON_DATA_SPECIES) == SPECIES_DRAGAPULT)
     {
         template.tileTag = ANIM_TAG_DREEPY;
-        if (IsMonShiny(mon) == TRUE)
+        if (IsMonShiny(&party[gBattlerPartyIndexes[gBattleAnimAttacker]]) == TRUE)
             template.paletteTag = ANIM_TAG_DREEPY_SHINY;
         else
             template.paletteTag = ANIM_TAG_DREEPY;
         template.oam = &gOamData_AffineOff_ObjNormal_32x32;
-        if (!IsOnPlayerSide(gBattleAnimAttacker))
+        if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
             template.anims = gAnims_DreepyMissileOpponent;
         else
             template.anims = gAnims_DreepyMissilePlayer;
@@ -2467,7 +2278,7 @@ static void Cmd_createdragondartsprite(void)
         template.tileTag = ANIM_TAG_AIR_WAVE;
         template.paletteTag = ANIM_TAG_DREEPY;
         template.oam = &gOamData_AffineOff_ObjNormal_32x16;
-        if (!IsOnPlayerSide(gBattleAnimAttacker))
+        if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
             template.anims = gAnims_DreepyMissileOpponentNotDrag;
         else
             template.anims = gAnims_DreepyMissilePlayer;
@@ -2476,9 +2287,6 @@ static void Cmd_createdragondartsprite(void)
     template.images = NULL;
     template.affineAnims = gDummySpriteAffineAnimTable;
     template.callback = AnimShadowBall;
-
-    if (!TryLoadSpriteAssets(&template))
-        return;
 
     if (CreateSpriteAndAnimate(&template,
         GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2),

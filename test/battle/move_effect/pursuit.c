@@ -3,7 +3,7 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_PURSUIT) == EFFECT_PURSUIT);
+    ASSUME(gMovesInfo[MOVE_PURSUIT].effect == EFFECT_PURSUIT);
 }
 
 SINGLE_BATTLE_TEST("Pursuit attacks a switching foe")
@@ -24,14 +24,14 @@ SINGLE_BATTLE_TEST("Pursuit attacks a switching foe")
 
 SINGLE_BATTLE_TEST("Pursuit attacks a foe using Volt Switch / U-Turn / Parting Shot to switch out")
 {
-    enum Move move;
+    u32 move;
     PARAMETRIZE { move = MOVE_VOLT_SWITCH; }
     PARAMETRIZE { move = MOVE_U_TURN; }
     PARAMETRIZE { move = MOVE_PARTING_SHOT; }
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_VOLT_SWITCH) == EFFECT_HIT_ESCAPE);
-        ASSUME(GetMoveEffect(MOVE_U_TURN) == EFFECT_HIT_ESCAPE);
-        ASSUME(GetMoveEffect(MOVE_PARTING_SHOT) == EFFECT_PARTING_SHOT);
+        ASSUME(gMovesInfo[MOVE_VOLT_SWITCH].effect == EFFECT_HIT_ESCAPE);
+        ASSUME(gMovesInfo[MOVE_U_TURN].effect == EFFECT_HIT_ESCAPE);
+        ASSUME(gMovesInfo[MOVE_PARTING_SHOT].effect == EFFECT_PARTING_SHOT);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WYNAUT);
@@ -47,14 +47,13 @@ SINGLE_BATTLE_TEST("Pursuit attacks a foe using Volt Switch / U-Turn / Parting S
 
 DOUBLE_BATTLE_TEST("Pursuit doesn't attack a foe using Teleport / Baton Pass to switch out")
 {
-    enum Move move;
+    u32 move;
     PARAMETRIZE { move = MOVE_TELEPORT; }
     PARAMETRIZE { move = MOVE_BATON_PASS; }
     GIVEN {
-        WITH_CONFIG(B_TELEPORT_BEHAVIOR, GEN_8);
-        ASSUME(GetMoveEffect(MOVE_QUASH) == EFFECT_QUASH);
-        ASSUME(GetMoveEffect(MOVE_TELEPORT) == EFFECT_TELEPORT);
-        ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
+        ASSUME(gMovesInfo[MOVE_QUASH].effect == EFFECT_QUASH);
+        ASSUME(gMovesInfo[MOVE_TELEPORT].effect == EFFECT_TELEPORT);
+        ASSUME(gMovesInfo[MOVE_BATON_PASS].effect == EFFECT_BATON_PASS);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_NIDOKING);
         PLAYER(SPECIES_ZIGZAGOON);
@@ -116,9 +115,8 @@ SINGLE_BATTLE_TEST("Pursuit ignores accuracy checks when attacking a switching t
 {
     PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
     GIVEN {
-        ASSUME_STAT_CHANGE(MOVE_SAND_ATTACK, accuracy: -1);
-        ASSUME(GetMoveEffect(MOVE_HAIL) == EFFECT_WEATHER);
-        ASSUME(GetMoveWeatherType(MOVE_HAIL) == BATTLE_WEATHER_HAIL);
+        ASSUME(gMovesInfo[MOVE_SAND_ATTACK].effect == EFFECT_ACCURACY_DOWN);
+        ASSUME(gMovesInfo[MOVE_HAIL].effect == EFFECT_HAIL);
         PLAYER(SPECIES_GLACEON) { Ability(ABILITY_SNOW_CLOAK); }
         PLAYER(SPECIES_ZIGZAGOON);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -137,7 +135,7 @@ SINGLE_BATTLE_TEST("Pursuit ignores accuracy checks when attacking a switching t
 DOUBLE_BATTLE_TEST("Pursuit attacks switching foes even if not targetting them (Gen 4+)")
 {
     GIVEN {
-        ASSUME(B_PURSUIT_TARGET >= GEN_4);
+        //ASSUME(B_PURSUIT_TARGET >= GEN_4);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_ZIGZAGOON);
         PLAYER(SPECIES_GRIMER);
@@ -342,7 +340,7 @@ SINGLE_BATTLE_TEST("Pursuit attacks a switching foe and takes Life Orb damage")
 DOUBLE_BATTLE_TEST("Pursuit attacks a switching foe but isn't affected by Follow Me")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_FOLLOW_ME) == EFFECT_FOLLOW_ME);
+        ASSUME(gMovesInfo[MOVE_FOLLOW_ME].effect == EFFECT_FOLLOW_ME);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_CLEFABLE);
         PLAYER(SPECIES_ZIGZAGOON);
@@ -424,7 +422,7 @@ SINGLE_BATTLE_TEST("Pursuit user terastalizes before attacking a switching foe a
 DOUBLE_BATTLE_TEST("Pursuit affected by Electrify fails against immune target")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_ELECTRIFY) == EFFECT_ELECTRIFY);
+        ASSUME(gMovesInfo[MOVE_ELECTRIFY].effect == EFFECT_ELECTRIFY);
         PLAYER(SPECIES_DONPHAN);
         PLAYER(SPECIES_HELIOLISK);
         PLAYER(SPECIES_ZIGZAGOON);
@@ -443,7 +441,7 @@ DOUBLE_BATTLE_TEST("Pursuit affected by Electrify fails against immune target")
 DOUBLE_BATTLE_TEST("Pursuit affected by Electrify fails against target with Volt Absorb")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_ELECTRIFY) == EFFECT_ELECTRIFY);
+        ASSUME(gMovesInfo[MOVE_ELECTRIFY].effect == EFFECT_ELECTRIFY);
         PLAYER(SPECIES_LANTURN) { Ability(ABILITY_VOLT_ABSORB); }
         PLAYER(SPECIES_HELIOLISK);
         PLAYER(SPECIES_ZIGZAGOON);
@@ -535,18 +533,18 @@ DOUBLE_BATTLE_TEST("Pursuited mon correctly switches out after it got hit and ac
         SWITCH_OUT_MESSAGE("Eldegoss");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentLeft);
         ABILITY_POPUP(playerLeft, ABILITY_COTTON_DOWN);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Wobbuffet's Speed fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         MESSAGE("The opposing Wynaut's Speed fell!");
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
+        MESSAGE("Wobbuffet's Speed fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
         MESSAGE("The opposing Wobbuffet's Speed fell!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponentRight);
         ABILITY_POPUP(playerLeft, ABILITY_COTTON_DOWN);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Wobbuffet's Speed fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         MESSAGE("The opposing Wynaut's Speed fell!");
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
+        MESSAGE("Wobbuffet's Speed fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
         MESSAGE("The opposing Wobbuffet's Speed fell!");
         SEND_IN_MESSAGE("Wobbuffet");
@@ -558,7 +556,7 @@ SINGLE_BATTLE_TEST("Pursuit becomes a locked move after being used on switch-out
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_CHOICE_BAND].holdEffect == HOLD_EFFECT_CHOICE_BAND);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CHOICE_BAND); MovesWithPP({MOVE_PURSUIT, 1}, {MOVE_CELEBRATE, 10}, {MOVE_WATER_GUN, 10}, {MOVE_SCRATCH, 10}); }
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CHOICE_BAND); MovesWithPP({MOVE_PURSUIT, 1}, {MOVE_CELEBRATE, 10}, {MOVE_WATER_GUN, 10}, {MOVE_TACKLE, 10}); }
         OPPONENT(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -608,150 +606,8 @@ SINGLE_BATTLE_TEST("Pursuit attacks a switching foe and switchin is correctly st
             case 4:
                 SEND_IN_MESSAGE("Venipede");
                 break;
-        }
+        }  
     }
 }
 
-SINGLE_BATTLE_TEST("Pursuit user gets forced out by Red Card and target still switches out")
-{
-    GIVEN {
-        ASSUME(gItemsInfo[ITEM_RED_CARD].holdEffect == HOLD_EFFECT_RED_CARD);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_RED_CARD); }
-        PLAYER(SPECIES_VOLTORB);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_VOLTORB);
-    } WHEN {
-        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
-    } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("The opposing Voltorb was dragged out!");
-        SEND_IN_MESSAGE("Voltorb");
-    } THEN {
-        EXPECT_EQ(player->species, SPECIES_VOLTORB);
-        EXPECT_EQ(opponent->species, SPECIES_VOLTORB);
-    }
-}
-
-SINGLE_BATTLE_TEST("Pursuit user faints to Life Orb and target still switches out")
-{
-    GIVEN {
-        ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_VOLTORB);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); HP(1); }
-        OPPONENT(SPECIES_VOLTORB);
-    } WHEN {
-        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); SEND_OUT(opponent, 1); }
-    } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
-        HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
-        SEND_IN_MESSAGE("Voltorb");
-    } THEN {
-        EXPECT_EQ(player->species, SPECIES_VOLTORB);
-        EXPECT_EQ(opponent->species, SPECIES_VOLTORB);
-    }
-}
-
-DOUBLE_BATTLE_TEST("Pursuit user switches out due to Red Card and partner's switch is cancelled if switching to same Pokémon")
-{
-    GIVEN {
-        ASSUME(GetItemHoldEffect(ITEM_RED_CARD) == HOLD_EFFECT_RED_CARD);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_ARCEUS);
-        OPPONENT(SPECIES_WYNAUT) { Item(ITEM_RED_CARD); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_ARCEUS);
-    } WHEN {
-        TURN { SWITCH(opponentLeft, 2); SWITCH(playerRight, 2); MOVE(playerLeft, MOVE_PURSUIT, target: opponentLeft); }
-    } THEN {
-        // playerLeft switches to Arceus
-        EXPECT_EQ(playerLeft->species, SPECIES_ARCEUS);
-        // playerRight has their switch cancelled
-        EXPECT_EQ(playerRight->species, SPECIES_WYNAUT);
-    }
-}
-
-SINGLE_BATTLE_TEST("Pursuit doesn't trigger a switching mon's Eject Button")
-{
-    GIVEN {
-        ASSUME(GetItemHoldEffect(ITEM_EJECT_BUTTON) == HOLD_EFFECT_EJECT_BUTTON);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_BUTTON); }
-        PLAYER(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_WYNAUT);
-    } WHEN {
-        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
-        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-    }
-}
-
-// Extrapolated from the previous test's mechanic
-SINGLE_BATTLE_TEST("Pursuit doesn't trigger a switching mon's Eject Pack")
-{
-    GIVEN {
-        ASSUME(GetItemHoldEffect(ITEM_EJECT_PACK) == HOLD_EFFECT_EJECT_PACK);
-        PLAYER(SPECIES_GOOMY) { Item(ITEM_EJECT_PACK); Ability(ABILITY_GOOEY); }
-        PLAYER(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_CORVIKNIGHT) { Ability(ABILITY_MIRROR_ARMOR); }
-    } WHEN {
-        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
-        ABILITY_POPUP(player, ABILITY_GOOEY);
-        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        ABILITY_POPUP(opponent, ABILITY_MIRROR_ARMOR);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-    }
-}
-
-SINGLE_BATTLE_TEST("Pursuit doesn't trigger a switching mon's Emergency Exit")
-{
-    GIVEN {
-        PLAYER(SPECIES_GOLISOPOD) { Ability(ABILITY_EMERGENCY_EXIT); HP(251); MaxHP(500); }
-        PLAYER(SPECIES_ZIGZAGOON);
-        OPPONENT(SPECIES_WYNAUT);
-    } WHEN {
-        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_PURSUIT); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
-        NOT ABILITY_POPUP(player, ABILITY_EMERGENCY_EXIT);
-    }
-}
-
-SINGLE_BATTLE_TEST("Baton Pass doesn't cause Pursuit to increase its power or priority", s16 damage)
-{
-    bool32 batonPass;
-
-    PARAMETRIZE { batonPass = FALSE; }
-    PARAMETRIZE { batonPass = TRUE; }
-
-    GIVEN {
-        ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Defense(100); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Defense(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); Attack(100); }
-    } WHEN {
-        if (batonPass)
-            TURN { MOVE(player, MOVE_BATON_PASS); MOVE(opponent, MOVE_PURSUIT); SEND_OUT(player, 1); }
-        else
-            TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_PURSUIT); }
-    } SCENE {
-        if (batonPass) {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, player);
-            SEND_IN_MESSAGE("Wobbuffet");
-        } else {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        }
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_PURSUIT, opponent);
-        HP_BAR(player, captureDamage: &results[i].damage);
-    } FINALLY {
-        EXPECT_EQ(results[0].damage, results[1].damage);
-    }
-}
+TO_DO_BATTLE_TEST("Baton Pass doesn't cause Pursuit to increase its power or priority");

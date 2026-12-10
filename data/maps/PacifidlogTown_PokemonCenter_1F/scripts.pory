@@ -1,0 +1,133 @@
+raw `
+.set LOCALID_NURSE, 1
+
+PacifidlogTown_PokemonCenter_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PacifidlogTown_PokemonCenter_1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	.byte 0
+
+PacifidlogTown_PokemonCenter_1F_OnTransition:
+	setrespawn HEAL_LOCATION_PACIFIDLOG_TOWN
+	end
+
+PacifidlogTown_PokemonCenter_1F_EventScript_Nurse::
+	setvar VAR_0x800B, LOCALID_NURSE
+	call Common_EventScript_PkmnCenterNurse
+	waitmessage
+	waitbuttonpress
+	release
+	end
+
+PacifidlogTown_PokemonCenter_1F_EventScript_Girl::
+	msgbox PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard, MSGBOX_NPC
+	end
+
+PacifidlogTown_PokemonCenter_1F_EventScript_Woman::
+	msgbox PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola, MSGBOX_NPC
+	end
+
+PacifidlogTown_PokemonCenter_1F_EventScript_FormerExplosionTutor::
+	lockall
+	faceplayer
+	msgbox PacifidlogTown_PokemonCenter_1F_Text_FormerExplosionTutor, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PacifidlogTown_PokemonCenter_1F_Text_FormerExplosionTutor:
+	.string "I used to be able to cause huge\n"
+	.string "explosions… Oh, what happened?$"
+
+PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard:
+	.string "What color is your TRAINER CARD?\n"
+	.string "Mine's copper!$"
+
+PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola:
+	.string "PACIFIDLOG TOWN floats on top of\n"
+	.string "a colony of CORSOLA.\p"
+	.string "If I told you that, would you believe\n"
+	.string "me?$"
+`
+
+script PacifidlogTown_PokemonCenter_1F_EventScript_EggMan {
+	lock
+	faceplayer
+	msgbox(PacifidlogTown_PokemonCenter_1F_PseudoManIntro, MSGBOX_YESNO)
+
+	if(var(VAR_RESULT) == NO)
+	{
+		goto(PacifidlogTown_PokemonCenter_1F_EventScript_PseudoEggManManNo)
+	}
+
+	checkitem(ITEM_YELLOW_SHARD)
+	goto_if_eq(VAR_RESULT, FALSE, PacifidlogTown_PokemonCenter_1F_EventScript_ComeBackWithYellowShard)
+	getpartysize
+	goto_if_eq(VAR_RESULT, PARTY_SIZE, PacifidlogTown_PokemonCenter_1F_EventScript_NoRoomForEgg)
+	msgbox(PacifidlogTown_PokemonCenter_1F_Text_HopeYoullWalkPlentyWithEgg, MSGBOX_DEFAULT)
+	playfanfare(MUS_OBTAIN_ITEM)
+	message(PacifidlogTown_PokemonCenter_1F_Text_ReceivedTheEgg)
+	waitfanfare
+	giveegg(SPECIES_DRATINI)
+	removeitem(ITEM_YELLOW_SHARD)
+	msgbox(PacifidlogTown_PokemonCenter_1F_ComeBackWithMore, MSGBOX_DEFAULT)
+	release
+	end
+	
+}
+
+script PacifidlogTown_PokemonCenter_1F_EventScript_PseudoEggManManNo {
+    msgbox(PacifidlogTown_PokemonCenter_1F_PseudoEggManDeclined, MSGBOX_DEFAULT)
+    release
+    end
+}
+
+script PacifidlogTown_PokemonCenter_1F_EventScript_ComeBackWithYellowShard {
+	msgbox(PacifidlogTown_PokemonCenter_1F_Text_ComeBackWithYellowShard, MSGBOX_DEFAULT)
+	release
+	end
+}
+
+script PacifidlogTown_PokemonCenter_1F_EventScript_NoRoomForEgg {
+	msgbox(PacifidlogTown_PokemonCenter_1F_Text_NoRoomForThisEgg, MSGBOX_DEFAULT)
+	release
+	end
+}
+
+text PacifidlogTown_PokemonCenter_1F_PseudoManIntro {
+	"Hello, trainer. I have several rare Eggs\n"
+	"here with me.\p"
+	"I am currently seeking Yellow Shards,\n"
+	"would you be willing to exchange a\l"
+	"Yellow Shard in exchange for one of\l"
+	"these Eggs?"
+}
+
+text PacifidlogTown_PokemonCenter_1F_PseudoEggManDeclined
+{
+	"I see. Please come back if you change\n"
+	"your mind."
+}
+
+text PacifidlogTown_PokemonCenter_1F_Text_ComeBackWithYellowShard {
+	"It doesn't look like you have a\n"
+	"Yellow Shard. Come back when you do."
+}
+
+text PacifidlogTown_PokemonCenter_1F_Text_NoRoomForThisEgg {
+	"Oh? You've too many Pokémon.\n"
+	"There's no room for this Egg…"
+}
+
+text PacifidlogTown_PokemonCenter_1F_Text_HopeYoullWalkPlentyWithEgg {
+	"Good! I hope you'll walk plenty with\n"
+	"this here Egg!"
+}
+
+text PacifidlogTown_PokemonCenter_1F_Text_ReceivedTheEgg {
+	"{PLAYER} received the Egg."
+}
+
+text PacifidlogTown_PokemonCenter_1F_ComeBackWithMore {
+	"Please come back if you have more\n"
+	"Yellow Shards you'd like to exchange."
+
+}

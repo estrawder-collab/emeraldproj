@@ -1,10 +1,11 @@
 #include "global.h"
 #include "test/battle.h"
 
+
 SINGLE_BATTLE_TEST("Stance Change changes Aegislash from Shield to Blade when using a damaging move")
 {
-    enum Move move;
-    PARAMETRIZE { move = MOVE_SCRATCH; }
+    u16 move;
+    PARAMETRIZE { move = MOVE_TACKLE; }
     PARAMETRIZE { move = MOVE_SWIFT; }
     PARAMETRIZE { move = MOVE_GROWL; }
     GIVEN {
@@ -33,7 +34,7 @@ SINGLE_BATTLE_TEST("Stance Change changes Aegislash from Shield to Blade when us
 
 SINGLE_BATTLE_TEST("Stance Change changes Aegislash from Blade to Shield when using King's Shield")
 {
-    enum Move move;
+    u16 move;
     PARAMETRIZE { move = MOVE_PROTECT; }
     PARAMETRIZE { move = MOVE_KINGS_SHIELD; }
     GIVEN {
@@ -63,7 +64,7 @@ SINGLE_BATTLE_TEST("Stance Change changes Aegislash from Blade to Shield when us
 SINGLE_BATTLE_TEST("Stance Change doesn't change Aegislash to Shield if King's Shield is called by a different move - Sleep Talk")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_SLEEP_TALK) == EFFECT_SLEEP_TALK);
+        ASSUME(gMovesInfo[MOVE_SLEEP_TALK].effect == EFFECT_SLEEP_TALK);
         PLAYER(SPECIES_AEGISLASH_BLADE) { Moves(MOVE_KINGS_SHIELD, MOVE_SLEEP_TALK); Status1(STATUS1_SLEEP_TURN(3)); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -78,3 +79,5 @@ SINGLE_BATTLE_TEST("Stance Change doesn't change Aegislash to Shield if King's S
         EXPECT_EQ(player->species, SPECIES_AEGISLASH_BLADE);
     }
 }
+
+TO_DO_BATTLE_TEST("Stance Change doesn't change Aegislash to Shield if King's Shield is called by a different move - Me First");

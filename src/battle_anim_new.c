@@ -99,7 +99,6 @@ static void SpriteCB_GlacialLance_Step1(struct Sprite* sprite);
 static void SpriteCB_GlacialLance_Step2(struct Sprite* sprite);
 static void SpriteCB_GlacialLance(struct Sprite* sprite);
 static void SpriteCB_TripleArrowKick(struct Sprite* sprite);
-static void SpriteCB_Protect(struct Sprite* sprite);
 
 // const data
 // general
@@ -120,36 +119,42 @@ static const union AffineAnimCmd sSquishTargetShortAffineAnimCmds[] =
 };
 
 // GEN 4
-// Shadow Sneak
+// shadow sneak
 const struct SpriteTemplate gShadowSneakImpactSpriteTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_IceCrystalHit,
-    .callback = AnimIceEffectParticle,
+    .callback = AnimIceEffectParticle
 };
 
-// Power Trick
+// power trick
 const struct SpriteTemplate gPowerTrickSpriteTemplate =
 {
     .tileTag = ANIM_TAG_POWER_TRICK,
     .paletteTag = ANIM_TAG_POWER_TRICK,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_SpinningBone,
-    .callback = SpriteCB_SpriteOnMonForDuration,
+    .callback = SpriteCB_SpriteOnMonForDuration
 };
 
 
-// GEN 5
-// Shell Smash
+//// GEN 5
+//shell smash
 const struct SpriteTemplate gShellSmashLeftShellSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SHELL_RIGHT,
     .paletteTag = ANIM_TAG_SHELL_RIGHT,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_Bite,
-    .callback = SpriteCB_LockingJaw,
+    .callback = SpriteCB_LockingJaw
 };
 
 const struct SpriteTemplate gShellSmashRightShellSpriteTemplate =
@@ -157,8 +162,10 @@ const struct SpriteTemplate gShellSmashRightShellSpriteTemplate =
     .tileTag = ANIM_TAG_SHELL_LEFT,
     .paletteTag = ANIM_TAG_SHELL_LEFT,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_Bite,
-    .callback = SpriteCB_LockingJaw,
+    .callback = SpriteCB_LockingJaw
 };
 
 const struct SpriteTemplate gShellSmashPurpleRocksSpriteTemplate =
@@ -167,28 +174,33 @@ const struct SpriteTemplate gShellSmashPurpleRocksSpriteTemplate =
     .paletteTag = ANIM_TAG_SHELL_RIGHT,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlyingRock,
-    .callback = AnimRockFragment,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimRockFragment
 };
 
-// Wide Guard
+//wide guard
 const struct SpriteTemplate gWideGuardBlueConversionTemplate =
 {
     .tileTag = ANIM_TAG_CONVERSION,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjBlend_8x8,
     .anims = gConversionAnimTable,
+    .images = NULL,
     .affineAnims = gConversionAffineAnimTable,
-    .callback = AnimConversion,
+    .callback = AnimConversion
 };
 
-// Guard Split
+//guard split
 const struct SpriteTemplate gGuardSwapOrbs1Template =
 {
     .tileTag = ANIM_TAG_BLUEGREEN_ORB,
     .paletteTag = ANIM_TAG_BLUEGREEN_ORB,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimMimicOrb,
+    .callback = AnimMimicOrb
 };
 
 const struct SpriteTemplate gGuardSwapOrbs2Template =
@@ -196,18 +208,22 @@ const struct SpriteTemplate gGuardSwapOrbs2Template =
     .tileTag = ANIM_TAG_BLUEGREEN_ORB,
     .paletteTag = ANIM_TAG_BLUEGREEN_ORB,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimMissileArc,
+    .callback = AnimMissileArc
 };
 
-// Power Split
+// power split
 const struct SpriteTemplate gPowerSplitOrbs1Template =
 {
     .tileTag = ANIM_TAG_BLUEGREEN_ORB,
     .paletteTag = ANIM_TAG_RED_HEART,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimMimicOrb,
+    .callback = AnimMimicOrb
 };
 
 const struct SpriteTemplate gPowerSplitOrbs2Template =
@@ -215,48 +231,58 @@ const struct SpriteTemplate gPowerSplitOrbs2Template =
     .tileTag = ANIM_TAG_BLUEGREEN_ORB,
     .paletteTag = ANIM_TAG_RED_HEART,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimMissileArc,
+    .callback = AnimMissileArc
 };
 
-// Automotize
+// automotize
 const struct SpriteTemplate gAutotomizeMetalShardsTemplate =
 {
     .tileTag = ANIM_TAG_METAL_BITS,
     .paletteTag = ANIM_TAG_METAL_BITS,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_TearDrop,
-    .callback = AnimTearDrop,
+    .callback = AnimTearDrop
 };
 
-// Rage Powder
+//rage powder
 const struct SpriteTemplate gRagePowderRedPowderTemplate =
 {
     .tileTag = ANIM_TAG_SPORE,
     .paletteTag = ANIM_TAG_HEART_STAMP,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gSporeParticleAnimTable,
-    .callback = AnimSporeParticle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSporeParticle
 };
 
-// Flame Charge
+//flame charge
 const struct SpriteTemplate gFlameChargeEmberTemplate =
 {
     .tileTag = ANIM_TAG_SMALL_EMBER,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlamethrowerFlame,
-    .callback = AnimPetalDanceBigFlower,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimPetalDanceBigFlower
 };
 
-// Final Gambit
+//final gambit
 const struct SpriteTemplate gFinalGambitBlueYawnTemplate =
 {
     .tileTag = ANIM_TAG_PINK_CLOUD,
     .paletteTag = ANIM_TAG_WATER_IMPACT,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
 
 const struct SpriteTemplate gFinalGambitExplosionTemplate =
@@ -265,17 +291,21 @@ const struct SpriteTemplate gFinalGambitExplosionTemplate =
     .paletteTag = ANIM_TAG_WATER_IMPACT,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Synchronoise
+//synchronoise
 const struct SpriteTemplate gSynchronoiseVioletRingTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gHyperVoiceRingAffineAnimTable,
-    .callback = AnimHyperVoiceRing,
+    .callback = AnimHyperVoiceRing
 };
 
 const struct SpriteTemplate gSynchronoiseYellowRingTemplate =
@@ -283,8 +313,10 @@ const struct SpriteTemplate gSynchronoiseYellowRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gHyperVoiceRingAffineAnimTable,
-    .callback = AnimHyperVoiceRing,
+    .callback = AnimHyperVoiceRing
 };
 
 const struct SpriteTemplate gSynchronoiseBlueRingTemplate =
@@ -292,8 +324,10 @@ const struct SpriteTemplate gSynchronoiseBlueRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gHyperVoiceRingAffineAnimTable,
-    .callback = AnimHyperVoiceRing,
+    .callback = AnimHyperVoiceRing
 };
 
 const struct SpriteTemplate gSynchronoiseAeroWheelTemplate =
@@ -302,27 +336,33 @@ const struct SpriteTemplate gSynchronoiseAeroWheelTemplate =
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x16,
     .anims = gAffineAnims_AirWaveCrescent,
-    .callback = AnimFireSpread,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireSpread
 };
 
-// Electro Ball
+//electro ball
 const struct SpriteTemplate gElectroBallCannonBallTemplate =
 {
     .tileTag = ANIM_TAG_FLASH_CANNON_BALL,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
 
-// Foul Play
+//foul play
 const struct SpriteTemplate gFoulPlayImpactTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
 const struct SpriteTemplate gFoulPlayRingTemplate =
@@ -330,17 +370,22 @@ const struct SpriteTemplate gFoulPlayRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Simple Beam
+//simple beam
 const struct SpriteTemplate gSimpleBeamBrownTemplate =
 {
     .tileTag = ANIM_TAG_GOLD_RING,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
 
 const struct SpriteTemplate gSimpleBeamPinkTemplate =
@@ -348,7 +393,10 @@ const struct SpriteTemplate gSimpleBeamPinkTemplate =
     .tileTag = ANIM_TAG_GOLD_RING,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
 
 const struct SpriteTemplate gSimpleBeamBrownRingTemplate =
@@ -356,8 +404,10 @@ const struct SpriteTemplate gSimpleBeamBrownRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
 const struct SpriteTemplate gSimpleBeamPinkRingTemplate =
@@ -365,49 +415,55 @@ const struct SpriteTemplate gSimpleBeamPinkRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
-// After You
+// after you
 const struct SpriteTemplate gAfterYouGreenRageTemplate =
 {
     .tileTag = ANIM_TAG_ANGER,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAngerMarkAffineAnimTable,
-    .callback = AnimAngerMark,
+    .callback = AnimAngerMark
 };
 
-// Quick Guard
+//quick guard
 const struct SpriteTemplate gQuickGuardArmImpactTemplate =
 {
     .tileTag = ANIM_TAG_QUICK_GUARD_HAND,
     .paletteTag = ANIM_TAG_QUICK_GUARD_HAND,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
-    .callback = AnimBasicFistOrFoot,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBasicFistOrFoot
 };
 
-// Sky Drop
+//sky drop
 static const union AffineAnimCmd sSkyDropFlyBallAffineAnimCmd_0[] =
 {
     AFFINEANIMCMD_FRAME(0xa0, 0x100, 0x50, 0x0),
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd *const sSkyDropFlyBallAffineAnimCmds[] =
 {
     sSkyDropFlyBallAffineAnimCmd_0
 };
-
 const struct SpriteTemplate gSkyDropFlyBallTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_ROUND_SHADOW,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSkyDropFlyBallAffineAnimCmds,
-    .callback = AnimThrowMistBall,
+    .callback = AnimThrowMistBall
 };
 
 const struct SpriteTemplate gSkyDropTargetFlyingTemplate =
@@ -415,47 +471,58 @@ const struct SpriteTemplate gSkyDropTargetFlyingTemplate =
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_ROUND_SHADOW,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimSkyDropBallUp,
+    .callback = AnimSkyDropBallUp
 };
 
-// Shift Gear
+//shift gear
 const struct SpriteTemplate gShiftGearGearsTemplate =
 {
     .tileTag = ANIM_TAG_GEAR,
     .paletteTag = ANIM_TAG_GEAR,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_SpinningBone,
-    .callback = SpriteCB_SpriteOnMonForDuration,
+    .callback = SpriteCB_SpriteOnMonForDuration
 };
 
-// Circle Throw
+//circle throw
 const struct SpriteTemplate gCircleThrowRingTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Quash
+//quash
 const struct SpriteTemplate gQuashArmHitTemplate =
 {
     .tileTag = ANIM_TAG_ASSURANCE_HAND,
     .paletteTag = ANIM_TAG_ASSURANCE_HAND,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
-    .callback = AnimStompFoot,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimStompFoot
 };
 
-// Reflect Type
+//reflect type
 const struct SpriteTemplate gReflectTypeBlueStringTemplate =
 {
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineOff_ObjBlend_64x32,
-    .callback = SpriteCB_ToxicThreadWrap,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ToxicThreadWrap
 };
 
 const struct SpriteTemplate gReflectTypeVioletStringTemplate =
@@ -463,7 +530,10 @@ const struct SpriteTemplate gReflectTypeVioletStringTemplate =
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_PURPLE_FLAME,
     .oam = &gOamData_AffineOff_ObjBlend_64x32,
-    .callback = SpriteCB_ToxicThreadWrap,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ToxicThreadWrap
 };
 
 const struct SpriteTemplate gReflectTypeWhiteStringTemplate =
@@ -471,7 +541,10 @@ const struct SpriteTemplate gReflectTypeWhiteStringTemplate =
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_GUARD_RING,
     .oam = &gOamData_AffineOff_ObjBlend_64x32,
-    .callback = SpriteCB_ToxicThreadWrap,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ToxicThreadWrap
 };
 
 const struct SpriteTemplate gReflectTypeWhiteRingTemplate =
@@ -479,8 +552,10 @@ const struct SpriteTemplate gReflectTypeWhiteRingTemplate =
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_GUARD_RING,
     .oam = &gOamData_AffineDouble_ObjBlend_64x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGuardRingAffineAnimTable,
-    .callback = SpriteCB_SurroundingRing,
+    .callback = SpriteCB_SurroundingRing
 };
 
 const struct SpriteTemplate gReflectTypePinkRingTemplate =
@@ -488,8 +563,10 @@ const struct SpriteTemplate gReflectTypePinkRingTemplate =
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineDouble_ObjBlend_64x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGuardRingAffineAnimTable,
-    .callback = SpriteCB_SurroundingRing,
+    .callback = SpriteCB_SurroundingRing
 };
 
 const struct SpriteTemplate gReflectTypeVioletRingTemplate =
@@ -497,8 +574,10 @@ const struct SpriteTemplate gReflectTypeVioletRingTemplate =
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_PURPLE_FLAME,
     .oam = &gOamData_AffineDouble_ObjBlend_64x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGuardRingAffineAnimTable,
-    .callback = SpriteCB_SurroundingRing,
+    .callback = SpriteCB_SurroundingRing
 };
 
 const struct SpriteTemplate gReflectTypeBlueRingTemplate =
@@ -506,18 +585,22 @@ const struct SpriteTemplate gReflectTypeBlueRingTemplate =
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineDouble_ObjBlend_64x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGuardRingAffineAnimTable,
-    .callback = SpriteCB_SurroundingRing,
+    .callback = SpriteCB_SurroundingRing
 };
 
-// Frost Breath
+//frost breath
 const struct SpriteTemplate gFrostBreathBlueRageTemplate =
 {
     .tileTag = ANIM_TAG_FIRE_PLUME,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_DragonRageFirePlume,
-    .callback = AnimDragonRageFirePlume,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDragonRageFirePlume
 };
 
 const struct SpriteTemplate gFrostBreathBlueBreathTemplate =
@@ -526,48 +609,57 @@ const struct SpriteTemplate gFrostBreathBlueBreathTemplate =
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_DragonRageFire,
+    .images = NULL,
     .affineAnims = gAffineAnims_DragonRageFire,
-    .callback = AnimDragonFireToTarget,
+    .callback = AnimDragonFireToTarget
 };
 
-// Heart Stamp
+//heart stamp
 const struct SpriteTemplate gHeartStampSpinningHeartTemplate =
 {
     .tileTag = ANIM_TAG_HEART_STAMP,
     .paletteTag = ANIM_TAG_HEART_STAMP,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
+    .images = NULL,
     .affineAnims = gAffineAnims_SpinningHandOrFoot,
-    .callback = AnimSpinningKickOrPunch,
+    .callback = AnimSpinningKickOrPunch
 };
 
-// Horn Leech
+//horn leech
 const struct SpriteTemplate gHornLeechHornTemplate =
 {
     .tileTag = ANIM_TAG_HORN_LEECH,
     .paletteTag = ANIM_TAG_HORN_LEECH,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimShadowBall,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimShadowBall
 };
 
-// Dual Chop
+//dual chop
 const struct SpriteTemplate gDualChopImpactTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Sacred Sword
+//sacred sword
 const struct SpriteTemplate gSacredSwordBladesTemplate =
 {
     .tileTag = ANIM_TAG_PUNISHMENT_BLADES,
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_DragonBreathFire,
-    .callback = AnimFireSpread,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireSpread
 };
 
 const struct SpriteTemplate gSacredSwordCutTemplate =
@@ -576,57 +668,69 @@ const struct SpriteTemplate gSacredSwordCutTemplate =
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineOff_ObjBlend_32x32,
     .anims = gCuttingSliceAnimTable,
-    .callback = AnimCuttingSlice,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimCuttingSlice
 };
 
-// Razor Shell
+//razor shell
 const struct SpriteTemplate gRazorShellTemplate =
 {
     .tileTag = ANIM_TAG_RAZOR_SHELL,
     .paletteTag = ANIM_TAG_RAZOR_SHELL,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = SpriteCB_SpriteOnMonForDuration,
+    .callback = SpriteCB_SpriteOnMonForDuration
 };
 
-// Heat Crash
+//heat crash
 const struct SpriteTemplate gHeatCrashEruptionRockTemplate =
 {
     .tileTag = ANIM_TAG_WARM_ROCK,
     .paletteTag = ANIM_TAG_WARM_ROCK,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .callback = AnimStompFoot,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimStompFoot
 };
 
-// Leaf Tornado
+//leaf tornado
 const struct SpriteTemplate gLeafTornadoVortexTemplate =
 {
     .tileTag = ANIM_TAG_LEAF,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimParticleInVortex,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
 
-// Cotton Guard
+//cotton guard
 const struct SpriteTemplate gCottonGuardSporeTemplate =
 {
     .tileTag = ANIM_TAG_SPORE,
     .paletteTag = ANIM_TAG_SPORE,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gSporeParticleAnimTable,
+    .images = NULL,
     .affineAnims = gPowerAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
 
-// Night Daze
+//night daze
 const struct SpriteTemplate gNightDazeVioletRingsTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_PURPLE_FLAME,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
 const struct SpriteTemplate gNightDazeVioletCirclesTemplate =
@@ -634,38 +738,46 @@ const struct SpriteTemplate gNightDazeVioletCirclesTemplate =
     .tileTag = ANIM_TAG_RED_ORB,
     .paletteTag = ANIM_TAG_PURPLE_FLAME,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gHiddenPowerOrbAffineAnimTable,
-    .callback = AnimOrbitScatter,
+    .callback = AnimOrbitScatter
 };
 
-// Tail Slap
+//tail slap
 const struct SpriteTemplate gTailSlapTemplate =
 {
     .tileTag = ANIM_TAG_PUNISHMENT_BLADES,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = gScratchAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Gear Grind
+//gear grind
 const struct SpriteTemplate gGearGrindTemplate =
 {
     .tileTag = ANIM_TAG_GEAR,
     .paletteTag = ANIM_TAG_GEAR,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimBite,
+    .callback = AnimBite
 };
 
-// Searing Shot
+//searing shot
 const struct SpriteTemplate gSearingShotRedChargeTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
 
 const struct SpriteTemplate gSearingShotEruptionRockTemplate =
@@ -673,7 +785,10 @@ const struct SpriteTemplate gSearingShotEruptionRockTemplate =
     .tileTag = ANIM_TAG_WARM_ROCK,
     .paletteTag = ANIM_TAG_WARM_ROCK,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .callback = AnimOverheatFlame,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimOverheatFlame
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_SearingShotRock[] =
@@ -682,66 +797,71 @@ static const union AffineAnimCmd sSpriteAffineAnim_SearingShotRock[] =
     AFFINEANIMCMD_FRAME(-8, -8, 9, 15),
     AFFINEANIMCMD_END,
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_SearingShotRock[] =
 {
     sSpriteAffineAnim_SearingShotRock,
 };
-
 const struct SpriteTemplate gSearingShotEruptionImpactTemplate =
 {
     .tileTag = ANIM_TAG_WARM_ROCK,
     .paletteTag = ANIM_TAG_WARM_ROCK,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_SearingShotRock,
-    .callback = SpriteCB_SearingShotRock,
+    .callback = SpriteCB_SearingShotRock
 };
 
-// Techno Blast
+//techno blast
 const struct SpriteTemplate gTechnoBlastWhiteChargeTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gTechnoBlastWhiteCircleTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
+    .images = NULL,
     .affineAnims = gPowerAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
-
 const struct SpriteTemplate gTechnoBlastWhiteBlastTemplate =
 {
     .tileTag = ANIM_TAG_BLACK_BALL_2,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
-
 const struct SpriteTemplate gTechnoBlastWhiteSparkTemplate =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimZapCannonSpark,
+    .callback = AnimZapCannonSpark
 };
-
 const struct SpriteTemplate gTechnoBlastWhiteSmokeTemplate =
 {
     .tileTag = ANIM_TAG_GRAY_SMOKE,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gOctazookaAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gTechnoBlastYellowBlastTemplate =
@@ -749,25 +869,30 @@ const struct SpriteTemplate gTechnoBlastYellowBlastTemplate =
     .tileTag = ANIM_TAG_BLACK_BALL_2,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
-
 const struct SpriteTemplate gTechnoBlastYellowSparkTemplate =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimZapCannonSpark,
+    .callback = AnimZapCannonSpark
 };
-
 const struct SpriteTemplate gTechnoBlastYellowSmokeTemplate =
 {
     .tileTag = ANIM_TAG_GRAY_SMOKE,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gOctazookaAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gTechnoBlastBlueChargeTemplate =
@@ -775,43 +900,50 @@ const struct SpriteTemplate gTechnoBlastBlueChargeTemplate =
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gTechnoBlastBlueBubbleTemplate =
 {
     .tileTag = ANIM_TAG_BUBBLE,
     .paletteTag = ANIM_TAG_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gAnims_WaterBubbleProjectile,
-    .callback = AnimSmallBubblePair,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSmallBubblePair
 };
-
 const struct SpriteTemplate gTechnoBlastBlueBlastTemplate =
 {
     .tileTag = ANIM_TAG_BLACK_BALL_2,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
-
 const struct SpriteTemplate gTechnoBlastBlueSparkTemplate =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimZapCannonSpark,
+    .callback = AnimZapCannonSpark
 };
-
 const struct SpriteTemplate gTechnoBlastBlueSmokeTemplate =
 {
     .tileTag = ANIM_TAG_GRAY_SMOKE,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gOctazookaAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gTechnoBlastRedChargeTemplate =
@@ -819,34 +951,40 @@ const struct SpriteTemplate gTechnoBlastRedChargeTemplate =
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gTechnoBlastRedBlastTemplate =
 {
     .tileTag = ANIM_TAG_BLACK_BALL_2,
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
-
 const struct SpriteTemplate gTechnoBlastRedSparkTemplate =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimZapCannonSpark,
+    .callback = AnimZapCannonSpark
 };
-
 const struct SpriteTemplate gTechnoBlastRedSmokeTemplate =
 {
     .tileTag = ANIM_TAG_GRAY_SMOKE,
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gOctazookaAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gTechnoBlastIceChargeTemplate =
@@ -854,73 +992,86 @@ const struct SpriteTemplate gTechnoBlastIceChargeTemplate =
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gTechnoBlastIceBlastTemplate =
 {
     .tileTag = ANIM_TAG_BLACK_BALL_2,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
-
 const struct SpriteTemplate gTechnoBlastIceSparkTemplate =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimZapCannonSpark,
+    .callback = AnimZapCannonSpark
 };
-
 const struct SpriteTemplate gTechnoBlastIceSmokeTemplate =
 {
     .tileTag = ANIM_TAG_GRAY_SMOKE,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gOctazookaAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gTechnoBlastIceCrystalsTemplate =
 {
     .tileTag = ANIM_TAG_ICE_CRYSTALS,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineNormal_ObjBlend_8x16,
     .anims = gAnims_IceCrystalLarge,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Secret Sword
+//secret sword
 const struct SpriteTemplate gSecretSwordBladesTemplate =
 {
     .tileTag = ANIM_TAG_PUNISHMENT_BLADES,
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_DragonBreathFire,
-    .callback = AnimFireSpread,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireSpread
 };
 
-// Glaciate
+//glaciate
 const struct SpriteTemplate gGlaciateSmokeTemplate =
 {
     .tileTag = ANIM_TAG_BLACK_SMOKE,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineOff_ObjNormal_32x16,
-    .callback = AnimBlackSmoke,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBlackSmoke
 };
 
-// Blue Flare
+//blue flare
 const struct SpriteTemplate gBlueFlareFlameJabTemplate =
 {
     .tileTag = ANIM_TAG_SMALL_EMBER,
     .paletteTag = ANIM_TAG_METAL_BITS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlamethrowerFlame,
-    .callback = AnimNeedleArmSpike,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gBlueFlareFlameSwirlTemplate =
@@ -929,7 +1080,9 @@ const struct SpriteTemplate gBlueFlareFlameSwirlTemplate =
     .paletteTag = ANIM_TAG_METAL_BITS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlamethrowerFlame,
-    .callback = AnimParticleInVortex,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
 
 const struct SpriteTemplate gBlueFlareBurnTemplate =
@@ -938,17 +1091,21 @@ const struct SpriteTemplate gBlueFlareBurnTemplate =
     .paletteTag = ANIM_TAG_METAL_BITS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlamethrowerFlame,
-    .callback = AnimFireSpread,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireSpread
 };
 
-// Freeze Shock
+//freeze shock
 const struct SpriteTemplate gFreezeShockCircleTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingShockWaveOrb,
+    .callback = AnimGrowingShockWaveOrb
 };
 
 const struct SpriteTemplate gFreezeShockIceBallTemplate =
@@ -957,47 +1114,54 @@ const struct SpriteTemplate gFreezeShockIceBallTemplate =
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_IceBallChunk,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
 
-// Ice Burn
+//ice burn
 const struct SpriteTemplate gIceBurnSmokeTemplate =
 {
     .tileTag = ANIM_TAG_BLACK_SMOKE,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineOff_ObjNormal_32x16,
-    .callback = AnimBlackSmoke,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBlackSmoke
 };
 
-// Icicle Crash
+//icicle crash
 static const union AffineAnimCmd sSpriteAffineAnim_IcicleCrash[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 128, 1), //180 degree turn
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_IcicleCrash[] =
 {
     sSpriteAffineAnim_IcicleCrash,
 };
-
 const struct SpriteTemplate gIcicleCrashSpearTemplate =
 {
     .tileTag = ANIM_TAG_ICICLE_SPEAR,
     .paletteTag = ANIM_TAG_ICICLE_SPEAR,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_IcicleCrash,
-    .callback = AnimFallingRock,
+    .callback = AnimFallingRock
 };
 
-//V-create
+//v create
 const struct SpriteTemplate gVCreateFlameTemplate =
 {
     .tileTag = ANIM_TAG_SMALL_EMBER,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FireBlastCross,
-    .callback = AnimNeedleArmSpike,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gVCreateRedRingTemplate =
@@ -1005,8 +1169,10 @@ const struct SpriteTemplate gVCreateRedRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gVCreateRedOrbTemplate =
@@ -1015,16 +1181,21 @@ const struct SpriteTemplate gVCreateRedOrbTemplate =
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gEclipsingOrbAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Fusion Flare
+//fusion flare
 const struct SpriteTemplate gFusionFlareRedBallUpTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimWeatherBallUp,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimWeatherBallUp
 };
 
 const struct SpriteTemplate gFusionFlareRedBallTemplate =
@@ -1032,7 +1203,10 @@ const struct SpriteTemplate gFusionFlareRedBallTemplate =
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimStompFoot,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimStompFoot
 };
 
 const struct SpriteTemplate gFusionFlareRedBubblesTemplate =
@@ -1041,7 +1215,9 @@ const struct SpriteTemplate gFusionFlareRedBubblesTemplate =
     .paletteTag = ANIM_TAG_SMALL_BUBBLES,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gAnims_WaterPulseBubble,
-    .callback = AnimWaterPulseBubble,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimWaterPulseBubble
 };
 
 const struct SpriteTemplate gFusionFlareRedRingTemplate =
@@ -1049,102 +1225,105 @@ const struct SpriteTemplate gFusionFlareRedRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
-// Fusion Bolt
+//fusion bolt
 static const union AffineAnimCmd sSpriteAffineAnim_DrakeStrikePlayer[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 0xb9, 1),
     AFFINEANIMCMD_END,
 };
-
 static const union AffineAnimCmd sSpriteAffineAnim_DrakeStrikeOpponent[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 0x50, 1),
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd* const sAffineAnimCmdTable_DrakeStriking[] =  // Devestating Drake, Fusion Bolt
+static const union AffineAnimCmd* const sAffineAnimCmdTable_DrakeStriking[] =  //devestating drake, fusion bolt
 {
     sSpriteAffineAnim_DrakeStrikePlayer,
     sSpriteAffineAnim_DrakeStrikeOpponent,
 };
-
 const struct SpriteTemplate gFusionBoltBallTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sAffineAnimCmdTable_DrakeStriking,
-    .callback = AnimFlyBallAttack,
+    .callback = AnimFlyBallAttack
 };
 
 // GEN 6
-// Mat Block
+//mat block
 const struct SpriteTemplate gMatBlockGreenConversionTemplate =
 {
     .tileTag = ANIM_TAG_CONVERSION,
     .paletteTag = ANIM_TAG_GREEN_LIGHT_WALL,
     .oam = &gOamData_AffineDouble_ObjBlend_8x8,
     .anims = gConversionAnimTable,
+    .images = NULL,
     .affineAnims = gConversionAffineAnimTable,
-    .callback = AnimConversion,
+    .callback = AnimConversion
 };
 
-// Belch
+//belch
 static const union AnimCmd sAnimCmdBerryEaten[] =
 {
     ANIMCMD_FRAME(16, 3),
     ANIMCMD_END,
 };
-
 static const union AnimCmd *const sAnimCmdFramesBerryEaten[] =
 {
     sAnimCmdBerryEaten,
 };
-
 const struct SpriteTemplate gBelchBerryTemplate =
 {
     .tileTag = ANIM_TAG_BERRY_NORMAL,
     .paletteTag = ANIM_TAG_BERRY_NORMAL,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = sAnimCmdFramesBerryEaten,
-    .callback = AnimMissileArc,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMissileArc
 };
 
-// Forest's curse
+//forest's curse
 const struct SpriteTemplate gForestsCurseIngrainTemplate =
 {
     .tileTag = ANIM_TAG_ROOTS,
     .paletteTag = ANIM_TAG_ROOTS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gIngrainRootAnimTable,
-    .callback = AnimWaterPulseBubble,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimWaterPulseBubble
 };
 
-// Petal Blizzard
+//petal blizzard
 static const union AnimCmd sAnimCmd_PetalBlizzard1_0[] =
 {
     ANIMCMD_FRAME(0, 10),
     ANIMCMD_JUMP(0),
 };
-
 static const union AnimCmd *const sAnimCmdTable_PetalBlizzard1[] =
 {
     sAnimCmd_PetalBlizzard1_0,
 };
-
 const struct SpriteTemplate gPetalBlizzardTwister1Template =
 {
     .tileTag = ANIM_TAG_FLOWER,
     .paletteTag = ANIM_TAG_FLOWER,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = sAnimCmdTable_PetalBlizzard1,
-    .callback = AnimMoveTwisterParticle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMoveTwisterParticle
 };
-
 static const u16 sPetalBlizzardFlowerOam[] = {0x0, 0x2000,0x0800,0x0};  //todo: convert to oam data
 static const union AnimCmd sAnimCmd_PetalBlizzard2_0[] =
 {
@@ -1152,41 +1331,43 @@ static const union AnimCmd sAnimCmd_PetalBlizzard2_0[] =
     ANIMCMD_FRAME(4, 0),
     ANIMCMD_END,
 };
-
 static const union AnimCmd *const sAnimCmdTable_PetalBlizzard2[] =
 {
     sAnimCmd_PetalBlizzard2_0,
 };
-
 const struct SpriteTemplate gPetalBlizzardTwister2Template =
 {
     .tileTag = ANIM_TAG_FLOWER,
     .paletteTag = ANIM_TAG_FLOWER,
     .oam = (const struct OamData *) &sPetalBlizzardFlowerOam,
     .anims = sAnimCmdTable_PetalBlizzard2,
-    .callback = AnimMoveTwisterParticle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMoveTwisterParticle
 };
 
-// Crafty Shield
+//crafty shield
 const struct SpriteTemplate gCraftyShieldPinkConversionTemplate =
 {
     .tileTag = ANIM_TAG_CRAFTY_SHIELD,
     .paletteTag = ANIM_TAG_CRAFTY_SHIELD,
     .oam = &gOamData_AffineDouble_ObjBlend_8x8,
     .anims = gConversionAnimTable,
+    .images = NULL,
     .affineAnims = gConversionAffineAnimTable,
-    .callback = AnimConversion,
+    .callback = AnimConversion
 };
 
-// Grassy Terrain
+//grassy terrain
 const struct SpriteTemplate gGrassyTerrainOrbsTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_ORBS,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
+    .images = NULL,
     .affineAnims = gPowerAbsorptionOrbAffineAnimTable,
-    .callback = AnimOrbitFast,
+    .callback = AnimOrbitFast
 };
 
 const struct SpriteTemplate gGrassyTerrainStarTemplate =
@@ -1195,18 +1376,21 @@ const struct SpriteTemplate gGrassyTerrainStarTemplate =
     .paletteTag = ANIM_TAG_GREEN_SPARKLE,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gMoonlightSparkleAnimTable,
-    .callback = AnimOrbitScatter,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimOrbitScatter
 };
 
-// Misty Terrain
+//misty terrain
 const struct SpriteTemplate gMistyTerrainOrbsTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_WATER_GUN,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
+    .images = NULL,
     .affineAnims = gPowerAbsorptionOrbAffineAnimTable,
-    .callback = AnimOrbitFast,
+    .callback = AnimOrbitFast
 };
 
 const struct SpriteTemplate gMistyTerrainStarTemplate =
@@ -1215,17 +1399,21 @@ const struct SpriteTemplate gMistyTerrainStarTemplate =
     .paletteTag = ANIM_TAG_WATER_GUN,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gMoonlightSparkleAnimTable,
-    .callback = AnimOrbitScatter,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimOrbitScatter
 };
 
-// Electrify
+//electrify
 const struct SpriteTemplate gElectrifyRingTemplate =
 {
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineDouble_ObjBlend_64x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGuardRingAffineAnimTable,
-    .callback = SpriteCB_SurroundingRing,
+    .callback = SpriteCB_SurroundingRing
 };
 
 const struct SpriteTemplate gElectrifyYellowRingTemplate =
@@ -1233,38 +1421,46 @@ const struct SpriteTemplate gElectrifyYellowRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
-// Fairy Wind
+//fairy wind
 const struct SpriteTemplate gFairyWindCloudTemplate =
 {
     .tileTag = ANIM_TAG_PINK_CLOUD,
     .paletteTag = ANIM_TAG_PINK_CLOUD,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gSwiftStarAffineAnimTable,
-    .callback = AnimTranslateLinearSingleSineWave,
+    .callback = AnimTranslateLinearSingleSineWave
 };
 
-// Confide
+//confide
 const struct SpriteTemplate gConfideBubbleTemplate =
 {
     .tileTag = ANIM_TAG_CONFIDE,
     .paletteTag = ANIM_TAG_CONFIDE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gMetronomeThroughtBubbleAnimTable,
-    .callback = AnimThoughtBubble,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimThoughtBubble
 };
 
-// Diamond Storm
+//diamond storm
 const struct SpriteTemplate gDiamondStormSwirlingIceTemplate =
 {
     .tileTag = ANIM_TAG_ICE_CRYSTALS,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gAnims_Snowball,
-    .callback = AnimSwirlingSnowball_Step1,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSwirlingSnowball_Step1
 };
 
 const struct SpriteTemplate gDiamondStormBlizzardTemplate =
@@ -1273,7 +1469,9 @@ const struct SpriteTemplate gDiamondStormBlizzardTemplate =
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gAnims_BlizzardIceCrystal,
-    .callback = AnimMoveParticleBeyondTarget,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMoveParticleBeyondTarget
 };
 
 const struct SpriteTemplate gDiamondStormDiamondsTemplate =
@@ -1282,39 +1480,45 @@ const struct SpriteTemplate gDiamondStormDiamondsTemplate =
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineNormal_ObjBlend_8x16,
     .anims = gAnims_IceCrystalLarge,
+    .images = NULL,
     .affineAnims = gAffineAnims_BasicRock,
-    .callback = AnimMoveTwisterParticle,
+    .callback = AnimMoveTwisterParticle
 };
 
-// Steam Eruption
+//steam eruption
 const struct SpriteTemplate gSteamEruptionBreathTemplate =
 {
     .tileTag = ANIM_TAG_STEAM_ERUPTION,
     .paletteTag = ANIM_TAG_STEAM_ERUPTION,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_DragonBreathFire,
+    .images = NULL,
     .affineAnims = gAffineAnims_DragonBreathFire,
-    .callback = AnimDragonFireToTarget,
+    .callback = AnimDragonFireToTarget
 };
 
-// Hyperspace Hole
+//hyperspace hole
 const struct SpriteTemplate gHyperspaceHoleImpactTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_IceCrystalHit,
-    .callback = AnimIceEffectParticle,
+    .callback = AnimIceEffectParticle
 };
 
-// Water Shuriken
+//water shuriken
 const struct SpriteTemplate gWaterShurikenStarTemplate =
 {
     .tileTag = ANIM_TAG_YELLOW_STAR,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
 
 const struct SpriteTemplate gWaterShurikenRingTemplate =
@@ -1322,8 +1526,10 @@ const struct SpriteTemplate gWaterShurikenRingTemplate =
     .tileTag = ANIM_TAG_BLUE_RING_2,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjNormal_16x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gWaterPulseRingAffineAnimTable,
-    .callback = AnimWaterPulseRing,
+    .callback = AnimWaterPulseRing
 };
 
 const struct SpriteTemplate gWaterShurikenImpactTemplate =
@@ -1331,18 +1537,22 @@ const struct SpriteTemplate gWaterShurikenImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Eerie Impulse
+//eerie impulse
 const struct SpriteTemplate gEerieImpulseRingTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gHyperVoiceRingAffineAnimTable,
-    .callback = AnimHyperVoiceRing,
+    .callback = AnimHyperVoiceRing
 };
 
 const struct SpriteTemplate gEerieImpulseImpactTemplate =
@@ -1350,37 +1560,46 @@ const struct SpriteTemplate gEerieImpulseImpactTemplate =
     .tileTag = ANIM_TAG_GOLD_RING,
     .paletteTag = ANIM_TAG_SPARK_H,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
-    .callback = AnimGrantingStars,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimGrantingStars
 };
 
-// Venom Drench
+//venom drench
 const struct SpriteTemplate gVenomDrenchAcidTemplate =
 {
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
     .anims = gAnims_PoisonProjectile,
-    .callback = AnimFallingRock,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFallingRock
 };
 
-// Powder
+//powder
 const struct SpriteTemplate gPowderBlackSporeTemplate =
 {
     .tileTag = ANIM_TAG_SPORE,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gSporeParticleAnimTable,
-    .callback = AnimSporeParticle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSporeParticle
 };
 
-// Geomancy
+//geomancy
 const struct SpriteTemplate gGeomancyRingTemplate =
 {
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_GUARD_RING,
     .oam = &gOamData_AffineDouble_ObjBlend_64x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGuardRingAffineAnimTable,
-    .callback = SpriteCB_SurroundingRing,
+    .callback = SpriteCB_SurroundingRing
 };
 
 const struct SpriteTemplate gGeomancyYellowRageTemplate =
@@ -1389,7 +1608,9 @@ const struct SpriteTemplate gGeomancyYellowRageTemplate =
     .paletteTag = ANIM_TAG_PAW_PRINT,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_DragonRageFirePlume,
-    .callback = AnimDragonRageFirePlume,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDragonRageFirePlume
 };
 
 const struct SpriteTemplate gGeomancyRedCellVortexTemplate =
@@ -1398,7 +1619,9 @@ const struct SpriteTemplate gGeomancyRedCellVortexTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimParticleInVortex,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
 
 const struct SpriteTemplate gGeomancyGreenCellVortexTemplate =
@@ -1407,7 +1630,9 @@ const struct SpriteTemplate gGeomancyGreenCellVortexTemplate =
     .paletteTag = ANIM_TAG_WHIP_HIT,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimParticleInVortex,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
 
 const struct SpriteTemplate gGeomancyBlueCellVortexTemplate =
@@ -1416,7 +1641,9 @@ const struct SpriteTemplate gGeomancyBlueCellVortexTemplate =
     .paletteTag = ANIM_TAG_SWEAT_BEAD,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimParticleInVortex,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
 
 const struct SpriteTemplate gGeomancyRedCellRaiseTemplate =
@@ -1425,7 +1652,9 @@ const struct SpriteTemplate gGeomancyRedCellRaiseTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimRaiseSprite,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimRaiseSprite
 };
 
 const struct SpriteTemplate gGeomancyGreenCellRaiseTemplate =
@@ -1434,7 +1663,9 @@ const struct SpriteTemplate gGeomancyGreenCellRaiseTemplate =
     .paletteTag = ANIM_TAG_WHIP_HIT,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimRaiseSprite,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimRaiseSprite
 };
 
 const struct SpriteTemplate gGeomancyBlueCellRaiseTemplate =
@@ -1443,37 +1674,45 @@ const struct SpriteTemplate gGeomancyBlueCellRaiseTemplate =
     .paletteTag = ANIM_TAG_SWEAT_BEAD,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimRaiseSprite,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimRaiseSprite
 };
 
-// Magnetic Flux
+//magnetic flux
 const struct SpriteTemplate gMagneticFluxUproarTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
-// Happy Hour
+//happy hour
 const struct SpriteTemplate gHappyHourCoinShowerTemplate =
 {
     .tileTag = ANIM_TAG_COIN,
     .paletteTag = ANIM_TAG_COIN,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
     .anims = gCoinAnimTable,
-    .callback = AnimHappyHourCoinShower,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHappyHourCoinShower
 };
 
-// Electric Terrain
+//electric terrain
 const struct SpriteTemplate gElectricTerrainOrbsTemplate =
 {
     .tileTag = ANIM_TAG_ELECTRIC_ORBS,
     .paletteTag = ANIM_TAG_ELECTRIC_ORBS,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gAnims_ElectricChargingParticles,
-    .callback = AnimOrbitFast,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimOrbitFast
 };
 
 const struct SpriteTemplate gElectricTerrainFlyingBallTemplate =
@@ -1482,36 +1721,45 @@ const struct SpriteTemplate gElectricTerrainFlyingBallTemplate =
     .paletteTag = ANIM_TAG_ELECTRIC_ORBS,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gAnims_ElectricChargingParticles,
-    .callback = AnimOrbitScatter,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimOrbitScatter
 };
 
-// Celebrate
+//celebrate
 const struct SpriteTemplate gCelebrateBagTemplate =
 {
     .tileTag = ANIM_TAG_ITEM_BAG,
     .paletteTag = ANIM_TAG_ITEM_BAG,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gMetronomeFingerAffineAnimTable,
-    .callback = AnimFollowMeFinger,
+    .callback = AnimFollowMeFinger
 };
 
-// Hold Hands
+//hold hands
 const struct SpriteTemplate gHoldHandsHeartTemplate =
 {
     .tileTag = ANIM_TAG_MAGENTA_HEART,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimPetalDanceBigFlower,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimPetalDanceBigFlower
 };
 
-// Hold Back
+//hold back
 const struct SpriteTemplate gHoldBackSwipeTemplate =
 {
     .tileTag = ANIM_TAG_PURPLE_SWIPE,
     .paletteTag = ANIM_TAG_PAW_PRINT,
     .oam = &gOamData_AffineOff_ObjNormal_64x64,
     .anims = gAnims_RevengeBigScratch,
-    .callback = AnimRevengeScratch,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimRevengeScratch
 };
 
 const struct SpriteTemplate gHoldBackRingTemplate =
@@ -1519,8 +1767,10 @@ const struct SpriteTemplate gHoldBackRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_PAW_PRINT,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gHoldBackStarsTemplate =
@@ -1528,48 +1778,55 @@ const struct SpriteTemplate gHoldBackStarsTemplate =
     .tileTag = ANIM_TAG_PAIN_SPLIT,
     .paletteTag = ANIM_TAG_DUCK,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimDizzyPunchDuck,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDizzyPunchDuck
 };
 
-// Infestation
+//infestation
 const struct SpriteTemplate gInfestationBubbleTemplate =
 {
     .tileTag = ANIM_TAG_SMALL_BUBBLES,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gAnims_WaterPulseBubble,
-    .callback = AnimParticleInVortex,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
 
-// Oblivion Wing
+//oblivion wing
 static const union AffineAnimCmd sSpriteAffineAnim_GrowingRing[] =
 {
     AFFINEANIMCMD_FRAME(8, 8, 0, 16), //Double in size
     AFFINEANIMCMD_END,
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_GrowingRing[] =
 {
     sSpriteAffineAnim_GrowingRing,
 };
-
 const struct SpriteTemplate gOblivionWingBeamTemplate =
 {
     .tileTag = ANIM_TAG_HYDRO_PUMP,
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_GrowingRing,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
 
-// Thousand Arrows
+//thousand arrows
 const struct SpriteTemplate gThousandArrowsGreenChargeTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
 
 const struct SpriteTemplate gThousandArrowsGreenHexTemplate =
@@ -1578,7 +1835,9 @@ const struct SpriteTemplate gThousandArrowsGreenHexTemplate =
     .paletteTag = ANIM_TAG_ZYGARDE_HEXES,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = SpriteCB_Geyser,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Geyser
 };
 
 const struct SpriteTemplate gThousandArrowsGreenArrowTemplate =
@@ -1586,7 +1845,10 @@ const struct SpriteTemplate gThousandArrowsGreenArrowTemplate =
     .tileTag = ANIM_TAG_NEEDLE,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimMudSportDirt,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMudSportDirt
 };
 
 const struct SpriteTemplate gThousandArrowsGreenDischargeTemplate =
@@ -1595,16 +1857,21 @@ const struct SpriteTemplate gThousandArrowsGreenDischargeTemplate =
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_ElectricPuff,
-    .callback = AnimElectricPuff,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimElectricPuff
 };
 
-// Thousand Waves
+//thousand waves
 const struct SpriteTemplate gThousandWavesGreenWaveTemplate =
 {
     .tileTag = ANIM_TAG_FLYING_DIRT,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_32x16,
-    .callback = AnimFlyingSandCrescent,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFlyingSandCrescent
 };
 
 const struct SpriteTemplate gThousandWavesGreenRecoverTemplate =
@@ -1613,8 +1880,9 @@ const struct SpriteTemplate gThousandWavesGreenRecoverTemplate =
     .paletteTag = ANIM_TAG_ZYGARDE_HEXES,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
+    .images = NULL,
     .affineAnims = gPowerAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
 
 const struct SpriteTemplate gThousandWavesGreenWheelTemplate =
@@ -1623,7 +1891,9 @@ const struct SpriteTemplate gThousandWavesGreenWheelTemplate =
     .paletteTag = ANIM_TAG_ZYGARDE_HEXES,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimDragonDanceOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDragonDanceOrb
 };
 
 const struct SpriteTemplate gThousandWavesRotatingImpactTemplate =
@@ -1632,8 +1902,9 @@ const struct SpriteTemplate gThousandWavesRotatingImpactTemplate =
     .paletteTag = ANIM_TAG_ZYGARDE_HEXES,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_Whirlpool,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
 
 const struct SpriteTemplate gThousandWavesPoundImpactTemplate =
@@ -1641,38 +1912,44 @@ const struct SpriteTemplate gThousandWavesPoundImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatOnMonEdge,
+    .callback = AnimHitSplatOnMonEdge
 };
 
-// Land's Wrath
+//lands wrath
 const struct SpriteTemplate gLandsWrathVortexTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gAnims_WaterMudOrb,
+    .images = NULL,
     .affineAnims = gAffineAnims_Whirlpool,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
 
-// Light of Ruin
+//light of ruin
 const struct SpriteTemplate gLightOfRuinPinkOrbsTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
-
 const struct SpriteTemplate gLightOfRuinPinkDischargeTemplate =
 {
     .tileTag = ANIM_TAG_ELECTRICITY,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_ElectricPuff,
-    .callback = AnimElectricPuff,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimElectricPuff
 };
 
 const struct SpriteTemplate gLightOfRuinPinkExplosionTemplate =
@@ -1681,17 +1958,21 @@ const struct SpriteTemplate gLightOfRuinPinkExplosionTemplate =
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Origin Pulse
+//origin pulse
 const struct SpriteTemplate gOriginPulseRingTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
 const struct SpriteTemplate gOriginPulseOrbTemplate =
@@ -1700,7 +1981,9 @@ const struct SpriteTemplate gOriginPulseOrbTemplate =
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
-    .callback = AnimDragonDanceOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDragonDanceOrb
 };
 
 const struct SpriteTemplate gOriginPulseOrbInwardTemplate =
@@ -1709,7 +1992,9 @@ const struct SpriteTemplate gOriginPulseOrbInwardTemplate =
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
-    .callback = AnimNeedleArmSpike,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gOriginPulseBlueImpactTemplate =
@@ -1717,8 +2002,10 @@ const struct SpriteTemplate gOriginPulseBlueImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatRandom,
+    .callback = AnimHitSplatRandom
 };
 
 const struct SpriteTemplate gOriginPulseBasicSplatTemplate =
@@ -1726,11 +2013,13 @@ const struct SpriteTemplate gOriginPulseBasicSplatTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Precipice Blades
+//precipice blades
 static const union AnimCmd sAnimCmdLargeSpike[] =
 {
     ANIMCMD_FRAME(0, 3),
@@ -1739,19 +2028,19 @@ static const union AnimCmd sAnimCmdLargeSpike[] =
     ANIMCMD_FRAME(96, 3),
     ANIMCMD_END,
 };
-
 static const union AnimCmd *const sAnimCmdTable_LargeSpike[] =
 {
     sAnimCmdLargeSpike,
 };
-
 const struct SpriteTemplate gPrecipiceBladesSpikeTemplate =
 {
     .tileTag = ANIM_TAG_LARGE_SPIKE,
     .paletteTag = ANIM_TAG_LARGE_SPIKE,
     .oam = &gOamData_AffineOff_ObjNormal_32x64,
     .anims = sAnimCmdTable_LargeSpike,
-    .callback = SpriteCB_SpriteOnMonForDuration,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_SpriteOnMonForDuration
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_LargeHailRock[] =
@@ -1759,20 +2048,19 @@ static const union AffineAnimCmd sSpriteAffineAnim_LargeHailRock[] =
     AFFINEANIMCMD_FRAME(256, 256, 0, 1), //Double sprite size
     AFFINEANIMCMD_END,
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_LargeHailRock[] =
 {
     sSpriteAffineAnim_LargeHailRock,
 };
-
 const struct SpriteTemplate gPrecipiceBladesLargeSpikeTemplate =
 {
     .tileTag = ANIM_TAG_LARGE_SPIKE,
     .paletteTag = ANIM_TAG_LARGE_SPIKE,
     .oam = &gOamData_AffineDouble_ObjNormal_32x64,
     .anims = sAnimCmdTable_LargeSpike,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_LargeHailRock,
-    .callback = SpriteCB_SpriteOnMonForDuration,
+    .callback = SpriteCB_SpriteOnMonForDuration
 };
 
 const struct SpriteTemplate gPrecipiceBladesPlumeTemplate =
@@ -1781,29 +2069,31 @@ const struct SpriteTemplate gPrecipiceBladesPlumeTemplate =
     .paletteTag = ANIM_TAG_FIRE_PLUME,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_DragonRageFirePlume,
-    .callback = SpriteCB_AnimSpriteOnSelectedMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_AnimSpriteOnSelectedMonPos
 };
 
-// Dragon Ascent
+//dragon ascent
 static const union AffineAnimCmd sAffineAnimCmd_Drake[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 0, 1), //drake faces up
     AFFINEANIMCMD_END,
 };
-
 static const union AffineAnimCmd* const sAffineAnimCmdTable_DrakeFaceNorth[] =
 {
     sAffineAnimCmd_Drake,
     sAffineAnimCmd_Drake,
 };
-
 const struct SpriteTemplate gDragonAscentFlyUpTemplate =
 {
     .tileTag = ANIM_TAG_DRAGON_ASCENT,
     .paletteTag = ANIM_TAG_DRAGON_ASCENT,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sAffineAnimCmdTable_DrakeFaceNorth,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
 
 const struct SpriteTemplate gDragonAscentDrakeTemplate =
@@ -1811,18 +2101,22 @@ const struct SpriteTemplate gDragonAscentDrakeTemplate =
     .tileTag = ANIM_TAG_DRAGON_ASCENT,
     .paletteTag = ANIM_TAG_DRAGON_ASCENT,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sAffineAnimCmdTable_DrakeStriking,
-    .callback = AnimFlyBallAttack,
+    .callback = AnimFlyBallAttack
 };
 
-// Hyperspace Fury
+//hyperspace fury
 const struct SpriteTemplate gHyperspaceFuryRingTemplate =
 {
     .tileTag = ANIM_TAG_HOOPA_RING,
     .paletteTag = ANIM_TAG_HOOPA_RING,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimFireSpiralOutward,
+    .callback = AnimFireSpiralOutward
 };
 
 const struct SpriteTemplate gHyperspaceFuryHandTemplate =
@@ -1830,7 +2124,10 @@ const struct SpriteTemplate gHyperspaceFuryHandTemplate =
     .tileTag = ANIM_TAG_HOOPA_HAND,
     .paletteTag = ANIM_TAG_HOOPA_HAND,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gHyperspaceFuryImpactTemplate =
@@ -1838,59 +2135,71 @@ const struct SpriteTemplate gHyperspaceFuryImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatRandom,
+    .callback = AnimHitSplatRandom
 };
 
 // GEN 7
-// First Impression
+//first impression
 const struct SpriteTemplate gFirstImpressionPoundTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Baneful Bunker
+//baneful bunker
 const struct SpriteTemplate gBanefulBunkerPoisonBubbleTemplate =
 {
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
     .anims = gAnims_PoisonProjectile,
-    .callback = AnimSmallBubblePair,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSmallBubblePair
 };
 
-// Spirit Shackle
+//spirit shackle
 const struct SpriteTemplate gSpiritShackleArrowTemplate =
 {
     .tileTag = ANIM_TAG_SPIRIT_ARROW,
     .paletteTag = ANIM_TAG_SPIRIT_ARROW,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimTranslateStinger,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimTranslateStinger
 };
 
-// Darkest Lariat
+//darkest lariat
 const struct SpriteTemplate gDarkestLariatImpactTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Sparklig Aria
+//sparklig aria
 const struct SpriteTemplate gSparklingAriaBlueChargeTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjBlend_16x16,
     .anims = gAnims_WaterMudOrb,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
 
 const struct SpriteTemplate gSparklingAriaRainTemplate =
@@ -1899,7 +2208,9 @@ const struct SpriteTemplate gSparklingAriaRainTemplate =
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineOff_ObjBlend_16x16,
     .anims = gAnims_WaterBubbleProjectile,
-    .callback = AnimMudSportDirt,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMudSportDirt
 };
 
 const struct SpriteTemplate gSparklingAriaBubbleRainTemplate =
@@ -1908,7 +2219,9 @@ const struct SpriteTemplate gSparklingAriaBubbleRainTemplate =
     .paletteTag = ANIM_TAG_BUBBLE,
     .oam = &gOamData_AffineOff_ObjBlend_16x16,
     .anims = gAnims_WaterBubbleProjectile,
-    .callback = AnimMudSportDirt,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMudSportDirt
 };
 
 const struct SpriteTemplate gSparklingAriaBubblesTemplate =
@@ -1917,17 +2230,21 @@ const struct SpriteTemplate gSparklingAriaBubblesTemplate =
     .paletteTag = ANIM_TAG_BUBBLE,
     .oam = &gOamData_AffineOff_ObjBlend_16x16,
     .anims = gAnims_WaterBubbleProjectile,
-    .callback = AnimSmallBubblePair,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSmallBubblePair
 };
 
-// Ice Hammer
+//ice hammer
 const struct SpriteTemplate gIceHammerPunchStompTemplate =
 {
     .tileTag = ANIM_TAG_HORSESHOE_SIDE_FIST,
     .paletteTag = ANIM_TAG_HORSESHOE_SIDE_FIST,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
-    .callback = AnimStompFoot,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimStompFoot
 };
 
 const struct SpriteTemplate gIceHammerSmokesTemplate =
@@ -1935,17 +2252,22 @@ const struct SpriteTemplate gIceHammerSmokesTemplate =
     .tileTag = ANIM_TAG_BLACK_SMOKE,
     .paletteTag = ANIM_TAG_ECLIPSING_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_32x16,
-    .callback = AnimBlackSmoke,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBlackSmoke
 };
 
-// Floral Healing
+//floral healing
 const struct SpriteTemplate gFloralHealingFlowerTemplate =
 {
     .tileTag = ANIM_TAG_FLOWER,
     .paletteTag = ANIM_TAG_FLOWER,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gPetalDanceBigFlowerAnimTable,
-    .callback = AnimSporeParticle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSporeParticle
 };
 
 const struct SpriteTemplate gFloralHealingOrbsTemplate =
@@ -1954,8 +2276,9 @@ const struct SpriteTemplate gFloralHealingOrbsTemplate =
     .paletteTag = ANIM_TAG_ORBS,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_Whirlpool,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
 
 const struct SpriteTemplate gFloralHealingLeavesTemplate =
@@ -1964,8 +2287,9 @@ const struct SpriteTemplate gFloralHealingLeavesTemplate =
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_Whirlpool,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
 
 const struct SpriteTemplate gFloralHealingWindLeavesTemplate =
@@ -1974,28 +2298,33 @@ const struct SpriteTemplate gFloralHealingWindLeavesTemplate =
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimSweetScentPetal,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSweetScentPetal
 };
 
-// High Horsepower
+//high horsepower
 const struct SpriteTemplate gHighHorsepowerHorseshoeTemplate =
 {
     .tileTag = ANIM_TAG_HORSESHOE_SIDE_FIST,
     .paletteTag = ANIM_TAG_HORSESHOE_SIDE_FIST,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
+    .images = NULL,
     .affineAnims = gAffineAnims_MegaPunchKick,
-    .callback = AnimSpinningKickOrPunch,
+    .callback = AnimSpinningKickOrPunch
 };
 
-// Strength Sap
+//strength sap
 const struct SpriteTemplate gStrengthSapRedSmokeTemplate =
 {
     .tileTag = ANIM_TAG_GRAY_SMOKE,
     .paletteTag = ANIM_TAG_RED_HEART,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gOctazookaAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gStrengthSapRedInwardTemplate =
@@ -2003,7 +2332,10 @@ const struct SpriteTemplate gStrengthSapRedInwardTemplate =
     .tileTag = ANIM_TAG_TEAL_ALERT,
     .paletteTag = ANIM_TAG_RED_HEART,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .callback = AnimTealAlert,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimTealAlert
 };
 
 const struct SpriteTemplate gStrengthSapAbsorbTemplate =
@@ -2012,76 +2344,93 @@ const struct SpriteTemplate gStrengthSapAbsorbTemplate =
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
+    .images = NULL,
     .affineAnims = gAbsorptionOrbAffineAnimTable,
-    .callback = AnimAbsorptionOrb,
+    .callback = AnimAbsorptionOrb
 };
 
-// Solar Blade
+//solar blade
 const struct SpriteTemplate gSolarBladeImpactTemplate =
 {
     .tileTag = ANIM_TAG_CLAW_SLASH,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_ClawSlash,
-    .callback = AnimClawSlash,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimClawSlash
 };
 
-// Leafage
+//leafage
 const struct SpriteTemplate gLeafageImpactTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Toxic Thread
+//toxic thread
 const struct SpriteTemplate gToxicThreadString =
 {
     .tileTag = ANIM_TAG_STRING,
     .paletteTag = ANIM_TAG_STRING,
     .oam = &gOamData_AffineOff_ObjNormal_64x32,
-    .callback = SpriteCB_ToxicThreadWrap,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_ToxicThreadWrap
 };
 
-// Laser Focus
+//laser focus
 const struct SpriteTemplate gLaserFocusRedEyesTemplate =
 {
     .tileTag = ANIM_TAG_OPENING_EYE,
     .paletteTag = ANIM_TAG_EYE_SPARKLE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gOpeningEyeAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Gear Up
+//gear up
 const struct SpriteTemplate gGearUpGearsTemplate =
 {
     .tileTag = ANIM_TAG_GEAR,
     .paletteTag = ANIM_TAG_GEAR,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimPetalDanceBigFlower,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimPetalDanceBigFlower
 };
 
-// Throat Chop
+//throat chop
 const struct SpriteTemplate gThroatChopRedImpactTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Pollen Puff
+//pollen puff
 const struct SpriteTemplate gPollenPuffPinkStarTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_2,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gGrantingStarsAnimTable,
-    .callback = AnimSmallBubblePair,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSmallBubblePair
 };
 
 const struct SpriteTemplate gPollenPuffPinkSparkleTemplate =
@@ -2090,8 +2439,9 @@ const struct SpriteTemplate gPollenPuffPinkSparkleTemplate =
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gGrantingStarsAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimZapCannonSpark,
+    .callback = AnimZapCannonSpark
 };
 
 const struct SpriteTemplate gPollenPuffYellowSparkleTemplate =
@@ -2100,8 +2450,9 @@ const struct SpriteTemplate gPollenPuffYellowSparkleTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gGrantingStarsAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimZapCannonSpark,
+    .callback = AnimZapCannonSpark
 };
 
 const struct SpriteTemplate gPollenPuffSporeTemplate =
@@ -2110,7 +2461,9 @@ const struct SpriteTemplate gPollenPuffSporeTemplate =
     .paletteTag = ANIM_TAG_SPORE,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gSporeParticleAnimTable,
-    .callback = AnimThrowProjectile,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimThrowProjectile
 };
 
 const struct SpriteTemplate gPollenPuffImpactTemplates =
@@ -2119,7 +2472,9 @@ const struct SpriteTemplate gPollenPuffImpactTemplates =
     .paletteTag = ANIM_TAG_FLAT_ROCK,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
-    .callback = AnimNeedleArmSpike,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gPollenPuffHealTemplate =
@@ -2128,16 +2483,21 @@ const struct SpriteTemplate gPollenPuffHealTemplate =
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gHealingBlueStarAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Anchor Shot
+//anchor shot
 const struct SpriteTemplate gAnchorShotAnchorTemplate =
 {
     .tileTag = ANIM_TAG_ANCHOR,
     .paletteTag = ANIM_TAG_CHAIN_LINK,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .callback = AnimBlockX,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBlockX
 };
 
 const struct SpriteTemplate gAnchorShotAngledAnchorTemplate =
@@ -2145,19 +2505,22 @@ const struct SpriteTemplate gAnchorShotAngledAnchorTemplate =
     .tileTag = ANIM_TAG_ANCHOR,
     .paletteTag = ANIM_TAG_CHAIN_LINK,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
 
-// Psychic Terrain
+//psychic terrain
 const struct SpriteTemplate gPsychicTerrainOrbsTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
+    .images = NULL,
     .affineAnims = gPowerAbsorptionOrbAffineAnimTable,
-    .callback = AnimOrbitFast,
+    .callback = AnimOrbitFast
 };
 
 const struct SpriteTemplate gPsychicTerrainStarTemplate =
@@ -2166,17 +2529,21 @@ const struct SpriteTemplate gPsychicTerrainStarTemplate =
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gMoonlightSparkleAnimTable,
-    .callback = AnimOrbitScatter,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimOrbitScatter
 };
 
-// Lunge
+//lunge
 const struct SpriteTemplate gLungeGreenChargeTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_PsychoBoostOrb,
-    .callback = AnimPsychoBoost,
+    .callback = AnimPsychoBoost
 };
 
 const struct SpriteTemplate gLungeGreenBubbleTemplate =
@@ -2184,7 +2551,10 @@ const struct SpriteTemplate gLungeGreenBubbleTemplate =
     .tileTag = ANIM_TAG_SMALL_BUBBLES,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimThrowProjectile,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimThrowProjectile
 };
 
 const struct SpriteTemplate gLungeGreenImpactTemplate =
@@ -2192,18 +2562,22 @@ const struct SpriteTemplate gLungeGreenImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Power Trip
+//power trip
 const struct SpriteTemplate gPowerTripFocusEnergyTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
 
 const struct SpriteTemplate gPowerTripImpactTemplate =
@@ -2211,27 +2585,34 @@ const struct SpriteTemplate gPowerTripImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_PURPLE_FLAME,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Burn Up
+//burn up
 const struct SpriteTemplate gBurnUpRedYawnTemplate =
 {
     .tileTag = ANIM_TAG_PINK_CLOUD,
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimThrowMistBall,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimThrowMistBall
 };
 
-// Speed Swap
+//speed swap
 const struct SpriteTemplate gSpeedSwapRingTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gSpeedSwapCircleTemplate =
@@ -2240,8 +2621,9 @@ const struct SpriteTemplate gSpeedSwapCircleTemplate =
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
+    .images = NULL,
     .affineAnims = gMimicOrbAffineAnimTable,
-    .callback = AnimMimicOrb,
+    .callback = AnimMimicOrb
 };
 
 const struct SpriteTemplate gSpeedSwapOrbMissileTemplate =
@@ -2250,8 +2632,9 @@ const struct SpriteTemplate gSpeedSwapOrbMissileTemplate =
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
+    .images = NULL,
     .affineAnims = gMimicOrbAffineAnimTable,
-    .callback = AnimMissileArc,
+    .callback = AnimMissileArc
 };
 
 const struct SpriteTemplate gSpeedSwapOrbTemplate =
@@ -2260,16 +2643,21 @@ const struct SpriteTemplate gSpeedSwapOrbTemplate =
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineOff_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
-    .callback = AnimNeedleArmSpike,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
-// Smart Strike
+//smart strike
 const struct SpriteTemplate gSmartStrikeGemTemplate =
 {
     .tileTag = ANIM_TAG_POWER_GEM,
     .paletteTag = ANIM_TAG_POWER_GEM,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gSmartStrikeImpactTemplate =
@@ -2277,17 +2665,22 @@ const struct SpriteTemplate gSmartStrikeImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_FLASH_CANNON_BALL,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Purify
+//purify
 const struct SpriteTemplate gPurifyWhiteBallTemplate =
 {
     .tileTag = ANIM_TAG_FLASH_CANNON_BALL,
     .paletteTag = ANIM_TAG_FLASH_CANNON_BALL,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimMissileArc,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMissileArc
 };
 
 const struct SpriteTemplate gPurifySmokeTemplate =
@@ -2295,17 +2688,22 @@ const struct SpriteTemplate gPurifySmokeTemplate =
     .tileTag = ANIM_TAG_BLACK_SMOKE,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineOff_ObjNormal_32x16,
-    .callback = AnimBlackSmoke,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBlackSmoke
 };
 
-// Revelation Dance
+//revelation dance
 const struct SpriteTemplate gRevelationDanceYellowOrbsTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_ORBS,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
-    .callback = AnimPetalDanceBigFlower,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimPetalDanceBigFlower
 };
 
 const struct SpriteTemplate gRevelationDanceYellowFlowerTemplate =
@@ -2314,7 +2712,9 @@ const struct SpriteTemplate gRevelationDanceYellowFlowerTemplate =
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gPetalDanceSmallFlowerAnimTable,
-    .callback = AnimPetalDanceSmallFlower,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimPetalDanceSmallFlower
 };
 
 const struct SpriteTemplate gRevelationDanceYellowAirWaveTemplate =
@@ -2322,7 +2722,10 @@ const struct SpriteTemplate gRevelationDanceYellowAirWaveTemplate =
     .tileTag = ANIM_TAG_AIR_WAVE,
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineDouble_ObjBlend_32x16,
-    .callback = AnimSonicBoomProjectile,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSonicBoomProjectile
 };
 
 const struct SpriteTemplate gRevelationDanceYellowImpactTemplate =
@@ -2330,8 +2733,10 @@ const struct SpriteTemplate gRevelationDanceYellowImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
 const struct SpriteTemplate gRevelationDanceYellowRingTemplate =
@@ -2339,8 +2744,10 @@ const struct SpriteTemplate gRevelationDanceYellowRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
 const struct SpriteTemplate gRevelationDanceYellowDispersalTemplate =
@@ -2349,17 +2756,21 @@ const struct SpriteTemplate gRevelationDanceYellowDispersalTemplate =
     .paletteTag = ANIM_TAG_ORBS,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
-    .callback = AnimFireSpread,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireSpread
 };
 
-// Core Enforcer
+//core enforcer
 const struct SpriteTemplate gCoreEnforcerBlueRingTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gCoreEnforcerYellowRingTemplate =
@@ -2367,8 +2778,10 @@ const struct SpriteTemplate gCoreEnforcerYellowRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gCoreEnforcerGreenRingTemplate =
@@ -2376,8 +2789,10 @@ const struct SpriteTemplate gCoreEnforcerGreenRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gCoreEnforcerCircleChargeTemplate =
@@ -2386,8 +2801,9 @@ const struct SpriteTemplate gCoreEnforcerCircleChargeTemplate =
     .paletteTag = ANIM_TAG_SHOCK_3,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = gAnims_ThunderboltOrb,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimFlashingHitSplat,
+    .callback = AnimFlashingHitSplat
 };
 
 const struct SpriteTemplate gCoreEnforcerBlueSparkTemplate =
@@ -2395,7 +2811,10 @@ const struct SpriteTemplate gCoreEnforcerBlueSparkTemplate =
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimSparkElectricity,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSparkElectricity
 };
 
 const struct SpriteTemplate gCoreEnforcerGreenChargeTemplate =
@@ -2403,7 +2822,10 @@ const struct SpriteTemplate gCoreEnforcerGreenChargeTemplate =
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimSparkElectricity,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSparkElectricity
 };
 
 const struct SpriteTemplate gCoreEnforcerSnoreTemplate =
@@ -2411,7 +2833,10 @@ const struct SpriteTemplate gCoreEnforcerSnoreTemplate =
     .tileTag = ANIM_TAG_SNORE_Z,
     .paletteTag = ANIM_TAG_SNORE_Z,
     .oam = &gOamData_AffineOff_ObjBlend_32x32,
-    .callback = SpriteCB_CentredSpiderWeb,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_CentredSpiderWeb
 };
 
 const struct SpriteTemplate gCoreEnforcerImpactTemplate =
@@ -2419,8 +2844,10 @@ const struct SpriteTemplate gCoreEnforcerImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_IMPACT,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = SpriteCB_CoreEnforcerHits,
+    .callback = SpriteCB_CoreEnforcerHits
 };
 
 const struct SpriteTemplate gCoreEnforcerBeamTemplate =
@@ -2429,7 +2856,9 @@ const struct SpriteTemplate gCoreEnforcerBeamTemplate =
     .paletteTag = ANIM_TAG_ORBS,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = SpriteCB_CoreEnforcerBeam,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_CoreEnforcerBeam
 };
 
 const struct SpriteTemplate gCoreEnforcerExplosionTemplate =
@@ -2438,17 +2867,21 @@ const struct SpriteTemplate gCoreEnforcerExplosionTemplate =
     .paletteTag = ANIM_TAG_EXPLOSION,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = SpriteCB_SpriteToCentreOfSide,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_SpriteToCentreOfSide
 };
 
-// Trop Kick
+//trop kick
 const struct SpriteTemplate gTropKickGreenFootTemplate =
 {
     .tileTag = ANIM_TAG_HANDS_AND_FEET,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
-    .callback = AnimJumpKick,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimJumpKick
 };
 
 const struct SpriteTemplate gTropKickFlowerTemplate =
@@ -2457,7 +2890,9 @@ const struct SpriteTemplate gTropKickFlowerTemplate =
     .paletteTag = ANIM_TAG_FLOWER,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gPetalDanceBigFlowerAnimTable,
-    .callback = AnimFireSpread,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireSpread
 };
 
 const struct SpriteTemplate gTropKickLeavesTemplate =
@@ -2466,27 +2901,33 @@ const struct SpriteTemplate gTropKickLeavesTemplate =
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = AnimFireSpread,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireSpread
 };
 
-// Clanging Scales
+//clanging scales
 const struct SpriteTemplate gClangingScalesPurpleMetalSoundTemplate =
 {
     .tileTag = ANIM_TAG_METAL_SOUND_WAVES,
     .paletteTag = ANIM_TAG_METAL_SOUND_WAVES,
     .oam = &gOamData_AffineDouble_ObjNormal_32x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGrowingRingAffineAnimTable,
-    .callback = SpriteCB_TranslateAnimSpriteToTargetMonLocationDoubles,
+    .callback = SpriteCB_TranslateAnimSpriteToTargetMonLocationDoubles
 };
 
-// Brutal Swing
+//brutal swing
 const struct SpriteTemplate gBrutalSwingRandomImpactTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatRandom,
+    .callback = AnimHitSplatRandom
 };
 
 const struct SpriteTemplate gBrutalSwingBasicImpactTemplate =
@@ -2494,28 +2935,34 @@ const struct SpriteTemplate gBrutalSwingBasicImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Aurora Veil
+//aurora veil
 const struct SpriteTemplate gAuroraVeilRingTemplate =
 {
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_GUARD_RING,
     .oam = &gOamData_AffineDouble_ObjBlend_64x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGuardRingAffineAnimTable,
-    .callback = SpriteCB_SurroundingRing,
+    .callback = SpriteCB_SurroundingRing
 };
 
-// Shell Trap
+//shell trap
 const struct SpriteTemplate gShellTrapYellowImpactTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
 const struct SpriteTemplate gShellTrapRedImpactTemplate =
@@ -2523,8 +2970,10 @@ const struct SpriteTemplate gShellTrapRedImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
 const struct SpriteTemplate gShellTrapFireHitsTemplate =
@@ -2533,17 +2982,21 @@ const struct SpriteTemplate gShellTrapFireHitsTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gAnims_Snowball,
-    .callback = AnimMoveParticleBeyondTarget,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMoveParticleBeyondTarget
 };
 
-// Fleur Cannon
+//fleur cannon
 const struct SpriteTemplate gFleurCannonOrbTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
 
 const struct SpriteTemplate gFleurCannonDischargeTemplate =
@@ -2552,27 +3005,33 @@ const struct SpriteTemplate gFleurCannonDischargeTemplate =
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_ElectricPuff,
-    .callback = AnimElectricPuff,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimElectricPuff
 };
 
-// Stomping Tantrum
+//stomping tantrum
 const struct SpriteTemplate gStompingTantrumRockTemplate =
 {
     .tileTag = ANIM_TAG_SMALL_ROCK,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_TearDrop,
-    .callback = AnimTearDrop,
+    .callback = AnimTearDrop
 };
 
-// Prismatic Laser
+//prismatic laser
 const struct SpriteTemplate gPrismaticLaserChargeTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
 
 const struct SpriteTemplate gPrismaticLaserYellowOutwardTemplate =
@@ -2580,7 +3039,10 @@ const struct SpriteTemplate gPrismaticLaserYellowOutwardTemplate =
     .tileTag = ANIM_TAG_GREEN_SPIKE,
     .paletteTag = ANIM_TAG_SPARK_H,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gPrismaticLaserGreenOutwardTemplate =
@@ -2588,7 +3050,10 @@ const struct SpriteTemplate gPrismaticLaserGreenOutwardTemplate =
     .tileTag = ANIM_TAG_GREEN_SPIKE,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gPrismaticLaserRedOutwardTemplate =
@@ -2596,7 +3061,10 @@ const struct SpriteTemplate gPrismaticLaserRedOutwardTemplate =
     .tileTag = ANIM_TAG_GREEN_SPIKE,
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gPrismaticLaserVioletOutwardTemplate =
@@ -2604,7 +3072,10 @@ const struct SpriteTemplate gPrismaticLaserVioletOutwardTemplate =
     .tileTag = ANIM_TAG_GREEN_SPIKE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gPrismaticLaserYellowInwardTemplate =
@@ -2612,7 +3083,10 @@ const struct SpriteTemplate gPrismaticLaserYellowInwardTemplate =
     .tileTag = ANIM_TAG_TEAL_ALERT,
     .paletteTag = ANIM_TAG_SPARK_H,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gPrismaticLaserGreenInwardTemplate =
@@ -2620,7 +3094,10 @@ const struct SpriteTemplate gPrismaticLaserGreenInwardTemplate =
     .tileTag = ANIM_TAG_TEAL_ALERT,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gPrismaticLaserRedInwardTemplate =
@@ -2628,7 +3105,10 @@ const struct SpriteTemplate gPrismaticLaserRedInwardTemplate =
     .tileTag = ANIM_TAG_TEAL_ALERT,
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gPrismaticLaserVioletInwardTemplate =
@@ -2636,7 +3116,10 @@ const struct SpriteTemplate gPrismaticLaserVioletInwardTemplate =
     .tileTag = ANIM_TAG_TEAL_ALERT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
 
 const struct SpriteTemplate gPrismaticLaserYellowRainTemplate =
@@ -2644,7 +3127,10 @@ const struct SpriteTemplate gPrismaticLaserYellowRainTemplate =
     .tileTag = ANIM_TAG_NEEDLE,
     .paletteTag = ANIM_TAG_SPARK_H,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = SpriteCB_FallingObject,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FallingObject
 };
 
 const struct SpriteTemplate gPrismaticLaserGreenRainTemplate =
@@ -2652,7 +3138,10 @@ const struct SpriteTemplate gPrismaticLaserGreenRainTemplate =
     .tileTag = ANIM_TAG_NEEDLE,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = SpriteCB_FallingObject,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FallingObject
 };
 
 const struct SpriteTemplate gPrismaticLaserRedRainTemplate =
@@ -2660,7 +3149,10 @@ const struct SpriteTemplate gPrismaticLaserRedRainTemplate =
     .tileTag = ANIM_TAG_NEEDLE,
     .paletteTag = ANIM_TAG_JAGGED_MUSIC_NOTE,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = SpriteCB_FallingObject,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FallingObject
 };
 
 const struct SpriteTemplate gPrismaticLaserVioletRainTemplate =
@@ -2668,17 +3160,22 @@ const struct SpriteTemplate gPrismaticLaserVioletRainTemplate =
     .tileTag = ANIM_TAG_NEEDLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = SpriteCB_FallingObject,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FallingObject
 };
 
-// Spectral Thief
+//spectral thief
 const struct SpriteTemplate gSpectralThiefBlackSmokeTemplate =
 {
     .tileTag = ANIM_TAG_GRAY_SMOKE,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gOctazookaAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gSpectralThiefThiefImpactTemplate =
@@ -2686,8 +3183,10 @@ const struct SpriteTemplate gSpectralThiefThiefImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_IceCrystalHit,
-    .callback = AnimIceEffectParticle,
+    .callback = AnimIceEffectParticle
 };
 
 const struct SpriteTemplate gSpectralThiefBlackOrbsTemplate =
@@ -2696,8 +3195,9 @@ const struct SpriteTemplate gSpectralThiefBlackOrbsTemplate =
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
+    .images = NULL,
     .affineAnims = gMimicOrbAffineAnimTable,
-    .callback = AnimMimicOrb,
+    .callback = AnimMimicOrb
 };
 
 const struct SpriteTemplate gSpectralThiefBlackBuffTemplate =
@@ -2706,26 +3206,21 @@ const struct SpriteTemplate gSpectralThiefBlackBuffTemplate =
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
 
-// Sunsteeel Strike
+//sunsteeel strike
 const struct SpriteTemplate gSunsteelStrikeBlackFlyBallTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
-};
-
-// Protect
-const struct SpriteTemplate gProtectTemplate =
-{
-    .tileTag = ANIM_TAG_PROTECT,
-    .paletteTag = ANIM_TAG_PROTECT,
-    .oam = &gOamData_AffineOff_ObjBlend_64x64,
-    .callback = SpriteCB_Protect
+    .callback = AnimFlyBallUp
 };
 
 static const struct OamData sSunsteelStrikeBlastOAM =
@@ -2736,7 +3231,6 @@ static const struct OamData sSunsteelStrikeBlastOAM =
     .size = SPRITE_SIZE(64x64),
     .priority = 1, //Above sprites
 };
-
 static const union AffineAnimCmd sSpriteAffineAnim_SunsteelStrikeBlastEnemySide[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, -64, 1), //90 degree turn
@@ -2744,7 +3238,6 @@ static const union AffineAnimCmd sSpriteAffineAnim_SunsteelStrikeBlastEnemySide[
     AFFINEANIMCMD_FRAME(16, 16, 0, 15), //Double in size
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd sSpriteAffineAnim_SunsteelStrikeBlastPlayerSide[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 128, 1), //180 degree turn
@@ -2752,20 +3245,20 @@ static const union AffineAnimCmd sSpriteAffineAnim_SunsteelStrikeBlastPlayerSide
     AFFINEANIMCMD_FRAME(16, 16, 0, 15), //Double in size
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_SunsteelStrikeBlast[] =
 {
     sSpriteAffineAnim_SunsteelStrikeBlastEnemySide,
     sSpriteAffineAnim_SunsteelStrikeBlastPlayerSide,
 };
-
 const struct SpriteTemplate gSunsteelStrikeSuperpowerTemplate =
 {
     .tileTag = ANIM_TAG_METEOR,
     .paletteTag = ANIM_TAG_METEOR,
     .oam = &sSunsteelStrikeBlastOAM,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_SunsteelStrikeBlast,
-    .callback = AnimFlyBallAttack,
+    .callback = AnimFlyBallAttack
 };
 
 const struct SpriteTemplate gSunsteelStrikeRedBeamTemplate =
@@ -2773,8 +3266,10 @@ const struct SpriteTemplate gSunsteelStrikeRedBeamTemplate =
     .tileTag = ANIM_TAG_GOLD_RING,
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallAttack,
-    .callback = SpriteCB_SunsteelStrikeRings,
+    .callback = SpriteCB_SunsteelStrikeRings
 };
 
 const struct SpriteTemplate gSunsteelStrikeYellowBeamTemplate =
@@ -2782,8 +3277,10 @@ const struct SpriteTemplate gSunsteelStrikeYellowBeamTemplate =
     .tileTag = ANIM_TAG_GOLD_RING,
     .paletteTag = ANIM_TAG_GOLD_RING,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallAttack,
-    .callback = SpriteCB_SunsteelStrikeRings,
+    .callback = SpriteCB_SunsteelStrikeRings
 };
 
 const struct SpriteTemplate gSunsteelStrikeRedImpactTemplate =
@@ -2791,8 +3288,10 @@ const struct SpriteTemplate gSunsteelStrikeRedImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
 const struct SpriteTemplate gSunsteelStrikeRocksTemplate =
@@ -2800,18 +3299,22 @@ const struct SpriteTemplate gSunsteelStrikeRocksTemplate =
     .tileTag = ANIM_TAG_SMALL_ROCK,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_TearDrop,
-    .callback = AnimTearDrop,
+    .callback = AnimTearDrop
 };
 
-// Moongeist Beam
+//moongeist beam
 const struct SpriteTemplate gMoongeistBeamBlueOrbsTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_WATER_GUN,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
 
 const struct SpriteTemplate gMoongeistBeamPurpleOrbsTemplate =
@@ -2820,7 +3323,9 @@ const struct SpriteTemplate gMoongeistBeamPurpleOrbsTemplate =
     .paletteTag = ANIM_TAG_ASSURANCE_HAND,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
 
 const struct SpriteTemplate gMoongeistBeamChargeTemplate =
@@ -2829,17 +3334,21 @@ const struct SpriteTemplate gMoongeistBeamChargeTemplate =
     .paletteTag = ANIM_TAG_ELECTRIC_ORBS,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gAnims_ElectricChargingParticles,
-    .callback = SpriteCB_MoongeistCharge,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_MoongeistCharge
 };
 
-// Zing Zap
+//zing zap
 const struct SpriteTemplate gZingZapYellowBallTemplate =
 {
     .tileTag = ANIM_TAG_YELLOW_BALL,
     .paletteTag = ANIM_TAG_SPARK_H,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
 
 const struct SpriteTemplate gZingZapRingTemplate =
@@ -2847,18 +3356,22 @@ const struct SpriteTemplate gZingZapRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
-// Nature's Madness
+//nature's madness
 const struct SpriteTemplate gNaturesMadnessPinkStarsTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_2,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gGrantingStarsAnimTable,
-    .callback = AnimSmallBubblePair,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSmallBubblePair
 };
 
 const struct SpriteTemplate gNaturesMadnessCrystalsTemplate =
@@ -2867,7 +3380,9 @@ const struct SpriteTemplate gNaturesMadnessCrystalsTemplate =
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gAnims_SmallBubblePair,
-    .callback = AnimSmallBubblePair,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSmallBubblePair
 };
 
 const struct SpriteTemplate gNaturesMadnessPinkRingTemplate =
@@ -2875,8 +3390,10 @@ const struct SpriteTemplate gNaturesMadnessPinkRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
 const struct SpriteTemplate gNaturesMadnessGrayRingTemplate =
@@ -2884,18 +3401,22 @@ const struct SpriteTemplate gNaturesMadnessGrayRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_ECLIPSING_ORB,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Mind Blown
+//mind blown
 const struct SpriteTemplate gMindBlownHeadTemplate =
 {
     .tileTag = ANIM_TAG_BLACEPHALON_HEAD,
     .paletteTag = ANIM_TAG_BLACEPHALON_HEAD,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = SpriteCB_MindBlownBall,
+    .callback = SpriteCB_MindBlownBall
 };
 
 const struct SpriteTemplate gMindBlownBlueOrbsTemplate =
@@ -2904,7 +3425,9 @@ const struct SpriteTemplate gMindBlownBlueOrbsTemplate =
     .paletteTag = ANIM_TAG_SMALL_BUBBLES,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
-    .callback = SpriteCB_MindBlownExplosion,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_MindBlownExplosion
 };
 
 const struct SpriteTemplate gMindBlownPinkOrbsTemplate =
@@ -2913,7 +3436,9 @@ const struct SpriteTemplate gMindBlownPinkOrbsTemplate =
     .paletteTag = ANIM_TAG_PINK_HEART,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gPowerAbsorptionOrbAnimTable,
-    .callback = SpriteCB_MindBlownExplosion,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_MindBlownExplosion
 };
 
 const struct SpriteTemplate gMindBlownBlueImpactTemplate =
@@ -2921,8 +3446,10 @@ const struct SpriteTemplate gMindBlownBlueImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_SMALL_BUBBLES,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = SpriteCB_RandomCentredHits,
+    .callback = SpriteCB_RandomCentredHits
 };
 
 const struct SpriteTemplate gMindBlownPinkImpactTemplate =
@@ -2930,53 +3457,51 @@ const struct SpriteTemplate gMindBlownPinkImpactTemplate =
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_PINK_HEART,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = SpriteCB_RandomCentredHits,
+    .callback = SpriteCB_RandomCentredHits
 };
 
-// Plasma Fists
+//plasma fists
 const struct SpriteTemplate gPlasmaFistsChargeTemplate =
 {
     .tileTag = ANIM_TAG_SHOCK_3,
     .paletteTag = ANIM_TAG_SHOCK_3,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = gAnims_ThunderboltOrb,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
 
-// Photon Geyser
+//photon geyser
 static const union AnimCmd sAnimCmdPhotonGeyserBeam1[] =
 {
     ANIMCMD_FRAME(0, 1),
     ANIMCMD_END
 };
-
 static const union AnimCmd sAnimCmdSmiteBeam[] =
 {
     ANIMCMD_FRAME(4, 1),
     ANIMCMD_END
 };
-
 static const union AnimCmd sAnimCmdPhotonGeyserBeam2[] =
 {
     ANIMCMD_FRAME(8, 1),
     ANIMCMD_END
 };
-
 static const union AnimCmd *const sAnimCmdTable_PhotonGeyserBeam[] =
 {
     sAnimCmdPhotonGeyserBeam1,
     sAnimCmdSmiteBeam,
     sAnimCmdPhotonGeyserBeam2,
 };
-
 static const union AffineAnimCmd sSpriteAffineAnim_DoNothing[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 0, 1), //Do nothing
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd sSpriteAffineAnim_PhotonGeyserBeam[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 0, 16), //Delay
@@ -2986,21 +3511,20 @@ static const union AffineAnimCmd sSpriteAffineAnim_PhotonGeyserBeam[] =
     AFFINEANIMCMD_FRAME(128, 128, 0, 1),
     AFFINEANIMCMD_JUMP(2),
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_PhotonGeyserBeam[] =
 {
     sSpriteAffineAnim_DoNothing,
     sSpriteAffineAnim_PhotonGeyserBeam,
 };
-
 const struct SpriteTemplate gPhotonGeyserBeam =
 {
     .tileTag = ANIM_TAG_STRAIGHT_BEAM,
     .paletteTag = ANIM_TAG_STRAIGHT_BEAM,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
     .anims = sAnimCmdTable_PhotonGeyserBeam,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_PhotonGeyserBeam,
-    .callback = SpriteCB_PhotonGeyserBeam,
+    .callback = SpriteCB_PhotonGeyserBeam
 };
 
 const struct SpriteTemplate gPhotonGeyserChargeTemplate =
@@ -3009,8 +3533,9 @@ const struct SpriteTemplate gPhotonGeyserChargeTemplate =
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = gAnims_ThunderboltOrb,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
 
 const struct SpriteTemplate gPhotonGeyserSparkTemplate =
@@ -3018,7 +3543,10 @@ const struct SpriteTemplate gPhotonGeyserSparkTemplate =
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimSparkElectricity,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSparkElectricity
 };
 
 const struct SpriteTemplate gPhotonGeyserZapCannonSparkTemplate =
@@ -3026,8 +3554,10 @@ const struct SpriteTemplate gPhotonGeyserZapCannonSparkTemplate =
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_SMALL_RED_EYE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimZapCannonSpark,
+    .callback = AnimZapCannonSpark
 };
 
 const struct SpriteTemplate gPhotonGeyserWhiteRingTemplate =
@@ -3035,8 +3565,10 @@ const struct SpriteTemplate gPhotonGeyserWhiteRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
 const struct SpriteTemplate gPhotonGeyserYellowRingTemplate =
@@ -3044,8 +3576,10 @@ const struct SpriteTemplate gPhotonGeyserYellowRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimUproarRing,
+    .callback = AnimUproarRing
 };
 
 const struct SpriteTemplate gPhotonGeyserZapBallTemplate =
@@ -3053,12 +3587,15 @@ const struct SpriteTemplate gPhotonGeyserZapBallTemplate =
     .tileTag = ANIM_TAG_YELLOW_BALL,
     .paletteTag = ANIM_TAG_YELLOW_BALL,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
 
 
 // GEN 8
-// Snipe Shot
+//snipe shot
 static const union AffineAnimCmd sSpriteAffineAnim_LargeSpikePointedLeft[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 32, 1), //45 degree turn
@@ -3070,7 +3607,6 @@ static const union AffineAnimCmd sSpriteAffineAnim_LargeSpikePointedRight[] =
     AFFINEANIMCMD_FRAME(0, 0, -32, 1), //45 degree turn
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_LargeSpike[] =
 {
     sSpriteAffineAnim_LargeSpikePointedLeft,
@@ -3081,7 +3617,6 @@ static const union AffineAnimCmd* const sSpriteAffineAnimTable_SnipeShot[] =
 {
     sSpriteAffineAnim_LargeSpikePointedRight,
 };
-
 static const union AnimCmd sAnimCmdSnipeShot[] =
 {
     ANIMCMD_FRAME(64, 4),
@@ -3091,33 +3626,34 @@ static const union AnimCmd sAnimCmdSnipeShot[] =
     ANIMCMD_FRAME(0, 4),
     ANIMCMD_END,
 };
-
 static const union AnimCmd *const sAnimCmdTable_SnipeShot[] =
 {
     sAnimCmdSnipeShot,
 };
-
-const struct SpriteTemplate gSnipeShotBallTemplate =    //used in Aura Sphere
+const struct SpriteTemplate gSnipeShotBallTemplate =    //used in aura sphere
 {
     .tileTag = ANIM_TAG_IMPACT_2,
     .paletteTag = ANIM_TAG_IMPACT_2,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = sAnimCmdTable_SnipeShot,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_SnipeShot,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
 
-// Jaw Lock
+//jaw lock
 const struct SpriteTemplate gJawLockTeethTemplate =
 {
     .tileTag = ANIM_TAG_SHARP_TEETH,
     .paletteTag = ANIM_TAG_SHARP_TEETH,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_Bite,
-    .callback = SpriteCB_LockingJaw,
+    .callback = SpriteCB_LockingJaw
 };
 
-// Stuff Cheeks
+//stuff cheeks
 static const union AnimCmd sAnimCmdBerryChomp[] =
 {
     ANIMCMD_FRAME(0, 0x30),
@@ -3125,23 +3661,22 @@ static const union AnimCmd sAnimCmdBerryChomp[] =
     ANIMCMD_FRAME(16, 3),
     ANIMCMD_END,
 };
-
 static const union AnimCmd *const sAnimCmdTable_BerryChomp[] =
 {
     sAnimCmdBerryChomp,
 };
-
 const struct SpriteTemplate gFloatingBerryTemplate =
 {
     .tileTag = ANIM_TAG_BERRY_NORMAL,
     .paletteTag = ANIM_TAG_BERRY_NORMAL,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = sAnimCmdTable_BerryChomp,
+    .images = NULL,
     .affineAnims = gMetronomeFingerAffineAnimTable,
-    .callback = AnimMetronomeFinger,
+    .callback = AnimMetronomeFinger
 };
 
-// No Retreat
+//no retreat
 static const struct OamData sPyroBallFlamesOAM =
 {
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -3150,70 +3685,81 @@ static const struct OamData sPyroBallFlamesOAM =
     .size = SPRITE_SIZE(32x32),
     .priority = 1, //Above sprites
 };
-
 const struct SpriteTemplate gNoRetreatFlameTemplate =
 {
     .tileTag = ANIM_TAG_SMALL_EMBER,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &sPyroBallFlamesOAM,
     .anims = gAnims_DragonBreathFire,
-    .callback = SpriteCB_SpriteOnMonForDuration,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_SpriteOnMonForDuration
 };
 
-// Magic Powder
+//magic powder
 const struct SpriteTemplate gMagicPowderBluePowderTemplate =
 {
     .tileTag = ANIM_TAG_POISON_POWDER,
     .paletteTag = ANIM_TAG_WATER_GUN,
     .oam = &gOamData_AffineOff_ObjNormal_8x16,
     .anims = gPowderParticlesAnimTable,
-    .callback = AnimMovePowderParticle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMovePowderParticle
 };
 
-// Dreepy missile
+//dreepy missile
 const struct SpriteTemplate gDreepyMissilePlayerTemplate =
 {
     .tileTag = ANIM_TAG_DREEPY,
     .paletteTag = ANIM_TAG_DREEPY,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_DreepyMissilePlayer,
-    .callback = AnimShadowBall,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimShadowBall
 };
-
 const struct SpriteTemplate gDreepyMissileOpponentTemplate =
 {
     .tileTag = ANIM_TAG_DREEPY,
     .paletteTag = ANIM_TAG_DREEPY,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_DreepyMissileOpponent,
-    .callback = AnimShadowBall,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimShadowBall
 };
-
 const struct SpriteTemplate gDreepyMissilePlayerShinyTemplate =
 {
     .tileTag = ANIM_TAG_DREEPY,
     .paletteTag = ANIM_TAG_DREEPY_SHINY,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_DreepyMissilePlayer,
-    .callback = AnimShadowBall,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimShadowBall
 };
-
 const struct SpriteTemplate gDreepyMissileOpponentShinyTemplate =
 {
     .tileTag = ANIM_TAG_DREEPY,
     .paletteTag = ANIM_TAG_DREEPY_SHINY,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_DreepyMissileOpponent,
-    .callback = AnimShadowBall,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimShadowBall
 };
 
-// Bolt Beak
+//bolt beak
 const struct SpriteTemplate gBoltBeakBlueSparkTemplate =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_ELECTRICITY,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimSparkElectricity,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSparkElectricity
 };
 
 const struct SpriteTemplate gBoltBeakBlueFlashingSparkTemplate =
@@ -3221,11 +3767,13 @@ const struct SpriteTemplate gBoltBeakBlueFlashingSparkTemplate =
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_ELECTRICITY,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimSparkElectricityFlashing,
+    .callback = AnimSparkElectricityFlashing
 };
 
-// Fishious Rend
+//fishious rend
 static const struct OamData sFishiousRendTeethOam =
 {
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -3234,23 +3782,27 @@ static const struct OamData sFishiousRendTeethOam =
     .size = SPRITE_SIZE(64x64),
     .priority = 1, //Above sprites
 };
-
 const struct SpriteTemplate gFishiousRendTeethTemplate =
 {
     .tileTag = ANIM_TAG_SHARP_TEETH,
     .paletteTag = ANIM_TAG_SHARP_TEETH,
     .oam = &sFishiousRendTeethOam,
-    .callback = SpriteCB_LeftRightSlice,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_LeftRightSlice
 };
 
-// Clangorous Soul
+//clangorous soul
 const struct SpriteTemplate gClangorousSoulBlueBuffTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
 
 const struct SpriteTemplate gClangorousSoulPurpleBuffTemplate =
@@ -3259,7 +3811,9 @@ const struct SpriteTemplate gClangorousSoulPurpleBuffTemplate =
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
 
 const struct SpriteTemplate gClangorousSoulWhiteBuffTemplate =
@@ -3268,7 +3822,9 @@ const struct SpriteTemplate gClangorousSoulWhiteBuffTemplate =
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
 
 const struct SpriteTemplate gClangorousSoulRedFistTemplate =
@@ -3277,7 +3833,9 @@ const struct SpriteTemplate gClangorousSoulRedFistTemplate =
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
-    .callback = AnimJumpKick,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimJumpKick
 };
 
 const struct SpriteTemplate gClangorousSoulRedRingTemplate =
@@ -3285,11 +3843,13 @@ const struct SpriteTemplate gClangorousSoulRedRingTemplate =
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Pyro Ball
+//pyro ball
 static const struct OamData sPyroBallRockOAM =
 {
     .affineMode = ST_OAM_AFFINE_OFF,
@@ -3298,13 +3858,15 @@ static const struct OamData sPyroBallRockOAM =
     .size = SPRITE_SIZE(16x16),
     .priority = 1, //Above sprites
 };
-
 const struct SpriteTemplate gPyroBallRockTemplate =
 {
     .tileTag = ANIM_TAG_FLAT_ROCK,
     .paletteTag = ANIM_TAG_FLAT_ROCK,
     .oam = &sPyroBallRockOAM,
-    .callback = SpriteCB_PyroBallRockBounce,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_PyroBallRockBounce
 };
 
 const struct SpriteTemplate gPyroBallBurningRockTemplate =
@@ -3312,7 +3874,10 @@ const struct SpriteTemplate gPyroBallBurningRockTemplate =
     .tileTag = ANIM_TAG_SMALL_EMBER,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &sPyroBallFlamesOAM,
-    .callback = SpriteCB_PyroBallRockBounce,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_PyroBallRockBounce
 };
 
 const struct SpriteTemplate gPyroBallFlamesUpTemplate =
@@ -3321,7 +3886,9 @@ const struct SpriteTemplate gPyroBallFlamesUpTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &sPyroBallFlamesOAM,
     .anims = gAnims_DragonBreathFire,
-    .callback = SpriteCB_PyroBallRockBounce,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_PyroBallRockBounce
 };
 
 const struct SpriteTemplate gPyroBallEmberBallTemplate =
@@ -3330,17 +3897,21 @@ const struct SpriteTemplate gPyroBallEmberBallTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &sPyroBallFlamesOAM,
     .anims = gAnims_DragonBreathFire,
-    .callback = SpriteCB_PyroBallLaunch,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_PyroBallLaunch
 };
 
-// Aura Wheel
+//aura wheel
 const struct SpriteTemplate gAuraWheelBlueElectricityTemplate =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimFireSpiralOutward,
+    .callback = AnimFireSpiralOutward
 };
 
 const struct SpriteTemplate gAuraWheelRedElectricityTemplate =
@@ -3348,36 +3919,46 @@ const struct SpriteTemplate gAuraWheelRedElectricityTemplate =
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_SPARK,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimFireSpiralOutward,
+    .callback = AnimFireSpiralOutward
 };
 
-// Breaking Swipe
+//breaking swipe
 const struct SpriteTemplate gBreakingSwipeCenteredElectricity =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = SpriteCB_CentredElectricity,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_CentredElectricity
 };
 
-// Branch Poke
+//branch poke
 const struct SpriteTemplate gBranchPokeBranchTemplate =
 {
     .tileTag = ANIM_TAG_BRANCH,
     .paletteTag = ANIM_TAG_BRANCH,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimShadowBall,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimShadowBall
 };
 
-// Apple Acid
+//apple acid
 const struct SpriteTemplate gAppleAcidFloatingAppleTemplate =
 {
     .tileTag = ANIM_TAG_APPLE,
     .paletteTag = ANIM_TAG_APPLE,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gMetronomeFingerAffineAnimTable,
-    .callback = AnimMetronomeFinger,
+    .callback = AnimMetronomeFinger
 };
 
 const struct SpriteTemplate gAppleAcidLaunchTemplate =
@@ -3386,8 +3967,9 @@ const struct SpriteTemplate gAppleAcidLaunchTemplate =
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
     .anims = gAnims_PoisonProjectile,
+    .images = NULL,
     .affineAnims = gAffineAnims_PoisonProjectile,
-    .callback = SpriteCB_AcidLaunchSingleTarget,
+    .callback = SpriteCB_AcidLaunchSingleTarget
 };
 
 const struct SpriteTemplate gAppleAcidDripTemplate =
@@ -3396,11 +3978,12 @@ const struct SpriteTemplate gAppleAcidDripTemplate =
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
     .anims = &gAnims_PoisonProjectile[1],
+    .images = NULL,
     .affineAnims = gAffineAnims_Droplet,
-    .callback = SpriteCB_AcidDripSingleTarget,
+    .callback = SpriteCB_AcidDripSingleTarget
 };
 
-// Grav Apple
+//grav apple
 static const struct OamData sAppleOAM =
 {
     .affineMode = ST_OAM_AFFINE_DOUBLE,
@@ -3409,13 +3992,15 @@ static const struct OamData sAppleOAM =
     .size = SPRITE_SIZE(32x32),
     .priority = 1, //Above sprites
 };
-
 const struct SpriteTemplate gGravAppleSmallApple =
 {
     .tileTag = ANIM_TAG_APPLE,
     .paletteTag = ANIM_TAG_APPLE,
     .oam = &sAppleOAM,
-    .callback = SpriteCB_FallingObject,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FallingObject
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_ScaledApple[] =
@@ -3423,29 +4008,31 @@ static const union AffineAnimCmd sSpriteAffineAnim_ScaledApple[] =
     AFFINEANIMCMD_FRAME(64, 64, 0, 10), //Quadruple in size
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_ScaledApple[] =
 {
     sSpriteAffineAnim_ScaledApple,
 };
-
 const struct SpriteTemplate gGravAppleLargeApple =
 {
     .tileTag = ANIM_TAG_APPLE,
     .paletteTag = ANIM_TAG_APPLE,
     .oam = &sAppleOAM,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_ScaledApple,
-    .callback = SpriteCB_FallingObject,
+    .callback = SpriteCB_FallingObject
 };
 
-// Strange Steam
+//strange steam
 const struct SpriteTemplate gStrangeSteamPinkCloudTemplate =
 {
     .tileTag = ANIM_TAG_PINK_CLOUD,
     .paletteTag = ANIM_TAG_PINK_CLOUD,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimDirtScatter,
+    .callback = AnimDirtScatter
 };
 
 const struct SpriteTemplate gStrangeSteamGreenCloudTemplate =
@@ -3453,8 +4040,10 @@ const struct SpriteTemplate gStrangeSteamGreenCloudTemplate =
     .tileTag = ANIM_TAG_PINK_CLOUD,
     .paletteTag = ANIM_TAG_FINGER,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimDirtScatter,
+    .callback = AnimDirtScatter
 };
 
 const struct SpriteTemplate gStrangeSteamBlueCloudTemplate =
@@ -3462,11 +4051,13 @@ const struct SpriteTemplate gStrangeSteamBlueCloudTemplate =
     .tileTag = ANIM_TAG_PINK_CLOUD,
     .paletteTag = ANIM_TAG_WATER_GUN,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimDirtScatter,
+    .callback = AnimDirtScatter
 };
 
-// Life Dew
+//life dew
 static const union AnimCmd sAnimCmdWaterDropletDrip[] =
 {
     ANIMCMD_FRAME(0, 3),
@@ -3475,7 +4066,6 @@ static const union AnimCmd sAnimCmdWaterDropletDrip[] =
     ANIMCMD_FRAME(48, 3),
     ANIMCMD_END,
 };
-
 static const union AnimCmd sAnimCmdWaterDropletSplash[] =
 {
     ANIMCMD_FRAME(64, 3),
@@ -3484,20 +4074,20 @@ static const union AnimCmd sAnimCmdWaterDropletSplash[] =
     ANIMCMD_FRAME(112, 10),
     ANIMCMD_END,
 };
-
 static const union AnimCmd *const sAnimCmdWaterDroplet[] =
 {
     sAnimCmdWaterDropletDrip,
     sAnimCmdWaterDropletSplash,
 };
-
 const struct SpriteTemplate gLifeDewDropletTemplate =
 {
     .tileTag = ANIM_TAG_WATER_DROPLET,
     .paletteTag = ANIM_TAG_WATER_DROPLET,
     .oam = &sAppleOAM,
     .anims = sAnimCmdWaterDroplet,
-    .callback = SpriteCB_WaterDroplet,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_WaterDroplet
 };
 
 const struct SpriteTemplate gLifeDewSpecialOrbsTemplate =
@@ -3506,19 +4096,24 @@ const struct SpriteTemplate gLifeDewSpecialOrbsTemplate =
     .paletteTag = ANIM_TAG_BLUE_STAR,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gHealingBlueStarAnimTable,
-    .callback = SpriteCB_AnimSpriteOnSelectedMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_AnimSpriteOnSelectedMonPos
 };
 
-// Obstruct
+//obstruct
 const struct SpriteTemplate gObstructCrossTemplate =
 {
     .tileTag = ANIM_TAG_OBSTRUCT_CROSS,
     .paletteTag = ANIM_TAG_OBSTRUCT_CROSS,
     .oam = &gOamData_AffineOff_ObjBlend_32x32,
-    .callback = AnimCrossImpact,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimCrossImpact
 };
 
-// Meteor Assault
+//meteor assault
 static const struct OamData sGrowingSuperpowerOAM =
 {
     .affineMode = ST_OAM_AFFINE_DOUBLE,
@@ -3527,7 +4122,6 @@ static const struct OamData sGrowingSuperpowerOAM =
     .size = SPRITE_SIZE(64x64),
     .priority = 2,
 };
-
 static const union AffineAnimCmd sSpriteAffineAnim_GrowingSuperpowerEnemyAttack[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 128, 1), //180 degree turn
@@ -3535,240 +4129,255 @@ static const union AffineAnimCmd sSpriteAffineAnim_GrowingSuperpowerEnemyAttack[
     AFFINEANIMCMD_FRAME(16, 16, 0, 15), //Double in size
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd sSpriteAffineAnim_GrowingSuperpowerPlayerAttack[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, 0, 2), //Pause
     AFFINEANIMCMD_FRAME(16, 16, 0, 15), //Double in size
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_GrowingSuperpower[] =
 {
     sSpriteAffineAnim_GrowingSuperpowerPlayerAttack,
     sSpriteAffineAnim_GrowingSuperpowerEnemyAttack,
 };
-
-const struct SpriteTemplate gGrowingSuperpowerTemplate =    // Used in Breakneck Blitz
+const struct SpriteTemplate gGrowingSuperpowerTemplate =    //used in breakneck blitz
 {
     .tileTag = ANIM_TAG_METEOR,
     .paletteTag = ANIM_TAG_METEOR,
     .oam = &sGrowingSuperpowerOAM,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_GrowingSuperpower,
-    .callback = SpriteCB_GrowingSuperpower,
+    .callback = SpriteCB_GrowingSuperpower
 };
 
-// Steel Beam
+//steel beam
 const struct SpriteTemplate gSteelBeamSpikeShardTemplate =
 {
     .tileTag = ANIM_TAG_SPIKES,
     .paletteTag = ANIM_TAG_SPIKES,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimDirtScatter,
+    .callback = AnimDirtScatter
 };
 
-// Skitter Smack
+// skitter smack
 const struct SpriteTemplate gSkitterSmackImpactTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_IceCrystalHit,
-    .callback = AnimIceEffectParticle,
+    .callback = AnimIceEffectParticle
 };
 
-// Triple Axel
+// triple axel
 const struct SpriteTemplate gTripleAxelIceCrystalSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ICE_CRYSTALS,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineOff_ObjBlend_8x8,
     .anims = gAnims_IceCrystalSmall,
-    .callback = AnimDizzyPunchDuck,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDizzyPunchDuck
 };
 
-// Dual Wingbeat
+// dual wingbeat
 static const union AffineAnimCmd sSpriteAffineAnim_WingAttackFeather[] =
 {
     AFFINEANIMCMD_FRAME(0, 0, -1, 14), //Rotate a little right
     AFFINEANIMCMD_FRAME(0, 0, 1, 28), //Rotate a little left
     AFFINEANIMCMD_END,
 };
-
 static const union AffineAnimCmd* const sSpriteAffineAnimTable_WingAttackFeather[] =
 {
     sSpriteAffineAnim_WingAttackFeather,
 };
-
 const struct SpriteTemplate gDualWingbeatFeatherSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WHITE_FEATHER,
     .paletteTag = ANIM_TAG_WHITE_FEATHER,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = gAnims_FallingFeather,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_WingAttackFeather,
-    .callback = AnimDizzyPunchDuck,
+    .callback = AnimDizzyPunchDuck
 };
 
-// False Surrender
-const struct SpriteTemplate gSpriteTemplate_LargeCrossImpact =
-{
+// false surrender
+const struct SpriteTemplate gSpriteTemplate_LargeCrossImpact = {
     .tileTag = ANIM_TAG_CROSS_IMPACT,
     .paletteTag = ANIM_TAG_CROSS_IMPACT,
     .oam = &gOamData_AffineDouble_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_LargeHailRock,
-    .callback = AnimCrossImpact,
+    .callback = AnimCrossImpact
 };
 
-// Expanding Force
-static const struct OamData sGeyserOam =
-{
+// expanding force
+static const struct OamData sGeyserOam = {
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
     .shape = SPRITE_SHAPE(32x32),
     .size = SPRITE_SIZE(32x32),
     .priority = 1, //Above sprites
 };
-
-const struct SpriteTemplate gSpriteTemplate_ExpandingForceExplode =
-{
+const struct SpriteTemplate gSpriteTemplate_ExpandingForceExplode = {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_EXPLOSION_2,
     .oam = &sGeyserOam,
     .anims = gExplosionAnimTable,
-    .callback = SpriteCB_AnimSpriteOnTargetSideCentre,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_AnimSpriteOnTargetSideCentre
 };
 
-// Spirit Break
-static const union AffineAnimCmd sSpriteAffineAnim_SpiritBreakBall[] =
-{
+// spirit break
+static const union AffineAnimCmd sSpriteAffineAnim_SpiritBreakBall[] = {
     AFFINEANIMCMD_FRAME(16, 16, 0, 0),
     AFFINEANIMCMD_FRAME(2, 2, 0, 50), //Grow slowly to half size
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd* const sSpriteAffineAnimTable_SpiritBreakBall[] =
-{
+static const union AffineAnimCmd* const sSpriteAffineAnimTable_SpiritBreakBall[] = {
     sSpriteAffineAnim_SpiritBreakBall,
 };
-
-const struct SpriteTemplate gSpriteTemplate_SpiritBreakChargeBall =
-{
+const struct SpriteTemplate gSpriteTemplate_SpiritBreakChargeBall = {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_SpiritBreakBall,
-    .callback = SpriteCB_SpriteOnMonUntilAffineAnimEnds,
+    .callback = SpriteCB_SpriteOnMonUntilAffineAnimEnds
 };
 
-const struct SpriteTemplate gSpriteTemplate_SpiritBreakExplode =
-{
+const struct SpriteTemplate gSpriteTemplate_SpiritBreakExplode = {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_EXPLOSION_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Chloroblast
-const union AffineAnimCmd sSpriteAffineAnim_HydroCannonBall[] =
-{
+// chloroblast
+const union AffineAnimCmd sSpriteAffineAnim_HydroCannonBall[] = {
     AFFINEANIMCMD_FRAME(16, 16, 0, 16), //Double in size
     AFFINEANIMCMD_END
 };
-
-const union AffineAnimCmd* const sSpriteAffineAnimTable_HydroCannonBall[] =
-{
+const union AffineAnimCmd* const sSpriteAffineAnimTable_HydroCannonBall[] = {
     sSpriteAffineAnim_HydroCannonBall,
 };
-
-const struct SpriteTemplate gSpriteTemplate_ChloroblastShot =
-{
+const struct SpriteTemplate gSpriteTemplate_ChloroblastShot = {
     .tileTag = ANIM_TAG_HYDRO_PUMP,
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_HydroCannonBall,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
 
-// Steel Roller
-const struct SpriteTemplate gSpriteTemplate_SteelRoller =
-{
+// steel roller
+const struct SpriteTemplate gSpriteTemplate_SteelRoller = {
     .tileTag = ANIM_TAG_STEAMROLLER,
     .paletteTag = ANIM_TAG_STEAMROLLER,
     .oam = &gOamData_AffineOff_ObjNormal_64x64,
-    .callback = SpriteCB_SteelRoller,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_SteelRoller
 };
 
-// Scale Shot
-const struct SpriteTemplate gSpriteTemplate_ScaleShotScale =
-{
+// scale shot
+const struct SpriteTemplate gSpriteTemplate_ScaleShotScale = {
     .tileTag = ANIM_TAG_SHELL_RIGHT,
     .paletteTag = ANIM_TAG_SHELL_RIGHT,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_BasicRock,
-    .callback = AnimRockBlastRock,
+    .callback = AnimRockBlastRock
 };
 
-// Meteor Beam
-const struct SpriteTemplate gSpriteTemplate_MeteorBeamRock =
-{
+// meteor beam
+const struct SpriteTemplate gSpriteTemplate_MeteorBeamRock = {
     .tileTag = ANIM_TAG_ROCKS,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_FlyingRock,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_HydroCannonBall,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
 
-// Burning Jealousy
-const struct SpriteTemplate gSpriteTemplate_BurningJealousyFireBuff =
-{
+// burning jealousy
+const struct SpriteTemplate gSpriteTemplate_BurningJealousyFireBuff = {
     .tileTag = ANIM_TAG_SMALL_EMBER,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FireBlastCross,
-    .callback = SpriteCB_MoveSpriteUpwardsForDuration,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_MoveSpriteUpwardsForDuration
 };
-
-const struct SpriteTemplate gSpriteTemplate_BurningJealousyEmit =
-{
+const struct SpriteTemplate gSpriteTemplate_BurningJealousyEmit = {
     .tileTag = ANIM_TAG_SMALL_EMBER,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FireBlastCross,
-    .callback = AnimOutrageFlame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimOutrageFlame
 };
 
-// Lash Out
-const struct SpriteTemplate gSpriteTemplate_LashOutStrike =
-{
+// lash out
+const struct SpriteTemplate gSpriteTemplate_LashOutStrike = {
     .tileTag = ANIM_TAG_SLAM_HIT_2,
     .paletteTag = ANIM_TAG_SLAM_HIT_2,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
     .anims = gKnockOffStrikeAnimTable,
+    .images = NULL,
     .affineAnims = gKnockOffStrikeAffineAnimTable,
-    .callback = SpriteCB_LashOutStrike,
+    .callback = SpriteCB_LashOutStrike
 };
 
-// Flip Turn
-const struct SpriteTemplate gSpriteTemplate_FlipTurnThere =
-{
+// corrosize gas
+const struct SpriteTemplate gSpriteTemplate_CorrosiveGasSmoke = {
+    .tileTag = ANIM_TAG_PINK_CLOUD,
+    .paletteTag = ANIM_TAG_PINK_CLOUD,
+    .oam = &gOamData_AffineDouble_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gSmokeBallEscapeCloudAffineAnimTable,
+    .callback = AnimSmokeBallEscapeCloud
+};
+
+// flip turn
+const struct SpriteTemplate gSpriteTemplate_FlipTurnThere = {
     .tileTag = ANIM_TAG_HYDRO_PUMP,
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
-
-const struct SpriteTemplate gSpriteTemplate_FlipTurnBack =
-{
+const struct SpriteTemplate gSpriteTemplate_FlipTurnBack = {
     .tileTag = ANIM_TAG_HYDRO_PUMP,
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimAbsorptionOrb,
+    .callback = AnimAbsorptionOrb
 };
 
 // U-Turn
@@ -3777,6 +4386,8 @@ const struct SpriteTemplate gUTurnBallSpriteTemplate =
     .tileTag = ANIM_TAG_SMALL_BUBBLES,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
     .callback = AnimShadowBall,
 };
@@ -3786,143 +4397,137 @@ const struct SpriteTemplate gUTurnBallBackSpriteTemplate =
     .tileTag = ANIM_TAG_SMALL_BUBBLES,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
     .callback = AnimAbsorptionOrb,
 };
 
-// Dynamax Cannon
-const struct SpriteTemplate gSpriteTemplate_DynamaxCannonOrb =
-{
+// dynamax cannon
+const struct SpriteTemplate gSpriteTemplate_DynamaxCannonOrb = {
     .tileTag = ANIM_TAG_HYDRO_PUMP,
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_HydroCannonBall,
-    .callback = AnimShadowBall,
+    .callback = AnimShadowBall
 };
 
-// Wicked Blow
-static const union AffineAnimCmd sSpriteAffineAnim_DrainPunchFist[] =
-{
+// wicked blow
+static const union AffineAnimCmd sSpriteAffineAnim_DrainPunchFist[] = {
     AFFINEANIMCMD_FRAME(256, 256, 0, 1), //Double sprite size
     AFFINEANIMCMD_FRAME(-32, -32, 0, 8),
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd* const sSpriteAffineAnimTable_DrainPunchFist[] =
-{
+static const union AffineAnimCmd* const sSpriteAffineAnimTable_DrainPunchFist[] = {
     sSpriteAffineAnim_DrainPunchFist,
 };
 
-const struct SpriteTemplate gSpriteTemplate_WickedBlowFist =
-{
+const struct SpriteTemplate gSpriteTemplate_WickedBlowFist = {
     .tileTag = ANIM_TAG_HANDS_AND_FEET,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_DrainPunchFist,
-    .callback = SpriteCB_SpriteOnMonForDurationUseY,
+    .callback = SpriteCB_SpriteOnMonForDurationUseY
 };
-
-const struct SpriteTemplate gSpriteTemplate_WickedBlowBlackStars =
-{
+const struct SpriteTemplate gSpriteTemplate_WickedBlowBlackStars = {
     .tileTag = ANIM_TAG_PAIN_SPLIT,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimDizzyPunchDuck,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDizzyPunchDuck
 };
-
-const struct SpriteTemplate gSpriteTemplate_WickedBlowRedStars =
-{
+const struct SpriteTemplate gSpriteTemplate_WickedBlowRedStars = {
     .tileTag = ANIM_TAG_PAIN_SPLIT,
     .paletteTag = ANIM_TAG_PAIN_SPLIT,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimDizzyPunchDuck,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDizzyPunchDuck
 };
 
-// Surging Strikes
-static const union AnimCmd sAnimCmdSurgingStrike[] =
-{
+// surging strikes
+static const union AnimCmd sAnimCmdSurgingStrike[] = {
     //Only tthe first three frames of the animation
     ANIMCMD_FRAME(64, 4),
     ANIMCMD_FRAME(48, 4),
     ANIMCMD_FRAME(32, 4),
     ANIMCMD_END,
 };
-
-static const union AnimCmd *const sAnimCmdTable_SurgingStrike[] =
-{
+static const union AnimCmd *const sAnimCmdTable_SurgingStrike[] = {
     sAnimCmdSurgingStrike,
 };
-
-const struct SpriteTemplate gSpriteTemplate_SurgingStrikesImpact =
-{
+const struct SpriteTemplate gSpriteTemplate_SurgingStrikesImpact = {
     .tileTag = ANIM_TAG_IMPACT_2,
     .paletteTag = ANIM_TAG_IMPACT_2,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = sAnimCmdTable_SurgingStrike,
-    .callback = SpriteCB_SurgingStrikes,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_SurgingStrikes
 };
 
-// Dragon Energy
-const struct SpriteTemplate gSpriteTemplate_DragonEnergyShot =
-{
+// dragon energy
+const struct SpriteTemplate gSpriteTemplate_DragonEnergyShot = {
     .tileTag = ANIM_TAG_HYDRO_PUMP,
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_HydroCannonBall,
-    .callback = SpriteCB_DragonEnergyShot,
+    .callback = SpriteCB_DragonEnergyShot
 };
 
-// Fiery Wrath
-const struct SpriteTemplate gSpriteTemplate_FieryWrathGeyser =
-{
+// fiery wrath
+const struct SpriteTemplate gSpriteTemplate_FieryWrathGeyser = {
     .tileTag = ANIM_TAG_PURPLE_RING,
     .paletteTag = ANIM_TAG_PURPLE_RING,
     .oam = &gOamData_AffineDouble_ObjNormal_16x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = SpriteCB_Geyser,
+    .callback = SpriteCB_Geyser
 };
 
-// Glacial Lance
-static const union AffineAnimCmd sSpriteAffineAnim_GlacialLance_Grow[] =
-{
+// glacial lance
+static const union AffineAnimCmd sSpriteAffineAnim_GlacialLance_Grow[] = {
     AFFINEANIMCMD_FRAME(0x20, 0x20, 0, 0),
     AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 30), //Double sprite size
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd sSpriteAffineAnim_GlacialLance_OnFoe[] =
-{
+static const union AffineAnimCmd sSpriteAffineAnim_GlacialLance_OnFoe[] = {
     AFFINEANIMCMD_FRAME(256, 256, 0, 1), //Double sprite size
     AFFINEANIMCMD_FRAME(0, 0, -8, 4), //Rotate 45 degrees right
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd sSpriteAffineAnim_GlacialLance_OnPlayer[] =
-{
+static const union AffineAnimCmd sSpriteAffineAnim_GlacialLance_OnPlayer[] = {
     AFFINEANIMCMD_FRAME(256, 256, 0, 1), //Double sprite size
     AFFINEANIMCMD_FRAME(0, 0, 24, 4), //Rotate 135 degrees left
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd* const sSpriteAffineAnimTable_GlacialLance[] =
-{
+static const union AffineAnimCmd* const sSpriteAffineAnimTable_GlacialLance[] = {
     sSpriteAffineAnim_GlacialLance_Grow,
     sSpriteAffineAnim_GlacialLance_OnFoe,
     sSpriteAffineAnim_GlacialLance_OnPlayer,
 };
-
-const struct SpriteTemplate gSpriteTemplate_GlacialLance =
-{
+const struct SpriteTemplate gSpriteTemplate_GlacialLance = {
     .tileTag = ANIM_TAG_ICICLE_SPEAR,
     .paletteTag = ANIM_TAG_ICICLE_SPEAR,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_GlacialLance,
-    .callback = SpriteCB_GlacialLance,
+    .callback = SpriteCB_GlacialLance
 };
 
-// Eerie Spell
-static const struct OamData sOamData_EerieSpellFlame =
-{
+// eerie spell
+static const struct OamData sOamData_EerieSpellFlame = {
     .y = 0,
     .affineMode = ST_OAM_AFFINE_NORMAL,
     .objMode = ST_OAM_OBJ_BLEND,
@@ -3934,294 +4539,297 @@ static const struct OamData sOamData_EerieSpellFlame =
     .priority = 2,
     .paletteNum = 0,
 };
-
-const struct SpriteTemplate gSpriteTemplate_EerieSpellFlame =
-{
+const struct SpriteTemplate gSpriteTemplate_EerieSpellFlame = {
     .tileTag = ANIM_TAG_PURPLE_FLAME,
     .paletteTag = ANIM_TAG_PURPLE_FLAME,
     .oam = &sOamData_EerieSpellFlame,
     .anims = gAnims_GrudgeFlame,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimNeedleArmSpike,
+    .callback = AnimNeedleArmSpike
 };
 
 
-// GEN 9
-// Psyshield Bash
-const struct SpriteTemplate gSpriteTemplate_PsyshieldBashHit =
-{
+//// GEN 9
+// Psyshield bash
+const struct SpriteTemplate gSpriteTemplate_PsyshieldBashHit = {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_WATER_GUN,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Power Shift
-const struct SpriteTemplate gSpriteTemplate_PowerShiftOffenseBall =
-{
+// power shift
+const struct SpriteTemplate gSpriteTemplate_PowerShiftOffenseBall = {
     .tileTag = ANIM_TAG_BLUEGREEN_ORB,
     .paletteTag = ANIM_TAG_RED_HEART,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_LargeHailRock,
-    .callback = SpriteCB_PowerShiftBall,
+    .callback = SpriteCB_PowerShiftBall
 };
-
-const struct SpriteTemplate gSpriteTemplate_PowerShiftDefenseBall =
-{
+const struct SpriteTemplate gSpriteTemplate_PowerShiftDefenseBall = {
     .tileTag = ANIM_TAG_BLUEGREEN_ORB,
     .paletteTag = ANIM_TAG_BLUEGREEN_ORB,
     .oam = &gOamData_AffineDouble_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_LargeHailRock,
-    .callback = SpriteCB_PowerShiftBall,
+    .callback = SpriteCB_PowerShiftBall
 };
 
-// Stone Axe
-static const union AnimCmd sAnimCmdFlippedX[] =
-{
+// stone axe
+static const union AnimCmd sAnimCmdFlippedX[] = {
     ANIMCMD_FRAME(0, 1, .hFlip = TRUE),
     ANIMCMD_END,
 };
-
-static const union AnimCmd *const sAnimCmdTable_FlippedX[] =
-{
+static const union AnimCmd *const sAnimCmdTable_FlippedX[] = {
     sAnimCmdFlippedX,
 };
-
-const struct SpriteTemplate gSpriteTemplate_StoneAxeSlash =
-{
+const struct SpriteTemplate gSpriteTemplate_StoneAxeSlash = {
     .tileTag = ANIM_TAG_SLAM_HIT_2,
     .paletteTag = ANIM_TAG_SLAM_HIT_2,
     .oam = &gOamData_AffineOff_ObjNormal_64x64,
     .anims = sAnimCmdTable_FlippedX,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_HorizontalSlice,
 };
 
-// Springtide Storm
-const struct SpriteTemplate gSpriteTemplate_SpringtideHeart =
-{
+// springtide storm
+const struct SpriteTemplate gSpriteTemplate_SpringtideHeart = {
     .tileTag = ANIM_TAG_RED_HEART,
     .paletteTag = ANIM_TAG_RED_HEART,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
 
-// Mystical Power
-const struct SpriteTemplate gSpriteTemplate_VioletMind = {  // also Psystrike
+// mystical power
+const struct SpriteTemplate gSpriteTemplate_VioletMind = {  // also psystrike
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
-static const union AffineAnimCmd sSpriteAffineAnim_MysticalPowerRing[] =
-{
+static const union AffineAnimCmd sSpriteAffineAnim_MysticalPowerRing[] = {
     AFFINEANIMCMD_FRAME(16, 16, 0, 0), //Start small
     AFFINEANIMCMD_FRAME(16, 16, 0, 15), //Grow sprite
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd* const sSpriteAffineAnimTable_MysticalPowerRing[] =
-{
+static const union AffineAnimCmd* const sSpriteAffineAnimTable_MysticalPowerRing[] = {
     sSpriteAffineAnim_MysticalPowerRing,
 };
-
-const struct SpriteTemplate gSpriteTemplate_MysticalPowerRing =
-{
+const struct SpriteTemplate gSpriteTemplate_MysticalPowerRing = {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_HYDRO_PUMP,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_MysticalPowerRing,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Mountain Gale
-const struct SpriteTemplate gSpriteTemplate_MountainGaleRock =
-{
+// mountain gale
+const struct SpriteTemplate gSpriteTemplate_MountainGaleRock = {
     .tileTag = ANIM_TAG_ROCKS,
     .paletteTag = ANIM_TAG_DRAGON_ASCENT_FOE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlyingRock,
+    .images = NULL,
     .affineAnims = gBulletSeedAffineAnimTable,
-    .callback = AnimMissileArc,
+    .callback = AnimMissileArc
 };
 
-// Bleakwind Storm
-const struct SpriteTemplate gSpriteTemplate_BleakwindIce =
-{
+// bleakwind storm
+const struct SpriteTemplate gSpriteTemplate_BleakwindIce = {
     .tileTag = ANIM_TAG_ICE_CRYSTALS,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineOff_ObjNormal_8x16,
     .anims = gAnims_IceCrystalLarge,
-    .callback = AnimParticleInVortex,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
 
-// Headlong Rush
-const struct SpriteTemplate gSpriteTemplate_HeadlongRushImpact =
-{
+// headlong rush
+const struct SpriteTemplate gSpriteTemplate_HeadlongRushImpact = {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_IMPACT,
     .oam = &gOamData_AffineDouble_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_DrainPunchFist,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
-
-const struct SpriteTemplate gSpriteTemplate_MaxQuakeDirtGeyser =
-{
+const struct SpriteTemplate gSpriteTemplate_MaxQuakeDirtGeyser = {
     .tileTag = ANIM_TAG_MUD_SAND,
     .paletteTag = ANIM_TAG_MUD_SAND,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimMudSportDirt,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMudSportDirt
 };
-
-const struct SpriteTemplate gSpriteTemplate_MaxQuakeRockGeyser =
-{
+const struct SpriteTemplate gSpriteTemplate_MaxQuakeRockGeyser = {
     .tileTag = ANIM_TAG_ROCKS,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlyingRock,
-    .callback = SpriteCB_Geyser,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Geyser
 };
 
-// Barb Barrage
-const struct SpriteTemplate gSpriteTemplate_BarbBarrage =
-{
+// barb barrage
+const struct SpriteTemplate gSpriteTemplate_BarbBarrage = {
     .tileTag = ANIM_TAG_SPIKES,
     .paletteTag = ANIM_TAG_SHADOW_BALL,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimOutrageFlame,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimOutrageFlame
 };
 
-// Esper Wing
+// esper wing
 const struct SpriteTemplate gSpriteTemplate_WingAttackFeather = {   // TODo update wing attaack anim
     .tileTag = ANIM_TAG_WHITE_FEATHER,
     .paletteTag = ANIM_TAG_WHITE_FEATHER,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = gAnims_FallingFeather,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_WingAttackFeather,
-    .callback = AnimDizzyPunchDuck,
+    .callback = AnimDizzyPunchDuck
 };
 
-// Triple Arrows
-const struct SpriteTemplate gSpriteTemplate_TripleArrowKick =
-{
+// triple arrows
+const struct SpriteTemplate gSpriteTemplate_TripleArrowKick = {
     .tileTag = ANIM_TAG_HANDS_AND_FEET,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
-    .callback = SpriteCB_TripleArrowKick,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_TripleArrowKick
 };
 
-// Infernal Parade
-static const union AffineAnimCmd sSpriteAffineAnim_FlutterbyPulsate[] =
-{
+// infernal parade
+static const union AffineAnimCmd sSpriteAffineAnim_FlutterbyPulsate[] = {
     AFFINEANIMCMD_FRAME(16, 16, 0, 4),
     AFFINEANIMCMD_FRAME(-16, -16, 0, 4),
     AFFINEANIMCMD_JUMP(0),
 };
-
-static const union AffineAnimCmd sSpriteAffineAnim_FlutterbyGrow[] =
-{
+static const union AffineAnimCmd sSpriteAffineAnim_FlutterbyGrow[] = {
     AFFINEANIMCMD_FRAME(8, 8, 0, 16), //Double in size
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd* const sSpriteAffineAnimTable_Flutterby[] =
-{
+static const union AffineAnimCmd* const sSpriteAffineAnimTable_Flutterby[] = {
     sSpriteAffineAnim_FlutterbyPulsate,
     sSpriteAffineAnim_FlutterbyGrow,
 };
-
-const struct SpriteTemplate gSpriteTemplate_InfernalParadeFlame =
-{
+const struct SpriteTemplate gSpriteTemplate_InfernalParadeFlame = {
     .tileTag = ANIM_TAG_PURPLE_FLAME,
     .paletteTag = ANIM_TAG_PURPLE_FLAME,
-    .oam = &gOamData_AffineDouble_ObjNormal_16x32,
+    .oam = &gOamData_AffineDouble_ObjBlend_32x16,
     .anims = gAnims_GrudgeFlame,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_Flutterby,
-    .callback = SpriteCB_MaxFlutterby,
+    .callback = SpriteCB_MaxFlutterby
 };
 
-// Ceaseless Edge
-const struct SpriteTemplate gSpriteTemplate_CeaselessEdgeSlash =
-{
+// ceaseless edge
+const struct SpriteTemplate gSpriteTemplate_CeaselessEdgeSlash = {
     .tileTag = ANIM_TAG_SLASH,
     .paletteTag = ANIM_TAG_SLASH,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gSlashSliceAnimTable,
-    .callback = SpriteCB_FlippableSlash,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FlippableSlash
 };
 
-// Wildbolt Storm
-static const union AnimCmd sAnimCmdAnimatedSpark2[] =
-{
+// wildbolt storm
+static const union AnimCmd sAnimCmdAnimatedSpark2[] = {
     ANIMCMD_FRAME((16 * 16) / (8 * 8) * 0, 8),
     ANIMCMD_FRAME((16 * 16) / (8 * 8) * 1, 8),
     ANIMCMD_FRAME((16 * 16) / (8 * 8) * 2, 8),
     ANIMCMD_JUMP(0)
 };
-
-static const union AnimCmd *const sAnimCmdTable_AnimatedSpark2[] =
-{
+static const union AnimCmd *const sAnimCmdTable_AnimatedSpark2[] = {
     sAnimCmdAnimatedSpark2,
 };
-
-const struct SpriteTemplate gSpriteTemplate_WildboltStormSpark =
-{
+const struct SpriteTemplate gSpriteTemplate_WildboltStormSpark = {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = sAnimCmdTable_AnimatedSpark2,
-    .callback = AnimParticleInVortex,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
 
-// Lunar Blessing/Lunar Dance
-const struct SpriteTemplate gSpriteTemplate_LunarDanceRing =
-{
+// lunar blessing/dance
+const struct SpriteTemplate gSpriteTemplate_LunarDanceRing = {
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineDouble_ObjBlend_64x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGuardRingAffineAnimTable,
-    .callback = SpriteCB_SurroundingRing,
+    .callback = SpriteCB_SurroundingRing
 };
 
-// Take Heart
-const struct SpriteTemplate gSpriteTemplate_TakeHeartFallingHeart =
-{
+// take heart
+const struct SpriteTemplate gSpriteTemplate_TakeHeartFallingHeart = {
     .tileTag = ANIM_TAG_RED_HEART,
     .paletteTag = ANIM_TAG_RED_HEART,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = SpriteCB_FallingObject,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FallingObject
 };
-
-const struct SpriteTemplate gSpriteTemplate_TakeHeartRing =
-{
+const struct SpriteTemplate gSpriteTemplate_TakeHeartRing = {
     .tileTag = ANIM_TAG_GUARD_RING,
     .paletteTag = ANIM_TAG_RED_HEART,
     .oam = &gOamData_AffineDouble_ObjBlend_64x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGuardRingAffineAnimTable,
-    .callback = SpriteCB_SurroundingRing,
+    .callback = SpriteCB_SurroundingRing
 };
 
-// Bitter Malice
-const struct SpriteTemplate gSpriteTemplate_BitterMaliceRing =
-{
+// bitter malice
+const struct SpriteTemplate gSpriteTemplate_BitterMaliceRing = {
     .tileTag = ANIM_TAG_PURPLE_RING,
     .paletteTag = ANIM_TAG_PURPLE_RING,
     .oam = &gOamData_AffineDouble_ObjNormal_16x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
 
-// Ultra Burst
+//ultra burst
 const struct SpriteTemplate gUltraBurstSymbolSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ULTRA_BURST_SYMBOL,
     .paletteTag = ANIM_TAG_ULTRA_BURST_SYMBOL,
     .oam = &gOamData_AffineDouble_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_LusterPurgeCircle,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
 const struct SpriteTemplate gAxeKickSpriteTemplate =
@@ -4230,6 +4838,8 @@ const struct SpriteTemplate gAxeKickSpriteTemplate =
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = &gAnims_HandsAndFeet[2],
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimBounceBallLand,
 };
 
@@ -4240,1013 +4850,1069 @@ const struct SpriteTemplate gZMoveSymbolSpriteTemplate =
     .tileTag = ANIM_TAG_Z_MOVE_SYMBOL,
     .paletteTag = ANIM_TAG_Z_MOVE_SYMBOL,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_LusterPurgeCircle,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gBlueZMoveEnergySpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_SWEAT_BEAD,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimEndureEnergy,
 };
-
 const struct SpriteTemplate gGreenZMoveEnergySpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_WHIP_HIT,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimEndureEnergy,
 };
-
 const struct SpriteTemplate gYellowZMoveEnergySpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_PAW_PRINT,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimEndureEnergy,
 };
-// Breakneck Blitz
+// breakneck blitz
 const struct SpriteTemplate gBreakneckBlitzDanceSpriteTemplate =
 {
     .tileTag = ANIM_TAG_HOLLOW_ORB,
     .paletteTag = ANIM_TAG_FLAT_ROCK,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimDragonDanceOrb,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDragonDanceOrb
 };
-
 const struct SpriteTemplate gBreakneckBlitzHitSpriteTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_FLAT_ROCK,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
-// All-Out Pummelling
+// all out pummelling
 const struct SpriteTemplate gAllOutPummelingOnslaughtSpriteTemplate =
 {
     .tileTag = ANIM_TAG_HANDS_AND_FEET,
     .paletteTag = ANIM_TAG_IMPACT,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
-    .callback = AnimJumpKick,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimJumpKick
 };
-// Supersonic Skystrike
-static const union AffineAnimCmd sSupersonicSkystrikeAffinePlayerSide[] =
-{
+// supersonic skystrike
+static const union AffineAnimCmd sSupersonicSkystrikeAffinePlayerSide[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xb9, 1),
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd sSupersonicSkystrikeAffineOpponentSide[] =
-{
+static const union AffineAnimCmd sSupersonicSkystrikeAffineOpponentSide[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x50, 1),
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd* const sSupersonicSkystrikeAffineAnimTable[] =
-{
+static const union AffineAnimCmd* const sSupersonicSkystrikeAffineAnimTable[] = {
     sSupersonicSkystrikeAffinePlayerSide,
     sSupersonicSkystrikeAffineOpponentSide,
 };
-
 const struct SpriteTemplate gSupersonicSkystrikeFlySpriteTemplate =
 {
     .tileTag = ANIM_TAG_BIRD,
     .paletteTag = ANIM_TAG_BIRD,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSupersonicSkystrikeAffineAnimTable,
-    .callback = AnimFlyBallAttack,
+    .callback = AnimFlyBallAttack
 };
-// Acid Downpour
+//acid downpour
 const struct SpriteTemplate gAcidDownpourReversalSpriteTemplate =
 {
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimReversalOrb,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimReversalOrb
 };
-
 const struct SpriteTemplate gAcidDownpourAuraSpriteTemplate =
 {
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-// Tectonic Rage
+//tectonic rage
 const struct SpriteTemplate gTectonicRageBlastBurnSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FIRE_PLUME,
     .paletteTag = ANIM_TAG_FIRE_PLUME,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FirePlume,
-    .callback = AnimBlastBurnTargetPlume,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBlastBurnTargetPlume
 };
-
 const struct SpriteTemplate gTectonicRageExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_EXPLOSION_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Continental Crush
+// continental crush
 const struct SpriteTemplate gContinentalCrushNeedleArmSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROCKS,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlyingRock,
-    .callback = AnimNeedleArmSpike,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
-
 const struct SpriteTemplate gContinentalCrushBigRockStompSpriteTemplate =
 {
     .tileTag = ANIM_TAG_REALLY_BIG_ROCK,
     .paletteTag = ANIM_TAG_REALLY_BIG_ROCK,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_LargeHailRock,
-    .callback = SpriteCB_FallingObject,
+    .callback = SpriteCB_FallingObject
 };
-
 const struct SpriteTemplate gContinentalCrushFocusEnergySpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
-
 const struct SpriteTemplate gContinentalCrushGrowingRockSpriteTemplate =
 {
     .tileTag = ANIM_TAG_REALLY_BIG_ROCK,
     .paletteTag = ANIM_TAG_REALLY_BIG_ROCK,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gContinentalCrushEruptionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROCKS,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .callback = AnimEruptionFallingRock,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEruptionFallingRock
 };
 
-// savage Spin-Out
+// savage spin out
 const struct SpriteTemplate gSavageSpinOutStringBlastSpriteTemplate =
 {
     .tileTag = ANIM_TAG_STRING,
     .paletteTag = ANIM_TAG_STRING,
     .oam = &gOamData_AffineOff_ObjNormal_64x32,
     .anims = gAffineAnims_AirWaveCrescent,
-    .callback = AnimAirWaveCrescent,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimAirWaveCrescent
 };
-
 const struct SpriteTemplate gSavageSpinOutCacoonSpriteTemplate =
 {
     .tileTag = ANIM_TAG_COCOON,
     .paletteTag = ANIM_TAG_COCOON,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_Bite,
-    .callback = AnimBite,
+    .callback = AnimBite
 };
-
 const struct SpriteTemplate gSavageSpinOutGreenChargeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gSavageSpinOutGreenCutSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CUT,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineOff_ObjBlend_32x32,
     .anims = gCuttingSliceAnimTable,
-    .callback = AnimCuttingSlice,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimCuttingSlice
 };
-
 const struct SpriteTemplate gSavageSpinOutWhiteExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Never-ending Nightmare
+// never ending nightmare
 const struct SpriteTemplate gNeverEndingNightmareRingAttackerSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gNeverEndingNightmareRingTargetSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gNeverEndingNightmareFocusEnergySpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
-
 const struct SpriteTemplate gNeverEndingNightmareHandSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ASSURANCE_HAND,
     .paletteTag = ANIM_TAG_ASSURANCE_HAND,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimNeedleArmSpike,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
-
 const struct SpriteTemplate gNeverEndingNightmareBlastBurnSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FIRE_PLUME,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FirePlume,
-    .callback = AnimBlastBurnTargetPlume,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBlastBurnTargetPlume
 };
-
 const struct SpriteTemplate gNeverEndingNightmareGeyserHexSpriteTemplate =
 {
     .tileTag = ANIM_TAG_VERTICAL_HEX,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = SpriteCB_GeyserTarget,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_GeyserTarget
 };
-
 const struct SpriteTemplate gNeverEndingNightmareExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Corkscrew Crash
+// corkscrew crash
 const struct SpriteTemplate gCorkscrewCrashMetalBitSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPIKES,
     .paletteTag = ANIM_TAG_SPIKES,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_TearDrop,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gCorkscrewCrashChargeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CORKSCREW,
     .paletteTag = ANIM_TAG_CORKSCREW,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gCorkscrewCrashCorkscrewFlyUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CORKSCREW,
     .paletteTag = ANIM_TAG_CORKSCREW,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
-
-static const union AffineAnimCmd sCorkscrewCrashFlyDownAffineOpponentSide[] =
-{
+static const union AffineAnimCmd sCorkscrewCrashFlyDownAffineOpponentSide[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x80, 1),
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd* const sCorkscrewCrashFlyDownAffineAnimTable[] =
-{
+static const union AffineAnimCmd* const sCorkscrewCrashFlyDownAffineAnimTable[] = {
     sCorkscrewCrashFlyDownAffineOpponentSide,
 };
-
 const struct SpriteTemplate gCorkscrewCrashCorkscrewFlyDownSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CORKSCREW,
     .paletteTag = ANIM_TAG_CORKSCREW,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sCorkscrewCrashFlyDownAffineAnimTable,
-    .callback = AnimStompFoot,
+    .callback = AnimStompFoot
 };
-
-static const union AffineAnimCmd sCorkscrewCrashStrikePlayerAffineAnims[] =
-{
+static const union AffineAnimCmd sCorkscrewCrashStrikePlayerAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xb9, 1),
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd sCorkscrewCrashStrikeTargetAffineAnims[] =
-{
+static const union AffineAnimCmd sCorkscrewCrashStrikeTargetAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x50, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd* const sCorkscrewCrashStrikeAffineAnimTable[] =
-{
+static const union AffineAnimCmd* const sCorkscrewCrashStrikeAffineAnimTable[] = {
     sCorkscrewCrashStrikePlayerAffineAnims,
     sCorkscrewCrashStrikeTargetAffineAnims,
 };
-
 const struct SpriteTemplate gCorkscrewCrashStrikeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CORKSCREW,
     .paletteTag = ANIM_TAG_CORKSCREW,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sCorkscrewCrashStrikeAffineAnimTable,
-    .callback = AnimFlyBallAttack,
+    .callback = AnimFlyBallAttack
 };
-
-static const union AffineAnimCmd sCorkscrewCrashLeftAffineAnims[] =
-{
+static const union AffineAnimCmd sCorkscrewCrashLeftAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x40, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd* const sCorkscrewCrashLeftAffineAnimTable[] =
-{
+static const union AffineAnimCmd* const sCorkscrewCrashLeftAffineAnimTable[] = {
     sCorkscrewCrashLeftAffineAnims,
 };
-
 const struct SpriteTemplate gCorkscrewCrashLeftUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CORKSCREW,
     .paletteTag = ANIM_TAG_CORKSCREW,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sCorkscrewCrashLeftAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
 const struct SpriteTemplate gCorkscrewCrashLeftDownSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CORKSCREW,
     .paletteTag = ANIM_TAG_CORKSCREW,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sCorkscrewCrashLeftAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
-static const union AffineAnimCmd sCorkscrewCrashRightUpAffineAnims[] =
-{
+static const union AffineAnimCmd sCorkscrewCrashRightUpAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xc2, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd* const sCorkscrewCrashRightUpAffineAnimTable[] =
-{
+static const union AffineAnimCmd* const sCorkscrewCrashRightUpAffineAnimTable[] = {
     sCorkscrewCrashRightUpAffineAnims,
 };
-
 const struct SpriteTemplate gCorkscrewCrashRightUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CORKSCREW,
     .paletteTag = ANIM_TAG_CORKSCREW,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sCorkscrewCrashRightUpAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
-static const union AffineAnimCmd sCorkscrewCrashRightDownAffineAnims[] =
-{
+static const union AffineAnimCmd sCorkscrewCrashRightDownAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xba, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd* const sCorkscrewCrashRightDownAffineAnimTable[] =
-{
+static const union AffineAnimCmd* const sCorkscrewCrashRightDownAffineAnimTable[] = {
     sCorkscrewCrashRightDownAffineAnims,
 };
-
 const struct SpriteTemplate gCorkscrewCrashRightDownSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CORKSCREW,
     .paletteTag = ANIM_TAG_CORKSCREW,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sCorkscrewCrashRightDownAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
 
-// Inferno Overdrive
+// inferno overdrive
 const struct SpriteTemplate gInfernoOverdriveSuperpowerSpriteTemplate =
 {
     .tileTag = ANIM_TAG_METEOR,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &sGrowingSuperpowerOAM,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_GrowingSuperpower,
-    .callback = SpriteCB_GrowingSuperpower,
+    .callback = SpriteCB_GrowingSuperpower
 };
-
 const struct SpriteTemplate gInfernoOverdriveChargeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gInfernoOverdriveExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_EXPLOSION_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Hydro Vortex
+// hydro vortex
 const struct SpriteTemplate gHydroVortexSuperpowerSpriteTemplate =
 {
     .tileTag = ANIM_TAG_METEOR,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &sGrowingSuperpowerOAM,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_GrowingSuperpower,
-    .callback = SpriteCB_GrowingSuperpower,
+    .callback = SpriteCB_GrowingSuperpower
 };
-
 const struct SpriteTemplate gHydroVortexHurricaneSpriteTemplate =
 {
     .tileTag = ANIM_TAG_GUST,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_32x64,
-    .callback = AnimEllipticalGust,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEllipticalGust
 };
-
 const struct SpriteTemplate gHydroVortexImpactSpriteTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
 
-// Bloom Doom
+// bloom doom
 const struct SpriteTemplate gBloomDoomPetalSpinSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FLOWER,
     .paletteTag = ANIM_TAG_FLOWER,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gPetalDanceBigFlowerAnimTable,
-    .callback = AnimFireSpiralOutward,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireSpiralOutward
 };
-
 const struct SpriteTemplate gBloomDoomGreenChargeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gBloomDoomHurricaneSpriteTemplate =
 {
     .tileTag = ANIM_TAG_GUST,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_32x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimEllipticalGustAttacker,
 };
-
 const struct SpriteTemplate gBloomDoomFlowerGeyserSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FLOWER,
     .paletteTag = ANIM_TAG_FLOWER,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gPetalDanceBigFlowerAnimTable,
-    .callback = SpriteCB_Geyser,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Geyser
 };
-
 const struct SpriteTemplate gBloomDoomGreenBeamSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
-
 const struct SpriteTemplate gBloomDoomPetalStarSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FLOWER,
     .paletteTag = ANIM_TAG_FLOWER,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gPetalDanceBigFlowerAnimTable,
-    .callback = AnimNeedleArmSpike,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimNeedleArmSpike
 };
-
 const struct SpriteTemplate gBloomDoomExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION,
     .paletteTag = ANIM_TAG_RAZOR_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Gigavolt Havoc
+// gigavolt havoc
 const struct SpriteTemplate gGigavoltHavocChargingSpearSpriteTemplate =
 {
     .tileTag = ANIM_TAG_HAVOC_SPEAR,
     .paletteTag = ANIM_TAG_HAVOC_SPEAR,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gGigavoltHavocLaunchSpearSpriteTemplate =
 {
     .tileTag = ANIM_TAG_HAVOC_SPEAR,
     .paletteTag = ANIM_TAG_HAVOC_SPEAR,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimSuperpowerFireball,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSuperpowerFireball
 };
-
 const struct SpriteTemplate gGigavoltHavocRingsSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gGigavoltHavocGeyserSpriteTemplate =
 {
     .tileTag = ANIM_TAG_VERTICAL_HEX,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = SpriteCB_GeyserTarget,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_GeyserTarget
 };
 
-// Shattered Psyche
+// shattered psyche
 const struct SpriteTemplate gShatteredPsycheReflectHitSpriteTemplate =
 {
     .tileTag = ANIM_TAG_BLUE_LIGHT_WALL,
     .paletteTag = ANIM_TAG_BLUE_LIGHT_WALL,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
-
 const struct SpriteTemplate gShatteredPsychePinkChargeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gShatteredPsycheRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Subzero Slammer
+// subzero slammer
 const struct SpriteTemplate gSubzeroSlammerIceSpinSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ICE_CRYSTALS,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineNormal_ObjBlend_8x16,
     .anims = gAnims_IceCrystalLarge,
+    .images = NULL,
     .affineAnims = gAffineAnims_IceCrystalHit,
-    .callback = AnimFireSpiralOutward,
+    .callback = AnimFireSpiralOutward
 };
-
 const struct SpriteTemplate gSubzeroSlammerExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_EXPLOSION_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gSubzeroSlammerIceSwirlSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ICE_CRYSTALS,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineNormal_ObjBlend_8x16,
     .anims = gAnims_IceCrystalLarge,
+    .images = NULL,
     .affineAnims = gAffineAnims_IceCrystalHit,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
 
-// Devastating Drake
-static const union AffineAnimCmd sDevastatingDrakeStrikePlayer[] =
-{
+// devastating drake
+static const union AffineAnimCmd sDevastatingDrakeStrikePlayer[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xb9, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd sDevastatingDrakeStrikeOpponent[] =
-{
+static const union AffineAnimCmd sDevastatingDrakeStrikeOpponent[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x50, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd* const sDevastatingDrakeStrikeAffineAnimTable[] =
-{
+static const union AffineAnimCmd* const sDevastatingDrakeStrikeAffineAnimTable[] = {
     sDevastatingDrakeStrikePlayer,
     sDevastatingDrakeStrikeOpponent,
 };
-
-static const union AffineAnimCmd sDevastatingDrakeFlyUpAffineAnims[] =
-{
+static const union AffineAnimCmd sDevastatingDrakeFlyUpAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0, 1),
     AFFINEANIMCMD_END
 };
-
 static const union AffineAnimCmd* const sDevastatingDrakeFlyUpAffineAnimTable[] =  {
     sDevastatingDrakeFlyUpAffineAnims,
     sDevastatingDrakeFlyUpAffineAnims
 };
-
-static const union AffineAnimCmd sDevastatingDrakeRightAffineAnims[] =
-{
+static const union AffineAnimCmd sDevastatingDrakeRightAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xc2, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd* const sDevastatingDrakeRightAffineAnimTable[] =
-{
+static const union AffineAnimCmd* const sDevastatingDrakeRightAffineAnimTable[] = {
     sDevastatingDrakeRightAffineAnims,
     sDevastatingDrakeRightAffineAnims
 };
-
-static const union AffineAnimCmd sDevastatingDrakeLeftAffineAnims[] =
-{
+static const union AffineAnimCmd sDevastatingDrakeLeftAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x40, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd* const sDevastatingDrakeLeftAffineAnimTable[] =
-{
+static const union AffineAnimCmd* const sDevastatingDrakeLeftAffineAnimTable[] = {
     sDevastatingDrakeLeftAffineAnims,
     sDevastatingDrakeLeftAffineAnims,
 };
-
 const struct SpriteTemplate gDevastatingDrakePurpleEnergySpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
-
 const struct SpriteTemplate gDevastatingDrakeShockwaveSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingShockWaveOrb,
+    .callback = AnimGrowingShockWaveOrb
 };
-
 const struct SpriteTemplate gDevastatingDrakeDrakeUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PURPLE_DRAKE,
     .paletteTag = ANIM_TAG_PURPLE_DRAKE,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sDevastatingDrakeFlyUpAffineAnimTable,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gDevastatingDrakeRightSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PURPLE_DRAKE,
     .paletteTag = ANIM_TAG_PURPLE_DRAKE,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sDevastatingDrakeRightAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
 const struct SpriteTemplate gDevastatingDrakeLeftSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PURPLE_DRAKE,
     .paletteTag = ANIM_TAG_PURPLE_DRAKE,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sDevastatingDrakeLeftAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
 const struct SpriteTemplate gDevastatingDrakeStrikeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PURPLE_DRAKE,
     .paletteTag = ANIM_TAG_PURPLE_DRAKE,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sDevastatingDrakeStrikeAffineAnimTable,
-    .callback = AnimFlyBallAttack,
+    .callback = AnimFlyBallAttack
 };
-
 const struct SpriteTemplate gDevastatingDrakePurpleBlastSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FIRE_PLUME,
     .paletteTag = ANIM_TAG_FIRE_PLUME,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FirePlume,
-    .callback = AnimBlastBurnTargetPlume,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBlastBurnTargetPlume
 };
-
 const struct SpriteTemplate gDevastatingDrakeHexSpriteTemplate =
 {
     .tileTag = ANIM_TAG_VERTICAL_HEX,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gRazorLeafParticleAnimTable,
-    .callback = SpriteCB_Geyser,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Geyser
 };
-
 const struct SpriteTemplate gDevastatingDrakeExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION,
     .paletteTag = ANIM_TAG_EXPLOSION,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gDevastatingDrakeExplosion2SpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_EXPLOSION_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Black Hole Eclipse
+// black hole eclipse
 const struct SpriteTemplate gBlackHoleEclipseShockwaveSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_BLACK_BALL_2,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingShockWaveOrb,
+    .callback = AnimGrowingShockWaveOrb
 };
-
 const struct SpriteTemplate gBlackHoleEclipseBlueRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gBlackHoleEclipseBlackRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
-    .paletteTag = ANIM_TAG_SHADOW_BALL,
+    .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gBlackHoleEclipseRedExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gBlackHoleEclipseWispSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WISP_ORB,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = gAnims_WillOWispOrb,
-    .callback = AnimWillOWispOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimWillOWispOrb
 };
-
 const struct SpriteTemplate gBlackHoleEclipseRedRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gBlackHoleEclipseBlueRingInwardsSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gBlackHoleEclipseRedRingInwardsSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
-static const union AffineAnimCmd sGrowingBackHoleTargetAffineCmds[] =
-{
+static const union AffineAnimCmd sGrowingBackHoleTargetAffineCmds[] = {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
     AFFINEANIMCMD_FRAME(0, 0, -10, 0x88),
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd *const gGrowingBlackHoleTargetAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const gGrowingBlackHoleTargetAffineAnimTable[] = {
     sGrowingBackHoleTargetAffineCmds,
 };
-
 const struct SpriteTemplate gBlackHoleEclipseHoleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SHADOW_BALL,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGrowingBlackHoleTargetAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
-static const union AffineAnimCmd sShrinkingBlackHoleAffineCmds[] =
-{
+static const union AffineAnimCmd sShrinkingBlackHoleAffineCmds[] = {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
     AFFINEANIMCMD_FRAME(-0x10, -0x10, 0xf6, 8),
     AFFINEANIMCMD_END_ALT(1),
 };
-
-static const union AffineAnimCmd *const gShrinkingBlackHoleAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const gShrinkingBlackHoleAffineAnimTable[] = {
     sShrinkingBlackHoleAffineCmds,
 };
-
 const struct SpriteTemplate gBlackHoleEclipseHoleShrinkSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SHADOW_BALL,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gShrinkingBlackHoleAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
-static const union AffineAnimCmd sGrowingBackHoleAffineCmds[] =
-{
+static const union AffineAnimCmd sGrowingBackHoleAffineCmds[] = {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
     AFFINEANIMCMD_FRAME(0, 0, -10, 0x48),
     AFFINEANIMCMD_END,
 };
-
-static const union AffineAnimCmd *const gGrowingBlackHoleAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const gGrowingBlackHoleAffineAnimTable[] = {
     sGrowingBackHoleAffineCmds,
 };
-
 const struct SpriteTemplate gBlackHoleEclipseHoleUserSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SHADOW_BALL,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gGrowingBlackHoleAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gTargetTwinkleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_4,
     .paletteTag = ANIM_TAG_SPARKLE_4,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_SpinningSparkle,
-    .callback = SpriteCB_TwinkleOnBattler,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_TwinkleOnBattler
 };
 
-// Twinkle Tackle
-static const union AffineAnimCmd sTwinkleTackleStarPlayerAffineAnims[] =
-{
+// twinkle tackle
+static const union AffineAnimCmd sTwinkleTackleStarPlayerAffineAnims[] = {
     AFFINEANIMCMD_FRAME(8, 8, 0, 0),
     AFFINEANIMCMD_FRAME(0x10, 0x10, 0x0, 0x1e),
     AFFINEANIMCMD_END_ALT(1),
 };
-
-static const union AffineAnimCmd sTwinkleTackleStarOpponentAffineAnims[] =
-{
+static const union AffineAnimCmd sTwinkleTackleStarOpponentAffineAnims[] = {
     AFFINEANIMCMD_FRAME(8, 8, 0, 0),
     AFFINEANIMCMD_FRAME(0x20, 0x20, 0, 0xf),
     AFFINEANIMCMD_END_ALT(1),
 };
-
-static const union AffineAnimCmd *const sTwinkleTackleStarAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sTwinkleTackleStarAffineAnimTable[] = {
     sTwinkleTackleStarPlayerAffineAnims,
     sTwinkleTackleStarOpponentAffineAnims
 };
-
 const struct SpriteTemplate gTwinkleTacklePinkStarSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_2,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gGrantingStarsAnimTable,
-    .callback = AnimGrantingStars,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimGrantingStars
 };
-
 const struct SpriteTemplate gTwinkleTacklePinkRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_PINK_PETAL,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gTwinkleTackleStarGrowSpriteTemplate =
 {
     .tileTag = ANIM_TAG_YELLOW_STAR,
     .paletteTag = ANIM_TAG_YELLOW_STAR,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sTwinkleTackleStarAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gTwinkleTackleTwinkleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_4,
     .paletteTag = ANIM_TAG_SPARKLE_4,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_SpinningSparkle,
-    .callback = SpriteCB_TwinkleOnBattler,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_TwinkleOnBattler
 };
-
 const struct SpriteTemplate gTwinkleTackleDigStarSpriteTemplate =
 {
     .tileTag = ANIM_TAG_YELLOW_STAR,
     .paletteTag = ANIM_TAG_YELLOW_STAR,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
-    .callback = AnimDirtPlumeParticle,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDirtPlumeParticle
 };
-
 const struct SpriteTemplate gTwinkleTackleYellowImpactSpriteTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_YELLOW_STAR,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
-
 const struct SpriteTemplate gTwinkleTackleImpactStarsSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PAIN_SPLIT,
     .paletteTag = ANIM_TAG_YELLOW_STAR,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimDizzyPunchDuck,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDizzyPunchDuck
 };
 
-// Catastropika
+// catastrokpika
 const struct SpriteTemplate gCatastrokpikaSuperpowerSpriteTemplate =
 {
     .tileTag = ANIM_TAG_METEOR,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &sGrowingSuperpowerOAM,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_GrowingSuperpower,
-    .callback = SpriteCB_GrowingSuperpower,
+    .callback = SpriteCB_GrowingSuperpower
 };
 
 // 10e6 volt thunderbolt
@@ -5255,1237 +5921,1328 @@ const struct SpriteTemplate g10MillionVoltBoltYellowFlySpriteTemplate =
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
+    .callback = AnimFlyBallUp
 };
-
 const struct SpriteTemplate g10MillionVoltBoltShockwaveSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
     .callback = AnimGrowingShockWaveOrbOnTarget,
 };
-
 const struct SpriteTemplate g10MillionVoltBoltRedBeamSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
-
 const struct SpriteTemplate g10MillionVoltBoltBlueBeamSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
-
 const struct SpriteTemplate g10MillionVoltBoltPinkBeamSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_BERRY_EATEN,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
-
 const struct SpriteTemplate g10MillionVoltBoltYellowBeamSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_ELECTRIC_ORBS,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
-
 const struct SpriteTemplate g10MillionVoltBoltGreenBeamSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
-
 const struct SpriteTemplate g10MillionVoltBoltPurpleBeamSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
 
-// Stoked Sparksurfer
+// stoked sparksurfer
 const struct SpriteTemplate gStokedSparksurferFlySpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_SPARK_2,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
+    .callback = AnimFlyBallUp
 };
 
-// Extreme Evoboost
+// extreme evoboost
 const struct SpriteTemplate gExtremeEvoboostRedChargeUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gExtremeEvoboostPinkChargeUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_BERRY_EATEN,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gExtremeEvoboostIceChargeUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gExtremeEvoboostBlackChargeUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_WISP_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gExtremeEvoboostBlueChargeUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gExtremeEvoboostPurpleChargeUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gExtremeEvoboostYellowChargeUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gExtremeEvoboostGreenChargeUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gExtremeEvoboostRedChargeCircleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimExtremeEvoboostCircle,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimExtremeEvoboostCircle
 };
-
 const struct SpriteTemplate gExtremeEvoboostPinkChargeCircleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_BERRY_EATEN,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimExtremeEvoboostCircle,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimExtremeEvoboostCircle
 };
-
 const struct SpriteTemplate gExtremeEvoboostIceChargeCircleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimExtremeEvoboostCircle,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimExtremeEvoboostCircle
 };
-
 const struct SpriteTemplate gExtremeEvoboostBlackChargeCircleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_WISP_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimExtremeEvoboostCircle,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimExtremeEvoboostCircle
 };
-
 const struct SpriteTemplate gExtremeEvoboostBlueChargeCircleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimExtremeEvoboostCircle,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimExtremeEvoboostCircle
 };
-
 const struct SpriteTemplate gExtremeEvoboostPurpleChargeCircleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimExtremeEvoboostCircle,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimExtremeEvoboostCircle
 };
-
 const struct SpriteTemplate gExtremeEvoboostYellowChargeCircleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimExtremeEvoboostCircle,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimExtremeEvoboostCircle
 };
-
 const struct SpriteTemplate gExtremeEvoboostGreenChargeCircleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimExtremeEvoboostCircle,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimExtremeEvoboostCircle
 };
-
 const struct SpriteTemplate gExtremeEvoboostRedStockpileSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gStockpileAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
-
 const struct SpriteTemplate gExtremeEvoboostPinkStockpileSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_BERRY_EATEN,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gStockpileAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
-
 const struct SpriteTemplate gExtremeEvoboostIceStockpileSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_ICE_CHUNK,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gStockpileAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
-
 const struct SpriteTemplate gExtremeEvoboostBlackStockpileSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_WISP_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gStockpileAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
-
 const struct SpriteTemplate gExtremeEvoboostBlueStockpileSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gStockpileAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
-
 const struct SpriteTemplate gExtremeEvoboostPurpleStockpileSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gStockpileAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
-
 const struct SpriteTemplate gExtremeEvoboostYellowStockpileSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gStockpileAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
-
 const struct SpriteTemplate gExtremeEvoboostGreenStockpileSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gStockpileAbsorptionOrbAffineAnimTable,
-    .callback = AnimPowerAbsorptionOrb,
+    .callback = AnimPowerAbsorptionOrb
 };
 
-// Pulverizing Pancake
+// pulverizing pancake
 const struct SpriteTemplate gPulverizingPancakeRedDetectSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_4,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_SpinningSparkle,
-    .callback = AnimSpinningSparkle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpinningSparkle
 };
-
 const struct SpriteTemplate gPulverizingPancakeExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION,
     .paletteTag = ANIM_TAG_ELECTRIC_ORBS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gPulverizingPancakeYellowRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_ELECTRIC_ORBS,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Genesis Supernova
+// genesis supernova
 const struct SpriteTemplate gGenesisSupernovaOrbRiseSpriteTemplate =
 {
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_JAB,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
     .anims = gAnims_PoisonProjectile,
+    .images = NULL,
     .affineAnims = gAffineAnims_Bubble,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
 const struct SpriteTemplate gGenesisSupernovaReversalSpriteTemplate =
 {
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_JAB,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimReversalOrb,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimReversalOrb
 };
-
 const struct SpriteTemplate gGenesisSupernovaSpinUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_JAB,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gGenesisSupernovaChargeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_POISON_JAB,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gGenesisSupernovaSuperpowerSpriteTemplate =
 {
     .tileTag = ANIM_TAG_METEOR,
     .paletteTag = ANIM_TAG_WISP_ORB,
     .oam = &sGrowingSuperpowerOAM,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_GrowingSuperpower,
-    .callback = SpriteCB_GrowingSuperpower,
+    .callback = SpriteCB_GrowingSuperpower
 };
-
 const struct SpriteTemplate gGenesisSupernovaBubbleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_POISON_JAB,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
     .anims = gAnims_PoisonProjectile,
+    .images = NULL,
     .affineAnims = gAffineAnims_Bubble,
-    .callback = AnimBubbleEffect,
+    .callback = AnimBubbleEffect
 };
-
 const struct SpriteTemplate gGenesisSupernovaExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION,
     .paletteTag = ANIM_TAG_WISP_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Sinister Arrow Raid
-static const union AffineAnimCmd sArrowRaidFlyStrikePlayerAffineAnims[] =
-{
+// sinister arrow raid
+static const union AffineAnimCmd sArrowRaidFlyStrikePlayerAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xb9, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd sArrowRaidFlyStrikeOpponentAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidFlyStrikeOpponentAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x50, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidFlyStrikeAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidFlyStrikeAffineAnimTable[] = {
     sArrowRaidFlyStrikePlayerAffineAnims,
     sArrowRaidFlyStrikeOpponentAffineAnims
 };
-
-static const union AffineAnimCmd sArrowRaidFlyRightAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidFlyRightAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xc2, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidFlyRightAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidFlyRightAffineAnimTable[] = {
     sArrowRaidFlyRightAffineAnims,
     sArrowRaidFlyRightAffineAnims
 };
-
-static const union AffineAnimCmd sArrowRaidFlyLeftAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidFlyLeftAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x40, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidFlyLeftAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidFlyLeftAffineAnimTable[] = {
     sArrowRaidFlyLeftAffineAnims,
     sArrowRaidFlyLeftAffineAnims
 };
-
 const struct SpriteTemplate gArrowRaidExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gArrowRaidFlyUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
+    .callback = AnimFlyBallUp
 };
-
 const struct SpriteTemplate gArrowRaidFlyRightSpriteTemplate =
 {
     .tileTag = ANIM_TAG_BIRD,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidFlyRightAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
 const struct SpriteTemplate gArrowRaidFlyLeftSpriteTemplate =
 {
     .tileTag = ANIM_TAG_BIRD,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidFlyLeftAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
 const struct SpriteTemplate gArrowRaidFlyStrikeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_BIRD,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidFlyStrikeAffineAnimTable,
-    .callback = AnimFlyBallAttack,
+    .callback = AnimFlyBallAttack
 };
-
-static const union AffineAnimCmd sArrowRaidArrowUpAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidArrowUpAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xa0, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidArrowUpAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidArrowUpAffineAnimTable[] = {
     sArrowRaidArrowUpAffineAnims,
 };
-
 const struct SpriteTemplate gArrowRaidArrowUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPIRIT_ARROW,
     .paletteTag = ANIM_TAG_SPIRIT_ARROW,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidArrowUpAffineAnimTable,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
-
-static const union AffineAnimCmd sArrowRaidArrowRightUpAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidArrowRightUpAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x75, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidArrowRightUpAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidArrowRightUpAffineAnimTable[] = {
     sArrowRaidArrowRightUpAffineAnims,
 };
-
 const struct SpriteTemplate gArrowRaidRightUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPIRIT_ARROW,
     .paletteTag = ANIM_TAG_SPIRIT_ARROW,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidArrowRightUpAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
-static const union AffineAnimCmd sArrowRaidRightDownAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidRightDownAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x60, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidRightDownAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidRightDownAffineAnimTable[] = {
     sArrowRaidRightDownAffineAnims,
 };
-
 const struct SpriteTemplate gArrowRaidRightDownSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPIRIT_ARROW,
     .paletteTag = ANIM_TAG_SPIRIT_ARROW,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidRightDownAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
-static const union AffineAnimCmd sArrowRaidArrowLeftUpAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidArrowLeftUpAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xe0, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidLeftUpAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidLeftUpAffineAnimTable[] = {
     sArrowRaidArrowLeftUpAffineAnims,
 };
-
 const struct SpriteTemplate gArrowRaidLeftUpSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPIRIT_ARROW,
     .paletteTag = ANIM_TAG_SPIRIT_ARROW,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidLeftUpAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
-static const union AffineAnimCmd sArrowRaidFaceUpLeftAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidFaceUpLeftAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xe0, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidFaceUpLeftAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidFaceUpLeftAffineAnimTable[] = {
     sArrowRaidFaceUpLeftAffineAnims,
 };
-
 const struct SpriteTemplate gArrowRaidFaceUpLeftSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPIRIT_ARROW,
     .paletteTag = ANIM_TAG_SPIRIT_ARROW,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidFaceUpLeftAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
-static const union AffineAnimCmd sArrowRaidArrowFaceRightAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidArrowFaceRightAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x60, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidArrowFaceRightAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidArrowFaceRightAffineAnimTable[] = {
     sArrowRaidArrowFaceRightAffineAnims
 };
-
 const struct SpriteTemplate gArrowRaidRightSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPIRIT_ARROW,
     .paletteTag = ANIM_TAG_SPIRIT_ARROW,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidArrowFaceRightAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
-static const union AffineAnimCmd sArrowRaidLeftDownAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidLeftDownAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xd0, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidLeftDownAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidLeftDownAffineAnimTable[] = {
     sArrowRaidLeftDownAffineAnims
 };
-
 const struct SpriteTemplate gArrowRaidLeftDownSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPIRIT_ARROW,
     .paletteTag = ANIM_TAG_SPIRIT_ARROW,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidLeftDownAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
-
-static const union AffineAnimCmd sArrowRaidOnslaughtAffineAnims[] =
-{
+static const union AffineAnimCmd sArrowRaidOnslaughtAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x30, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sArrowRaidOnslaughtAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sArrowRaidOnslaughtAffineAnimTable[] = {
     sArrowRaidOnslaughtAffineAnims
 };
-
 const struct SpriteTemplate gArrowRaidArrowOnslaughtSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPIRIT_ARROW,
     .paletteTag = ANIM_TAG_SPIRIT_ARROW,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidOnslaughtAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
 
-// Malicious Moonsault
+// malicious moonsault
 const struct SpriteTemplate gMaliciousMoonsaultRedFlySpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
+    .callback = AnimFlyBallUp
 };
-
 const struct SpriteTemplate gMaliciousMoonsaultRedBounceSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_BounceBallLand,
-    .callback = AnimBounceBallLand,
+    .callback = AnimBounceBallLand
 };
-
 const struct SpriteTemplate gMaliciousMoonsaultRedImpactSpriteTemplate =
 {
     .tileTag = ANIM_TAG_IMPACT,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_HitSplat,
-    .callback = AnimHitSplatBasic,
+    .callback = AnimHitSplatBasic
 };
-
 const struct SpriteTemplate gMaliciousMoonsaultFireblastSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SMALL_EMBER,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FireBlastCross,
-    .callback = AnimFireCross,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFireCross
 };
-
 const struct SpriteTemplate gMaliciousMoonsaultExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_EXPLOSION_2,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Oceanic Operetta
+// oceanic operetta
 const struct SpriteTemplate gOceanOperaSpotlightSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPOTLIGHT,
     .paletteTag = ANIM_TAG_SPOTLIGHT,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gSpotlightAffineAnimTable,
     .callback = AnimOceanicOperettaSpotlight,
 };
-
 const struct SpriteTemplate gOceanOperaBlueFlareSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
-
 const struct SpriteTemplate gOceanOperaBlueChargeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gOceanOperaBlueRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gOceanOperaMovingOrbsSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimThrowMistBall,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimThrowMistBall
 };
-
 const struct SpriteTemplate gOceanOperaBlueOrbsSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
-    .callback = AnimBite,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBite
 };
-
 const struct SpriteTemplate gOceanOperaExpandingRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingExpandingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gOceanOperaExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gOceanOperaSparkleSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_2,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gGrantingStarsAnimTable,
-    .callback = AnimGrantingStars,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimGrantingStars
 };
 
-// Splintered Stormshards
+// splintered stormshards
 const struct SpriteTemplate gSplinteredShardsFlySpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
+    .callback = AnimFlyBallUp
 };
-
 const struct SpriteTemplate gSplinteredShardsExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gSplinteredShardsRisingSpearSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ICICLE_SPEAR,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .callback = AnimAssistPawprint,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimAssistPawprint
 };
-
-static const union AffineAnimCmd sSplinteredShardsOpponentSteepAffineAnims[] =
-{
+static const union AffineAnimCmd sSplinteredShardsOpponentSteepAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xca, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sSplinteredShardsOpponentSteepAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sSplinteredShardsOpponentSteepAffineAnimTable[] = {
     sSplinteredShardsOpponentSteepAffineAnims,
 };
-
 const struct SpriteTemplate gSplinteredShardsSplinterOpponentSteepSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ICICLE_SPEAR,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSplinteredShardsOpponentSteepAffineAnimTable,
-    .callback = AnimJumpKick,
+    .callback = AnimJumpKick
 };
-
-static const union AffineAnimCmd sSplinteredShardsOpponentShallowAffineAnims[] =
-{
+static const union AffineAnimCmd sSplinteredShardsOpponentShallowAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0xb9, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sSplinteredShardsOpponentShallowAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sSplinteredShardsOpponentShallowAffineAnimTable[] = {
     sSplinteredShardsOpponentShallowAffineAnims
 };
-
 const struct SpriteTemplate gSplinteredShardsSplinterOpponentShallowSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ICICLE_SPEAR,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSplinteredShardsOpponentShallowAffineAnimTable,
-    .callback = AnimJumpKick,
+    .callback = AnimJumpKick
 };
-
-static const union AffineAnimCmd sSplinteredShardsPlayerSteepAffineAnims[] =
-{
+static const union AffineAnimCmd sSplinteredShardsPlayerSteepAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x60, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sSplinteredShardsPlayerSteepAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sSplinteredShardsPlayerSteepAffineAnimTable[] = {
     sSplinteredShardsPlayerSteepAffineAnims
 };
-
 const struct SpriteTemplate gSplinteredShardsSplinterPlayerSteepSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ICICLE_SPEAR,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSplinteredShardsPlayerSteepAffineAnimTable,
-    .callback = AnimJumpKick,
+    .callback = AnimJumpKick
 };
-
-static const union AffineAnimCmd sSplinteredShardsPlayerShallowAffineAnims[] =
-{
+static const union AffineAnimCmd sSplinteredShardsPlayerShallowAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0, 0, 0x50, 1),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sSplinteredShardsPlayerShallowAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sSplinteredShardsPlayerShallowAffineAnimTable[] = {
     sSplinteredShardsPlayerShallowAffineAnims
 };
-
 const struct SpriteTemplate gSplinteredShardsSplinterPlayerShallowSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ICICLE_SPEAR,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSplinteredShardsPlayerShallowAffineAnimTable,
-    .callback = AnimJumpKick,
+    .callback = AnimJumpKick
 };
 
-// Let's Snuggle Forever
+// lets snuggle forever
 const struct SpriteTemplate gSnuggleForeverEyesSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_4,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_SpinningSparkle,
-    .callback = AnimSpinningSparkle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpinningSparkle
 };
-
 const struct SpriteTemplate gSnuggleForeverStarSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PAIN_SPLIT,
     .paletteTag = ANIM_TAG_DUCK,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimDizzyPunchDuck,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimDizzyPunchDuck
 };
-
 const struct SpriteTemplate gSnuggleForeverHeartSpriteTemplate =
 {
     .tileTag = ANIM_TAG_MAGENTA_HEART,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimMagentaHeart,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMagentaHeart
 };
 
-// Clangorous Soulblaze
+// clangorous soulblaze
 const struct SpriteTemplate gClangoorousSoulblazeWhiteFlySpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
+    .callback = AnimFlyBallUp
 };
-
 const struct SpriteTemplate gClangoorousSoulblazePurpleSwirlSpriteTemplate =
 {
     .tileTag = ANIM_TAG_WATER_ORB,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gAnims_WaterMudOrb,
+    .images = NULL,
     .affineAnims = gAffineAnims_Whirlpool,
-    .callback = AnimParticleInVortex,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gClangoorousSoulblazePurpleChargeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gClangoorousSoulblazePulseSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjBlend_64x64,
-    .callback = TranslateAnimSpriteToTargetMonLocation,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = TranslateAnimSpriteToTargetMonLocation
 };
 
-// Guardian of Alola
+// guardian of alola
 const struct SpriteTemplate gGuardianOfAlolaFistSpriteTemplate =
 {
     .tileTag = ANIM_TAG_HORSESHOE_SIDE_FIST,
     .paletteTag = ANIM_TAG_HORSESHOE_SIDE_FIST,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .callback = AnimStompFoot,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimStompFoot
 };
-
 const struct SpriteTemplate gGuardianOfAlolaDirtGeyserSpriteTemplate =
 {
     .tileTag = ANIM_TAG_MUD_SAND,
     .paletteTag = ANIM_TAG_MUD_SAND,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimMudSportDirt,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimMudSportDirt
 };
 
-// Searing Sunraze Smash
-static const union AffineAnimCmd sSearingSunrazeSmashWormholeGrowingAffineAnims[] =
-{
+// seering sunraze smash
+static const union AffineAnimCmd sSearingSunrazeSmashWormholeGrowingAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
     AFFINEANIMCMD_FRAME(0, 0, 0xf8, 0x88),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sSearingSunrazeSmashWormholeGrowingAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sSearingSunrazeSmashWormholeGrowingAffineAnimTable[] = {
     sSearingSunrazeSmashWormholeGrowingAffineAnims
 };
-
 const struct SpriteTemplate gSearingSunrazeSmashGrowWormholeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SHADOW_BALL,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSearingSunrazeSmashWormholeGrowingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gSearingSunrazeSmashBlueRingInwardsSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gSearingSunrazeSmashWhiteRingInwardsSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gSearingSunrazeSmashCrossImpactSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CROSS_IMPACT,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineOff_ObjBlend_32x32,
-    .callback = AnimCrossImpact,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimCrossImpact
 };
-
 const struct SpriteTemplate gSearingSunrazeSmashWhiteCutSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CUT,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineOff_ObjBlend_32x32,
     .anims = gCuttingSliceAnimTable,
-    .callback = AnimCuttingSlice,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimCuttingSlice
 };
-
 const struct SpriteTemplate gSearingSunrazeSmashInfernoOrbSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingChargeOrb,
+    .callback = AnimGrowingChargeOrb
 };
-
 const struct SpriteTemplate gSearingSunrazeSmashShockwaveSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingShockWaveOrbOnTarget,
+    .callback = AnimGrowingShockWaveOrbOnTarget
 };
-
 const struct SpriteTemplate gSearingSunrazeSmashRedFlySpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_VERTICAL_HEX,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
+    .callback = AnimFlyBallUp
 };
 
-// Menacing Moonraze Maelstrom
+// menacing moonraze maelstrom
 const struct SpriteTemplate gMoonrazeMaelstromBlueBuffSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromBlackBuffSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromPurpleBuffSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromBlackSparklesSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARKLE_2,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gGrantingStarsAnimTable,
-    .callback = AnimGrantingStars,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimGrantingStars
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromBlueRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromWhiteRingSpriteTemplate =
 {
     .tileTag = ANIM_TAG_THIN_RING,
     .paletteTag = ANIM_TAG_AIR_WAVE_2,
     .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gThinRingShrinkingAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromSuperpowerSpriteTemplate =
 {
     .tileTag = ANIM_TAG_METEOR,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineOff_ObjNormal_64x64,
-    .callback = AnimSuperpowerFireball,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSuperpowerFireball
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromBlackOrbsSpriteTemplate =
 {
     .tileTag = ANIM_TAG_POISON_BUBBLE,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimParticleInVortex,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimParticleInVortex
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromBeamSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ORBS,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
     .anims = gSolarBeamBigOrbAnimTable,
-    .callback = AnimHyperBeamOrb,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimHyperBeamOrb
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromShockwaveSpriteTemplate =
 {
     .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_GrowingElectricOrb,
-    .callback = AnimGrowingShockWaveOrbOnTarget,
+    .callback = AnimGrowingShockWaveOrbOnTarget
 };
-
-static const union AffineAnimCmd sMoonrazeMaelstromWormholeAffineAnims[] =
-{
+static const union AffineAnimCmd sMoonrazeMaelstromWormholeAffineAnims[] = {
     AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
     AFFINEANIMCMD_FRAME(0, 0, 0xf6, 0x88),
     AFFINEANIMCMD_END
 };
-
-static const union AffineAnimCmd *const sMoonrazeMaelstromWormholeAffineAnimTable[] =
-{
+static const union AffineAnimCmd *const sMoonrazeMaelstromWormholeAffineAnimTable[] = {
     sMoonrazeMaelstromWormholeAffineAnims
 };
-
 const struct SpriteTemplate gMoonrazeMaelstromWormholeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SHADOW_BALL,
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sMoonrazeMaelstromWormholeAffineAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Light That Burns the Sky
+// light that burns the sky
 const struct SpriteTemplate gLightThatBurnsTheSkyGreenSparkSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlashingSpark,
-    .callback = AnimSparkElectricityFlashing,
+    .callback = AnimSparkElectricityFlashing
 };
-
 const struct SpriteTemplate gLightThatBurnsTheSkyBlastBurnSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FIRE_PLUME,
     .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FirePlume,
-    .callback = AnimBlastBurnTargetPlume,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimBlastBurnTargetPlume
 };
-
 const struct SpriteTemplate gLightThatBurnsTheSkyExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION_2,
     .paletteTag = ANIM_TAG_EXPLOSION_2,
     .oam = &sGeyserOam,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
 
-// Soul-Stealing 7-Star Strike
+// soul stealing 7star strike
 const struct SpriteTemplate gSoulStealBlackFlySpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_SHADOW,
     .paletteTag = ANIM_TAG_HANDS_AND_FEET,
     .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_FlyBallUp,
-    .callback = AnimFlyBallUp,
+    .callback = AnimFlyBallUp
 };
-
 const struct SpriteTemplate gSoulStealIceBuffSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FOCUS_ENERGY,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
     .anims = gEndureEnergyAnimTable,
-    .callback = AnimEndureEnergy,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimEndureEnergy
 };
-
 const struct SpriteTemplate gSoulStealBlueFistSpriteTemplate =
 {
     .tileTag = ANIM_TAG_HANDS_AND_FEET,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_HandsAndFeet,
-    .callback = AnimJumpKick,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimJumpKick
 };
-
 const struct SpriteTemplate gSoulStealBlueStarSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PAIN_SPLIT,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = gAffineAnims_Bite,
-    .callback = AnimSoulStealingStar,
+    .callback = AnimSoulStealingStar
 };
-
 const struct SpriteTemplate gSoulStealBlueParalyzeSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SPARK_2,
     .paletteTag = ANIM_TAG_ICE_CRYSTALS,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimElectricity,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimElectricity
 };
-
 const struct SpriteTemplate gSoulStealBlastburnSpriteTemplate =
 {
     .tileTag = ANIM_TAG_FIRE_PLUME,
     .paletteTag = ANIM_TAG_WISP_FIRE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FirePlume,
-    .callback = AnimFirePlume,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimFirePlume
 };
-
 const struct SpriteTemplate gSoulStealExplosionSpriteTemplate =
 {
     .tileTag = ANIM_TAG_EXPLOSION,
     .paletteTag = ANIM_TAG_WISP_FIRE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
-    .callback = AnimSpriteOnMonPos,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos
 };
-
 const struct SpriteTemplate gSoulStealZStarSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SNORE_Z,
     .paletteTag = ANIM_TAG_SNORE_Z,
     .oam = &gOamData_AffineOff_ObjBlend_32x32,
-    .callback = AnimCrossImpact,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimCrossImpact
 };
 
 // Bitter Blade
@@ -6495,7 +7252,9 @@ const struct SpriteTemplate gBitterBladeImpactTemplate =
     .paletteTag = ANIM_TAG_POISON_BUBBLE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_ClawSlash,
-    .callback = AnimClawSlash,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimClawSlash
 };
 
 const struct SpriteTemplate gRedExplosionSpriteTemplate =
@@ -6504,6 +7263,8 @@ const struct SpriteTemplate gRedExplosionSpriteTemplate =
     .paletteTag = ANIM_TAG_RED_EXPLOSION,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gExplosionAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimSpriteOnMonPos,
 };
 
@@ -6512,8 +7273,10 @@ const struct SpriteTemplate gBloodMoonOnslaughtSpriteTemplate =
     .tileTag = ANIM_TAG_BEAM,
     .paletteTag = ANIM_TAG_BEAM,
     .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sArrowRaidOnslaughtAffineAnimTable,
-    .callback = AnimAssistPawprint,
+    .callback = AnimAssistPawprint
 };
 
 const struct SpriteTemplate gMoonUpSpriteTemplate =
@@ -6521,250 +7284,11 @@ const struct SpriteTemplate gMoonUpSpriteTemplate =
     .tileTag = ANIM_TAG_BLOOD_MOON,
     .paletteTag = ANIM_TAG_BLOOD_MOON,
     .oam = &gOamData_AffineOff_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimWeatherBallUp,
 };
-
-const struct SpriteTemplate gAlphaGeyserSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_HYDRO_PUMP,
-    .paletteTag = ANIM_TAG_HYDRO_PUMP,
-    .oam = &gOamData_AffineOff_ObjBlend_16x16,
-    .affineAnims = gSpriteAffineAnimTable_PrimalSymbol,
-    .callback = SpriteCB_Geyser,
-};
-
-const struct SpriteTemplate gOmegaGeyserSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_SMALL_EMBER,
-    .paletteTag = ANIM_TAG_SMALL_EMBER,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .anims = gAnims_BasicFire,
-    .affineAnims = gSpriteAffineAnimTable_PrimalSymbol,
-    .callback = SpriteCB_Geyser,
-};
-
-// Moves objects (ice crystals) in a wave-like behavior. Seen in Max Flutterby
-// arg 0: initial x pixel offset
-// arg 1: initial y pixel offset
-// arg 2: wave amplitude
-const struct SpriteTemplate gIceShardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_ICE_CRYSTALS,
-    .paletteTag = ANIM_TAG_ICE_CRYSTALS,
-    .oam = &gOamData_AffineDouble_ObjBlend_8x8,
-    .anims = gAnims_IceCrystalSmall,
-    .affineAnims = sSpriteAffineAnimTable_Flutterby,
-    .callback = SpriteCB_MaxFlutterby,
-};
-
-const struct SpriteTemplate gSpinningVineSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_PUNISHMENT_BLADES,
-    .paletteTag = ANIM_TAG_LEAF,
-    .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .affineAnims = gAffineAnims_SpinningBone,
-    .callback = AnimBoneHitProjectile,
-};
-
-const struct SpriteTemplate gMaxFlutterbyButterflySpriteTemplate =
-{
-    .tileTag = ANIM_TAG_SPARKLE_6,
-    .paletteTag = ANIM_TAG_SPARKLE_6,
-    .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .affineAnims = sSpriteAffineAnimTable_Flutterby,
-    .callback = SpriteCB_MaxFlutterby,
-};
-
-const struct SpriteTemplate gReallyBigRockBlastRockSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_REALLY_BIG_ROCK,
-    .paletteTag = ANIM_TAG_REALLY_BIG_ROCK,
-    .oam = &gOamData_AffineDouble_ObjNormal_64x64,
-    .callback = AnimRockBlastRock,
-};
-
-const struct SpriteTemplate gOrderUpTatsugiriCurlySpriteTemplate =
-{
-    .tileTag = ANIM_TAG_TATSUGIRI_CURLY,
-    .paletteTag = ANIM_TAG_TATSUGIRI_CURLY,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .anims = gAnims_DreepyMissilePlayer,
-    .callback = AnimRockTomb,
-};
-
-const struct SpriteTemplate gOrderUpTatsugiriDroopySpriteTemplate =
-{
-    .tileTag = ANIM_TAG_TATSUGIRI_DROOPY,
-    .paletteTag = ANIM_TAG_TATSUGIRI_DROOPY,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .anims = gAnims_DreepyMissilePlayer,
-    .callback = AnimRockTomb,
-};
-
-const struct SpriteTemplate gOrderUpTatsugiriStretchySpriteTemplate =
-{
-    .tileTag = ANIM_TAG_TATSUGIRI_STRETCHY,
-    .paletteTag = ANIM_TAG_TATSUGIRI_STRETCHY,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .anims = gAnims_DreepyMissilePlayer,
-    .callback = AnimRockTomb,
-};
-
-// Start of Tera Blast sprite templates
-const struct SpriteTemplate gFireSpreadBlastSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_SMALL_EMBER,
-    .paletteTag = ANIM_TAG_SMALL_EMBER,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .anims = gAnims_BasicFire,
-    .callback = AnimIceBeamParticle,
-};
-
-const struct SpriteTemplate gPurpleFlameSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_PURPLE_FLAME,
-    .paletteTag = ANIM_TAG_PURPLE_FLAME,
-    .oam = &gOamData_AffineOff_ObjBlend_16x32,
-    .anims = gAnims_GrudgeFlame,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate gAirWaveSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_AIR_WAVE_2,
-    .paletteTag = ANIM_TAG_AIR_WAVE_2,
-    .oam = &gOamData_AffineOff_ObjNormal_32x16,
-    .anims = gAffineAnims_AirWaveCrescent,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate gPinkVioletOrbSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_PINKVIO_ORB,
-    .paletteTag = ANIM_TAG_PINKVIO_ORB,
-    .oam = &gOamData_AffineNormal_ObjNormal_16x16,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate gHydroPumpSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_HYDRO_PUMP,
-    .paletteTag = ANIM_TAG_HYDRO_PUMP,
-    .oam = &gOamData_AffineOff_ObjBlend_16x16,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate sCirclingShockSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_SHOCK,
-    .paletteTag = ANIM_TAG_SHOCK,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .anims = sAnims_CirclingElectricShock,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate sIceCrystalSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_ICE_CRYSTALS,
-    .paletteTag = ANIM_TAG_ICE_CRYSTALS,
-    .oam = &gOamData_AffineDouble_ObjBlend_8x16,
-    .anims = gAnims_IceCrystalLarge,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate sMudSandSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_MUD_SAND,
-    .paletteTag = ANIM_TAG_MUD_SAND,
-    .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .anims = sAnims_MudSlapMud,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate sPoisonSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_POISON_BUBBLE,
-    .paletteTag = ANIM_TAG_POISON_BUBBLE,
-    .oam = &gOamData_AffineDouble_ObjNormal_16x16,
-    .anims = &gAnims_PoisonProjectile[0],
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate sRockSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_ROCKS,
-    .paletteTag = ANIM_TAG_ROCKS,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .anims = gAnims_FlyingRock,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate sMetalBallSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_METAL_BALL,
-    .paletteTag = ANIM_TAG_METAL_BALL,
-    .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate sPinkHeartSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_PINK_HEART,
-    .paletteTag = ANIM_TAG_PINK_HEART,
-    .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate gDragonDanceOrbSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_HOLLOW_ORB,
-    .paletteTag = ANIM_TAG_HOLLOW_ORB,
-    .oam = &gOamData_AffineOff_ObjNormal_16x16,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate gYellowStarSpiralOutwardSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_YELLOW_STAR,
-    .paletteTag = ANIM_TAG_YELLOW_STAR,
-    .oam = &gOamData_AffineNormal_ObjNormal_32x32,
-    .callback = AnimFireSpiralOutward,
-};
-
-const struct SpriteTemplate gTeraBlastFlyingSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_METAL_SOUND_WAVES,
-    .paletteTag = ANIM_TAG_METAL_SOUND_WAVES,
-    .oam = &gOamData_AffineDouble_ObjNormal_32x64,
-    .affineAnims = gAffineAnims_SpinningBone,
-    .callback = AnimShadowBall,
-};
-
-const struct SpriteTemplate gTeraBlastWaterSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_HYDRO_PUMP,
-    .paletteTag = ANIM_TAG_HYDRO_PUMP,
-    .oam = &gOamData_AffineDouble_ObjNormal_16x16,
-    .callback = AnimDracoMeteorRock,
-};
-
-const struct SpriteTemplate gTeraBlastRockSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_ROCKS,
-    .paletteTag = ANIM_TAG_ROCKS,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .anims = sAnims_BasicRock,
-    .callback = AnimDracoMeteorRock,
-};
-
-const struct SpriteTemplate gGhostProjectileSpriteTemplate =
-{
-    .tileTag = ANIM_TAG_GHOSTLY_SPIRIT,
-    .paletteTag = ANIM_TAG_GHOSTLY_SPIRIT,
-    .oam = &gOamData_AffineOff_ObjBlend_32x32,
-    .callback = AnimPoisonJabProjectile,
-};
-// End of Tera Blast sprite templates
 
 const union AnimCmd gSproutAnimCmds[] =
 {
@@ -6783,6 +7307,8 @@ const struct SpriteTemplate gSproutGrowSpriteTemplate =
     .paletteTag = ANIM_TAG_SPROUT,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gSproutAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimSpriteOnMonPos,
 };
 
@@ -6791,14 +7317,17 @@ const struct SpriteTemplate gFreezyFrostRisingSpearSpriteTemplate =
     .tileTag = ANIM_TAG_ICICLE_SPEAR,
     .paletteTag = ANIM_TAG_ICICLE_SPEAR,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .callback = SpriteCB_GeyserTarget,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_GeyserTarget
 };
 
 // functions
 //general
 void AnimTask_IsTargetPartner(u8 taskId)
 {
-    if (gBattleAnimTarget == GetPartnerBattler(gBattleAnimAttacker))
+    if (gBattleAnimTarget == BATTLE_PARTNER(gBattleAnimAttacker))
         gBattleAnimArgs[0] = 1;
     else
         gBattleAnimArgs[0] = 0;
@@ -6806,32 +7335,31 @@ void AnimTask_IsTargetPartner(u8 taskId)
     DestroyAnimVisualTask(taskId);
 }
 
-static enum BattlerId LoadBattleAnimTarget(u8 arg)
+static u8 LoadBattleAnimTarget(u8 arg)
 {
-    enum BattlerId battler;
-    enum AnimBattler animBattler = gBattleAnimArgs[arg];
+    u8 battler;
 
     if (IsDoubleBattle())
     {
-        switch (animBattler)
+        switch (gBattleAnimArgs[arg])
         {
-        case ANIM_ATTACKER:
+        case 0:
             battler = gBattleAnimAttacker;
             break;
         default:
             battler = gBattleAnimTarget;
             break;
-        case ANIM_ATK_PARTNER:
-            battler = GetPartnerBattler(gBattleAnimAttacker);
+        case 2:
+            battler = BATTLE_PARTNER(gBattleAnimAttacker);
             break;
-        case ANIM_DEF_PARTNER:
-            battler = GetPartnerBattler(gBattleAnimTarget);
+        case 3:
+            battler = BATTLE_PARTNER(gBattleAnimTarget);
             break;
         }
     }
     else
     {
-        if (animBattler == ANIM_ATTACKER)
+        if (gBattleAnimArgs[arg] == 0)
             battler = gBattleAnimAttacker;
         else
             battler = gBattleAnimTarget;
@@ -6840,15 +7368,15 @@ static enum BattlerId LoadBattleAnimTarget(u8 arg)
     return battler;
 }
 
-static u8 GetProperCentredCoord(enum BattlerId battler, u8 coordType)
+static u8 GetProperCentredCoord(u8 battler, u8 coordType)
 {
     if (IsDoubleBattle())
-        return (GetBattlerSpriteCoord2(battler, coordType) + GetBattlerSpriteCoord2(GetPartnerBattler(battler), coordType)) / 2;
+        return (GetBattlerSpriteCoord2(battler, coordType) + GetBattlerSpriteCoord2(BATTLE_PARTNER(battler), coordType)) / 2;
 
     return GetBattlerSpriteCoord(battler, coordType);
 }
 
-static void InitSpritePosToGivenTarget(struct Sprite *sprite, enum BattlerId target)
+static void InitSpritePosToGivenTarget(struct Sprite *sprite, u8 target)
 {
     sprite->x = GetBattlerSpriteCoord2(target, BATTLER_COORD_X);
     sprite->y = GetBattlerSpriteCoord2(target, BATTLER_COORD_Y);
@@ -6862,9 +7390,9 @@ void InitSpritePosToAnimTargetsCentre(struct Sprite *sprite, bool32 respectMonPi
     if (!respectMonPicOffsets)
     {
         sprite->x = (GetBattlerSpriteCoord2(gBattleAnimTarget, BATTLER_COORD_X)
-                       +  GetBattlerSpriteCoord2(GetPartnerBattler(gBattleAnimTarget), BATTLER_COORD_X)) / 2;
+                       +  GetBattlerSpriteCoord2(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_X)) / 2;
         sprite->y = (GetBattlerSpriteCoord2(gBattleAnimTarget, BATTLER_COORD_Y)
-                       +  GetBattlerSpriteCoord2(GetPartnerBattler(gBattleAnimTarget), BATTLER_COORD_Y)) / 2;
+                       +  GetBattlerSpriteCoord2(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_Y)) / 2;
     }
 
     SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
@@ -6876,16 +7404,16 @@ static void InitSpritePosToAnimAttackersCentre(struct Sprite *sprite, bool8 resp
     if (!respectMonPicOffsets)
     {
         sprite->x = (GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_X)
-                       +  GetBattlerSpriteCoord2(GetPartnerBattler(gBattleAnimAttacker), BATTLER_COORD_X)) / 2;
+                       +  GetBattlerSpriteCoord2(BATTLE_PARTNER(gBattleAnimAttacker), BATTLER_COORD_X)) / 2;
         sprite->y = (GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_Y)
-                       +  GetBattlerSpriteCoord2(GetPartnerBattler(gBattleAnimAttacker), BATTLER_COORD_Y)) / 2;
+                       +  GetBattlerSpriteCoord2(BATTLE_PARTNER(gBattleAnimAttacker), BATTLER_COORD_Y)) / 2;
     }
     else
     {
         sprite->x = (GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_X_2)
-                       +  GetBattlerSpriteCoord2(GetPartnerBattler(gBattleAnimAttacker), BATTLER_COORD_X_2)) / 2;
+                       +  GetBattlerSpriteCoord2(BATTLE_PARTNER(gBattleAnimAttacker), BATTLER_COORD_X_2)) / 2;
         sprite->y = (GetBattlerSpriteCoord2(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET)
-                       +  GetBattlerSpriteCoord2(GetPartnerBattler(gBattleAnimAttacker), BATTLER_COORD_Y_PIC_OFFSET)) / 2;
+                       +  GetBattlerSpriteCoord2(BATTLE_PARTNER(gBattleAnimAttacker), BATTLER_COORD_Y_PIC_OFFSET)) / 2;
     }
 
     SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[0]);
@@ -6988,7 +7516,7 @@ static void SetSpriteCoordsToAnimTargetCoords(struct Sprite *sprite)
 static void AnimBlastBurnTargetPlume(struct Sprite *sprite)
 {
     SetSpriteCoordsToAnimTargetCoords(sprite);
-    if (!IsOnPlayerSide(gBattleAnimTarget))
+    if (GetBattlerSide(gBattleAnimTarget))
     {
         sprite->x -= gBattleAnimArgs[0];
         sprite->y += gBattleAnimArgs[1];
@@ -7021,28 +7549,28 @@ static void AnimBlastBurnTargetPlume_Step1(struct Sprite *sprite)
 
 static void SpriteCB_SpriteToCentreOfSide(struct Sprite *sprite)
 {
-    bool8 respectMonPicOffsets;
+    bool8 var;
 
     if (!sprite->data[0])
     {
         if (!gBattleAnimArgs[3])
-            respectMonPicOffsets = TRUE;
+            var = TRUE;
         else
-            respectMonPicOffsets = FALSE;
+            var = FALSE;
 
         if (gBattleAnimArgs[2] == 0) //Attacker
         {
             if (IsDoubleBattle())
-                InitSpritePosToAnimAttackersCentre(sprite, respectMonPicOffsets);
+                InitSpritePosToAnimAttackersCentre(sprite, var);
             else
-                InitSpritePosToAnimAttacker(sprite, respectMonPicOffsets);
+                InitSpritePosToAnimAttacker(sprite, var);
         }
         else
         {
             if (IsDoubleBattle())
-                InitSpritePosToAnimTargetsCentre(sprite, respectMonPicOffsets);
+                InitSpritePosToAnimTargetsCentre(sprite, var);
             else
-                InitSpritePosToAnimTarget(sprite, respectMonPicOffsets);
+                InitSpritePosToAnimTarget(sprite, var);
         }
 
         sprite->data[0]++;
@@ -7055,7 +7583,7 @@ static void SpriteCB_SpriteToCentreOfSide(struct Sprite *sprite)
 
 static void SpriteCB_SpriteOnMonForDuration(struct Sprite *sprite)
 {
-    enum BattlerId target = LoadBattleAnimTarget(0);
+    u8 target = LoadBattleAnimTarget(0);
 
     if (!IsBattlerSpriteVisible(target))
     {
@@ -7063,8 +7591,8 @@ static void SpriteCB_SpriteOnMonForDuration(struct Sprite *sprite)
     }
     else
     {
-        sprite->x = GetBattlerSpriteCoord(target, BATTLER_COORD_X);
-        sprite->y = GetBattlerSpriteCoord(target, BATTLER_COORD_Y);
+        sprite->x = GetBattlerSpriteCoord(target, 0);
+        sprite->y = GetBattlerSpriteCoord(target, 1);
         sprite->x += gBattleAnimArgs[1];
         sprite->y += gBattleAnimArgs[2];
         sprite->data[0] = 0;
@@ -7077,13 +7605,13 @@ static void SpriteCB_SpriteOnMonForDuration(struct Sprite *sprite)
 
 static void SpriteCB_ToxicThreadWrap(struct Sprite *sprite)
 {
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         sprite->x -= gBattleAnimArgs[0];
     else
         sprite->x += gBattleAnimArgs[0];
 
     sprite->y += gBattleAnimArgs[1];
-    if (IsOnPlayerSide(gBattleAnimTarget))
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
         sprite->y += 8;
 
     sprite->callback = AnimStringWrap_Step;
@@ -7092,12 +7620,12 @@ static void SpriteCB_ToxicThreadWrap(struct Sprite *sprite)
 
 static void SpriteCB_GrowingSuperpower(struct Sprite *sprite)
 {
-    enum BattlerId battler;
+    u8 battler;
 
     if (gBattleAnimArgs[0] == 0)
     {
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, 3);
         battler = gBattleAnimTarget;
         sprite->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimAttacker);
     }
@@ -7107,25 +7635,18 @@ static void SpriteCB_GrowingSuperpower(struct Sprite *sprite)
         sprite->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimTarget);
     }
 
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
         StartSpriteAffineAnim(sprite, 1);
 
     sprite->data[0] = 16;
     sprite->data[1] = sprite->x;
-    sprite->data[2] = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
+    sprite->data[2] = GetBattlerSpriteCoord(battler, 2);
     sprite->data[3] = sprite->y;
-    sprite->data[4] = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET);
+    sprite->data[4] = GetBattlerSpriteCoord(battler, 3);
 
     InitAnimLinearTranslation(sprite);
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
     sprite->callback = AnimTranslateLinear_WithFollowup;
-}
-
-static void SpriteCB_Protect(struct Sprite *sprite)
-{
-    InitSpritePosToAnimTarget(sprite, FALSE);
-
-    sprite->callback = AnimSpiderWeb;
 }
 
 static void SpriteCB_CentredSpiderWeb(struct Sprite *sprite)
@@ -7175,11 +7696,11 @@ static void SpriteCB_CoreEnforcerBeam(struct Sprite *sprite)
         sprite->data[0] = gBattleAnimArgs[2];
 
         sprite->data[2] = (GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2)
-                        +  GetBattlerSpriteCoord(GetPartnerBattler(gBattleAnimTarget), BATTLER_COORD_X_2)) / 2;
+                        +  GetBattlerSpriteCoord(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_X_2)) / 2;
 
 
         sprite->data[4] = (GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET)
-                        +  GetBattlerSpriteCoord(GetPartnerBattler(gBattleAnimTarget), BATTLER_COORD_Y_PIC_OFFSET)) / 2;
+                        +  GetBattlerSpriteCoord(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_Y_PIC_OFFSET)) / 2;
 
         sprite->callback = StartAnimLinearTranslation;
         StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
@@ -7188,22 +7709,22 @@ static void SpriteCB_CoreEnforcerBeam(struct Sprite *sprite)
 
 static void SpriteCB_TranslateAnimSpriteToTargetMonLocationDoubles(struct Sprite *sprite)
 {
-    bool8 respectMonPicOffsets;
-    enum BattlerId target;
+    bool8 v1;
+    u8 target;
     u8 coordType;
 
     if (!(gBattleAnimArgs[5] & 0xff00))
-        respectMonPicOffsets = TRUE;
+        v1 = TRUE;
     else
-        respectMonPicOffsets = FALSE;
+        v1 = FALSE;
 
     if (!(gBattleAnimArgs[5] & 0xff))
         coordType = BATTLER_COORD_Y_PIC_OFFSET;
     else
         coordType = BATTLER_COORD_Y;
 
-    InitSpritePosToAnimAttacker(sprite, respectMonPicOffsets);
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    InitSpritePosToAnimAttacker(sprite, v1);
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         gBattleAnimArgs[2] = -gBattleAnimArgs[2];
 
     target = LoadBattleAnimTarget(6);
@@ -7227,7 +7748,7 @@ static void SpriteCB_TranslateAnimSpriteToTargetMonLocationDoubles(struct Sprite
 //arg 3: anim battler
 static void SpriteCB_FallingObject(struct Sprite *sprite)
 {
-    enum BattlerId target = LoadBattleAnimTarget(3);
+    u8 target = LoadBattleAnimTarget(3);
 
     if (!IsBattlerSpriteVisible(target))
         DestroyAnimSprite(sprite);
@@ -7240,7 +7761,7 @@ static void SpriteCB_FallingObject(struct Sprite *sprite)
         sprite->y = gBattleAnimArgs[1];
         sprite->y2 = -gBattleAnimArgs[1];
 
-        if (IsOnPlayerSide(gBattleAnimTarget))
+        if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
         {
             sprite->y += 45;
             sprite->y2 -= 45;
@@ -7276,7 +7797,7 @@ static void SpriteCB_FallingObjectStep(struct Sprite *sprite)
 
 static void SpriteCB_SunsteelStrikeRings(struct Sprite *sprite)
 {
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
     {
         sprite->x = 272;
         sprite->y = -32;
@@ -7326,8 +7847,8 @@ static void SpriteCB_MindBlownBall(struct Sprite *sprite)
 {
     s16 oldPosX = sprite->x;
     s16 oldPosY = sprite->y;
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, 3);
     sprite->data[0] = 0;
     sprite->data[1] = gBattleAnimArgs[0];
     sprite->data[2] = gBattleAnimArgs[1];
@@ -7433,7 +7954,7 @@ void SpriteCB_RandomCentredHits(struct Sprite *sprite)
 
     StartSpriteAffineAnim(sprite, gBattleAnimArgs[1]);
 
-    if (gBattleAnimArgs[0] == ANIM_ATTACKER)
+    if (gBattleAnimArgs[0] == 0)
     {
         if (IsDoubleBattle())
             InitSpritePosToAnimAttackersCentre(sprite, FALSE);
@@ -7558,10 +8079,10 @@ static void SpriteCB_PyroBallRockBounceStep(struct Sprite *sprite)
 
 static void InitSpritePositionForPyroBall(struct Sprite *sprite)
 {
-    InitSpritePosToAnimAttacker(sprite, FALSE);
+    InitSpritePosToAnimAttacker(sprite, 0);
     sprite->y += 20; //Move closer to attacker's feet
 
-    if (IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
         sprite->y += 20; //Move below the text box
 
 }
@@ -7586,7 +8107,7 @@ static void SpriteCB_PyroBallLaunch(struct Sprite *sprite)
 {
     InitSpritePositionForPyroBall(sprite);
 
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker))
         gBattleAnimArgs[2] = -gBattleAnimArgs[2];
 
     sprite->data[0] = gBattleAnimArgs[4];
@@ -7609,7 +8130,7 @@ static void SpriteCB_AcidLaunchSingleTarget(struct Sprite *sprite)
     InitSpritePosToAnimTarget(sprite, TRUE);
     l1 = sprite->x; l2 = sprite->y;
     InitSpritePosToAnimAttacker(sprite, TRUE);
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker))
         gBattleAnimArgs[4] = -gBattleAnimArgs[4];
 
     sprite->data[0] = gBattleAnimArgs[2];
@@ -7623,7 +8144,7 @@ static void SpriteCB_AcidLaunchSingleTarget(struct Sprite *sprite)
 //Causes acid to drip down a single target.
 static void SpriteCB_AcidDripSingleTarget(struct Sprite *sprite)
 {
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         gBattleAnimArgs[0] = -gBattleAnimArgs[0];
 
     sprite->x += gBattleAnimArgs[0];
@@ -7643,7 +8164,7 @@ static void SpriteCB_AcidDripSingleTarget(struct Sprite *sprite)
 //arg 2: anim battler
 static void SpriteCB_WaterDroplet(struct Sprite *sprite)
 {
-    enum BattlerId target = LoadBattleAnimTarget(2);
+    u8 target = LoadBattleAnimTarget(2);
 
     if (!IsBattlerSpriteVisible(target))
         DestroyAnimSprite(sprite);
@@ -7684,7 +8205,7 @@ static void SpriteCB_AnimSpriteOnSelectedMonPos(struct Sprite *sprite)
 {
     if (!sprite->data[0])
     {
-        enum BattlerId target = LoadBattleAnimTarget(2);
+        u8 target = LoadBattleAnimTarget(2);
 
         if (!IsBattlerSpriteVisible(target))
             DestroyAnimSprite(sprite);
@@ -7702,8 +8223,8 @@ static void SpriteCB_AnimSpriteOnSelectedMonPos(struct Sprite *sprite)
 
 static void SpriteCB_SurroundingRing(struct Sprite *sprite)
 {
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X);
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + 40;
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 0);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, 1) + 40;
 
     sprite->data[0] = 13;
     sprite->data[2] = sprite->x;
@@ -7722,7 +8243,7 @@ static void SpriteCB_SurroundingRing(struct Sprite *sprite)
 //arg 5: affine anim start delay
 static void SpriteCB_PhotonGeyserBeam(struct Sprite *sprite)
 {
-    enum BattlerId target = LoadBattleAnimTarget(2);
+    u8 target = LoadBattleAnimTarget(2);
 
     if (!IsBattlerSpriteVisible(target))
         DestroyAnimSprite(sprite);
@@ -7775,7 +8296,7 @@ static void AnimSkyDropBallUp(struct Sprite *sprite)
 
 static void SpriteCB_SearingShotRock(struct Sprite *sprite)
 {
-    enum BattlerId target = LoadBattleAnimTarget(4);
+    u8 target = LoadBattleAnimTarget(4);
 
     if (!IsBattlerSpriteVisible(target))
     {
@@ -7817,8 +8338,8 @@ static void AnimHappyHourCoinShower(struct Sprite *sprite)
 //arg 2: initial y pixel offset
 static void SpriteCB_Geyser(struct Sprite *sprite)
 {
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + gBattleAnimArgs[1];
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[2];
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 2) + gBattleAnimArgs[1];
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, 3) + gBattleAnimArgs[2];
 
     sprite->data[0] = gBattleAnimArgs[1] > 0 ? 1 : -1;
     sprite->callback = AnimMudSportDirtRising;
@@ -7830,8 +8351,8 @@ static void SpriteCB_Geyser(struct Sprite *sprite)
 //arg 2: initial y pixel offset
 static void SpriteCB_GeyserTarget(struct Sprite *sprite)
 {
-    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + gBattleAnimArgs[1];
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[2];
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, 2) + gBattleAnimArgs[1];
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, 3) + gBattleAnimArgs[2];
 
     sprite->data[0] = gBattleAnimArgs[1] > 0 ? 1 : -1;
     sprite->callback = AnimMudSportDirtRising;
@@ -7840,7 +8361,7 @@ static void SpriteCB_GeyserTarget(struct Sprite *sprite)
 //// Anim Tasks Functions
 void AnimTask_IsAttackerPlayerSide(u8 taskId)
 {
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
         gBattleAnimArgs[7] = 0;
     else
         gBattleAnimArgs[7] = 1;
@@ -7907,8 +8428,8 @@ static void AnimTask_DynamaxGrowthStep(u8 taskId) // from CFRU
 
 void AnimTask_AllBattlersInvisible(u8 taskId)
 {
-    u32 spriteId;
-    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+    u32 i, spriteId;
+    for (i = 0; i < gBattlersCount; i++)
     {
         spriteId = gBattlerSpriteIds[i];
         if (spriteId != 0xFF)
@@ -7919,8 +8440,8 @@ void AnimTask_AllBattlersInvisible(u8 taskId)
 
 void AnimTask_AllBattlersVisible(u8 taskId)
 {
-    u32 spriteId;
-    for (enum BattlerId i = 0; i < gBattlersCount; ++i)
+    u32 i, spriteId;
+    for (i = 0; i < gBattlersCount; ++i)
     {
         spriteId = gBattlerSpriteIds[i];
         if (IsBattlerSpriteVisible(i) && spriteId != 0xFF)
@@ -7932,7 +8453,8 @@ void AnimTask_AllBattlersVisible(u8 taskId)
 
 void AnimTask_AllBattlersInvisibleExceptAttackerAndTarget(u8 taskId)
 {
-    for (enum BattlerId i = 0; i < gBattlersCount; ++i)
+    u32 i;
+    for (i = 0; i < gBattlersCount; ++i)
     {
         u8 spriteId = gBattlerSpriteIds[i];
         if (spriteId == GetAnimBattlerSpriteId(ANIM_ATTACKER) || spriteId == GetAnimBattlerSpriteId(ANIM_TARGET))
@@ -8063,12 +8585,12 @@ void AnimTask_GetTimeOfDay(u8 taskId)
 
 void AnimTask_GetLycanrocForm(u8 taskId)
 {
-    gBattleAnimArgs[0] = 0;
-    if (gBattleMons[gBattleAnimAttacker].species == SPECIES_LYCANROC_MIDNIGHT)
+    if (GetMonData(GetIllusionMonPtr(gBattleAnimAttacker), MON_DATA_SPECIES) == SPECIES_LYCANROC_MIDNIGHT)
         gBattleAnimArgs[0] = 1;
-    else if (gBattleMons[gBattleAnimAttacker].species == SPECIES_LYCANROC_DUSK)
-        gBattleAnimArgs[0] = 2;
+    else
+        gBattleAnimArgs[0] = 0;
 
+    gBattleAnimArgs[0] = 0;
     DestroyAnimVisualTask(taskId);
 }
 
@@ -8144,17 +8666,14 @@ void CoreEnforcerLoadBeamTarget(struct Sprite *sprite)
     sprite->data[0] = gBattleAnimArgs[2];
     sprite->data[1] = sprite->x;
     sprite->data[2] = (GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2)
-                    +  GetBattlerSpriteCoord(GetPartnerBattler(gBattleAnimTarget), BATTLER_COORD_X_2)) / 2;
+                    +  GetBattlerSpriteCoord(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_X_2)) / 2;
     sprite->data[3] = sprite->y;
     sprite->data[4] = (GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET)
-                    +  GetBattlerSpriteCoord(GetPartnerBattler(gBattleAnimTarget), BATTLER_COORD_Y_PIC_OFFSET)) / 2;
+                    +  GetBattlerSpriteCoord(BATTLE_PARTNER(gBattleAnimTarget), BATTLER_COORD_Y_PIC_OFFSET)) / 2;
 }
 
 void AnimTask_CreateBestowItem(u8 taskId)
 {
-    StoreGfxTag(ANIM_TAG_ITEM_BAG);
-    StorePalTag(ANIM_TAG_ITEM_BAG);
-
     u8 iconSpriteId = AddItemIconSprite(ANIM_TAG_ITEM_BAG, ANIM_TAG_ITEM_BAG, gLastUsedItem);
 
     if (iconSpriteId != MAX_SPRITES)
@@ -8170,12 +8689,6 @@ void AnimTask_CreateBestowItem(u8 taskId)
 //No args.
 void AnimTask_PurpleFlamesOnTarget(u8 taskId)
 {
-    if (!TryLoadSpriteAssets(&gGrudgeFlameSpriteTemplate))
-    {
-        DestroyTask(taskId);
-        return;
-    }
-
     struct Task *task = &gTasks[taskId];
 
     task->data[0] = 0;
@@ -8196,8 +8709,8 @@ void AnimTask_PurpleFlamesOnTarget(u8 taskId)
 
 void AnimTask_TechnoBlast(u8 taskId)
 {
-    if (GetItemHoldEffect(gBattleMons[gBattleAnimAttacker].item) == HOLD_EFFECT_DRIVE)
-        gBattleAnimArgs[0] = GetItemSecondaryId(gBattleMons[gBattleAnimAttacker].item);
+    if (ItemId_GetHoldEffect(gBattleMons[gBattleAnimAttacker].item) == HOLD_EFFECT_DRIVE)
+        gBattleAnimArgs[0] = ItemId_GetSecondaryId(gBattleMons[gBattleAnimAttacker].item);
     else
         gBattleAnimArgs[0] = 0;
     DestroyAnimVisualTask(taskId);
@@ -8224,7 +8737,7 @@ static void SpriteCB_TwinkleOnBattler(struct Sprite *sprite)
 
 void AnimTask_PrimalReversion(u8 taskId)
 {
-    if (gBattleMons[gBattleAnimAttacker].item == ITEM_RED_ORB || gBattleMons[gBattleAnimAttacker].item == ITEM_BLUE_ORB)
+    if (gBattleMons[gBattleAnimAttacker].item == ITEM_RED_ORB || gBattleMons[gBattleAnimAttacker].item == ITEM_BLUE_ORB || gBattleMons[gBattleAnimAttacker].item == ITEM_ADAMANT_ORB || gBattleMons[gBattleAnimAttacker].item == ITEM_LUSTROUS_ORB)
         gBattleAnimArgs[0] = gBattleMons[gBattleAnimAttacker].item;
     else
         gBattleAnimArgs[0] = 0;
@@ -8233,7 +8746,7 @@ void AnimTask_PrimalReversion(u8 taskId)
 
 void AnimTask_ShellSideArm(u8 taskId)
 {
-    if (IsBattleMovePhysical(gCurrentMove))
+    if (gBattleStruct->swapDamageCategory)
         gBattleAnimArgs[0] = TRUE;
     else
         gBattleAnimArgs[0] = FALSE;
@@ -8242,10 +8755,23 @@ void AnimTask_ShellSideArm(u8 taskId)
 
 void AnimTask_TerrainPulse(u8 taskId)
 {
-    if (IsAnyTerrainAffected(gBattleAnimAttacker, GetBattlerAbility(gBattleAnimAttacker), GetBattlerHoldEffect(gBattleAnimAttacker), gFieldTimers.terrain))
-        gBattleAnimArgs[0] = gBattleTerrainInfo[gFieldTimers.terrain].type;
+    if (IsBattlerTerrainAffected(gBattleAnimAttacker, STATUS_FIELD_TERRAIN_ANY))
+    {
+        if (gFieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN)
+            gBattleAnimArgs[0] = TYPE_ELECTRIC;
+        else if (gFieldStatuses & STATUS_FIELD_GRASSY_TERRAIN)
+            gBattleAnimArgs[0] = TYPE_GRASS;
+        else if (gFieldStatuses & STATUS_FIELD_MISTY_TERRAIN)
+            gBattleAnimArgs[0] = TYPE_FAIRY;
+        else if (gFieldStatuses & STATUS_FIELD_PSYCHIC_TERRAIN)
+            gBattleAnimArgs[0] = TYPE_PSYCHIC;
+        else //failsafe
+            gBattleAnimArgs[0] = 0;
+    }
     else
+    {
         gBattleAnimArgs[0] = 0;
+    }
     DestroyAnimVisualTask(taskId);
 }
 
@@ -8266,7 +8792,7 @@ static void SpriteCB_PowerShiftBall(struct Sprite* sprite)
 {
     InitSpritePosToAnimAttacker(sprite, TRUE);
 
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
         gBattleAnimArgs[2] *= -1; //Flip X
 
     sprite->data[0] = gBattleAnimArgs[4]; //Duration
@@ -8322,7 +8848,7 @@ void SpriteCB_HorizontalSliceStep(struct Sprite *sprite)
 //arg 2: flip
 static void SpriteCB_LashOutStrike(struct Sprite* sprite)
 {
-    bool8 flip = IsOnPlayerSide(gBattleAnimTarget);
+    bool8 flip = GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER;
 
     if (gBattleAnimArgs[2])
         flip ^= 1;
@@ -8377,11 +8903,11 @@ static void SpriteCB_ShellSmashShell_DestroyDuringFadeOut(struct Sprite* sprite)
 
 static void SpriteCB_AnimSpriteOnTargetSideCentre(struct Sprite *sprite)
 {
-    enum BattlerId target = LoadBattleAnimTarget(2);
+    u8 target = LoadBattleAnimTarget(2);
 
     if (!sprite->data[0])
     {
-        if (IsBattlerAlly(gBattleAnimAttacker, target))
+        if (IsAlly(gBattleAnimAttacker, target))
         {
             if (IsDoubleBattle())
                 InitSpritePosToAnimAttackersCentre(sprite, FALSE);
@@ -8406,7 +8932,7 @@ static void SpriteCB_AnimSpriteOnTargetSideCentre(struct Sprite *sprite)
 
 static void SpriteCB_SpriteOnMonUntilAffineAnimEnds(struct Sprite* sprite)
 {
-    enum BattlerId target = LoadBattleAnimTarget(0);
+    u8 target = LoadBattleAnimTarget(0);
 
     if (!IsBattlerSpriteVisible(target))
         DestroyAnimSprite(sprite);
@@ -8421,7 +8947,7 @@ static void SpriteCB_SpriteOnMonUntilAffineAnimEnds(struct Sprite* sprite)
 
 static void SpriteCB_SpriteOnMonForDurationUseY(struct Sprite *sprite)
 {
-    enum BattlerId target = LoadBattleAnimTarget(0);
+    u8 target = LoadBattleAnimTarget(0);
 
     if (!IsBattlerSpriteVisible(target))
         DestroyAnimSprite(sprite);
@@ -8450,13 +8976,13 @@ static void SpriteCB_MoveSpriteUpwardsForDuration(struct Sprite* sprite)
 {
     if (gBattleAnimArgs[0] == ANIM_ATTACKER)
     {
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X) + gBattleAnimArgs[1];
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + gBattleAnimArgs[2];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, 0) + gBattleAnimArgs[1];
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, 1) + gBattleAnimArgs[2];
     }
     else
     {
-        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X) + gBattleAnimArgs[1];
-        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + gBattleAnimArgs[2];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, 0) + gBattleAnimArgs[1];
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, 1) + gBattleAnimArgs[2];
     }
 
     sprite->data[0] = 0;
@@ -8554,10 +9080,10 @@ static void SpriteCB_FlippableSlash(struct Sprite* sprite)
 static void SpriteCB_DragonEnergyShot(struct Sprite* sprite)
 {
     s16 startingX, finishingX, y;
-    enum BattlerId def1 = gBattleAnimTarget;
-    enum BattlerId def2 = GetPartnerBattler(def1);
+    u8 def1 = gBattleAnimTarget;
+    u8 def2 = BATTLE_PARTNER(def1);
 
-    if (!IsDoubleBattle() || IsBattlerAlly(gBattleAnimAttacker, gBattleAnimTarget))
+    if (!IsDoubleBattle() || IsAlly(gBattleAnimAttacker, gBattleAnimTarget))
         y = GetBattlerSpriteCoord(def1, BATTLER_COORD_Y_PIC_OFFSET);
     else
     {
@@ -8573,7 +9099,7 @@ static void SpriteCB_DragonEnergyShot(struct Sprite* sprite)
             y /= 2;
     }
 
-    if (!IsOnPlayerSide(gBattleAnimTarget))
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_OPPONENT)
     {
         startingX = 0;
         finishingX = 255;
@@ -8600,18 +9126,6 @@ static void SpriteCB_DragonEnergyShot(struct Sprite* sprite)
 //arg 2: wave amplitude
 static void SpriteCB_MaxFlutterby(struct Sprite* sprite)
 {
-    s16 target_x;
-    s16 target_y;
-    if (GetMoveTarget(gAnimMoveIndex) == TARGET_BOTH)
-    {
-        SetAverageBattlerPositions(gBattleAnimTarget, TRUE, &target_x, &target_y);
-    }
-    else
-    {
-        target_x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
-        target_y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
-    }
-
     InitSpritePosToAnimAttacker(sprite, FALSE);
 
     sprite->data[0] = 0x10; //Speed delay
@@ -8627,8 +9141,7 @@ static void SpriteCB_MaxFlutterbyStep1(struct Sprite* sprite)
 {
     if (!FuncIsActiveTask(AnimTask_DynamaxGrowthStep))
     {
-        if (gAnimMoveIndex != MOVE_INFERNAL_PARADE
-         && gAnimMoveIndex != MOVE_ASTRAL_BARRAGE)
+        if (gAnimMoveIndex != MOVE_INFERNAL_PARADE)
             PlaySE(SE_M_SAND_ATTACK);
 
         StartSpriteAffineAnim(sprite, 1);
@@ -8661,8 +9174,8 @@ static void SpriteCB_MaxFlutterbyStep2(struct Sprite* sprite)
 //arg 6: duration to target
 static void SpriteCB_GlacialLance(struct Sprite* sprite)
 {
-    enum BattlerId def1 = gBattleAnimTarget;
-    enum BattlerId def2 = GetPartnerBattler(def1);
+    u8 def1 = gBattleAnimTarget;
+    u8 def2 = BATTLE_PARTNER(def1);
 
     InitSpritePosToAnimAttacker(sprite, TRUE);
     sprite->data[5] = gBattleAnimArgs[4];
@@ -8670,7 +9183,7 @@ static void SpriteCB_GlacialLance(struct Sprite* sprite)
 
     sprite->data[0] = gBattleAnimArgs[6];
 
-    if (!IsDoubleBattle() || IsBattlerAlly(gBattleAnimAttacker, gBattleAnimTarget))
+    if (!IsDoubleBattle() || IsAlly(gBattleAnimAttacker, gBattleAnimTarget))
     {
         sprite->data[2] = GetBattlerSpriteCoord(def1, BATTLER_COORD_X_2) + gBattleAnimArgs[2]; //Converge on target
         sprite->data[4] = GetBattlerSpriteCoord(def1, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[3];
@@ -8700,7 +9213,7 @@ static void SpriteCB_GlacialLance_Step2(struct Sprite* sprite)
 {
     if (sprite->data[7]++ >= sprite->data[6])
     {
-        if (IsOnPlayerSide(gBattleAnimTarget))
+        if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
             StartSpriteAffineAnim(sprite, 2);
         else
             StartSpriteAffineAnim(sprite, 1);
@@ -8765,22 +9278,28 @@ void AnimTask_DynamaxGrowth(u8 taskId) // from CFRU
 
 void AnimTask_GetWeatherToSet(u8 taskId)
 {
-    if (MoveHasAdditionalEffect(gCurrentMove, MOVE_EFFECT_SUN))
-        gBattleAnimArgs[ARG_RET_ID] = ANIM_WEATHER_SUN;
-    else if (MoveHasAdditionalEffect(gCurrentMove, MOVE_EFFECT_RAIN))
-        gBattleAnimArgs[ARG_RET_ID] = ANIM_WEATHER_RAIN;
-    else if (MoveHasAdditionalEffect(gCurrentMove, MOVE_EFFECT_SANDSTORM))
-        gBattleAnimArgs[ARG_RET_ID] = ANIM_WEATHER_SANDSTORM;
-    else if (MoveHasAdditionalEffect(gCurrentMove, MOVE_EFFECT_HAIL))
-        gBattleAnimArgs[ARG_RET_ID] = ANIM_WEATHER_HAIL;
-
+    switch (gMovesInfo[gCurrentMove].argument)
+    {
+        case MAX_EFFECT_SUN:
+            gBattleAnimArgs[ARG_RET_ID] = 1;
+            break;
+        case MAX_EFFECT_RAIN:
+            gBattleAnimArgs[ARG_RET_ID] = 2;
+            break;
+        case MAX_EFFECT_SANDSTORM:
+            gBattleAnimArgs[ARG_RET_ID] = 3;
+            break;
+        case MAX_EFFECT_HAIL:
+            gBattleAnimArgs[ARG_RET_ID] = 4;
+            break;
+    }
     DestroyAnimVisualTask(taskId);
 }
 
 void AnimTask_SyrupBomb(u8 taskId)
 {
-    struct Pokemon *mon = GetBattlerMon(gBattleAnimAttacker);
-    gBattleAnimArgs[0] = IsMonShiny(mon);
+    struct Pokemon *party = GetBattlerParty(gBattleAnimAttacker);
+    gBattleAnimArgs[0] = IsMonShiny(&party[gBattlerPartyIndexes[gBattleAnimAttacker]]);
     DestroyAnimVisualTask(taskId);
 }
 
@@ -8796,74 +9315,6 @@ void AnimTask_RandomBool(u8 taskId)
         gBattleAnimArgs[ARG_RET_ID] = TRUE;
     else
         gBattleAnimArgs[ARG_RET_ID] = FALSE;
-
-    DestroyAnimVisualTask(taskId);
-}
-
-#define PRIMAL_PULSE_SCALE_SIZE 16
-#define PRIMAL_PULSE_FRAME_COUNT 4
-static const union AffineAnimCmd sSpriteAffineAnim_PrimalSymbol[] =
-{
-    AFFINEANIMCMD_FRAME(16, 16, 0, 0),
-    AFFINEANIMCMD_FRAME(32, 32, 0, 15),
-    AFFINEANIMCMD_FRAME(0, 0, 0, 2),
-    AFFINEANIMCMD_FRAME(-PRIMAL_PULSE_SCALE_SIZE, -PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME( PRIMAL_PULSE_SCALE_SIZE,  PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME(-PRIMAL_PULSE_SCALE_SIZE, -PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME( PRIMAL_PULSE_SCALE_SIZE,  PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME(-PRIMAL_PULSE_SCALE_SIZE, -PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME( PRIMAL_PULSE_SCALE_SIZE,  PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME(-PRIMAL_PULSE_SCALE_SIZE, -PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME( PRIMAL_PULSE_SCALE_SIZE,  PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME(-32, -32, 0, 15), //Shrink down again
-    AFFINEANIMCMD_END,
-};
-
-const union AffineAnimCmd *const gSpriteAffineAnimTable_PrimalSymbol[] =
-{
-    sSpriteAffineAnim_PrimalSymbol,
-};
-
-static const union AffineAnimCmd sSpriteAffineAnim_MegaSymbol[] =
-{
-    AFFINEANIMCMD_FRAME(16, 16, 0, 0), //Start small
-    AFFINEANIMCMD_FRAME(32, 32, 0, 15), //Grow sprite
-    AFFINEANIMCMD_FRAME(0, 0, 0, 2), //Pause
-
-    //Pulsate
-    AFFINEANIMCMD_FRAME(-PRIMAL_PULSE_SCALE_SIZE, -PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME( PRIMAL_PULSE_SCALE_SIZE,  PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME(-PRIMAL_PULSE_SCALE_SIZE, -PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME( PRIMAL_PULSE_SCALE_SIZE,  PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME(-PRIMAL_PULSE_SCALE_SIZE, -PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME( PRIMAL_PULSE_SCALE_SIZE,  PRIMAL_PULSE_SCALE_SIZE, 0, PRIMAL_PULSE_FRAME_COUNT),
-    AFFINEANIMCMD_FRAME(-32, -32, 0, 15), //Shrink down again
-    AFFINEANIMCMD_END,
-};
-
-const union AffineAnimCmd* const gSpriteAffineAnimTable_MegaSymbol[] =
-{
-    sSpriteAffineAnim_MegaSymbol,
-};
-
-// Used for determining which animation to use for Order Up
-void AnimTask_GetCommanderType(u8 taskId)
-{
-    switch (gBattleStruct->battlerState[gEffectBattler].commanderSpecies)
-    {
-    case SPECIES_TATSUGIRI_CURLY:
-        gBattleAnimArgs[ARG_RET_ID] = ANIM_ORDER_UP_CURLY;
-        break;
-    case SPECIES_TATSUGIRI_DROOPY:
-        gBattleAnimArgs[ARG_RET_ID] = ANIM_ORDER_UP_DROOPY;
-        break;
-    case SPECIES_TATSUGIRI_STRETCHY:
-        gBattleAnimArgs[ARG_RET_ID] = ANIM_ORDER_UP_STRETCHY;
-        break;
-    default:
-        gBattleAnimArgs[ARG_RET_ID] = ANIM_ORDER_UP_NONE;
-        break;
-    }
 
     DestroyAnimVisualTask(taskId);
 }

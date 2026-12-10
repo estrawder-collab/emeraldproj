@@ -1,7 +1,8 @@
 @ Interact with cuttable tree
 EventScript_CutTree::
 	lockall
-	checkfieldmove FIELD_MOVE_CUT, TRUE
+	goto_if_unset FLAG_BADGE01_GET, EventScript_CheckTreeCantCut
+	checkpartymove MOVE_CUT
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CheckTreeCantCut
 	setfieldeffectargument 0, VAR_RESULT
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -45,15 +46,15 @@ EventScript_CancelCut::
 
 Text_WantToCut:
 	.string "This tree looks like it can be\n"
-	.string "CUT down!\p"
-	.string "Would you like to CUT it?$"
+	.string "Cut down!\p"
+	.string "Would you like to Cut it?$"
 
 Text_MonUsedFieldMove:
 	.string "{STR_VAR_1} used {STR_VAR_2}!$"
 
 Text_CantCut:
 	.string "This tree looks like it can be\n"
-	.string "CUT down!$"
+	.string "Cut down!$"
 
 @ Use rock smash from party menu
 EventScript_UseRockSmash::
@@ -63,7 +64,8 @@ EventScript_UseRockSmash::
 @ Interact with smashable rock
 EventScript_RockSmash::
 	lockall
-	checkfieldmove FIELD_MOVE_ROCK_SMASH, TRUE
+	goto_if_unset FLAG_BADGE03_GET, EventScript_CantSmashRock
+	checkpartymove MOVE_ROCK_SMASH
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
 	setfieldeffectargument 0, VAR_RESULT
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -116,6 +118,7 @@ EventScript_FollowerSwap:
 	return
 
 EventScript_FollowerMoveNorth:
+	applymovement OBJ_EVENT_ID_FOLLOWER, Movement_WalkUp
 	applymovement OBJ_EVENT_ID_PLAYER, Movement_WalkDown
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
@@ -123,6 +126,7 @@ EventScript_FollowerMoveNorth:
 	return
 
 EventScript_FollowerMoveEast:
+	applymovement OBJ_EVENT_ID_FOLLOWER, Movement_WalkRight
 	applymovement OBJ_EVENT_ID_PLAYER, Movement_WalkLeft
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
@@ -130,6 +134,7 @@ EventScript_FollowerMoveEast:
 	return
 
 EventScript_FollowerMoveSouth:
+	applymovement OBJ_EVENT_ID_FOLLOWER, Movement_WalkDown
 	applymovement OBJ_EVENT_ID_PLAYER, Movement_WalkUp
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
@@ -137,6 +142,7 @@ EventScript_FollowerMoveSouth:
 	return
 
 EventScript_FollowerMoveWest:
+	applymovement OBJ_EVENT_ID_FOLLOWER, Movement_WalkLeft
 	applymovement OBJ_EVENT_ID_PLAYER, Movement_WalkRight
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
@@ -215,16 +221,17 @@ EventScript_CancelSmash::
 
 Text_WantToSmash:
 	.string "This rock appears to be breakable.\n"
-	.string "Would you like to use ROCK SMASH?$"
+	.string "Would you like to use Rock Smash?$"
 
 Text_CantSmash:
-	.string "It's a rugged rock, but a POKéMON\n"
+	.string "It's a rugged rock, but a Pokémon\n"
 	.string "may be able to smash it.$"
 
 EventScript_StrengthBoulder::
 	lockall
+	goto_if_unset FLAG_BADGE04_GET, EventScript_CantStrength
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
-	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
+	checkpartymove MOVE_STRENGTH
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
 	setfieldeffectargument 0, VAR_RESULT
 	msgbox Text_WantToStrength, MSGBOX_YESNO
@@ -264,17 +271,17 @@ EventScript_CancelStrength::
 	end
 
 Text_WantToStrength:
-	.string "It's a big boulder, but a POKéMON\n"
+	.string "It's a big boulder, but a Pokémon\n"
 	.string "may be able to push it aside.\p"
-	.string "Would you like to use STRENGTH?$"
+	.string "Would you like to use Strength?$"
 
 Text_MonUsedStrength:
-	.string "{STR_VAR_1} used STRENGTH!\p"
-	.string "{STR_VAR_1}'s STRENGTH made it\n"
+	.string "{STR_VAR_1} used Strength!\p"
+	.string "{STR_VAR_1}'s Strength made it\n"
 	.string "possible to move boulders around!$"
 
 Text_CantStrength:
-	.string "It's a big boulder, but a POKéMON\n"
+	.string "It's a big boulder, but a Pokémon\n"
 	.string "may be able to push it aside.$"
 
 Text_StrengthActivated:
@@ -283,16 +290,14 @@ Text_StrengthActivated:
 
 EventScript_UseWaterfall::
 	lockall
-	checkfieldmove FIELD_MOVE_WATERFALL
+	checkpartymove MOVE_WATERFALL
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWaterfall
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
 	msgbox Text_WantToWaterfall, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_EndWaterfall
 	msgbox Text_MonUsedWaterfall, MSGBOX_DEFAULT
-	hidefollowernpc
 	dofieldeffect FLDEFF_USE_WATERFALL
-	callnative FollowerNPC_WarpSetEnd
 	goto EventScript_EndWaterfall
 
 EventScript_CannotUseWaterfall::
@@ -311,25 +316,21 @@ Text_CantWaterfall:
 
 Text_WantToWaterfall:
 	.string "It's a large waterfall.\n"
-	.string "Would you like to use WATERFALL?$"
+	.string "Would you like to use Waterfall?$"
 
 Text_MonUsedWaterfall:
-	.string "{STR_VAR_1} used WATERFALL.$"
+	.string "{STR_VAR_1} used Waterfall.$"
 
 EventScript_UseDive::
 	lockall
-	checkfieldmove FIELD_MOVE_DIVE
+	checkpartymove MOVE_DIVE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantDive
-	copyvar 0x8004 VAR_RESULT
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
 	setfieldeffectargument 1, 1
 	msgbox Text_WantToDive, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_EndDive
 	msgbox Text_MonUsedDive, MSGBOX_DEFAULT
-	hidefollowernpc
-	setfieldeffectargument 0, VAR_0x8004
-	setfieldeffectargument 1, 1
 	dofieldeffect FLDEFF_USE_DIVE
 	goto EventScript_EndDive
 	end
@@ -345,15 +346,14 @@ EventScript_EndDive::
 
 EventScript_UseDiveUnderwater::
 	lockall
-	checkfieldmove FIELD_MOVE_DIVE
+	checkpartymove MOVE_DIVE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSurface
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
 	setfieldeffectargument 1, 1
 	msgbox Text_WantToSurface, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_NoSurface
+	goto_if_eq VAR_RESULT, NO, EventScript_EndSurface
 	msgbox Text_MonUsedDive, MSGBOX_DEFAULT
-	hidefollowernpc
 	dofieldeffect FLDEFF_USE_DIVE
 	goto EventScript_EndSurface
 	end
@@ -365,8 +365,6 @@ EventScript_CantSurface::
 	end
 
 EventScript_EndSurface::
-	callnative SetFollowerNPCSurfSpriteAfterDive
-EventScript_NoSurface::
 	releaseall
 	end
 
@@ -387,36 +385,24 @@ EventScript_UseDig::
 	lockall
 	goto EventScript_DigCommon
 
-
-EventScript_CutGrassCommon:
-	isfollowerfieldmoveuser VAR_0x8004
-	setfieldeffectargument 3, VAR_0x8004 @ skip pose if true
-	dofieldeffect FLDEFF_USE_CUT_ON_GRASS
-	waitstate
-
-@ Use Cut grass from party menu
-EventScript_UseCutGrass::
-	lockall
-	goto EventScript_CutGrassCommon
-
 Text_CantDive:
-	.string "The sea is deep here. A POKéMON\n"
+	.string "The sea is deep here. A Pokémon\n"
 	.string "may be able to go underwater.$"
 
 Text_WantToDive:
 	.string "The sea is deep here.\n"
-	.string "Would you like to use DIVE?$"
+	.string "Would you like to use Dive?$"
 
 Text_MonUsedDive:
-	.string "{STR_VAR_1} used DIVE.$"
+	.string "{STR_VAR_1} used Dive.$"
 
 Text_CantSurface:
 	.string "Light is filtering down from above.\n"
-	.string "A POKéMON may be able to surface.$"
+	.string "A Pokémon may be able to surface.$"
 
 Text_WantToSurface:
 	.string "Light is filtering down from above.\n"
-	.string "Would you like to use DIVE?$"
+	.string "Would you like to use Dive?$"
 
 EventScript_FailSweetScent::
 	msgbox Text_FailSweetScent, MSGBOX_SIGN
@@ -425,52 +411,115 @@ EventScript_FailSweetScent::
 Text_FailSweetScent:
 	.string "Looks like there's nothing here…$"
 
-EventScript_UseDefog::
-	lockall
-	bufferpartymonnick STR_VAR_1, VAR_RESULT
-	buffermovename STR_VAR_2, MOVE_DEFOG
-	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
-	closemessage
-	isfollowerfieldmoveuser VAR_0x8004
-	setfieldeffectargument 3, VAR_0x8004 @ skip pose if so
-	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
-	call_if_eq VAR_0x8004, TRUE, EventScript_FollowerFieldMove
-	waitmovement 0
-	setfieldeffectargument 0, VAR_RESULT
-	dofieldeffect FLDEFF_DEFOG
-	waitstate
-	releaseall
+EventScript_DisableAutoRun::
+    msgbox AutoRunDisabled MSGBOX_SIGN
+    end
+AutoRunDisabled:
+    .string "Auto Run {COLOR RED}disabled{COLOR DARK_GRAY}.$"
+    
+EventScript_EnableAutoRun::
+    msgbox AutoRunEnabled MSGBOX_SIGN
+    end
+AutoRunEnabled:
+    .string "Auto Run {COLOR GREEN}enabled{COLOR DARK_GRAY}.$"
+
+EventScript_DisableFollowers::
+	callnative RemoveFollowingPokemon
+    msgbox FollowersDisabled MSGBOX_SIGN
+    end
+FollowersDisabled:
+    .string "Followers {COLOR RED}disabled{COLOR DARK_GRAY}.$"
+    
+EventScript_EnableFollowers::
+	callnative UpdateFollowingPokemon
+    msgbox FollowersEnabled MSGBOX_SIGN
+    end
+FollowersEnabled:
+    .string "Followers {COLOR GREEN}enabled{COLOR DARK_GRAY}.$"
+
+EventScript_DisableInfiniteRepel::
+    msgbox InfiniteRepelDisabled MSGBOX_SIGN
+    end
+InfiniteRepelDisabled:
+    .string "Infinite Repel {COLOR RED}disabled{COLOR DARK_GRAY}.$"
+    
+EventScript_EnableInfiniteRepel::
+    msgbox InfiniteRepelEnabled MSGBOX_SIGN
+    end
+InfiniteRepelEnabled:
+    .string "Infinite Repel {COLOR GREEN}enabled{COLOR DARK_GRAY}.$"
+
+EventScript_TimeChanger::
+	dynmultipush TimeChanger_Text_Day, 0
+	dynmultipush TimeChanger_Text_Night, 1
+	dynmultipush TimeChanger_Text_Morning, 2
+	dynmultipush TimeChanger_Text_Dusk, 3 
+	dynmultipush TimeChanger_Text_Exit, MULTI_B_PRESSED
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	compare VAR_RESULT, MULTI_B_PRESSED
+	goto_if_eq EventScript_TimeChanger_Time_Unchanged
+	compare VAR_RESULT, 0
+	goto_if_eq EventScript_TimeChanger_ChangeTimeToDay
+	compare VAR_RESULT, 1
+	goto_if_eq EventScript_TimeChanger_ChangeTimeToNight
+	compare VAR_RESULT, 2
+	goto_if_eq EventScript_TimeChanger_ChangeTimeToMorning
+	compare VAR_RESULT, 3
+	goto_if_eq EventScript_TimeChanger_ChangeTimeToDusk
 	end
 
-EventScript_UseRockClimb::
-	lockall
-	checkfieldmove FIELD_MOVE_ROCK_CLIMB
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantRockClimb
-	bufferpartymonnick STR_VAR_1, VAR_RESULT
-	setfieldeffectargument 0, VAR_RESULT
-	msgbox Text_WantToRockClimb, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_EndRockClimb
-	msgbox Text_MonUsedRockClimb, MSGBOX_DEFAULT
-	closemessage
-	dofieldeffect FLDEFF_USE_ROCK_CLIMB
-	waitstate
-	goto EventScript_EndRockClimb
-	end
+EventScript_TimeChanger_Time_Unchanged:
+    end
 
-EventScript_CantRockClimb::
-	msgbox Text_CantRockClimb, MSGBOX_DEFAULT
+EventScript_TimeChanger_ChangeTimeToDay:
+	advancetime 0
+	msgbox TimeChanger_Text_ItIsNowDay MSGBOX_SIGN
+    end
 
-EventScript_EndRockClimb::
-	releaseall
-	end
+EventScript_TimeChanger_ChangeTimeToNight:
+	advancetime 1
+	msgbox TimeChanger_Text_ItIsNowNight MSGBOX_SIGN
+    end
 
-Text_WantToRockClimb:
-	.string "The cliff is steep.\n"
-	.string "Would you like to use Rock Climb?$"
+EventScript_TimeChanger_ChangeTimeToMorning:
+	advancetime 2
+	msgbox TimeChanger_Text_ItIsNowMorning MSGBOX_SIGN
+    end
 
-Text_MonUsedRockClimb:
-	.string "{STR_VAR_1} used Rock Climb!$"
+EventScript_TimeChanger_ChangeTimeToDusk:
+	advancetime 3
+	msgbox TimeChanger_Text_ItIsNowDusk MSGBOX_SIGN
+    end
 
-Text_CantRockClimb:
-	.string "The cliff is steep.\n"
-	.string "A Pokémon may be able to climb it.$"
+TimeChanger_Text_Day:
+	.string "Day$"
+
+TimeChanger_Text_Night:
+	.string "Night$"
+
+TimeChanger_Text_Morning:
+	.string "Morning$"
+
+TimeChanger_Text_Dusk:
+	.string "Dusk$"
+
+TimeChanger_Text_ItIsNowDay:
+	.string "Time set to 10:00 AM.$"
+
+TimeChanger_Text_ItIsNowNight:
+	.string "Time set to 8:00 PM.$"
+
+TimeChanger_Text_ItIsNowMorning:
+	.string "Time set to 6:00 AM.$"
+
+TimeChanger_Text_ItIsNowDusk:
+	.string "Time set to 7:00 PM.$"
+
+TimeChanger_Text_Exit:
+	.string "Cancel$"
+
+EventScript_NoWildMonsFound::
+    msgbox NoWildMonsFound MSGBOX_SIGN
+    end
+NoWildMonsFound:
+    .string "There are no wild Pokémon in this area!$"

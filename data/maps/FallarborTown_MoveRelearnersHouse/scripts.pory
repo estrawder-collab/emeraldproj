@@ -1,0 +1,343 @@
+raw `
+.set LOCALID_MOVE_RELEARNER, 1
+.set LOCALID_EGG_MAN, 2
+
+
+FallarborTown_MoveRelearnersHouse_MapScripts::
+	.byte 0
+
+FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner::
+	lock
+	faceplayer
+	goto_if_unset FLAG_BADGE04_GET, FallarborTown_MoveRelearnersHouse_EventScript_NeedLavaBadge
+	goto_if_set FLAG_RECEIVED_TMS_FROM_TUTOR, FallarborTown_MoveRelearnersHouse_EventScript_ReceivedTms
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor, MSGBOX_DEFAULT
+	giveitemfast ITEM_TM_DRAGON_CLAW
+	giveitemfast ITEM_TM_BLIZZARD
+	giveitemfast ITEM_TM_THUNDER
+	giveitemfast ITEM_TM_TELEPORT
+	giveitemfast ITEM_TM_FIRE_BLAST
+	giveitemfast ITEM_TM_POLTERGEIST
+	giveitemfast ITEM_TM_THUNDER_WAVE
+	giveitemfast ITEM_TM_IRON_HEAD
+	giveitemfast ITEM_TM_LIQUIDATION
+	giveitemfast ITEM_TM_HYDRO_PUMP
+	giveitemfast ITEM_TM_DRILL_RUN
+	giveitemfast ITEM_TM_BLAZE_KICK
+	giveitemfast ITEM_TM_ZEN_HEADBUTT
+	giveitemfast ITEM_TM_WEATHER_BALL
+	giveitemfast ITEM_TM_AIR_SLASH
+	giveitemfast ITEM_TM_HEX
+	giveitemfast ITEM_TM_MYSTICAL_FIRE
+	giveitemfast ITEM_TM_SEED_BOMB
+	giveitemfast ITEM_TM_LEAF_BLADE
+	giveitemfast ITEM_TM_KNOCK_OFF
+	giveitemfast ITEM_TM_POWER_GEM
+	giveitemfast ITEM_TM_ROCK_BLAST
+	giveitemfast ITEM_TM_PIN_MISSILE
+	giveitemfast ITEM_TM_ICICLE_SPEAR
+	giveitemfast ITEM_TM_TAIL_SLAP
+	giveitemfast ITEM_TM_ARM_THRUST
+	giveitemfast ITEM_TM_FOUL_PLAY
+	giveitemfast ITEM_TM_IRON_DEFENSE
+	giveitemfast ITEM_TM_BODY_SLAM
+	giveitemfast ITEM_TM_PLAY_ROUGH
+	setflag FLAG_RECEIVED_TMS_FROM_TUTOR
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ReceivedSeveralTMs, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ExplainTms, MSGBOX_DEFAULT
+	release
+	end
+	
+
+FallarborTown_MoveRelearnersHouse_EventScript_NeedLavaBadge::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutorPreLava, MSGBOX_DEFAULT
+	release
+	end
+
+FallarborTown_MoveRelearnersHouse_EventScript_ReceivedTms::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_NowYoureAMoveTutor, MSGBOX_DEFAULT
+	release
+	end
+
+FallarborTown_MoveRelearnersHouse_Text_ExplainTms:
+	.string "That's all the moves that I knew how to\n"
+	.string "teach. Here, I'll even list them off, I\l"
+	.string "just gave you the TMs for:\p"
+	.string "Dragon Claw, Thunder, Teleport, Fire\n"
+	.string "Blast, Poltergeist, Thunder Wave, Iron\l"
+	.string "Head, Liquidation, Hydro Pump, Drill Run,\l"
+	.string "Blaze Kick, Zen Headbutt, Weather Ball,\l"
+	.string "Air Slash, Hex, Mystical Fire, Seed Bomb,\l"
+	.string "Leaf Blade, Knock Off, Power Gem, Rock\l"
+	.string "Blast, Pin Missile, Icicle Spear, Tail\l"
+	.string "Slap, Arm Thrust, Foul Play, Iron\l"
+	.string "Defense, Body Slam, Play Rough,\l"
+	.string "and Blizzard.\p"
+	.string "Now you can take those moves with you\n"
+	.string "and teach them to your Pokémon\l"
+	.string "wherever you are!$"
+
+FallarborTown_MoveRelearnersHouse_Text_NowYoureAMoveTutor:
+	.string "Now YOU'RE a Move Tutor! Hah!$"
+
+FallarborTown_MoveRelearnersHouse_Text_ReceivedSeveralTMs::
+	.string "{PLAYER} received several TMs!$"
+
+
+FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearnerOriginal::
+	lockall
+	applymovement LOCALID_MOVE_RELEARNER, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor, MSGBOX_DEFAULT
+	goto FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
+	end
+
+FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove, MSGBOX_YESNO
+	switch VAR_RESULT
+	case NO, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
+	end
+
+FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon, MSGBOX_DEFAULT
+	special ChooseMonForMoveRelearner
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
+	special IsSelectedMonEgg
+	goto_if_eq VAR_RESULT, TRUE, FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg
+	goto_if_eq VAR_0x8005, 0, FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove
+	end
+
+FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove, MSGBOX_DEFAULT
+	special TeachMoveRelearnerMove
+	waitstate
+	goto_if_eq VAR_0x8004, 0, FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
+	msgbox FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale, MSGBOX_DEFAULT
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
+	end
+
+FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon, MSGBOX_DEFAULT
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
+	end
+
+FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg, MSGBOX_DEFAULT
+	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
+	end
+
+FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale, MSGBOX_DEFAULT
+	releaseall
+	end
+
+FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutorPreLava:
+	.string "I'm the Move Tutor.\n"
+	.string "Or at least I used to be. I got tired of\l"
+	.string "collecting Heart Scales and teaching\l"
+	.string "Pokémon the same moves over and over\l"
+	.string "again, and trainers got tired of coming\l"
+	.string "all the way out here just to have me\l"
+	.string "teach them moves. So, I solved both\l"
+	.string "problems by making these!\p"
+	.string "Hmm, on second thought, you don't even\n"
+	.string "4 Badges yet.\p"
+	.string "I'm not sure you're ready for all of\n"
+	.string "these TMs I've made.\p"
+	.string "Come back once you've got 4 Badges\n"
+	.string "and we'll talk.$"
+
+FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor:
+	.string "Well, well, look at you!\n"
+	.string "I see you've got 4 Badges now, I think\l"
+	.string "that means you're ready for these.$"
+
+FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove:
+	.string "Oh! That's it! That's an honest to\n"
+	.string "goodness Heart Scale!\p"
+	.string "Let me guess, you want me to teach\n"
+	.string "a move?$"
+
+FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon:
+	.string "Which Pokémon needs tutoring?$"
+
+FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove:
+	.string "Which move should I teach?$"
+
+FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon:
+	.string "Sorry…\p"
+	.string "It doesn't appear as if I have any move\n"
+	.string "I can teach that Pokémon.$"
+
+FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale:
+	.string "{PLAYER} handed over one Heart Scale\n"
+	.string "in exchange.$"
+
+FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale:
+	.string "If your Pokémon need to learn a move,\n"
+	.string "come back with a Heart Scale.$"
+
+FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg:
+	.string "Hunh? There isn't a single move that\n"
+	.string "I can teach an Egg.$"	
+
+`
+
+script FallarborTown_MoveRelearnersHouse_EventScript_StarterEggGive {
+	lock
+	faceplayer
+	msgbox(EggManIntro)
+
+	dynmultipush("{COLOR RED}{SHADOW LIGHT_RED}Fire", ITEM_RED_SHARD)
+	dynmultipush("{COLOR BLUE}{SHADOW LIGHT_BLUE}Water", ITEM_BLUE_SHARD)
+	dynmultipush("{COLOR GREEN}{SHADOW LIGHT_GREEN}Grass", ITEM_GREEN_SHARD)
+    dynmultipush("Cancel", MULTI_B_PRESSED)
+
+    // // setting initial selected to a non-existant ID will always have it point to the first option
+	dynmultistack(0, 0, FALSE, 6, FALSE, 3, DYN_MULTICHOICE_CB_NONE)
+
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) 
+	{
+		goto(FallarborTown_MoveRelearnersHouse_EventScript_EggManNo)
+	}
+
+	if (var(VAR_RESULT) == ITEM_RED_SHARD)
+	{
+		goto(FallarborTown_MoveRelearnersHouse_EventScript_GiveFireEgg)
+	}
+	if (var(VAR_RESULT) == ITEM_BLUE_SHARD)
+	{
+		goto(FallarborTown_MoveRelearnersHouse_EventScript_GiveWaterEgg)
+		msgbox("Come back if you have more shards!")
+	}
+	if (var(VAR_RESULT) == ITEM_GREEN_SHARD)
+	{
+		goto(FallarborTown_MoveRelearnersHouse_EventScript_GiveGrassEgg)
+		msgbox("Come back if you have more shards!")
+	}
+	release
+	end
+	
+}
+
+script FallarborTown_MoveRelearnersHouse_EventScript_GiveFireEgg {
+	checkitem(ITEM_RED_SHARD)
+	goto_if_eq(VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithRedShard)
+	getpartysize
+	goto_if_eq(VAR_RESULT, PARTY_SIZE, FallarborTown_MoveRelearnersHouse_EventScript_NoRoomForEgg)
+	msgbox("A wise choice. Here you go.")
+	playfanfare(MUS_OBTAIN_ITEM)
+	message(FallarborTown_MoveRelearnersHouse_Text_ReceivedTheEgg)
+	waitfanfare
+	giveegg(SPECIES_CHARMANDER)
+	removeitem(ITEM_RED_SHARD)
+	msgbox("Come back if you have more shards!")
+	release
+	end
+}
+
+script FallarborTown_MoveRelearnersHouse_EventScript_GiveWaterEgg {
+	checkitem(ITEM_BLUE_SHARD)
+	goto_if_eq(VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithBlueShard)
+	getpartysize
+	goto_if_eq(VAR_RESULT, PARTY_SIZE, FallarborTown_MoveRelearnersHouse_EventScript_NoRoomForEgg)
+	msgbox("A wise choice. Here you go.")
+	playfanfare(MUS_OBTAIN_ITEM)
+	message(FallarborTown_MoveRelearnersHouse_Text_ReceivedTheEgg)
+	waitfanfare
+	giveegg(SPECIES_SQUIRTLE)
+	removeitem(ITEM_BLUE_SHARD)
+	msgbox("Come back if you have more shards!")
+	release
+	end
+}
+
+script FallarborTown_MoveRelearnersHouse_EventScript_GiveGrassEgg {
+	checkitem(ITEM_GREEN_SHARD)
+	goto_if_eq(VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithGreenShard)
+	getpartysize
+	goto_if_eq(VAR_RESULT, PARTY_SIZE, FallarborTown_MoveRelearnersHouse_EventScript_NoRoomForEgg)
+	msgbox("A wise choice. Here you go.")
+	playfanfare(MUS_OBTAIN_ITEM)
+	message(FallarborTown_MoveRelearnersHouse_Text_ReceivedTheEgg)
+	waitfanfare
+	giveegg(SPECIES_BULBASAUR)
+	removeitem(ITEM_GREEN_SHARD)
+	msgbox("Come back if you have more shards!")
+	release
+	end
+}
+
+script FallarborTown_MoveRelearnersHouse_EventScript_EggManNo {
+    msgbox("I see. Come back when you\nwant a starter egg.")
+    release
+    end
+}
+
+script FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithRedShard {
+	msgbox(FallarborTown_MoveRelearnersHouse_Text_ComeBackWithRedShard, MSGBOX_DEFAULT)
+	release
+	end
+}
+
+script FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithBlueShard {
+	msgbox(FallarborTown_MoveRelearnersHouse_Text_ComeBackWithBlueShard, MSGBOX_DEFAULT)
+	release
+	end
+}
+
+script FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithGreenShard {
+	msgbox(FallarborTown_MoveRelearnersHouse_Text_ComeBackWithGreenShard, MSGBOX_DEFAULT)
+	release
+	end
+}
+
+script FallarborTown_MoveRelearnersHouse_EventScript_NoRoomForEgg {
+	msgbox(FallarborTown_MoveRelearnersHouse_Text_NoRoomForThisEgg, MSGBOX_DEFAULT)
+	release
+	end
+}
+	
+	
+
+
+text EggManIntro {
+	"Hello, I am a shard collector. If you\n"
+	"give me a Red Shard, I can give you an\l"
+	"Egg for a Fire-type starter Pokémon.\p"
+	"I can do the same with Blue Shards and\n"
+	"Green Shards for the other types of\l"
+	"starters.\p"
+	"Which type of Egg do you want?"
+	
+}
+
+text FallarborTown_MoveRelearnersHouse_Text_ComeBackWithRedShard {
+	"It doesn't look like you have a Red\n"
+	"Shard. Come back when you do."
+}
+
+text FallarborTown_MoveRelearnersHouse_Text_ComeBackWithBlueShard {
+	"It doesn't look like you have a Blue\n"
+	"Shard. Come back when you do."
+}
+
+text FallarborTown_MoveRelearnersHouse_Text_ComeBackWithGreenShard {
+	"It doesn't look like you have a Green\n"
+	"Shard. Come back when you do."
+}
+
+text FallarborTown_MoveRelearnersHouse_Text_NoRoomForThisEgg {
+	"Oh? You've too many Pokémon.\n"
+	"There's no room for this Egg."
+}
+
+text FallarborTown_MoveRelearnersHouse_Text_ReceivedTheEgg {
+	"{PLAYER} received the Egg."
+}
+	

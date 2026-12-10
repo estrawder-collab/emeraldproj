@@ -1,6 +1,5 @@
 #include "battle.h"
 #include "battle_scripts.h"
-#include "constants/battle_factory.h"
 #include "constants/battle_move_effects.h"
 
 const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
@@ -17,87 +16,144 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 1,
     },
 
-    [EFFECT_STAT_CHANGE] =
+    [EFFECT_SLEEP] =
     {
-        .battleScript = BattleScript_EffectStatChange,
-        .battleTvScore = 0, // TODO: Assign points
-        // .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
-        .encourageEncore = TRUE,
+        .battleScript = BattleScript_EffectSleep,
+        .battleTvScore = 1,
     },
 
-    [EFFECT_DEFENSE_CURL] =
-    {
-        .battleScript = BattleScript_EffectStatChange,
-        .battleTvScore = 0, // TODO: Assign points
-        // .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
-        .encourageEncore = TRUE,
-    },
-
-    [EFFECT_MINIMIZE] =
-    {
-        .battleScript = BattleScript_EffectStatChange,
-        .battleTvScore = 0, // TODO: Assign points
-        // .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
-        .encourageEncore = TRUE,
-    },
-
-    [EFFECT_AUTOTOMIZE] =
-    {
-        .battleScript = BattleScript_EffectStatChange,
-        .battleTvScore = 0, // TODO: Assign points
-        // .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
-        .encourageEncore = TRUE,
-    },
-
-    [EFFECT_GEOMANCY] =
-    {
-        .battleScript = BattleScript_EffectStatChange,
-        .battleTvScore = 0, // TODO: Assign points
-        // .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
-        .encourageEncore = TRUE,
-        .twoTurnEffect = TRUE,
-    },
-
-    [EFFECT_NON_VOLATILE_STATUS] =
-    {
-        .battleScript = BattleScript_EffectNonVolatileStatus,
-        .battleTvScore = 0, // Handled within the battle TV functions
-        .encourageEncore = TRUE,
-    },
-
-    [EFFECT_TERRAIN_BOOST] =
+    [EFFECT_ABSORB] =
     {
         .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 4,
+    },
+
+    [EFFECT_EXPLOSION] =
+    {
+        .battleScript = BattleScript_EffectExplosion,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_DREAM_EATER] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectDreamEater,
         .battleTvScore = 5,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_MIRROR_MOVE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectMirrorMove,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
+    },
+
+    [EFFECT_ATTACK_UP] =
+    {
+        .battleScript = BattleScript_EffectAttackUp,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_DEFENSE_UP] =
+    {
+        .battleScript = BattleScript_EffectDefenseUp,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SPEED_UP] =
+    {
+        .battleScript = BattleScript_EffectSpeedUp,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SPECIAL_ATTACK_UP] =
+    {
+        .battleScript = BattleScript_EffectSpecialAttackUp,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SPECIAL_DEFENSE_UP] =
+    {
+        .battleScript = BattleScript_EffectSpecialDefenseUp,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_ACCURACY_UP] =
+    {
+        .battleScript = BattleScript_EffectAccuracyUp,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_EVASION_UP] =
+    {
+        .battleScript = BattleScript_EffectEvasionUp,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_SPECIAL_ATTACK_UP_3] =
+    {
+        .battleScript = BattleScript_EffectSpecialAttackUp3,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_ATTACK_DOWN] =
+    {
+        .battleScript = BattleScript_EffectAttackDown,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_DEFENSE_DOWN] =
+    {
+        .battleScript = BattleScript_EffectDefenseDown,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_SPEED_DOWN] =
+    {
+        .battleScript = BattleScript_EffectSpeedDown,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_SPECIAL_ATTACK_DOWN] =
+    {
+        .battleScript = BattleScript_EffectSpecialAttackDown,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_SPECIAL_DEFENSE_DOWN] =
+    {
+        .battleScript = BattleScript_EffectSpecialDefenseDown,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_ACCURACY_DOWN] =
+    {
+        .battleScript = BattleScript_EffectAccuracyDown,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_EVASION_DOWN] =
+    {
+        .battleScript = BattleScript_EffectEvasionDown,
+        .battleTvScore = 1,
     },
 
     [EFFECT_HAZE] =
     {
         .battleScript = BattleScript_EffectHaze,
         .battleTvScore = 5,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_BIDE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectBide,
         .battleTvScore = 5,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
 
     [EFFECT_ROAR] =
@@ -107,11 +163,16 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_MULTI_HIT] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 1,
+    },
+
     [EFFECT_CONVERSION] =
     {
         .battleScript = BattleScript_EffectConversion,
         .battleTvScore = 3,
-        .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
         .encourageEncore = TRUE,
     },
 
@@ -119,7 +180,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectRestoreHp,
         .battleTvScore = 3,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_TOXIC] =
+    {
+        .battleScript = BattleScript_EffectToxic,
+        .battleTvScore = 5,
         .encourageEncore = TRUE,
     },
 
@@ -127,7 +194,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectLightScreen,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -135,15 +201,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectRest,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_OHKO] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectOHKO,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
 
     [EFFECT_FUSION_COMBO] =
@@ -152,16 +216,16 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_FIXED_PERCENT_DAMAGE] =
+    [EFFECT_SUPER_FANG] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectSuperFang,
         .battleTvScore = 5,
         .encourageEncore = TRUE,
     },
 
-    [EFFECT_FIXED_HP_DAMAGE] =
+    [EFFECT_FIXED_DAMAGE_ARG] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectFixedDamageArg,
         .battleTvScore = 1,
     },
 
@@ -182,7 +246,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectMist,
         .battleTvScore = 5,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -190,7 +253,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectFocusEnergy,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
         .encourageEncore = TRUE,
     },
 
@@ -198,28 +260,129 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectConfuse,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
         .encourageEncore = TRUE,
+    },
+
+    [EFFECT_ATTACK_UP_2] =
+    {
+        .battleScript = BattleScript_EffectAttackUp2,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_DEFENSE_UP_2] =
+    {
+        .battleScript = BattleScript_EffectDefenseUp2,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SPEED_UP_2] =
+    {
+        .battleScript = BattleScript_EffectSpeedUp2,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SPECIAL_ATTACK_UP_2] =
+    {
+        .battleScript = BattleScript_EffectSpecialAttackUp2,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SPECIAL_DEFENSE_UP_2] =
+    {
+        .battleScript = BattleScript_EffectSpecialDefenseUp2,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_ACCURACY_UP_2] =
+    {
+        .battleScript = BattleScript_EffectAccuracyUp2,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_EVASION_UP_2] =
+    {
+        .battleScript = BattleScript_EffectEvasionUp2,
+        .battleTvScore = 1,
     },
 
     [EFFECT_TRANSFORM] =
     {
         .battleScript = BattleScript_EffectTransform,
-        .battleTvScore = 0, // Natural 0
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_ATTACK_DOWN_2] =
+    {
+        .battleScript = BattleScript_EffectAttackDown2,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_DEFENSE_DOWN_2] =
+    {
+        .battleScript = BattleScript_EffectDefenseDown2,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_SPEED_DOWN_2] =
+    {
+        .battleScript = BattleScript_EffectSpeedDown2,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_SPECIAL_ATTACK_DOWN_2] =
+    {
+        .battleScript = BattleScript_EffectSpecialAttackDown2,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_SPECIAL_DEFENSE_DOWN_2] =
+    {
+        .battleScript = BattleScript_EffectSpecialDefenseDown2,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_ACCURACY_DOWN_2] =
+    {
+        .battleScript = BattleScript_EffectAccuracyDown2,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_EVASION_DOWN_2] =
+    {
+        .battleScript = BattleScript_EffectEvasionDown2,
+        .battleTvScore = 1,
     },
 
     [EFFECT_REFLECT] =
     {
         .battleScript = BattleScript_EffectReflect,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_POISON] =
+    {
+        .battleScript = BattleScript_EffectPoison,
+        .battleTvScore = 4,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_PARALYZE] =
+    {
+        .battleScript = BattleScript_EffectParalyze,
+        .battleTvScore = 4,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_TWO_TURNS_ATTACK] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectTwoTurnsAttack,
         .battleTvScore = 3,
         .twoTurnEffect = TRUE,
     },
@@ -228,28 +391,30 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectSubstitute,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
+    },
+
+    [EFFECT_RAGE] =
+    {
+        .battleScript = BattleScript_EffectRage,
+        .battleTvScore = 2,
     },
 
     [EFFECT_MIMIC] =
     {
         .battleScript = BattleScript_EffectMimic,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
     },
 
     [EFFECT_METRONOME] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectMetronome,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
     },
 
     [EFFECT_LEECH_SEED] =
     {
         .battleScript = BattleScript_EffectLeechSeed,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
         .encourageEncore = TRUE,
     },
 
@@ -260,51 +425,28 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
-    [EFFECT_HOLD_HANDS] =
-    {
-        .battleScript = BattleScript_EffectHoldHands,
-        .battleTvScore = 1,
-        .encourageEncore = TRUE,
-    },
-
-    [EFFECT_CELEBRATE] =
-    {
-        .battleScript = BattleScript_EffectCelebrate,
-        .battleTvScore = 1,
-        .encourageEncore = TRUE,
-    },
-
-    [EFFECT_HAPPY_HOUR] =
-    {
-        .battleScript = BattleScript_EffectHappyHour,
-        .battleTvScore = 1,
-        .encourageEncore = TRUE,
-    },
-
     [EFFECT_DISABLE] =
     {
         .battleScript = BattleScript_EffectDisable,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
     },
 
     [EFFECT_LEVEL_DAMAGE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectLevelDamage,
         .battleTvScore = 2,
     },
 
     [EFFECT_PSYWAVE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectPsywave,
         .battleTvScore = 1,
     },
 
-    [EFFECT_REFLECT_DAMAGE] =
+    [EFFECT_COUNTER] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectCounter,
         .battleTvScore = 5,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
         .encourageEncore = TRUE,
     },
 
@@ -312,19 +454,17 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectEncore,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
     },
 
     [EFFECT_PAIN_SPLIT] =
     {
         .battleScript = BattleScript_EffectPainSplit,
         .battleTvScore = 3,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
 
     [EFFECT_SNORE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectSnore,
         .battleTvScore = 3,
     },
 
@@ -332,7 +472,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectConversion2,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
         .encourageEncore = TRUE,
     },
 
@@ -347,12 +486,11 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectSketch,
         .battleTvScore = 3,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
     },
 
     [EFFECT_SLEEP_TALK] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectSleepTalk,
         .battleTvScore = 3,
         .encourageEncore = TRUE,
     },
@@ -361,21 +499,18 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectDestinyBond,
         .battleTvScore = 3,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
 
     [EFFECT_FLAIL] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 2,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
 
     [EFFECT_SPITE] =
     {
         .battleScript = BattleScript_EffectSpite,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_WEAKENING,
     },
 
     [EFFECT_FALSE_SWIPE] =
@@ -388,7 +523,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectHealBell,
         .battleTvScore = 5,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -402,7 +536,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectMeanLook,
         .battleTvScore = 5,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
         .encourageEncore = TRUE,
     },
 
@@ -413,11 +546,16 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_MINIMIZE] =
+    {
+        .battleScript = BattleScript_EffectMinimize,
+        .battleTvScore = 1,
+    },
+
     [EFFECT_CURSE] =
     {
         .battleScript = BattleScript_EffectCurse,
         .battleTvScore = 2,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
         .encourageEncore = TRUE,
     },
 
@@ -427,17 +565,10 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_LUNAR_DANCE] =
-    {
-        .battleScript = BattleScript_EffectHealingWish,
-        .battleTvScore = 0, // TODO: Assign points
-    },
-
     [EFFECT_PROTECT] =
     {
         .battleScript = BattleScript_EffectProtect,
         .battleTvScore = 5,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
         .usesProtectCounter = TRUE,
     },
@@ -446,7 +577,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectSpikes,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
     },
 
     [EFFECT_FORESIGHT] =
@@ -460,7 +590,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectPerishSong,
         .battleTvScore = 6,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SANDSTORM] =
+    {
+        .battleScript = BattleScript_EffectSandstorm,
+        .battleTvScore = 4,
         .encourageEncore = TRUE,
     },
 
@@ -468,28 +604,26 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectEndure,
         .battleTvScore = 3,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
         .usesProtectCounter = TRUE,
     },
 
     [EFFECT_ROLLOUT] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectRollout,
         .battleTvScore = 3,
     },
 
     [EFFECT_SWAGGER] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectSwagger,
         .battleTvScore = 3,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_FURY_CUTTER] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectFuryCutter,
         .battleTvScore = 2,
     },
 
@@ -497,7 +631,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectAttract,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
         .encourageEncore = TRUE,
     },
 
@@ -509,9 +642,8 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_PRESENT] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectPresent,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
     },
 
     [EFFECT_FRUSTRATION] =
@@ -524,13 +656,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectSafeguard,
         .battleTvScore = 5,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_MAGNITUDE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectMagnitude,
         .battleTvScore = 1,
     },
 
@@ -538,7 +669,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectBatonPass,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
     },
 
     [EFFECT_PURSUIT] =
@@ -549,7 +679,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_CAPTIVATE] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectCaptivate,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -557,7 +687,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectMorningSun,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -565,7 +694,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectSynthesis,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -573,7 +701,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectMoonlight,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -583,11 +710,17 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 1,
     },
 
-    [EFFECT_WEATHER] =
+    [EFFECT_RAIN_DANCE] =
     {
-        .battleScript = BattleScript_EffectWeather,
+        .battleScript = BattleScript_EffectRainDance,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_WEATHER,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SUNNY_DAY] =
+    {
+        .battleScript = BattleScript_EffectSunnyDay,
+        .battleTvScore = 4,
         .encourageEncore = TRUE,
     },
 
@@ -597,19 +730,10 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_STAT_CHANGE_HALF_HP] =
-    {
-        .battleScript = BattleScript_EffectStatChangeHalfHp,
-        .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
-        .encourageEncore = TRUE,
-    },
-
     [EFFECT_BELLY_DRUM] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectBellyDrum,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
         .encourageEncore = TRUE,
     },
 
@@ -617,7 +741,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectPsychUp,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_MIRROR_COAT] =
+    {
+        .battleScript = BattleScript_EffectMirrorCoat,
+        .battleTvScore = 6,
         .encourageEncore = TRUE,
     },
 
@@ -636,9 +766,15 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_SOLAR_BEAM] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectTwoTurnsAttack,
         .battleTvScore = 1,
         .twoTurnEffect = TRUE,
+    },
+
+    [EFFECT_THUNDER] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 1,
     },
 
     [EFFECT_TELEPORT] =
@@ -649,43 +785,55 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_BEAT_UP] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectBeatUp,
         .battleTvScore = 2,
     },
 
     [EFFECT_SEMI_INVULNERABLE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectTwoTurnsAttack,
         .battleTvScore = 3,
         .twoTurnEffect = TRUE,
         .semiInvulnerableEffect = TRUE,
+    },
+
+    [EFFECT_DEFENSE_CURL] =
+    {
+        .battleScript = BattleScript_EffectDefenseCurl,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
     },
 
     [EFFECT_SOFTBOILED] =
     {
         .battleScript = BattleScript_EffectSoftboiled,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_FIRST_TURN_ONLY] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectFirstTurnOnly,
         .battleTvScore = 4,
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_UPROAR] =
+    {
+        .battleScript = BattleScript_EffectUproar,
+        .battleTvScore = 4,
+    },
+
     [EFFECT_STOCKPILE] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectStockpile,
         .battleTvScore = 3,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_SPIT_UP] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectSpitUp,
         .battleTvScore = 3,
         .encourageEncore = TRUE,
     },
@@ -694,14 +842,20 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectSwallow,
         .battleTvScore = 3,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
-    [EFFECT_OVERWRITE_ABILITY] =
+    [EFFECT_WORRY_SEED] =
     {
-        .battleScript = BattleScript_EffectOverwriteAbility,
+        .battleScript = BattleScript_EffectWorrySeed,
         .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_HAIL] =
+    {
+        .battleScript = BattleScript_EffectHail,
+        .battleTvScore = 4,
         .encourageEncore = TRUE,
     },
 
@@ -709,7 +863,19 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectTorment,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_FLATTER] =
+    {
+        .battleScript = BattleScript_EffectFlatter,
+        .battleTvScore = 7,
+    },
+
+    [EFFECT_WILL_O_WISP] =
+    {
+        .battleScript = BattleScript_EffectWillOWisp,
+        .battleTvScore = 5,
         .encourageEncore = TRUE,
     },
 
@@ -717,21 +883,18 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectMemento,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
 
     [EFFECT_FACADE] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
 
     [EFFECT_FOCUS_PUNCH] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectFocusPunch,
         .battleTvScore = 7,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
 
     [EFFECT_DOUBLE_POWER_ON_ARG_STATUS] =
@@ -749,15 +912,14 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_NATURE_POWER] =
     {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 0, // Natural 0
+        .battleScript = BattleScript_EffectNaturePower,
+        .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_CHARGE] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectCharge,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
         .encourageEncore = TRUE,
     },
 
@@ -765,7 +927,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectTaunt,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
     },
 
     [EFFECT_HELPING_HAND] =
@@ -778,7 +939,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectTrick,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
         .encourageEncore = TRUE,
     },
 
@@ -786,7 +946,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectRolePlay,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
         .encourageEncore = TRUE,
     },
 
@@ -794,21 +953,18 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectWish,
         .battleTvScore = 2,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
     },
 
     [EFFECT_ASSIST] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectAssist,
         .battleTvScore = 2,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
     },
 
     [EFFECT_INGRAIN] =
     {
         .battleScript = BattleScript_EffectIngrain,
         .battleTvScore = 6,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -816,14 +972,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectMagicCoat,
         .battleTvScore = 6,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
     },
 
     [EFFECT_RECYCLE] =
     {
         .battleScript = BattleScript_EffectRecycle,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -831,6 +985,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 4,
+    },
+
+    [EFFECT_BRICK_BREAK] =
+    {
+        .battleScript = BattleScript_EffectBrickBreak,
+        .battleTvScore = 2,
     },
 
     [EFFECT_YAWN] =
@@ -843,18 +1003,11 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 2,
-        .battleFactoryStyle = FACTORY_STYLE_WEAKENING,
-    },
-
-    [EFFECT_STEAL_ITEM] =
-    {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 3,
     },
 
     [EFFECT_ENDEAVOR] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectEndeavor,
         .battleTvScore = 1,
     },
 
@@ -868,7 +1021,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectSkillSwap,
         .battleTvScore = 6,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
         .encourageEncore = TRUE,
     },
 
@@ -876,7 +1028,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectImprison,
         .battleTvScore = 6,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
         .encourageEncore = TRUE,
     },
 
@@ -884,7 +1035,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectRefresh,
         .battleTvScore = 6,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -892,7 +1042,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectGrudge,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
         .encourageEncore = TRUE,
     },
 
@@ -900,7 +1049,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectSnatch,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_SLOW_STEADY,
     },
 
     [EFFECT_LOW_KICK] =
@@ -911,7 +1059,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_HIT_ESCAPE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectHitEscape,
         .battleTvScore = 4,
     },
 
@@ -919,7 +1067,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectMudSport,
         .battleTvScore = 0, // TODO: Assign points
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
     },
 
@@ -927,14 +1074,46 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_WEATHER,
+    },
+
+    [EFFECT_TICKLE] =
+    {
+        .battleScript = BattleScript_EffectTickle,
+        .battleTvScore = 1,
+    },
+
+    [EFFECT_COSMIC_POWER] =
+    {
+        .battleScript = BattleScript_EffectCosmicPower,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_BULK_UP] =
+    {
+        .battleScript = BattleScript_EffectBulkUp,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
     },
 
     [EFFECT_WATER_SPORT] =
     {
         .battleScript = BattleScript_EffectWaterSport,
         .battleTvScore = 4,
-        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_CALM_MIND] =
+    {
+        .battleScript = BattleScript_EffectCalmMind,
+        .battleTvScore = 1,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_DRAGON_DANCE] =
+    {
+        .battleScript = BattleScript_EffectDragonDance,
+        .battleTvScore = 1,
         .encourageEncore = TRUE,
     },
 
@@ -942,26 +1121,25 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectCamouflage,
         .battleTvScore = 3,
-        .battleFactoryStyle = FACTORY_STYLE_UNPREDICTABLE,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_PLEDGE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectPledge,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_FLING] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectFling,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
 
     [EFFECT_NATURAL_GIFT] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectNaturalGift,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
@@ -1078,7 +1256,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_MIRACLE_EYE] =
     {
-        .battleScript = BattleScript_EffectMiracleEye,
+        .battleScript = BattleScript_EffectMircleEye,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
@@ -1194,6 +1372,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_METAL_BURST] =
+    {
+        .battleScript = BattleScript_EffectMetalBurst,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
     [EFFECT_LUCKY_CHANT] =
     {
         .battleScript = BattleScript_EffectLuckyChant,
@@ -1203,7 +1387,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_SUCKER_PUNCH] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectSuckerPunch,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_SIMPLE_BEAM] =
+    {
+        .battleScript = BattleScript_EffectSimpleBeam,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1245,10 +1435,42 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_TERRAIN] =
+    [EFFECT_MISTY_TERRAIN] =
     {
-        .battleScript = BattleScript_EffectTerrain,
+        .battleScript = BattleScript_EffectMistyTerrain,
         .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_GRASSY_TERRAIN] =
+    {
+        .battleScript = BattleScript_EffectGrassyTerrain,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_ELECTRIC_TERRAIN] =
+    {
+        .battleScript = BattleScript_EffectElectricTerrain,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_PSYCHIC_TERRAIN] =
+    {
+        .battleScript = BattleScript_EffectPsychicTerrain,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_ATTACK_ACCURACY_UP] =
+    {
+        .battleScript = BattleScript_EffectAttackAccUp,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_ATTACK_SPATK_UP] =
+    {
+        .battleScript = BattleScript_EffectAttackSpAttackUp,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
     },
 
     [EFFECT_TWO_TYPED_MOVE] =
@@ -1259,8 +1481,21 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_ME_FIRST] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectMeFirst,
         .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_QUIVER_DANCE] =
+    {
+        .battleScript = BattleScript_EffectQuiverDance,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_COIL] =
+    {
+        .battleScript = BattleScript_EffectCoil,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
     },
 
     [EFFECT_ELECTRIFY] =
@@ -1284,39 +1519,65 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_GROWTH] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectGrowth,
         .battleTvScore = 0, // TODO: Assign points
-        .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
         .encourageEncore = TRUE,
     },
 
     [EFFECT_LAST_RESORT] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectLastResort,
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_STAT_CHANGE_ON_STATUS] =
+    [EFFECT_SHELL_SMASH] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectShellSmash,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SHIFT_GEAR] =
+    {
+        .battleScript = BattleScript_EffectShiftGear,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_DEFENSE_UP_3] =
+    {
+        .battleScript = BattleScript_EffectDefenseUp3,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_NOBLE_ROAR] =
+    {
+        .battleScript = BattleScript_EffectNobleRoar,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_VENOM_DRENCH] =
+    {
+        .battleScript = BattleScript_EffectVenomDrench,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_TOXIC_THREAD] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectToxicThread,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_HIT_SWITCH_TARGET] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectHitSwitchTarget,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_FINAL_GAMBIT] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectFinalGambit,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1326,9 +1587,16 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_AUTOTOMIZE] =
+    {
+        .battleScript = BattleScript_EffectAutotomize,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_COPYCAT] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectCopycat,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1347,7 +1615,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_SYNCHRONOISE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectSynchronoise,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1380,13 +1648,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_ROTOTILLER] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectRototiller,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_FLOWER_SHIELD] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectFlowerShield,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1417,8 +1685,15 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_ACUPRESSURE] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectAcupressure,
         .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_AROMATIC_MIST] =
+    {
+        .battleScript = BattleScript_EffectAromaticMist,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
     },
 
     [EFFECT_POWDER] =
@@ -1435,13 +1710,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_PARTING_SHOT] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectPartingShot,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_MAT_BLOCK] =
     {
-        .battleScript = BattleScript_EffectProtect,
+        .battleScript = BattleScript_EffectMatBlock,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
@@ -1465,16 +1740,23 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
-    [EFFECT_STAT_CHANGE_MAGNETIC] =
+    [EFFECT_MAGNETIC_FLUX] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectMagneticFlux,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_GEAR_UP] =
+    {
+        .battleScript = BattleScript_EffectGearUp,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
 
     [EFFECT_STRENGTH_SAP] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectStrengthSap,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1487,7 +1769,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_FAIL_IF_NOT_ARG_TYPE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_FailIfNotArgType,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1496,6 +1778,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleScript = BattleScript_EffectShoreUp,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
+    },
+
+    [EFFECT_GEOMANCY] =
+    {
+        .battleScript = BattleScript_EffectGeomancy,
+        .battleTvScore = 0, // TODO: Assign points
+        .twoTurnEffect = TRUE,
     },
 
     [EFFECT_FAIRY_LOCK] =
@@ -1510,6 +1799,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_RELIC_SONG] =
+    {
+        .battleScript = BattleScript_EffectRelicSong,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
     [EFFECT_BODY_PRESS] =
     {
         .battleScript = BattleScript_EffectHit,
@@ -1521,6 +1816,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleScript = BattleScript_EffectJungleHealing,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
+    },
+
+    [EFFECT_COACHING] =
+    {
+        .battleScript = BattleScript_EffectCoaching,
+        .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_LASH_OUT] =
@@ -1541,21 +1842,28 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_DECORATE] =
+    {
+        .battleScript = BattleScript_EffectDecorate,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_SNIPE_SHOT] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_STRUGGLE] =
+    [EFFECT_RECOIL_HP_25] =
     {
-        .battleScript = BattleScript_EffectStruggle,
+        .battleScript = BattleScript_EffectRecoilHP25,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_STUFF_CHEEKS] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectStuffCheeks,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
@@ -1566,21 +1874,27 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_SPARKLY_SWIRL] =
+    {
+        .battleScript = BattleScript_EffectSparklySwirl,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
     [EFFECT_HYPERSPACE_FURY] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectHyperspaceFury,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_AURA_WHEEL] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectAuraWheel,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_PHOTON_GEYSER] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectPhotonGeyser,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1592,20 +1906,20 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_NO_RETREAT] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectNoRetreat,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
 
     [EFFECT_TAR_SHOT] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectTarShot,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_POLTERGEIST] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectPoltergeist,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1617,7 +1931,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_CLANGOROUS_SOUL] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectClangorousSoul,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1629,10 +1943,22 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_SKY_DROP] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectSkyDrop,
         .battleTvScore = 0, // TODO: Assign points
         .twoTurnEffect = TRUE,
         .semiInvulnerableEffect = TRUE,
+    },
+
+    [EFFECT_EXPANDING_FORCE] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_RISING_VOLTAGE] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_BEAK_BLAST] =
@@ -1653,7 +1979,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_CHLOROBLAST] =
+    [EFFECT_MIND_BLOWN] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 0, // TODO: Assign points
@@ -1661,14 +1987,27 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_EXTREME_EVOBOOST] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectExtremeEvoboost,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_HIT_SET_REMOVE_TERRAIN] =
+    {
+        .battleScript = BattleScript_EffectHitSetRemoveTerrain,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_DARK_VOID] =
     {
-        .battleScript = BattleScript_EffectNonVolatileStatus,
+        .battleScript = BattleScript_EffectDarkVoid,
         .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_VICTORY_DANCE] =
+    {
+        .battleScript = BattleScript_EffectVictoryDance,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
     },
 
     [EFFECT_TEATIME] =
@@ -1678,7 +2017,19 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_ATTACK_UP_USER_ALLY] =
+    {
+        .battleScript = BattleScript_EffectAttackUpUserAlly,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
     [EFFECT_SHELL_TRAP] =
+    {
+        .battleScript = BattleScript_EffectShellTrap,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_PSYBLADE] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 0, // TODO: Assign points
@@ -1696,9 +2047,15 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_SNOWSCAPE] =
+    {
+        .battleScript = BattleScript_EffectSnow,
+        .battleTvScore = 4,
+    },
+
     [EFFECT_TAKE_HEART] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectTakeHeart,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1712,7 +2069,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectCorrosiveGas,
         .battleTvScore = 0, // TODO: Assign points
-        .battleFactoryStyle = FACTORY_STYLE_WEAKENING,
     },
 
     [EFFECT_POPULATION_BOMB] =
@@ -1721,22 +2077,27 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_WEATHER_AND_SWITCH] =
+    [EFFECT_CHILLY_RECEPTION] =
     {
-        .battleScript =BattleScript_EffectWeatherAndSwitch,
+        .battleScript = BattleScript_EffectChillyReception,
         .battleTvScore = 0, // TODO: Assign points
-        .battleFactoryStyle = FACTORY_STYLE_WEATHER,
     },
 
     [EFFECT_MAX_MOVE] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectMaxMove,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_GLAIVE_RUSH] =
+    {
+        .battleScript = BattleScript_EffectGlaiveRush,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_RAGING_BULL] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectBrickBreak,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1752,6 +2113,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_FILLET_AWAY] =
+    {
+        .battleScript = BattleScript_EffectFilletAway,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
     [EFFECT_IVY_CUDGEL] =
     {
         .battleScript = BattleScript_EffectHit,
@@ -1759,6 +2126,18 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     },
 
     [EFFECT_FICKLE_BEAM] =
+    {
+        .battleScript = BattleScript_EffectFickleBeam,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_BLIZZARD] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_RAIN_ALWAYS_HIT] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 0, // TODO: Assign points
@@ -1773,7 +2152,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_UPPER_HAND] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectUpperHand,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
@@ -1782,7 +2161,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectFocusEnergy,
         .battleTvScore = 1,
-        .battleFactoryStyle = FACTORY_STYLE_PREPARATION,
         .encourageEncore = TRUE,
     },
 
@@ -1794,20 +2172,39 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_TIDY_UP] =
     {
-        .battleScript = BattleScript_EffectStatChange,
+        .battleScript = BattleScript_EffectTidyUp,
+        .battleTvScore = 0, // TODO: Assign points
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_SPICY_EXTRACT] =
+    {
+        .battleScript = BattleScript_EffectSpicyExtract,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
 
     [EFFECT_TERA_BLAST] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectPhotonGeyser,
         .battleTvScore = 0, // TODO: Assign points
     },
 
     [EFFECT_TERA_STARSTORM] =
     {
+        .battleScript = BattleScript_EffectPhotonGeyser,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_DRAGON_DARTS] =
+    {
         .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_GUARDIAN_OF_ALOLA] =
+    {
+        .battleScript = BattleScript_DamageToQuarterTargetHP,
         .battleTvScore = 0, // TODO: Assign points
     },
 
@@ -1817,69 +2214,15 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_RAPID_SPIN] =
-    {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 2,
-    },
-
-    [EFFECT_RECOIL] =
+    [EFFECT_ORDER_UP] =
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 0, // TODO: Assign points
     },
 
-    [EFFECT_SMACK_DOWN] =
+    [EFFECT_SPECTRAL_THIEF] =
     {
-        .battleScript = BattleScript_EffectHit,
+        .battleScript = BattleScript_EffectSpectralThief,
         .battleTvScore = 0, // TODO: Assign points
-    },
-
-    [EFFECT_LIFE_DEW] =
-    {
-        .battleScript = BattleScript_EffectLifeDew,
-        .battleTvScore = 0, // TODO: Assign points
-    },
-
-    [EFFECT_ICE_SPINNER] =
-    {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 0, // TODO: Assign points
-    },
-
-    [EFFECT_STEEL_ROLLER] =
-    {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 0, // TODO: Assign points
-    },
-
-    [EFFECT_STONE_AXE] =
-    {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 0, // TODO: Assign points
-    },
-
-    [EFFECT_CEASELESS_EDGE] =
-    {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 0, // TODO: Assign points
-    },
-
-    [EFFECT_SPECIES_POWER_OVERRIDE] =
-    {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 0, // TODO: Assign points
-    },
-
-    [EFFECT_SCALE_SHOT] =
-    {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 0, // TODO: Assign points
-    },
-
-    [EFFECT_SECRET_POWER] =
-    {
-        .battleScript = BattleScript_EffectHit,
-        .battleTvScore = 1,
     },
 };

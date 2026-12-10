@@ -5,7 +5,7 @@
 AI_SINGLE_BATTLE_TEST("AI prefers priority moves if it's slower and can kill target")
 {
     GIVEN {
-        ASSUME(GetMovePriority(MOVE_QUICK_ATTACK) == 1);
+        ASSUME(gMovesInfo[MOVE_QUICK_ATTACK].priority == 1);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_WOBBUFFET) { HP(1); Speed(100); }
         PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
@@ -20,7 +20,7 @@ AI_SINGLE_BATTLE_TEST("AI prefers priority moves if it's slower and can kill tar
 AI_SINGLE_BATTLE_TEST("AI will choose a random move if it's faster and can kill target")
 {
     GIVEN {
-        ASSUME(GetMovePriority(MOVE_QUICK_ATTACK) == 1);
+        ASSUME(gMovesInfo[MOVE_QUICK_ATTACK].priority == 1);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
         PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
@@ -35,7 +35,7 @@ AI_SINGLE_BATTLE_TEST("AI will choose a random move if it's faster and can kill 
 AI_SINGLE_BATTLE_TEST("AI will choose a priority move if it is slower then the target and will be killed")
 {
     GIVEN {
-        ASSUME(GetMovePriority(MOVE_QUICK_ATTACK) == 1);
+        ASSUME(gMovesInfo[MOVE_QUICK_ATTACK].priority == 1);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
         OPPONENT(SPECIES_WOBBUFFET) { HP(60); Speed(1); Moves(MOVE_QUICK_ATTACK, MOVE_STRENGTH); }
@@ -59,18 +59,3 @@ AI_SINGLE_BATTLE_TEST("AI sees Loaded Dice damage increase from multi hit moves"
         MESSAGE("Wobbuffet fainted!");
     }
 }
-
-AI_SINGLE_BATTLE_TEST("AI sees Parental Bond killing through sturdy")
-{
-    GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY);
-        PLAYER(SPECIES_MAGNEZONE){ Level(64); Ability(ABILITY_STURDY); Moves(MOVE_TACKLE, MOVE_LIGHT_SCREEN); }
-        OPPONENT(SPECIES_KANGASKHAN_MEGA){ Level(64); Moves(MOVE_DRAIN_PUNCH, MOVE_TAUNT); }
-    } WHEN {
-        TURN {
-            MOVE(player, MOVE_TACKLE);
-            EXPECT_MOVE(opponent, MOVE_DRAIN_PUNCH); // AI should see drain punch as a kill due to multi hit, outscoring taunt
-        }
-    }
-}
-

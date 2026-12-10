@@ -12,12 +12,12 @@ SINGLE_BATTLE_TEST("Clear Amulet prevents Intimidate")
     s16 turnTwoHit;
 
     GIVEN {
-        PLAYER(SPECIES_EKANS) { Ability(ABILITY_SHED_SKIN); }
-        PLAYER(SPECIES_EKANS) { Ability(ABILITY_INTIMIDATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); }
+        PLAYER(SPECIES_EKANS) { Ability(ABILITY_SHED_SKIN); };
+        PLAYER(SPECIES_EKANS) { Ability(ABILITY_INTIMIDATE); };
+        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); };
     } WHEN {
-        TURN { MOVE(opponent, MOVE_SCRATCH); }
-        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_SCRATCH); }
+        TURN { MOVE(opponent, MOVE_TACKLE); }
+        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         HP_BAR(player, captureDamage: &turnOneHit);
         ABILITY_POPUP(player, ABILITY_INTIMIDATE);
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Clear Amulet prevents Intimidate")
 
 SINGLE_BATTLE_TEST("Clear Amulet prevents stat reducing effects")
 {
-    enum Move move;
+    u32 move;
 
     PARAMETRIZE { move = MOVE_GROWL; }
     PARAMETRIZE { move = MOVE_LEER; }
@@ -42,15 +42,15 @@ SINGLE_BATTLE_TEST("Clear Amulet prevents stat reducing effects")
     PARAMETRIZE { move = MOVE_SAND_ATTACK; }
 
     GIVEN {
-        ASSUME_STAT_CHANGE(MOVE_GROWL, attack: -1);
-        ASSUME_STAT_CHANGE(MOVE_LEER, defense: -1);
-        ASSUME_STAT_CHANGE(MOVE_CONFIDE, spAtk: -1);
-        ASSUME_STAT_CHANGE(MOVE_FAKE_TEARS, spDef: -2);
-        ASSUME_STAT_CHANGE(MOVE_SCARY_FACE, speed: -2);
-        ASSUME_STAT_CHANGE(MOVE_SWEET_SCENT, evasion: B_UPDATED_MOVE_DATA >= GEN_6 ? -2 : -1);
-        ASSUME_STAT_CHANGE(MOVE_SAND_ATTACK, accuracy: -1);
+        ASSUME(gMovesInfo[MOVE_GROWL].effect == EFFECT_ATTACK_DOWN);
+        ASSUME(gMovesInfo[MOVE_LEER].effect == EFFECT_DEFENSE_DOWN);
+        ASSUME(gMovesInfo[MOVE_CONFIDE].effect == EFFECT_SPECIAL_ATTACK_DOWN);
+        ASSUME(gMovesInfo[MOVE_FAKE_TEARS].effect == EFFECT_SPECIAL_DEFENSE_DOWN_2);
+        ASSUME(gMovesInfo[MOVE_SCARY_FACE].effect == EFFECT_SPEED_DOWN_2);
+        ASSUME(gMovesInfo[MOVE_SWEET_SCENT].effect == (B_UPDATED_MOVE_DATA >= GEN_6 ? EFFECT_EVASION_DOWN_2 : EFFECT_EVASION_DOWN));
+        ASSUME(gMovesInfo[MOVE_SAND_ATTACK].effect == EFFECT_ACCURACY_DOWN);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); }
+        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); };
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
@@ -61,7 +61,7 @@ SINGLE_BATTLE_TEST("Clear Amulet prevents stat reducing effects")
 
 SINGLE_BATTLE_TEST("Clear Amulet prevents secondary effects that reduce stats")
 {
-    enum Move move;
+    u32 move;
 
     PARAMETRIZE { move = MOVE_AURORA_BEAM; }
     PARAMETRIZE { move = MOVE_ROCK_SMASH; }
@@ -71,14 +71,14 @@ SINGLE_BATTLE_TEST("Clear Amulet prevents secondary effects that reduce stats")
     PARAMETRIZE { move = MOVE_MUD_SLAP; }
 
     GIVEN {
-        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_AURORA_BEAM, attack: -1);
-        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_ROCK_SMASH, defense: -1);
-        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_BUBBLE_BEAM, speed: -1);
-        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_SNARL, spAtk: -1);
-        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_PSYCHIC, spDef: -1);
-        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_MUD_SLAP, accuracy: -1);
+        ASSUME(MoveHasAdditionalEffect(MOVE_AURORA_BEAM, MOVE_EFFECT_ATK_MINUS_1) == TRUE);
+        ASSUME(MoveHasAdditionalEffect(MOVE_ROCK_SMASH, MOVE_EFFECT_DEF_MINUS_1) == TRUE);
+        ASSUME(MoveHasAdditionalEffect(MOVE_BUBBLE_BEAM, MOVE_EFFECT_SPD_MINUS_1) == TRUE);
+        ASSUME(MoveHasAdditionalEffect(MOVE_SNARL, MOVE_EFFECT_SP_ATK_MINUS_1) == TRUE);
+        ASSUME(MoveHasAdditionalEffect(MOVE_PSYCHIC, MOVE_EFFECT_SP_DEF_MINUS_1) == TRUE);
+        ASSUME(MoveHasAdditionalEffect(MOVE_MUD_SLAP, MOVE_EFFECT_ACC_MINUS_1) == TRUE);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); }
+        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); };
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
@@ -91,7 +91,7 @@ SINGLE_BATTLE_TEST("Clear Amulet prevents secondary effects that reduce stats")
 
 SINGLE_BATTLE_TEST("Clear Amulet protects from Protect's secondary effects")
 {
-    enum Move move;
+    u32 move;
 
     PARAMETRIZE { move = MOVE_SPIKY_SHIELD; }
     PARAMETRIZE { move = MOVE_BANEFUL_BUNKER; }
@@ -104,11 +104,11 @@ SINGLE_BATTLE_TEST("Clear Amulet protects from Protect's secondary effects")
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, move); MOVE(player, MOVE_SCRATCH); }
+        TURN { MOVE(opponent, move); MOVE(player, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         NONE_OF {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
             if (move == MOVE_KINGS_SHIELD) {
                 MESSAGE("Wobbuffet's Attack fell!");
             } else if (move == MOVE_SILK_TRAP) {

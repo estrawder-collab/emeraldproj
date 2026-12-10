@@ -314,11 +314,6 @@ enum {
     DIG_DISPLAY_BONUS_BIG
 };
 
-// IDs for the text windows
-enum {
-    WIN_MSG,
-    WIN_INFO,
-};
 
 // How ReelTime works
 // ==================
@@ -649,12 +644,6 @@ static void SpriteCB_ReelTimeExplosion(struct Sprite *);
 static void SpriteCB_ReelTimeDuck(struct Sprite *);
 static void SpriteCB_ReelTimeSmoke(struct Sprite *);
 static void SpriteCB_PikaPowerBolt(struct Sprite *);
-
-static const u8 sText_QuitTheGame[] = _("Quit the game?");
-static const u8 sText_YouveGot9999Coins[] = _("You've got 9,999 COINS.");
-static const u8 sText_YouveRunOutOfCoins[] = _("You've run out of COINS.\nGame over!");
-static const u8 sText_YouDontHaveThreeCoins[] = _("You don't have three COINS.");
-static const u8 sText_ReelTimeHelp[] = _("REEL TIME\nHere's your chance to take\naim and nail marks!\nReel Time continues for the\nawarded number of spins.\nIt all ends on a Big Bonus.");
 
 // Ewram variables
 static EWRAM_DATA u16 *sMenuGfx = NULL;
@@ -1044,60 +1033,60 @@ static void CB2_SlotMachineSetup(void)
 {
     switch (gMain.state)
     {
-    case 0:
-        SlotMachineSetup_InitBgsWindows();
-        InitSlotMachine();
-        gMain.state++;
-        break;
-    case 1:
-        SlotMachineSetup_InitVRAM();
-        gMain.state++;
-        break;
-    case 2:
-        SlotMachineSetup_InitOAM();
-        SlotMachineSetup_InitGpuRegs();
-        gMain.state++;
-        break;
-    case 3:
-        SlotMachineSetup_InitPalsSpritesTasks();
-        gMain.state++;
-        break;
-    case 4:
-        SlotMachineSetup_InitTilemaps();
-        gMain.state++;
-        break;
-    case 5:
-        SlotMachineSetup_LoadGfxAndTilemaps();
-        gMain.state++;
-        break;
-    case 6:
-        SlotMachineSetup_InitVBlank();
-        gMain.state++;
-        break;
-    case 7:
-        BeginNormalPaletteFade(-1, 0, 0x10, 0, RGB_BLACK);
-        ShowBg(0);
-        ShowBg(1);
-        ShowBg(2);
-        ShowBg(3);
-        gMain.state++;
-        break;
-    case 8:
-        AllocDigitalDisplayGfx();
-        gMain.state++;
-        break;
-    case 9:
-        SetDigitalDisplayImagePtrs();
-        gMain.state++;
-        break;
-    case 10:
-        CreateSlotMachineSprites();
-        CreateGameplayTasks();
-        gMain.state++;
-        break;
-    case 11:
-        SetMainCallback2(CB2_SlotMachine);
-        break;
+        case 0:
+            SlotMachineSetup_InitBgsWindows();
+            InitSlotMachine();
+            gMain.state++;
+            break;
+        case 1:
+            SlotMachineSetup_InitVRAM();
+            gMain.state++;
+            break;
+        case 2:
+            SlotMachineSetup_InitOAM();
+            SlotMachineSetup_InitGpuRegs();
+            gMain.state++;
+            break;
+        case 3:
+            SlotMachineSetup_InitPalsSpritesTasks();
+            gMain.state++;
+            break;
+        case 4:
+            SlotMachineSetup_InitTilemaps();
+            gMain.state++;
+            break;
+        case 5:
+            SlotMachineSetup_LoadGfxAndTilemaps();
+            gMain.state++;
+            break;
+        case 6:
+            SlotMachineSetup_InitVBlank();
+            gMain.state++;
+            break;
+        case 7:
+            BeginNormalPaletteFade(-1, 0, 0x10, 0, RGB_BLACK);
+            ShowBg(0);
+            ShowBg(1);
+            ShowBg(2);
+            ShowBg(3);
+            gMain.state++;
+            break;
+        case 8:
+            AllocDigitalDisplayGfx();
+            gMain.state++;
+            break;
+        case 9:
+            SetDigitalDisplayImagePtrs();
+            gMain.state++;
+            break;
+        case 10:
+            CreateSlotMachineSprites();
+            CreateGameplayTasks();
+            gMain.state++;
+            break;
+        case 11:
+            SetMainCallback2(CB2_SlotMachine);
+            break;
     }
 }
 
@@ -1260,7 +1249,7 @@ static void SlotMachineSetup_LoadGfxAndTilemaps(void)
     LoadSlotMachineGfx();
     LoadMessageBoxGfx(0, 0x200, BG_PLTT_ID(15));
     LoadUserWindowBorderGfx(0, 0x214, BG_PLTT_ID(14));
-    PutWindowTilemap(WIN_MSG);
+    PutWindowTilemap(0);
 }
 
 static void CreateSlotMachineSprites(void)
@@ -1401,9 +1390,9 @@ static bool8 SlotTask_HandleBetInput(struct Task *task)
 // SLOTTASK_MSG_NEED_3_COINS
 static bool8 SlotTask_PrintMsg_Need3Coins(struct Task *task)
 {
-    DrawDialogueFrame(WIN_MSG, FALSE);
-    AddTextPrinterParameterized(WIN_MSG, FONT_NORMAL, sText_YouDontHaveThreeCoins, 0, 1, 0, 0);
-    CopyWindowToVram(WIN_MSG, COPYWIN_FULL);
+    DrawDialogueFrame(0, FALSE);
+    AddTextPrinterParameterized(0, FONT_NORMAL, gText_YouDontHaveThreeCoins, 0, 1, 0, 0);
+    CopyWindowToVram(0, COPYWIN_FULL);
     sSlotMachine->state = SLOTTASK_WAIT_MSG_NEED_3_COINS;
     return FALSE;
 }
@@ -1413,7 +1402,7 @@ static bool8 SlotTask_WaitMsg_Need3Coins(struct Task *task)
 {
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
-        ClearDialogWindowAndFrame(WIN_MSG, TRUE);
+        ClearDialogWindowAndFrame(0, TRUE);
         sSlotMachine->state = SLOTTASK_BET_INPUT;
     }
     return FALSE;
@@ -1666,9 +1655,9 @@ static bool8 SlotTask_NoMatches(struct Task *task)
 // SLOTTASK_ASK_QUIT
 static bool8 SlotTask_AskQuit(struct Task *task)
 {
-    DrawDialogueFrame(WIN_MSG, FALSE);
-    AddTextPrinterParameterized(WIN_MSG, FONT_NORMAL, sText_QuitTheGame, 0, 1, 0, 0);
-    CopyWindowToVram(WIN_MSG, COPYWIN_FULL);
+    DrawDialogueFrame(0, FALSE);
+    AddTextPrinterParameterized(0, FONT_NORMAL, gText_QuitTheGame, 0, 1, 0, 0);
+    CopyWindowToVram(0, COPYWIN_FULL);
     CreateYesNoMenuParameterized(0x15, 7, 0x214, 0x180, 0xE, 0xF);
     sSlotMachine->state = SLOTTASK_HANDLE_QUIT_INPUT;
     return FALSE;
@@ -1680,16 +1669,16 @@ static bool8 SlotTask_HandleQuitInput(struct Task *task)
     s8 input = Menu_ProcessInputNoWrapClearOnChoose();
     if (input == 0) // Chose to quit
     {
-        ClearDialogWindowAndFrame(WIN_MSG, TRUE);
+        ClearDialogWindowAndFrame(0, TRUE);
         DarkenBetTiles(0);
         DarkenBetTiles(1);
         DarkenBetTiles(2);
         sSlotMachine->coins += sSlotMachine->bet;
         sSlotMachine->state = SLOTTASK_END;
     }
-    else if (input == 1 || input == MENU_B_PRESSED) // Chose not to quit
+    else if (input == 1 || input == -1) // Chose not to quit
     {
-        ClearDialogWindowAndFrame(WIN_MSG, TRUE);
+        ClearDialogWindowAndFrame(0, TRUE);
         sSlotMachine->state = SLOTTASK_BET_INPUT;
     }
     return FALSE;
@@ -1698,9 +1687,9 @@ static bool8 SlotTask_HandleQuitInput(struct Task *task)
 // SLOTTASK_MSG_MAX_COINS
 static bool8 SlotTask_PrintMsg_MaxCoins(struct Task *task)
 {
-    DrawDialogueFrame(WIN_MSG, FALSE);
-    AddTextPrinterParameterized(WIN_MSG, FONT_NORMAL, sText_YouveGot9999Coins, 0, 1, 0, 0);
-    CopyWindowToVram(WIN_MSG, COPYWIN_FULL);
+    DrawDialogueFrame(0, FALSE);
+    AddTextPrinterParameterized(0, FONT_NORMAL, gText_YouveGot9999Coins, 0, 1, 0, 0);
+    CopyWindowToVram(0, COPYWIN_FULL);
     sSlotMachine->state = SLOTTASK_WAIT_MSG_MAX_COINS;
     return FALSE;
 }
@@ -1710,7 +1699,7 @@ static bool8 SlotTask_WaitMsg_MaxCoins(struct Task *task)
 {
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
-        ClearDialogWindowAndFrame(WIN_MSG, TRUE);
+        ClearDialogWindowAndFrame(0, TRUE);
         sSlotMachine->state = SLOTTASK_BET_INPUT;
     }
     return FALSE;
@@ -1719,9 +1708,9 @@ static bool8 SlotTask_WaitMsg_MaxCoins(struct Task *task)
 // SLOTTASK_MSG_NO_MORE_COINS
 static bool8 SlotTask_PrintMsg_NoMoreCoins(struct Task *task)
 {
-    DrawDialogueFrame(WIN_MSG, FALSE);
-    AddTextPrinterParameterized(WIN_MSG, FONT_NORMAL, sText_YouveRunOutOfCoins, 0, 1, 0, 0);
-    CopyWindowToVram(WIN_MSG, COPYWIN_FULL);
+    DrawDialogueFrame(0, FALSE);
+    AddTextPrinterParameterized(0, FONT_NORMAL, gText_YouveRunOutOfCoins, 0, 1, 0, 0);
+    CopyWindowToVram(0, COPYWIN_FULL);
     sSlotMachine->state = SLOTTASK_WAIT_MSG_NO_MORE_COINS;
     return FALSE;
 }
@@ -1731,7 +1720,7 @@ static bool8 SlotTask_WaitMsg_NoMoreCoins(struct Task *task)
 {
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
-        ClearDialogWindowAndFrame(WIN_MSG, TRUE);
+        ClearDialogWindowAndFrame(0, TRUE);
         sSlotMachine->state = SLOTTASK_END;
     }
     return FALSE;
@@ -2335,9 +2324,7 @@ static bool8 ReelTask_MoveToStop(struct Task *task)
     memcpy(reelStopShocks, sReelStopShocks, sizeof(sReelStopShocks));
     reelPixelPos = sSlotMachine->reelPixelOffsets[task->tReelId] % REEL_SYMBOL_HEIGHT;
     if (reelPixelPos != 0)
-    {
         reelPixelPos = AdvanceSlotReelToNextSymbol(task->tReelId, sSlotMachine->reelSpeed);
-    }
     else if (sSlotMachine->reelExtraTurns[task->tReelId])
     {
         sSlotMachine->reelExtraTurns[task->tReelId]--;
@@ -3728,7 +3715,7 @@ static void ReelTime_PikachuReact(struct Task *task)
         DestroyReelTimeBoltSprites();
         DestroyReelTimePikachuAuraSprites();
         task->tState++; // RT_TASK_WAIT_CLEAR_POWER
-        if (sSlotMachine->reelTimeDraw == 0)
+        if(sSlotMachine->reelTimeDraw == 0)
         {
             task->tTimer2 = 0xa0;
             StartSpriteAnimIfDifferent(&gSprites[sSlotMachine->reelTimePikachuSpriteId], 5);
@@ -3933,15 +3920,15 @@ static void InfoBox_DrawWindow(struct Task *task)
     DestroyDigitalDisplayScene();
     LoadInfoBoxTilemap();
     AddWindow(&sWindowTemplate_InfoBox);
-    PutWindowTilemap(WIN_INFO);
-    FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
+    PutWindowTilemap(1);
+    FillWindowPixelBuffer(1, PIXEL_FILL(0));
     task->tState++;
 }
 
 static void InfoBox_AddText(struct Task *task)
 {
-    AddTextPrinterParameterized3(WIN_INFO, FONT_NORMAL, 2, 5, sColors_ReeltimeHelp, 0, sText_ReelTimeHelp);
-    CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
+    AddTextPrinterParameterized3(1, FONT_NORMAL, 2, 5, sColors_ReeltimeHelp, 0, gText_ReelTimeHelp);
+    CopyWindowToVram(1, COPYWIN_FULL);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     task->tState++;
 }
@@ -3950,10 +3937,10 @@ static void InfoBox_WaitInput(struct Task *task)
 {
     if (JOY_NEW(B_BUTTON | SELECT_BUTTON))
     {
-        FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
-        ClearWindowTilemap(WIN_INFO);
-        CopyWindowToVram(WIN_INFO, COPYWIN_MAP);
-        RemoveWindow(WIN_INFO);
+        FillWindowPixelBuffer(1, PIXEL_FILL(0));
+        ClearWindowTilemap(1);
+        CopyWindowToVram(1, COPYWIN_MAP);
+        RemoveWindow(1);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         task->tState++;
     }
@@ -4948,53 +4935,53 @@ static void SpriteCB_DigitalDisplay_AButtonStart(struct Sprite *sprite)
 {
     switch (sprite->sState)
     {
-    case 0:
-        sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_CLR;
-        sSlotMachine->winOut = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR;
-        sSlotMachine->win0v = WIN_RANGE(32, 136);
-        sprite->invisible = TRUE;
-        sprite->sState++;
-        // fallthrough
-    case 1:
-        sprite->sCounter += 2;
-        sprite->data[2] = sprite->sCounter + 176;
-        sprite->data[3] = DISPLAY_WIDTH - sprite->sCounter;
-        if (sprite->data[2] > 208)
-            sprite->data[2] = 208;
-        if (sprite->data[3] < 208)
-            sprite->data[3] = 208;
-        sSlotMachine->win0h = (sprite->data[2] << 8) | sprite->data[3];
-        if (sprite->sCounter > 51)
-        {
+        case 0:
+            sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_CLR;
+            sSlotMachine->winOut = WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR;
+            sSlotMachine->win0v = WIN_RANGE(32, 136);
+            sprite->invisible = TRUE;
             sprite->sState++;
-            sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
-        }
-        break;
-    case 2:
-        if (sSlotMachine->bet == 0)
+            // fallthrough
+        case 1:
+            sprite->sCounter += 2;
+            sprite->data[2] = sprite->sCounter + 176;
+            sprite->data[3] = DISPLAY_WIDTH - sprite->sCounter;
+            if (sprite->data[2] > 208)
+                sprite->data[2] = 208;
+            if (sprite->data[3] < 208)
+                sprite->data[3] = 208;
+            sSlotMachine->win0h = (sprite->data[2] << 8) | sprite->data[3];
+            if (sprite->sCounter > 51)
+            {
+                sprite->sState++;
+                sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
+            }
             break;
-        AddDigitalDisplaySprite(DIG_SPRITE_A_BUTTON, SpriteCallbackDummy, 208, 116, 0);
-        sSlotMachine->win0h = WIN_RANGE(192, 224);
-        sSlotMachine->win0v = WIN_RANGE(104, 128);
-        sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_CLR;
-        sprite->sState++;
-        sprite->sCounter = 0;
-        // fallthrough
-    case 3:
-        sprite->sCounter += 2;
-        sprite->data[2] = sprite->sCounter + 192;
-        sprite->data[3] = DISPLAY_WIDTH - 16 - sprite->sCounter;
-        if (sprite->data[2] > 208)
-            sprite->data[2] = 208;
-        if (sprite->data[3] < 208)
-            sprite->data[3] = 208;
-        sSlotMachine->win0h = (sprite->data[2] << 8) | sprite->data[3];
-        if (sprite->sCounter > 15)
-        {
+        case 2:
+            if (sSlotMachine->bet == 0)
+                break;
+            AddDigitalDisplaySprite(DIG_SPRITE_A_BUTTON, SpriteCallbackDummy, 208, 116, 0);
+            sSlotMachine->win0h = WIN_RANGE(192, 224);
+            sSlotMachine->win0v = WIN_RANGE(104, 128);
+            sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_CLR;
             sprite->sState++;
-            sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
-        }
-        break;
+            sprite->sCounter = 0;
+            // fallthrough
+        case 3:
+            sprite->sCounter += 2;
+            sprite->data[2] = sprite->sCounter + 192;
+            sprite->data[3] = DISPLAY_WIDTH - 16 - sprite->sCounter;
+            if (sprite->data[2] > 208)
+                sprite->data[2] = 208;
+            if (sprite->data[3] < 208)
+                sprite->data[3] = 208;
+            sSlotMachine->win0h = (sprite->data[2] << 8) | sprite->data[3];
+            if (sprite->sCounter > 15)
+            {
+                sprite->sState++;
+                sSlotMachine->winIn = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
+            }
+            break;
     }
 }
 
@@ -5026,9 +5013,9 @@ static void LoadSlotMachineGfx(void)
 
     LoadReelBackground();
     sDigitalDisplayGfxPtr = Alloc(0x3200);
-    DecompressDataWithHeaderWram(gSlotMachineDigitalDisplay_Gfx, sDigitalDisplayGfxPtr);
+    LZDecompressWram(gSlotMachineDigitalDisplay_Gfx, sDigitalDisplayGfxPtr);
     sReelTimeGfxPtr = Alloc(0x3600);
-    DecompressDataWithHeaderWram(sReelTimeGfx, sReelTimeGfxPtr);
+    LZDecompressWram(sReelTimeGfx, sReelTimeGfxPtr);
     sSlotMachineSpritesheetsPtr = AllocZeroed(sizeof(struct SpriteSheet) * ARRAY_COUNT(sSlotMachineSpriteSheets));
     for (i = 0; i < ARRAY_COUNT(sSlotMachineSpriteSheets); i++)
     {
@@ -5066,7 +5053,7 @@ static void LoadReelBackground(void)
 static void LoadMenuGfx(void)
 {
     sMenuGfx = Alloc(0x2200);
-    DecompressDataWithHeaderWram(gSlotMachineMenu_Gfx, sMenuGfx);
+    LZDecompressWram(gSlotMachineMenu_Gfx, sMenuGfx);
     LoadBgTiles(2, sMenuGfx, 0x2200, 0);
     LoadPalette(gSlotMachineMenu_Pal, BG_PLTT_ID(0), 5 * PLTT_SIZE_4BPP);
     LoadPalette(sUnkPalette, BG_PLTT_ID(13), PLTT_SIZE_4BPP);
@@ -6123,6 +6110,8 @@ static const struct SpriteTemplate sSpriteTemplate_ReelSymbol =
     .paletteTag = PALTAG_REEL,
     .oam = &sOam_32x32,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_ReelSymbol
 };
 
@@ -6132,6 +6121,8 @@ static const struct SpriteTemplate sSpriteTemplate_CoinNumber =
     .paletteTag = PALTAG_MISC,
     .oam = &sOam_8x16,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_CoinNumber
 };
 
@@ -6141,6 +6132,9 @@ static const struct SpriteTemplate sSpriteTemplate_ReelBackground =
     .paletteTag = PALTAG_REEL,
     .oam = &sOam_64x64,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachu =
@@ -6149,6 +6143,8 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachu =
     .paletteTag = PALTAG_REEL_TIME_PIKACHU,
     .oam = &sOam_64x64,
     .anims = sAnims_ReelTimePikachu,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_ReelTimePikachu
 };
 
@@ -6158,6 +6154,9 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachineAntennae =
     .paletteTag = PALTAG_REEL_TIME_MISC,
     .oam = &sOam_8x16,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachine =
@@ -6166,6 +6165,9 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeMachine =
     .paletteTag = PALTAG_REEL_TIME_MACHINE,
     .oam = &sOam_8x16,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_BrokenReelTimeMachine =
@@ -6174,6 +6176,9 @@ static const struct SpriteTemplate sSpriteTemplate_BrokenReelTimeMachine =
     .paletteTag = PALTAG_REEL_TIME_MACHINE,
     .oam = &sOam_8x16,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumbers =
@@ -6183,6 +6188,7 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumbers =
     .oam = &sOam_16x16,
     .anims = sAnims_ReelTimeNumbers,
     .images = sImageTable_ReelTimeNumbers,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_ReelTimeNumbers
 };
 
@@ -6193,6 +6199,8 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeShadow =
     .oam = &sOam_16x16,
     .anims = sAnims_SingleFrame,
     .images = sImageTable_ReelTimeShadow,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumberGap =
@@ -6202,6 +6210,8 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeNumberGap =
     .oam = &sOam_16x16,
     .anims = sAnims_SingleFrame,
     .images = sImageTable_ReelTimeNumberGap,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_ReelTimeBolt =
@@ -6211,6 +6221,7 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeBolt =
     .oam = &sOam_16x32,
     .anims = sAnims_ReelTimeBolt,
     .images = sImageTable_ReelTimeBolt,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_ReelTimeBolt
 };
 
@@ -6221,6 +6232,7 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimePikachuAura =
     .oam = &sOam_32x64,
     .anims = sAnims_SingleFrame,
     .images = sImageTable_ReelTimePikachuAura,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_ReelTimePikachuAura
 };
 
@@ -6231,6 +6243,7 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeExplosion =
     .oam = &sOam_32x32,
     .anims = sAnims_ReelTimeExplosion,
     .images = sImageTable_ReelTimeExplosion,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_ReelTimeExplosion
 };
 
@@ -6241,6 +6254,7 @@ static const struct SpriteTemplate sSpriteTemplate_ReelTimeDuck =
     .oam = &sOam_8x8,
     .anims = sAnims_ReelTimeDuck,
     .images = sImageTable_ReelTimeDuck,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_ReelTimeDuck
 };
 
@@ -6261,6 +6275,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Reel =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Time =
@@ -6269,6 +6286,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Time =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Insert =
@@ -6277,6 +6297,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Insert =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Stop =
@@ -6285,6 +6308,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Stop =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Win =
@@ -6293,6 +6319,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Win =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_64x32,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Lose =
@@ -6301,6 +6330,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Lose =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_64x32,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Bonus =
@@ -6309,6 +6341,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Bonus =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Big =
@@ -6317,6 +6352,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Big =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Reg =
@@ -6325,6 +6363,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Reg =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_AButton =
@@ -6333,6 +6374,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_AButton =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_32x32,
     .anims = sAnims_DigitalDisplay_AButton,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Smoke =
@@ -6341,6 +6385,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Smoke =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_SingleFrame,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Number =
@@ -6349,6 +6396,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Number =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_16x16,
     .anims = sAnims_DigitalDisplay_Number,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Pokeball =
@@ -6357,6 +6407,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_Pokeball =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_DigitalDisplay_Pokeball,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_DPad =
@@ -6365,6 +6418,9 @@ static const struct SpriteTemplate sSpriteTemplate_DigitalDisplay_DPad =
     .paletteTag = PALTAG_DIG_DISPLAY,
     .oam = &sOam_8x8,
     .anims = sAnims_DigitalDisplay_DPad,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy
 };
 
 static const struct SpriteTemplate sSpriteTemplate_PikaPowerBolt =
@@ -7845,9 +7901,9 @@ static const u8 sBetToMatchLineIds[MAX_BET][2] =
 static const u8 sMatchLinesPerBet[MAX_BET] = { 1, 2, 2 };
 
 // Flashing lights at top of slot machine, brightest point inside light goes from toward center of machine, to middle, to toward edges
-static const u16 sFlashingLightsInside_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_inside.pal", ".gbapal");
-static const u16 sFlashingLightsMiddle_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_middle.pal", ".gbapal");
-static const u16 sFlashingLightsOutside_Pal[] = INCGFX_U16("graphics/slot_machine/flashing_lights_outside.pal", ".gbapal");
+static const u16 sFlashingLightsInside_Pal[] = INCBIN_U16("graphics/slot_machine/flashing_lights_inside.gbapal");
+static const u16 sFlashingLightsMiddle_Pal[] = INCBIN_U16("graphics/slot_machine/flashing_lights_middle.gbapal");
+static const u16 sFlashingLightsOutside_Pal[] = INCBIN_U16("graphics/slot_machine/flashing_lights_outside.gbapal");
 static const u16 *const sFlashingLightsPalTable[] =
 {
     sFlashingLightsInside_Pal,
@@ -7857,9 +7913,9 @@ static const u16 *const sFlashingLightsPalTable[] =
 
 static const u16 *const sSlotMachineMenu_Pal = {gSlotMachineMenu_Pal + 16};
 
-static const u16 sPokeballShining0_Pal[] = INCGFX_U16("graphics/slot_machine/pokeball_shining_0.pal", ".gbapal");
-static const u16 sPokeballShining1_Pal[] = INCGFX_U16("graphics/slot_machine/pokeball_shining_1.pal", ".gbapal");
-static const u16 sPokeballShining2_Pal[] = INCGFX_U16("graphics/slot_machine/pokeball_shining_2.pal", ".gbapal");
+static const u16 sPokeballShining0_Pal[] = INCBIN_U16("graphics/slot_machine/pokeball_shining_0.gbapal");
+static const u16 sPokeballShining1_Pal[] = INCBIN_U16("graphics/slot_machine/pokeball_shining_1.gbapal");
+static const u16 sPokeballShining2_Pal[] = INCBIN_U16("graphics/slot_machine/pokeball_shining_2.gbapal");
 static const u16 *const sPokeballShiningPalTable[] =
 {
     sPokeballShining0_Pal,          // Streak on left side of ball
@@ -7887,6 +7943,6 @@ static const struct SpritePalette sSlotMachineSpritePalettes[] =
     {}
 };
 
-static const u32 sReelTimeGfx[] = INCGFX_U32("graphics/slot_machine/reel_time_gfx.4bpp", ".smol"); // reel_time_machine and reel_time_pikachu
+static const u32 sReelTimeGfx[] = INCBIN_U32("graphics/slot_machine/reel_time_gfx.4bpp.lz"); // reel_time_machine and reel_time_pikachu
 static const u16 sReelTimeWindow_Tilemap[] = INCBIN_U16("graphics/slot_machine/reel_time_window.bin");
 static const u16 sEmptyTilemap[] =  {0};

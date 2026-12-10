@@ -1,144 +1,176 @@
+# 1 "data/maps/SouthernIsland_Interior/scripts.pory"
+
+# 2 "data/maps/SouthernIsland_Interior/scripts.pory"
 SouthernIsland_Interior_MapScripts::
+# 3 "data/maps/SouthernIsland_Interior/scripts.pory"
 	map_script MAP_SCRIPT_ON_RESUME, SouthernIsland_Interior_OnResume
+# 4 "data/maps/SouthernIsland_Interior/scripts.pory"
 	map_script MAP_SCRIPT_ON_TRANSITION, SouthernIsland_Interior_OnTransition
+# 5 "data/maps/SouthernIsland_Interior/scripts.pory"
 	.byte 0
+# 6 "data/maps/SouthernIsland_Interior/scripts.pory"
 
+# 7 "data/maps/SouthernIsland_Interior/scripts.pory"
 SouthernIsland_Interior_OnResume:
-	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SouthernIsland_Interior_EventScript_TryRemoveLati
+# 8 "data/maps/SouthernIsland_Interior/scripts.pory"
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SouthernIsland_Interior_EventScript_TryRemoveLatis
+# 9 "data/maps/SouthernIsland_Interior/scripts.pory"
 	end
+# 10 "data/maps/SouthernIsland_Interior/scripts.pory"
 
-SouthernIsland_Interior_EventScript_TryRemoveLati::
+# 11 "data/maps/SouthernIsland_Interior/scripts.pory"
+SouthernIsland_Interior_EventScript_TryRemoveLatis::
+# 12 "data/maps/SouthernIsland_Interior/scripts.pory"
 	specialvar VAR_RESULT, GetBattleOutcome
+# 13 "data/maps/SouthernIsland_Interior/scripts.pory"
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
-	removeobject LOCALID_SOUTHERN_ISLAND_LATI
+# 14 "data/maps/SouthernIsland_Interior/scripts.pory"
+	removeobject VAR_LAST_TALKED
+# 15 "data/maps/SouthernIsland_Interior/scripts.pory"
 	return
+# 16 "data/maps/SouthernIsland_Interior/scripts.pory"
 
+# 17 "data/maps/SouthernIsland_Interior/scripts.pory"
 SouthernIsland_Interior_OnTransition:
-	call_if_eq VAR_ROAMER_POKEMON, 0, SouthernIsland_Interior_EventScript_SetUpLatios
-	call_if_ne VAR_ROAMER_POKEMON, 0, SouthernIsland_Interior_EventScript_SetUpLatias
-	call SouthernIsland_Interior_EventScript_SetUpPlayerGfx
+# 18 "data/maps/SouthernIsland_Interior/scripts.pory"
+	call_if_unset FLAG_DEFEATED_LATIOS, SouthernIsland_Interior_EventScript_ShowLatios
+# 19 "data/maps/SouthernIsland_Interior/scripts.pory"
+	call_if_unset FLAG_DEFEATED_LATIAS, SouthernIsland_Interior_EventScript_ShowLatias
+# 20 "data/maps/SouthernIsland_Interior/scripts.pory"
 	end
+# 21 "data/maps/SouthernIsland_Interior/scripts.pory"
 
-SouthernIsland_Interior_EventScript_SetUpLatios::
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_LATIOS
-	setvar VAR_TEMP_4, SPECIES_LATIOS
+# 22 "data/maps/SouthernIsland_Interior/scripts.pory"
+SouthernIsland_Interior_EventScript_ShowLatios::
+# 23 "data/maps/SouthernIsland_Interior/scripts.pory"
+	clearflag FLAG_HIDE_LATIOS
+# 24 "data/maps/SouthernIsland_Interior/scripts.pory"
 	return
+# 25 "data/maps/SouthernIsland_Interior/scripts.pory"
 
-SouthernIsland_Interior_EventScript_SetUpLatias::
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_LATIAS
-	setvar VAR_TEMP_4, SPECIES_LATIAS
+# 26 "data/maps/SouthernIsland_Interior/scripts.pory"
+SouthernIsland_Interior_EventScript_ShowLatias::
+# 27 "data/maps/SouthernIsland_Interior/scripts.pory"
+	clearflag FLAG_HIDE_LATIAS
+# 28 "data/maps/SouthernIsland_Interior/scripts.pory"
 	return
+# 29 "data/maps/SouthernIsland_Interior/scripts.pory"
 
-SouthernIsland_Interior_EventScript_SetUpPlayerGfx::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, SouthernIsland_Interior_EventScript_SetBrendanGfx
-	goto_if_eq VAR_RESULT, FEMALE, SouthernIsland_Interior_EventScript_SetMayGfx
-	end
-
-SouthernIsland_Interior_EventScript_SetBrendanGfx::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
-	return
-
-SouthernIsland_Interior_EventScript_SetMayGfx::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
-	return
-
-SouthernIsland_Interior_EventScript_TryLatiEncounter::
-	lockall
-	setvar VAR_0x8008, 12  @ Player's Y coordinate. Not read
-	goto SouthernIsland_Interior_EventScript_Lati
-	end
-
-SouthernIsland_Interior_EventScript_Lati::
-	goto_if_set FLAG_TEMP_2, SouthernIsland_Interior_EventScript_Sign
-	goto_if_set FLAG_DEFEATED_LATIAS_OR_LATIOS, SouthernIsland_Interior_EventScript_Sign
-	goto_if_set FLAG_CAUGHT_LATIAS_OR_LATIOS, SouthernIsland_Interior_EventScript_Sign
-	goto_if_unset FLAG_ENABLE_SHIP_SOUTHERN_ISLAND, SouthernIsland_Interior_EventScript_Sign
-	setflag FLAG_ENCOUNTERED_LATIAS_OR_LATIOS
-	setflag FLAG_TEMP_2
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, SouthernIsland_Interior_Movement_CameraPanUp
-	waitmovement 0
-	delay 50
+# 30 "data/maps/SouthernIsland_Interior/scripts.pory"
+SouthernIsland_Interior_EventScript_Latios::
+# 31 "data/maps/SouthernIsland_Interior/scripts.pory"
+	lock
+# 32 "data/maps/SouthernIsland_Interior/scripts.pory"
+	faceplayer
+# 33 "data/maps/SouthernIsland_Interior/scripts.pory"
 	waitse
-	playmoncry VAR_TEMP_4, CRY_MODE_NORMAL
-	delay 30
+# 34 "data/maps/SouthernIsland_Interior/scripts.pory"
+	playmoncry SPECIES_LATIOS, CRY_MODE_ENCOUNTER
+# 35 "data/maps/SouthernIsland_Interior/scripts.pory"
+	delay 40
+# 36 "data/maps/SouthernIsland_Interior/scripts.pory"
 	waitmoncry
-	addobject LOCALID_SOUTHERN_ISLAND_LATI
-	delay 30
-	applymovement LOCALID_CAMERA, SouthernIsland_Interior_Movement_CameraPanDown
-	applymovement LOCALID_SOUTHERN_ISLAND_LATI, SouthernIsland_Interior_Movement_LatiApproach
-	waitmovement 0
-	delay 50
-	special RemoveCameraObject
-	setvar VAR_LAST_TALKED, LOCALID_SOUTHERN_ISLAND_LATI
-	call_if_eq VAR_ROAMER_POKEMON, 0, SouthernIsland_Interior_EventScript_SetLatiosBattleVars
-	call_if_ne VAR_ROAMER_POKEMON, 0, SouthernIsland_Interior_EventScript_SetLatiasBattleVars
+# 37 "data/maps/SouthernIsland_Interior/scripts.pory"
+	seteventmon SPECIES_LATIOS, 70, ITEM_SOUL_DEW
+# 38 "data/maps/SouthernIsland_Interior/scripts.pory"
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
+# 39 "data/maps/SouthernIsland_Interior/scripts.pory"
 	special BattleSetup_StartLatiBattle
+# 40 "data/maps/SouthernIsland_Interior/scripts.pory"
+	waitstate
+# 41 "data/maps/SouthernIsland_Interior/scripts.pory"
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+# 42 "data/maps/SouthernIsland_Interior/scripts.pory"
 	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, SouthernIsland_Interior_EventScript_LatiDefeated
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SouthernIsland_Interior_EventScript_RanFromLati
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SouthernIsland_Interior_EventScript_RanFromLati
-	setflag FLAG_CAUGHT_LATIAS_OR_LATIOS
-	releaseall
+# 43 "data/maps/SouthernIsland_Interior/scripts.pory"
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, SouthernIsland_Interior_EventScript_DefeatedLatios
+# 44 "data/maps/SouthernIsland_Interior/scripts.pory"
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SouthernIsland_Interior_EventScript_RanFromLatios
+# 45 "data/maps/SouthernIsland_Interior/scripts.pory"
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SouthernIsland_Interior_EventScript_RanFromLatios
+# 46 "data/maps/SouthernIsland_Interior/scripts.pory"
+	setflag FLAG_DEFEATED_LATIOS
+# 47 "data/maps/SouthernIsland_Interior/scripts.pory"
+	release
+# 48 "data/maps/SouthernIsland_Interior/scripts.pory"
 	end
+# 49 "data/maps/SouthernIsland_Interior/scripts.pory"
 
-SouthernIsland_Interior_EventScript_LatiDefeated::
-	setflag FLAG_DEFEATED_LATIAS_OR_LATIOS
-	copyvar VAR_0x8004, VAR_TEMP_4
+# 50 "data/maps/SouthernIsland_Interior/scripts.pory"
+SouthernIsland_Interior_EventScript_DefeatedLatios::
+# 51 "data/maps/SouthernIsland_Interior/scripts.pory"
+	setflag FLAG_DEFEATED_LATIOS
+# 52 "data/maps/SouthernIsland_Interior/scripts.pory"
+	goto Common_EventScript_RemoveStaticPokemon
+# 53 "data/maps/SouthernIsland_Interior/scripts.pory"
+	end
+# 54 "data/maps/SouthernIsland_Interior/scripts.pory"
+
+# 55 "data/maps/SouthernIsland_Interior/scripts.pory"
+SouthernIsland_Interior_EventScript_RanFromLatios::
+# 56 "data/maps/SouthernIsland_Interior/scripts.pory"
+	setvar VAR_0x8004, SPECIES_LATIOS
+# 57 "data/maps/SouthernIsland_Interior/scripts.pory"
 	goto Common_EventScript_LegendaryFlewAway
+# 58 "data/maps/SouthernIsland_Interior/scripts.pory"
 	end
+# 59 "data/maps/SouthernIsland_Interior/scripts.pory"
 
-SouthernIsland_Interior_EventScript_RanFromLati::
-	copyvar VAR_0x8004, VAR_TEMP_4
-	goto Common_EventScript_LegendaryFlewAway
+# 60 "data/maps/SouthernIsland_Interior/scripts.pory"
+SouthernIsland_Interior_EventScript_Latias::
+# 61 "data/maps/SouthernIsland_Interior/scripts.pory"
+	lock
+# 62 "data/maps/SouthernIsland_Interior/scripts.pory"
+	faceplayer
+# 63 "data/maps/SouthernIsland_Interior/scripts.pory"
+	waitse
+# 64 "data/maps/SouthernIsland_Interior/scripts.pory"
+	playmoncry SPECIES_LATIAS, CRY_MODE_ENCOUNTER
+# 65 "data/maps/SouthernIsland_Interior/scripts.pory"
+	delay 40
+# 66 "data/maps/SouthernIsland_Interior/scripts.pory"
+	waitmoncry
+# 67 "data/maps/SouthernIsland_Interior/scripts.pory"
+	seteventmon SPECIES_LATIAS, 70, ITEM_SOUL_DEW
+# 68 "data/maps/SouthernIsland_Interior/scripts.pory"
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+# 69 "data/maps/SouthernIsland_Interior/scripts.pory"
+	special BattleSetup_StartLatiBattle
+# 70 "data/maps/SouthernIsland_Interior/scripts.pory"
+	waitstate
+# 71 "data/maps/SouthernIsland_Interior/scripts.pory"
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+# 72 "data/maps/SouthernIsland_Interior/scripts.pory"
+	specialvar VAR_RESULT, GetBattleOutcome
+# 73 "data/maps/SouthernIsland_Interior/scripts.pory"
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, SouthernIsland_Interior_EventScript_DefeatedLatios
+# 74 "data/maps/SouthernIsland_Interior/scripts.pory"
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SouthernIsland_Interior_EventScript_RanFromLatios
+# 75 "data/maps/SouthernIsland_Interior/scripts.pory"
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SouthernIsland_Interior_EventScript_RanFromLatios
+# 76 "data/maps/SouthernIsland_Interior/scripts.pory"
+	setflag FLAG_DEFEATED_LATIAS
+# 77 "data/maps/SouthernIsland_Interior/scripts.pory"
+	release
+# 78 "data/maps/SouthernIsland_Interior/scripts.pory"
 	end
+# 79 "data/maps/SouthernIsland_Interior/scripts.pory"
 
+# 80 "data/maps/SouthernIsland_Interior/scripts.pory"
+SouthernIsland_Interior_EventScript_DefeatedLatias::
+# 81 "data/maps/SouthernIsland_Interior/scripts.pory"
+	setflag FLAG_DEFEATED_LATIAS
+# 82 "data/maps/SouthernIsland_Interior/scripts.pory"
+	goto Common_EventScript_RemoveStaticPokemon
+# 83 "data/maps/SouthernIsland_Interior/scripts.pory"
+	end
+# 84 "data/maps/SouthernIsland_Interior/scripts.pory"
+
+# 85 "data/maps/SouthernIsland_Interior/scripts.pory"
 SouthernIsland_Interior_EventScript_Sign::
+# 86 "data/maps/SouthernIsland_Interior/scripts.pory"
 	msgbox SouthernIsland_Interior_Text_Sign, MSGBOX_DEFAULT
+# 87 "data/maps/SouthernIsland_Interior/scripts.pory"
 	releaseall
+# 88 "data/maps/SouthernIsland_Interior/scripts.pory"
 	end
-
-SouthernIsland_Interior_EventScript_SetLatiosBattleVars::
-	seteventmon SPECIES_LATIOS, 50, ITEM_SOUL_DEW
-	return
-
-SouthernIsland_Interior_EventScript_SetLatiasBattleVars::
-	seteventmon SPECIES_LATIAS, 50, ITEM_SOUL_DEW
-	return
-
-SouthernIsland_Interior_Movement_CameraPanUp:
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-SouthernIsland_Interior_Movement_CameraPanDown:
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	walk_down
-	walk_down
-	walk_down
-	walk_in_place_faster_up
-	step_end
-
-SouthernIsland_Interior_Movement_LatiApproach:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	delay_16
-	delay_16
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end

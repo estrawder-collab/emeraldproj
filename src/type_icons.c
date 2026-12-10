@@ -10,27 +10,25 @@
 #include "type_icons.h"
 
 static void LoadTypeSpritesAndPalettes(void);
-static void LoadTypeIconsPerBattler(enum BattlerId, u32);
+static void LoadTypeIconsPerBattler(u32, u32);
 
 static bool32 UseDoubleBattleCoords(u32);
 
-static enum Type GetMonPublicType(enum BattlerId, u32);
-static bool32 ShouldHideUncaughtType(enum Species species);
-static bool32 ShouldHideUnseenType(enum Species species);
-static enum Type GetMonDefensiveTeraType(struct Pokemon *, struct Pokemon *, enum BattlerId, u32, enum Species, enum Species);
-static bool32 IsIllusionActiveAndTypeUnchanged(struct Pokemon *, enum Species, enum BattlerId);
+static bool32 ShouldHideUncaughtType(u32);
+static u32 GetMonDefensiveTeraType(struct Pokemon *, struct Pokemon*, u32, u32, u32, u32);
+static u32 IsIllusionActiveAndTypeUnchanged(struct Pokemon*, u32, u32);
 
-static void CreateSpriteFromType(u32, bool32, enum Type[], u32, enum BattlerId);
-static bool32 ShouldSkipSecondType(enum Type[], u32);
+static void CreateSpriteFromType(u32, bool32, u32[], u32, u32);
+static bool32 ShouldSkipSecondType(u32[], u32);
 static void SetTypeIconXY(s32*, s32*, u32, bool32, u32);
 
-static void CreateSpriteAndSetTypeSpriteAttributes(enum Type, u32 x, u32 y, u32, enum BattlerId, bool32);
-static bool32 ShouldFlipTypeIcon(bool32, u32, enum Type);
+static void CreateSpriteAndSetTypeSpriteAttributes(u32, u32 x, u32 y, u32, u32, bool32);
+static bool32 ShouldFlipTypeIcon(bool32, u32, u32);
 
 static void SpriteCB_TypeIcon(struct Sprite*);
 static void DestroyTypeIcon(struct Sprite*);
 static void FreeAllTypeIconResources(void);
-static bool32 ShouldHideTypeIcon(enum BattlerId);
+static bool32 ShouldHideTypeIcon(u32);
 static s32 GetTypeIconHideMovement(bool32, u32);
 static s32 GetTypeIconSlideMovement(bool32, u32, s32);
 static s32 GetTypeIconBounceMovement(s32, u32);
@@ -179,13 +177,13 @@ const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
     [TYPE_STELLAR] =    sSpriteAnim_TypeIcon_Mystery,
 };
 
-const struct SpritePalette sTypeIconPal1 =
+const struct CompressedSpritePalette sTypeIconPal1 =
 {
     .data = gBattleIcons_Pal1,
     .tag = TYPE_ICON_TAG
 };
 
-const struct SpritePalette sTypeIconPal2 =
+const struct CompressedSpritePalette sTypeIconPal2 =
 {
     .data = gBattleIcons_Pal2,
     .tag = TYPE_ICON_TAG_2
@@ -220,6 +218,8 @@ const struct SpriteTemplate sSpriteTemplate_TypeIcons1 =
     .paletteTag = TYPE_ICON_TAG,
     .oam = &sOamData_TypeIcons,
     .anims = sSpriteAnimTable_TypeIcons,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_TypeIcon
 };
 
@@ -229,18 +229,16 @@ const struct SpriteTemplate sSpriteTemplate_TypeIcons2 =
     .paletteTag = TYPE_ICON_TAG_2,
     .oam = &sOamData_TypeIcons,
     .anims = sSpriteAnimTable_TypeIcons,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_TypeIcon
 };
 
-void LoadTypeIcons(enum BattlerId battler)
+void LoadTypeIcons(u32 battler)
 {
     u32 position;
 
-    struct Pokemon* mon = GetBattlerMon(battler);
-    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
-
-    if (B_SHOW_TYPES == SHOW_TYPES_NEVER
-        || (B_SHOW_TYPES == SHOW_TYPES_SEEN && !GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN)))
+    if (B_SHOW_TYPES == SHOW_TYPES_NEVER)
         return;
 
     LoadTypeSpritesAndPalettes();
@@ -256,15 +254,14 @@ static void LoadTypeSpritesAndPalettes(void)
 
     LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons1);
     LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons2);
-    LoadSpritePalette(&sTypeIconPal1);
-    LoadSpritePalette(&sTypeIconPal2);
+    LoadCompressedSpritePalette(&sTypeIconPal1);
+    LoadCompressedSpritePalette(&sTypeIconPal2);
 }
 
-static void LoadTypeIconsPerBattler(enum BattlerId battler, u32 position)
+static void LoadTypeIconsPerBattler(u32 battler, u32 position)
 {
-    u32 typeNum;
-    enum Type types[2];
-    enum BattlerId battlerId = GetBattlerAtPosition(position);
+    u32 typeNum, types[2];
+    u32 battlerId = GetBattlerAtPosition(position);
     bool32 useDoubleBattleCoords = UseDoubleBattleCoords(battlerId);
 
     if (!IsBattlerAlive(battlerId))
@@ -291,14 +288,14 @@ static bool32 UseDoubleBattleCoords(u32 position)
     return TRUE;
 }
 
-static enum Type GetMonPublicType(enum BattlerId battlerId, u32 typeNum)
+u32 GetMonPublicType(u32 battlerId, u32 typeNum)
 {
-    struct Pokemon *mon = GetBattlerMon(battlerId);
-    enum Species monSpecies = GetMonData(mon,MON_DATA_SPECIES,NULL);
-    struct Pokemon *monIllusion;
-    enum Species illusionSpecies;
+    struct Pokemon* mon = GetPartyBattlerData(battlerId);
+    u32 monSpecies = GetMonData(mon,MON_DATA_SPECIES,NULL);
+    struct Pokemon* monIllusion;
+    u32 illusionSpecies;
 
-    if (ShouldHideUncaughtType(monSpecies) || ShouldHideUnseenType(monSpecies))
+    if (ShouldHideUncaughtType(monSpecies))
         return TYPE_MYSTERY;
 
     monIllusion = GetIllusionMonPtr(battlerId);
@@ -308,47 +305,36 @@ static enum Type GetMonPublicType(enum BattlerId battlerId, u32 typeNum)
         return GetMonDefensiveTeraType(mon,monIllusion,battlerId,typeNum,illusionSpecies,monSpecies);
 
     if (IsIllusionActiveAndTypeUnchanged(monIllusion,monSpecies, battlerId))
-        return GetSpeciesType(illusionSpecies, typeNum);
+        return gSpeciesInfo[illusionSpecies].types[typeNum];
 
     return gBattleMons[battlerId].types[typeNum];
 }
 
-static bool32 ShouldHideUncaughtType(enum Species species)
+static bool32 ShouldHideUncaughtType(u32 species)
 {
     if (B_SHOW_TYPES != SHOW_TYPES_CAUGHT)
         return FALSE;
 
-    if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
+    if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species),FLAG_GET_CAUGHT))
         return FALSE;
 
     return TRUE;
 }
 
-static bool32 ShouldHideUnseenType(enum Species species)
+static u32 GetMonDefensiveTeraType(struct Pokemon * mon, struct Pokemon* monIllusion, u32 battlerId, u32 typeNum, u32 illusionSpecies, u32 monSpecies)
 {
-    if (B_SHOW_TYPES != SHOW_TYPES_SEEN)
-        return FALSE;
-
-    if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
-        return FALSE;
-
-    return TRUE;
-}
-
-static enum Type GetMonDefensiveTeraType(struct Pokemon *mon, struct Pokemon *monIllusion, enum BattlerId battlerId, u32 typeNum, enum Species illusionSpecies, enum Species monSpecies)
-{
-    enum Type teraType = GetBattlerTeraType(battlerId);
-    enum Species targetSpecies;
+    u32 teraType = GetBattlerTeraType(battlerId);
+    u32 targetSpecies;
 
     if (teraType != TYPE_STELLAR)
         return teraType;
 
     targetSpecies = (monIllusion != NULL) ? illusionSpecies : monSpecies;
 
-    return GetSpeciesType(targetSpecies, typeNum);
+    return gSpeciesInfo[targetSpecies].types[typeNum];
 }
 
-static bool32 IsIllusionActiveAndTypeUnchanged(struct Pokemon *monIllusion, enum Species monSpecies, enum BattlerId battlerId)
+static u32 IsIllusionActiveAndTypeUnchanged(struct Pokemon* monIllusion, u32 monSpecies, u32 battlerId)
 {
     u32 typeNum;
 
@@ -356,13 +342,13 @@ static bool32 IsIllusionActiveAndTypeUnchanged(struct Pokemon *monIllusion, enum
         return FALSE;
 
     for (typeNum = 0; typeNum < 2; typeNum++)
-        if (GetSpeciesType(monSpecies, typeNum) != gBattleMons[battlerId].types[typeNum])
+        if (gSpeciesInfo[monSpecies].types[typeNum] != gBattleMons[battlerId].types[typeNum])
         return FALSE;
 
     return TRUE;
 }
 
-static void CreateSpriteFromType(u32 position, bool32 useDoubleBattleCoords, enum Type types[], u32 typeNum, enum BattlerId battler)
+static void CreateSpriteFromType(u32 position, bool32 useDoubleBattleCoords, u32 types[], u32 typeNum, u32 battler)
 {
     s32 x = 0, y = 0;
 
@@ -374,7 +360,7 @@ static void CreateSpriteFromType(u32 position, bool32 useDoubleBattleCoords, enu
     CreateSpriteAndSetTypeSpriteAttributes(types[typeNum], x, y, position, battler, useDoubleBattleCoords);
 }
 
-static bool32 ShouldSkipSecondType(enum Type types[], u32 typeNum)
+static bool32 ShouldSkipSecondType(u32 types[], u32 typeNum)
 {
     if (!typeNum)
         return FALSE;
@@ -391,11 +377,11 @@ static void SetTypeIconXY(s32* x, s32* y, u32 position, bool32 useDoubleBattleCo
     *y = sTypeIconPositions[position][useDoubleBattleCoords].y + (11 * typeNum);
 }
 
-static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y, u32 position, enum BattlerId battler, bool32 useDoubleBattleCoords)
+static void CreateSpriteAndSetTypeSpriteAttributes(u32 type, u32 x, u32 y, u32 position, u32 battler, bool32 useDoubleBattleCoords)
 {
     struct Sprite* sprite;
     const struct SpriteTemplate* spriteTemplate = gTypesInfo[type].useSecondTypeIconPalette ? &sSpriteTemplate_TypeIcons2 : &sSpriteTemplate_TypeIcons1;
-    u32 spriteId = CreateSpriteAtEndUnchecked(spriteTemplate, x, y, UCHAR_MAX);
+    u32 spriteId = CreateSpriteAtEnd(spriteTemplate, x, y, UCHAR_MAX);
 
     if (spriteId == MAX_SPRITES)
         return;
@@ -410,9 +396,9 @@ static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y,
     StartSpriteAnim(sprite, type);
 }
 
-static bool32 ShouldFlipTypeIcon(bool32 useDoubleBattleCoords, u32 position, enum Type typeId)
+static bool32 ShouldFlipTypeIcon(bool32 useDoubleBattleCoords, u32 position, u32 typeId)
 {
-    enum BattleSide side = (useDoubleBattleCoords) ? B_SIDE_OPPONENT : B_SIDE_PLAYER;
+    bool32 side = (useDoubleBattleCoords) ? B_SIDE_OPPONENT : B_SIDE_PLAYER;
 
     if (GetBattlerSide(GetBattlerAtPosition(position)) != side)
         return FALSE;
@@ -420,10 +406,10 @@ static bool32 ShouldFlipTypeIcon(bool32 useDoubleBattleCoords, u32 position, enu
     return !gTypesInfo[typeId].isSpecialCaseType;
 }
 
-static void SpriteCB_TypeIcon(struct Sprite *sprite)
+static void SpriteCB_TypeIcon(struct Sprite* sprite)
 {
     u32 position = sprite->tMonPosition;
-    enum BattlerId battlerId = sprite->tBattlerId;
+    u32 battlerId = sprite->tBattlerId;
     bool32 useDoubleBattleCoords = UseDoubleBattleCoords(GetBattlerAtPosition(position));
 
     if (sprite->tHideIconTimer == NUM_FRAMES_HIDE_TYPE_ICON)
@@ -484,7 +470,7 @@ static void FreeAllTypeIconResources(void)
     }
 }
 
-static void (*const sShowTypesControllerFuncs[])(enum BattlerId battler) =
+static void (* const sShowTypesControllerFuncs[])(u32 battler) =
 {
     PlayerHandleChooseMove,
     HandleChooseMoveAfterDma3,
@@ -496,7 +482,7 @@ static void (*const sShowTypesControllerFuncs[])(enum BattlerId battler) =
 };
 
 
-static bool32 ShouldHideTypeIcon(enum BattlerId battlerId)
+static bool32 ShouldHideTypeIcon(u32 battlerId)
 {
     u32 funcIndex;
 
@@ -529,17 +515,17 @@ static s32 GetTypeIconSlideMovement(bool32 useDoubleBattleCoords, u32 position, 
     {
         switch (position)
         {
-        case B_POSITION_PLAYER_LEFT:
-        case B_POSITION_PLAYER_RIGHT:
-            if (xPos > sTypeIconPositions[position][useDoubleBattleCoords].x - 10)
-                return -1;
-            break;
-        default:
-        case B_POSITION_OPPONENT_LEFT:
-        case B_POSITION_OPPONENT_RIGHT:
-            if (xPos < sTypeIconPositions[position][useDoubleBattleCoords].x + 10)
-                return 1;
-            break;
+            case B_POSITION_PLAYER_LEFT:
+            case B_POSITION_PLAYER_RIGHT:
+                if (xPos > sTypeIconPositions[position][useDoubleBattleCoords].x - 10)
+                    return -1;
+                break;
+            default:
+            case B_POSITION_OPPONENT_LEFT:
+            case B_POSITION_OPPONENT_RIGHT:
+                if (xPos < sTypeIconPositions[position][useDoubleBattleCoords].x + 10)
+                    return 1;
+                break;
         }
         return 0;
     }
@@ -559,6 +545,7 @@ static s32 GetTypeIconSlideMovement(bool32 useDoubleBattleCoords, u32 position, 
 
 static s32 GetTypeIconBounceMovement(s32 originalY, u32 position)
 {
-    struct Sprite *healthbox = &gSprites[gHealthboxSpriteIds[GetBattlerAtPosition(position)]];
+    struct Sprite* healthbox = &gSprites[gHealthboxSpriteIds[GetBattlerAtPosition(position)]];
     return originalY + healthbox->y2;
 }
+

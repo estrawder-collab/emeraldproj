@@ -1,6 +1,5 @@
 #include "global.h"
 #include "battle_anim.h"
-#include "battle_anim_internal.h"
 #include "scanline_effect.h"
 #include "task.h"
 #include "trig.h"
@@ -15,6 +14,8 @@ static void AnimDragonRushStep(struct Sprite *sprite);
 static void AnimSpinningDracoMeteor(struct Sprite *sprite);
 static void AnimSpinningDracoMeteorFinish(struct Sprite *sprite);
 static void AnimDracoMeteorRock_Step(struct Sprite *sprite);
+
+EWRAM_DATA static u16 sUnusedOverheatData[7] = {0};
 
 static const union AnimCmd sAnim_OutrageOverheatFire_0[] =
 {
@@ -37,6 +38,8 @@ const struct SpriteTemplate gOutrageFlameSpriteTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = sAnims_OutrageOverheatFire,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimOutrageFlame,
 };
 
@@ -121,6 +124,7 @@ const struct SpriteTemplate gDragonBreathFireSpriteTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_DragonBreathFire,
+    .images = NULL,
     .affineAnims = gAffineAnims_DragonBreathFire,
     .callback = AnimDragonFireToTarget,
 };
@@ -146,6 +150,8 @@ const struct SpriteTemplate gDragonRageFirePlumeSpriteTemplate =
     .paletteTag = ANIM_TAG_FIRE_PLUME,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_DragonRageFirePlume,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimDragonRageFirePlume,
 };
 
@@ -187,6 +193,7 @@ const struct SpriteTemplate gDragonRageFireSpitSpriteTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gAnims_DragonRageFire,
+    .images = NULL,
     .affineAnims = gAffineAnims_DragonRageFire,
     .callback = AnimDragonFireToTarget,
 };
@@ -196,6 +203,9 @@ const struct SpriteTemplate gDragonDanceOrbSpriteTemplate =
     .tileTag = ANIM_TAG_HOLLOW_ORB,
     .paletteTag = ANIM_TAG_HOLLOW_ORB,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimDragonDanceOrb,
 };
 
@@ -205,6 +215,8 @@ const struct SpriteTemplate gOverheatFlameSpriteTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = sAnims_OutrageOverheatFire,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimOverheatFlame,
 };
 
@@ -214,6 +226,9 @@ const struct SpriteTemplate gDracoMeteorRocksSpriteTemplate =
     .tileTag = ANIM_TAG_ROCKS,
     .paletteTag = ANIM_TAG_FAIRY_LOCK_CHAINS,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimDracoMeteorRock,
 };
 
@@ -223,6 +238,8 @@ const struct SpriteTemplate gDracoMeteorTailSpriteTemplate =
     .tileTag = ANIM_TAG_WATER_GUN,
     .paletteTag = ANIM_TAG_WATER_GUN,
     .oam = &gOamData_AffineDouble_ObjBlend_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_HydroCannonBall,
     .callback = AnimDracoMeteorRock,
 };
@@ -288,6 +305,7 @@ const struct SpriteTemplate gDragonRushSpriteTemplate =
     .paletteTag = ANIM_TAG_RED_HEART,
     .oam = &gOamData_AffineNormal_ObjNormal_64x64,
     .anims = gDragonRushAnimTable,
+    .images = NULL,
     .affineAnims = gDragonRushAffineAnimTable,
     .callback = AnimDragonRush,
 };
@@ -298,6 +316,7 @@ const struct SpriteTemplate gDracoMetorSpriteTemplate =
     .paletteTag = ANIM_TAG_IMPACT,
     .oam = &gOamData_AffineDouble_ObjNormal_32x32,
     .anims = gDracoMeteorAnimCmd,
+    .images = NULL,
     .affineAnims = gDracoMeteorAffineAnims,
     .callback = AnimSpinningDracoMeteor,
 };
@@ -307,6 +326,9 @@ const struct SpriteTemplate gDragonPulseSpriteTemplate =
     .tileTag = ANIM_TAG_DRAGON_PULSE,
     .paletteTag = ANIM_TAG_DRAGON_PULSE,
     .oam = &gOamData_AffineOff_ObjNormal_16x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = TranslateAnimSpriteToTargetMonLocation,
 };
 
@@ -315,7 +337,7 @@ const struct SpriteTemplate gDragonPulseSpriteTemplate =
 // arg 1: initial y pixel offset
 static void AnimDragonRush(struct Sprite *sprite)
 {
-    if (IsOnPlayerSide(gBattleAnimTarget))
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
     {
         sprite->x -= gBattleAnimArgs[0];
         sprite->y += gBattleAnimArgs[1];
@@ -343,7 +365,7 @@ static void AnimDragonRush(struct Sprite *sprite)
 static void AnimDragonRushStep(struct Sprite *sprite)
 {
     // These two cases are identical.
-    if (IsOnPlayerSide(gBattleAnimTarget))
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
     {
         sprite->data[1] += sprite->data[0];
         sprite->data[1] &= 0xFF;
@@ -384,26 +406,24 @@ static void AnimSpinningDracoMeteor(struct Sprite *sprite)
 
 void AnimOutrageFlame(struct Sprite *sprite)
 {
-    CMD_ARGS(x, y, duration, xVelocity, yVelocity, flickerDuration);
-
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
     {
-        sprite->x -= cmd->x;
-        cmd->xVelocity = -cmd->xVelocity;
-        cmd->yVelocity = -cmd->yVelocity;
+        sprite->x -= gBattleAnimArgs[0];
+        gBattleAnimArgs[3] = -gBattleAnimArgs[3];
+        gBattleAnimArgs[4] = -gBattleAnimArgs[4];
     }
     else
     {
-        sprite->x += cmd->x;
+        sprite->x += gBattleAnimArgs[0];
     }
 
-    sprite->y += cmd->y;
-    sprite->data[0] = cmd->duration;
-    sprite->data[1] = cmd->xVelocity;
-    sprite->data[3] = cmd->yVelocity;
-    sprite->data[5] = cmd->flickerDuration;
+    sprite->y += gBattleAnimArgs[1];
+    sprite->data[0] = gBattleAnimArgs[2];
+    sprite->data[1] = gBattleAnimArgs[3];
+    sprite->data[3] = gBattleAnimArgs[4];
+    sprite->data[5] = gBattleAnimArgs[5];
     sprite->invisible = TRUE;
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
     sprite->callback = TranslateSpriteLinearAndFlicker;
@@ -411,28 +431,26 @@ void AnimOutrageFlame(struct Sprite *sprite)
 
 static void StartDragonFireTranslation(struct Sprite *sprite)
 {
-    CMD_ARGS(initialX, initialY, targetX, targetY, duration);
-
     SetSpriteCoordsToAnimAttackerCoords(sprite);
     sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
     sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
     {
-        sprite->x -= cmd->initialY;
-        sprite->y += cmd->initialY;
-        sprite->data[2] -= cmd->targetX;
-        sprite->data[4] += cmd->targetY;
+        sprite->x -= gBattleAnimArgs[1];
+        sprite->y += gBattleAnimArgs[1];
+        sprite->data[2] -= gBattleAnimArgs[2];
+        sprite->data[4] += gBattleAnimArgs[3];
     }
     else
     {
-        sprite->x += cmd->initialX;
-        sprite->y += cmd->initialY;
-        sprite->data[2] += cmd->targetX;
-        sprite->data[4] += cmd->targetY;
+        sprite->x += gBattleAnimArgs[0];
+        sprite->y += gBattleAnimArgs[1];
+        sprite->data[2] += gBattleAnimArgs[2];
+        sprite->data[4] += gBattleAnimArgs[3];
         StartSpriteAnim(sprite, 1);
     }
 
-    sprite->data[0] = cmd->duration;
+    sprite->data[0] = gBattleAnimArgs[4];
     sprite->callback = StartAnimLinearTranslation;
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
 }
@@ -442,9 +460,7 @@ static void StartDragonFireTranslation(struct Sprite *sprite)
 // args[2] - initial y offset
 void AnimDragonRageFirePlume(struct Sprite *sprite)
 {
-    CMD_ARGS(relativeTo, x, y);
-
-    if (cmd->relativeTo == ANIM_ATTACKER)
+    if (gBattleAnimArgs[0] == 0)
     {
         sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X);
         sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y);
@@ -455,8 +471,8 @@ void AnimDragonRageFirePlume(struct Sprite *sprite)
         sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y);
     }
 
-    SetAnimSpriteInitialXOffset(sprite, cmd->x);
-    sprite->y += cmd->y;
+    SetAnimSpriteInitialXOffset(sprite, gBattleAnimArgs[1]);
+    sprite->y += gBattleAnimArgs[2];
     sprite->callback = RunStoredCallbackWhenAnimEnds;
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
 }
@@ -464,7 +480,7 @@ void AnimDragonRageFirePlume(struct Sprite *sprite)
 // For Dragon Breath and Dragon Rage
 void AnimDragonFireToTarget(struct Sprite *sprite)
 {
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         StartSpriteAffineAnim(sprite, 1);
 
     StartDragonFireTranslation(sprite);
@@ -472,15 +488,13 @@ void AnimDragonFireToTarget(struct Sprite *sprite)
 
 void AnimDragonDanceOrb(struct Sprite *sprite)
 {
-    CMD_ARGS(angle);
-
     u16 r5;
     u16 r0;
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
     sprite->data[4] = 0;
     sprite->data[5] = 1;
-    sprite->data[6] = cmd->angle;
+    sprite->data[6] = gBattleAnimArgs[0];
     r5 = GetBattlerSpriteCoordAttr(gBattlerAttacker, BATTLER_COORD_ATTR_HEIGHT);
     r0 = GetBattlerSpriteCoordAttr(gBattlerAttacker, BATTLER_COORD_ATTR_WIDTH);
     if (r5 > r0)
@@ -621,17 +635,18 @@ static void UpdateDragonDanceScanlineEffect(struct Task *task)
 
 void AnimOverheatFlame(struct Sprite *sprite)
 {
-    CMD_ARGS(speed, unk1, unk2, duration, y);
-
-    int yAmplitude = (cmd->unk2 * 3) / 5;
+    int i;
+    int yAmplitude = (gBattleAnimArgs[2] * 3) / 5;
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + cmd->y;
-    sprite->data[1] = Cos(cmd->unk1, cmd->unk2);
-    sprite->data[2] = Sin(cmd->unk1, yAmplitude);
-    sprite->x += sprite->data[1] * cmd->speed;
-    sprite->y += sprite->data[2] * cmd->speed;
-    sprite->data[3] = cmd->duration;
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[4];
+    sprite->data[1] = Cos(gBattleAnimArgs[1], gBattleAnimArgs[2]);
+    sprite->data[2] = Sin(gBattleAnimArgs[1], yAmplitude);
+    sprite->x += sprite->data[1] * gBattleAnimArgs[0];
+    sprite->y += sprite->data[2] * gBattleAnimArgs[0];
+    sprite->data[3] = gBattleAnimArgs[3];
     sprite->callback = AnimOverheatFlame_Step;
+    for (i = 0; i < 7; i++)
+        sUnusedOverheatData[i] = sprite->data[i];
 }
 
 static void AnimOverheatFlame_Step(struct Sprite *sprite)
@@ -646,7 +661,7 @@ static void AnimOverheatFlame_Step(struct Sprite *sprite)
 
 void AnimDracoMeteorRock(struct Sprite *sprite)
 {
-    if (IsOnPlayerSide(gBattleAnimTarget))
+    if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
     {
         sprite->data[0] = sprite->x - gBattleAnimArgs[0];
         sprite->data[2] = sprite->x - gBattleAnimArgs[2];

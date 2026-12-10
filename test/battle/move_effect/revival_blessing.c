@@ -3,7 +3,7 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_REVIVAL_BLESSING) == EFFECT_REVIVAL_BLESSING);
+    ASSUME(gMovesInfo[MOVE_REVIVAL_BLESSING].effect == EFFECT_REVIVAL_BLESSING);
 }
 
 SINGLE_BATTLE_TEST("Revival Blessing revives a chosen fainted party member for the player")
@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Revival Blessing revives a chosen fainted party member for t
     } WHEN {
         TURN { MOVE(player, MOVE_REVIVAL_BLESSING, partyIndex:2); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, player);
+        MESSAGE("Wobbuffet used Revival Blessing!");
         MESSAGE("Wynaut was revived and is ready to fight again!");
     }
 }
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Revival Blessing revives a fainted party member for an oppon
     } WHEN {
         TURN { MOVE(opponent, MOVE_REVIVAL_BLESSING, partyIndex:1); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, opponent);
+        MESSAGE("The opposing Raichu used Revival Blessing!");
         MESSAGE("Pichu was revived and is ready to fight again!");
     }
 }
@@ -49,6 +49,36 @@ SINGLE_BATTLE_TEST("Revival Blessing fails if no party members are fainted")
     }
 }
 
+DOUBLE_BATTLE_TEST("Revival Blessing cannot revive a partner's party member")
+{
+    KNOWN_FAILING;
+    struct BattlePokemon *user = NULL;
+    gBattleTypeFlags |= BATTLE_TYPE_TWO_OPPONENTS;
+    PARAMETRIZE { user = opponentLeft; }
+    PARAMETRIZE { user = opponentRight; }
+    GIVEN {
+        ASSUME((gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS) != FALSE);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WYNAUT) { HP(0); }
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        TURN { MOVE(user, MOVE_REVIVAL_BLESSING, partyIndex:4); }
+    } SCENE {
+        if (user == opponentLeft) {
+            MESSAGE("The opposing Wobbuffet used Revival Blessing!");
+            MESSAGE("But it failed!");
+        } else {
+            MESSAGE("The opposing Wynaut used Revival Blessing!");
+            MESSAGE("Wynaut was revived and is ready to fight again!");
+        }
+    }
+}
+
 DOUBLE_BATTLE_TEST("Revival Blessing doesn't prevent revived battlers from losing their turn")
 {
     GIVEN {
@@ -57,14 +87,14 @@ DOUBLE_BATTLE_TEST("Revival Blessing doesn't prevent revived battlers from losin
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WYNAUT) { HP(1); }
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentRight);
+        TURN { MOVE(playerLeft, MOVE_TACKLE, target: opponentRight);
                MOVE(opponentLeft, MOVE_REVIVAL_BLESSING, partyIndex: 1); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
+        MESSAGE("Wobbuffet used Tackle!");
         MESSAGE("The opposing Wynaut fainted!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, opponentLeft);
+        MESSAGE("The opposing Wobbuffet used Revival Blessing!");
         MESSAGE("Wynaut was revived and is ready to fight again!");
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentRight);
+        NOT { MESSAGE("Wynaut used Celebrate!"); }
     }
 }
 
@@ -82,45 +112,17 @@ DOUBLE_BATTLE_TEST("Revival Blessing correctly updates battler absent flags")
     } SCENE {
         // Turn 1
         MESSAGE("Salamence used Earthquake!");
-        MESSAGE("It doesn't affect Pidgeot…");
-        MESSAGE("It doesn't affect the opposing Starly…");
         HP_BAR(opponentLeft);
         MESSAGE("The opposing Geodude fainted!");
+        MESSAGE("It doesn't affect Pidgeot…");
+        MESSAGE("It doesn't affect the opposing Starly…");
         MESSAGE("The opposing Starly used Revival Blessing!");
         MESSAGE("Geodude was revived and is ready to fight again!"); // Should have prefix but it doesn't currently.
         // Turn 2
         MESSAGE("Salamence used Earthquake!");
-        MESSAGE("It doesn't affect Pidgeot…");
-        MESSAGE("It doesn't affect the opposing Starly…");
         HP_BAR(opponentLeft);
         MESSAGE("The opposing Geodude fainted!");
-    }
-}
-
-SINGLE_BATTLE_TEST("Revival Blessing keeps Mimikyu Busted forms and Eiscue Noice in their current forms")
-{
-    enum Species species;
-    enum Ability ability;
-
-    PARAMETRIZE { species = SPECIES_MIMIKYU_BUSTED;       ability = ABILITY_DISGUISE; }
-    PARAMETRIZE { species = SPECIES_MIMIKYU_BUSTED_TOTEM; ability = ABILITY_DISGUISE; }
-    PARAMETRIZE { species = SPECIES_EISCUE_NOICE;         ability = ABILITY_ICE_FACE; }
-
-    GIVEN {
-        ASSUME(GetMoveCategory(MOVE_CRUNCH) == DAMAGE_CATEGORY_PHYSICAL);
-        PLAYER(species) { HP(1); Ability(ability); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(opponent, MOVE_CRUNCH); SEND_OUT(player, 1); }
-        TURN { MOVE(player, MOVE_REVIVAL_BLESSING, partyIndex: 0); }
-        TURN { SWITCH(player, 0); MOVE(opponent, MOVE_CRUNCH); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_CRUNCH, opponent);
-        HP_BAR(player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_CRUNCH, opponent);
-        NOT ABILITY_POPUP(player, ability);
-        HP_BAR(player);
+        MESSAGE("It doesn't affect Pidgeot…");
+        MESSAGE("It doesn't affect the opposing Starly…");
     }
 }

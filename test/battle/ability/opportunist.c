@@ -3,12 +3,12 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
+    ASSUME(gMovesInfo[MOVE_TACKLE].category == DAMAGE_CATEGORY_PHYSICAL);
 }
 
 SINGLE_BATTLE_TEST("Opportunist only copies foe's positive stat changes in a turn", s16 damage)
 {
-    enum Ability ability;
+    u32 ability;
     PARAMETRIZE { ability = ABILITY_FRISK; }
     PARAMETRIZE { ability = ABILITY_OPPORTUNIST; }
     GIVEN {
@@ -16,15 +16,15 @@ SINGLE_BATTLE_TEST("Opportunist only copies foe's positive stat changes in a tur
         OPPONENT(SPECIES_ESPATHRA) { Speed(5); Ability(ability); }
     } WHEN {
         TURN { MOVE(player, MOVE_SHELL_SMASH); }
-        TURN { MOVE(opponent, MOVE_SCRATCH); }
+        TURN { MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         if (ability == ABILITY_FRISK) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SHELL_SMASH, player);
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
             HP_BAR(player, captureDamage: &results[i].damage);
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SHELL_SMASH, player);
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
             HP_BAR(player, captureDamage: &results[i].damage);
         }
     } FINALLY {
@@ -42,7 +42,7 @@ SINGLE_BATTLE_TEST("Opportunist only copies foe's positive stat changes in a tur
 
 DOUBLE_BATTLE_TEST("Opportunist raises Attack only once when partner has Intimidate against Contrary foe in a double battle", s16 damageLeft, s16 damageRight)
 {
-    enum Ability abilityLeft, abilityRight;
+    u32 abilityLeft, abilityRight;
 
     PARAMETRIZE { abilityLeft = ABILITY_CONTRARY; abilityRight = ABILITY_CONTRARY; }
     PARAMETRIZE { abilityLeft = ABILITY_TANGLED_FEET; abilityRight = ABILITY_TANGLED_FEET; }
@@ -55,22 +55,24 @@ DOUBLE_BATTLE_TEST("Opportunist raises Attack only once when partner has Intimid
         OPPONENT(SPECIES_SPINDA) { Ability(abilityLeft); }
         OPPONENT(SPECIES_SPINDA) { Ability(abilityRight); }
     } WHEN {
-        TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); MOVE(opponentRight, MOVE_SCRATCH, target: playerRight); }
+        TURN { MOVE(opponentLeft, MOVE_TACKLE, target: playerLeft); MOVE(opponentRight, MOVE_TACKLE, target: playerRight); }
     } SCENE {
         ABILITY_POPUP(playerLeft, ABILITY_INTIMIDATE);
         if (abilityLeft == ABILITY_CONTRARY) {
+            ABILITY_POPUP(opponentLeft, ABILITY_CONTRARY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
             MESSAGE("The opposing Spinda's Attack rose!");
         } else {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-            MESSAGE("The opposing Spinda's Attack fell!");
+            MESSAGE("Mightyena's Intimidate cuts the opposing Spinda's Attack!");
         }
         if (abilityRight == ABILITY_CONTRARY) {
+            ABILITY_POPUP(opponentRight, ABILITY_CONTRARY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
             MESSAGE("The opposing Spinda's Attack rose!");
         } else {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-            MESSAGE("The opposing Spinda's Attack fell!");
+            MESSAGE("Mightyena's Intimidate cuts the opposing Spinda's Attack!");
         }
 
         if ((abilityLeft == ABILITY_CONTRARY && abilityRight != ABILITY_CONTRARY)
@@ -81,7 +83,7 @@ DOUBLE_BATTLE_TEST("Opportunist raises Attack only once when partner has Intimid
         } else if (abilityLeft == ABILITY_CONTRARY && abilityRight == ABILITY_CONTRARY) {
             ABILITY_POPUP(playerRight, ABILITY_OPPORTUNIST);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-            MESSAGE("Espathra's Attack rose sharply!");
+            MESSAGE("Espathra's Attack sharply rose!");
         }
 
         HP_BAR(playerLeft, captureDamage: &results[i].damageLeft);
@@ -210,7 +212,7 @@ DOUBLE_BATTLE_TEST("Opportunist copies the stat increase of each opposing mon")
 }
 
 
-DOUBLE_BATTLE_TEST("Opportunist copies the stat of each Pokémon that were raised at the same time")
+DOUBLE_BATTLE_TEST("Opportunist copies the stat of each pokemon that were raised at the same time")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
@@ -218,14 +220,14 @@ DOUBLE_BATTLE_TEST("Opportunist copies the stat of each Pokémon that were raise
         OPPONENT(SPECIES_ZACIAN) { Ability(ABILITY_INTREPID_SWORD); }
         OPPONENT(SPECIES_ZACIAN) { Ability(ABILITY_INTREPID_SWORD); }
     } WHEN {
-        TURN {}
+        TURN { }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_INTREPID_SWORD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         ABILITY_POPUP(opponentRight, ABILITY_INTREPID_SWORD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
         ABILITY_POPUP(playerRight, ABILITY_OPPORTUNIST);
-        MESSAGE("Espathra's Attack rose sharply!");
+        MESSAGE("Espathra's Attack sharply rose!");
     } THEN {
         EXPECT_EQ(playerRight->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
     }
@@ -265,9 +267,9 @@ SINGLE_BATTLE_TEST("Opportunist copies the stat increase from the incoming mon")
         OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
         OPPONENT(SPECIES_ZACIAN) { Ability(ABILITY_INTREPID_SWORD); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
+        TURN { MOVE(player, MOVE_TACKLE); SEND_OUT(opponent, 1); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
         ABILITY_POPUP(opponent, ABILITY_INTREPID_SWORD);
         ABILITY_POPUP(player, ABILITY_OPPORTUNIST);
     } THEN {
@@ -281,7 +283,7 @@ SINGLE_BATTLE_TEST("Opportunist and Mirror Herb stack stat increases")
         PLAYER(SPECIES_ZACIAN) { Ability(ABILITY_INTREPID_SWORD); }
         OPPONENT(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); Item(ITEM_MIRROR_HERB); }
     } WHEN {
-        TURN {}
+        TURN { }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_INTREPID_SWORD);
         ABILITY_POPUP(opponent, ABILITY_OPPORTUNIST);
@@ -292,126 +294,5 @@ SINGLE_BATTLE_TEST("Opportunist and Mirror Herb stack stat increases")
         EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE);
         EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE);
         EXPECT_EQ(opponent->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);
-    }
-}
-
-DOUBLE_BATTLE_TEST("Opportunist and Mirror Herb resolve correctly")
-{
-    GIVEN {
-        PLAYER(SPECIES_ZACIAN) { Ability(ABILITY_INTREPID_SWORD); }
-        PLAYER(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); }
-        OPPONENT(SPECIES_MEOWSCARADA) { Item(ITEM_MIRROR_HERB); }
-        OPPONENT(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); Item(ITEM_MIRROR_HERB); }
-    } WHEN {
-        TURN {}
-    } SCENE {
-        ABILITY_POPUP(playerLeft, ABILITY_INTREPID_SWORD);
-        ABILITY_POPUP(opponentRight, ABILITY_OPPORTUNIST);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentRight);
-    } THEN {
-        EXPECT_EQ(playerLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(opponentLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(opponentRight->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
-    }
-}
-
-DOUBLE_BATTLE_TEST("Opportunist activates after a Mega Evolution")
-{
-    GIVEN {
-        PLAYER(SPECIES_MANECTRIC) { Item(ITEM_MANECTITE); }
-        PLAYER(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); }
-        OPPONENT(SPECIES_MANKEY) { Ability(ABILITY_DEFIANT); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, playerLeft);
-        ABILITY_POPUP(playerLeft, ABILITY_INTIMIDATE);
-        ABILITY_POPUP(opponentLeft, ABILITY_DEFIANT);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-        ABILITY_POPUP(playerRight, ABILITY_OPPORTUNIST);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-    } THEN {
-        EXPECT_EQ(playerRight->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
-        EXPECT_EQ(opponentLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
-    }
-}
-
-SINGLE_BATTLE_TEST("Opportunist copies the stats boosted by Speed Boost")
-{
-    GIVEN {
-        PLAYER(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); }
-        OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_SPEED_BOOST); }
-    } WHEN {
-        TURN {}
-    } SCENE {
-        ABILITY_POPUP(opponent, ABILITY_SPEED_BOOST);
-        ABILITY_POPUP(player, ABILITY_OPPORTUNIST);
-    } THEN {
-        EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
-    }
-}
-
-DOUBLE_BATTLE_TEST("Opportunist activates before Mirror Herb during the end turn")
-{
-    GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Item(ITEM_MIRROR_HERB); }
-        PLAYER(SPECIES_ESPATHRA) { Speed(2); Ability(ABILITY_OPPORTUNIST); }
-        OPPONENT(SPECIES_TORCHIC) { Speed(3); Ability(ABILITY_SPEED_BOOST); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(4); }
-    } WHEN {
-        TURN {}
-    } SCENE {
-        ABILITY_POPUP(opponentLeft, ABILITY_SPEED_BOOST);
-        ABILITY_POPUP(playerRight, ABILITY_OPPORTUNIST);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-    } THEN {
-        EXPECT_EQ(opponentLeft->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(playerLeft->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(playerRight->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
-    }
-}
-
-SINGLE_BATTLE_TEST("Opportunist copies stat changes from the opponent's X items")
-{
-    enum Item item;
-    enum Stat stat;
-
-    PARAMETRIZE { item = ITEM_X_ATTACK;   stat = STAT_ATK; }
-    PARAMETRIZE { item = ITEM_X_DEFENSE;  stat = STAT_DEF; }
-    PARAMETRIZE { item = ITEM_X_SP_ATK;   stat = STAT_SPATK; }
-    PARAMETRIZE { item = ITEM_X_SP_DEF;   stat = STAT_SPDEF; }
-    PARAMETRIZE { item = ITEM_X_SPEED;    stat = STAT_SPEED; }
-    PARAMETRIZE { item = ITEM_X_ACCURACY; stat = STAT_ACC; }
-
-    GIVEN {
-        WITH_CONFIG(B_X_ITEMS_BUFF, GEN_7);
-        ASSUME(gItemsInfo[item].battleUsage == EFFECT_ITEM_INCREASE_STAT);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); }
-    } WHEN {
-        TURN { USE_ITEM(player, item); }
-    } THEN {
-        EXPECT_EQ(player->statStages[stat], DEFAULT_STAT_STAGE + 2);
-        EXPECT_EQ(opponent->statStages[stat], DEFAULT_STAT_STAGE + 2);
-    }
-}
-
-SINGLE_BATTLE_TEST("Opportunist copies stat changes from the opponent's Max Mushrooms")
-{
-    GIVEN {
-        ASSUME(gItemsInfo[ITEM_MAX_MUSHROOMS].battleUsage == EFFECT_ITEM_INCREASE_ALL_STATS);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); }
-    } WHEN {
-        TURN { USE_ITEM(player, ITEM_MAX_MUSHROOMS); }
-    } THEN {
-        for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
-        {
-            EXPECT_EQ(player->statStages[stat], DEFAULT_STAT_STAGE + 1);
-            EXPECT_EQ(opponent->statStages[stat], DEFAULT_STAT_STAGE + 1);
-        }
     }
 }

@@ -3,7 +3,6 @@
   "name": "SlateportCity_Harbor",
   "layout": "LAYOUT_HARBOR",
   "music": "MUS_SLATEPORT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SLATEPORT_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -13,7 +12,7 @@
   "allow_running": false,
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": 0,
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
@@ -55,7 +54,6 @@
       "flag": "FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS"
     },
     {
-      "local_id": "LOCALID_SLATEPORT_HARBOR_CAPT_STERN",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
       "x": 6,
       "y": 13,
@@ -69,7 +67,6 @@
       "flag": "FLAG_HIDE_SLATEPORT_CITY_HARBOR_CAPTAIN_STERN"
     },
     {
-      "local_id": "LOCALID_SLATEPORT_HARBOR_SS_TIDAL",
       "graphics_id": "OBJ_EVENT_GFX_SS_TIDAL",
       "x": 8,
       "y": 9,
@@ -83,7 +80,6 @@
       "flag": "FLAG_HIDE_SLATEPORT_CITY_HARBOR_SS_TIDAL"
     },
     {
-      "local_id": "LOCALID_SLATEPORT_HARBOR_GRUNT",
       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
       "x": 7,
       "y": 10,
@@ -97,7 +93,6 @@
       "flag": "FLAG_HIDE_SLATEPORT_CITY_HARBOR_AQUA_GRUNT"
     },
     {
-      "local_id": "LOCALID_SLATEPORT_HARBOR_ARCHIE",
       "graphics_id": "OBJ_EVENT_GFX_ARCHIE",
       "x": 8,
       "y": 10,
@@ -111,7 +106,6 @@
       "flag": "FLAG_HIDE_SLATEPORT_CITY_HARBOR_ARCHIE"
     },
     {
-      "local_id": "LOCALID_SLATEPORT_HARBOR_SUBMARINE",
       "graphics_id": "OBJ_EVENT_GFX_SUBMARINE_SHADOW",
       "x": 7,
       "y": 9,
@@ -193,5 +187,7 @@
       "script": "SlateportCity_Harbor_EventScript_AquaEscapeTrigger3"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+
+  ]
 }

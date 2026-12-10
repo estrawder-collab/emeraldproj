@@ -7,7 +7,7 @@ SINGLE_BATTLE_TEST("Frostbite reduces the special attack by 50 percent")
     s16 normaleDamage;
 
     GIVEN {
-        ASSUME(GetMoveCategory(MOVE_SWIFT) == DAMAGE_CATEGORY_SPECIAL);
+        ASSUME(gMovesInfo[MOVE_SWIFT].category == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_FROSTBITE); }
     } WHEN {
@@ -23,30 +23,25 @@ SINGLE_BATTLE_TEST("Frostbite reduces the special attack by 50 percent")
    } THEN { EXPECT_EQ(reducedDamage * 2, normaleDamage); }
 }
 
-SINGLE_BATTLE_TEST("Frostbite deals 1/8th damage (Gen1-6) or 1/16th (Gen7+) per turn")
+SINGLE_BATTLE_TEST("Frostbite deals 1/16th (Gen7+) or 1/8th damage to affected pokemon")
 {
     s16 frostbiteDamage;
-    u32 config, value;
-    PARAMETRIZE { config = GEN_7; value = 16; }
-    PARAMETRIZE { config = GEN_6; value = 8; }
+
     GIVEN {
-        WITH_CONFIG(B_BURN_DAMAGE, config);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_FROSTBITE); }
     } WHEN {
         TURN {}
     } SCENE {
         MESSAGE("The opposing Wobbuffet was hurt by its frostbite!");
-        ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRB, opponent);
+        ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRZ, opponent);
         HP_BAR(opponent, captureDamage: &frostbiteDamage);
-    } THEN {
-        EXPECT_EQ(frostbiteDamage, opponent->maxHP / value);
-    }
+   } THEN { EXPECT_EQ(frostbiteDamage, opponent->maxHP / ((B_BURN_DAMAGE >= GEN_7) ? 16 : 8)); }
 }
 
 SINGLE_BATTLE_TEST("Frostbite is healed if hit with a thawing move")
 {
-    enum Move move;
+    u32 move;
 
     PARAMETRIZE { move = MOVE_FLAME_WHEEL; }
     PARAMETRIZE { move = MOVE_SACRED_FIRE; }
@@ -73,7 +68,7 @@ SINGLE_BATTLE_TEST("Frostbite is healed if hit with a thawing move")
 
 SINGLE_BATTLE_TEST("Frostbite is healed when the user uses a thawing move")
 {
-    enum Move move;
+    u32 move;
 
     PARAMETRIZE { move = MOVE_FLAME_WHEEL; }
     PARAMETRIZE { move = MOVE_SACRED_FIRE; }
@@ -91,12 +86,26 @@ SINGLE_BATTLE_TEST("Frostbite is healed when the user uses a thawing move")
         HP_BAR(opponent);
         if (move == MOVE_EMBER) {
             MESSAGE("Wobbuffet was hurt by its frostbite!");
-            ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRB, player);
+            ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRZ, player);
         } else {
             NONE_OF {
                 MESSAGE("Wobbuffet was hurt by its frostbite!");
-                ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRB, player);
+                ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRZ, player);
             }
         }
    }
+}
+
+SINGLE_BATTLE_TEST("Defrost: Scald does not thaw targets if user is asleep")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FROSTBITE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP_TURN(3)); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_SCALD); MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCALD, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+        HP_BAR(player);
+    }
 }

@@ -4,15 +4,13 @@
 SINGLE_BATTLE_TEST("Insomnia prevents sleep")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_SPORE) == EFFECT_NON_VOLATILE_STATUS);
-        ASSUME(GetMoveNonVolatileStatus(MOVE_SPORE) == MOVE_EFFECT_SLEEP);
+        ASSUME(gMovesInfo[MOVE_SPORE].effect == EFFECT_SLEEP);
         PLAYER(SPECIES_DROWZEE) { Ability(ABILITY_INSOMNIA); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPORE); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_INSOMNIA);
-        MESSAGE("Drowzee made it ineffective!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
@@ -24,11 +22,11 @@ SINGLE_BATTLE_TEST("Insomnia prevents sleep")
 SINGLE_BATTLE_TEST("Insomnia prevents yawn")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_YAWN) == EFFECT_YAWN);
+        ASSUME(gMovesInfo[MOVE_YAWN].effect == EFFECT_YAWN);
         PLAYER(SPECIES_DROWZEE) { Ability(ABILITY_INSOMNIA); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, MOVE_YAWN); }
+        TURN { MOVE(opponent, MOVE_SPORE); }
         TURN {}
         TURN {}
     } SCENE {
@@ -41,10 +39,10 @@ SINGLE_BATTLE_TEST("Insomnia prevents yawn")
     }
 }
 
-SINGLE_BATTLE_TEST("Insomnia prevents Rest")
+SINGLE_BATTLE_TEST("Insomnia prevents rest")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_REST) == EFFECT_REST);
+        ASSUME(gMovesInfo[MOVE_REST].effect == EFFECT_REST);
         PLAYER(SPECIES_DROWZEE) { Ability(ABILITY_INSOMNIA); HP(1); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {

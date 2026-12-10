@@ -3,7 +3,7 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
+    ASSUME(gMovesInfo[MOVE_SKILL_SWAP].effect == EFFECT_SKILL_SWAP);
 }
 
 SINGLE_BATTLE_TEST("Skill Swap swaps user and target's abilities")
@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Skill Swap swaps user and target's abilities")
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_BLAZE);
         EXPECT_EQ(opponent->ability, ABILITY_TELEPATHY);
-    }
+    } 
 }
 
 DOUBLE_BATTLE_TEST("Skill Swap only swaps user's ability with target's ability")
@@ -67,8 +67,7 @@ DOUBLE_BATTLE_TEST("Skill Swap doesn't display ability popups when swapping with
 
 SINGLE_BATTLE_TEST("Skill Swap fails if user or target has an ability that can't be swapped")
 {
-    enum Species species;
-    enum Ability ability;
+    u32 species, ability;
 
     PARAMETRIZE { species = SPECIES_SHEDINJA; ability = ABILITY_WONDER_GUARD; }
     PARAMETRIZE { species = SPECIES_ARCEUS; ability = ABILITY_MULTITYPE; }

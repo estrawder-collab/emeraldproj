@@ -3,14 +3,14 @@
 
 ASSUMPTIONS
 {
-    ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
+    ASSUME(gMovesInfo[MOVE_DOUBLE_TEAM].effect == EFFECT_EVASION_UP);
 }
 
-SINGLE_BATTLE_TEST("Double Team raises Evasion by 1 stage")
+SINGLE_BATTLE_TEST("Double Team raises Evasion")
 {
-    PASSES_RANDOMLY(GetMoveAccuracy(MOVE_SCRATCH) * 3 / 4, 100, RNG_ACCURACY);
+    PASSES_RANDOMLY(gMovesInfo[MOVE_SCRATCH].accuracy * 3 / 4, 100, RNG_ACCURACY);
     GIVEN {
-        ASSUME(GetMoveAccuracy(MOVE_SCRATCH) == 100);
+        ASSUME(gMovesInfo[MOVE_SCRATCH].accuracy == 100);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {

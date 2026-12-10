@@ -13,6 +13,7 @@
         .subspriteTables = sOamTables_16x32,                        \
         .anims = sAnimTable_Following,                              \
         .images = sPicTable_Ball_##NAME,                            \
+        .affineAnims = gDummySpriteAffineAnimTable,                 \
     }
 
 
@@ -49,6 +50,8 @@ const struct ObjectEventGraphicsInfo gPokeballGraphics[POKEBALL_COUNT] = {
     // Gen VII
     POKEBALL_GFX_INFO(BEAST),
     // Gen VIII
+    #ifdef ITEM_STRANGE_BALL
     POKEBALL_GFX_INFO(STRANGE),
+    #endif
 };
 #endif //OW_FOLLOWERS_POKEBALLS

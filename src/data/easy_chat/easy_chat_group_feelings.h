@@ -71,416 +71,416 @@ const u8 gEasyChatWord_Understands[] = _("UNDERSTANDS");
 const struct EasyChatWordInfo gEasyChatGroup_Feelings[] = {
     [EC_INDEX(EC_WORD_MEET)] =
     {
-        .text = COMPOUND_STRING("MEET"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_ADORE),
+        .text = gEasyChatWord_Meet,
+        .alphabeticalOrder = 40,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_PLAY)] =
     {
-        .text = COMPOUND_STRING("PLAY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_ALL_RIGHT),
+        .text = gEasyChatWord_Play,
+        .alphabeticalOrder = 39,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_HURRIED)] =
     {
-        .text = COMPOUND_STRING("HURRIED"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_ANGER),
+        .text = gEasyChatWord_Hurried,
+        .alphabeticalOrder = 24,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_GOES)] =
     {
-        .text = COMPOUND_STRING("GOES"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_ANGRY),
+        .text = gEasyChatWord_Goes,
+        .alphabeticalOrder = 23,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_GIDDY)] =
     {
-        .text = COMPOUND_STRING("GIDDY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_BAD),
+        .text = gEasyChatWord_Giddy,
+        .alphabeticalOrder = 46,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_HAPPY)] =
     {
-        .text = COMPOUND_STRING("HAPPY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_BEAT),
+        .text = gEasyChatWord_Happy,
+        .alphabeticalOrder = 63,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_HAPPINESS)] =
     {
-        .text = COMPOUND_STRING("HAPPINESS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_BORING),
+        .text = gEasyChatWord_Happiness,
+        .alphabeticalOrder = 36,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_EXCITE)] =
     {
-        .text = COMPOUND_STRING("EXCITE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_CARE),
+        .text = gEasyChatWord_Excite,
+        .alphabeticalOrder = 37,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_IMPORTANT)] =
     {
-        .text = COMPOUND_STRING("IMPORTANT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_CARES),
+        .text = gEasyChatWord_Important,
+        .alphabeticalOrder = 38,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_FUNNY)] =
     {
-        .text = COMPOUND_STRING("FUNNY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DANGER),
+        .text = gEasyChatWord_Funny,
+        .alphabeticalOrder = 61,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_GOT)] =
     {
-        .text = COMPOUND_STRING("GOT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DARN),
+        .text = gEasyChatWord_Got,
+        .alphabeticalOrder = 31,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_GO_HOME)] =
     {
-        .text = COMPOUND_STRING("GO HOME"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DEFEATED),
+        .text = gEasyChatWord_GoHome,
+        .alphabeticalOrder = 62,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DISAPPOINTED)] =
     {
-        .text = COMPOUND_STRING("DISAPPOINTED"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DISAPPOINT),
+        .text = gEasyChatWord_Disappointed,
+        .alphabeticalOrder = 27,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DISAPPOINTS)] =
     {
-        .text = COMPOUND_STRING("DISAPPOINTS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DISAPPOINTED),
+        .text = gEasyChatWord_Disappoints,
+        .alphabeticalOrder = 12,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_SAD)] =
     {
-        .text = COMPOUND_STRING("SAD"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DISAPPOINTS),
+        .text = gEasyChatWord_Sad,
+        .alphabeticalOrder = 13,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_TRY)] =
     {
-        .text = COMPOUND_STRING("TRY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DISASTER),
+        .text = gEasyChatWord_Try,
+        .alphabeticalOrder = 41,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_TRIES)] =
     {
-        .text = COMPOUND_STRING("TRIES"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DISLIKE),
+        .text = gEasyChatWord_Tries,
+        .alphabeticalOrder = 22,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_HEARS)] =
     {
-        .text = COMPOUND_STRING("HEARS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DISLIKES),
+        .text = gEasyChatWord_Hears,
+        .alphabeticalOrder = 35,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_THINK)] =
     {
-        .text = COMPOUND_STRING("THINK"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DONE),
+        .text = gEasyChatWord_Think,
+        .alphabeticalOrder = 60,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_HEAR)] =
     {
-        .text = COMPOUND_STRING("HEAR"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DOWNCAST),
+        .text = gEasyChatWord_Hear,
+        .alphabeticalOrder = 32,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_WANTS)] =
     {
-        .text = COMPOUND_STRING("WANTS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_DRINK),
+        .text = gEasyChatWord_Wants,
+        .alphabeticalOrder = 51,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_MISHEARD)] =
     {
-        .text = COMPOUND_STRING("MISHEARD"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_EAT),
+        .text = gEasyChatWord_Misheard,
+        .alphabeticalOrder = 44,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DISLIKE)] =
     {
-        .text = COMPOUND_STRING("DISLIKE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_ENJOY),
+        .text = gEasyChatWord_Dislike,
+        .alphabeticalOrder = 42,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_ANGRY)] =
     {
-        .text = COMPOUND_STRING("ANGRY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_ENJOYS),
+        .text = gEasyChatWord_Angry,
+        .alphabeticalOrder = 43,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_ANGER)] =
     {
-        .text = COMPOUND_STRING("ANGER"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_EXCITE),
+        .text = gEasyChatWord_Anger,
+        .alphabeticalOrder = 7,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_SCARY)] =
     {
-        .text = COMPOUND_STRING("SCARY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_FEAR),
+        .text = gEasyChatWord_Scary,
+        .alphabeticalOrder = 53,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_LONESOME)] =
     {
-        .text = COMPOUND_STRING("LONESOME"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_FUNNY),
+        .text = gEasyChatWord_Lonesome,
+        .alphabeticalOrder = 9,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DISAPPOINT)] =
     {
-        .text = COMPOUND_STRING("DISAPPOINT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_GETS),
+        .text = gEasyChatWord_Disappoint,
+        .alphabeticalOrder = 29,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_JOY)] =
     {
-        .text = COMPOUND_STRING("JOY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_GIDDY),
+        .text = gEasyChatWord_Joy,
+        .alphabeticalOrder = 4,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_GETS)] =
     {
-        .text = COMPOUND_STRING("GETS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_GO_HOME),
+        .text = gEasyChatWord_Gets,
+        .alphabeticalOrder = 11,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_NEVER)] =
     {
-        .text = COMPOUND_STRING("NEVER"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_GOES),
+        .text = gEasyChatWord_Never,
+        .alphabeticalOrder = 3,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DARN)] =
     {
-        .text = COMPOUND_STRING("DARN"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_GOT),
+        .text = gEasyChatWord_Darn,
+        .alphabeticalOrder = 10,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DOWNCAST)] =
     {
-        .text = COMPOUND_STRING("DOWNCAST"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_GREAT),
+        .text = gEasyChatWord_Downcast,
+        .alphabeticalOrder = 64,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_INCREDIBLE)] =
     {
-        .text = COMPOUND_STRING("INCREDIBLE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_HAPPINESS),
+        .text = gEasyChatWord_Incredible,
+        .alphabeticalOrder = 6,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_LIKES)] =
     {
-        .text = COMPOUND_STRING("LIKES"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_HAPPY),
+        .text = gEasyChatWord_Likes,
+        .alphabeticalOrder = 5,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DISLIKES)] =
     {
-        .text = COMPOUND_STRING("DISLIKES"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_HARD),
+        .text = gEasyChatWord_Dislikes,
+        .alphabeticalOrder = 47,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_BORING)] =
     {
-        .text = COMPOUND_STRING("BORING"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_HEAR),
+        .text = gEasyChatWord_Boring,
+        .alphabeticalOrder = 19,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_CARE)] =
     {
-        .text = COMPOUND_STRING("CARE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_HEARS),
+        .text = gEasyChatWord_Care,
+        .alphabeticalOrder = 17,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_CARES)] =
     {
-        .text = COMPOUND_STRING("CARES"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_HURRIED),
+        .text = gEasyChatWord_Cares,
+        .alphabeticalOrder = 2,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_ALL_RIGHT)] =
     {
-        .text = COMPOUND_STRING("ALL RIGHT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_IMPORTANT),
+        .text = gEasyChatWord_AllRight,
+        .alphabeticalOrder = 8,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_ADORE)] =
     {
-        .text = COMPOUND_STRING("ADORE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_INCREDIBLE),
+        .text = gEasyChatWord_Adore,
+        .alphabeticalOrder = 33,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DISASTER)] =
     {
-        .text = COMPOUND_STRING("DISASTER"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_JOY),
+        .text = gEasyChatWord_Disaster,
+        .alphabeticalOrder = 28,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_ENJOY)] =
     {
-        .text = COMPOUND_STRING("ENJOY"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_LACKING),
+        .text = gEasyChatWord_Enjoy,
+        .alphabeticalOrder = 45,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_ENJOYS)] =
     {
-        .text = COMPOUND_STRING("ENJOYS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_LIKES),
+        .text = gEasyChatWord_Enjoys,
+        .alphabeticalOrder = 34,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_EAT)] =
     {
-        .text = COMPOUND_STRING("EAT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_LONESOME),
+        .text = gEasyChatWord_Eat,
+        .alphabeticalOrder = 26,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_LACKING)] =
     {
-        .text = COMPOUND_STRING("LACKING"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_MEET),
+        .text = gEasyChatWord_Lacking,
+        .alphabeticalOrder = 0,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_BAD)] =
     {
-        .text = COMPOUND_STRING("BAD"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_MISHEARD),
+        .text = gEasyChatWord_Bad,
+        .alphabeticalOrder = 21,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_HARD)] =
     {
-        .text = COMPOUND_STRING("HARD"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_NEGATIVE),
+        .text = gEasyChatWord_Hard,
+        .alphabeticalOrder = 59,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_TERRIBLE)] =
     {
-        .text = COMPOUND_STRING("TERRIBLE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_NEVER),
+        .text = gEasyChatWord_Terrible,
+        .alphabeticalOrder = 30,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_SHOULD)] =
     {
-        .text = COMPOUND_STRING("SHOULD"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_NICE),
+        .text = gEasyChatWord_Should,
+        .alphabeticalOrder = 50,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_NICE)] =
     {
-        .text = COMPOUND_STRING("NICE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_PLAY),
+        .text = gEasyChatWord_Nice,
+        .alphabeticalOrder = 1,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DRINK)] =
     {
-        .text = COMPOUND_STRING("DRINK"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_QUESTION),
+        .text = gEasyChatWord_Drink,
+        .alphabeticalOrder = 66,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_SURPRISE)] =
     {
-        .text = COMPOUND_STRING("SURPRISE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_RARE),
+        .text = gEasyChatWord_Surprise,
+        .alphabeticalOrder = 58,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_FEAR)] =
     {
-        .text = COMPOUND_STRING("FEAR"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_ROMANTIC),
+        .text = gEasyChatWord_Fear,
+        .alphabeticalOrder = 65,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_WANT)] =
     {
-        .text = COMPOUND_STRING("WANT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_SAD),
+        .text = gEasyChatWord_Want,
+        .alphabeticalOrder = 14,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_WAIT)] =
     {
-        .text = COMPOUND_STRING("WAIT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_SATISFIED),
+        .text = gEasyChatWord_Wait,
+        .alphabeticalOrder = 56,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_SATISFIED)] =
     {
-        .text = COMPOUND_STRING("SATISFIED"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_SCARY),
+        .text = gEasyChatWord_Satisfied,
+        .alphabeticalOrder = 25,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_SEE)] =
     {
-        .text = COMPOUND_STRING("SEE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_SEE),
+        .text = gEasyChatWord_See,
+        .alphabeticalOrder = 57,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_RARE)] =
     {
-        .text = COMPOUND_STRING("RARE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_SHOULD),
+        .text = gEasyChatWord_Rare,
+        .alphabeticalOrder = 49,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_NEGATIVE)] =
     {
-        .text = COMPOUND_STRING("NEGATIVE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_SURPRISE),
+        .text = gEasyChatWord_Negative,
+        .alphabeticalOrder = 52,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DONE)] =
     {
-        .text = COMPOUND_STRING("DONE"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_TERRIBLE),
+        .text = gEasyChatWord_Done,
+        .alphabeticalOrder = 48,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DANGER)] =
     {
-        .text = COMPOUND_STRING("DANGER"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_THINK),
+        .text = gEasyChatWord_Danger,
+        .alphabeticalOrder = 18,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_DEFEATED)] =
     {
-        .text = COMPOUND_STRING("DEFEATED"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_TRIES),
+        .text = gEasyChatWord_Defeated,
+        .alphabeticalOrder = 16,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_BEAT)] =
     {
-        .text = COMPOUND_STRING("BEAT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_TRY),
+        .text = gEasyChatWord_Beat,
+        .alphabeticalOrder = 15,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_GREAT)] =
     {
-        .text = COMPOUND_STRING("GREAT"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_UNDERSTAND),
+        .text = gEasyChatWord_Great,
+        .alphabeticalOrder = 67,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_ROMANTIC)] =
     {
-        .text = COMPOUND_STRING("ROMANTIC"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_UNDERSTANDS),
+        .text = gEasyChatWord_Romantic,
+        .alphabeticalOrder = 68,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_QUESTION)] =
     {
-        .text = COMPOUND_STRING("QUESTION"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_WAIT),
+        .text = gEasyChatWord_Question,
+        .alphabeticalOrder = 55,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_UNDERSTAND)] =
     {
-        .text = COMPOUND_STRING("UNDERSTAND"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_WANT),
+        .text = gEasyChatWord_Understand,
+        .alphabeticalOrder = 54,
         .enabled = TRUE,
     },
     [EC_INDEX(EC_WORD_UNDERSTANDS)] =
     {
-        .text = COMPOUND_STRING("UNDERSTANDS"),
-        .alphabeticalOrder = EC_INDEX(EC_WORD_WANTS),
+        .text = gEasyChatWord_Understands,
+        .alphabeticalOrder = 20,
         .enabled = TRUE,
     },
 };

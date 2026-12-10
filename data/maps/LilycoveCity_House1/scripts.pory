@@ -1,0 +1,28 @@
+raw `
+LilycoveCity_House1_MapScripts::
+	.byte 0
+
+LilycoveCity_House1_EventScript_OldMan::
+	msgbox LilycoveCity_House1_Text_SunnyOnNextRoute, MSGBOX_NPC
+	end
+
+LilycoveCity_House1_EventScript_Kecleon::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_KECLEON, CRY_MODE_NORMAL
+	msgbox LilycoveCity_House1_Text_Kecleon, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+LilycoveCity_House1_Text_SunnyOnNextRoute:
+	.string "I've heard intense sunlight has\n"
+	.string "reshaped some of the route to the east\l"
+	.string "of here. I wonder if that's true.$"
+
+
+LilycoveCity_House1_Text_Kecleon:
+	.string "KECLEON: Ruroro?$"
+
+`

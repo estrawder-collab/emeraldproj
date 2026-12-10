@@ -6,10 +6,9 @@ gInitialMainCB2 = CB2_TestRunner;
 
 MEMORY
 {
-    EWRAM            (rwx) : ORIGIN = 0x2000000, LENGTH = 256K
-    IWRAM            (rwx) : ORIGIN = 0x3000000, LENGTH = 0x7F00
-    IWRAM_PERSISTENT (rwx) : ORIGIN = 0x3007F00, LENGTH = 0x100
-    ROM               (rx) : ORIGIN = 0x8000000, LENGTH = 32M
+    EWRAM (rwx) : ORIGIN = 0x2000000, LENGTH = 256K
+    IWRAM (rwx) : ORIGIN = 0x3000000, LENGTH = 32K
+    ROM    (rx) : ORIGIN = 0x8000000, LENGTH = 32M
 }
 
 SECTIONS {
@@ -19,7 +18,6 @@ SECTIONS {
     {
         __ewram_start = .;
         *(.ewram*)
-        . = ALIGN(4);
         __ewram_end = .;
     } > EWRAM
 
@@ -40,7 +38,7 @@ SECTIONS {
         __iwram_end = .;
     } > IWRAM
 
-    .iwram.bss (NOLOAD) :
+    .iwram.sbss (NOLOAD) :
     ALIGN(4)
     {
         src/*.o(.bss);
@@ -57,16 +55,14 @@ SECTIONS {
         data/*.o(COMMON);
         test/*.o(COMMON);
         *libc.a:sbrkr.o(COMMON);
-    } > IWRAM
+        . = ALIGN(4);
 
-    /* .persistent starts at 0x3007F00 */
-    /* WARNING: This is the end of the IRQ stack, if there's too
-     * much data it WILL be overwritten. */
-    .iwram.persistent (NOLOAD) :
-    ALIGN(4)
-    {
-        test/*.o(.persistent);
-    } > IWRAM_PERSISTENT
+	/* .persistent starts at 0x3007F00 */
+	/* WARNING: This is the end of the IRQ stack, if there's too
+	 * much data it WILL be overwritten. */
+	. = 0x7F00;
+	test/*.o(.persistent);
+    } > IWRAM
 
     /* BEGIN ROM DATA */
     . = 0x8000000;
@@ -75,16 +71,15 @@ SECTIONS {
     ALIGN(4)
     {
         src/rom_header.o(.text);
-        KEEP(*.o(.text.header_gf));
-        KEEP(*.o(.text.header_rhh));
-        KEEP(*.o(.text.consts));
+        src/rom_header_gf.o(.text.*);
+        src/rom_header_rhh.o(.text.*);
         src/*.o(.text);
     } > ROM =0
 
     script_data :
     ALIGN(4)
     {
-    data/*.o(script_data);
+	data/*.o(script_data);
     } > ROM =0
 
     lib_text :
@@ -94,12 +89,6 @@ SECTIONS {
         *libgcc.a:*.o(.text*);
         *libc.a:*.o(.text*);
         *libnosys.a:*.o(.text*);
-    } > ROM =0
-
-    .rodata.compound_string :
-    SUBALIGN(0)
-    {
-        *.o(.rodata.compound_string.*);
     } > ROM =0
 
     .rodata :
@@ -125,7 +114,7 @@ SECTIONS {
     } > ROM =0
 
     .data.iwram :
-    ALIGN(8)
+    ALIGN(4)
     {
         __iwram_lma = .;
         . = . + (__iwram_end - __iwram_start);
@@ -142,7 +131,6 @@ SECTIONS {
     ALIGN(4)
     {
         __start_tests = .;
-        test/test_test_runner.o(.tests); /* Sanity checks first. */
         test/*.o(.tests);
         __stop_tests = .;
         test/*.o(.text);

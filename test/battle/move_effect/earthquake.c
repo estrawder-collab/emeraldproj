@@ -4,14 +4,14 @@
 SINGLE_BATTLE_TEST("Earthquake's and Bulldoze's damage is halved when Grassy Terrain is in effect", s16 damage)
 {
     bool32 terrain;
-    enum Move move;
+    u16 move;
     PARAMETRIZE { terrain = FALSE; move = MOVE_EARTHQUAKE; } // 0
     PARAMETRIZE { terrain = TRUE; move = MOVE_EARTHQUAKE; } // 1
     PARAMETRIZE { terrain = FALSE; move = MOVE_BULLDOZE; } // 2
     PARAMETRIZE { terrain = TRUE; move = MOVE_BULLDOZE; } // 3
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_EARTHQUAKE) == EFFECT_EARTHQUAKE);
-        ASSUME(GetMoveEffect(MOVE_BULLDOZE) == EFFECT_EARTHQUAKE);
+        ASSUME(gMovesInfo[MOVE_EARTHQUAKE].effect == EFFECT_EARTHQUAKE);
+        ASSUME(gMovesInfo[MOVE_BULLDOZE].effect == EFFECT_EARTHQUAKE);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {

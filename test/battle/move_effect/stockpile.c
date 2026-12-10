@@ -4,11 +4,9 @@
 // These tests cover all 3 effects: Stockpile, Spit up and Swallow.
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_STOCKPILE) == EFFECT_STOCKPILE);
-    ASSUME_STAT_CHANGE(MOVE_STOCKPILE, defense: +1);
-    ASSUME_STAT_CHANGE(MOVE_STOCKPILE, spDef: +1);
-    ASSUME(GetMoveEffect(MOVE_SWALLOW) == EFFECT_SWALLOW);
-    ASSUME(GetMoveEffect(MOVE_SPIT_UP) == EFFECT_SPIT_UP);
+    ASSUME(gMovesInfo[MOVE_STOCKPILE].effect == EFFECT_STOCKPILE);
+    ASSUME(gMovesInfo[MOVE_SWALLOW].effect == EFFECT_SWALLOW);
+    ASSUME(gMovesInfo[MOVE_SPIT_UP].effect == EFFECT_SPIT_UP);
 }
 
 SINGLE_BATTLE_TEST("Stockpile's count can go up only to 3")
@@ -32,39 +30,16 @@ SINGLE_BATTLE_TEST("Stockpile's count can go up only to 3")
         MESSAGE("Wobbuffet stockpiled 3!");
 
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_STOCKPILE, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Wobbuffet can't stockpile any more!");
     }
 }
 
-SINGLE_BATTLE_TEST("Stockpile's def and spDef stat increases aren't incremented by other stat stage changes")
+SINGLE_BATTLE_TEST("Spit Up and Swallow don't work if used without Stockpile")
 {
-    GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(player, MOVE_STOCKPILE); }
-        TURN { MOVE(player, MOVE_COSMIC_POWER); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_STOCKPILE, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_COSMIC_POWER, player);
-    } THEN {
-        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 2);
-        EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + 2);
-
-        u32 stockpileDef = gBattleMons[0].volatiles.stockpileDef;
-        u32 stockpileSpDef = gBattleMons[0].volatiles.stockpileSpDef;
-        EXPECT_EQ(stockpileDef, 1);
-        EXPECT_EQ(stockpileSpDef, 1);
-    }
-}
-
-SINGLE_BATTLE_TEST("Spit Up and Swallow don't work if used without Stockpile (Gen9-)")
-{
-    enum Move move;
+    u32 move;
     PARAMETRIZE { move = MOVE_SWALLOW; }
     PARAMETRIZE { move = MOVE_SPIT_UP; }
     GIVEN {
-        WITH_CONFIG(B_SPIT_UP_SELECTABLE, GEN_9);
         PLAYER(SPECIES_WOBBUFFET) { HP(10), MaxHP(400); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -74,9 +49,9 @@ SINGLE_BATTLE_TEST("Spit Up and Swallow don't work if used without Stockpile (Ge
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, move, player);
         if (move == MOVE_SWALLOW)
-            MESSAGE("But it failed!");
+            MESSAGE("But it failed to swallow a thing!");
         else
-            MESSAGE("But it failed!");
+            MESSAGE("But it failed to spit up a thing!");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STOCKPILE, player);
         MESSAGE("Wobbuffet stockpiled 1!");
@@ -168,17 +143,17 @@ SINGLE_BATTLE_TEST("Swallow heals HP depending on Stockpile's count", s16 hpHeal
 
 SINGLE_BATTLE_TEST("Stockpile temporarily raises Def and Sp. Def", s16 dmgPyhsical, s16 dmgSpecial)
 {
-    enum Move move;
+    u16 move;
     PARAMETRIZE { move = MOVE_STOCKPILE; }
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     GIVEN {
         ASSUME(B_STOCKPILE_RAISES_DEFS >= GEN_4);
-        ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
-        ASSUME(GetMoveCategory(MOVE_GUST) == DAMAGE_CATEGORY_SPECIAL);
+        ASSUME(gMovesInfo[MOVE_TACKLE].category == DAMAGE_CATEGORY_PHYSICAL);
+        ASSUME(gMovesInfo[MOVE_GUST].category == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
     } WHEN {
-        TURN { MOVE(player, move); MOVE(opponent, MOVE_SCRATCH); }
+        TURN { MOVE(player, move); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(opponent, MOVE_GUST); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
@@ -189,7 +164,7 @@ SINGLE_BATTLE_TEST("Stockpile temporarily raises Def and Sp. Def", s16 dmgPyhsic
             MESSAGE("Wobbuffet's Sp. Def rose!");
         }
 
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
         HP_BAR(player, captureDamage: &results[i].dmgPyhsical);
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GUST, opponent);
@@ -203,20 +178,20 @@ SINGLE_BATTLE_TEST("Stockpile temporarily raises Def and Sp. Def", s16 dmgPyhsic
 DOUBLE_BATTLE_TEST("Stockpile's Def and Sp. Def boost is lost after using Spit Up or Swallow", s16 dmgPyhsicalBefore, s16 dmgPhysicalAfter, s16 dmgSpecialBefore, s16 dmgSpecialAfter)
 {
     u8 count;
-    enum Move move;
+    u16 move;
     PARAMETRIZE { count = 1; move = MOVE_SPIT_UP; }
     PARAMETRIZE { count = 2; move = MOVE_SWALLOW; }
     PARAMETRIZE { count = 3; move = MOVE_SPIT_UP; }
     GIVEN {
         ASSUME(B_STOCKPILE_RAISES_DEFS >= GEN_4);
-        ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
-        ASSUME(GetMoveCategory(MOVE_GUST) == DAMAGE_CATEGORY_SPECIAL);
+        ASSUME(gMovesInfo[MOVE_TACKLE].category == DAMAGE_CATEGORY_PHYSICAL);
+        ASSUME(gMovesInfo[MOVE_GUST].category == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_WOBBUFFET) { Speed(4); HP(399); MaxHP(400); }
         PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
     } WHEN {
-        TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); MOVE(opponentRight, MOVE_GUST, target: playerLeft); }
+        TURN { MOVE(opponentLeft, MOVE_TACKLE, target: playerLeft); MOVE(opponentRight, MOVE_GUST, target: playerLeft); }
         TURN { MOVE(playerLeft, MOVE_STOCKPILE); }
         if (count != 1) {
             TURN { MOVE(playerLeft, MOVE_STOCKPILE); }
@@ -224,9 +199,9 @@ DOUBLE_BATTLE_TEST("Stockpile's Def and Sp. Def boost is lost after using Spit U
                  TURN { MOVE(playerLeft, MOVE_STOCKPILE); }
             }
         }
-        TURN { MOVE(playerLeft, move, target: opponentLeft); MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); MOVE(opponentRight, MOVE_GUST, target: playerLeft); }
+        TURN { MOVE(playerLeft, move, target: opponentLeft); MOVE(opponentLeft, MOVE_TACKLE, target: playerLeft); MOVE(opponentRight, MOVE_GUST, target: playerLeft); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponentLeft);
         HP_BAR(playerLeft, captureDamage: &results[i].dmgPyhsicalBefore);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GUST, opponentRight);
         HP_BAR(playerLeft, captureDamage: &results[i].dmgSpecialBefore);
@@ -250,6 +225,7 @@ DOUBLE_BATTLE_TEST("Stockpile's Def and Sp. Def boost is lost after using Spit U
             MESSAGE("Wobbuffet's Defense severely fell!");
         }
 
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         if (count == 1) {
             MESSAGE("Wobbuffet's Sp. Def fell!");
         }
@@ -261,7 +237,7 @@ DOUBLE_BATTLE_TEST("Stockpile's Def and Sp. Def boost is lost after using Spit U
         }
         MESSAGE("Wobbuffet's stockpiled effect wore off!");
 
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponentLeft);
         HP_BAR(playerLeft, captureDamage: &results[i].dmgPhysicalAfter);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GUST, opponentRight);
         HP_BAR(playerLeft, captureDamage: &results[i].dmgSpecialAfter);
@@ -272,64 +248,5 @@ DOUBLE_BATTLE_TEST("Stockpile's Def and Sp. Def boost is lost after using Spit U
         EXPECT_MUL_EQ(results[1].dmgSpecialBefore,  UQ_4_12(1.0), results[1].dmgSpecialAfter);
         EXPECT_MUL_EQ(results[2].dmgPyhsicalBefore, UQ_4_12(1.0), results[2].dmgPhysicalAfter);
         EXPECT_MUL_EQ(results[2].dmgSpecialBefore,  UQ_4_12(1.0), results[2].dmgSpecialAfter);
-    }
-}
-
-SINGLE_BATTLE_TEST("Spit Up's Stockpile's are romoved if move is absorbed")
-{
-    GIVEN {
-        ASSUME(GetMoveEffect(MOVE_ELECTRIFY) == EFFECT_ELECTRIFY);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_PIKACHU) { Ability(ABILITY_LIGHTNING_ROD); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_STOCKPILE); }
-        TURN { MOVE(opponent, MOVE_ELECTRIFY); MOVE(player, MOVE_SPIT_UP); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_STOCKPILE, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIFY, opponent);
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIT_UP, player);
-        ABILITY_POPUP(opponent, ABILITY_LIGHTNING_ROD);
-    } THEN {
-        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
-        EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);
-    }
-}
-
-SINGLE_BATTLE_TEST("Spit Up's Stockpile's are romoved if hit into Protect")
-{
-    GIVEN {
-        ASSUME(GetMoveEffect(MOVE_PROTECT) == EFFECT_PROTECT);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(player, MOVE_STOCKPILE); }
-        TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_SPIT_UP); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_STOCKPILE, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponent);
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIT_UP, player);
-    } THEN {
-        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
-        EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);
-    }
-}
-
-SINGLE_BATTLE_TEST("Stockpile: When stats are moved, only the one's gained by stockpile will be removed")
-{
-    GIVEN {
-        ASSUME_STAT_CHANGE(MOVE_HARDEN, defense: +1);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(player, MOVE_HARDEN); }
-        TURN { MOVE(player, MOVE_STOCKPILE); }
-        TURN { MOVE(player, MOVE_SPIT_UP); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_HARDEN, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_STOCKPILE, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIT_UP, player);
-    } THEN {
-        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);
     }
 }

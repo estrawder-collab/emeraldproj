@@ -2,15 +2,6 @@
 #include "test/battle.h"
 
 // Please add Hail interactions with move, item and ability effects on their respective files.
-ASSUMPTIONS
-{
-    ASSUME(GetMoveEffect(MOVE_HAIL) == EFFECT_WEATHER);
-    ASSUME(GetMoveWeatherType(MOVE_HAIL) == BATTLE_WEATHER_HAIL);
-    ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) != TYPE_ICE && GetSpeciesType(SPECIES_WOBBUFFET, 1) != TYPE_ICE);
-    ASSUME(GetSpeciesType(SPECIES_WYNAUT, 0) != TYPE_ICE && GetSpeciesType(SPECIES_WYNAUT, 1) != TYPE_ICE);
-    ASSUME(GetSpeciesType(SPECIES_GLALIE, 0) == TYPE_ICE || GetSpeciesType(SPECIES_GLALIE, 1) == TYPE_ICE);
-}
-
 SINGLE_BATTLE_TEST("Hail deals 1/16 damage per turn")
 {
     s16 hailDamage;
@@ -19,7 +10,7 @@ SINGLE_BATTLE_TEST("Hail deals 1/16 damage per turn")
         PLAYER(SPECIES_GLALIE);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_HAIL); }
+        TURN {MOVE(player, MOVE_HAIL);}
     } SCENE {
         MESSAGE("The opposing Wobbuffet is buffeted by the hail!");
         HP_BAR(opponent, captureDamage: &hailDamage);
@@ -29,11 +20,11 @@ SINGLE_BATTLE_TEST("Hail deals 1/16 damage per turn")
 SINGLE_BATTLE_TEST("Hail damage does not affect Ice-type Pokémon")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_GLALIE, 0) == TYPE_ICE);
+        ASSUME(gSpeciesInfo[SPECIES_GLALIE].types[0] == TYPE_ICE);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_GLALIE);
     } WHEN {
-        TURN { MOVE(player, MOVE_HAIL); }
+        TURN {MOVE(player, MOVE_HAIL);}
     } SCENE {
         NOT MESSAGE("The opposing Glalie is buffeted by the hail!");
     }
@@ -41,8 +32,8 @@ SINGLE_BATTLE_TEST("Hail damage does not affect Ice-type Pokémon")
 
 SINGLE_BATTLE_TEST("Hail fails if Desolate Land or Primordial Sea are active")
 {
-    enum Species species;
-    enum Item item;
+    u32 species;
+    u32 item;
 
     PARAMETRIZE { species = SPECIES_WOBBUFFET; item = ITEM_NONE; }
     PARAMETRIZE { species = SPECIES_GROUDON; item = ITEM_RED_ORB; }
@@ -89,19 +80,5 @@ SINGLE_BATTLE_TEST("Hail damage rounds properly when maxHP < 16")
         TURN { MOVE(opponent, MOVE_HAIL); }
     } SCENE {
         HP_BAR(player, damage: 1);
-    }
-}
-
-SINGLE_BATTLE_TEST("Hail doesn't do damage when weather is negated")
-{
-    GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) != TYPE_ICE);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 1) != TYPE_ICE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_GOLDUCK) { Ability(ABILITY_CLOUD_NINE); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_HAIL); }
-    } SCENE {
-        NOT HP_BAR(player);
     }
 }

@@ -14,18 +14,22 @@
 #include "sprite.h"
 #include "util.h"
 #include "constants/abilities.h"
+#include "constants/hold_effects.h"
 #include "constants/rgb.h"
 
 // Sets flags and variables upon a battler's Terastallization.
-void ActivateTera(enum BattlerId battler)
+void ActivateTera(u32 battler)
 {
+    u32 side = GetBattlerSide(battler);
+
     // Set appropriate flags.
     SetActiveGimmick(battler, GIMMICK_TERA);
     SetGimmickAsActivated(battler, GIMMICK_TERA);
 
     // Remove Tera Orb charge.
-    if (IsTeraOrbCharged()
-        && IsOnPlayerSide(battler)
+    if (B_FLAG_TERA_ORB_CHARGED != 0
+        && (B_FLAG_TERA_ORB_NO_COST == 0 || !FlagGet(B_FLAG_TERA_ORB_NO_COST))
+        && side == B_SIDE_PLAYER
         && !(IsDoubleBattle() && !IsPartnerMonFromSameTrainer(battler)))
     {
         FlagClear(B_FLAG_TERA_ORB_CHARGED);
@@ -33,17 +37,14 @@ void ActivateTera(enum BattlerId battler)
 
     // Execute battle script.
     PREPARE_TYPE_BUFFER(gBattleTextBuff1, GetBattlerTeraType(battler));
-    if (TryBattleFormChange(gBattlerAttacker, FORM_CHANGE_BATTLE_TERASTALLIZATION, GetBattlerAbility(gBattlerAttacker)))
-        BattleScriptPushCursorAndCallback(BattleScript_TeraFormChange);
-    else if (gBattleStruct->illusion[gBattlerAttacker].state == ILLUSION_ON
-          && DoesSpeciesHaveFormChangeMethod(GetIllusionMonSpecies(gBattlerAttacker), FORM_CHANGE_BATTLE_TERASTALLIZATION))
-        BattleScriptPushCursorAndCallback(BattleScript_IllusionOffAndTerastallization);
+    if (TryBattleFormChange(gBattlerAttacker, FORM_CHANGE_BATTLE_TERASTALLIZATION))
+        BattleScriptExecute(BattleScript_TeraFormChange);
     else
-        BattleScriptPushCursorAndCallback(BattleScript_Terastallization);
+        BattleScriptExecute(BattleScript_Terastallization);
 }
 
 // Applies palette blend and enables UI indicator after animation has played
-void ApplyBattlerVisualsForTeraAnim(enum BattlerId battler)
+void ApplyBattlerVisualsForTeraAnim(u32 battler)
 {
     struct Pokemon *party = GetBattlerParty(battler);
     u32 index = gBattlerPartyIndexes[battler];
@@ -57,26 +58,16 @@ void ApplyBattlerVisualsForTeraAnim(enum BattlerId battler)
     BlendPalette(OBJ_PLTT_ID(battler), 16, 16, RGB_WHITEALPHA);
 }
 
-// Returns whether the Tera Orb is charged.
-bool32 IsTeraOrbCharged(void)
-{
-    if (FlagGet(B_FLAG_TERA_ORB_NO_COST) || B_TERA_ORB_ALWAYS_CHARGED)
-        return TRUE;
-    return FlagGet(B_FLAG_TERA_ORB_CHARGED);
-}
-
 // Returns whether a battler can Terastallize.
-bool32 CanTerastallize(enum BattlerId battler)
+bool32 CanTerastallize(u32 battler)
 {
-    enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
+    u32 holdEffect = GetBattlerHoldEffect(battler, FALSE);
 
-    if (gBattleMons[battler].volatiles.transformed && GET_BASE_SPECIES_ID(gBattleMons[battler].species) == SPECIES_TERAPAGOS)
+    // Prevents Zigzagoon from terastalizing in vanilla.
+    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE && GetBattlerSide(battler) == B_SIDE_OPPONENT)
         return FALSE;
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !IsOnPlayerSide(battler))
-        return FALSE;
-
-    if (TESTING || !IsOnPlayerSide(battler))
+    if (TESTING || GetBattlerSide(battler) == B_SIDE_OPPONENT)
     {
         // Skip all other checks in this block, go to HasTrainerUsedGimmick
     }
@@ -84,7 +75,11 @@ bool32 CanTerastallize(enum BattlerId battler)
     {
         return FALSE;
     }
-    else if (!IsTeraOrbCharged())
+    else if (FlagGet(B_FLAG_TERA_ORB_NO_COST))
+    {
+        // Tera Orb is not depleted, go to HasTrainerUsedGimmick
+    }
+    else if (!FlagGet(B_FLAG_TERA_ORB_CHARGED))
     {
         return FALSE;
     }
@@ -110,42 +105,43 @@ bool32 CanTerastallize(enum BattlerId battler)
 }
 
 // Returns a battler's Tera type.
-enum Type GetBattlerTeraType(enum BattlerId battler)
+u32 GetBattlerTeraType(u32 battler)
 {
-    return GetMonData(GetBattlerMon(battler), MON_DATA_TERA_TYPE);
+    return GetMonData(&GetBattlerParty(battler)[gBattlerPartyIndexes[battler]], MON_DATA_TERA_TYPE);
 }
 
 // Uses up a type's Stellar boost.
-void ExpendTypeStellarBoost(enum BattlerId battler, enum Type type)
+void ExpendTypeStellarBoost(u32 battler, u32 type)
 {
     if (type < 32 && gBattleMons[battler].species != SPECIES_TERAPAGOS_STELLAR) // avoid OOB access
-        gBattleStruct->stellarBoostFlags[GetBattlerTrainer(battler)] |= 1u << type;
+        gBattleStruct->stellarBoostFlags[GetBattlerSide(battler)] |= 1u << type;
 }
 
 // Checks whether a type's Stellar boost has been expended.
-bool32 IsTypeStellarBoosted(enum BattlerId battler, enum Type type)
+bool32 IsTypeStellarBoosted(u32 battler, u32 type)
 {
     if (type < 32) // avoid OOB access
-        return !(gBattleStruct->stellarBoostFlags[GetBattlerTrainer(battler)] & (1u << type));
+        return !(gBattleStruct->stellarBoostFlags[GetBattlerSide(battler)] & (1u << type));
     else
         return FALSE;
 }
 
 // Returns the STAB power multiplier to use when Terastallized.
 // Power multipliers from Smogon Research thread.
-uq4_12_t GetTeraMultiplier(struct DamageContext *ctx)
+uq4_12_t GetTeraMultiplier(u32 battler, u32 type)
 {
-    enum Type teraType = GetBattlerTeraType(ctx->battlerAtk);
+    u32 teraType = GetBattlerTeraType(battler);
+    bool32 hasAdaptability = (GetBattlerAbility(battler) == ABILITY_ADAPTABILITY);
 
     // Safety check.
-    if (GetActiveGimmick(ctx->battlerAtk) != GIMMICK_TERA)
+    if (GetActiveGimmick(battler) != GIMMICK_TERA)
         return UQ_4_12(1.0);
 
     // Stellar-type checks.
     if (teraType == TYPE_STELLAR)
     {
-        bool32 shouldBoost = IsTypeStellarBoosted(ctx->battlerAtk, ctx->moveType);
-        if (IS_BATTLER_OF_BASE_TYPE(ctx->battlerAtk, ctx->moveType))
+        bool32 shouldBoost = IsTypeStellarBoosted(battler, type);
+        if (IS_BATTLER_OF_BASE_TYPE(battler, type))
         {
             if (shouldBoost)
                 return UQ_4_12(2.0);
@@ -158,25 +154,21 @@ uq4_12_t GetTeraMultiplier(struct DamageContext *ctx)
             return UQ_4_12(1.0);
     }
     // Base and Tera type.
-    if (ctx->moveType == teraType && IS_BATTLER_OF_BASE_TYPE(ctx->battlerAtk, ctx->moveType))
+    if (type == teraType && IS_BATTLER_OF_BASE_TYPE(battler, type))
     {
-        if (ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY)
+        if (hasAdaptability)
             return UQ_4_12(2.25);
         else
             return UQ_4_12(2.0);
     }
-    // Tera type only (Adaptability applies).
-    else if (ctx->moveType == teraType && !IS_BATTLER_OF_BASE_TYPE(ctx->battlerAtk, ctx->moveType))
+    // Base or Tera type only.
+    else if ((type == teraType && !IS_BATTLER_OF_BASE_TYPE(battler, type))
+             || (type != teraType && IS_BATTLER_OF_BASE_TYPE(battler, type)))
     {
-        if (ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY)
+        if (hasAdaptability)
             return UQ_4_12(2.0);
         else
             return UQ_4_12(1.5);
-    }
-    // Base type only (Adaptability does not apply while Terastallized).
-    else if (ctx->moveType != teraType && IS_BATTLER_OF_BASE_TYPE(ctx->battlerAtk, ctx->moveType))
-    {
-        return UQ_4_12(1.5);
     }
     // Neither base or Tera type.
     else
@@ -185,7 +177,7 @@ uq4_12_t GetTeraMultiplier(struct DamageContext *ctx)
     }
 }
 
-u16 GetTeraTypeRGB(enum Type type)
+u16 GetTeraTypeRGB(u32 type)
 {
     return gTypesInfo[type].teraTypeRGBValue;
 }

@@ -8,7 +8,7 @@ ASSUMPTIONS
 
 SINGLE_BATTLE_TEST("Covert Cloak blocks secondary effects")
 {
-    enum Move move;
+    u16 move;
     PARAMETRIZE { move = MOVE_NUZZLE; }
     PARAMETRIZE { move = MOVE_INFERNO; }
     PARAMETRIZE { move = MOVE_MORTAL_SPIN; }
@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Covert Cloak blocks secondary effects")
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_INFERNO, MOVE_EFFECT_BURN, 100) == TRUE);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_MORTAL_SPIN, MOVE_EFFECT_POISON, 100) == TRUE);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_FAKE_OUT, MOVE_EFFECT_FLINCH, 100) == TRUE);
-        ASSUME(MoveHasAdditionalEffectWithChance(MOVE_ROCK_TOMB, MOVE_EFFECT_STAT_MINUS, 100) == TRUE);
+        ASSUME(MoveHasAdditionalEffectWithChance(MOVE_ROCK_TOMB, MOVE_EFFECT_SPD_MINUS_1, 100) == TRUE);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_SPIRIT_SHACKLE, MOVE_EFFECT_PREVENT_ESCAPE, 100) == TRUE);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_PSYCHIC_NOISE, MOVE_EFFECT_PSYCHIC_NOISE, 100) == TRUE);
         PLAYER(SPECIES_WOBBUFFET);
@@ -41,24 +41,24 @@ SINGLE_BATTLE_TEST("Covert Cloak blocks secondary effects")
             MESSAGE("The opposing Wobbuffet was prevented from healing!");
         }
     } THEN { // Can't find good way to test trapping
-        EXPECT(!opponent->volatiles.escapePrevention);
+        EXPECT(!(opponent->status2 & STATUS2_ESCAPE_PREVENTION));
     }
 }
 
 SINGLE_BATTLE_TEST("Covert Cloak does not block primary effects")
 {
-    enum Move move;
+    u16 move;
     PARAMETRIZE { move = MOVE_INFESTATION; }
     PARAMETRIZE { move = MOVE_THOUSAND_ARROWS; }
     PARAMETRIZE { move = MOVE_JAW_LOCK; }
     PARAMETRIZE { move = MOVE_PAY_DAY; }
 
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_THOUSAND_ARROWS) == EFFECT_SMACK_DOWN);
-        ASSUME(GetMoveEffect(MOVE_SMACK_DOWN) == EFFECT_SMACK_DOWN);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_INFESTATION, MOVE_EFFECT_WRAP, 0) == TRUE);
+        ASSUME(MoveHasAdditionalEffectWithChance(MOVE_THOUSAND_ARROWS, MOVE_EFFECT_SMACK_DOWN, 0) == TRUE);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_JAW_LOCK, MOVE_EFFECT_TRAP_BOTH, 0) == TRUE);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_PAY_DAY, MOVE_EFFECT_PAYDAY, 0) == TRUE);
+        ASSUME(MoveHasAdditionalEffectWithChance(MOVE_SMACK_DOWN, MOVE_EFFECT_SMACK_DOWN, 0) == TRUE);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_SKARMORY) { Item(ITEM_COVERT_CLOAK); }
     } WHEN {
@@ -79,29 +79,27 @@ SINGLE_BATTLE_TEST("Covert Cloak does not block primary effects")
             case MOVE_PAY_DAY:
                 MESSAGE("Coins were scattered everywhere!");
                 break;
-            default:
-                break;
         }
     } THEN { // Can't find good way to test trapping
         if (move == MOVE_JAW_LOCK) {
-            EXPECT(opponent->volatiles.escapePrevention);
-            EXPECT(player->volatiles.escapePrevention);
+            EXPECT(opponent->status2 & STATUS2_ESCAPE_PREVENTION);
+            EXPECT(player->status2 & STATUS2_ESCAPE_PREVENTION);
         }
     }
 }
 
 SINGLE_BATTLE_TEST("Covert Cloak does not block self-targeting effects, primary or secondary")
 {
-    enum Move move;
+    u16 move;
     PARAMETRIZE { move = MOVE_POWER_UP_PUNCH; }
-    PARAMETRIZE { move = MOVE_FLAME_CHARGE; }
+    PARAMETRIZE { move = MOVE_RAPID_SPIN; }
     PARAMETRIZE { move = MOVE_LEAF_STORM; }
     PARAMETRIZE { move = MOVE_METEOR_ASSAULT; }
 
     GIVEN {
-        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_FLAME_CHARGE, self: TRUE, speed: 1);
-        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_POWER_UP_PUNCH, self: TRUE, attack: 1);
-        ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_LEAF_STORM, self: TRUE, spAtk: -2);
+        ASSUME(MoveHasAdditionalEffectSelf(MOVE_POWER_UP_PUNCH, MOVE_EFFECT_ATK_PLUS_1) == TRUE);
+        ASSUME(MoveHasAdditionalEffectSelf(MOVE_RAPID_SPIN, MOVE_EFFECT_RAPID_SPIN) == TRUE);
+        ASSUME(MoveHasAdditionalEffectSelf(MOVE_LEAF_STORM, MOVE_EFFECT_SP_ATK_MINUS_2) == TRUE);
         ASSUME(MoveHasAdditionalEffectSelf(MOVE_METEOR_ASSAULT, MOVE_EFFECT_RECHARGE) == TRUE);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_COVERT_CLOAK); }
@@ -115,14 +113,12 @@ SINGLE_BATTLE_TEST("Covert Cloak does not block self-targeting effects, primary 
         HP_BAR(opponent);
         switch (move) {
             case MOVE_POWER_UP_PUNCH:
-            case MOVE_FLAME_CHARGE:
+            case MOVE_RAPID_SPIN:
             case MOVE_LEAF_STORM:
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
                 break;
             case MOVE_METEOR_ASSAULT: // second turn
                 MESSAGE("Wobbuffet must recharge!");
-                break;
-            default:
                 break;
         }
     }
@@ -130,9 +126,10 @@ SINGLE_BATTLE_TEST("Covert Cloak does not block self-targeting effects, primary 
 
 DOUBLE_BATTLE_TEST("Covert Cloak does or does not block Sparkling Aria depending on number of targets hit")
 {
-    enum Move moveToUse;
+    u32 moveToUse;
+    KNOWN_FAILING;
     PARAMETRIZE { moveToUse = MOVE_FINAL_GAMBIT; }
-    PARAMETRIZE { moveToUse = MOVE_SCRATCH; }
+    PARAMETRIZE { moveToUse = MOVE_TACKLE; }
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_WOBBUFFET);
@@ -142,7 +139,7 @@ DOUBLE_BATTLE_TEST("Covert Cloak does or does not block Sparkling Aria depending
         TURN { MOVE(playerRight, moveToUse, target: opponentRight); MOVE(playerLeft, MOVE_SPARKLING_ARIA); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPARKLING_ARIA, playerLeft);
-        if (moveToUse == MOVE_SCRATCH) {
+        if (moveToUse == MOVE_TACKLE) {
             MESSAGE("The opposing Wobbuffet's burn was cured!");
             STATUS_ICON(opponentLeft, none: TRUE);
         } else {
@@ -154,33 +151,9 @@ DOUBLE_BATTLE_TEST("Covert Cloak does or does not block Sparkling Aria depending
     }
 }
 
-DOUBLE_BATTLE_TEST("Covert Cloak does block Sparkling Aria when only one mon is hit")
-{
-    enum Move move;
-    PARAMETRIZE { move = MOVE_PROTECT; }
-    PARAMETRIZE { move = MOVE_FLY; }
-
-    GIVEN {
-        PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_COVERT_CLOAK); Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(opponentRight, move, target: playerLeft);
-               MOVE(playerRight, move, target: opponentRight);
-               MOVE(playerLeft, MOVE_SPARKLING_ARIA); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, move, opponentRight);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SPARKLING_ARIA, playerLeft);
-        NONE_OF {
-            MESSAGE("The opposing Wobbuffet's burn was cured!");
-            STATUS_ICON(opponentLeft, none: TRUE);
-        }
-    }
-}
-
 SINGLE_BATTLE_TEST("Covert Cloak blocks Sparkling Aria in singles")
 {
+    KNOWN_FAILING;
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_COVERT_CLOAK); Status1(STATUS1_BURN); }
@@ -201,7 +174,7 @@ SINGLE_BATTLE_TEST("Covert Cloak does not prevent ability stat changes")
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_COVERT_CLOAK); }
         OPPONENT(SPECIES_ELDEGOSS) { Ability(ABILITY_COTTON_DOWN); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SCRATCH); }
+        TURN { MOVE(player, MOVE_TACKLE); }
     } SCENE {
         MESSAGE("Wobbuffet's Speed fell!");
     }

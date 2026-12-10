@@ -5,11 +5,8 @@
 #include "battle_message.h"
 #include "battle_setup.h"
 #include "item.h"
-#include "main_menu.h"
 #include "malloc.h"
-#include "map_name_popup.h"
-#include "overworld.h"
-#include "party_menu.h"
+#include "main_menu.h"
 #include "string_util.h"
 #include "text.h"
 #include "constants/abilities.h"
@@ -17,112 +14,99 @@
 #include "constants/battle_string_ids.h"
 #include "constants/items.h"
 #include "constants/moves.h"
-#include "../src/data/map_group_count.h"
 #include "test/overworld_script.h"
 
 TEST("Move names fit on Pokemon Summary Screen")
 {
     u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 72;
-    enum Move move = MOVE_NONE;
+    u32 move = MOVE_NONE;
     for (i = 1; i < MOVES_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", GetMoveName(i)) { move = i; }
+        PARAMETRIZE_LABEL("%S", gMovesInfo[i].name) { move = i; }
     }
-    //DebugPrintf("Move %d: %S", GetStringWidth(fontId, GetMoveName(move), 0), GetMoveName(move));
-    EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+    //DebugPrintf("Move %d: %S", GetStringWidth(fontId, gMovesInfo[move].name, 0), gMovesInfo[move].name);
+    EXPECT_LE(GetStringWidth(fontId, gMovesInfo[move].name, 0), widthPx);
 }
 
 TEST("Move names fit on Battle Screen")
 {
     u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 64;
-    enum Move move = MOVE_NONE;
+    u32 move = MOVE_NONE;
     for (i = 1; i < MOVES_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", GetMoveName(i)) { move = i; }
+        PARAMETRIZE_LABEL("%S", gMovesInfo[i].name) { move = i; }
     }
-    EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+    EXPECT_LE(GetStringWidth(fontId, gMovesInfo[move].name, 0), widthPx);
 }
 
 TEST("Move names fit on Contest Screen")
 {
     u32 i;
-    const u32 fontId = FONT_NARROWER, widthPx = 59;
-    enum Move move = MOVE_NONE;
+    const u32 fontId = FONT_NARROWER, widthPx = 61;
+    u32 move = MOVE_NONE;
     for (i = 1; i < MOVES_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", GetMoveName(i)) { move = i; }
+        PARAMETRIZE_LABEL("%S", gMovesInfo[i].name) { move = i; }
     }
     // All moves explicitly listed here are too big to fit.
     switch (move)
     {
-    case MOVE_STOMPING_TANTRUM:
     case MOVE_NATURES_MADNESS:
-    case MOVE_DOUBLE_IRON_BASH:
-        EXPECT_GT(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        EXPECT_GT(GetStringWidth(fontId, gMovesInfo[move].name, 0), widthPx);
         break;
     default:
-        EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        EXPECT_LE(GetStringWidth(fontId, gMovesInfo[move].name, 0), widthPx);
         break;
     }
 }
 
 TEST("Move names fit on TMs & HMs Bag Screen")
 {
-    const u32 fontId = FONT_NARROWER, widthPx = 61;
-    enum Move move = MOVE_NONE;
-
-    for (enum TMHMIndex tm = 1; tm <= NUM_ALL_MACHINES; tm++)
+    u32 i;
+    const u32 fontId = FONT_NARROWER, widthPx = 63;
+    u32 move = MOVE_NONE;
+    for (i = 1; i < ITEMS_COUNT; i++)
     {
-        u32 tmMove = GetTMHMMoveId(tm);
-        PARAMETRIZE_LABEL("%S", GetMoveName(tmMove)) { move = tmMove; }
+        if (gItemsInfo[i].pocket == POCKET_TM_HM)
+        {
+            PARAMETRIZE_LABEL("%S", gMovesInfo[gItemsInfo[i].secondaryId].name) { move = gItemsInfo[i].secondaryId; }
+        }
     }
-    EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+    EXPECT_LE(GetStringWidth(fontId, gMovesInfo[move].name, 0), widthPx);
 }
 
 TEST("Move names fit on Move Relearner Screen")
 {
     u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 72;
-    enum Move move = MOVE_NONE;
+    u32 move = MOVE_NONE;
     for (i = 1; i < MOVES_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", GetMoveName(i)) { move = i; }
+        PARAMETRIZE_LABEL("%S", gMovesInfo[i].name) { move = i; }
     }
-    EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+    EXPECT_LE(GetStringWidth(fontId, gMovesInfo[move].name, 0), widthPx);
 }
 
 TEST("Move descriptions fit on Pokemon Summary Screen")
 {
     u32 i;
-    const u32 fontId = FONT_NARROWER, widthPx = 152;
-    enum Move move = MOVE_NONE;
-    for (i = 1; i < MOVES_COUNT_ALL; i++)
+    const u32 fontId = FONT_NORMAL, widthPx = 152;
+    u32 move = MOVE_NONE;
+    for (i = 1; i < MOVES_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", GetMoveDescription(i)) { move = i; }
+        PARAMETRIZE_LABEL("%S", gMovesInfo[i].description) { move = i; }
     }
-    EXPECT_LE(GetStringWidth(fontId, GetMoveDescription(move), 0), widthPx);
-}
-
-TEST("Move descriptions fit on battle move info window")
-{
-    u32 i;
-    const u32 fontId = FONT_NARROWER, widthPx = 144;
-    enum Move move = MOVE_NONE;
-    for (i = 1; i < MOVES_COUNT_ALL; i++)
-    {
-        PARAMETRIZE_LABEL("%S", GetMoveDescription(i)) { move = i; }
-    }
-    EXPECT_LE(GetStringWidth(fontId, GetMoveDescription(move), 0), widthPx);
+    EXPECT_LE(GetStringWidth(fontId, gMovesInfo[move].description, 0), widthPx);
 }
 
 TEST("Item names fit on Bag Screen (list)")
 {
     u32 i;
     const u32 fontId = FONT_NARROWER;
-    const u32 tmHmBerryWidthPx = 61, restWidthPx = 88;
-    enum Item item = ITEM_NONE;
+    const u32 tmHmBerryWidthPx = 71, restWidthPx = 88;
+    u32 item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
@@ -138,8 +122,8 @@ TEST("Item plural names fit on Bag Screen (left box)")
 {
     u32 i;
     // -6 for the question mark in FONT_NORMAL.
-    const u32 fontId = FONT_NARROWER, widthPx = 101 - 6;
-    enum Item item = ITEM_NONE;
+    const u32 fontId = FONT_NARROWER, widthPx = 102 - 6;
+    u32 item = ITEM_NONE;
     u8 pluralName[ITEM_NAME_PLURAL_LENGTH + 1];
     for (i = 1; i < ITEMS_COUNT; i++)
     {
@@ -149,24 +133,12 @@ TEST("Item plural names fit on Bag Screen (left box)")
     EXPECT_LE(GetStringWidth(fontId, pluralName, 0), widthPx);
 }
 
-TEST("Item names fit on PC Storage (list)")
-{
-    u32 i;
-    const u32 fontId = FONT_NARROWER, widthPx = 73;
-    enum Item item = ITEM_NONE;
-    for (i = 1; i < ITEMS_COUNT; i++)
-    {
-        PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
-    }
-    EXPECT_LE(GetStringWidth(fontId, gItemsInfo[item].name, 0), widthPx);
-}
-
 TEST("Item plural names fit on PC storage (left box)")
 {
     u32 i;
     // -6 for the question mark in FONT_NORMAL.
     const u32 fontId = FONT_NARROWER, widthPx = 104 - 6;
-    enum Item item = ITEM_NONE;
+    u32 item = ITEM_NONE;
     u8 pluralName[ITEM_NAME_PLURAL_LENGTH + 1];
     for (i = 1; i < ITEMS_COUNT; i++)
     {
@@ -179,22 +151,108 @@ TEST("Item plural names fit on PC storage (left box)")
 TEST("Item names fit on Pokemon Storage System")
 {
     u32 i;
-    const u32 fontId = FONT_SMALL_NARROWER, widthPx = 66;
-    enum Item item = ITEM_NONE;
+    const u32 fontId = FONT_SMALL_NARROWER, widthPx = 50;
+    u32 item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
         if (gItemsInfo[i].importance) continue;
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
-    // All items explicitly listed here are too big to fit.
+    // All items explicitly listed here are too big to fit. The ones
+    // with a hold effect are listed at the bottom in case you want to
+    // focus on making them fit (they are the most likely to appear on
+    // the storage system UI, along with anything that could be held
+    // in the wild).
     switch (item)
     {
+    case ITEM_ENERGY_POWDER:
+    case ITEM_PEWTER_CRUNCHIES:
+    case ITEM_RAGE_CANDY_BAR:
+    case ITEM_LUMIOSE_GALETTE:
+    case ITEM_HEALTH_FEATHER:
+    case ITEM_MUSCLE_FEATHER:
+    case ITEM_RESIST_FEATHER:
+    case ITEM_GENIUS_FEATHER:
+    case ITEM_CLEVER_FEATHER:
+    case ITEM_ABILITY_CAPSULE:
+    case ITEM_DYNAMAX_CANDY:
+    case ITEM_MAX_MUSHROOMS:
+    case ITEM_GOLD_BOTTLE_CAP:
+    case ITEM_PRETTY_FEATHER:
+    case ITEM_STRANGE_SOUVENIR:
+    case ITEM_FOSSILIZED_BIRD:
+    case ITEM_FOSSILIZED_FISH:
+    case ITEM_FOSSILIZED_DRAKE:
+    case ITEM_FOSSILIZED_DINO:
+    case ITEM_SURPRISE_MULCH:
+    case ITEM_YELLOW_APRICORN:
+    case ITEM_GREEN_APRICORN:
+    case ITEM_WHITE_APRICORN:
+    case ITEM_BLACK_APRICORN:
+    case ITEM_THUNDER_STONE:
+    case ITEM_GALARICA_WREATH:
+    case ITEM_STRAWBERRY_SWEET:
+    case ITEM_AUSPICIOUS_ARMOR:
+    case ITEM_BIG_BAMBOO_SHOOT:
+    case ITEM_GIMMIGHOUL_COIN:
+    case ITEM_LEADERS_CREST:
+    case ITEM_MALICIOUS_ARMOR:
+    case ITEM_TINY_BAMBOO_SHOOT:
+    case ITEM_BUG_TERA_SHARD:
+    case ITEM_DARK_TERA_SHARD:
+    case ITEM_DRAGON_TERA_SHARD:
     case ITEM_ELECTRIC_TERA_SHARD:
+    case ITEM_FAIRY_TERA_SHARD:
     case ITEM_FIGHTING_TERA_SHARD:
+    case ITEM_FIRE_TERA_SHARD:
+    case ITEM_FLYING_TERA_SHARD:
+    case ITEM_GHOST_TERA_SHARD:
+    case ITEM_GRASS_TERA_SHARD:
+    case ITEM_GROUND_TERA_SHARD:
+    case ITEM_ICE_TERA_SHARD:
+    case ITEM_NORMAL_TERA_SHARD:
+    case ITEM_POISON_TERA_SHARD:
     case ITEM_PSYCHIC_TERA_SHARD:
+    case ITEM_ROCK_TERA_SHARD:
+    case ITEM_STEEL_TERA_SHARD:
+    case ITEM_WATER_TERA_SHARD:
+    case ITEM_BLACK_AUGURITE:
     case ITEM_UNREMARKABLE_TEACUP:
     case ITEM_MASTERPIECE_TEACUP:
+    case ITEM_FRESH_START_MOCHI:
+    case ITEM_STELLAR_TERA_SHARD:
+    case ITEM_JUBILIFE_MUFFIN:
+    case ITEM_SUPERB_REMEDY:
+    case ITEM_AUX_POWERGUARD:
+    case ITEM_CHOICE_DUMPLING:
     case ITEM_TWICE_SPICED_RADISH:
+    // Items with hold effects:
+    case ITEM_ELECTRIC_MEMORY:
+    case ITEM_FIGHTING_MEMORY:
+    case ITEM_GROUND_MEMORY:
+    case ITEM_PSYCHIC_MEMORY:
+    case ITEM_DRAGON_MEMORY:
+    case ITEM_CHARIZARDITE_X:
+    case ITEM_CHARIZARDITE_Y:
+    case ITEM_ULTRANECROZIUM_Z:
+    case ITEM_DEEP_SEA_SCALE:
+    case ITEM_DEEP_SEA_TOOTH:
+    case ITEM_NEVER_MELT_ICE:
+    case ITEM_WEAKNESS_POLICY:
+    case ITEM_SAFETY_GOGGLES:
+    case ITEM_ADRENALINE_ORB:
+    case ITEM_TERRAIN_EXTENDER:
+    case ITEM_PROTECTIVE_PADS:
+    case ITEM_HEAVY_DUTY_BOOTS:
+    case ITEM_UTILITY_UMBRELLA:
+    case ITEM_MARANGA_BERRY:
+    case ITEM_PUNCHING_GLOVE:
+    case ITEM_BOOSTER_ENERGY:
+    case ITEM_ADAMANT_CRYSTAL:
+    case ITEM_LUSTROUS_GLOBE:
+    case ITEM_CORNERSTONE_MASK:
+    case ITEM_WELLSPRING_MASK:
+    case ITEM_HEARTHFLAME_MASK:
         EXPECT_GT(GetStringWidth(fontId, gItemsInfo[item].name, 0), widthPx);
         break;
     default:
@@ -207,7 +265,7 @@ TEST("Item names fit on Pokemon Summary Screen")
 {
     u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 72;
-    enum Item item = ITEM_NONE;
+    u32 item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
         if (gItemsInfo[i].importance) continue;
@@ -229,7 +287,7 @@ TEST("Item names fit on Shop Screen")
 {
     u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 84;
-    enum Item item = ITEM_NONE;
+    u32 item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
@@ -241,7 +299,7 @@ TEST("Item descriptions fit on Bag and Shop Screen")
 {
     u32 i;
     const u32 fontId = FONT_NORMAL, widthPx = 102;
-    enum Item item = ITEM_NONE;
+    u32 item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
         PARAMETRIZE_LABEL("%S", gItemsInfo[i].description) { item = i; }
@@ -251,12 +309,11 @@ TEST("Item descriptions fit on Bag and Shop Screen")
 
 TEST("Species names fit on Battle Screen HP box")
 {
-    enum Species i;
-    u32 genderWidthPx;
+    u32 i, genderWidthPx;
     const u32 fontId = FONT_SMALL_NARROWER, widthPx = 55;
-    enum Species species = SPECIES_NONE;
+    u32 species = SPECIES_NONE;
     genderWidthPx = GetStringWidth(fontId, COMPOUND_STRING("♂"), 0);
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -271,10 +328,10 @@ TEST("Species names fit on Battle Screen HP box")
 
 TEST("Species names fit on Party Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_SMALL_NARROWER, widthPx = 50;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -286,10 +343,10 @@ TEST("Species names fit on Party Screen")
 
 TEST("Species names fit on Pokemon Summary Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 63;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -301,10 +358,10 @@ TEST("Species names fit on Pokemon Summary Screen")
 
 TEST("Species names fit on Pokedex Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 50;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -316,10 +373,10 @@ TEST("Species names fit on Pokedex Screen")
 
 TEST("Species names fit on Pokedex Screen - Cries")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 60;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -331,9 +388,9 @@ TEST("Species names fit on Pokedex Screen - Cries")
 
 TEST("Species names fit on Pokemon Storage System")
 {
-    enum Species i;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 i;
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -341,15 +398,15 @@ TEST("Species names fit on Pokemon Storage System")
         }
     }
     EXPECT_LE(GetStringWidth(FONT_NARROWER, gSpeciesInfo[species].speciesName, 0), 66);
-    EXPECT_LE(GetStringWidth(FONT_SHORT_NARROWER, gSpeciesInfo[species].speciesName, 0), 60);
+    EXPECT_LE(GetStringWidth(FONT_SHORT_NARROW, gSpeciesInfo[species].speciesName, 0), 60);
 }
 
 TEST("Species names fit on Contest Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 50;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -361,10 +418,10 @@ TEST("Species names fit on Contest Screen")
 
 TEST("Species names fit on Contest Screen - Rankings")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 49;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -376,10 +433,10 @@ TEST("Species names fit on Contest Screen - Rankings")
 
 TEST("Species names fit on Battle Dome Screen")
 {
-    enum Species i;
-    const u32 fontId = FONT_SHORT_NARROWER, widthPx = 60;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 i;
+    const u32 fontId = FONT_SHORT_NARROW, widthPx = 60;
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -391,10 +448,10 @@ TEST("Species names fit on Battle Dome Screen")
 
 TEST("Species names fit on Hall of Fame")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 66;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -406,10 +463,10 @@ TEST("Species names fit on Hall of Fame")
 
 TEST("Species names fit on Naming Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 64;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -421,10 +478,10 @@ TEST("Species names fit on Naming Screen")
 
 TEST("Species names fit on PokeNav Condition Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 57;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -436,10 +493,10 @@ TEST("Species names fit on PokeNav Condition Screen")
 
 TEST("Species names fit on PokeNav Condition Search Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 60;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -451,10 +508,10 @@ TEST("Species names fit on PokeNav Condition Search Screen")
 
 TEST("Species names fit on PokeNav Ribbon Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 60;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -466,10 +523,10 @@ TEST("Species names fit on PokeNav Ribbon Screen")
 
 TEST("Species names fit on PokeNav Ribbon List Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 60;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -481,12 +538,11 @@ TEST("Species names fit on PokeNav Ribbon List Screen")
 
 TEST("Species names fit on Battle Screen HP box for vanilla mons with the default font")
 {
-    enum Species i;
-    u32 genderWidthPx;
+    u32 i, genderWidthPx;
     const u32 fontId = FONT_SMALL, widthPx = 55;
-    enum Species species = SPECIES_NONE;
+    u32 species = SPECIES_NONE;
     genderWidthPx = GetStringWidth(fontId, COMPOUND_STRING("♂"), 0);
-    for (i = SPECIES_NONE + 1; i < SPECIES_TURTWIG; i++)
+    for (i = 1; i < SPECIES_TURTWIG; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -501,10 +557,10 @@ TEST("Species names fit on Battle Screen HP box for vanilla mons with the defaul
 
 TEST("Species dex entries fit on Pokedex Screen")
 {
-    enum Species i;
+    u32 i;
     const u32 fontId = FONT_NORMAL, widthPx = 224;
-    enum Species species = SPECIES_NONE;
-    for (i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
+    u32 species = SPECIES_NONE;
+    for (i = 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
         {
@@ -518,7 +574,7 @@ TEST("Ability names fit on Pokemon Summary Screen")
 {
     u32 i;
     const u32 fontId = FONT_NORMAL, widthPx = 144;
-    enum Ability ability = ABILITY_NONE;
+    u32 ability = ABILITY_NONE;
     for (i = 1; i < ABILITIES_COUNT; i++)
     {
         PARAMETRIZE_LABEL("%S", gAbilitiesInfo[i].name) { ability = i; }
@@ -530,7 +586,7 @@ TEST("Ability names fit on Ability Pop-Up")
 {
     u32 i;
     const u32 fontId = FONT_SMALL_NARROWER, widthPx = 76;
-    enum Ability ability = ABILITY_NONE;
+    u32 ability = ABILITY_NONE;
     for (i = 1; i < ABILITIES_COUNT; i++)
     {
         PARAMETRIZE_LABEL("%S", gAbilitiesInfo[i].name) { ability = i; }
@@ -541,8 +597,8 @@ TEST("Ability names fit on Ability Pop-Up")
 TEST("Ability descriptions fit on Pokemon Summary Screen")
 {
     u32 i;
-    const u32 fontId = FONT_NARROWER, widthPx = 146;
-    enum Ability ability = ABILITY_NONE;
+    const u32 fontId = FONT_NORMAL, widthPx = 146;
+    u32 ability = ABILITY_NONE;
     for (i = 1; i < ABILITIES_COUNT; i++)
     {
         PARAMETRIZE_LABEL("%S", gAbilitiesInfo[i].description) { ability = i; }
@@ -554,7 +610,7 @@ TEST("Type names fit on Battle Screen")
 {
     u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 39;
-    enum Type type = TYPE_NORMAL;
+    u32 type = TYPE_NORMAL;
     for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
     {
         PARAMETRIZE_LABEL("%S", gTypesInfo[i].name) { type = i; }
@@ -566,33 +622,12 @@ TEST("Type names fit on Pokedex Search Screen")
 {
     u32 i;
     const u32 fontId = FONT_NARROWER, widthPx = 38;
-    enum Type type = TYPE_NORMAL;
+    u32 type = TYPE_NORMAL;
     for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
     {
         PARAMETRIZE_LABEL("%S", gTypesInfo[i].name) { type = i; }
     }
     EXPECT_LE(GetStringWidth(fontId, gTypesInfo[type].name, 0), widthPx);
-}
-
-
-TEST("Map names fit in popup")
-{
-    ASSUME(OW_POPUP_GENERATION == GEN_3);
-    const u32 fontId = FONT_NARROWER;
-    u32 widthPx = 80;
-    s8 mapGroup = 0;
-    s8 mapNum = 0;
-    u8 mapName[MAP_POPUP_STRING_BUFFER_LENGTH - MAP_POPUP_PREFIX_BUFFER_LENGTH];
-    for (u32 i = 0; MAP_GROUP_COUNT[i] != 0; i++)
-    {
-        for (u32 j = 0; j < MAP_GROUP_COUNT[i]; j++)
-        {
-            const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(i, j);
-            if (mapHeader->showMapName)
-                PARAMETRIZE_LABEL("%S", GetPopUpMapName(mapName, mapHeader)) { mapGroup = i; mapNum = j;}
-        }
-    }
-    EXPECT_LE(GetStringWidth(fontId, GetPopUpMapName(mapName, Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)), 0), widthPx);
 }
 
 extern u16 sBattlerAbilities[MAX_BATTLERS_COUNT];
@@ -601,20 +636,20 @@ extern u16 sBattlerAbilities[MAX_BATTLERS_COUNT];
 TEST("Battle strings fit on the battle message window")
 {
     u32 i, j, strWidth;
-    u32 start = STRINGID_TABLE_START + 1;
-    u32 end = STRINGID_COUNT - 1;
+    u32 start = BATTLESTRINGS_TABLE_START;
+    u32 end = BATTLESTRINGS_COUNT - 1;
     const u32 fontId = FONT_NORMAL;
-    enum StringID battleStringId = 0;
+    u32 battleStringId = 0;
     u8 *battleString = Alloc(BATTLE_STRING_BUFFER_SIZE);
 
     s32 sixDigitNines = 999999;                                 // 36 pixels.
     u8 nickname[POKEMON_NAME_LENGTH + 1] = _("MMMMMMMMMMMM");   // 72 pixels.
-    enum Move longMoveID = MOVE_NATURES_MADNESS;                // 89 pixels.
-    enum Ability longAbilityID = ABILITY_SUPERSWEET_SYRUP;      // 91 pixels.
-    enum Stat longStatName = STAT_EVASION;                      // 40 pixels.
-    enum Type longTypeName = TYPE_ELECTRIC;                     // 43 pixels.
-    enum Species longSpeciesName = SPECIES_SANDY_SHOCKS;        // 47 pixels.
-    enum Item longItemName = ITEM_UNREMARKABLE_TEACUP;          // 73 pixels.
+    u32 longMoveID = MOVE_NATURES_MADNESS;                      // 89 pixels.
+    u32 longAbilityID = ABILITY_SUPERSWEET_SYRUP;               // 91 pixels.
+    u32 longStatName = STAT_EVASION;                            // 40 pixels.
+    u32 longTypeName = TYPE_ELECTRIC;                           // 43 pixels.
+    u32 longSpeciesName = SPECIES_SANDY_SHOCKS;                 // 47 pixels.
+    u32 longItemName = ITEM_UNREMARKABLE_TEACUP;                // 73 pixels.
     u8 boxName[9] = _("MMMMMMMM");                              // 54 pixels.
 
     // Set longest default player name, JOHNNY
@@ -624,12 +659,12 @@ TEST("Battle strings fit on the battle message window")
         givemon SPECIES_WOBBUFFET, 100;
         createmon 1, 0, SPECIES_WOBBUFFET, 100;
     );
-    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_NICKNAME, nickname);
-    SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_NICKNAME, nickname);
+    SetMonData(&gPlayerParty[0], MON_DATA_NICKNAME, nickname);
+    SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, nickname);
 
     for (i = start; i <= end; i++)
     {
-        PARAMETRIZE_LABEL("%S", gBattleStringsTable[i]) { battleStringId = i; }
+        PARAMETRIZE_LABEL("%S", gBattleStringsTable[i - BATTLESTRINGS_TABLE_START]) { battleStringId = i - BATTLESTRINGS_TABLE_START; }
     }
 
     // Clear buffers
@@ -652,11 +687,11 @@ TEST("Battle strings fit on the battle message window")
         sBattlerAbilities[j] = longAbilityID;
 
     // Set Trainers
-    TRAINER_BATTLE_PARAM.opponentA = 1;
-    TRAINER_BATTLE_PARAM.opponentB = 1;
+    gTrainerBattleOpponent_A = 1;
+    gTrainerBattleOpponent_B = 1;
 
     // Set battler to 1, so "The opposing " is prefixed when refering to battlers.
-    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    gBattleTypeFlags |= BATTLE_TYPE_TRAINER;
     gBattlerAttacker = gBattlerTarget = gBattleScripting.battler = gEffectBattler = 1;
 
     // Set moves
@@ -671,7 +706,7 @@ TEST("Battle strings fit on the battle message window")
     // In cases where a buffer is used with multiple contexts, the widest string is used.
     // Eg. STRINGID_CANACTFASTERTHANKSTO is used for both with abilities and items,
     // so ability is chosen because it's longer.
-    switch (battleStringId)
+    switch (battleStringId + BATTLESTRINGS_TABLE_START)
     {
     // Testing Trainer messages is out of the current scope for this test.
     case STRINGID_TRAINER1LOSETEXT:
@@ -703,6 +738,8 @@ TEST("Battle strings fit on the battle message window")
         break;
     // Buffer Move name to B_BUFF1
     case STRINGID_PKMNLEARNEDMOVE2:
+    case STRINGID_TEAMSTOPPEDWORKING: // Unused
+    case STRINGID_FOESTOPPEDWORKING: // Unused
     case STRINGID_PKMNHURTBY:
     case STRINGID_PKMNFREEDFROM:
     case STRINGID_PKMNMOVEWASDISABLED:
@@ -713,16 +750,16 @@ TEST("Battle strings fit on the battle message window")
     case STRINGID_PKMNSXWOREOFF:
     case STRINGID_BUFFERENDS:
     case STRINGID_FOREWARNACTIVATES:
-    case STRINGID_CURSEDBODYDISABLED:
+    case STRINGID_CUSEDBODYDISABLED:
     case STRINGID_CURRENTMOVECANTSELECT:
     case STRINGID_TARGETISHURTBYSALTCURE:
         PREPARE_MOVE_BUFFER(gBattleTextBuff1, longMoveID);
         break;
     // Buffer "999999" to B_BUFF1
     case STRINGID_PLAYERGOTMONEY:
-    case STRINGID_PLAYERWHITEOUT2_TRAINER:
+    case STRINGID_PLAYERWHITEOUT2:
     case STRINGID_PLAYERPICKEDUPMONEY:
-    case STRINGID_PLAYERWHITEOUT2_WILD:
+    case STRINGID_PLAYERPAIDPRIZEMONEY:
         PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 6, sixDigitNines);
         break;
     // Buffer "99" to B_BUFF1
@@ -747,10 +784,15 @@ TEST("Battle strings fit on the battle message window")
     // Buffer Stat name to B_BUFF1
     case STRINGID_STATSWONTINCREASE:
     case STRINGID_STATSWONTDECREASE:
+    case STRINGID_PKMNSXPREVENTSYLOSS:
     case STRINGID_TARGETABILITYSTATRAISE:
+    case STRINGID_TARGETSSTATWASMAXEDOUT:
     case STRINGID_ATTACKERABILITYSTATRAISE:
+    case STRINGID_LASTABILITYRAISEDSTAT:
     case STRINGID_TARGETABILITYSTATLOWER:
     case STRINGID_SCRIPTINGABILITYSTATRAISE:
+    case STRINGID_BATTLERABILITYRAISEDSTAT:
+    case STRINGID_ABILITYRAISEDSTATDRASTICALLY:
     case STRINGID_STATWASHEIGHTENED:
         StringCopy(gBattleTextBuff1, gStatNamesTable[longStatName]);
         break;
@@ -792,6 +834,7 @@ TEST("Battle strings fit on the battle message window")
     case STRINGID_PKMNCURIOUSABOUTX:
     case STRINGID_PKMNENTHRALLEDBYX:
     case STRINGID_PKMNIGNOREDX:
+    case STRINGID_PREVENTEDFROMWORKING:
     case STRINGID_PKMNOBTAINEDX:
     case STRINGID_ABOUTTOUSEPOLTERGEIST:
         PREPARE_ITEM_BUFFER(gBattleTextBuff1, longItemName);
@@ -811,20 +854,23 @@ TEST("Battle strings fit on the battle message window")
         PREPARE_ABILITY_BUFFER(gBattleTextBuff2, longAbilityID);
         break;
     // Buffer Stat name to B_BUFF1, "drastically rose" to B_BUFF2
-    case STRINGID_STATROSE:
+    case STRINGID_ATTACKERSSTATROSE:
+    case STRINGID_DEFENDERSSTATROSE:
     case STRINGID_USINGITEMSTATOFPKMNROSE:
         StringCopy(gBattleTextBuff1, gStatNamesTable[longStatName]);
-        StringCopy(gBattleTextBuff2, gText_drastically);
+        StringCopy(gBattleTextBuff2, sText_drastically);
         StringAppend(gBattleTextBuff2, gText_StatRose);
         break;
     // Buffer Stat name to B_BUFF1, "severely fell" to B_BUFF2
-    case STRINGID_STATFELL:
+    case STRINGID_ATTACKERSSTATFELL:
+    case STRINGID_DEFENDERSSTATFELL:
         StringCopy(gBattleTextBuff1, gStatNamesTable[longStatName]);
-        StringCopy(gBattleTextBuff2, gText_severely);
-        StringAppend(gBattleTextBuff2, gText_StatFell);
+        StringCopy(gBattleTextBuff2, sText_severely);
+        StringAppend(gBattleTextBuff2, sText_StatFell);
         break;
     // Buffer Status name to B_BUFF2
     case STRINGID_PKMNSITEMCUREDPROBLEM:
+    case STRINGID_PKMNSXCUREDYPROBLEM:
     case STRINGID_PKMNSXCUREDITSYPROBLEM:
         StringCopy(gBattleTextBuff1, gText_Confusion);
         break;
@@ -840,9 +886,8 @@ TEST("Battle strings fit on the battle message window")
     default:
         break;
     }
-    EXPECT(gBattleStringsTable[battleStringId] != NULL);
     BattleStringExpandPlaceholders(gBattleStringsTable[battleStringId], battleString, BATTLE_STRING_BUFFER_SIZE);
-    DebugPrintf("Battle String ID %d: %S", battleStringId, battleString);
+    DebugPrintf("Battle String ID %d: %S", battleStringId + BATTLESTRINGS_TABLE_START, battleString);
     for (j = 1;; j++)
     {
         strWidth = GetStringLineWidth(fontId, battleString, 0, j, BATTLE_STRING_BUFFER_SIZE);

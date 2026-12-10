@@ -15,9 +15,7 @@
 #include "trainer_hill.h"
 #include "tv.h"
 #include "constants/rgb.h"
-#include "constants/layouts.h"
 #include "constants/metatile_behaviors.h"
-#include "constants/metatile_behaviors_frlg.h"
 #include "wild_encounter.h"
 
 struct ConnectionFlags
@@ -32,100 +30,35 @@ EWRAM_DATA u16 ALIGNED(4) sBackupMapData[MAX_MAP_DATA_SIZE] = {0};
 EWRAM_DATA struct MapHeader gMapHeader = {0};
 EWRAM_DATA struct Camera gCamera = {0};
 EWRAM_DATA static struct ConnectionFlags sMapConnectionFlags = {0};
+EWRAM_DATA static u32 UNUSED sFiller = 0; // without this, the next file won't align properly
 
 COMMON_DATA struct BackupMapLayout gBackupMapLayout = {0};
 
 static const struct ConnectionFlags sDummyConnectionFlags = {0};
 
-static void InitMapLayoutData(const struct MapHeader *mapHeader);
+static void InitMapLayoutData(struct MapHeader *mapHeader);
 static void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height);
 static void FillSouthConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
 static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset);
-static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader);
+static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader);
 static void LoadSavedMapView(void);
 static bool8 SkipCopyingMetatileFromSavedMap(u16 *mapBlock, u16 mapWidth, u8 yMode);
-static const struct MapConnection *GetIncomingConnection(enum Connection direction, s32 x, s32 y);
-static bool8 IsPosInIncomingConnectingMap(enum Connection direction, s32 x, s32 y, const struct MapConnection *connection);
-static bool8 IsCoordInIncomingConnectingMap(s32 coord, s32 srcMax, s32 destMax, s32 offset);
+static const struct MapConnection *GetIncomingConnection(u8 direction, int x, int y);
+static bool8 IsPosInIncomingConnectingMap(u8 direction, int x, int y, const struct MapConnection *connection);
+static bool8 IsCoordInIncomingConnectingMap(int coord, int srcMax, int destMax, int offset);
 
 static inline u16 GetBorderBlockAt(int x, int y)
 {
-    const struct MapLayout *mapLayout = gMapHeader.mapLayout;
-
-    if (mapLayout->isFrlg)
-    {
-        s32 xprime;
-        s32 yprime;
-
-        xprime = x - MAP_OFFSET;
-        xprime += 8 * mapLayout->borderWidth;
-        xprime %= mapLayout->borderWidth;
-
-        yprime = y - MAP_OFFSET;
-        yprime += 8 * mapLayout->borderHeight;
-        yprime %= mapLayout->borderHeight;
-
-        return mapLayout->border[xprime + yprime * mapLayout->borderWidth] | MAPGRID_COLLISION_MASK;
-    }
-
     int i = (x + 1) & 1;
     i += ((y + 1) & 1) * 2;
-    return gMapHeader.mapLayout->border[i] | MAPGRID_IMPASSABLE;
+    return gMapHeader.mapLayout->border[i] | MAPGRID_COLLISION_MASK;
 }
 
 #define AreCoordsWithinMapGridBounds(x, y) (x >= 0 && x < gBackupMapLayout.width && y >= 0 && y < gBackupMapLayout.height)
 
 #define GetMapGridBlockAt(x, y) (AreCoordsWithinMapGridBounds(x, y) ? gBackupMapLayout.map[x + gBackupMapLayout.width * y] : GetBorderBlockAt(x, y))
-
-// Masks/shifts for metatile attributes
-// This is the format of the data stored in each data/tilesets/*/*/metatile_attributes.bin file
-static const u32 sMetatileAttrMasks[METATILE_ATTRIBUTE_COUNT] = {
-    [METATILE_ATTRIBUTE_BEHAVIOR]       = METATILE_ATTR_BEHAVIOR_MASK_FRLG, // Bits 0-8
-    [METATILE_ATTRIBUTE_TERRAIN]        = 0x00003e00, // Bits 9-13
-    [METATILE_ATTRIBUTE_2]              = 0x0003c000, // Bits 14-17
-    [METATILE_ATTRIBUTE_3]              = 0x00fc0000, // Bits 18-23
-    [METATILE_ATTRIBUTE_ENCOUNTER_TYPE] = 0x07000000, // Bits 24-26
-    [METATILE_ATTRIBUTE_5]              = 0x18000000, // Bits 27-28
-    [METATILE_ATTRIBUTE_LAYER_TYPE]     = METATILE_ATTR_LAYER_MASK_FRLG, // Bits 29-30
-    [METATILE_ATTRIBUTE_7]              = 0x80000000  // Bit  31
-};
-
-static const u8 sMetatileAttrShifts[METATILE_ATTRIBUTE_COUNT] = {
-    [METATILE_ATTRIBUTE_BEHAVIOR]       = METATILE_ATTR_BEHAVIOR_SHIFT_FRLG,
-    [METATILE_ATTRIBUTE_TERRAIN]        = 9,
-    [METATILE_ATTRIBUTE_2]              = 14,
-    [METATILE_ATTRIBUTE_3]              = 18,
-    [METATILE_ATTRIBUTE_ENCOUNTER_TYPE] = 24,
-    [METATILE_ATTRIBUTE_5]              = 27,
-    [METATILE_ATTRIBUTE_LAYER_TYPE]     = METATILE_ATTR_LAYER_SHIFT_FRLG,
-    [METATILE_ATTRIBUTE_7]              = 31
-};
-
-static const u32 sMetatileAttrMasksEmerald[METATILE_ATTRIBUTE_COUNT] = {
-
-    [METATILE_ATTRIBUTE_BEHAVIOR]       = METATILE_ATTR_BEHAVIOR_MASK,
-    [METATILE_ATTRIBUTE_TERRAIN]        = 0xFFFFFFFF,
-    [METATILE_ATTRIBUTE_2]              = 0xFFFFFFFF,
-    [METATILE_ATTRIBUTE_3]              = 0xFFFFFFFF,
-    [METATILE_ATTRIBUTE_ENCOUNTER_TYPE] = 0xFFFFFFFF,
-    [METATILE_ATTRIBUTE_5]              = 0xFFFFFFFF,
-    [METATILE_ATTRIBUTE_LAYER_TYPE]     = METATILE_ATTR_LAYER_MASK,
-    [METATILE_ATTRIBUTE_7]              = 0xFFFFFFFF
-};
-
-static const u8 sMetatileAttrShiftsEmerald[METATILE_ATTRIBUTE_COUNT] = {
-
-    [METATILE_ATTRIBUTE_BEHAVIOR]       = METATILE_ATTR_BEHAVIOR_SHIFT,
-    [METATILE_ATTRIBUTE_TERRAIN]        = 0,
-    [METATILE_ATTRIBUTE_2]              = 0,
-    [METATILE_ATTRIBUTE_3]              = 0,
-    [METATILE_ATTRIBUTE_ENCOUNTER_TYPE] = 0,
-    [METATILE_ATTRIBUTE_5]              = 0,
-    [METATILE_ATTRIBUTE_LAYER_TYPE]     = METATILE_ATTR_LAYER_SHIFT,
-    [METATILE_ATTRIBUTE_7]              = 0
-};
 
 const struct MapHeader *const GetMapHeaderFromConnection(const struct MapConnection *connection)
 {
@@ -161,28 +94,31 @@ void InitTrainerHillMap(void)
     GenerateTrainerHillFloorLayout(sBackupMapData);
 }
 
-static void InitMapLayoutData(const struct MapHeader *mapHeader)
+static void InitMapLayoutData(struct MapHeader *mapHeader)
 {
-    const struct MapLayout *mapLayout = mapHeader->mapLayout;
+    struct MapLayout const *mapLayout;
+    int width;
+    int height;
+    mapLayout = mapHeader->mapLayout;
     CpuFastFill16(MAPGRID_UNDEFINED, sBackupMapData, sizeof(sBackupMapData));
-
     gBackupMapLayout.map = sBackupMapData;
-    gBackupMapLayout.width = mapLayout->width + MAP_OFFSET_W;
-    gBackupMapLayout.height = mapLayout->height + MAP_OFFSET_H;
-
-    if (gBackupMapLayout.width * gBackupMapLayout.height > MAX_MAP_DATA_SIZE)
-        return;
-
-    InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
-    InitBackupMapLayoutConnections(mapHeader);
+    width = mapLayout->width + MAP_OFFSET_W;
+    gBackupMapLayout.width = width;
+    height = mapLayout->height + MAP_OFFSET_H;
+    gBackupMapLayout.height = height;
+    if (width * height <= MAX_MAP_DATA_SIZE)
+    {
+        InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
+        InitBackupMapLayoutConnections(mapHeader);
+    }
 }
 
 static void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height)
 {
     u16 *dest;
-    s32 y;
+    int y;
     dest = gBackupMapLayout.map;
-    dest += gBackupMapLayout.width * MAP_OFFSET + MAP_OFFSET;
+    dest += gBackupMapLayout.width * 7 + MAP_OFFSET;
     for (y = 0; y < height; y++)
     {
         CpuCopy16(map, dest, width * 2);
@@ -191,50 +127,50 @@ static void InitBackupMapLayoutData(const u16 *map, u16 width, u16 height)
     }
 }
 
-static void InitBackupMapLayoutConnections(const struct MapHeader *mapHeader)
+static void InitBackupMapLayoutConnections(struct MapHeader *mapHeader)
 {
-    s32 count, i, offset;
+    int count;
     const struct MapConnection *connection;
-    const struct MapHeader *cMap;
+    int i;
 
-    if (!mapHeader->connections)
-        return;
-
-    count = mapHeader->connections->count;
-    connection = mapHeader->connections->connections;
-    sMapConnectionFlags = sDummyConnectionFlags;
-    for (i = 0; i < count; i++, connection++)
+    if (mapHeader->connections)
     {
-        cMap = GetMapHeaderFromConnection(connection);
-        offset = connection->offset;
-        switch (connection->direction)
+        count = mapHeader->connections->count;
+        connection = mapHeader->connections->connections;
+        sMapConnectionFlags = sDummyConnectionFlags;
+        for (i = 0; i < count; i++, connection++)
         {
-        case CONNECTION_SOUTH:
-            FillSouthConnection(mapHeader, cMap, offset);
-            sMapConnectionFlags.south = TRUE;
-            break;
-        case CONNECTION_NORTH:
-            FillNorthConnection(mapHeader, cMap, offset);
-            sMapConnectionFlags.north = TRUE;
-            break;
-        case CONNECTION_WEST:
-            FillWestConnection(mapHeader, cMap, offset);
-            sMapConnectionFlags.west = TRUE;
-            break;
-        case CONNECTION_EAST:
-            FillEastConnection(mapHeader, cMap, offset);
-            sMapConnectionFlags.east = TRUE;
-            break;
+            struct MapHeader const *cMap = GetMapHeaderFromConnection(connection);
+            s32 offset = connection->offset;
+            switch (connection->direction)
+            {
+            case CONNECTION_SOUTH:
+                FillSouthConnection(mapHeader, cMap, offset);
+                sMapConnectionFlags.south = TRUE;
+                break;
+            case CONNECTION_NORTH:
+                FillNorthConnection(mapHeader, cMap, offset);
+                sMapConnectionFlags.north = TRUE;
+                break;
+            case CONNECTION_WEST:
+                FillWestConnection(mapHeader, cMap, offset);
+                sMapConnectionFlags.west = TRUE;
+                break;
+            case CONNECTION_EAST:
+                FillEastConnection(mapHeader, cMap, offset);
+                sMapConnectionFlags.east = TRUE;
+                break;
+            }
         }
     }
 }
 
-static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHeader, s32 x2, s32 y2, s32 width, s32 height)
+static void FillConnection(int x, int y, struct MapHeader const *connectedMapHeader, int x2, int y2, int width, int height)
 {
-    s32 i;
+    int i;
     const u16 *src;
     u16 *dest;
-    s32 mapWidth;
+    int mapWidth;
 
     mapWidth = connectedMapHeader->mapLayout->width;
     src = &connectedMapHeader->mapLayout->map[mapWidth * y2 + x2];
@@ -248,289 +184,248 @@ static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHea
     }
 }
 
-static void FillSouthConnection(const struct MapHeader *mapHeader, const struct MapHeader *connectedMapHeader, s32 offset)
+static void FillSouthConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset)
 {
-    s32 x, y;
-    s32 x2;
-    s32 width;
-    s32 cWidth;
+    int x, y;
+    int x2;
+    int width;
+    int cWidth;
 
-    if (!connectedMapHeader)
-        return;
-
-    cWidth = connectedMapHeader->mapLayout->width;
-    x = offset + MAP_OFFSET;
-    y = mapHeader->mapLayout->height + MAP_OFFSET;
-    if (x < 0)
+    if (connectedMapHeader)
     {
-        x2 = -x;
-        x += cWidth;
-        if (x < gBackupMapLayout.width)
-            width = x;
+        cWidth = connectedMapHeader->mapLayout->width;
+        x = offset + MAP_OFFSET;
+        y = mapHeader->mapLayout->height + MAP_OFFSET;
+        if (x < 0)
+        {
+            x2 = -x;
+            x += cWidth;
+            if (x < gBackupMapLayout.width)
+                width = x;
+            else
+                width = gBackupMapLayout.width;
+            x = 0;
+        }
         else
-            width = gBackupMapLayout.width;
-        x = 0;
-    }
-    else
-    {
-        x2 = 0;
-        if (x + cWidth < gBackupMapLayout.width)
-            width = cWidth;
-        else
-            width = gBackupMapLayout.width - x;
-    }
+        {
+            x2 = 0;
+            if (x + cWidth < gBackupMapLayout.width)
+                width = cWidth;
+            else
+                width = gBackupMapLayout.width - x;
+        }
 
-    FillConnection(x, y, connectedMapHeader, x2, /*y2*/ 0, width, /*height*/ MAP_OFFSET);
+        FillConnection(
+            x, y,
+            connectedMapHeader,
+            x2, /*y2*/ 0,
+            width, /*height*/ MAP_OFFSET);
+    }
 }
 
-static void FillNorthConnection(const struct MapHeader *mapHeader, const struct MapHeader *connectedMapHeader, s32 offset)
+static void FillNorthConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset)
 {
-    s32 x;
-    s32 x2, y2;
-    s32 width;
-    s32 cWidth, cHeight;
+    int x;
+    int x2, y2;
+    int width;
+    int cWidth, cHeight;
 
-    if (!connectedMapHeader)
-        return;
-
-    cWidth = connectedMapHeader->mapLayout->width;
-    cHeight = connectedMapHeader->mapLayout->height;
-    x = offset + MAP_OFFSET;
-    y2 = cHeight - MAP_OFFSET;
-    if (x < 0)
+    if (connectedMapHeader)
     {
-        x2 = -x;
-        x += cWidth;
-        if (x < gBackupMapLayout.width)
-            width = x;
+        cWidth = connectedMapHeader->mapLayout->width;
+        cHeight = connectedMapHeader->mapLayout->height;
+        x = offset + MAP_OFFSET;
+        y2 = cHeight - MAP_OFFSET;
+        if (x < 0)
+        {
+            x2 = -x;
+            x += cWidth;
+            if (x < gBackupMapLayout.width)
+                width = x;
+            else
+                width = gBackupMapLayout.width;
+            x = 0;
+        }
         else
-            width = gBackupMapLayout.width;
-        x = 0;
-    }
-    else
-    {
-        x2 = 0;
-        if (x + cWidth < gBackupMapLayout.width)
-            width = cWidth;
-        else
-            width = gBackupMapLayout.width - x;
-    }
+        {
+            x2 = 0;
+            if (x + cWidth < gBackupMapLayout.width)
+                width = cWidth;
+            else
+                width = gBackupMapLayout.width - x;
+        }
 
-    FillConnection(x, /*y*/ 0, connectedMapHeader, x2, y2, width, /*height*/ MAP_OFFSET);
+        FillConnection(
+            x, /*y*/ 0,
+            connectedMapHeader,
+            x2, y2,
+            width, /*height*/ MAP_OFFSET);
+
+    }
 }
 
-static void FillWestConnection(const struct MapHeader *mapHeader, const struct MapHeader *connectedMapHeader, s32 offset)
+static void FillWestConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset)
 {
-    s32 y;
-    s32 x2, y2;
-    s32 height;
-    s32 cWidth, cHeight;
-
-    if (!connectedMapHeader)
-        return;
-
-    cWidth = connectedMapHeader->mapLayout->width;
-    cHeight = connectedMapHeader->mapLayout->height;
-    y = offset + MAP_OFFSET;
-    x2 = cWidth - MAP_OFFSET;
-    if (y < 0)
+    int y;
+    int x2, y2;
+    int height;
+    int cWidth, cHeight;
+    if (connectedMapHeader)
     {
-        y2 = -y;
-        if (y + cHeight < gBackupMapLayout.height)
-            height = y + cHeight;
+        cWidth = connectedMapHeader->mapLayout->width;
+        cHeight = connectedMapHeader->mapLayout->height;
+        y = offset + MAP_OFFSET;
+        x2 = cWidth - MAP_OFFSET;
+        if (y < 0)
+        {
+            y2 = -y;
+            if (y + cHeight < gBackupMapLayout.height)
+                height = y + cHeight;
+            else
+                height = gBackupMapLayout.height;
+            y = 0;
+        }
         else
-            height = gBackupMapLayout.height;
-        y = 0;
-    }
-    else
-    {
-        y2 = 0;
-        if (y + cHeight < gBackupMapLayout.height)
-            height = cHeight;
-        else
-            height = gBackupMapLayout.height - y;
-    }
+        {
+            y2 = 0;
+            if (y + cHeight < gBackupMapLayout.height)
+                height = cHeight;
+            else
+                height = gBackupMapLayout.height - y;
+        }
 
-    FillConnection(/*x*/ 0, y, connectedMapHeader, x2, y2, /*width*/ MAP_OFFSET, height);
+        FillConnection(
+            /*x*/ 0, y,
+            connectedMapHeader,
+            x2, y2,
+            /*width*/ MAP_OFFSET, height);
+    }
 }
 
-static void FillEastConnection(const struct MapHeader *mapHeader, const struct MapHeader *connectedMapHeader, s32 offset)
+static void FillEastConnection(struct MapHeader const *mapHeader, struct MapHeader const *connectedMapHeader, s32 offset)
 {
-    s32 x, y;
-    s32 y2;
-    s32 height;
-    s32 cHeight;
-    if (!connectedMapHeader)
-        return;
-
-    cHeight = connectedMapHeader->mapLayout->height;
-    x = mapHeader->mapLayout->width + MAP_OFFSET;
-    y = offset + MAP_OFFSET;
-    if (y < 0)
+    int x, y;
+    int y2;
+    int height;
+    int cHeight;
+    if (connectedMapHeader)
     {
-        y2 = -y;
-        if (y + cHeight < gBackupMapLayout.height)
-            height = y + cHeight;
+        cHeight = connectedMapHeader->mapLayout->height;
+        x = mapHeader->mapLayout->width + MAP_OFFSET;
+        y = offset + MAP_OFFSET;
+        if (y < 0)
+        {
+            y2 = -y;
+            if (y + cHeight < gBackupMapLayout.height)
+                height = y + cHeight;
+            else
+                height = gBackupMapLayout.height;
+            y = 0;
+        }
         else
-            height = gBackupMapLayout.height;
-        y = 0;
-    }
-    else
-    {
-        y2 = 0;
-        if (y + cHeight < gBackupMapLayout.height)
-            height = cHeight;
-        else
-            height = gBackupMapLayout.height - y;
-    }
+        {
+            y2 = 0;
+            if (y + cHeight < gBackupMapLayout.height)
+                height = cHeight;
+            else
+                height = gBackupMapLayout.height - y;
+        }
 
-    FillConnection(x, y, connectedMapHeader, /*x2*/ 0, y2, /*width*/ MAP_OFFSET + 1, height);
+        FillConnection(
+            x, y,
+            connectedMapHeader,
+            /*x2*/ 0, y2,
+            /*width*/ MAP_OFFSET + 1, height);
+    }
 }
 
-u8 MapGridGetElevationAt(s32 x, s32 y)
+u8 MapGridGetElevationAt(int x, int y)
 {
     u16 block = GetMapGridBlockAt(x, y);
 
     if (block == MAPGRID_UNDEFINED)
         return 0;
 
-    return UNPACK_ELEVATION(block);
+    return block >> MAPGRID_ELEVATION_SHIFT;
 }
 
-u8 MapGridGetCollisionAt(s32 x, s32 y)
+u8 MapGridGetCollisionAt(int x, int y)
 {
     u16 block = GetMapGridBlockAt(x, y);
 
     if (block == MAPGRID_UNDEFINED)
-        return 1;
+        return TRUE;
 
-    return UNPACK_COLLISION(block);
+    return (block & MAPGRID_COLLISION_MASK) >> MAPGRID_COLLISION_SHIFT;
 }
 
-u32 GetNumTilesInPrimary(struct MapLayout const *mapLayout)
+u32 MapGridGetMetatileIdAt(int x, int y)
 {
-    return mapLayout->isFrlg ? NUM_TILES_IN_PRIMARY_FRLG : NUM_TILES_IN_PRIMARY;
-}
-
-u32 GetNumMetatilesInPrimary(struct MapLayout const *mapLayout)
-{
-    return mapLayout->isFrlg ? NUM_METATILES_IN_PRIMARY_FRLG : NUM_METATILES_IN_PRIMARY;
-}
-
-u32 GetNumPalsInPrimary(struct MapLayout const *mapLayout)
-{
-    return mapLayout->isFrlg ? NUM_PALS_IN_PRIMARY_FRLG : NUM_PALS_IN_PRIMARY;
-}
-
-u32 MapGridGetMetatileIdAt(s32 x, s32 y)
-{
-    s32 block = GetMapGridBlockAt(x, y);
+    u16 block = GetMapGridBlockAt(x, y);
 
     if (block == MAPGRID_UNDEFINED)
         return GetBorderBlockAt(x, y) & MAPGRID_METATILE_ID_MASK;
 
-    return UNPACK_METATILE(block);
+    return block & MAPGRID_METATILE_ID_MASK;
 }
 
-u32 MapGridGetMetatileAttributeAt(s16 x, s16 y, u8 attributeType)
+u32 MapGridGetMetatileBehaviorAt(int x, int y)
 {
-    u16 metatileId = MapGridGetMetatileIdAt(x, y);
-    return GetAttributeByMetatileIdAndMapLayout(metatileId, attributeType, gMapHeader.mapLayout->isFrlg);
+    u16 metatile = MapGridGetMetatileIdAt(x, y);
+    return GetMetatileAttributesById(metatile) & METATILE_ATTR_BEHAVIOR_MASK;
 }
 
-u32 MapGridGetMetatileBehaviorAt(s32 x, s32 y)
+u8 MapGridGetMetatileLayerTypeAt(int x, int y)
 {
-    return MapGridGetMetatileAttributeAt(x, y, METATILE_ATTRIBUTE_BEHAVIOR);
+    u16 metatile = MapGridGetMetatileIdAt(x, y);
+    return (GetMetatileAttributesById(metatile) & METATILE_ATTR_LAYER_MASK) >> METATILE_ATTR_LAYER_SHIFT;
 }
 
-u8 MapGridGetMetatileLayerTypeAt(s32 x, s32 y)
+void MapGridSetMetatileIdAt(int x, int y, u16 metatile)
 {
-    return MapGridGetMetatileAttributeAt(x, y, METATILE_ATTRIBUTE_LAYER_TYPE);
-}
-
-void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatile)
-{
+    int i;
     if (AreCoordsWithinMapGridBounds(x, y))
     {
-        // Elevation is ignored in the argument, but copy metatile ID and collision
-        gBackupMapLayout.map[x + y * gBackupMapLayout.width] &= MAPGRID_ELEVATION_MASK;
-        gBackupMapLayout.map[x + y * gBackupMapLayout.width] |= metatile & ~MAPGRID_ELEVATION_MASK;
+        i = x + y * gBackupMapLayout.width;
+        gBackupMapLayout.map[i] = (gBackupMapLayout.map[i] & MAPGRID_ELEVATION_MASK) | (metatile & ~MAPGRID_ELEVATION_MASK);
     }
 }
 
-void MapGridSetMetatileEntryAt(s32 x, s32 y, u16 metatile)
+void MapGridSetMetatileEntryAt(int x, int y, u16 metatile)
 {
+    int i;
     if (AreCoordsWithinMapGridBounds(x, y))
     {
-        gBackupMapLayout.map[x + gBackupMapLayout.width * y] = metatile;
+        i = x + gBackupMapLayout.width * y;
+        gBackupMapLayout.map[i] = metatile;
     }
 }
 
-u32 ExtractMetatileAttribute(u32 attributes, u8 attributeType, bool32 isFrlg)
+u16 GetMetatileAttributesById(u16 metatile)
 {
-    if (attributeType >= METATILE_ATTRIBUTE_COUNT) // Check for METATILE_ATTRIBUTES_ALL
-        return attributes;
-
-    if (isFrlg)
-        return (attributes & sMetatileAttrMasks[attributeType]) >> sMetatileAttrShifts[attributeType];
-
-    return (attributes & sMetatileAttrMasksEmerald[attributeType]) >> sMetatileAttrShiftsEmerald[attributeType];
-}
-
-static u32 GetAttributeByMetatileIdAndMapLayoutFrlg(u16 metatile, u8 attributeType)
-{
-    u32 attribute;
-    if (metatile < GetNumMetatilesInPrimary(gMapHeader.mapLayout))
+    const u16 *attributes;
+    if (metatile < NUM_METATILES_IN_PRIMARY)
     {
-        const u32 *attributes = (const u32*)gMapHeader.mapLayout->primaryTileset->metatileAttributes;
-        attribute = attributes[metatile];
+        attributes = gMapHeader.mapLayout->primaryTileset->metatileAttributes;
+        return attributes[metatile];
     }
     else if (metatile < NUM_METATILES_TOTAL)
     {
-        const u32 *attributes = (const u32*) gMapHeader.mapLayout->secondaryTileset->metatileAttributes;
-        metatile -= GetNumMetatilesInPrimary(gMapHeader.mapLayout);
-        attribute = attributes[metatile];
+        attributes = gMapHeader.mapLayout->secondaryTileset->metatileAttributes;
+        return attributes[metatile - NUM_METATILES_IN_PRIMARY];
     }
     else
     {
         return MB_INVALID;
     }
-
-    return ExtractMetatileAttribute(attribute, attributeType, TRUE);
-}
-
-u32 GetAttributeByMetatileIdAndMapLayout(u16 metatile, u8 attributeType, bool32 isFrlg)
-{
-    u32 attribute;
-
-    if (isFrlg)
-        return GetAttributeByMetatileIdAndMapLayoutFrlg(metatile, attributeType);
-
-    if (metatile < GetNumMetatilesInPrimary(gMapHeader.mapLayout))
-    {
-        const u16 *attributes = (const u16*)gMapHeader.mapLayout->primaryTileset->metatileAttributes;
-        attribute = attributes[metatile];
-    }
-    else if (metatile < NUM_METATILES_TOTAL)
-    {
-        const u16 *attributes = (const u16*)gMapHeader.mapLayout->secondaryTileset->metatileAttributes;
-        metatile -= GetNumMetatilesInPrimary(gMapHeader.mapLayout);
-        attribute = attributes[metatile];
-    }
-    else
-    {
-        return MB_INVALID;
-    }
-
-    return ExtractMetatileAttribute(attribute, attributeType, FALSE);
 }
 
 void SaveMapView(void)
 {
-    s32 i, j;
-    s32 x, y;
+    int i, j;
+    int x, y;
     u16 *mapView;
-    s32 width;
+    int width;
     mapView = gSaveBlock1Ptr->mapView;
     width = gBackupMapLayout.width;
     x = gSaveBlock1Ptr->pos.x;
@@ -548,9 +443,11 @@ static bool32 SavedMapViewIsEmpty(void)
     u32 marker = 0;
 
 #ifndef UBFIX
-    for (i = 0; i < sizeof(gSaveBlock1Ptr->mapView); i++)
+    // BUG: This loop extends past the bounds of the mapView array. Its size is only 0x100.
+    for (i = 0; i < 0x200; i++)
         marker |= gSaveBlock1Ptr->mapView[i];
 #else
+    // UBFIX: Only iterate over 0x100
     for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->mapView); i++)
         marker |= gSaveBlock1Ptr->mapView[i];
 #endif
@@ -570,95 +467,100 @@ static void ClearSavedMapView(void)
 static void LoadSavedMapView(void)
 {
     u8 yMode;
-    s32 i, j;
-    s32 x, y;
+    int i, j;
+    int x, y;
     u16 *mapView;
-    s32 width;
+    int width;
     mapView = gSaveBlock1Ptr->mapView;
-    if (SavedMapViewIsEmpty())
-        return;
-
-    width = gBackupMapLayout.width;
-    x = gSaveBlock1Ptr->pos.x;
-    y = gSaveBlock1Ptr->pos.y;
-    for (i = y; i < y + MAP_OFFSET_H; i++)
+    if (!SavedMapViewIsEmpty())
     {
-        if (i == y && i != 0)
-            yMode = 0;
-        else if (i == y + MAP_OFFSET_H - 1 && i != gMapHeader.mapLayout->height - 1)
-            yMode = 1;
-        else
-            yMode = 0xFF;
+        width = gBackupMapLayout.width;
+        x = gSaveBlock1Ptr->pos.x;
+        y = gSaveBlock1Ptr->pos.y;
+        for (i = y; i < y + MAP_OFFSET_H; i++)
+        {
+            if (i == y && i != 0)
+                yMode = 0;
+            else if (i == y + MAP_OFFSET_H - 1 && i != gMapHeader.mapLayout->height - 1)
+                yMode = 1;
+            else
+                yMode = 0xFF;
 
+            for (j = x; j < x + MAP_OFFSET_W; j++)
+            {
+                if (!SkipCopyingMetatileFromSavedMap(&sBackupMapData[j + width * i], width, yMode))
+                    sBackupMapData[j + width * i] = *mapView;
+                mapView++;
+            }
+        }
         for (j = x; j < x + MAP_OFFSET_W; j++)
         {
-            if (!SkipCopyingMetatileFromSavedMap(&sBackupMapData[j + width * i], width, yMode))
-                sBackupMapData[j + width * i] = *mapView;
-            mapView++;
+            if (y != 0)
+                FixLongGrassMetatilesWindowTop(j, y - 1);
+            if (i < gMapHeader.mapLayout->height - 1)
+                FixLongGrassMetatilesWindowBottom(j, y + MAP_OFFSET_H - 1);
         }
+        ClearSavedMapView();
     }
-    for (j = x; j < x + MAP_OFFSET_W; j++)
-    {
-        if (y != 0)
-            FixLongGrassMetatilesWindowTop(j, y - 1);
-        if (i < gMapHeader.mapLayout->height - 1)
-            FixLongGrassMetatilesWindowBottom(j, y + MAP_OFFSET_H - 1);
-    }
-    ClearSavedMapView();
 }
 
-static void MoveMapViewToBackup(enum Connection direction)
+static void MoveMapViewToBackup(u8 direction)
 {
-    s32 width;
-    s32 x0, y0;
-    s32 x2, y2;
-    s32 x, y;
-    s32 i, j;
-
-    u16 *mapView = gSaveBlock1Ptr->mapView;
-    
+    int width;
+    u16 *mapView;
+    int x0, y0;
+    int x2, y2;
+    u16 *src, *dest;
+    int srci, desti;
+    int r9, r8;
+    int x, y;
+    int i, j;
+    mapView = gSaveBlock1Ptr->mapView;
     width = gBackupMapLayout.width;
-    i = 0;
-    j = 0;
+    r9 = 0;
+    r8 = 0;
     x0 = gSaveBlock1Ptr->pos.x;
     y0 = gSaveBlock1Ptr->pos.y;
     x2 = MAP_OFFSET_W;
     y2 = MAP_OFFSET_H;
-
     switch (direction)
     {
     case CONNECTION_NORTH:
-        y0++;
+        y0 += 1;
         y2 = MAP_OFFSET_H - 1;
         break;
     case CONNECTION_SOUTH:
-        j = 1;
+        r8 = 1;
         y2 = MAP_OFFSET_H - 1;
         break;
     case CONNECTION_WEST:
-        x0++;
+        x0 += 1;
         x2 = MAP_OFFSET_W - 1;
         break;
     case CONNECTION_EAST:
-        i = 1;
+        r9 = 1;
         x2 = MAP_OFFSET_W - 1;
         break;
-    default:
-        break;
     }
-
     for (y = 0; y < y2; y++)
     {
+        i = 0;
+        j = 0;
         for (x = 0; x < x2; x++)
         {
-            sBackupMapData[x + x0 + width * (y + y0)] = mapView[i + x + MAP_OFFSET_W * (j + y)];
+            desti = width * (y + y0);
+            srci = (y + r8) * MAP_OFFSET_W + r9;
+            src = &mapView[srci + i];
+            dest = &sBackupMapData[x0 + desti + j];
+            *dest = *src;
+            i++;
+            j++;
         }
     }
-
     ClearSavedMapView();
 }
 
-enum Connection GetMapBorderIdAt(s32 x, s32 y)
+int GetMapBorderIdAt(int x, int y)
 {
     if (GetMapGridBlockAt(x, y) == MAPGRID_UNDEFINED)
         return CONNECTION_INVALID;
@@ -697,14 +599,14 @@ enum Connection GetMapBorderIdAt(s32 x, s32 y)
     }
 }
 
-enum Connection GetPostCameraMoveMapBorderId(s32 x, s32 y)
+int GetPostCameraMoveMapBorderId(int x, int y)
 {
     return GetMapBorderIdAt(gSaveBlock1Ptr->pos.x + MAP_OFFSET + x, gSaveBlock1Ptr->pos.y + MAP_OFFSET + y);
 }
 
-bool32 CanCameraMoveInDirection(enum Direction direction)
+bool32 CanCameraMoveInDirection(int direction)
 {
-    s32 x, y;
+    int x, y;
     x = gSaveBlock1Ptr->pos.x + MAP_OFFSET + gDirectionToVectors[direction].x;
     y = gSaveBlock1Ptr->pos.y + MAP_OFFSET + gDirectionToVectors[direction].y;
 
@@ -714,7 +616,7 @@ bool32 CanCameraMoveInDirection(enum Direction direction)
     return TRUE;
 }
 
-static void SetPositionFromConnection(const struct MapConnection *connection, enum Connection direction, s32 x, s32 y)
+static void SetPositionFromConnection(const struct MapConnection *connection, int direction, int x, int y)
 {
     struct MapHeader const *mapHeader = GetMapHeaderFromConnection(connection);
 
@@ -737,16 +639,16 @@ static void SetPositionFromConnection(const struct MapConnection *connection, en
         gSaveBlock1Ptr->pos.y = mapHeader->mapLayout->height;
         break;
     default:
-        errorf("invalid direction: %d", direction);
+        DebugPrintfLevel(MGBA_LOG_WARN, "SetPositionFromConnection was passed an invalid direction (%d)!", direction);
         break;
     }
 }
 
-bool8 CameraMove(s32 x, s32 y)
+bool8 CameraMove(int x, int y)
 {
-    enum Connection direction;
+    int direction;
     const struct MapConnection *connection;
-    s32 old_x, old_y;
+    int old_x, old_y;
     gCamera.active = FALSE;
     direction = GetPostCameraMoveMapBorderId(x, y);
     if (direction == CONNECTION_NONE || direction == CONNECTION_INVALID)
@@ -761,28 +663,30 @@ bool8 CameraMove(s32 x, s32 y)
         old_x = gSaveBlock1Ptr->pos.x;
         old_y = gSaveBlock1Ptr->pos.y;
         connection = GetIncomingConnection(direction, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
-        assertf(connection)
+        if (connection)
         {
-            return gCamera.active;
+            SetPositionFromConnection(connection, direction, x, y);
+            LoadMapFromCameraTransition(connection->mapGroup, connection->mapNum);
+            gCamera.active = TRUE;
+            gCamera.x = old_x - gSaveBlock1Ptr->pos.x;
+            gCamera.y = old_y - gSaveBlock1Ptr->pos.y;
+            gSaveBlock1Ptr->pos.x += x;
+            gSaveBlock1Ptr->pos.y += y;
+            MoveMapViewToBackup(direction);
+        }
+        else
+        {
+            DebugPrintfLevel(MGBA_LOG_WARN, "GetIncomingConnection returned an invalid connection inside CameraMove!");
         }
 
-        SetPositionFromConnection(connection, direction, x, y);
-        LoadMapFromCameraTransition(connection->mapGroup, connection->mapNum);
-        gCamera.active = TRUE;
-        gCamera.x = old_x - gSaveBlock1Ptr->pos.x;
-        gCamera.y = old_y - gSaveBlock1Ptr->pos.y;
-        gSaveBlock1Ptr->pos.x += x;
-        gSaveBlock1Ptr->pos.y += y;
-        MoveMapViewToBackup(direction);
     }
-
     return gCamera.active;
 }
 
-static const struct MapConnection *GetIncomingConnection(enum Connection direction, s32 x, s32 y)
+static const struct MapConnection *GetIncomingConnection(u8 direction, int x, int y)
 {
-    s32 count;
-    s32 i;
+    int count;
+    int i;
     const struct MapConnection *connection;
     const struct MapConnections *connections = gMapHeader.connections;
 
@@ -800,7 +704,7 @@ static const struct MapConnection *GetIncomingConnection(enum Connection directi
     return NULL;
 }
 
-static bool8 IsPosInIncomingConnectingMap(enum Connection direction, s32 x, s32 y, const struct MapConnection *connection)
+static bool8 IsPosInIncomingConnectingMap(u8 direction, int x, int y, const struct MapConnection *connection)
 {
     struct MapHeader const *mapHeader;
     mapHeader = GetMapHeaderFromConnection(connection);
@@ -812,32 +716,28 @@ static bool8 IsPosInIncomingConnectingMap(enum Connection direction, s32 x, s32 
     case CONNECTION_WEST:
     case CONNECTION_EAST:
         return IsCoordInIncomingConnectingMap(y, gMapHeader.mapLayout->height, mapHeader->mapLayout->height, connection->offset);
-    default:
-        return FALSE;
     }
+    return FALSE;
 }
 
-static bool8 IsCoordInIncomingConnectingMap(s32 coord, s32 srcMax, s32 destMax, s32 offset)
+static bool8 IsCoordInIncomingConnectingMap(int coord, int srcMax, int destMax, int offset)
 {
-    s32 min, max;
+    int offset2;
+    offset2 = offset;
 
-    if (offset < 0)
-        min = 0;
-    else
-        min = offset;
+    if (offset2 < 0)
+        offset2 = 0;
 
     if (destMax + offset < srcMax)
-        max = destMax + offset;
-    else
-        max = srcMax;
+        srcMax = destMax + offset;
 
-    if (min <= coord && coord <= max)
+    if (offset2 <= coord && coord <= srcMax)
         return TRUE;
 
     return FALSE;
 }
 
-static s32 IsCoordInConnectingMap(s32 coord, s32 max)
+static int IsCoordInConnectingMap(int coord, int max)
 {
     if (coord >= 0 && coord < max)
         return TRUE;
@@ -845,7 +745,7 @@ static s32 IsCoordInConnectingMap(s32 coord, s32 max)
     return FALSE;
 }
 
-static s32 IsPosInConnectingMap(const struct MapConnection *connection, s32 x, s32 y)
+static int IsPosInConnectingMap(const struct MapConnection *connection, int x, int y)
 {
     struct MapHeader const *mapHeader;
     mapHeader = GetMapHeaderFromConnection(connection);
@@ -863,33 +763,34 @@ static s32 IsPosInConnectingMap(const struct MapConnection *connection, s32 x, s
 
 const struct MapConnection *GetMapConnectionAtPos(s16 x, s16 y)
 {
-    s32 count;
+    int count;
     const struct MapConnection *connection;
-    s32 i;
-    enum Connection direction;
+    int i;
+    u8 direction;
     if (!gMapHeader.connections)
     {
         return NULL;
     }
-
-    count = gMapHeader.connections->count;
-    connection = gMapHeader.connections->connections;
-    for (i = 0; i < count; i++, connection++)
+    else
     {
-        direction = connection->direction;
-        if (direction == CONNECTION_DIVE || direction == CONNECTION_EMERGE)
-            continue;
-        else if (direction == CONNECTION_NORTH && y > MAP_OFFSET - 1)
-            continue;
-        else if (direction == CONNECTION_SOUTH && y < gMapHeader.mapLayout->height + MAP_OFFSET)
-            continue;
-        else if (direction == CONNECTION_WEST && x > MAP_OFFSET - 1)
-            continue;
-        else if (direction == CONNECTION_EAST && x < gMapHeader.mapLayout->width + MAP_OFFSET)
-            continue;
-
-        if (IsPosInConnectingMap(connection, x - MAP_OFFSET, y - MAP_OFFSET) == TRUE)
-            return connection;
+        count = gMapHeader.connections->count;
+        connection = gMapHeader.connections->connections;
+        for (i = 0; i < count; i++, connection++)
+        {
+            direction = connection->direction;
+            if ((direction == CONNECTION_DIVE || direction == CONNECTION_EMERGE)
+             || (direction == CONNECTION_NORTH && y > MAP_OFFSET - 1)
+             || (direction == CONNECTION_SOUTH && y < gMapHeader.mapLayout->height + MAP_OFFSET)
+             || (direction == CONNECTION_WEST && x > MAP_OFFSET - 1)
+             || (direction == CONNECTION_EAST && x < gMapHeader.mapLayout->width + MAP_OFFSET))
+            {
+                continue;
+            }
+            if (IsPosInConnectingMap(connection, x - MAP_OFFSET, y - MAP_OFFSET) == TRUE)
+            {
+                return connection;
+            }
+        }
     }
     return NULL;
 }
@@ -918,7 +819,7 @@ void GetCameraCoords(u16 *x, u16 *y)
     *y = gSaveBlock1Ptr->pos.y;
 }
 
-void MapGridSetMetatileImpassabilityAt(s32 x, s32 y, bool32 impassable)
+void MapGridSetMetatileImpassabilityAt(int x, int y, bool32 impassable)
 {
     if (AreCoordsWithinMapGridBounds(x, y))
     {
@@ -939,7 +840,7 @@ static bool8 SkipCopyingMetatileFromSavedMap(u16 *mapBlock, u16 mapWidth, u8 yMo
     else
         mapBlock += mapWidth;
 
-    if (IsLargeBreakableDecoration(UNPACK_METATILE(*mapBlock), yMode) == TRUE)
+    if (IsLargeBreakableDecoration(*mapBlock & MAPGRID_METATILE_ID_MASK, yMode) == TRUE)
         return TRUE;
     return FALSE;
 }
@@ -977,31 +878,26 @@ static void UNUSED ApplyGlobalTintToPaletteSlot(u8 slot, u8 count)
 
 }
 
-static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u16 size, bool8 skipFaded, u32 numPalsInPrimary)
+static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u16 size)
 {
+    u16 black = RGB_BLACK;
+
     if (tileset)
     {
         if (tileset->isSecondary == FALSE)
         {
-            if (skipFaded)
-                CpuFastCopy(tileset->palettes, &gPlttBufferUnfaded[destOffset], size); // always word-aligned
-            else
-                LoadPaletteFast(tileset->palettes, destOffset, size);
-            gPlttBufferFaded[destOffset] = gPlttBufferUnfaded[destOffset] = RGB_BLACK;
-            ApplyGlobalTintToPaletteEntries(destOffset + 1, (size - 2) >> 1);
+            LoadPalette(&black, destOffset, PLTT_SIZEOF(1));
+            LoadPalette(tileset->palettes[0] + 1, destOffset + 1, size - PLTT_SIZEOF(1));
+            ApplyGlobalTintToPaletteEntries(destOffset + 1, (size - PLTT_SIZEOF(1)) >> 1);
         }
         else if (tileset->isSecondary == TRUE)
         {
-            // All 'gTilesetPalettes_' arrays should have ALIGNED(4) in them,
-            // but we use SmartCopy here just in case they don't
-            if (skipFaded)
-                CpuCopy16(tileset->palettes[numPalsInPrimary], &gPlttBufferUnfaded[destOffset], size);
-            else
-                LoadPaletteFast(tileset->palettes[numPalsInPrimary], destOffset, size);
+            LoadPalette(tileset->palettes[NUM_PALS_IN_PRIMARY], destOffset, size);
+            ApplyGlobalTintToPaletteEntries(destOffset, size >> 1);
         }
         else
         {
-            LoadPalette((const u16 *)tileset->palettes, destOffset, size);
+            LoadCompressedPalette((const u32 *)tileset->palettes, destOffset, size);
             ApplyGlobalTintToPaletteEntries(destOffset, size >> 1);
         }
     }
@@ -1009,35 +905,35 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
 
 void CopyPrimaryTilesetToVram(struct MapLayout const *mapLayout)
 {
-    CopyTilesetToVram(mapLayout->primaryTileset, GetNumTilesInPrimary(mapLayout), 0);
+    CopyTilesetToVram(mapLayout->primaryTileset, NUM_TILES_IN_PRIMARY, 0);
 }
 
 void CopySecondaryTilesetToVram(struct MapLayout const *mapLayout)
 {
-    CopyTilesetToVram(mapLayout->secondaryTileset, NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout), GetNumTilesInPrimary(mapLayout));
+    CopyTilesetToVram(mapLayout->secondaryTileset, NUM_TILES_TOTAL - NUM_TILES_IN_PRIMARY, NUM_TILES_IN_PRIMARY);
 }
 
 void CopySecondaryTilesetToVramUsingHeap(struct MapLayout const *mapLayout)
 {
-    CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout), GetNumTilesInPrimary(mapLayout));
+    CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - NUM_TILES_IN_PRIMARY, NUM_TILES_IN_PRIMARY);
 }
 
 static void LoadPrimaryTilesetPalette(struct MapLayout const *mapLayout)
 {
-    LoadTilesetPalette(mapLayout->primaryTileset, 0, GetNumPalsInPrimary(mapLayout) * PLTT_SIZE_4BPP, FALSE, GetNumPalsInPrimary(mapLayout));
+    LoadTilesetPalette(mapLayout->primaryTileset, BG_PLTT_ID(0), NUM_PALS_IN_PRIMARY * PLTT_SIZE_4BPP);
 }
 
-void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout, bool8 skipFaded)
+void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout)
 {
-    LoadTilesetPalette(mapLayout->secondaryTileset, GetNumPalsInPrimary(mapLayout) * 16, (NUM_PALS_TOTAL - GetNumPalsInPrimary(mapLayout)) * PLTT_SIZE_4BPP, skipFaded, GetNumPalsInPrimary(mapLayout));
+    LoadTilesetPalette(mapLayout->secondaryTileset, BG_PLTT_ID(NUM_PALS_IN_PRIMARY), (NUM_PALS_TOTAL - NUM_PALS_IN_PRIMARY) * PLTT_SIZE_4BPP);
 }
 
 void CopyMapTilesetsToVram(struct MapLayout const *mapLayout)
 {
     if (mapLayout)
     {
-        CopyTilesetToVramUsingHeap(mapLayout->primaryTileset, GetNumTilesInPrimary(mapLayout), 0);
-        CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout), GetNumTilesInPrimary(mapLayout));
+        CopyTilesetToVramUsingHeap(mapLayout->primaryTileset, NUM_TILES_IN_PRIMARY, 0);
+        CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - NUM_TILES_IN_PRIMARY, NUM_TILES_IN_PRIMARY);
     }
 }
 
@@ -1046,28 +942,6 @@ void LoadMapTilesetPalettes(struct MapLayout const *mapLayout)
     if (mapLayout)
     {
         LoadPrimaryTilesetPalette(mapLayout);
-        LoadSecondaryTilesetPalette(mapLayout, FALSE);
+        LoadSecondaryTilesetPalette(mapLayout);
     }
-}
-
-bool32 AreCoordsInsideMap(u8 mapGroup, u8 mapNum, s16 x, s16 y)
-{
-    const struct MapLayout *layout = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->mapLayout;
-    s32 width = layout->width;
-    s32 height = layout->height;
-    x -= MAP_OFFSET;
-    y -= MAP_OFFSET;
-
-    if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
-    {
-        width *= PYRAMID_FLOOR_SQUARES_WIDE;
-        height *= PYRAMID_FLOOR_SQUARES_HIGH;
-    }
-
-    return (x >= 0 && x < width && y >= 0 && y < height);
-}
-
-bool32 AreCoordsInsidePlayerMap(s16 x, s16 y)
-{
-    return AreCoordsInsideMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, x, y);
 }

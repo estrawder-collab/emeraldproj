@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "caps.h"
 #include "pokedex.h"
 
 #define SPECIAL_FLAGS_SIZE  (NUM_SPECIAL_FLAGS / 8)  // 8 flags per byte
@@ -27,26 +28,7 @@ EWRAM_DATA u16 gSpecialVar_MonBoxPos = 0;
 EWRAM_DATA u16 gSpecialVar_Unused_0x8014 = 0;
 EWRAM_DATA static u8 sSpecialFlags[SPECIAL_FLAGS_SIZE] = {0};
 
-#if TESTING
-#define TEST_FLAGS_SIZE     1
-#define TEST_VARS_SIZE      8
-EWRAM_DATA static u8 sTestFlags[TEST_FLAGS_SIZE] = {0};
-EWRAM_DATA static u16 sTestVars[TEST_VARS_SIZE] = {0};
-#endif // TESTING
-
 extern u16 *const gSpecialVars[];
-
-const u16 gBadgeFlags[NUM_BADGES] =
-{
-    FLAG_BADGE01_GET,
-    FLAG_BADGE02_GET,
-    FLAG_BADGE03_GET,
-    FLAG_BADGE04_GET,
-    FLAG_BADGE05_GET,
-    FLAG_BADGE06_GET,
-    FLAG_BADGE07_GET,
-    FLAG_BADGE08_GET,
-};
 
 void InitEventData(void)
 {
@@ -98,9 +80,29 @@ bool32 IsNationalPokedexEnabled(void)
         return FALSE;
 }
 
+void DisableMysteryEvent(void)
+{
+    FlagClear(FLAG_SYS_MYSTERY_EVENT_ENABLE);
+}
+
+void EnableMysteryEvent(void)
+{
+    FlagSet(FLAG_SYS_MYSTERY_EVENT_ENABLE);
+}
+
 bool32 IsMysteryEventEnabled(void)
 {
     return FlagGet(FLAG_SYS_MYSTERY_EVENT_ENABLE);
+}
+
+void DisableMysteryGift(void)
+{
+    FlagClear(FLAG_SYS_MYSTERY_GIFT_ENABLE);
+}
+
+void EnableMysteryGift(void)
+{
+    FlagSet(FLAG_SYS_MYSTERY_GIFT_ENABLE);
 }
 
 bool32 IsMysteryGiftEnabled(void)
@@ -166,10 +168,6 @@ u16 *GetVarPointer(u16 id)
         return NULL;
     else if (id < SPECIAL_VARS_START)
         return &gSaveBlock1Ptr->vars[id - VARS_START];
-#if TESTING
-    else if (id >= TESTING_VARS_START)
-        return &sTestVars[id - TESTING_VARS_START];
-#endif // TESTING
     else
         return gSpecialVars[id - SPECIAL_VARS_START];
 }
@@ -210,10 +208,6 @@ u8 *GetFlagPointer(u16 id)
         return NULL;
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
-#if TESTING
-    else if (id >= TESTING_FLAGS_START)
-        return &sTestFlags[(id - TESTING_FLAGS_START) / 8];
-#endif // TESTING
     else
         return &sSpecialFlags[(id - SPECIAL_FLAGS_START) / 8];
 }
@@ -253,4 +247,36 @@ bool8 FlagGet(u16 id)
         return FALSE;
 
     return TRUE;
+}
+
+u32 GetLevelCapForText(void)
+{
+    return GetCurrentLevelCap();
+}
+
+u32 GetWhiteOutCountForText(void)
+{
+    return gSaveBlock1Ptr->whiteOuts;
+}
+
+u32 GetNumBadges(void)
+{
+    if(FlagGet(FLAG_BADGE08_GET))
+        return 8;
+    if(FlagGet(FLAG_BADGE07_GET))
+        return 7;
+    if(FlagGet(FLAG_BADGE06_GET))
+        return 6;
+    if(FlagGet(FLAG_BADGE05_GET))
+        return 5;
+    if(FlagGet(FLAG_BADGE04_GET))
+        return 4;
+    if(FlagGet(FLAG_BADGE03_GET))
+        return 3;
+    if(FlagGet(FLAG_BADGE02_GET))
+        return 2;
+    if(FlagGet(FLAG_BADGE01_GET))
+        return 1;
+    
+    return 0;
 }

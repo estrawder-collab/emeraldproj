@@ -35,18 +35,18 @@ void ClearMail(struct Mail *mail)
 
 bool8 MonHasMail(struct Pokemon *mon)
 {
-    enum Item heldItem = GetMonData(mon, MON_DATA_HELD_ITEM);
+    u16 heldItem = GetMonData(mon, MON_DATA_HELD_ITEM);
     if (ItemIsMail(heldItem) && GetMonData(mon, MON_DATA_MAIL) != MAIL_NONE)
         return TRUE;
     else
         return FALSE;
 }
 
-u8 GiveMailToMonByItemId(struct Pokemon *mon, enum Item itemId)
+u8 GiveMailToMonByItemId(struct Pokemon *mon, u16 itemId)
 {
     u8 heldItem[2];
     u8 id, i;
-    enum Species species;
+    u16 species;
     u32 personality;
 
     heldItem[0] = itemId;
@@ -80,18 +80,18 @@ u8 GiveMailToMonByItemId(struct Pokemon *mon, enum Item itemId)
     return MAIL_NONE;
 }
 
-u16 SpeciesToMailSpecies(enum Species species, u32 personality)
+u16 SpeciesToMailSpecies(u16 species, u32 personality)
 {
     if (species == SPECIES_UNOWN)
     {
-        enum Species species = GetUnownLetterByPersonality(personality) + UNOWN_OFFSET;
+        u32 species = GetUnownLetterByPersonality(personality) + UNOWN_OFFSET;
         return species;
     }
 
     return species;
 }
 
-enum Species MailSpeciesToSpecies(u16 mailSpecies, u16 *buffer)
+u16 MailSpeciesToSpecies(u16 mailSpecies, u16 *buffer)
 {
     u16 result;
 
@@ -110,14 +110,28 @@ enum Species MailSpeciesToSpecies(u16 mailSpecies, u16 *buffer)
 
 u8 GiveMailToMon(struct Pokemon *mon, struct Mail *mail)
 {
-    enum Item itemId = mail->itemId;
+    u8 heldItem[2];
+    u16 itemId = mail->itemId;
     u8 mailId = GiveMailToMonByItemId(mon, itemId);
 
     if (mailId == MAIL_NONE)
         return MAIL_NONE;
 
     gSaveBlock1Ptr->mail[mailId] = *mail;
+
+    SetMonData(mon, MON_DATA_MAIL, &mailId);
+
+    heldItem[0] = itemId;
+    heldItem[1] = itemId >> 8;
+
+    SetMonData(mon, MON_DATA_HELD_ITEM, heldItem);
+
     return mailId;
+}
+
+static bool32 UNUSED DummyMailFunc(void)
+{
+    return FALSE;
 }
 
 void TakeMailFromMon(struct Pokemon *mon)
@@ -137,39 +151,38 @@ void TakeMailFromMon(struct Pokemon *mon)
     }
 }
 
-u8 SaveMailToPC(struct Mail *mail)
+void ClearMailItemId(u8 mailId)
 {
-    for (u32 i = PARTY_SIZE; i < MAIL_COUNT; i++)
-    {
-        if (gSaveBlock1Ptr->mail[i].itemId == ITEM_NONE)
-        {
-            memcpy(&gSaveBlock1Ptr->mail[i], mail, sizeof(struct Mail));
-            return i;
-        }
-    }
-    // No space to save mail
-    return MAIL_NONE;
+    gSaveBlock1Ptr->mail[mailId].itemId = ITEM_NONE;
 }
 
 u8 TakeMailFromMonAndSave(struct Pokemon *mon)
 {
-    enum Item heldItem;
-    u32 mailId, newMailId;
+    u8 i;
+    u8 newHeldItem[2];
+    u8 newMailId;
 
-    mailId = GetMonData(mon, MON_DATA_MAIL);
-    newMailId = SaveMailToPC(&gSaveBlock1Ptr->mail[mailId]);
-    if (newMailId != MAIL_NONE)
+    newHeldItem[0] = ITEM_NONE;
+    newHeldItem[1] = ITEM_NONE << 8;
+    newMailId = MAIL_NONE;
+
+    for (i = PARTY_SIZE; i < MAIL_COUNT; i++)
     {
-        gSaveBlock1Ptr->mail[mailId].itemId = ITEM_NONE;
-        mailId = MAIL_NONE;
-        SetMonData(mon, MON_DATA_MAIL, &mailId);
-        heldItem = ITEM_NONE;
-        SetMonData(mon, MON_DATA_HELD_ITEM, &heldItem);
+        if (gSaveBlock1Ptr->mail[i].itemId == ITEM_NONE)
+        {
+            memcpy(&gSaveBlock1Ptr->mail[i], &gSaveBlock1Ptr->mail[GetMonData(mon, MON_DATA_MAIL)], sizeof(struct Mail));
+            gSaveBlock1Ptr->mail[GetMonData(mon, MON_DATA_MAIL)].itemId = ITEM_NONE;
+            SetMonData(mon, MON_DATA_MAIL, &newMailId);
+            SetMonData(mon, MON_DATA_HELD_ITEM, newHeldItem);
+            return i;
+        }
     }
-    return newMailId;
+
+    // No space to save mail
+    return MAIL_NONE;
 }
 
-bool8 ItemIsMail(enum Item itemId)
+bool8 ItemIsMail(u16 itemId)
 {
     switch (itemId)
     {

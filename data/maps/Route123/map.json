@@ -3,7 +3,6 @@
   "name": "Route123",
   "layout": "LAYOUT_ROUTE123",
   "music": "MUS_ROUTE122",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_ROUTE_123",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -35,7 +34,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_POMEG_3",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_GANLON",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -48,7 +47,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_POMEG_4",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_APICOT",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -61,7 +60,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_GREPA_1",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_WIKI_1",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -74,7 +73,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_GREPA_2",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_WIKI_2",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -152,7 +151,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_GREPA_3",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_MAGO_1",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -165,7 +164,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_GREPA_4",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_MAGO_2",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -178,7 +177,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_QUALOT_2",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_IAPAPA_1",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -191,7 +190,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_QUALOT_3",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_IAPAPA_2",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -204,7 +203,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_QUALOT_4",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_AGUAV_1",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -217,7 +216,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_QUALOT_1",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_AGUAV_2",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -230,7 +229,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_POMEG_1",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_FIGY_1",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -243,7 +242,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_POMEG_2",
+      "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_123_FIGY_2",
       "script": "BerryTreeScript",
       "flag": "0"
     },
@@ -460,7 +459,7 @@
       "x": 138,
       "y": 14,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_TREE_DISGUISE",
+      "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NORMAL",

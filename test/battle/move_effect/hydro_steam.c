@@ -3,12 +3,12 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_HYDRO_STEAM) == EFFECT_HYDRO_STEAM);
+    ASSUME(gMovesInfo[MOVE_HYDRO_STEAM].effect == EFFECT_HYDRO_STEAM);
 }
 
 SINGLE_BATTLE_TEST("Hydro Steam deals 1.5x damage under both Sunlight and Rain", s16 damage)
 {
-    enum Move setupMove;
+    u16 setupMove;
     PARAMETRIZE { setupMove = MOVE_CELEBRATE; }
     PARAMETRIZE { setupMove = MOVE_SUNNY_DAY; }
     PARAMETRIZE { setupMove = MOVE_RAIN_DANCE; }
@@ -29,15 +29,14 @@ SINGLE_BATTLE_TEST("Hydro Steam deals 1.5x damage under both Sunlight and Rain",
 
 SINGLE_BATTLE_TEST("Hydro Steam is affected by Utility Umbrella", s16 damage)
 {
-    enum Item itemPlayer;
-    enum Item itemOpponent;
+    u32 itemPlayer;
+    u32 itemOpponent;
     PARAMETRIZE { itemPlayer = ITEM_UTILITY_UMBRELLA; itemOpponent = ITEM_NONE; }
     PARAMETRIZE { itemPlayer = ITEM_NONE;             itemOpponent = ITEM_UTILITY_UMBRELLA; }
     PARAMETRIZE { itemPlayer = ITEM_UTILITY_UMBRELLA; itemOpponent = ITEM_UTILITY_UMBRELLA; }
     GIVEN {
-        ASSUME(gItemsInfo[ITEM_UTILITY_UMBRELLA].holdEffect == HOLD_EFFECT_UTILITY_UMBRELLA);
-        PLAYER(SPECIES_WOBBUFFET) { Item(itemPlayer); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(itemOpponent); }
+        PLAYER(SPECIES_WOBBUFFET) { Item(itemPlayer); };
+        OPPONENT(SPECIES_WOBBUFFET) {Item(itemOpponent); };
     } WHEN {
         TURN { MOVE(player, MOVE_SUNNY_DAY); }
         TURN { MOVE(player, MOVE_HYDRO_STEAM); }

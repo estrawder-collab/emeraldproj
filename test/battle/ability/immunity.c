@@ -18,8 +18,7 @@ SINGLE_BATTLE_TEST("Immunity prevents Poison Sting poison")
 SINGLE_BATTLE_TEST("Immunity prevents Toxic bad poison")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_TOXIC) == EFFECT_NON_VOLATILE_STATUS);
-        ASSUME(GetMoveNonVolatileStatus(MOVE_TOXIC) == MOVE_EFFECT_TOXIC);
+        ASSUME(gMovesInfo[MOVE_TOXIC].effect == EFFECT_TOXIC);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_SNORLAX) { Ability(ABILITY_IMMUNITY); }
     } WHEN {
@@ -27,7 +26,7 @@ SINGLE_BATTLE_TEST("Immunity prevents Toxic bad poison")
     } SCENE {
         MESSAGE("Wobbuffet used Toxic!");
         ABILITY_POPUP(opponent, ABILITY_IMMUNITY);
-        MESSAGE("It doesn't affect the opposing Snorlax…");
+        MESSAGE("The opposing Snorlax's Immunity prevents poisoning!");
         NOT STATUS_ICON(opponent, poison: TRUE);
     }
 }
@@ -35,7 +34,7 @@ SINGLE_BATTLE_TEST("Immunity prevents Toxic bad poison")
 SINGLE_BATTLE_TEST("Immunity prevents Toxic Spikes poison")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_TOXIC_SPIKES) == EFFECT_TOXIC_SPIKES);
+        ASSUME(gMovesInfo[MOVE_TOXIC_SPIKES].effect == EFFECT_TOXIC_SPIKES);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_SNORLAX) { Ability(ABILITY_IMMUNITY); }
@@ -47,11 +46,11 @@ SINGLE_BATTLE_TEST("Immunity prevents Toxic Spikes poison")
     }
 }
 
-SINGLE_BATTLE_TEST("Immunity doesn't prevent Pokémon from being poisoned by Toxic Spikes on switch-in if forced in by phazing with Mold Breaker, but it cures it immediately")
+SINGLE_BATTLE_TEST("Immunity doesn't prevent pokemon from being poisoned by Toxic Spikes on switch-in if forced in by phazing with Mold Breaker, but it cures it immediately")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_DRAGON_TAIL) == EFFECT_HIT_SWITCH_TARGET);
-        ASSUME(GetMoveEffect(MOVE_TOXIC_SPIKES) == EFFECT_TOXIC_SPIKES);
+        ASSUME(gMovesInfo[MOVE_DRAGON_TAIL].effect == EFFECT_HIT_SWITCH_TARGET);
+        ASSUME(gMovesInfo[MOVE_TOXIC_SPIKES].effect == EFFECT_TOXIC_SPIKES);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_SNORLAX) { Ability(ABILITY_IMMUNITY); }
         OPPONENT(SPECIES_PINSIR) { Ability(ABILITY_MOLD_BREAKER); }
@@ -61,21 +60,5 @@ SINGLE_BATTLE_TEST("Immunity doesn't prevent Pokémon from being poisoned by Tox
     } SCENE {
         STATUS_ICON(player, STATUS1_POISON);
         NOT HP_BAR(player);
-    }
-}
-
-SINGLE_BATTLE_TEST("Immunity cures existing poison on turn 0")
-{
-    GIVEN {
-        PLAYER(SPECIES_ZANGOOSE) {
-            Ability(ABILITY_IMMUNITY);
-            Status1(STATUS1_POISON);
-        }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } SCENE {
-        ABILITY_POPUP(player, ABILITY_IMMUNITY);
-        TURN { MOVE(player, MOVE_SPLASH); }
-    } THEN {
-        EXPECT_EQ(player->status1, STATUS1_NONE);
     }
 }

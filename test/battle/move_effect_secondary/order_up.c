@@ -3,12 +3,12 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveAdditionalEffectById(MOVE_ORDER_UP, 0)->moveEffect == MOVE_EFFECT_ORDER_UP);
+    ASSUME(gMovesInfo[MOVE_ORDER_UP].additionalEffects[0].moveEffect == MOVE_EFFECT_ORDER_UP);
 }
 
 DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form")
 {
-    enum Species species = SPECIES_NONE;
+    u32 species = 0;
     PARAMETRIZE { species = SPECIES_TATSUGIRI_CURLY; }
     PARAMETRIZE { species = SPECIES_TATSUGIRI_DROOPY; }
     PARAMETRIZE { species = SPECIES_TATSUGIRI_STRETCHY; }
@@ -17,7 +17,7 @@ DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form")
         PLAYER(species) { Ability(ABILITY_COMMANDER); }
         PLAYER(SPECIES_DONDOZO);
         OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_VOLBEAT) { Ability(ABILITY_PRANKSTER); }
+        OPPONENT(SPECIES_VOLBEAT) { Ability(ABILITY_PRANKSTER); };
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_HAZE); MOVE(playerRight, MOVE_ORDER_UP, target: opponentLeft); }
     } SCENE {
@@ -37,8 +37,6 @@ DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form")
         case SPECIES_TATSUGIRI_STRETCHY:
             MESSAGE("Dondozo's Speed rose!");
             break;
-        default:
-            break;
         }
     } THEN {
         switch (species)
@@ -52,15 +50,13 @@ DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form")
         case SPECIES_TATSUGIRI_STRETCHY:
             EXPECT_EQ(playerRight->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
             break;
-        default:
-            break;
         }
     }
 }
 
 DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form even if Tatsugiri fainted inside Dondozo")
 {
-    enum Species species = SPECIES_NONE;
+    u32 species = 0;
     PARAMETRIZE { species = SPECIES_TATSUGIRI_CURLY; }
     PARAMETRIZE { species = SPECIES_TATSUGIRI_DROOPY; }
     PARAMETRIZE { species = SPECIES_TATSUGIRI_STRETCHY; }
@@ -69,9 +65,9 @@ DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form even if 
         PLAYER(species) { HP(1); Status1(STATUS1_POISON); Ability(ABILITY_COMMANDER); }
         PLAYER(SPECIES_DONDOZO);
         OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_VOLBEAT) { Ability(ABILITY_PRANKSTER); }
+        OPPONENT(SPECIES_VOLBEAT) { Ability(ABILITY_PRANKSTER); };
     } WHEN {
-        TURN {}
+        TURN { }
         TURN { MOVE(opponentRight, MOVE_HAZE); MOVE(playerRight, MOVE_ORDER_UP, target: opponentLeft); }
     } SCENE {
         ABILITY_POPUP(playerLeft, ABILITY_COMMANDER);
@@ -93,8 +89,6 @@ DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form even if 
         case SPECIES_TATSUGIRI_STRETCHY:
             MESSAGE("Dondozo's Speed rose!");
             break;
-        default:
-            break;
         }
     } THEN {
         switch (species)
@@ -107,8 +101,6 @@ DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form even if 
             break;
         case SPECIES_TATSUGIRI_STRETCHY:
             EXPECT_EQ(playerRight->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
-            break;
-        default:
             break;
         }
     }
@@ -131,7 +123,7 @@ DOUBLE_BATTLE_TEST("Order up does not boosts any stats if Dondozo is not affecte
 DOUBLE_BATTLE_TEST("Order Up is boosted by Sheer Force without removing the stat boosting effect")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_ENTRAINMENT) == EFFECT_ENTRAINMENT);
+        ASSUME(gMovesInfo[MOVE_ENTRAINMENT].effect == EFFECT_ENTRAINMENT);
         PLAYER(SPECIES_DONDOZO) { Speed(10); }
         PLAYER(SPECIES_TATSUGIRI_CURLY) { Speed(9); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(8); }
@@ -147,15 +139,15 @@ DOUBLE_BATTLE_TEST("Order Up is boosted by Sheer Force without removing the stat
 }
 DOUBLE_BATTLE_TEST("Order Up is always boosted by Sheer Force", s16 damage)
 {
-    enum Move move;
-    enum Ability ability;
+    u32 move;
+    u32 ability;
     PARAMETRIZE(move = MOVE_CELEBRATE, ability = ABILITY_STORM_DRAIN);
     PARAMETRIZE(move = MOVE_ENTRAINMENT, ability = ABILITY_STORM_DRAIN);
     PARAMETRIZE(move = MOVE_ENTRAINMENT, ability = ABILITY_COMMANDER);
 
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_HAZE) == EFFECT_HAZE);
-        ASSUME(GetMoveEffect(MOVE_ENTRAINMENT) == EFFECT_ENTRAINMENT);
+        ASSUME(gMovesInfo[MOVE_HAZE].effect == EFFECT_HAZE);
+        ASSUME(gMovesInfo[MOVE_ENTRAINMENT].effect == EFFECT_ENTRAINMENT);
         PLAYER(SPECIES_DONDOZO) { Speed(10); }
         PLAYER(SPECIES_TATSUGIRI_CURLY) { Speed(9); Ability(ability); }
         OPPONENT(SPECIES_TAUROS) { Speed(21); Ability(ABILITY_SHEER_FORCE); }

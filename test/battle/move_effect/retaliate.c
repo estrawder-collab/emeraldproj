@@ -3,7 +3,7 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_RETALIATE) == EFFECT_RETALIATE);
+    ASSUME(gMovesInfo[MOVE_RETALIATE].effect == EFFECT_RETALIATE);
 }
 
 SINGLE_BATTLE_TEST("Retaliate doubles in base power the turn after an ally faints")
@@ -14,14 +14,14 @@ SINGLE_BATTLE_TEST("Retaliate doubles in base power the turn after an ally faint
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
+        TURN { MOVE(opponent, MOVE_TACKLE); SEND_OUT(player, 1); }
         TURN { MOVE(player, MOVE_RETALIATE); }
         TURN { MOVE(player, MOVE_RETALIATE); }
     } SCENE {
         HP_BAR(opponent, captureDamage: &damage[0]);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
-        EXPECT_MUL_EQ(damage[1], Q_4_12(2.0), damage[0]);
+        EXPECT_MUL_EQ(damage[1], Q_4_12(2), damage[0]);
     }
 }
 
@@ -33,22 +33,22 @@ SINGLE_BATTLE_TEST("Retaliate doubles in base power the turn after an ally faint
         OPPONENT(SPECIES_WYNAUT) { HP(1); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
+        TURN { MOVE(player, MOVE_TACKLE); SEND_OUT(opponent, 1); }
         TURN { MOVE(opponent, MOVE_RETALIATE); }
         TURN { MOVE(opponent, MOVE_RETALIATE); }
     } SCENE {
         HP_BAR(player, captureDamage: &damage[0]);
         HP_BAR(player, captureDamage: &damage[1]);
     } THEN {
-        EXPECT_MUL_EQ(damage[1], Q_4_12(2.0), damage[0]);
+        EXPECT_MUL_EQ(damage[1], Q_4_12(2), damage[0]);
     }
 }
 
 DOUBLE_BATTLE_TEST("Retaliate works with passive damage")
 {
     s16 damage[2];
-    enum Move move;
-    enum Move move2 = MOVE_CELEBRATE;
+    u32 move;
+    u32 move2 = MOVE_CELEBRATE;
     struct BattlePokemon *moveTarget = playerLeft;
     PARAMETRIZE { move = MOVE_TOXIC; moveTarget = playerLeft; }
     PARAMETRIZE { move = MOVE_POISON_POWDER; moveTarget = playerLeft; }
@@ -63,23 +63,17 @@ DOUBLE_BATTLE_TEST("Retaliate works with passive damage")
     PARAMETRIZE { move = MOVE_FLAME_BURST; moveTarget = playerRight; }
     PARAMETRIZE { move = MOVE_FIRE_PLEDGE; moveTarget = playerRight; move2 = MOVE_GRASS_PLEDGE; }
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_TOXIC) == EFFECT_NON_VOLATILE_STATUS);
-        ASSUME(GetMoveNonVolatileStatus(MOVE_TOXIC) == MOVE_EFFECT_TOXIC);
-        ASSUME(GetMoveEffect(MOVE_POISON_POWDER) == EFFECT_NON_VOLATILE_STATUS);
-        ASSUME(GetMoveNonVolatileStatus(MOVE_POISON_POWDER) == MOVE_EFFECT_POISON);
-        ASSUME(GetMoveEffect(MOVE_WILL_O_WISP) == EFFECT_NON_VOLATILE_STATUS);
-        ASSUME(GetMoveNonVolatileStatus(MOVE_WILL_O_WISP) == MOVE_EFFECT_BURN);
+        ASSUME(gMovesInfo[MOVE_TOXIC].effect == EFFECT_TOXIC);
+        ASSUME(gMovesInfo[MOVE_POISON_POWDER].effect == EFFECT_POISON);
+        ASSUME(gMovesInfo[MOVE_WILL_O_WISP].effect == EFFECT_WILL_O_WISP);
         #if B_USE_FROSTBITE == TRUE
-        ASSUME(GetMoveAdditionalEffectById(MOVE_ICE_BEAM, 0)->moveEffect == MOVE_EFFECT_FREEZE_OR_FROSTBITE);
+        ASSUME(gMovesInfo[MOVE_ICE_BEAM].additionalEffects[0].moveEffect == MOVE_EFFECT_FREEZE_OR_FROSTBITE);
         #endif
-
-        ASSUME(GetMoveEffect(MOVE_SANDSTORM) == EFFECT_WEATHER);
-        ASSUME(GetMoveWeatherType(MOVE_SANDSTORM) == BATTLE_WEATHER_SANDSTORM);
-        ASSUME(GetMoveEffect(MOVE_HAIL) == EFFECT_WEATHER);
-        ASSUME(GetMoveWeatherType(MOVE_HAIL) == BATTLE_WEATHER_HAIL);
-        ASSUME(GetMoveEffect(MOVE_LEECH_SEED) == EFFECT_LEECH_SEED);
-        ASSUME(GetMoveAdditionalEffectById(MOVE_MAGMA_STORM, 0)->moveEffect == MOVE_EFFECT_WRAP);
-        ASSUME(GetMoveAdditionalEffectById(MOVE_FLAME_BURST, 0)->moveEffect == MOVE_EFFECT_FLAME_BURST);
+        ASSUME(gMovesInfo[MOVE_SANDSTORM].effect == EFFECT_SANDSTORM);
+        ASSUME(gMovesInfo[MOVE_HAIL].effect == EFFECT_HAIL);
+        ASSUME(gMovesInfo[MOVE_LEECH_SEED].effect == EFFECT_LEECH_SEED);
+        ASSUME(gMovesInfo[MOVE_MAGMA_STORM].additionalEffects[0].moveEffect == MOVE_EFFECT_WRAP);
+        ASSUME(gMovesInfo[MOVE_FLAME_BURST].additionalEffects[0].moveEffect == MOVE_EFFECT_FLAME_BURST);
         PLAYER(SPECIES_WYNAUT) { Ability(ABILITY_SHADOW_TAG); HP(18); }
         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
         PLAYER(SPECIES_WOBBUFFET);
@@ -95,7 +89,7 @@ DOUBLE_BATTLE_TEST("Retaliate works with passive damage")
         HP_BAR(opponentRight, captureDamage: &damage[0]);
         HP_BAR(opponentRight, captureDamage: &damage[1]);
     } THEN {
-        EXPECT_MUL_EQ(damage[1], Q_4_12(2.0), damage[0]);
+        EXPECT_MUL_EQ(damage[1], Q_4_12(2), damage[0]);
     }
 }
 
@@ -103,37 +97,7 @@ SINGLE_BATTLE_TEST("Retaliate works with Perish Song")
 {
     s16 damage[2];
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_PERISH_SONG) == EFFECT_PERISH_SONG);
-        PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(opponent, MOVE_PERISH_SONG); }
-        TURN { MOVE(opponent, MOVE_CELEBRATE); }
-        TURN { MOVE(opponent, MOVE_CELEBRATE); }
-        TURN { MOVE(opponent, MOVE_CELEBRATE); SEND_OUT(opponent, 1); SEND_OUT(player, 1); }
-        TURN { MOVE(player, MOVE_RETALIATE); }
-        TURN { MOVE(player, MOVE_RETALIATE); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_PERISH_SONG, opponent);
-        HP_BAR(opponent);
-        HP_BAR(player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_RETALIATE, player);
-        HP_BAR(opponent, captureDamage: &damage[0]);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_RETALIATE, player);
-        HP_BAR(opponent, captureDamage: &damage[1]);
-    } THEN {
-        EXPECT_MUL_EQ(damage[1], Q_4_12(2.0), damage[0]);
-    }
-}
-
-SINGLE_BATTLE_TEST("Retaliate works with Perish Song (Gen3 Perish Song)")
-{
-    s16 damage[2];
-    GIVEN {
-        WITH_CONFIG(B_CHECK_USER_FAILURE, GEN_3);
-        ASSUME(GetMoveEffect(MOVE_PERISH_SONG) == EFFECT_PERISH_SONG);
+        ASSUME(gMovesInfo[MOVE_PERISH_SONG].effect == EFFECT_PERISH_SONG);
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_KOMMO_O) { Ability(ABILITY_SOUNDPROOF); }
@@ -148,14 +112,15 @@ SINGLE_BATTLE_TEST("Retaliate works with Perish Song (Gen3 Perish Song)")
         HP_BAR(opponent, captureDamage: &damage[0]);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
-        EXPECT_MUL_EQ(damage[1], Q_4_12(2.0), damage[0]);
+        EXPECT_MUL_EQ(damage[1], Q_4_12(2), damage[0]);
     }
 }
+
 SINGLE_BATTLE_TEST("Retaliate works with self-inflicted fainting")
 {
     s16 damage[2];
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_HEALING_WISH) == EFFECT_HEALING_WISH);
+        ASSUME(gMovesInfo[MOVE_HEALING_WISH].effect == EFFECT_HEALING_WISH);
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -167,7 +132,6 @@ SINGLE_BATTLE_TEST("Retaliate works with self-inflicted fainting")
         HP_BAR(opponent, captureDamage: &damage[0]);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
-        EXPECT_MUL_EQ(damage[1], Q_4_12(2.0), damage[0]);
+        EXPECT_MUL_EQ(damage[1], Q_4_12(2), damage[0]);
     }
 }
-

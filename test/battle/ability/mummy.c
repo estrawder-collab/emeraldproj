@@ -3,23 +3,21 @@
 
 SINGLE_BATTLE_TEST("Mummy/Lingering Aroma replace the attacker's ability on contact")
 {
-    enum Move move;
-    enum Species species;
-    enum Ability ability;
+    u32 move, ability, species;
 
     PARAMETRIZE { move = MOVE_AQUA_JET; ability = ABILITY_MUMMY; species = SPECIES_YAMASK; }
-    PARAMETRIZE { move = MOVE_WATER_GUN; ability = ABILITY_MUMMY; species = SPECIES_YAMASK; }
+    PARAMETRIZE { move = MOVE_WATER_GUN; ability = ABILITY_MUMMY; species = SPECIES_YAMASK;}
     PARAMETRIZE { move = MOVE_AQUA_JET; ability = ABILITY_LINGERING_AROMA; species = SPECIES_OINKOLOGNE; }
     PARAMETRIZE { move = MOVE_WATER_GUN; ability = ABILITY_LINGERING_AROMA; species = SPECIES_OINKOLOGNE; }
     GIVEN {
-        ASSUME(MoveMakesContact(MOVE_AQUA_JET));
-        ASSUME(!MoveMakesContact(MOVE_WATER_GUN));
+        ASSUME(gMovesInfo[MOVE_AQUA_JET].makesContact);
+        ASSUME(!gMovesInfo[MOVE_WATER_GUN].makesContact);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(species) { Ability(ability); }
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
-        if (MoveMakesContact(move)) {
+        if (gMovesInfo[move].makesContact) {
             ABILITY_POPUP(opponent, ability);
             if (ability == ABILITY_MUMMY)
                 MESSAGE("Wobbuffet acquired Mummy!");
@@ -39,14 +37,13 @@ SINGLE_BATTLE_TEST("Mummy/Lingering Aroma replace the attacker's ability on cont
 
 SINGLE_BATTLE_TEST("Mummy and Lingering Aroma don't replace each other")
 {
-    enum Species species1, species2;
-    enum Ability ability1, ability2; 
+    u32 ability1, species1, ability2, species2;
 
     PARAMETRIZE { ability1 = ability2 = ABILITY_MUMMY; species1 = species2 = SPECIES_YAMASK; }
     PARAMETRIZE { ability1 = ABILITY_MUMMY; species1 = SPECIES_YAMASK; ability2 = ABILITY_LINGERING_AROMA; species2 = SPECIES_OINKOLOGNE; }
     PARAMETRIZE { ability1 = ability2 = ABILITY_LINGERING_AROMA; species1 = species2 = SPECIES_OINKOLOGNE; }
     GIVEN {
-        ASSUME(MoveMakesContact(MOVE_AQUA_JET));
+        ASSUME(gMovesInfo[MOVE_AQUA_JET].makesContact);
         PLAYER(species1) { Ability(ability1); Speed(2); }
         OPPONENT(species2) { Ability(ability2); Speed(1); }
     } WHEN {
@@ -69,8 +66,7 @@ SINGLE_BATTLE_TEST("Mummy and Lingering Aroma don't replace each other")
 
 SINGLE_BATTLE_TEST("Mummy doesn't replace abilities that can't be suppressed")
 {
-    enum Species species;
-    enum Ability ability;
+    u32 species, ability;
 
     PARAMETRIZE { species = SPECIES_ARCEUS; ability = ABILITY_MULTITYPE; }
     PARAMETRIZE { species = SPECIES_AEGISLASH; ability = ABILITY_STANCE_CHANGE; }
@@ -86,16 +82,17 @@ SINGLE_BATTLE_TEST("Mummy doesn't replace abilities that can't be suppressed")
     PARAMETRIZE { species = SPECIES_CALYREX_ICE; ability = ABILITY_AS_ONE_ICE_RIDER; }
     PARAMETRIZE { species = SPECIES_CALYREX_SHADOW; ability = ABILITY_AS_ONE_SHADOW_RIDER; }
     PARAMETRIZE { species = SPECIES_PALAFIN_ZERO; ability = ABILITY_ZERO_TO_HERO; }
+    PARAMETRIZE { species = SPECIES_TATSUGIRI; ability = ABILITY_COMMANDER; }
 
     GIVEN {
-        PLAYER(SPECIES_YAMASK) { Ability(ABILITY_MUMMY); }
+        PLAYER(SPECIES_YAMASK);
         OPPONENT(species) { Ability(ability); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_AQUA_JET); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_JET, opponent);
-        NOT ABILITY_POPUP(player, ABILITY_MUMMY);
-    } THEN {
-        EXPECT(opponent->ability == ability);
+        NONE_OF {
+            ABILITY_POPUP(opponent, ABILITY_MUMMY);
+        }
     }
 }

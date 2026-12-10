@@ -96,7 +96,7 @@ struct WirelessLink_Group
 struct UnionRoomObject
 {
     u8 state;
-    u8 gfxId;
+    u16 gfxId;
     s8 animState;
     u8 schedAnim;
 };
@@ -138,9 +138,9 @@ struct UnionRoomTrade
     u16 type;
     u32 playerPersonality;
     u8 offerPlayerId;
-    enum Species playerSpecies;
+    u16 playerSpecies;
     u16 playerLevel;
-    enum Species species;
+    u16 species;
     u16 level;
     u32 personality;
 };
@@ -148,11 +148,12 @@ struct UnionRoomTrade
 extern u8 gPlayerCurrActivity;
 extern struct RfuGameCompatibilityData gRfuPartnerCompatibilityData;
 
-extern enum Species gUnionRoomOfferedSpecies;
-extern enum Type gUnionRoomRequestedMonType;
+extern u16 gUnionRoomOfferedSpecies;
+extern u8 gUnionRoomRequestedMonType;
 
 u8 CreateTask_CreateTradeMenu(void);
 void SetUsingUnionRoomStartMenu(void);
+void SetUsingUnionRoomLMenu(void);
 void CreateTask_LinkMysteryGiftWithFriend(u32 activity);
 void CreateTask_LinkMysteryGiftOverWireless(u32 activity);
 void CreateTask_SendMysteryGift(u32 activity);

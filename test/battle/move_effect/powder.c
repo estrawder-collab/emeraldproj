@@ -3,9 +3,9 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveEffect(MOVE_POWDER) == EFFECT_POWDER);
-    ASSUME(IsPowderMove(MOVE_POWDER));
-    ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
+    ASSUME(gMovesInfo[MOVE_POWDER].effect == EFFECT_POWDER);
+    ASSUME(gMovesInfo[MOVE_POWDER].powderMove == TRUE);
+    ASSUME(gMovesInfo[MOVE_EMBER].type == TYPE_FIRE);
 }
 
 
@@ -41,7 +41,7 @@ SINGLE_BATTLE_TEST("Powder blocks the target's Fire type moves and consumes PP")
             HP_BAR(opponent);
         }
     } THEN {
-        EXPECT_EQ(player->pp[0], GetMovePP(MOVE_EMBER) - 1);
+        EXPECT_EQ(player->pp[0], gMovesInfo[MOVE_EMBER].pp - 1);
     }
 }
 
@@ -80,27 +80,10 @@ SINGLE_BATTLE_TEST("Powder doesn't damage target if it has Magic Guard")
     }
 }
 
-SINGLE_BATTLE_TEST("Powder damages the target under heavy rain (Gen 6)")
+SINGLE_BATTLE_TEST("Powder doesn't damage target under heavy rain")
 {
     GIVEN {
-        WITH_CONFIG(B_POWDER_STATUS_HEAVY_RAIN, GEN_6);
-        PLAYER(SPECIES_KYOGRE_PRIMAL) { Ability(ABILITY_PRIMORDIAL_SEA); }
-        OPPONENT(SPECIES_VIVILLON);
-    } WHEN {
-        TURN { MOVE(opponent, MOVE_POWDER); MOVE(player, MOVE_EMBER); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_POWDER, opponent);
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, player);
-        HP_BAR(player);
-    } THEN {
-        EXPECT_LT(player->hp, player->maxHP);
-    }
-}
-
-SINGLE_BATTLE_TEST("Powder doesn't damage target under heavy rain (Gen 7+)")
-{
-    GIVEN {
-        WITH_CONFIG(B_POWDER_STATUS_HEAVY_RAIN, GEN_7);
+        ASSUME(B_POWDER_RAIN >= GEN_7);
         PLAYER(SPECIES_KYOGRE_PRIMAL) { Ability(ABILITY_PRIMORDIAL_SEA); }
         OPPONENT(SPECIES_VIVILLON);
     } WHEN {
@@ -109,7 +92,7 @@ SINGLE_BATTLE_TEST("Powder doesn't damage target under heavy rain (Gen 7+)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POWDER, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, player);
-            HP_BAR(player);
+            HP_BAR(opponent);
         }
     } THEN {
         EXPECT_EQ(player->maxHP, player->hp);
@@ -149,11 +132,10 @@ DOUBLE_BATTLE_TEST("Powder fails if target is already affected by Powder")
     }
 }
 
-SINGLE_BATTLE_TEST("Powder fails if the target is Grass type (Gen6+)")
+SINGLE_BATTLE_TEST("Powder fails if the target is Grass type")
 {
     GIVEN {
-        WITH_CONFIG(B_POWDER_GRASS, GEN_6);
-        ASSUME(GetSpeciesType(SPECIES_VENUSAUR, 0) == TYPE_GRASS || GetSpeciesType(SPECIES_VENUSAUR, 1) == TYPE_GRASS);
+        ASSUME(gSpeciesInfo[SPECIES_VENUSAUR].types[0] == TYPE_GRASS || gSpeciesInfo[SPECIES_VENUSAUR].types[1] == TYPE_GRASS);
         PLAYER(SPECIES_VENUSAUR);
         OPPONENT(SPECIES_VIVILLON);
     } WHEN {
@@ -165,10 +147,9 @@ SINGLE_BATTLE_TEST("Powder fails if the target is Grass type (Gen6+)")
     }
 }
 
-SINGLE_BATTLE_TEST("Powder fails if the target has Overcoat (Gen6+)")
+SINGLE_BATTLE_TEST("Powder fails if the target has Overcoat")
 {
     GIVEN {
-        WITH_CONFIG(B_POWDER_OVERCOAT, GEN_6);
         PLAYER(SPECIES_FORRETRESS) { Ability(ABILITY_OVERCOAT); }
         OPPONENT(SPECIES_VIVILLON);
     } WHEN {
@@ -183,8 +164,8 @@ SINGLE_BATTLE_TEST("Powder fails if the target has Overcoat (Gen6+)")
 DOUBLE_BATTLE_TEST("Powder still blocks the target's Fire type moves even if it was given Grass type")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE) == EFFECT_THIRD_TYPE);
-        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE) == TYPE_GRASS);
+        ASSUME(gMovesInfo[MOVE_FORESTS_CURSE].effect == EFFECT_THIRD_TYPE);
+        ASSUME(gMovesInfo[MOVE_FORESTS_CURSE].argument == TYPE_GRASS);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_TREVENANT);
@@ -204,7 +185,7 @@ DOUBLE_BATTLE_TEST("Powder still blocks the target's Fire type moves even if it 
 DOUBLE_BATTLE_TEST("Powder still blocks the target's Fire type moves even if it was given Overcoat")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_DOODLE) == EFFECT_DOODLE);
+        ASSUME(gMovesInfo[MOVE_DOODLE].effect == EFFECT_DOODLE);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_FORRETRESS) { Ability(ABILITY_OVERCOAT); }
@@ -223,21 +204,17 @@ DOUBLE_BATTLE_TEST("Powder still blocks the target's Fire type moves even if it 
     }
 }
 
-SINGLE_BATTLE_TEST("Powder prevents Protean/Libero from changing its user to Fire type")
+SINGLE_BATTLE_TEST("Powder prevents Protean from changing its user to Fire type")
 {
-    enum Ability ability;
-    enum Species species;
-    PARAMETRIZE { ability = ABILITY_PROTEAN; species = SPECIES_GRENINJA; }
-    PARAMETRIZE { ability = ABILITY_LIBERO;  species = SPECIES_RABOOT; }
     GIVEN {
-        PLAYER(species) { Ability(ability); }
+        PLAYER(SPECIES_GRENINJA) { Ability(ABILITY_PROTEAN); }
         OPPONENT(SPECIES_VIVILLON);
     } WHEN {
         TURN { MOVE(opponent, MOVE_POWDER); MOVE(player, MOVE_EMBER); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POWDER, opponent);
         NONE_OF {
-            ABILITY_POPUP(player, ability);
+            ABILITY_POPUP(player, ABILITY_PROTEAN);
             ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, player);
             HP_BAR(opponent);
         }
@@ -247,8 +224,8 @@ SINGLE_BATTLE_TEST("Powder prevents Protean/Libero from changing its user to Fir
 SINGLE_BATTLE_TEST("Powder doesn't prevent a Fire move from thawing its user out")
 {
     GIVEN {
-        ASSUME(MoveThawsUser(MOVE_FLAME_WHEEL));
-        ASSUME(GetMoveType(MOVE_FLAME_WHEEL) == TYPE_FIRE);
+        ASSUME(gMovesInfo[MOVE_FLAME_WHEEL].thawsUser);
+        ASSUME(gMovesInfo[MOVE_FLAME_WHEEL].type == TYPE_FIRE);
         PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FREEZE); }
         OPPONENT(SPECIES_VIVILLON);
     } WHEN {
@@ -267,7 +244,7 @@ SINGLE_BATTLE_TEST("Powder doesn't prevent a Fire move from thawing its user out
 SINGLE_BATTLE_TEST("Powder doesn't consume Berry from Fire type Natural Gift but prevents using the move")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_NATURAL_GIFT) == EFFECT_NATURAL_GIFT);
+        ASSUME(gMovesInfo[MOVE_NATURAL_GIFT].effect == EFFECT_NATURAL_GIFT);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CHERI_BERRY); }
         OPPONENT(SPECIES_VIVILLON);
     } WHEN {
@@ -285,17 +262,17 @@ SINGLE_BATTLE_TEST("Powder doesn't consume Berry from Fire type Natural Gift but
 
 DOUBLE_BATTLE_TEST("Powder damages a target using Shell Trap even if it wasn't hit by a Physical move")
 {
-    enum Move move;
-    PARAMETRIZE { move = MOVE_SCRATCH; }
+    u32 move;
+    PARAMETRIZE { move = MOVE_TACKLE; }
     PARAMETRIZE { move = MOVE_EMBER; }
-    PARAMETRIZE { move = MOVE_TICKLE; }
+    PARAMETRIZE { move = MOVE_TICKLE;}
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_SHELL_TRAP) == EFFECT_SHELL_TRAP);
-        ASSUME(GetMoveType(MOVE_SHELL_TRAP) == TYPE_FIRE);
-        ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
-        ASSUME(GetMoveCategory(MOVE_EMBER) == DAMAGE_CATEGORY_SPECIAL);
-        ASSUME(GetMoveCategory(MOVE_TICKLE) == DAMAGE_CATEGORY_STATUS);
-        ASSUME_STAT_CHANGE(MOVE_TICKLE, attack: -1, defense: -1);
+        ASSUME(gMovesInfo[MOVE_SHELL_TRAP].effect == EFFECT_SHELL_TRAP);
+        ASSUME(gMovesInfo[MOVE_SHELL_TRAP].type == TYPE_FIRE);
+        ASSUME(gMovesInfo[MOVE_TACKLE].category == DAMAGE_CATEGORY_PHYSICAL);
+        ASSUME(gMovesInfo[MOVE_EMBER].category == DAMAGE_CATEGORY_SPECIAL);
+        ASSUME(gMovesInfo[MOVE_TICKLE].category == DAMAGE_CATEGORY_STATUS);
+        ASSUME(gMovesInfo[MOVE_TICKLE].effect == EFFECT_TICKLE);
         PLAYER(SPECIES_TURTONATOR);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WYNAUT);

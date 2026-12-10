@@ -11,6 +11,7 @@
 
 static void AnimTask_Rollout_Step(u8 taskId);
 static void AnimRolloutParticle(struct Sprite *);
+static void AnimRockTomb(struct Sprite *);
 static void AnimRockTomb_Step(struct Sprite *sprite);
 static void AnimRockScatter(struct Sprite *);
 static void AnimRockScatter_Step(struct Sprite *sprite);
@@ -53,6 +54,8 @@ const struct SpriteTemplate gFallingRockSpriteTemplate =
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlyingRock,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimFallingRock,
 };
 
@@ -62,6 +65,8 @@ const struct SpriteTemplate gRockFragmentSpriteTemplate =
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlyingRock,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimRockFragment,
 };
 
@@ -70,6 +75,9 @@ const struct SpriteTemplate gSwirlingDirtSpriteTemplate =
     .tileTag = ANIM_TAG_MUD_SAND,
     .paletteTag = ANIM_TAG_MUD_SAND,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimParticleInVortex,
 };
 
@@ -92,6 +100,7 @@ const struct SpriteTemplate gWhirlpoolSpriteTemplate =
     .paletteTag = ANIM_TAG_WATER_ORB,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gAnims_WaterMudOrb,
+    .images = NULL,
     .affineAnims = gAffineAnims_Whirlpool,
     .callback = AnimParticleInVortex,
 };
@@ -102,6 +111,8 @@ const struct SpriteTemplate gFireSpinSpriteTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_BasicFire,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimParticleInVortex,
 };
 
@@ -110,6 +121,9 @@ const struct SpriteTemplate gFlyingSandCrescentSpriteTemplate =
     .tileTag = ANIM_TAG_FLYING_DIRT,
     .paletteTag = ANIM_TAG_FLYING_DIRT,
     .oam = &gOamData_AffineOff_ObjNormal_32x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimFlyingSandCrescent,
 };
 
@@ -160,7 +174,7 @@ static const union AnimCmd sAnim_Rock_Smallest[] =
     ANIMCMD_END,
 };
 
-const union AnimCmd *const sAnims_BasicRock[] =
+static const union AnimCmd *const sAnims_BasicRock[] =
 {
     sAnim_Rock_Biggest,
     sAnim_Rock_Bigger,
@@ -176,6 +190,8 @@ const struct SpriteTemplate gAncientPowerRockSpriteTemplate =
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = sAnims_BasicRock,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimRaiseSprite,
 };
 
@@ -184,6 +200,9 @@ const struct SpriteTemplate gRolloutMudSpriteTemplate =
     .tileTag = ANIM_TAG_MUD_SAND,
     .paletteTag = ANIM_TAG_MUD_SAND,
     .oam = &gOamData_AffineOff_ObjNormal_8x8,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimRolloutParticle,
 };
 
@@ -192,6 +211,9 @@ const struct SpriteTemplate gRolloutRockSpriteTemplate =
     .tileTag = ANIM_TAG_ROCKS,
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimRolloutParticle,
 };
 
@@ -201,6 +223,8 @@ const struct SpriteTemplate gRockTombRockSpriteTemplate =
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = sAnims_BasicRock,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimRockTomb,
 };
 
@@ -228,6 +252,7 @@ const struct SpriteTemplate gRockBlastRockSpriteTemplate =
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = sAnims_BasicRock,
+    .images = NULL,
     .affineAnims = gAffineAnims_BasicRock,
     .callback = AnimRockBlastRock,
 };
@@ -238,6 +263,7 @@ const struct SpriteTemplate gRockScatterSpriteTemplate =
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = sAnims_BasicRock,
+    .images = NULL,
     .affineAnims = gAffineAnims_BasicRock,
     .callback = AnimRockScatter,
 };
@@ -248,6 +274,7 @@ const struct SpriteTemplate gTwisterRockSpriteTemplate =
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = &sAnims_BasicRock[4],
+    .images = NULL,
     .affineAnims = gAffineAnims_BasicRock,
     .callback = AnimMoveTwisterParticle,
 };
@@ -258,6 +285,7 @@ const struct SpriteTemplate gWeatherBallRockDownSpriteTemplate =
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = &sAnims_BasicRock[2],
+    .images = NULL,
     .affineAnims = gAffineAnims_BasicRock,
     .callback = AnimWeatherBallDown,
 };
@@ -268,6 +296,8 @@ const struct SpriteTemplate gStoneEdgeSpriteTemplate =
     .paletteTag = ANIM_TAG_STONE_EDGE,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_BasicFire,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimParticleInVortex,
 };
 
@@ -276,6 +306,9 @@ const struct SpriteTemplate gStealthRockSpriteTemplate =
     .tileTag = ANIM_TAG_STEALTH_ROCK,
     .paletteTag = ANIM_TAG_STEALTH_ROCK,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimStealthRock,
 };
 
@@ -300,6 +333,7 @@ const struct SpriteTemplate gCrushGripHandTemplate =
     .paletteTag = ANIM_TAG_ACUPRESSURE,
     .oam = &gOamData_AffineNormal_ObjNormal_32x32,
     .anims = sAnims_BasicRock,
+    .images = NULL,
     .affineAnims = sSpriteAffineAnimTable_CrushGripHand,
     .callback = AnimRockBlastRock
 };
@@ -309,6 +343,9 @@ const struct SpriteTemplate gSeedFlareGreenWavesTemplate =
     .tileTag = ANIM_TAG_FLYING_DIRT,
     .paletteTag = ANIM_TAG_LEAF,
     .oam = &gOamData_AffineOff_ObjNormal_32x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimFlyingSandCrescent
 };
 
@@ -318,6 +355,8 @@ const struct SpriteTemplate gMakingItRainTemplate =
     .paletteTag = ANIM_TAG_COIN,
     .oam = &gOamData_AffineNormal_ObjNormal_16x16,
     .anims = gCoinAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimFallingRock,
 };
 
@@ -326,6 +365,9 @@ const struct SpriteTemplate gFallingSeedSpriteTemplate =
     .tileTag = ANIM_TAG_SEED,
     .paletteTag = ANIM_TAG_SEED,
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimFallingRock,
 };
 
@@ -336,7 +378,7 @@ static void AnimStealthRock(struct Sprite *sprite)
     InitSpritePosToAnimAttacker(sprite, TRUE);
     SetAverageBattlerPositions(gBattleAnimTarget, FALSE, &x, &y);
 
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         gBattleAnimArgs[2] = -gBattleAnimArgs[2];
 
     sprite->data[0] = gBattleAnimArgs[4];
@@ -412,7 +454,7 @@ void AnimRockFragment(struct Sprite *sprite)
     StartSpriteAnim(sprite, gBattleAnimArgs[5]);
     AnimateSprite(sprite);
 
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         sprite->x -= gBattleAnimArgs[0];
     else
         sprite->x += gBattleAnimArgs[0];
@@ -443,11 +485,14 @@ void AnimRockFragment(struct Sprite *sprite)
 // args[6] - attacker or target
 void AnimParticleInVortex(struct Sprite *sprite)
 {
-    enum AnimBattler animBattler = gBattleAnimArgs[6];
-    if (IsDoubleBattle() && GetMoveTarget(gAnimMoveIndex) == TARGET_BOTH)
+    if (IsDoubleBattle()
+    && (gAnimMoveIndex == MOVE_BLEAKWIND_STORM 
+     || gAnimMoveIndex == MOVE_SANDSEAR_STORM
+     || gAnimMoveIndex == MOVE_SPRINGTIDE_STORM
+     || gAnimMoveIndex == MOVE_WILDBOLT_STORM))
         InitSpritePosToAnimTargetsCentre(sprite, FALSE);
     else
-        InitSpritePosToAnimBattler(animBattler, sprite, FALSE);
+        InitSpritePosToAnimBattler(gBattleAnimArgs[6], sprite, FALSE);
 
     sprite->data[0] = gBattleAnimArgs[3];
     sprite->data[1] = gBattleAnimArgs[2];
@@ -469,11 +514,6 @@ static void AnimParticleInVortex_Step(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
     }
 }
-
-#define tBlendTimer     data[10]
-#define tBlend          data[11]
-#define tFullAlphaTimer data[11] // not a typo; this data field is used for multiple purposes
-#define tState          data[12]
 
 void AnimTask_LoadSandstormBackground(u8 taskId)
 {
@@ -497,9 +537,9 @@ void AnimTask_LoadSandstormBackground(u8 taskId)
     GetBattleAnimBg1Data(&animBg);
     AnimLoadCompressedBgGfx(animBg.bgId, gBattleAnimBgImage_Sandstorm, animBg.tilesOffset);
     AnimLoadCompressedBgTilemapHandleContest(&animBg, gBattleAnimBgTilemap_Sandstorm, FALSE);
-    LoadPalette(gBattleAnimSpritePal_FlyingDirt, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
+    LoadCompressedPalette(gBattleAnimSpritePal_FlyingDirt, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
 
-    if (gBattleAnimArgs[0] && !IsOnPlayerSide(gBattleAnimAttacker))
+    if (gBattleAnimArgs[0] && GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         var0 = 1;
 
     gTasks[taskId].data[0] = var0;
@@ -517,45 +557,45 @@ static void AnimTask_LoadSandstormBackground_Step(u8 taskId)
 
     gBattle_BG1_Y += -1;
 
-    switch (gTasks[taskId].tState)
+    switch (gTasks[taskId].data[12])
     {
     case 0:
-        if (++gTasks[taskId].tBlendTimer == 4)
+        if (++gTasks[taskId].data[10] == 4)
         {
-            gTasks[taskId].tBlendTimer = 0;
-            gTasks[taskId].tBlend++;
-            SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(gTasks[taskId].tBlend, 16 - gTasks[taskId].tBlend));
-            if (gTasks[taskId].tBlend == 7)
+            gTasks[taskId].data[10] = 0;
+            gTasks[taskId].data[11]++;
+            SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(gTasks[taskId].data[11], 16 - gTasks[taskId].data[11]));
+            if (gTasks[taskId].data[11] == 7)
             {
-                gTasks[taskId].tState++;
-                gTasks[taskId].tFullAlphaTimer = 0;
+                gTasks[taskId].data[12]++;
+                gTasks[taskId].data[11] = 0;
             }
         }
         break;
     case 1:
-        if (++gTasks[taskId].tFullAlphaTimer == 101)
+        if (++gTasks[taskId].data[11] == 101)
         {
-            gTasks[taskId].tBlend = 7;
-            gTasks[taskId].tState++;
+            gTasks[taskId].data[11] = 7;
+            gTasks[taskId].data[12]++;
         }
         break;
     case 2:
-        if (++gTasks[taskId].tBlendTimer == 4)
+        if (++gTasks[taskId].data[10] == 4)
         {
-            gTasks[taskId].tBlendTimer = 0;
-            gTasks[taskId].tBlend--;
-            SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(gTasks[taskId].tBlend, 16 - gTasks[taskId].tBlend));
-            if (gTasks[taskId].tBlend == 0)
+            gTasks[taskId].data[10] = 0;
+            gTasks[taskId].data[11]--;
+            SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(gTasks[taskId].data[11], 16 - gTasks[taskId].data[11]));
+            if (gTasks[taskId].data[11] == 0)
             {
-                gTasks[taskId].tState++;
-                gTasks[taskId].tFullAlphaTimer = 0;
+                gTasks[taskId].data[12]++;
+                gTasks[taskId].data[11] = 0;
             }
         }
         break;
     case 3:
         GetBattleAnimBg1Data(&animBg);
         ClearBattleAnimBg(animBg.bgId);
-        gTasks[taskId].tState++;
+        gTasks[taskId].data[12]++;
         break;
     case 4:
         if (!IsContest())
@@ -571,36 +611,21 @@ static void AnimTask_LoadSandstormBackground_Step(u8 taskId)
     }
 }
 
-#undef tBlendTimer
-#undef tBlend
-#undef tFullAlphaTimer
-#undef tState
-
 // Animates the sprites that fly diagonally across the screen
 // in Sandstorm and Heat Wave.
-
-#define sState       data[0]
-#define sVelocityX   data[1] // 256ths of a pixel // init'd from gBattleAnimArgs[1]
-#define sVelocityY   data[2] // 256ths of a pixel // init'd from gBattleAnimArgs[2]
-#define sFractionalX data[3] // 256ths of a pixel
-#define sFractionalY data[4] // 256ths of a pixel
-#define sMirroredX   data[5] // init'd from gBattleAnimArgs[3]
-
-// The fields named "velocity" are arguably more like "acceleration,"
-// and the fields named "fractional" are arguably more like "velocity."
-//
-// ...is what I WOULD say if the "fractional" fields weren't AND'd with
-// 0xFF after every frame.
-
+// arg 0: initial y pixel offset
+// arg 1: projectile speed
+// arg 2: y pixel drop
+// arg 3: ??? unknown (possibly a color bit)
 void AnimFlyingSandCrescent(struct Sprite *sprite)
 {
-    if (sprite->sState == 0)
+    if (sprite->data[0] == 0)
     {
-        if (gBattleAnimArgs[3] != 0 && !IsOnPlayerSide(gBattleAnimAttacker))
+        if (gBattleAnimArgs[3] != 0 && GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
         {
             sprite->x = DISPLAY_WIDTH + 64;
             gBattleAnimArgs[1] = -gBattleAnimArgs[1];
-            sprite->sMirroredX = 1;
+            sprite->data[5] = 1;
             sprite->oam.matrixNum = ST_OAM_HFLIP;
         }
         else
@@ -610,18 +635,18 @@ void AnimFlyingSandCrescent(struct Sprite *sprite)
 
         sprite->y = gBattleAnimArgs[0];
         SetSubspriteTables(sprite, sFlyingSandSubspriteTable);
-        sprite->sVelocityX = gBattleAnimArgs[1];
-        sprite->sVelocityY = gBattleAnimArgs[2];
-        sprite->sState++;
+        sprite->data[1] = gBattleAnimArgs[1];
+        sprite->data[2] = gBattleAnimArgs[2];
+        sprite->data[0]++;
     }
     else
     {
-        sprite->sFractionalX += sprite->sVelocityX;
-        sprite->sFractionalY += sprite->sVelocityY;
-        sprite->x2 += (sprite->sFractionalX >> 8);
-        sprite->y2 += (sprite->sFractionalY >> 8);
-        sprite->sFractionalX &= 0xFF;
-        sprite->sFractionalY &= 0xFF;
+        sprite->data[3] += sprite->data[1];
+        sprite->data[4] += sprite->data[2];
+        sprite->x2 += (sprite->data[3] >> 8);
+        sprite->y2 += (sprite->data[4] >> 8);
+        sprite->data[3] &= 0xFF;
+        sprite->data[4] &= 0xFF;
 
         if (sprite->data[5] == 0)
         {
@@ -636,13 +661,6 @@ void AnimFlyingSandCrescent(struct Sprite *sprite)
         }
     }
 }
-
-#undef sState
-#undef sVelocityX
-#undef sVelocityY
-#undef sFractionalX
-#undef sFractionalY
-#undef sMirroredX
 
 // Animates the rising rocks in Ancient Power.
 // arg 0: initial x pixel offset
@@ -677,7 +695,7 @@ void AnimTask_Rollout(u8 taskId)
     var2 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
     var3 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 24;
 
-    if (GetPartnerBattler(gBattleAnimAttacker) == gBattleAnimTarget)
+    if (BATTLE_PARTNER(gBattleAnimAttacker) == gBattleAnimTarget)
         var3 = var1;
 
     rolloutCounter = GetRolloutCounter();
@@ -719,12 +737,12 @@ void AnimTask_TectonicRageRollout(u8 taskId)
 
     task = &gTasks[taskId];
 
-    var0 = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-    var1 = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y) + 24;
-    var2 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
-    var3 = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 24;
+    var0 = GetBattlerSpriteCoord(gBattleAnimAttacker, 2);
+    var1 = GetBattlerSpriteCoord(gBattleAnimAttacker, 1) + 24;
+    var2 = GetBattlerSpriteCoord(gBattleAnimTarget, 2);
+    var3 = GetBattlerSpriteCoord(gBattleAnimTarget, 1) + 24;
 
-    if (GetPartnerBattler(gBattleAnimAttacker) == gBattleAnimTarget)
+    if (BATTLE_PARTNER(gBattleAnimAttacker) == gBattleAnimTarget)
         var3 = var1;
 
     task->data[8] = 48 - (rolloutCounter * 8);  //rollout speed
@@ -852,17 +870,11 @@ static void CreateRolloutDirtSprite(struct Task *task)
         return;
     }
 
-    if (!TryLoadSpriteAssets(spriteTemplate))
-    {
-        //  Unsure how to exit this task
-        return;
-    }
-
     x = task->data[2] >> 3;
     y = task->data[3] >> 3;
     x += (task->data[12] * 4);
 
-    spriteId = CreateSpriteUnchecked(spriteTemplate, x, y, 35);
+    spriteId = CreateSprite(spriteTemplate, x, y, 35);
     if (spriteId != MAX_SPRITES)
     {
         gSprites[spriteId].data[0] = 18;
@@ -892,10 +904,15 @@ static void AnimRolloutParticle(struct Sprite *sprite)
 
 static u8 GetRolloutCounter(void)
 {
-    return gAnimDisableStructPtr->rolloutTimer + 1;
+    u8 retVal = gAnimDisableStructPtr->rolloutTimerStartValue - gAnimDisableStructPtr->rolloutTimer;
+    u8 var0 = retVal - 1;
+    if (var0 > 4)
+        retVal = 1;
+
+    return retVal;
 }
 
-void AnimRockTomb(struct Sprite *sprite)
+static void AnimRockTomb(struct Sprite *sprite)
 {
     StartSpriteAnim(sprite, gBattleAnimArgs[4]);
 
@@ -930,7 +947,7 @@ static void AnimRockTomb_Step(struct Sprite *sprite)
 
 void AnimRockBlastRock(struct Sprite *sprite)
 {
-    if (!IsOnPlayerSide(gBattleAnimAttacker))
+    if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_OPPONENT)
         StartSpriteAffineAnim(sprite, 1);
 
     TranslateAnimSpriteToTargetMonLocation(sprite);
@@ -1023,6 +1040,7 @@ const struct SpriteTemplate gSaltCureCrystalSpriteTemplate =
     .paletteTag = ANIM_TAG_SALT_PARTICLE,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gAnims_IceCrystalLarge,
+    .images = NULL,
     .affineAnims = gAffineAnims_IceCrystalHit,
     .callback = AnimIceEffectParticle,
 };
@@ -1033,6 +1051,7 @@ const struct SpriteTemplate gSaltCureSwirlSpriteTemplate =
     .paletteTag = ANIM_TAG_SALT_PARTICLE,
     .oam = &gOamData_AffineNormal_ObjBlend_16x16,
     .anims = gAnims_WaterMudOrb,
+    .images = NULL,
     .affineAnims = gAffineAnims_Whirlpool,
     .callback = AnimParticleInVortex,
 };
@@ -1043,5 +1062,7 @@ const struct SpriteTemplate gRockPlumeSpriteTemplate =
     .paletteTag = ANIM_TAG_ROCKS,
     .oam = &gOamData_AffineOff_ObjNormal_32x32,
     .anims = gAnims_FlyingRock,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
     .callback = AnimDirtPlumeParticle,
 };
