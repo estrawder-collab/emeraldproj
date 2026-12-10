@@ -1,15 +1,22 @@
 @ Ashen Requiem: Lanternrow (Fallarbor layout). Lantern market at the end of the old highway; Vesper Lane's street.
 
 Lanternrow_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Lanternrow_OnTransition
 	.byte 0
+
+@ The herald and Corin are already preaching in the square when you walk in, so they don't pop in at the trigger.
+Lanternrow_OnTransition:
+	call_if_eq VAR_ASHEN_STORY, 15, Lanternrow_EventScript_ShowCorinScene
+	end
+
+Lanternrow_EventScript_ShowCorinScene::
+	clearflag FLAG_HIDE_LANTERN_HERALD
+	clearflag FLAG_HIDE_LANTERN_CORIN
+	return
 
 @ ---------------- arrival: Corin with the Covenant (story 15 -> 16) ----------------
 Lanternrow_EventScript_CorinScene::
 	lockall
-	clearflag FLAG_HIDE_LANTERN_HERALD
-	addobject LOCALID_LANTERN_HERALD
-	clearflag FLAG_HIDE_LANTERN_CORIN
-	addobject LOCALID_LANTERN_CORIN
 	msgbox Lanternrow_Text_HeraldPreaches, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_LANTERN_CORIN, Common_Movement_WalkInPlaceFasterRight

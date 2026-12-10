@@ -12,6 +12,7 @@ Rustline_EventScript_EvictionScene::
 	msgbox Rustline_Text_ResidentPleads, MSGBOX_DEFAULT
 	msgbox Rustline_Text_OfficerOneHour, MSGBOX_DEFAULT
 	closemessage
+	setobjectxyperm LOCALID_RUSTLINE_WREN, 27, 16
 	clearflag FLAG_HIDE_RUST_WREN
 	addobject LOCALID_RUSTLINE_WREN
 	applymovement LOCALID_RUSTLINE_WREN, Rustline_Movement_WrenRushes
@@ -111,8 +112,15 @@ Rustline_EventScript_CondemnedDoor::
 	end
 
 Rustline_Movement_WrenRushes:
-	walk_fast_right
-	walk_fast_right
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
 	face_up
 	step_end
 
@@ -125,6 +133,10 @@ Rustline_Movement_OfficerLeaves:
 	step_end
 
 Rustline_Movement_WrenLeaves:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -257,6 +269,7 @@ Rustline_EventScript_WestCheckpoint::
 Rustline_EventScript_WrenDistraction::
 	msgbox Rustline_Text_WestGuardStop, MSGBOX_DEFAULT
 	closemessage
+	setobjectxyperm LOCALID_RUSTLINE_WREN_WEST, 11, 8
 	clearflag FLAG_HIDE_RUST_WREN_WEST
 	addobject LOCALID_RUSTLINE_WREN_WEST
 	applymovement LOCALID_RUSTLINE_WREN_WEST, Rustline_Movement_WrenWestRuns
@@ -300,9 +313,16 @@ Rustline_Movement_WrenWestRuns:
 	walk_fast_left
 	walk_fast_left
 	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
 	step_end
 
 Rustline_Movement_WrenWestLeaves:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
@@ -354,6 +374,10 @@ Rustline_EventScript_NorthGate::
 Rustline_EventScript_BramVouches::
 	msgbox Rustline_Text_NorthGateStop, MSGBOX_DEFAULT
 	closemessage
+	@ four rows above the map edge, in Glassfields' strip (negative coords have to go through a var)
+	setvar VAR_0x8004, 16
+	setvar VAR_0x8005, 0xFFFC
+	setobjectxyperm LOCALID_RUSTLINE_BRAM, VAR_0x8004, VAR_0x8005
 	clearflag FLAG_HIDE_RUST_BRAM
 	addobject LOCALID_RUSTLINE_BRAM
 	applymovement LOCALID_RUSTLINE_BRAM, Rustline_Movement_BramArrives
@@ -385,9 +409,18 @@ Rustline_Movement_PushBackDown:
 
 Rustline_Movement_BramArrives:
 	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
 	step_end
 
 Rustline_Movement_BramLeaves:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
 	walk_up
 	walk_up
 	step_end
