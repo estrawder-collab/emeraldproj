@@ -115,7 +115,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   cracks, smashed windows; heavier in the tinted maps; edits tilesets IN PLACE, so re-run only from a
   clean checkout of the files it touches). BOARDS: `tools/ashen/gen_boards.py` (run right after gen_ruins, same clean-
   checkout rule) nails wooden planks over every door tile with no warp on any reachable map (61 doors: houses, caves,
-  ferry/monorail cabins, Spire elevators) and makes those cells solid; a new door without a warp needs a re-run. Maps with their own tileset copy (`tools/ashen/own_tileset.py`, also listed in
+  ferry/monorail cabins, Spire elevators) and makes those cells solid; a new door without a warp needs a re-run.
+  SCARS: `tools/ashen/gen_scars.py` (run third, same rule; MAPS dict = map -> severity) puts burn zones on the 16
+  tinted maps + Old Rail Bridge: charred trees, scorched ground/tall grass (behaviors kept, so encounters still work),
+  solid craters (2x2) and rubble, walkable debris. Solid pieces avoid events/trainer sight and are reach.py-checked so
+  nothing reachable gets cut off. Glassfields and Brineworks have no tile slots left after it. `tools/ashen/tsedit.py`
+  = shared add-tiles/metatiles-to-a-tileset helper. Maps with their own tileset copy (`tools/ashen/own_tileset.py`, also listed in
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
