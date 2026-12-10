@@ -38,6 +38,7 @@ SaltgateDocks_PlayerFlat_EventScript_Morning::
 	waitmessage
 	setflag FLAG_SYS_POKEDEX_GET
 	special SetUnlockedPokedexFlags
+	special EnableNationalPokedex
 	msgbox SaltgateDocks_PlayerFlat_Text_TakeBalls, MSGBOX_DEFAULT
 	giveitem ITEM_POKE_BALL, 5
 	msgbox SaltgateDocks_PlayerFlat_Text_GoSeeDex, MSGBOX_DEFAULT

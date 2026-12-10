@@ -1446,6 +1446,10 @@ void CB2_OpenPokedex(void)
     {
     case 0:
     default:
+        // Ashen Requiem: every generation lives in the burn zone, so the POKeDEX is national from the start
+        // (also fixes saves made before the flat scene turned it on)
+        if (FlagGet(FLAG_SYS_POKEDEX_GET) && !IsNationalPokedexEnabled())
+            EnableNationalPokedex();
         SetVBlankCallback(NULL);
         ResetOtherVideoRegisters(0);
         DmaClearLarge16(3, (void *)VRAM, VRAM_SIZE, 0x1000);
