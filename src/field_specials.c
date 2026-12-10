@@ -5792,3 +5792,18 @@ void BufferPlayerSurname(void)
         StringCopy(gSaveBlock2Ptr->playerSurname, COMPOUND_STRING("ASHBY"));
     StringCopy(gStringVar1, gSaveBlock2Ptr->playerSurname);
 }
+
+// Ashen Requiem: "a SURNAME" / "an SURNAME" in gStringVar1, by the name's first letter
+void BufferPlayerSurnameWithArticle(void)
+{
+    u8 first;
+    BufferPlayerSurname();
+    first = gStringVar1[0];
+    if (first == CHAR_A || first == CHAR_E || first == CHAR_I || first == CHAR_O || first == CHAR_U
+     || first == CHAR_a || first == CHAR_e || first == CHAR_i || first == CHAR_o || first == CHAR_u)
+        StringCopy(gStringVar2, COMPOUND_STRING("an "));
+    else
+        StringCopy(gStringVar2, COMPOUND_STRING("a "));
+    StringAppend(gStringVar2, gStringVar1);
+    StringCopy(gStringVar1, gStringVar2);
+}

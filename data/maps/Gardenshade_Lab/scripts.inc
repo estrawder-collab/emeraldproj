@@ -8,7 +8,7 @@ Gardenshade_Lab_EventScript_Fern::
 	faceplayer
 	goto_if_set FLAG_RECEIVED_SOIL_REPORT, Gardenshade_Lab_EventScript_FernAfter
 	msgbox Gardenshade_Lab_Text_FernExplains, MSGBOX_DEFAULT
-	special BufferPlayerSurname
+	special BufferPlayerSurnameWithArticle
 	msgbox Gardenshade_Lab_Text_FernSurname, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_ITEM
 	message Gardenshade_Lab_Text_ReceivedReport
@@ -43,6 +43,18 @@ Gardenshade_Lab_EventScript_SampleShelf::
 	msgbox Gardenshade_Lab_Text_SampleShelf, MSGBOX_SIGN
 	end
 
+Gardenshade_Lab_EventScript_Counter::
+	msgbox Gardenshade_Lab_Text_Counter, MSGBOX_SIGN
+	end
+
+Gardenshade_Lab_EventScript_Notes::
+	msgbox Gardenshade_Lab_Text_Notes, MSGBOX_SIGN
+	end
+
+Gardenshade_Lab_EventScript_PC::
+	msgbox Gardenshade_Lab_Text_PC, MSGBOX_SIGN
+	end
+
 Gardenshade_Lab_Text_FernExplains:
 	.string "FERN: Close the door. Thank you.\p"
 	.string "You've read the plaque in the\n"
@@ -58,7 +70,7 @@ Gardenshade_Lab_Text_FernExplains:
 
 Gardenshade_Lab_Text_FernSurname:
 	.string "FERN: NADIA sent word ahead.\n"
-	.string "You're a {STR_VAR_1}.\p"
+	.string "You're {STR_VAR_1}.\p"
 	.string "HALCYON blamed the night shift.\n"
 	.string "Human error, they said.\p"
 	.string "Human error doesn't put that\n"
@@ -107,6 +119,24 @@ Gardenshade_Lab_Text_AssistantAfter:
 	.string "report to anyone. Not even the\l"
 	.string "newspapers.\p"
 	.string "She must really trust you.$"
+
+Gardenshade_Lab_Text_Counter:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A radiation counter. The needle\n"
+	.string "twitches over a tray of soil from\l"
+	.string "the square.\p"
+	.string "Someone has taped over the dial's\n"
+	.string "HALCYON logo.$"
+
+Gardenshade_Lab_Text_Notes:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Field notes in FERN's hand.\p"
+	.string "Sample 212: no soot. Cell walls\n"
+	.string "ruptured. Same as 1 through 211.$"
+
+Gardenshade_Lab_Text_PC:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The screen shows a map of\n"
+	.string "GARDENSHADE dotted with red.\p"
+	.string "The dots get thicker toward\n"
+	.string "the CORE.$"
 
 Gardenshade_Lab_Text_SampleShelf:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Rows of jars, each holding a\n"

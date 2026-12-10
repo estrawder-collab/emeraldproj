@@ -42,5 +42,6 @@ bool8 CutMoveRuinValleyCheck(void);
 void CutMoveOpenDottedHoleDoor(void);
 
 void BufferPlayerSurname(void);
+void BufferPlayerSurnameWithArticle(void);
 
 #endif // GUARD_FIELD_SPECIALS_H

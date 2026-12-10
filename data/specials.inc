@@ -206,6 +206,7 @@ gSpecials::
 	def_special AshenMT_DoWonderTrade
 	def_special AshenMT_SetTimeOfDay
 	def_special BufferPlayerSurname
+	def_special BufferPlayerSurnameWithArticle
 	def_special StartWallyTutorialBattle, waitstate=1
 	def_special ChangePokemonNickname, waitstate=1
 	def_special ChoosePartyMon, waitstate=1
