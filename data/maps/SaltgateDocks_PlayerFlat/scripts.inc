@@ -115,6 +115,7 @@ SaltgateDocks_PlayerFlat_EventScript_StatEditor::
 	closemessage
 	special OpenAshenStatEditor
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_EditorCancel
+	faceplayer
 	msgbox SaltgateDocks_PlayerFlat_Text_EditorDone, MSGBOX_DEFAULT
 	release
 	end
@@ -151,11 +152,12 @@ SaltgateDocks_PlayerFlat_Text_EditorWhich:
 	.string "Which one?$"
 
 SaltgateDocks_PlayerFlat_Text_EditorHowTo:
-	.string "Up and down pick a stat. Left and\n"
-	.string "right change it. A swaps IV and EV.\p"
-	.string "L and R set it to zero or the max.\n"
-	.string "SELECT maxes every IV.\p"
-	.string "B saves. START walks away.$"
+	.string "Pick an EV or IV and press A, then\n"
+	.string "left and right change it. Up maxes\l"
+	.string "it, down zeroes it.\p"
+	.string "The nature's at the bottom. L and R\n"
+	.string "flip through your party. SELECT\l"
+	.string "maxes every IV. B when you're done.$"
 
 SaltgateDocks_PlayerFlat_Text_EditorDone:
 	.string "DEMON: Done. Feel the difference?$"
