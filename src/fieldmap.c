@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle_pyramid.h"
 #include "bg.h"
+#include "decompress.h"
 #include "fieldmap.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
@@ -945,13 +946,29 @@ static bool8 SkipCopyingMetatileFromSavedMap(u16 *mapBlock, u16 mapWidth, u8 yMo
     return FALSE;
 }
 
+// Ashen Requiem: compressed map tiles are decompressed straight into VRAM. The vanilla path first needs a 16 KB block
+// of heap for the decompressed copy, and when the heap can't provide it the load silently does nothing, so the new map
+// keeps the previous map's tiles (Rustline's rail cars drawn with the mart's furniture, Old Rail Bridge's scorch drawn
+// with Rustline's car parts after crossing a connection).
+static bool32 DecompressTilesetDirectToVram(struct Tileset const *tileset, u16 numTiles, u16 offset)
+{
+    u32 dest;
+
+    if (GetDecompressedDataSize(tileset->tiles) > numTiles * TILE_SIZE_4BPP)
+        return FALSE;   // would spill past this tileset's part of VRAM: let the vanilla path cut it to size
+    dest = BG_CHAR_ADDR(GetBgAttribute(2, BG_ATTR_CHARBASEINDEX))
+         + (GetBgAttribute(2, BG_ATTR_BASETILE) + offset) * TILE_SIZE_4BPP;
+    DecompressDataWithHeaderVram(tileset->tiles, (void *)dest);
+    return TRUE;
+}
+
 static void CopyTilesetToVram(struct Tileset const *tileset, u16 numTiles, u16 offset)
 {
     if (tileset)
     {
         if (!tileset->isCompressed)
             LoadBgTiles(2, tileset->tiles, numTiles * 32, offset);
-        else
+        else if (!DecompressTilesetDirectToVram(tileset, numTiles, offset))
             DecompressAndCopyTileDataToVram(2, tileset->tiles, numTiles * 32, offset, 0);
     }
 }
@@ -962,7 +979,7 @@ static void CopyTilesetToVramUsingHeap(struct Tileset const *tileset, u16 numTil
     {
         if (!tileset->isCompressed)
             LoadBgTiles(2, tileset->tiles, numTiles * 32, offset);
-        else
+        else if (!DecompressTilesetDirectToVram(tileset, numTiles, offset))
             DecompressAndLoadBgGfxUsingHeap(2, tileset->tiles, numTiles * 32, offset, 0);
     }
 }

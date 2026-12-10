@@ -204,8 +204,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - `test/ashen_tilesets.c` — mGBA tests that our own tileset copies decompress and land in VRAM intact (incl. 300 frames of
   tileset animation). Fast run: `make check TEST_SRCS_IN="test/ashen_tilesets.c test/test_runner.c test/test_runner_args.c
   test/test_runner_battle.c test/test_test_runner.c" TESTS=Ashen` (first build ~10 min on 2 cores).
-- Pizza Boy / BizHawk SAVE STATES from an older build show glitched map tiles after a map-art change (VRAM and map data come
-  from the old build); walking through any door, or Continue from the in-game save, reloads them.
+- Map tiles load straight into VRAM (`DecompressTilesetDirectToVram`, fieldmap.c). The vanilla path needed a free 16 KB heap
+  block and silently skipped the load without one, leaving the previous map's tiles (glitched custom art after a
+  connection or door). Save states from an older build can still show stale tiles until the next map load.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`

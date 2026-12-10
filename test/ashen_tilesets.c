@@ -100,3 +100,13 @@ TEST("Ashen: Old Rail Bridge tiles reach VRAM")
 {
     EXPECT_EQ(LoadMapTilesAndCheck(MAP_GROUP(MAP_OLD_RAIL_BRIDGE), MAP_NUM(MAP_OLD_RAIL_BRIDGE), sRawOldRailBridge, 300), -1);
 }
+
+// With most of the heap in use (as after a long play session), the tilesets must still load: a failed load leaves the
+// previous map's tiles in VRAM, which is how Rustline showed mart furniture and Old Rail Bridge showed rail-car parts.
+TEST("Ashen: Old Rail Bridge tiles load with a nearly full heap")
+{
+    // leave about 14 KB free: not enough for a 16 KB decompression buffer
+    void *hog = Alloc(HEAP_SIZE - 0x3800 - 0x800);
+    EXPECT_EQ(LoadMapTilesAndCheck(MAP_GROUP(MAP_OLD_RAIL_BRIDGE), MAP_NUM(MAP_OLD_RAIL_BRIDGE), sRawOldRailBridge, 0), -1);
+    Free(hog);
+}
