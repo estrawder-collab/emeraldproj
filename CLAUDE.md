@@ -223,6 +223,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   tilesets (colour + shape match, same behaviour; structures with no look-alike such as rail cars fall back to the edge's
   own ground). Writes `src/data/ashen_border_subst.h`, applied in `MapGridGetMetatileIdAt` (fieldmap.c) for cells in a
   connection strip. Re-run after editing tilesets or layouts near a connection, or after joining new maps.
+- Paths across map borders: a path that reaches a border must continue on the other side (sand path family = General
+  primary 280-298: 280/281/282 top, 288/289/290 middle, 296/297/298 bottom; pale road = 256-274 the same way). Joined so
+  far: Saltgate<->Old Rail Bridge, Brineworks<->Floodgate Road, Brineworks<->Hollow Road, Hollow Road<->Old Quarter,
+  The Kiln<->Glassfields. Rustline has no roads (open ground); Glassfields' road ends at its south junction.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
