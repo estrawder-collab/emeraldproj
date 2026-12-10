@@ -24,9 +24,12 @@ TheCore_EventScript_IlseNotYet::
 TheCore_EventScript_IlseDefeated::
 	msgbox TheCore_Text_IlseConfession, MSGBOX_DEFAULT
 	closemessage
+	setvar VAR_0x8004, 10
+	special AshenShowBadgePopup
 	message TheCore_Text_ReceivedBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox TheCore_Text_BadgeInfo, MSGBOX_DEFAULT
 	setflag FLAG_BADGE10_GET
 	setvar VAR_ASHEN_STORY, 36

@@ -25,9 +25,12 @@ Brineworks_Gym_EventScript_TwinsAfter::
 	end
 
 Brineworks_Gym_EventScript_TwinsDefeated::
+	setvar VAR_0x8004, 6
+	special AshenShowBadgePopup
 	message Brineworks_Gym_Text_ReceivedCurrentBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox Brineworks_Gym_Text_CurrentBadgeInfo, MSGBOX_DEFAULT
 	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
 	settrainerflag TRAINER_BRINE_GYM_JOSH

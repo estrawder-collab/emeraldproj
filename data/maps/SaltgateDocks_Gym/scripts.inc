@@ -22,9 +22,12 @@ SaltgateDocks_Gym_EventScript_Dex::
 	end
 
 SaltgateDocks_Gym_EventScript_DexDefeated::
+	setvar VAR_0x8004, 1
+	special AshenShowBadgePopup
 	message SaltgateDocks_Gym_Text_ReceivedTideBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox SaltgateDocks_Gym_Text_TideBadgeInfo, MSGBOX_DEFAULT
 	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
 	settrainerflag TRAINER_DOCKHAND_MAEVE

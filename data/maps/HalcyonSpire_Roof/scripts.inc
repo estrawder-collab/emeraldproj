@@ -26,9 +26,12 @@ HalcyonSpire_Roof_EventScript_MaraNoPlan::
 HalcyonSpire_Roof_EventScript_MaraDefeated::
 	msgbox HalcyonSpire_Roof_Text_MaraReads, MSGBOX_DEFAULT
 	closemessage
+	setvar VAR_0x8004, 9
+	special AshenShowBadgePopup
 	message HalcyonSpire_Roof_Text_ReceivedBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox HalcyonSpire_Roof_Text_BadgeInfo, MSGBOX_DEFAULT
 	setflag FLAG_BADGE09_GET
 	setvar VAR_ASHEN_STORY, 34

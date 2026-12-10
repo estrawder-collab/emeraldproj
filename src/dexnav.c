@@ -585,6 +585,57 @@ static void DexNavProximityUpdate(void)
 }
 
 //Pick a specific tile based on environment
+// Ashen Requiem: which tiles around the player can be walked to. A hidden POKeMON in grass walled off by trees or
+// ledges can't be reached, so it never spawns there. Box = BFS_X0..+BFS_SIZE around the camera origin (pos).
+#define BFS_PAD   4
+#define BFS_SIZE  (2 * MAP_OFFSET + 1 + 2 * BFS_PAD)
+static bool32 IsElevationStepOk(u32 from, u32 to)
+{
+    return from == to || from == 0 || from == 15 || to == 0 || to == 15;
+}
+
+static u8 *DexNavReachableTiles(s16 *originX, s16 *originY)
+{
+    u8 *seen = AllocZeroed(BFS_SIZE * BFS_SIZE);
+    u8 *queue = Alloc(BFS_SIZE * BFS_SIZE * 2);
+    s16 ox = gSaveBlock1Ptr->pos.x - BFS_PAD, oy = gSaveBlock1Ptr->pos.y - BFS_PAD;
+    s16 px = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.x;
+    s16 py = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y;
+    u32 head = 0, tail = 0;
+    static const s8 dirs[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+    *originX = ox;
+    *originY = oy;
+    if (seen == NULL || queue == NULL || px < ox || py < oy || px >= ox + BFS_SIZE || py >= oy + BFS_SIZE)
+    {
+        Free(queue);
+        Free(seen);
+        return NULL;
+    }
+    seen[(py - oy) * BFS_SIZE + (px - ox)] = 1;
+    queue[tail++] = px - ox;
+    queue[tail++] = py - oy;
+    while (head < tail)
+    {
+        s16 cx = queue[head++], cy = queue[head++];
+        u32 d, elev = MapGridGetElevationAt(cx + ox, cy + oy);
+        for (d = 0; d < 4; d++)
+        {
+            s16 nx = cx + dirs[d][0], ny = cy + dirs[d][1];
+            if (nx < 0 || ny < 0 || nx >= BFS_SIZE || ny >= BFS_SIZE || seen[ny * BFS_SIZE + nx])
+                continue;
+            if (MapGridGetCollisionAt(nx + ox, ny + oy)
+             || !IsElevationStepOk(elev, MapGridGetElevationAt(nx + ox, ny + oy)))
+                continue;
+            seen[ny * BFS_SIZE + nx] = 1;
+            queue[tail++] = nx;
+            queue[tail++] = ny;
+        }
+    }
+    Free(queue);
+    return seen;
+}
+
 static bool8 DexNavPickTile(enum EncounterType environment, u8 areaX, u8 areaY, bool8 smallScan)
 {
     // area of map to cover starting from camera position {-7, -7}
@@ -603,6 +654,8 @@ static bool8 DexNavPickTile(enum EncounterType environment, u8 areaX, u8 areaY, 
     u8 *yPos = AllocZeroed((botX - topX) * (botY - topY) * sizeof(u8));
     u32 iter = 0;
     bool32 ret = FALSE;
+    s16 reachX = 0, reachY = 0;
+    u8 *reach = (environment == ENCOUNTER_TYPE_LAND) ? DexNavReachableTiles(&reachX, &reachY) : NULL;
 
     // loop through every tile in area and evaluate
     while (topY < botY)
@@ -636,6 +689,15 @@ static bool8 DexNavPickTile(enum EncounterType environment, u8 areaX, u8 areaY, 
 
             if (nextIter)
             {
+                topX++;
+                continue;
+            }
+
+            if (reach != NULL
+             && (topX < reachX || topY < reachY || topX >= reachX + BFS_SIZE || topY >= reachY + BFS_SIZE
+              || !reach[(topY - reachY) * BFS_SIZE + (topX - reachX)]))
+            {
+                // the player can't walk there
                 topX++;
                 continue;
             }
@@ -701,6 +763,7 @@ static bool8 DexNavPickTile(enum EncounterType environment, u8 areaX, u8 areaY, 
 
     Free(xPos);
     Free(yPos);
+    Free(reach);
 
     return ret;
 }
@@ -1084,7 +1147,10 @@ bool32 OnStep_DexNavSearch(void)
         }
     }
 
-    if (sDexNavSearchDataPtr->proximity <= SNEAKING_PROXIMITY && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH | PLAYER_AVATAR_FLAG_BIKE))
+    // Ashen Requiem: running only scares a POKeMON the player is searching for, not an unrevealed rustle the player
+    // may not have noticed yet (it used to flee a couple of steps after appearing)
+    if (!sDexNavSearchDataPtr->hiddenSearch
+     && sDexNavSearchDataPtr->proximity <= SNEAKING_PROXIMITY && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH | PLAYER_AVATAR_FLAG_BIKE))
     { // running/biking too close
         //always do event script, even if player hasn't revealed a hidden mon. It's assumed they would be creeping towards it
         EndDexNavSearchSetupScript(EventScript_MovedTooFast);

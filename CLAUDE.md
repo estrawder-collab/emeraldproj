@@ -162,7 +162,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Hoenn trainers in `src/data/trainers.party`: rename the constant in `include/constants/opponents.h`
   add an alias, and log it in `docs/ashen_requiem/trainer_slots.md`. Never recycle anything in `gRematchTable`.
 - `trainers.party` goes through the C preprocessor: comments must be `/* */`, never `#`.
-- Badges 9–10 are story flags (`FLAG_BADGE09_GET`, `FLAG_BADGE10_GET`); the badge case still shows 8.
+- Badges 9–10 are story flags (`FLAG_BADGE09_GET`, `FLAG_BADGE10_GET`). Badge art: `tools/ashen/gen_badges.py` (ten 16x16
+  designs on one palette) -> `graphics/trainer_card/badges.png` (160x16) + `graphics/ashen_badges/badges_big.png` (2x, for the
+  popup). The trainer card shows all ten (`ASHEN_CARD_BADGES`, slots at x = 5 + 2i in `graphics/trainer_card/front.bin`);
+  every leader's defeat script wraps the badge message + fanfare in `special AshenShowBadgePopup` (VAR_0x8004 = 1-10) /
+  `AshenHideBadgePopup` (`src/ashen_badge_popup.c`).
 - No 510 EV total: `MAX_TOTAL_EVS` in `include/constants/pokemon.h` is `MAX_PER_STAT_EVS * NUM_STATS` (252 on every stat),
   for battles, vitamins and the stat editor alike.
 - Level caps: `src/caps.c` `sLevelCapFlagMap` (14/20/26/32/38/44/50/56/62/68, league 75). `B_RARE_CANDY_CAP` is TRUE, so
@@ -181,7 +185,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   with no wild data (empty grid). R in the field searches the registered species; chain bonus as upstream.
   Every species on the map shows and can be searched even if never seen (`DexNavKnowsSpecies`).
   Searching: walking is sneaking (`DEXNAV_REQUIRE_CREEPING` FALSE; vanilla made you hold A within 2 tiles or it fled);
-  running/biking within 4 tiles scares it; 30 s timeout.
+  running/biking within 4 tiles scares a revealed/searched one (an unrevealed rustle ignores running); 30 s timeout.
+  Land spawns only go on tiles the player can walk to (`DexNavReachableTiles`, BFS over collision + elevation).
 - L in the battle action menu runs from a wild battle (`HandleInputChooseAction`, battle_controller_player.c; off in
   L=A button mode); R throws the last used Ball.
 - Running is always available (B to run; `FLAG_SYS_B_DASH` check bypassed in `field_player_avatar.c`), and

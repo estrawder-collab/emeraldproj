@@ -37,9 +37,12 @@ Lanternrow_Gym_EventScript_VesperAfter::
 	end
 
 Lanternrow_Gym_EventScript_VesperDefeated::
+	setvar VAR_0x8004, 5
+	special AshenShowBadgePopup
 	message Lanternrow_Gym_Text_ReceivedVeilBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox Lanternrow_Gym_Text_VeilBadgeInfo, MSGBOX_DEFAULT
 	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
 	settrainerflag TRAINER_LANTERN_GYM_BLAKE

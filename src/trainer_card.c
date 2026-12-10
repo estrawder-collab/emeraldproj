@@ -1,4 +1,6 @@
 #include "global.h"
+
+#define ASHEN_CARD_BADGES 10
 #include "scanline_effect.h"
 #include "palette.h"
 #include "task.h"
@@ -59,7 +61,7 @@ struct TrainerCardData
     bool8 unused_E;
     bool8 unused_F;
     bool8 hasTrades;
-    u8 badgeCount[NUM_BADGES];
+    u8 badgeCount[ASHEN_CARD_BADGES];
     u8 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH][13];
     u8 textPlayersCard[70];
     u8 textHofTime[70];
@@ -83,7 +85,7 @@ struct TrainerCardData
     u16 frontTilemap[600];
     u16 backTilemap[600];
     u16 bgTilemap[600];
-    u8 badgeTiles[0x80 * NUM_BADGES];
+    u8 badgeTiles[0x80 * ASHEN_CARD_BADGES];
     u8 stickerTiles[0x200];
     u8 cardTiles[0x2300];
     u16 cardTilemapBuffer[0x1000];
@@ -857,6 +859,11 @@ static void SetDataFromTrainerCard(void)
         if (FlagGet(badgeFlag))
             sData->badgeCount[i]++;
     }
+    // Ashen Requiem: badges 9 and 10 are story flags
+    if (FlagGet(FLAG_BADGE09_GET))
+        sData->badgeCount[8]++;
+    if (FlagGet(FLAG_BADGE10_GET))
+        sData->badgeCount[9]++;
 }
 
 static void InitGpuRegs(void)
@@ -1520,16 +1527,19 @@ static void DrawStarsAndBadgesOnCard(void)
     FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
     if (!sData->isLink)
     {
-        x = 4;
+        // Ashen Requiem: the Hoenn card shows all ten badges side by side (badges.png is 10 badges = 20 tiles wide)
+        u32 count = (sData->cardType == CARD_TYPE_FRLG) ? NUM_BADGES : ASHEN_CARD_BADGES;
+        u32 stride = (sData->cardType == CARD_TYPE_FRLG) ? 16 : ASHEN_CARD_BADGES * 2;
+        x = (sData->cardType == CARD_TYPE_FRLG) ? 4 : 5;
         y = IS_FRLG ? 16 : 15;
-        for (i = 0; i < NUM_BADGES; i++, tileNum += 2, x += 3)
+        for (i = 0; i < (s16)count; i++, tileNum += 2, x += (sData->cardType == CARD_TYPE_FRLG) ? 3 : 2)
         {
             if (sData->badgeCount[i])
             {
                 FillBgTilemapBufferRect(3, tileNum, x, y, 1, 1, palNum);
                 FillBgTilemapBufferRect(3, tileNum + 1, x + 1, y, 1, 1, palNum);
-                FillBgTilemapBufferRect(3, tileNum + 16, x, y + 1, 1, 1, palNum);
-                FillBgTilemapBufferRect(3, tileNum + 17, x + 1, y + 1, 1, 1, palNum);
+                FillBgTilemapBufferRect(3, tileNum + stride, x, y + 1, 1, 1, palNum);
+                FillBgTilemapBufferRect(3, tileNum + stride + 1, x + 1, y + 1, 1, 1, palNum);
             }
         }
     }

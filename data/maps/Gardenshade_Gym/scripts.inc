@@ -27,9 +27,12 @@ Gardenshade_Gym_EventScript_Fern::
 	end
 
 Gardenshade_Gym_EventScript_FernDefeated::
+	setvar VAR_0x8004, 3
+	special AshenShowBadgePopup
 	message Gardenshade_Gym_Text_ReceivedThornBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox Gardenshade_Gym_Text_ThornBadgeInfo, MSGBOX_DEFAULT
 	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
 	settrainerflag TRAINER_GARDENSHADE_GYM_ASHLEY
@@ -55,11 +58,9 @@ Gardenshade_Gym_EventScript_FernLeaves::
 	call Gardenshade_Gym_EventScript_GiveMachete
 	msgbox Gardenshade_Gym_Text_FernMeetAtLab, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
-	removeobject LOCALID_GARDENSHADE_GYM_FERN
+	@ she stays at her post while you're here and is at the lab once you leave (no vanishing on the spot)
 	setflag FLAG_HIDE_GARDEN_GYM_FERN
 	clearflag FLAG_HIDE_GARDEN_LAB_FERN
-	fadescreen FADE_FROM_BLACK
 	release
 	end
 

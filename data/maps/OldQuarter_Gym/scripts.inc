@@ -215,9 +215,12 @@ OldQuarter_Gym_EventScript_OsricAfter::
 
 OldQuarter_Gym_EventScript_OsricDefeated::
 	call OldQuarter_Gym_EventScript_AnimateFlashFullBrightness
+	setvar VAR_0x8004, 7
+	special AshenShowBadgePopup
 	message OldQuarter_Gym_Text_ReceivedVigilBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox OldQuarter_Gym_Text_VigilBadgeInfo, MSGBOX_DEFAULT
 	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
 	settrainerflag TRAINER_OLDQ_GYM_BRENDEN

@@ -327,9 +327,12 @@ Skyway_Gym_EventScript_SkyeAfter::
 	end
 
 Skyway_Gym_EventScript_SkyeDefeated::
+	setvar VAR_0x8004, 8
+	special AshenShowBadgePopup
 	message Skyway_Gym_Text_ReceivedGaleBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox Skyway_Gym_Text_GaleBadgeInfo, MSGBOX_DEFAULT
 	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
 	settrainerflag TRAINER_SKY_GYM_ALEXIA

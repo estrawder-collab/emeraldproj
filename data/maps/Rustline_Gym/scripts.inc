@@ -140,9 +140,12 @@ Rustline_Gym_EventScript_Nadia::
 	end
 
 Rustline_Gym_EventScript_NadiaDefeated::
+	setvar VAR_0x8004, 2
+	special AshenShowBadgePopup
 	message Rustline_Gym_Text_ReceivedRivetBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox Rustline_Gym_Text_RivetBadgeInfo, MSGBOX_DEFAULT
 	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
 	settrainerflag TRAINER_RUSTLINE_GYM_BEN

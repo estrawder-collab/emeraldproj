@@ -68,9 +68,12 @@ TheKiln_Gym_EventScript_Bram::
 	end
 
 TheKiln_Gym_EventScript_BramDefeated::
+	setvar VAR_0x8004, 4
+	special AshenShowBadgePopup
 	message TheKiln_Gym_Text_ReceivedForgeBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	special AshenHideBadgePopup
 	msgbox TheKiln_Gym_Text_ForgeBadgeInfo, MSGBOX_DEFAULT
 	@ Ashen Requiem: gym trainers you skipped stand down once the leader falls (as in vanilla).
 	settrainerflag TRAINER_KILN_GYM_AXLE
