@@ -1,9 +1,9 @@
-"""Unused buildings look wrecked: holes in the roof, scorch, cracks, boarded doors (run from repo root; re-runnable
+"""Unused buildings look wrecked: holes in the roof, scorch, cracks (run from repo root; re-runnable
 only from a clean checkout of the layouts/tilesets it touches, since it edits them in place).
 
 For each building below (map, rect, door) every building-looking metatile (one that seldom appears elsewhere on the
 map) gets a damaged copy: a damage mask is painted over the whole building so holes and scorch span tiles, each pixel
-is remapped to a darker colour of its own palette, and the door is boarded. New tiles go into tile slots of the
+is remapped to a darker colour of its own palette. Doors are boarded afterwards by gen_boards.py. New tiles go into tile slots of the
 secondary tileset that no in-game layout uses (animation slots stay reserved); new metatiles go into free metatile
 slots. Heavier damage in the blast-hit (tinted) maps.
 
@@ -362,22 +362,7 @@ def main():
                             p = (bx + ddx, by + ddy)
                             if p not in inside and 0 <= p[0] < W and 0 <= p[1] < H and canvas[p[1]][p[0]] is not None:
                                 scale(p[0], p[1], f)
-            # 5. boarded door
-            if door:
-                dx0, dy0 = (door[0] - x0) * 16, (door[1] - y0) * 16
-                for py in (dy0 + 2, dy0 + 7, dy0 + 12):
-                    for bx in range(dx0 + 1, dx0 + 15):
-                        for by in range(py, py + 3):
-                            if by >= H:
-                                continue
-                            edge = by == py + 2 or bx in (dx0 + 1, dx0 + 14)
-                            if canvas[by][bx] is None:
-                                c = (door[0], door[1])
-                                if c not in outs:
-                                    continue
-                                q = ((by - dy0) // 8) * 2 + ((bx - dx0) // 8)
-                                canvas[by][bx] = (c, q, (by - dy0) % 8, (bx - dx0) % 8)
-                            paint(bx, by, (60, 40, 30) if edge else (150, 100, 60), wood=True)
+            # 5. the door is boarded by gen_boards.py (run after this)
 
             for (cx, cy) in cells:
                 mid = L.get(cx, cy)[0]

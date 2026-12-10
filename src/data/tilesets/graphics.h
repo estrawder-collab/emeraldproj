@@ -419,7 +419,7 @@ const u16 gTilesetPalettes_InsideBuilding[][16] =
     INCGFX_U16("data/tilesets/primary/building/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Shop[] = INCGFX_U32("data/tilesets/secondary/shop/tiles.png", ".4bpp.fastSmol", "-num_tiles 502 -Wnum_tiles");
+const u32 gTilesetTiles_Shop[] = INCGFX_U32("data/tilesets/secondary/shop/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Shop[][16] =
 {
@@ -900,7 +900,7 @@ const u16 gTilesetPalettes_Contest[][16] =
     INCGFX_U16("data/tilesets/secondary/contest/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_LilycoveMuseum[] = INCGFX_U32("data/tilesets/secondary/lilycove_museum/tiles.png", ".4bpp.fastSmol", "-num_tiles 431 -Wnum_tiles");
+const u32 gTilesetTiles_LilycoveMuseum[] = INCGFX_U32("data/tilesets/secondary/lilycove_museum/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LilycoveMuseum[][16] =
 {
@@ -1252,7 +1252,7 @@ const u16 gTilesetPalettes_TrickHousePuzzle[][16] =
     INCGFX_U16("data/tilesets/secondary/trick_house_puzzle/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_InsideShip[] = INCGFX_U32("data/tilesets/secondary/inside_ship/tiles.png", ".4bpp.fastSmol", "-num_tiles 342 -Wnum_tiles");
+const u32 gTilesetTiles_InsideShip[] = INCGFX_U32("data/tilesets/secondary/inside_ship/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_InsideShip[][16] =
 {

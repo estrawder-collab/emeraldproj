@@ -112,8 +112,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are
   MB_NON_ANIMATED_DOOR step-ins). RUINS: 32 unused buildings look wrecked (`tools/ashen/gen_ruins.py`: holes, scorch,
-  cracks, smashed windows, boarded doors; heavier in the tinted maps; edits tilesets IN PLACE, so re-run only from a
-  clean checkout of the files it touches). Maps with their own tileset copy (`tools/ashen/own_tileset.py`, also listed in
+  cracks, smashed windows; heavier in the tinted maps; edits tilesets IN PLACE, so re-run only from a
+  clean checkout of the files it touches). BOARDS: `tools/ashen/gen_boards.py` (run right after gen_ruins, same clean-
+  checkout rule) nails wooden planks over every door tile with no warp on any reachable map (61 doors: houses, caves,
+  ferry/monorail cabins, Spire elevators) and makes those cells solid; a new door without a warp needs a re-run. Maps with their own tileset copy (`tools/ashen/own_tileset.py`, also listed in
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
