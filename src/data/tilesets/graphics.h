@@ -154,6 +154,29 @@ const u16 gTilesetPalettes_Mauville[][16] =
     INCGFX_U16("data/tilesets/secondary/mauville/palettes/15.pal", ".gbapal"),
 };
 
+// Ashen Requiem: Rustline = Mauville with every building redrawn as a rail car (tools/ashen/gen_rustline_cars.py)
+const u32 gTilesetTiles_Rustline[] = INCGFX_U32("data/tilesets/secondary/rustline/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Rustline[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rustline/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Lavaridge[] = INCGFX_U32("data/tilesets/secondary/lavaridge/tiles.png", ".4bpp.fastSmol", "-num_tiles 450 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Lavaridge[][16] =

@@ -9367,6 +9367,17 @@
       "border_filepath": "data/layouts/Rustline_RailCar/border.bin",
       "blockdata_filepath": "data/layouts/Rustline_RailCar/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUSTLINE",
+      "name": "Rustline_Layout",
+      "width": 40,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustline",
+      "border_filepath": "data/layouts/Rustline/border.bin",
+      "blockdata_filepath": "data/layouts/Rustline/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

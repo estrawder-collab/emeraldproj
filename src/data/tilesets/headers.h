@@ -96,6 +96,17 @@ const struct Tileset gTileset_Mauville =
     .callback = InitTilesetAnim_Mauville,
 };
 
+const struct Tileset gTileset_Rustline =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Rustline,
+    .palettes = gTilesetPalettes_Rustline,
+    .metatiles = gMetatiles_Rustline,
+    .metatileAttributes = gMetatileAttributes_Rustline,
+    .callback = InitTilesetAnim_Mauville, // same flower animation slots
+};
+
 const struct Tileset gTileset_Lavaridge =
 {
     .isCompressed = TRUE,
