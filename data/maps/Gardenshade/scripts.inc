@@ -9,12 +9,24 @@ Gardenshade_OnFrame:
 	.2byte 0
 
 @ ---------------- arrival: Wren catches up (story 8 -> 9) ----------------
+@ Wren calls out from off screen, then runs in from the west along the player's half of the street.
 Gardenshade_EventScript_ArrivalScene::
 	lockall
+	msgbox Gardenshade_Text_WrenCallsOut, MSGBOX_DEFAULT
+	closemessage
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ge VAR_0x8005, 12, Gardenshade_EventScript_WrenRunsInSouth
+	setobjectxyperm LOCALID_GARDENSHADE_WREN, 6, 9
+	goto Gardenshade_EventScript_WrenRunsIn
+
+Gardenshade_EventScript_WrenRunsInSouth::
+	setobjectxyperm LOCALID_GARDENSHADE_WREN, 6, 17
+Gardenshade_EventScript_WrenRunsIn::
 	clearflag FLAG_HIDE_GARDEN_WREN
 	addobject LOCALID_GARDENSHADE_WREN
-	playse SE_PIN
-	applymovement LOCALID_GARDENSHADE_WREN, Common_Movement_ExclamationMark
+	applymovement LOCALID_GARDENSHADE_WREN, Gardenshade_Movement_WrenRunIn
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
 	waitmovement 0
 	msgbox Gardenshade_Text_WrenArrives, MSGBOX_DEFAULT
 	closemessage
@@ -99,11 +111,28 @@ Gardenshade_EventScript_BoardedDoor::
 	msgbox Gardenshade_Text_BoardedDoor, MSGBOX_SIGN
 	end
 
+Gardenshade_Movement_WrenRunIn:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	face_right
+	step_end
+
 @ ---------------- text ----------------
+Gardenshade_Text_WrenCallsOut:
+	.string "{PLAYER}! Hey, {PLAYER}!\n"
+	.string "Over here!$"
+
 Gardenshade_Text_WrenArrives:
-	.string "WREN: {PLAYER}! Over here!\p"
-	.string "Told you I'd catch up. I cut\n"
-	.string "through the old greenhouses.\p"
+	.string "WREN: Phew... Told you I'd catch\n"
+	.string "up. I cut through the old\l"
+	.string "greenhouses.\p"
 	.string "...Look at this place.\p"
 	.string "GARDENSHADE used to be all\n"
 	.string "flowers. People came from all\l"
