@@ -19,9 +19,9 @@ from reach import reachable
 
 # map: severity (zones per area and how hard they burn)
 MAPS = {
-    'WitheredWalk': 0.8, 'Gardenshade': 0.5, 'Glassfields': 0.9, 'OldHighway': 0.8, 'Lanternrow': 0.5,
+    'WitheredWalk': 0.8, 'Gardenshade': 0.8, 'Glassfields': 0.9, 'OldHighway': 0.8, 'Lanternrow': 0.8,
     'FloodgateRoad': 0.7, 'Brineworks': 0.45, 'HollowRoad': 0.7, 'HollowWood': 0.6, 'OldQuarter': 0.55,
-    'PylonWalk': 0.9, 'Skyway': 0.6, 'SpireRoad': 0.9, 'TheKiln': 0.45, 'TheCore': 0.6, 'OldRailBridge': 0.3,
+    'PylonWalk': 0.9, 'Skyway': 0.6, 'SpireRoad': 0.9, 'TheKiln': 0.6, 'TheCore': 0.6, 'OldRailBridge': 0.3,
 }
 TINTED = set(MAPS) - {'OldRailBridge'}
 GROUND_MB = ('MB_NORMAL', 'MB_TALL_GRASS', 'MB_SHORT_GRASS', 'MB_SAND')
@@ -438,7 +438,7 @@ def main():
                         out.append((cx, cy))
                 return out
 
-            nz = max(1, round(sev * L.W * L.H / 260))
+            nz = max(1, round(sev * L.W * L.H / 160))
             changes, stamps = {}, []
             for zi in range(nz):
                 for _ in range(40):
@@ -465,9 +465,9 @@ def main():
                             if not prev or prev[1] < lvl:
                                 changes[(x, y)] = ('ground', lvl, rnd.randrange(NK))
                 # crater near the centre
-                if rnd.random() < 0.35 + 0.5 * sev:
-                    for _ in range(25):
-                        x, y = int(zx + rnd.uniform(-R / 2, R / 2)), int(zy + rnd.uniform(-R / 2, R / 2))
+                for _ in range(1 + (R > 4.5) if rnd.random() < 0.6 + 0.4 * sev else 0):
+                    for _ in range(40):
+                        x, y = int(zx + rnd.uniform(-R * 0.8, R * 0.8)), int(zy + rnd.uniform(-R * 0.8, R * 0.8))
                         cells = [(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)]
                         if not all(0 <= cx < L.W and 0 <= cy < L.H for cx, cy in cells):
                             continue
@@ -482,7 +482,7 @@ def main():
                         blocked.update(cells)
                         break
                 # rubble and debris
-                for _ in range(rnd.randrange(1, 4)):
+                for _ in range(rnd.randrange(2, 5)):
                     for _ in range(15):
                         x, y = int(zx + rnd.uniform(-R, R)), int(zy + rnd.uniform(-R, R))
                         if not (0 <= x < L.W and 0 <= y < L.H) or (x, y) in blocked:
@@ -523,8 +523,9 @@ def main():
                             L.set(c[0], c[1], variant(mids[i], 'ground', 2, 0), col, elev)
                     stats[kind if new else kind + ' skipped'] += 1
 
-        # rubble first (a few shared tiles), then charred trees and scorch everywhere, then craters while slots last
+        # rubble and craters first (a few shared designs), then charred trees and scorch while slots last
         apply_stamps('rubble')
+        apply_stamps('crater')
         order = {'tree': 0, 'ground': 1, 'debris': 2}
         for L, changes, stamps in plans:
             for (x, y), (kind, a1, a2) in sorted(changes.items(), key=lambda kv: (order[kv[1][0]], kv[1][2], -kv[1][1], kv[0])):
@@ -532,7 +533,6 @@ def main():
                 nm = variant(mid, kind, a1, a2)
                 L.set(x, y, nm, col, elev)
                 stats[kind] += nm != mid
-        apply_stamps('crater')
         for L, changes, stamps in plans:
             L.save()
         ed.save()
