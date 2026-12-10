@@ -13,7 +13,7 @@ from PIL import Image
 
 sys.path.insert(0, 'tools/ashen')
 from mapedit import Layout, _ts_dir
-from gen_ruins import ANIM_RESERVED, ingame_layouts, load_pals, nearest, lum, chroma
+from gen_ruins import ANIM_RESERVED, DOOR_RESERVED, ingame_layouts, load_pals, nearest, lum, chroma
 from own_tileset import callback_of
 
 # 16x16 planks: L light edge, M body, D grain, O shadow/outline, N nail, . transparent
@@ -165,7 +165,7 @@ def main():
         pattr = attrs(prim)
 
         # free slots: never touch a tile or metatile still used by an in-game layout of this tileset
-        used_tiles = set(ANIM_RESERVED.get(callback_of(sec), ()))
+        used_tiles = set(ANIM_RESERVED.get(callback_of(sec), ())) | set(DOOR_RESERVED)
         tile_meta = set()
         for lid in ingame:
             if layouts_json[lid]['secondary_tileset'] != sec:

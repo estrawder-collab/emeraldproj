@@ -16,7 +16,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mapedit import Layout, _ts_dir
-from gen_ruins import ANIM_RESERVED, ingame_layouts, load_pals
+from gen_ruins import ANIM_RESERVED, DOOR_RESERVED, ingame_layouts, load_pals
 from own_tileset import callback_of
 import json
 
@@ -55,7 +55,7 @@ class TilesetEditor:
 
         lj = layouts_json()
         ingame = ingame if ingame is not None else ingame_layouts()
-        used_tiles = set(ANIM_RESERVED.get(callback_of(sec), ()))
+        used_tiles = set(ANIM_RESERVED.get(callback_of(sec), ())) | set(DOOR_RESERVED)
         tile_meta = set()
         for lid in ingame:
             if lj[lid]['secondary_tileset'] != sec:

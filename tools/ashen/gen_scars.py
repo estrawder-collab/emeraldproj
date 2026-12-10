@@ -21,7 +21,7 @@ from reach import reachable
 MAPS = {
     'WitheredWalk': 0.8, 'Gardenshade': 0.8, 'Glassfields': 0.9, 'OldHighway': 0.8, 'Lanternrow': 0.8,
     'FloodgateRoad': 0.7, 'Brineworks': 0.45, 'HollowRoad': 0.7, 'HollowWood': 0.6, 'OldQuarter': 0.55,
-    'PylonWalk': 0.9, 'Skyway': 0.6, 'SpireRoad': 0.9, 'TheKiln': 0.6, 'TheCore': 0.6, 'OldRailBridge': 0.3,
+    'PylonWalk': 0.9, 'Skyway': 0.6, 'SpireRoad': 0.9, 'TheKiln': 0.6, 'TheCore': 0.6, 'OldRailBridge': 0.2,
 }
 TINTED = set(MAPS) - {'OldRailBridge'}
 GROUND_MB = ('MB_NORMAL', 'MB_TALL_GRASS', 'MB_SHORT_GRASS', 'MB_SAND')
@@ -150,8 +150,11 @@ def main():
                 lay, pal = Painter.top_of(layers, x, y)
                 ci = layers[lay][0][y][x]
                 if ci:
-                    l = lum(ed.pals[pal][ci]) * f
-                    setpix(lay, x, y, nearest(ed.pals[pal], (l * 1.1, l, l * 0.85)))
+                    # a near-neutral dark of this palette (soot), never a saturated red or brown: those read as bugs
+                    t = lum(ed.pals[pal][ci]) * f
+                    cols = ed.pals[pal]
+                    best = min(range(1, 16), key=lambda i: abs(lum(cols[i]) - t) + 1.6 * (max(cols[i]) - min(cols[i])))
+                    setpix(lay, x, y, best)
 
             if kind == 'tree':
                 for lay in (0, 1):

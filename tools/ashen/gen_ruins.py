@@ -59,6 +59,9 @@ ANIM_RESERVED = {  # secondary tile slots written by tileset_anims.c, by the til
     'InitTilesetAnim_Mauville': range(96, 160), 'InitTilesetAnim_Rustboro': list(range(128, 160)) + list(range(448, 456)),
     'InitTilesetAnim_Lavaridge': list(range(160, 164)) + list(range(288, 296)), 'InitTilesetAnim_Slateport': range(224, 228),
 }
+# field_door.c animates doors by copying frames into the last 16 tiles of BG VRAM (secondary slots 496-511), so those
+# slots are never safe for map art in any tileset that has an animated door.
+DOOR_RESERVED = range(496, 512)
 # maps whose shared secondary tileset is too full: they get their own copy first (own_tileset.py)
 OWN_TILESET = ['OldRailBridge', 'WitheredWalk', 'Gardenshade', 'Glassfields', 'Brineworks', 'HollowRoad']
 COMMON_LIMIT = 6        # a metatile seen more often than this outside the buildings is ground, not building
@@ -207,7 +210,7 @@ def main():
                     replace[(lid, x, y)] = bi
 
         # in-game use of this secondary tileset, ignoring the cells we replace
-        used_meta, used_tiles = set(), set(ANIM_RESERVED.get(callback_of(sec), ()))
+        used_meta, used_tiles = set(), set(ANIM_RESERVED.get(callback_of(sec), ())) | set(DOOR_RESERVED)
         tile_meta = set()       # metatiles whose tiles must survive (replaced cells keep their undamaged tiles)
         for lid in ingame:
             if layouts_json[lid]['secondary_tileset'] != sec:
