@@ -9,10 +9,31 @@ Brineworks_MapScripts::
 Brineworks_OnTransition:
 	setflag FLAG_HIDE_BRINE_POSTGAME
 	goto_if_lt VAR_ASHEN_STORY, 39, Brineworks_EventScript_TransitionEnd
+	setvar VAR_NORTH_REACH_STATE, 1
 	clearflag FLAG_HIDE_BRINE_POSTGAME
 	setflag FLAG_HIDE_BRINE_WREN
 Brineworks_EventScript_TransitionEnd:
 	end
+
+@ The north road (to NORTH REACH) is fenced until the Requiem choice (story 39 sets VAR_NORTH_REACH_STATE above).
+Brineworks_EventScript_NorthFence::
+	lockall
+	msgbox Brineworks_Text_NorthFence, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Brineworks_Movement_StepBackSouth
+	waitmovement 0
+	releaseall
+	end
+
+Brineworks_Movement_StepBackSouth:
+	walk_down
+	step_end
+
+Brineworks_Text_NorthFence:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A chain-link fence crosses the\n"
+	.string "north road.\p"
+	.string "HALCYON NOTICE: NORTH REACH.\n"
+	.string "CONTAMINATED. NO ENTRY.$"
 
 @ ---------------- postgame people ----------------
 Brineworks_EventScript_PostTwins::

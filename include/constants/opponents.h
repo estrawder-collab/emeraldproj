@@ -1021,6 +1021,14 @@
 #define TRAINER_ILSE_REMATCH               TRAINER_BRENDAN_ROUTE_103_MUDKIP
 #define TRAINER_CORIN_TINKATON_REMATCH     TRAINER_BRENDAN_ROUTE_103_TREECKO
 #define TRAINER_CORIN_CHANDELURE_REMATCH   TRAINER_BRENDAN_ROUTE_103_TORCHIC
+#define TRAINER_REACH_FLINT                TRAINER_HECTOR
+#define TRAINER_REACH_VESTA                TRAINER_KYRA
+#define TRAINER_REACH_GRIT                 TRAINER_KOICHI
+#define TRAINER_REACH_PIPPA                TRAINER_HELENE
+#define TRAINER_REACH_MASON                TRAINER_ALIX
+#define TRAINER_REACH_OKORO                TRAINER_MARLENE
+#define TRAINER_CALLOWAY_REACH_BURN        TRAINER_JAIDEN
+#define TRAINER_CALLOWAY_REACH_SEAL        TRAINER_LENNY
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

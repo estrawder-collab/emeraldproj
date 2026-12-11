@@ -49,6 +49,25 @@ static const u16 sBorder_Brineworks_Lilycove[][2] = {
     {717, 1}, // 18278
     {719, 1}, // 0
 };
+static const u16 sBorder_Fallarbor_Brineworks[][2] = {
+    {522, 1}, // 28850
+    {559, 1}, // 0
+    {648, 1}, // 25100
+    {649, 1}, // 20452
+    {650, 1}, // 25001
+    {651, 1}, // 25863
+    {652, 12}, // 16134
+    {653, 1}, // 28181
+    {679, 1}, // 33360
+    {702, 1}, // 31423
+    {705, 468}, // 17095
+    {706, 484}, // 11851
+    {709, 469}, // 16153
+    {718, 485}, // 11974
+    {736, 1}, // 19283
+    {737, 1}, // 17735
+    {850, 1}, // 30112
+};
 static const u16 sBorder_Fallarbor_Glassfields[][2] = {
     {537, 465}, // 0
     {538, 466}, // 5282
@@ -803,6 +822,7 @@ extern const struct Tileset gTileset_WitheredWalk;
 static const struct AshenBorderSubst sAshenBorderSubst[] = {
     {&gTileset_Brineworks, &gTileset_HollowRoad, sBorder_Brineworks_HollowRoad, ARRAY_COUNT(sBorder_Brineworks_HollowRoad)},
     {&gTileset_Brineworks, &gTileset_Lilycove, sBorder_Brineworks_Lilycove, ARRAY_COUNT(sBorder_Brineworks_Lilycove)},
+    {&gTileset_Fallarbor, &gTileset_Brineworks, sBorder_Fallarbor_Brineworks, ARRAY_COUNT(sBorder_Fallarbor_Brineworks)},
     {&gTileset_Fallarbor, &gTileset_Glassfields, sBorder_Fallarbor_Glassfields, ARRAY_COUNT(sBorder_Fallarbor_Glassfields)},
     {&gTileset_Fallarbor, &gTileset_Lilycove, sBorder_Fallarbor_Lilycove, ARRAY_COUNT(sBorder_Fallarbor_Lilycove)},
     {&gTileset_Fortree, &gTileset_Lilycove, sBorder_Fortree_Lilycove, ARRAY_COUNT(sBorder_Fortree_Lilycove)},

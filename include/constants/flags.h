@@ -711,15 +711,15 @@
 #define FLAG_HIDDEN_ITEM_ASHEN_RAD_22 0x290 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
 #define FLAG_HIDDEN_ITEM_ASHEN_RAD_23 0x291 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
 #define FLAG_HIDDEN_ITEM_ASHEN_RAD_24 0x292 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
+#define FLAG_HIDE_REACH_BURN 0x293 // Ashen Requiem: North Reach people only after the BURN (set/cleared on transition)
+#define FLAG_HIDE_REACH_SEAL 0x294 // Ashen Requiem: North Reach people only after the SEAL (set/cleared on transition)
+#define FLAG_HIDE_REACH_CALLOWAY_BURN 0x295 // Ashen Requiem: Calloway in the burnt grove (BURN, until beaten)
+#define FLAG_HIDE_REACH_CALLOWAY_SEAL 0x296 // Ashen Requiem: Calloway in the regrown grove (SEAL, until beaten)
+#define FLAG_HIDE_REACH_HO_OH 0x297 // Ashen Requiem: Ho-Oh in the grove (BURN, after Calloway, until caught)
+#define FLAG_HIDE_REACH_CELEBI 0x298 // Ashen Requiem: Celebi in the grove (SEAL, after Calloway, until caught)
+#define FLAG_ASHEN_REACH_CALLOWAY_BEATEN 0x299 // Ashen Requiem: beat Calloway in North Reach (either ending)
+#define FLAG_ASHEN_HO_OH_CAUGHT 0x29A // Ashen Requiem: caught Ho-Oh in North Reach
+#define FLAG_ASHEN_CELEBI_CAUGHT 0x29B // Ashen Requiem: caught Celebi in North Reach
 #define FLAG_UNUSED_0x29C  0x29C // Unused Flag
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag

@@ -24,6 +24,7 @@
 #include "constants/metatile_behaviors_frlg.h"
 #include "wild_encounter.h"
 #include "tilesets.h"
+#include "event_data.h"
 
 // Ashen Requiem: a connected map's strip is drawn with the current map's tilesets. Where the two maps' secondary
 // tilesets differ, its secondary metatiles are swapped for look-alikes (tools/ashen/gen_border_subst.py).
@@ -1119,10 +1120,11 @@ static void UNUSED ApplyGlobalTintToPaletteSlot(u8 slot, u8 count)
 }
 
 // Ashen Requiem: per-map palette tints. "Withered" fades greens to dry brown and darkens a little; "memory" is the
-// sepia-grey of Vesper's flashback. Object (NPC) palettes are untouched. Preview the same math with
+// sepia-grey of Vesper's flashback; "ash" is the grey the burn zone turns after the BURN ending. Object (NPC) palettes
+// are untouched. Preview the same math with
 // ASHEN_TINT=sat,r,g,b (e.g. 200,250,205,170) in tools/ashen/render_map.py.
 // Every write of tileset colors into gPlttBufferUnfaded must call AshenTintBgPalettes.
-enum { ASHEN_TINT_WITHERED, ASHEN_TINT_MEMORY, ASHEN_TINT_NONE };
+enum { ASHEN_TINT_WITHERED, ASHEN_TINT_MEMORY, ASHEN_TINT_ASH, ASHEN_TINT_NONE };
 struct AshenTint
 {
     s16 sat;        // 0 keeps colors, 256 is full grey
@@ -1133,11 +1135,23 @@ static const struct AshenTint sAshenTints[] =
 {
     [ASHEN_TINT_WITHERED] = {200, 250, 205, 170}, // dry brown, a little darker
     [ASHEN_TINT_MEMORY]   = {256, 240, 228, 200}, // sepia-grey flashback
+    [ASHEN_TINT_ASH]      = {236, 226, 214, 204}, // burnt-out grey (BURN ending)
     [ASHEN_TINT_NONE]     = {0, 256, 256, 256},
 };
 
 // How strongly a map takes its tint, out of 256. The towns on the edge of the burn zone take part of it, so walking
 // into the withered maps is a gradient rather than a switch (Saltgate 0 -> Old Rail Bridge -> Rustline -> full).
+// After the Requiem choice the burn zone changes: the BURN ending leaves it grey ash, the SEAL ending lets it green
+// back to half the withered tint.
+static u32 AshenEndingTint(u32 *strength)
+{
+    if (FlagGet(FLAG_REQUIEM_BURN))
+        return ASHEN_TINT_ASH;
+    if (FlagGet(FLAG_REQUIEM_SEAL))
+        *strength /= 2;
+    return ASHEN_TINT_WITHERED;
+}
+
 static u32 GetAshenTint(u32 *strength)
 {
     u32 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
@@ -1146,10 +1160,10 @@ static u32 GetAshenTint(u32 *strength)
     {
     case MAP_OLD_RAIL_BRIDGE:
         *strength = 80;
-        return ASHEN_TINT_WITHERED;
+        return AshenEndingTint(strength);
     case MAP_RUSTLINE:
         *strength = 160;
-        return ASHEN_TINT_WITHERED;
+        return AshenEndingTint(strength);
     case MAP_WITHERED_WALK:
     case MAP_GARDENSHADE:
     case MAP_GLASSFIELDS:
@@ -1165,9 +1179,13 @@ static u32 GetAshenTint(u32 *strength)
     case MAP_SKYWAY:
     case MAP_SPIRE_ROAD:
     case MAP_THE_CORE:
-        return ASHEN_TINT_WITHERED;
+        return AshenEndingTint(strength);
     case MAP_CORE_MEMORY:
         return ASHEN_TINT_MEMORY;
+    case MAP_NORTH_REACH:   // postgame: ash after the BURN, clean after the SEAL
+        if (FlagGet(FLAG_REQUIEM_BURN))
+            return ASHEN_TINT_ASH;
+        break;
     }
     *strength = 0;
     return ASHEN_TINT_NONE;

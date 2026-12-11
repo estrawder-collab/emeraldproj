@@ -86,6 +86,18 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `test/battle/hold_effect/ashen_radioactive.c` (add it to TEST_SRCS_IN). 24 hidden spots by `tools/ashen/gen_rad_items.py`
   (flags FLAG_HIDDEN_ITEM_ASHEN_RAD_01-24 = 0x27B-0x292; re-run after map edits). ITEM_DOWSING_MACHINE is renamed GEIGER
   COUNTER; Fern gives it with the soil report (story 11; saves past that get it on the next talk).
+- Done: ending-dependent postgame (`tools/ashen/gen_postgame_reach.py` + hand-written scripts.inc). NORTH REACH = Route 115
+  layout joined to Brineworks' top edge (offset 0); Brineworks' north road is fenced (coord triggers on row 1, VAR_NORTH_REACH_STATE
+  0x40B8 = 0) until Brineworks_OnTransition sees story 39. BURN: grey ASH tint (`AshenEndingTint`, fieldmap.c: every withered map +
+  North Reach), WEATHER_VOLCANIC_ASH set on transition, Covenant elder/settler at NEW CINDERHALL's hearth (sign 16,64), trainers
+  FLINT/VESTA/GRIT. SEAL: withered maps at half tint strength, North Reach full colour; Lantern Press volunteer, soil tester,
+  trainers PIPPA/MASON/OKORO. Both: CALLOWAY (fled the Spire) at the grove (13,7), lv 83-85 (Burn team holds rad items); beating
+  him gives Sacred Ash (Burn) / Gold Bottle Cap (Seal) and shows HO-OH (Burn) or CELEBI (Seal) lv 70 at 13,6 (hidden only once
+  caught, like Suicune). Visibility flags 0x293-0x298 set on transition; 0x299 Calloway beaten, 0x29A/0x29B caught. Wild table:
+  MAP_NORTH_REACH = Burn set; after the Seal `GetCurrentMapWildMonHeaderId` reads the unused MAP_ROUTE115 entry (Seal set).
+  The Meteor Falls mouth (27,37) is cliff in the layout. Most of the route needs the Raft, and check_reach stands both endings'
+  NPCs at once, so its UNREACHED list for NorthReach is fine (checked per ending). BizHawk: fence, both endings' people, signs,
+  weather/tints, both Calloway fights, Ho-Oh/Celebi appearing and Ho-Oh staying after a KO all ran; the catch path is Suicune's.
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
@@ -178,8 +190,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
-- The main story is complete. Open: more postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL; Demon cheat code (should unlock the stat editor); playtesting;
-  removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32); Brineworks north. (Halcyon Spire's east edge = Halcyon Bay now.)
+- The main story is complete. Open: more ending-keyed postgame beyond North Reach (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); Demon cheat code (should unlock the stat editor); playtesting;
+  removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32). (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
   Gardenshade's tunnel (8,1) is caved in.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
@@ -202,11 +214,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x292 are used now; next free: 0x293+ (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8 are taken now).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x29B are used now; next free: 0x29C+ (grep `FLAG_UNUSED_`).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
-  gradient). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
+  gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
   `render_map.py`. Anything that writes tileset colors to `gPlttBufferUnfaded` must call `AshenTintBgPalettes`.
 - Rotating gates are keyed by map in `src/rotating_gate.c` (`MAP_GARDENSHADE_GYM` shares the Fortree puzzle).
 - Trainers: free trainer slots are used up (855–863 are ours). New trainers RECYCLE unused vanilla
@@ -265,7 +277,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (`gAshenHarness`, `src/ashen_harness.c`, polled in CB1_Overworld while DEBUG_OVERWORLD_MENU is on) for `warp G N X Y`,
   `give SPECIES LV`, `heal`; `walk U3,L2 FU` steps tile by tile and stops on a script or a block; `adv`/`advw` tap A until
   the player is free (advw also weakens foes and keeps the lead alive). After a build run `tools/ashen/harness_addrs.py`
-  to refresh its RAM/ROM addresses from `pokeemerald.map`. Savestates don't survive a rebuild (code pointers move):
+  to refresh its RAM/ROM addresses from `pokeemerald.map` and its map-name table from map_groups.json. Savestates don't survive a rebuild (code pointers move):
   save in-game, flush Save RAM, copy `GBA/SaveRAM/<old rom>.SaveRAM` to the new ROM's name, then open the new ROM.
 - Device-side driver (copy to the playtest VM's home next to `run.sh`, which writes cmd.txt and waits for status.txt):
   `export_walk.py walk.json` dumps every map's cells/objects/warps; `walkpath.py` (needs walk.json beside it; args `adj`,
@@ -296,7 +308,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   the plain ground around them. Visual only (collision past the edge stays blocked). Writes `src/data/ashen_edge_extend.h`,
   read by `AshenEdgeMetatile` in `MapGridGetMetatileIdAt` (fieldmap.c). Re-run after cutting a connection or editing an edge.
   Covers: Saltgate Docks down/right, Rustline right, Old Rail Bridge left, Brineworks up, Hollow Road down/left,
-  Floodgate Road down, Halcyon Bay up/down.
+  Floodgate Road down, Halcyon Bay up/down, North Reach right. Needs `tools/ashen/fix_shores.py` (vanilla-blob helpers).
 - Paths across map borders: a path that reaches a border must continue on the other side (sand path family = General
   primary 280-298: 280/281/282 top, 288/289/290 middle, 296/297/298 bottom; pale road = 256-274 the same way). Joined so
   far: Saltgate<->Old Rail Bridge, Brineworks<->Floodgate Road, Brineworks<->Hollow Road, Hollow Road<->Old Quarter,

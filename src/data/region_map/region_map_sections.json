@@ -1722,6 +1722,10 @@
     {
       "id": "MAPSEC_SUNKEN_INTAKE",
       "name": "SUNKEN INTAKE"
+    },
+    {
+      "id": "MAPSEC_NORTH_REACH",
+      "name": "NORTH REACH"
     }
   ]
 }

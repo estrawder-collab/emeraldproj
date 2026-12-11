@@ -162,3 +162,11 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_BRENDAN_ROUTE_103_MUDKIP | TRAINER_ILSE_REMATCH | postgame rematch: Halcyon Spire dock |
 | TRAINER_BRENDAN_ROUTE_103_TREECKO | TRAINER_CORIN_TINKATON_REMATCH | postgame rematch: Brineworks pipes (player chose Litwick) |
 | TRAINER_BRENDAN_ROUTE_103_TORCHIC | TRAINER_CORIN_CHANDELURE_REMATCH | postgame rematch: Brineworks pipes (player chose Shroodle/Tinkatink) |
+| TRAINER_HECTOR | TRAINER_REACH_FLINT | North Reach (BURN: Halcyon scavenger) |
+| TRAINER_KYRA | TRAINER_REACH_VESTA | North Reach (BURN: Covenant settler) |
+| TRAINER_KOICHI | TRAINER_REACH_GRIT | North Reach (BURN: Halcyon scavenger) |
+| TRAINER_HELENE | TRAINER_REACH_PIPPA | North Reach (SEAL: Lantern Press volunteer) |
+| TRAINER_ALIX | TRAINER_REACH_MASON | North Reach (SEAL: rebuild crew) |
+| TRAINER_MARLENE | TRAINER_REACH_OKORO | North Reach (SEAL: Fern's student) |
+| TRAINER_JAIDEN | TRAINER_CALLOWAY_REACH_BURN | North Reach grove (BURN: Calloway, selling Core glass) |
+| TRAINER_LENNY | TRAINER_CALLOWAY_REACH_SEAL | North Reach grove (SEAL: Calloway, selling land deeds) |

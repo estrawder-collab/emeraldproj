@@ -421,6 +421,15 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
 u16 GetCurrentMapWildMonHeaderId(void)
 {
     u16 i;
+    u8 mapGroup = gSaveBlock1Ptr->location.mapGroup, mapNum = gSaveBlock1Ptr->location.mapNum;
+
+    // Ashen Requiem: North Reach's wild table is the BURN set; after the SEAL it uses the (unused) vanilla Route 115
+    // entry, which holds the regrown-woods set.
+    if (mapGroup == MAP_GROUP(MAP_NORTH_REACH) && mapNum == MAP_NUM(MAP_NORTH_REACH) && FlagGet(FLAG_REQUIEM_SEAL))
+    {
+        mapGroup = MAP_GROUP(MAP_ROUTE115);
+        mapNum = MAP_NUM(MAP_ROUTE115);
+    }
 
     for (i = 0; ; i++)
     {
@@ -428,8 +437,8 @@ u16 GetCurrentMapWildMonHeaderId(void)
         if (wildHeader->mapGroup == MAP_GROUP(MAP_UNDEFINED))
             break;
 
-        if (gWildMonHeaders[i].mapGroup == gSaveBlock1Ptr->location.mapGroup &&
-            gWildMonHeaders[i].mapNum == gSaveBlock1Ptr->location.mapNum)
+        if (gWildMonHeaders[i].mapGroup == mapGroup &&
+            gWildMonHeaders[i].mapNum == mapNum)
         {
             if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ALTERING_CAVE) &&
                 gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ALTERING_CAVE))

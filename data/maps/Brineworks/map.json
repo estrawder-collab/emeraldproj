@@ -23,6 +23,11 @@
       "map": "MAP_HOLLOW_ROAD",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_NORTH_REACH",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -356,6 +361,105 @@
       "var": "VAR_ASHEN_STORY",
       "var_value": "20",
       "script": "Brineworks_EventScript_ArrivalScene"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_NORTH_REACH_STATE",
+      "var_value": "0",
+      "script": "Brineworks_EventScript_NorthFence"
     }
   ],
   "bg_events": [
