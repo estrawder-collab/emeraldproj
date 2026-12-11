@@ -1,0 +1,44 @@
+// Test harness mailbox (debug builds only). The BizHawk script ashen_test.lua writes a command into
+// gAshenHarness; the overworld runs it on the next frame the player is free to move.
+#include "global.h"
+#include "ashen_harness.h"
+#include "field_control_avatar.h"
+#include "field_screen_effect.h"
+#include "overworld.h"
+#include "script.h"
+#include "script_pokemon_util.h"
+#include "constants/global.h"
+
+#if DEBUG_OVERWORLD_MENU == TRUE
+EWRAM_DATA struct AshenHarness gAshenHarness = {0};
+
+void AshenHarness_Poll(void)
+{
+    struct AshenHarness *h = &gAshenHarness;
+    h->free = !ArePlayerFieldControlsLocked() && !ScriptContext_IsEnabled();
+    h->frame++;
+    if (h->magic != ASHEN_HARNESS_MAGIC || h->cmd == ASHEN_HARNESS_NONE)
+        return;
+    if (!h->free)
+        return;
+
+    switch (h->cmd)
+    {
+    case ASHEN_HARNESS_WARP:
+        SetWarpDestination(h->mapGroup, h->mapNum, WARP_ID_NONE, h->x, h->y);
+        DoWarp();
+        ResetInitialPlayerAvatarState();
+        break;
+    case ASHEN_HARNESS_GIVEMON:
+        h->result = ScriptGiveMon(h->species, h->level, h->item);
+        break;
+    case ASHEN_HARNESS_HEAL:
+        HealPlayerParty();
+        break;
+    }
+    h->cmd = ASHEN_HARNESS_NONE;
+    h->done++;
+}
+#else
+void AshenHarness_Poll(void) {}
+#endif

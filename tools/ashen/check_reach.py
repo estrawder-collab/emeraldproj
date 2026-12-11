@@ -90,13 +90,19 @@ def check(m):
         if not (0 <= nx < W and 0 <= ny < H):
             return None
         b = beh[(nx, ny)]
+        jumped = False
         if b in JUMP:
             if JUMP[b] != d:
                 return None
             nx, ny = nx + dx, ny + dy
             if not (0 <= nx < W and 0 <= ny < H):
                 return None
+            jumped = True
         _, col, e = cell(nx, ny)
+        if jumped:   # ShouldJumpLedge ignores elevation; the player takes the landing tile's level
+            if col or water(nx, ny) or (nx, ny) in blocked:
+                return None
+            return (nx, ny, z if e == 15 else e)
         if (nx, ny) in warps:
             return (nx, ny, z if e in (0, 15) else e)   # doors are solid but enterable
         if col or water(nx, ny) or (nx, ny) in blocked:
@@ -107,6 +113,7 @@ def check(m):
 
     # entrances / exits
     ents = set()
+    side = {}   # connection direction -> its entrance states
     for (x, y) in warps:
         if 0 <= x < W and 0 <= y < H:
             ents.add((x, y, cell(x, y)[2]))
@@ -129,6 +136,7 @@ def check(m):
                 x, nx = (0, N.W - 1) if d == 'left' else (W - 1, 0)
             if cell(x, y)[1] == 0 and N.get(nx, ny)[1] == 0 and not water(x, y):
                 ents.add((x, y, cell(x, y)[2]))
+                side.setdefault(d, set()).add((x, y, cell(x, y)[2]))
     # forward graph
     seen = set(ents)
     q = deque(ents)
@@ -203,6 +211,22 @@ def check(m):
         for (x, y) in warps:
             if 0 <= x < W and 0 <= y < H and (x, y) not in mainxy:
                 pockets.append((x, y, [w['dest_map'] for w in j['warp_events'] if (w['x'], w['y']) == (x, y)][0]))
+    # splits: every connection side should lead on foot to every other one (no water; one-way ledges count)
+    splits = []
+    for d, starts in side.items():
+        got = set(starts)
+        sq = deque(starts)
+        while sq:
+            s = sq.popleft()
+            for t in edges.get(s, []):
+                if t not in got:
+                    got.add(t)
+                    sq.append(t)
+        gotxy = {(x, y) for (x, y, z) in got}
+        for d2, ends in side.items():
+            if d2 != d and not any((x, y) in gotxy for (x, y, z) in ends):
+                splits.append((d, d2))
+    check.splits = splits
     return trap, unreached, pockets
 
 
@@ -218,9 +242,12 @@ def main():
         except Exception as e:   # noqa
             print(f'{m}: ERROR {e}')
             continue
-        if trap or unreached or pockets:
+        splits = check.splits
+        if trap or unreached or pockets or splits:
             bad += 1
             print(f'== {m}')
+            for a, b in splits:
+                print(f'   SPLIT can\'t walk from the {a} edge to the {b} edge')
             if trap:
                 print(f'   TRAP {len(trap)} tiles: {trap[:12]}')
             for u in unreached:

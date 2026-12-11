@@ -65,6 +65,13 @@ if hit:
     path = path[::-1]
     print('shortest route', len(path) - 1, 'steps; switches pressed in order:',
           [switches[(p[0], p[1])] for a, p in zip(path, path[1:]) if a[3] != p[3]])
+    D = {(1, 0): 'R', (-1, 0): 'L', (0, 1): 'D', (0, -1): 'U'}
+    st = [D[(b[0] - a[0], b[1] - a[1])] for a, b in zip(path, path[1:])]
+    out = []
+    for d in st:
+        if out and out[-1][0] == d: out[-1][1] += 1
+        else: out.append([d, 1])
+    print('ashen_test.lua: walk ' + ','.join(f'{d}{n}' for d, n in out), 'from', path[0][:2])
 # soft-locks: reachable states that can no longer reach Nadia
 rev = {}
 for s in seen:

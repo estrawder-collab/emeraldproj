@@ -6,6 +6,7 @@
 // POKéMON cut-in when their mon slot is PARTY_SIZE.
 #include "global.h"
 #include "ashen_field_tools.h"
+#include "event_data.h"
 #include "item.h"
 #include "constants/items.h"
 
@@ -22,4 +23,15 @@ bool32 AshenHasDiveTool(void)
 bool32 AshenHasFlashTool(void)
 {
     return CheckBagHasItem(ITEM_STORM_LANTERN, 1);
+}
+
+u32 AshenCountBadges(void)
+{
+    u32 i, count = 0;
+
+    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
+        count += FlagGet(i) ? 1 : 0;
+    count += FlagGet(FLAG_BADGE09_GET) ? 1 : 0;
+    count += FlagGet(FLAG_BADGE10_GET) ? 1 : 0;
+    return count;
 }

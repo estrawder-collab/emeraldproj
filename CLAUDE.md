@@ -125,7 +125,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   HEAL_LOCATION_HALCYON_SPIRE_CLINIC, also in `src/post_battle_event_funcs.c`). Post-credits: Wren's Lantern Press
   epilogue outside the Spire clinic (FLAG_TEMP_2 object, story 38); Maelis at the Core offers the Requiem choice:
   FLAG_REQUIEM_BURN or FLAG_REQUIEM_SEAL (story 39) + an ending card. Built by `tools/ashen/gen_league.py`.
-- Not yet playtested in BizHawk: badge 2 to 10 chapters, the League/ending and the field tools.
+- BizHawk playtest (Dec 2026, v7/v8 builds, harness below): every chapter's story scenes, gyms 2-10, the League, Hall of
+  Fame, credits, Wren's epilogue, the Requiem choice (Burn), the Raft, Rebreather (bay -> Sunken Intake -> recorder ->
+  back), Grapple Winch (Spillway falls), Suicune, the Spillway medic, Wren's gym, Dex's rematch (rad items fire) and a
+  hidden rad item ran with no soft-lock. Chapter 1 and some gym interiors were skipped with flags/warps. Found and fixed:
+  invisible walls on Glassfields' bottom edge (15,137)/(16,139); blast scars that cut Floodgate Road (Lanternrow could
+  not reach Brineworks) and Pylon Walk's east exit (no way to the Skyway); Halcyon Bay's west strip was cut off from the
+  deep water and the Spillway by one solid water tile (Route 128 layout 20,17); the save/continue screens counted 8 badges.
+  Not changed: the credits are still vanilla Emerald's; Gen 8+ obedience still goes by vanilla badge thresholds (traded
+  or Mon-Tools-added mons over the met-level limit disobey until badge 8); a big follower (e.g. Rayquaza) hides NPCs
+  behind it and takes A presses meant for the tile it stands on.
 - TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) and a
   second one in the player's flat (SaltgateDocks_PlayerFlat, LOCALID_FLAT_CANDY at 1,6) give 99 RARE CANDY every time
   you talk to them. Remove both objects + their scripts before release.
@@ -247,10 +256,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   kept for reference, re-running them overwrites hand edits).
 - `ashen_test.lua` — BizHawk harness. Put it beside the ROM, load via Tools → Lua Console. Write
   `cmd.txt` (`id N` first line; then `tap A 3`, `press Up 20`, `wait 60`, `shot name`, `state`,
-  `save name`, `load name`, `fast on`). Write to a temp file then rename, or a half-written file runs.
-  Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Memory addresses in it
-  (gSaveBlock1Ptr 0x030051c4, flags +4720, vars +5020) must be re-checked in `pokeemerald.map`
-  after big code changes.
+  `save name`, `load name`, `fast on`, ... full list at the top of the file). Write to a temp file then rename, or a
+  half-written file runs. Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Debug builds carry a mailbox
+  (`gAshenHarness`, `src/ashen_harness.c`, polled in CB1_Overworld while DEBUG_OVERWORLD_MENU is on) for `warp G N X Y`,
+  `give SPECIES LV`, `heal`; `walk U3,L2 FU` steps tile by tile and stops on a script or a block; `adv`/`advw` tap A until
+  the player is free (advw also weakens foes and keeps the lead alive). After a build run `tools/ashen/harness_addrs.py`
+  to refresh its RAM/ROM addresses from `pokeemerald.map`. Savestates don't survive a rebuild (code pointers move):
+  save in-game, flush Save RAM, copy `GBA/SaveRAM/<old rom>.SaveRAM` to the new ROM's name, then open the new ROM.
+- `path.py MAP sx sy tx ty [x,y ...] [adj]` — on-foot route (check_reach rules) printed as a `walk` command;
+  `surfpath.py` the same over water. A ledge jump counts as two steps (the position changes twice).
 - `reach.py` — on-foot reachability with Gen 3 elevation rules (0/15 tiles connect any level; stepping on a 0 tile
   drops the walker to level 0, which is how Fortree-style ladders work); importable.
 - `test/ashen_tilesets.c` — mGBA tests that our own tileset copies decompress and land in VRAM intact (incl. 300 frames of
@@ -282,7 +296,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   TRAP tiles (you can get in but never out), UNREACHED triggers/signs/NPCs and POCKET warps. Known leftovers that are fine:
   ferry deck (scripted), cable-car props, surf/Rock Smash item balls, the Kiln hot-spring soakers, Nadia (the barrier
   puzzle is checked by `check_nadia_gym.py` instead: reachable in 25 steps, no soft-locks), the postgame waters
-  (rafting/diving/falls). Elevation 1 counts as water only on
+  (rafting/diving/falls). Also reports SPLIT when one connection edge can't be walked to from another (HollowRoad's is
+  fine: the route goes through Hollow Wood's warps). Ledge jumps ignore elevation (ShouldJumpLedge), the walker takes the
+  landing tile's level. `fix_splits.py MAP` reopens a route that blast scars cut, restoring the fewest scar pieces from
+  before the art pass. Elevation 1 counts as water only on
   water tiles (Dewford-layout floors use it as plain floor). Osric's dark gym traced: door (5,26) -> Osric (4,3) is 37 steps
   and crosses no acolyte's sight, every acolyte is reachable, each win raises the light a step.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
