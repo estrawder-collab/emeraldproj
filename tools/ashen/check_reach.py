@@ -2,7 +2,8 @@
 """check_reach.py: can the player get everywhere the story needs, and back out, on every map we use?
 
 For each map reachable in Ashen Requiem it walks the collision grid the way Gen 3 does:
-  - elevation rules as reach.py (0/15 connect any level, 1 = water, needs the Raft: not walkable here),
+  - elevation rules as reach.py (0/15 connect any level; elevation 1 on a water tile = surf level, needs the Raft: not
+    walkable here; elevation 1 on a floor tile is plain floor, as in the Dewford-layout gym),
   - ledges are one-way (you can jump down them, never climb them),
   - NPCs that stand still and have no hide flag block their tile; wanderers, item balls, cut trees (Machete) and
     smashable rocks (Sledgehammer) don't; Strength boulders do.
@@ -23,6 +24,7 @@ NAME = {v: k for k, v in MB.items()}
 LJ = layouts_json()
 DIRS = {'E': (1, 0), 'W': (-1, 0), 'N': (0, -1), 'S': (0, 1)}
 JUMP = {'MB_JUMP_EAST': 'E', 'MB_JUMP_WEST': 'W', 'MB_JUMP_NORTH': 'N', 'MB_JUMP_SOUTH': 'S'}
+SURF = ('POND_WATER', 'DEEP_WATER', 'OCEAN_WATER', 'NO_SURFACING', 'SEAWEED', 'CURRENT', 'WATERFALL', 'INTERIOR_DEEP')
 PASS_OBJS = ('ITEM_BALL', 'CUTTABLE_TREE', 'BREAKABLE_ROCK', 'BERRY_TREE', 'TRICK_HOUSE_STATUE')  # statues: Mossdeep-style puzzle, they move
 
 _maps = {}
@@ -78,6 +80,10 @@ def check(m):
     def cell(x, y):
         return L.get(x, y)
 
+    def water(x, y):
+        # elevation 1 is surf level only on water tiles; indoor floors (Dewford-style gyms) use it as plain floor
+        return cell(x, y)[2] == 1 and any(w in beh[(x, y)] for w in SURF)
+
     def step(x, y, z, d):
         dx, dy = DIRS[d]
         nx, ny = x + dx, y + dy
@@ -93,7 +99,7 @@ def check(m):
         _, col, e = cell(nx, ny)
         if (nx, ny) in warps:
             return (nx, ny, z if e in (0, 15) else e)   # doors are solid but enterable
-        if col or e == 1 or (nx, ny) in blocked:
+        if col or water(nx, ny) or (nx, ny) in blocked:
             return None
         if not (e in (0, 15) or z == 0 or e == z):
             return None
@@ -121,7 +127,7 @@ def check(m):
                 if not (0 <= y < H and 0 <= ny < N.H):
                     continue
                 x, nx = (0, N.W - 1) if d == 'left' else (W - 1, 0)
-            if cell(x, y)[1] == 0 and N.get(nx, ny)[1] == 0 and cell(x, y)[2] != 1:
+            if cell(x, y)[1] == 0 and N.get(nx, ny)[1] == 0 and not water(x, y):
                 ents.add((x, y, cell(x, y)[2]))
     # forward graph
     seen = set(ents)
