@@ -251,6 +251,22 @@
       "elevation": 3,
       "item": "ITEM_REPEL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_117_REPEL"
+    },
+    {
+      "type": "hidden_item",
+      "x": 23,
+      "y": 7,
+      "elevation": 0,
+      "item": "ITEM_DIM_ASH_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_04"
+    },
+    {
+      "type": "hidden_item",
+      "x": 57,
+      "y": 8,
+      "elevation": 0,
+      "item": "ITEM_DIM_RAD_STIM",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_05"
     }
   ]
 }

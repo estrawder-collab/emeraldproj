@@ -3466,6 +3466,7 @@ const u32 sExpCandyExperienceTable[] = {
     [EXP_3000 - 1] = 3000,
     [EXP_10000 - 1] = 10000,
     [EXP_30000 - 1] = 30000,
+    [EXP_100000 - 1] = 100000,
 };
 
 // Returns TRUE if the item has no effect on the Pokémon, FALSE otherwise

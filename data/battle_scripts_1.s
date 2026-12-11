@@ -6308,6 +6308,35 @@ BattleScript_BerserkGene_End:
 	removeitem BS_SCRIPTING
 	return
 
+@ Ashen Requiem: radioactive items (src/battle_hold_effects.c)
+BattleScript_AshenRadStim::
+	call BattleScript_ItemPopUp_Scripting
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT, sB_ANIM_ARG1
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_ITEM
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	printstring STRINGID_ASHENRADSTIMHURT
+	waitmessage B_WAIT_TIME_LONG
+	removeitem BS_SCRIPTING
+	return
+
+BattleScript_AshenRadStimNoCost::
+	call BattleScript_ItemPopUp_Scripting
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT, sB_ANIM_ARG1
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_ITEM
+	removeitem BS_SCRIPTING
+	return
+
+BattleScript_AshenRadTonic::
+	call BattleScript_ItemPopUp_Scripting
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
+	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	removeitem BS_SCRIPTING
+	seteffectprimary BS_SCRIPTING, BS_SCRIPTING, MOVE_EFFECT_TOXIC
+	return
+
 BattleScript_BerserkGene_Confuse::
 	volatileanimation BS_SCRIPTING, VOLATILE_CONFUSION
 	printstring STRINGID_PKMNWASCONFUSED

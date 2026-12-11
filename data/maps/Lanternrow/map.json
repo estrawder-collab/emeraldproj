@@ -422,6 +422,14 @@
       "elevation": 3,
       "item": "ITEM_NUGGET",
       "flag": "FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET"
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 17,
+      "elevation": 0,
+      "item": "ITEM_GLOWING_CORE_SHARD",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_12"
     }
   ]
 }

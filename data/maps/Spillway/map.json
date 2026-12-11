@@ -82,6 +82,14 @@
       "elevation": 5,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Spillway_EventScript_OutflowSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 48,
+      "elevation": 0,
+      "item": "ITEM_MOLTEN_ASH_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_24"
     }
   ]
 }

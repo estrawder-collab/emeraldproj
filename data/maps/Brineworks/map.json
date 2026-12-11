@@ -494,6 +494,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Brineworks_EventScript_LockedDoor"
+    },
+    {
+      "type": "hidden_item",
+      "x": 21,
+      "y": 17,
+      "elevation": 0,
+      "item": "ITEM_GLOWING_RAD_TONIC",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_14"
     }
   ]
 }

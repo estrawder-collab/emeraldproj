@@ -379,6 +379,14 @@
       "elevation": 3,
       "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_121_MAX_REVIVE"
+    },
+    {
+      "type": "hidden_item",
+      "x": 15,
+      "y": 6,
+      "elevation": 0,
+      "item": "ITEM_GLOWING_RAD_STIM",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_13"
     }
   ]
 }

@@ -225,6 +225,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_ShowPokemonCenterSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 10,
+      "y": 10,
+      "elevation": 0,
+      "item": "ITEM_DIM_RAD_TONIC",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_06"
     }
   ]
 }

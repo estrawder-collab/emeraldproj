@@ -460,6 +460,14 @@
       "elevation": 3,
       "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_104_HEART_SCALE"
+    },
+    {
+      "type": "hidden_item",
+      "x": 25,
+      "y": 61,
+      "elevation": 0,
+      "item": "ITEM_GLOWING_ASH_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_15"
     }
   ]
 }

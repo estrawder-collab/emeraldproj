@@ -585,4 +585,21 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     {
         .onSwitchIn = TRUE,
     },
+
+    // Ashen Requiem: radioactive items
+    [HOLD_EFFECT_ASHEN_CORE_SHARD] =
+    {
+        .leftovers = TRUE,      // end-of-turn radiation burn
+    },
+
+    [HOLD_EFFECT_ASHEN_RAD_STIM] =
+    {
+        .onSwitchIn = TRUE,
+    },
+
+    [HOLD_EFFECT_ASHEN_RAD_TONIC] =
+    {
+        .onSwitchIn = TRUE,
+        .onHpThreshold = TRUE,
+    },
 };

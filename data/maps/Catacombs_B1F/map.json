@@ -103,5 +103,14 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 5,
+      "elevation": 0,
+      "item": "ITEM_MOLTEN_RAD_STIM",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_17"
+    }
+  ]
 }

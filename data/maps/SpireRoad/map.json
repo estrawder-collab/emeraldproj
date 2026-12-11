@@ -427,6 +427,14 @@
       "elevation": 3,
       "item": "ITEM_ZINC",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_120_ZINC"
+    },
+    {
+      "type": "hidden_item",
+      "x": 29,
+      "y": 10,
+      "elevation": 0,
+      "item": "ITEM_MOLTEN_ASH_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_20"
     }
   ]
 }

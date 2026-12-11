@@ -687,30 +687,30 @@
 #define FLAG_HIDE_BRINE_GYM_WREN 0x278 // Ashen Requiem: Wren as Brineworks gym leader (postgame only; set on transition)
 #define FLAG_HIDE_BRINE_POSTGAME 0x279 // Ashen Requiem: postgame twins at the Purification Tower + Corin at the pipes (set on transition)
 #define FLAG_DEFEATED_WREN_GYM 0x27A // Ashen Requiem: beat Wren in the Brineworks gym once (prize given; rematches after)
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_01 0x27B // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_02 0x27C // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_03 0x27D // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_04 0x27E // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_05 0x27F // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_06 0x280 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_07 0x281 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_08 0x282 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_09 0x283 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_10 0x284 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_11 0x285 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_12 0x286 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_13 0x287 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_14 0x288 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_15 0x289 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_16 0x28A // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_17 0x28B // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_18 0x28C // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_19 0x28D // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_20 0x28E // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_21 0x28F // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_22 0x290 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_23 0x291 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
+#define FLAG_HIDDEN_ITEM_ASHEN_RAD_24 0x292 // Ashen Requiem: hidden radioactive item (gen_rad_items.py)
 #define FLAG_UNUSED_0x293  0x293 // Unused Flag
 #define FLAG_UNUSED_0x294  0x294 // Unused Flag
 #define FLAG_UNUSED_0x295  0x295 // Unused Flag

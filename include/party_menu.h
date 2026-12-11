@@ -152,4 +152,6 @@ bool32 SetUpFieldMove_RockClimb(void);
 s8 Test_UpdatePartySelectionSingleLayout(s8 slotId, s8 movementDir, bool8 chooseHalf, u8 lastSelectedSlot);
 #endif
 
+u32 AshenApplyAshCandyScar(struct Pokemon *mon, enum Item item); // Ashen Requiem: Ash Candy drawback
+
 #endif // GUARD_PARTY_MENU_H

@@ -341,6 +341,14 @@
       "elevation": 3,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_PETALBURG_CITY_RARE_CANDY"
+    },
+    {
+      "type": "hidden_item",
+      "x": 27,
+      "y": 17,
+      "elevation": 0,
+      "item": "ITEM_MOLTEN_CORE_SHARD",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_16"
     }
   ]
 }

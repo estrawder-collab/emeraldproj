@@ -14093,12 +14093,12 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_DOWSING_MACHINE] =
     {
-        .name = ITEM_NAME("Dowsing Machine"),
+        .name = ITEM_NAME("Geiger Counter"),   // Ashen Requiem: Fern's, finds hidden items
         .price = 0,
         .description = COMPOUND_STRING(
-            "A device that\n"
-            "signals an invisible\n"
-            "item by sound."),
+            "FERN's old counter.\n"
+            "Clicks near hidden\n"
+            "items. Register it!"),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -16227,6 +16227,234 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_LightBall,
         .iconPalette = gItemIconPalette_LightBall,
+    },
+
+    [ITEM_DIM_CORE_SHARD] =
+    {
+        .name = ITEM_NAME("Dim Core Shard"),
+        .price = 2000,
+        .holdEffect = HOLD_EFFECT_ASHEN_CORE_SHARD,
+        .holdEffectParam = 20,
+        .description = COMPOUND_STRING(
+            "Moves hit 20%\n"
+            "harder, but burns\n"
+            "1/16 HP each turn."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Shard,
+        .iconPalette = gItemIconPalette_GreenShard,
+    },
+
+    [ITEM_GLOWING_CORE_SHARD] =
+    {
+        .name = ITEM_NAME("Glowing Core Shard"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_ASHEN_CORE_SHARD,
+        .holdEffectParam = 35,
+        .description = COMPOUND_STRING(
+            "Moves hit 35%\n"
+            "harder, but burns\n"
+            "1/10 HP each turn."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Shard,
+        .iconPalette = gItemIconPalette_YellowShard,
+    },
+
+    [ITEM_MOLTEN_CORE_SHARD] =
+    {
+        .name = ITEM_NAME("Molten Core Shard"),
+        .price = 8000,
+        .holdEffect = HOLD_EFFECT_ASHEN_CORE_SHARD,
+        .holdEffectParam = 50,
+        .description = COMPOUND_STRING(
+            "Moves hit 50%\n"
+            "harder, but burns\n"
+            "1/6 HP each turn."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Shard,
+        .iconPalette = gItemIconPalette_RedShard,
+    },
+
+    [ITEM_DIM_RAD_STIM] =
+    {
+        .name = ITEM_NAME("Dim Rad Stim"),
+        .price = 1500,
+        .holdEffect = HOLD_EFFECT_ASHEN_RAD_STIM,
+        .holdEffectParam = 1,
+        .description = COMPOUND_STRING(
+            "On entry: Atk and\n"
+            "Sp. Atk +1. Costs\n"
+            "1/8 of max HP."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_BattleStatItem,
+        .iconPalette = gItemIconPalette_XAttack,
+    },
+
+    [ITEM_GLOWING_RAD_STIM] =
+    {
+        .name = ITEM_NAME("Glowing Rad Stim"),
+        .price = 3000,
+        .holdEffect = HOLD_EFFECT_ASHEN_RAD_STIM,
+        .holdEffectParam = 2,
+        .description = COMPOUND_STRING(
+            "On entry: Atk and\n"
+            "Sp. Atk +2. Costs\n"
+            "1/4 of max HP."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_BattleStatItem,
+        .iconPalette = gItemIconPalette_XSpeed,
+    },
+
+    [ITEM_MOLTEN_RAD_STIM] =
+    {
+        .name = ITEM_NAME("Molten Rad Stim"),
+        .price = 6000,
+        .holdEffect = HOLD_EFFECT_ASHEN_RAD_STIM,
+        .holdEffectParam = 3,
+        .description = COMPOUND_STRING(
+            "On entry: Atk and\n"
+            "Sp. Atk +3. Costs\n"
+            "1/3 of max HP."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_BattleStatItem,
+        .iconPalette = gItemIconPalette_XSpecial,
+    },
+
+    [ITEM_DIM_RAD_TONIC] =
+    {
+        .name = ITEM_NAME("Dim Rad Tonic"),
+        .price = 1000,
+        .holdEffect = HOLD_EFFECT_ASHEN_RAD_TONIC,
+        .holdEffectParam = 40,
+        .description = COMPOUND_STRING(
+            "At half HP: heals\n"
+            "40% HP, then badly\n"
+            "poisons holder."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_FreshWater,
+        .iconPalette = gItemIconPalette_FreshWater,
+    },
+
+    [ITEM_GLOWING_RAD_TONIC] =
+    {
+        .name = ITEM_NAME("Glowing Rad Tonic"),
+        .price = 2000,
+        .holdEffect = HOLD_EFFECT_ASHEN_RAD_TONIC,
+        .holdEffectParam = 60,
+        .description = COMPOUND_STRING(
+            "At half HP: heals\n"
+            "60% HP, then badly\n"
+            "poisons holder."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_SodaPop,
+        .iconPalette = gItemIconPalette_SodaPop,
+    },
+
+    [ITEM_MOLTEN_RAD_TONIC] =
+    {
+        .name = ITEM_NAME("Molten Rad Tonic"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_ASHEN_RAD_TONIC,
+        .holdEffectParam = 100,
+        .description = COMPOUND_STRING(
+            "At half HP: heals\n"
+            "all HP, then badly\n"
+            "poisons holder."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Lemonade,
+        .iconPalette = gItemIconPalette_Lemonade,
+    },
+
+    [ITEM_DIM_ASH_CANDY] =
+    {
+        .name = ITEM_NAME("Dim Ash Candy"),
+        .price = 3000,
+        .holdEffectParam = EXP_10000,
+        .description = COMPOUND_STRING(
+            "10,000 Exp., but\n"
+            "scars a random IV\n"
+            "by 4 points."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_RareCandy,
+        .effect = gItemEffect_RareCandy,
+        .flingPower = 30,
+        .iconPic = gItemIcon_ExpCandyM,
+        .iconPalette = gItemIconPalette_ExpCandies,
+    },
+
+    [ITEM_GLOWING_ASH_CANDY] =
+    {
+        .name = ITEM_NAME("Glowing Ash Candy"),
+        .price = 6000,
+        .holdEffectParam = EXP_30000,
+        .description = COMPOUND_STRING(
+            "30,000 Exp., but\n"
+            "scars a random IV\n"
+            "by 8 points."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_RareCandy,
+        .effect = gItemEffect_RareCandy,
+        .flingPower = 30,
+        .iconPic = gItemIcon_ExpCandyL,
+        .iconPalette = gItemIconPalette_ExpCandies,
+    },
+
+    [ITEM_MOLTEN_ASH_CANDY] =
+    {
+        .name = ITEM_NAME("Molten Ash Candy"),
+        .price = 12000,
+        .holdEffectParam = EXP_100000,
+        .description = COMPOUND_STRING(
+            "100,000 Exp., but\n"
+            "scars a random IV\n"
+            "by 12 points."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_RareCandy,
+        .effect = gItemEffect_RareCandy,
+        .flingPower = 30,
+        .iconPic = gItemIcon_ExpCandyXL,
+        .iconPalette = gItemIconPalette_ExpCandies,
     },
 };
 

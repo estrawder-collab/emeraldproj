@@ -196,6 +196,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "FurnaceTunnels_EventScript_WarningSign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 18,
+      "y": 18,
+      "elevation": 0,
+      "item": "ITEM_GLOWING_RAD_TONIC",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_10"
     }
   ]
 }

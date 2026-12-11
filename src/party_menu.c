@@ -3,6 +3,8 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "battle_message.h"
+#include "random.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
 #include "battle_pike.h"
@@ -5816,6 +5818,42 @@ static void UNUSED DisplayExpPoints(u8 taskId, TaskFunc task, u8 holdEffectParam
     gTasks[taskId].func = task;
 }
 
+// Ashen Requiem: Ash Candies (Dim / Glowing / Molten) scar a random IV by 4 / 8 / 12 when they work.
+// Returns the scarred stat + 1, or 0 for any other candy (initialised statics are dropped by the linker script).
+static EWRAM_DATA u32 sAshenScarStat = 0;
+
+u32 AshenApplyAshCandyScar(struct Pokemon *mon, enum Item item)
+{
+    u32 penalty, stat, iv;
+
+    if (item == ITEM_DIM_ASH_CANDY)
+        penalty = 4;
+    else if (item == ITEM_GLOWING_ASH_CANDY)
+        penalty = 8;
+    else if (item == ITEM_MOLTEN_ASH_CANDY)
+        penalty = 12;
+    else
+        return 0;
+    stat = Random() % NUM_STATS;
+    iv = GetMonData(mon, MON_DATA_HP_IV + stat);
+    iv = (iv > penalty) ? iv - penalty : 0;
+    SetMonData(mon, MON_DATA_HP_IV + stat, &iv);
+    CalculateMonStats(mon);
+    return stat + 1;
+}
+
+static void AshenAppendScarText(struct Pokemon *mon)
+{
+    u8 line[64];
+
+    if (sAshenScarStat == 0)
+        return;
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, gStatNamesTable[sAshenScarStat - 1]);
+    StringExpandPlaceholders(line, COMPOUND_STRING("\p{STR_VAR_1}'s {STR_VAR_2} IV was\nscarred by the fallout!"));
+    StringAppend(gStringVar4, line);
+}
+
 void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
@@ -5830,6 +5868,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
     {
         BufferMonStatsToTaskData(mon, arrayPtr);
         cannotUseEffect = ExecuteTableBasedItemEffect(mon, *itemPtr, gPartyMenu.slotId, 0);
+        sAshenScarStat = cannotUseEffect ? 0 : AshenApplyAshCandyScar(mon, *itemPtr);
         BufferMonStatsToTaskData(mon, &ptr->data[NUM_STATS]);
     }
     else
@@ -5891,6 +5930,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
                 ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1], STR_CONV_MODE_LEFT_ALIGN, 6);
                 ConvertIntToDecimalStringN(gStringVar3, sFinalLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
                 StringExpandPlaceholders(gStringVar4, gText_PkmnGainedExpAndElevatedToLvVar3);
+                AshenAppendScarText(mon);
             }
 
             DisplayPartyMenuMessage(gStringVar4, TRUE);
@@ -5902,6 +5942,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
             PlaySE(SE_USE_ITEM);
             ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1], STR_CONV_MODE_LEFT_ALIGN, 6);
             StringExpandPlaceholders(gStringVar4, gText_PkmnGainedExp);
+            AshenAppendScarText(mon);
             DisplayPartyMenuMessage(gStringVar4, FALSE);
             ScheduleBgCopyTilemapToVram(2);
             if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))

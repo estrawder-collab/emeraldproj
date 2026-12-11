@@ -476,6 +476,22 @@
       "elevation": 0,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_111_RARE_CANDY"
+    },
+    {
+      "type": "hidden_item",
+      "x": 17,
+      "y": 27,
+      "elevation": 0,
+      "item": "ITEM_GLOWING_CORE_SHARD",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_07"
+    },
+    {
+      "type": "hidden_item",
+      "x": 18,
+      "y": 108,
+      "elevation": 0,
+      "item": "ITEM_GLOWING_ASH_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_08"
     }
   ]
 }

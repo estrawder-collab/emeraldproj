@@ -54,5 +54,14 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 13,
+      "y": 3,
+      "elevation": 0,
+      "item": "ITEM_MOLTEN_RAD_TONIC",
+      "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_23"
+    }
+  ]
 }

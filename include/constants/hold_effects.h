@@ -136,6 +136,10 @@ enum HoldEffect
     HOLD_EFFECT_OGERPON_MASK,
     // Gen2 hold effect
     HOLD_EFFECT_BERSERK_GENE,
+    // Ashen Requiem: radioactive items (param = tier strength, see src/battle_hold_effects.c)
+    HOLD_EFFECT_ASHEN_CORE_SHARD,
+    HOLD_EFFECT_ASHEN_RAD_STIM,
+    HOLD_EFFECT_ASHEN_RAD_TONIC,
     HOLD_EFFECT_COUNT
 };
 

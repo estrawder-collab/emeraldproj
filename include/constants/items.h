@@ -1066,6 +1066,21 @@ enum __attribute__((packed)) Item
     ITEM_REBREATHER = 880,      // Dive
     ITEM_STORM_LANTERN = 881,   // Flash: lights dark caves while it's in the bag
 
+    // Ashen Requiem: radioactive items, three tiers each (Dim far from the Core, Molten closest).
+    // Hidden around the map; effects in src/battle_hold_effects.c and ItemUseCB_RareCandy (party_menu.c).
+    ITEM_DIM_CORE_SHARD = 882,
+    ITEM_GLOWING_CORE_SHARD = 883,
+    ITEM_MOLTEN_CORE_SHARD = 884,
+    ITEM_DIM_RAD_STIM = 885,
+    ITEM_GLOWING_RAD_STIM = 886,
+    ITEM_MOLTEN_RAD_STIM = 887,
+    ITEM_DIM_RAD_TONIC = 888,
+    ITEM_GLOWING_RAD_TONIC = 889,
+    ITEM_MOLTEN_RAD_TONIC = 890,
+    ITEM_DIM_ASH_CANDY = 891,
+    ITEM_GLOWING_ASH_CANDY = 892,
+    ITEM_MOLTEN_ASH_CANDY = 893,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
@@ -1123,6 +1138,7 @@ enum BerryId
 #define EXP_3000  3
 #define EXP_10000 4
 #define EXP_30000 5
+#define EXP_100000 6 // Ashen Requiem: Molten Ash Candy
 
 // Item type IDs (used to determine the exit callback)
 enum ItemType

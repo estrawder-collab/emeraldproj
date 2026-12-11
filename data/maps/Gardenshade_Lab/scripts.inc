@@ -4,6 +4,7 @@ Gardenshade_Lab_MapScripts::
 	.byte 0
 
 Gardenshade_Lab_EventScript_Fern::
+	call_if_set FLAG_RECEIVED_SOIL_REPORT, Gardenshade_Lab_EventScript_GeigerIfMissing
 	goto_if_ge VAR_ASHEN_STORY, 39, Gardenshade_Lab_EventScript_FernPostgame
 	lock
 	faceplayer
@@ -18,8 +19,22 @@ Gardenshade_Lab_EventScript_Fern::
 	setflag FLAG_RECEIVED_SOIL_REPORT
 	setvar VAR_ASHEN_STORY, 11
 	msgbox Gardenshade_Lab_Text_FernKiln, MSGBOX_DEFAULT
+	call Gardenshade_Lab_EventScript_GiveGeiger
 	release
 	end
+
+@ Ashen Requiem: the GEIGER COUNTER (the Dowsing Machine, renamed) finds hidden items, including the radioactive
+@ CORE fragments gen_rad_items.py hides across the burn zone. Saves past the soil report get it on the next talk.
+Gardenshade_Lab_EventScript_GeigerIfMissing::
+	checkitem ITEM_DOWSING_MACHINE
+	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
+	lock
+	faceplayer
+Gardenshade_Lab_EventScript_GiveGeiger::
+	msgbox Gardenshade_Lab_Text_Geiger, MSGBOX_DEFAULT
+	giveitem ITEM_DOWSING_MACHINE
+	msgbox Gardenshade_Lab_Text_GeigerUse, MSGBOX_DEFAULT
+	return
 
 Gardenshade_Lab_EventScript_FernAfter::
 	call Gardenshade_Gym_EventScript_GiveMachete
@@ -205,3 +220,21 @@ Gardenshade_Lab_Text_FernPostgameSeal:
 	.string "FERN: The radiation in the soil is\nfalling. Slowly.\pThings will grow here again in my\nlifetime. I didn't think so before.$"
 
 @ <<< postgame rematch
+
+Gardenshade_Lab_Text_Geiger:
+	.string "FERN: One more thing. Take my old\n"
+	.string "GEIGER COUNTER.\p"
+	.string "The fire scattered pieces of the\n"
+	.string "CORE all over the burn zone.\l"
+	.string "Shards, sludge, worse.\p"
+	.string "The counter clicks when one's\n"
+	.string "buried nearby.$"
+
+Gardenshade_Lab_Text_GeigerUse:
+	.string "FERN: Those fragments are\n"
+	.string "dangerous. They're also powerful.\p"
+	.string "The closer to the CORE you dig,\n"
+	.string "the hotter they get. Stronger...\l"
+	.string "and nastier.\p"
+	.string "Read the label before you hand one\n"
+	.string "to your POKéMON. Please.$"

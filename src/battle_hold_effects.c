@@ -115,6 +115,63 @@ static enum ItemEffect TryBerserkGene(enum BattlerId battler)
     return ITEM_STATS_CHANGE;
 }
 
+// Ashen Requiem: radioactive items. holdEffectParam is the tier's strength.
+// Core Shard: moves hit harder (param %, battle_util.c); burns 1/16, 1/10 or 1/6 max HP at the end of each turn.
+static enum ItemEffect TryAshenCoreShardBurn(enum BattlerId battler, enum HoldEffect holdEffect)
+{
+    u32 boost = GetBattlerHoldEffectParam(battler);
+    u32 divisor = boost >= 50 ? 6 : (boost >= 35 ? 10 : 16);
+
+    if (IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD))
+        return ITEM_NO_EFFECT;
+    SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / divisor);
+    RecordItemEffectBattle(battler, holdEffect);
+    BattleScriptCall(BattleScript_ItemHurtWithAnim);
+    return ITEM_HP_CHANGE;
+}
+
+// Rad Stim (consumed on entry): Attack and Sp. Atk +param stages for 1/8, 1/4 or 1/3 max HP (never fatal).
+static enum ItemEffect TryAshenRadStim(enum BattlerId battler)
+{
+    enum Ability ability = GetBattlerAbility(battler);
+    u32 stages = GetBattlerHoldEffectParam(battler);
+    s32 cost;
+
+    if (CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_EQUAL, ability)
+     && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_EQUAL, ability))
+        return ITEM_NO_EFFECT;
+
+    SetStatChange(battler, STAT_ATK, stages);
+    SetStatChange(battler, STAT_SPATK, stages);
+    cost = GetNonDynamaxMaxHP(battler) / (stages >= 3 ? 3 : (stages == 2 ? 4 : 8));
+    if (cost >= gBattleMons[battler].hp)
+        cost = gBattleMons[battler].hp - 1;
+    if (cost <= 0 || IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+    {
+        BattleScriptCall(BattleScript_AshenRadStimNoCost);
+    }
+    else
+    {
+        SetPassiveDamageAmount(battler, cost);
+        BattleScriptCall(BattleScript_AshenRadStim);
+    }
+    return ITEM_STATS_CHANGE;
+}
+
+// Rad Tonic (consumed at half HP): heals param% max HP, then badly poisons the holder (if it can be poisoned).
+static enum ItemEffect TryAshenRadTonic(enum BattlerId battler, enum Item item)
+{
+    if (gBattleMons[battler].hp < gBattleMons[battler].maxHP
+     && !(GetConfig(B_HEAL_BLOCKING) >= GEN_5 && gBattleMons[battler].volatiles.healBlockTimer)
+     && HasEnoughHpToEatBerry(battler, GetBattlerAbility(battler), 2, item))
+    {
+        SetHealAmount(battler, GetNonDynamaxMaxHP(battler) * GetItemHoldEffectParam(item) / 100);
+        BattleScriptCall(BattleScript_AshenRadTonic);
+        return ITEM_HP_CHANGE;
+    }
+    return ITEM_NO_EFFECT;
+}
+
 static enum ItemEffect RestoreWhiteHerbStats(enum BattlerId battler)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
@@ -1047,6 +1104,15 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_BERSERK_GENE:
         effect = TryBerserkGene(itemBattler);
+        break;
+    case HOLD_EFFECT_ASHEN_CORE_SHARD:
+        effect = TryAshenCoreShardBurn(itemBattler, holdEffect);
+        break;
+    case HOLD_EFFECT_ASHEN_RAD_STIM:
+        effect = TryAshenRadStim(itemBattler);
+        break;
+    case HOLD_EFFECT_ASHEN_RAD_TONIC:
+        effect = TryAshenRadTonic(itemBattler, item);
         break;
     case HOLD_EFFECT_BOOSTER_ENERGY:
         effect = TryBoosterEnergy(itemBattler, GetBattlerAbility(itemBattler));

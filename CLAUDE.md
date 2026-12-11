@@ -74,6 +74,17 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   twins (double, at the tower), Osric (0 Spe IVs), Skye, Mara (roof), Ilse (Spire dock, after the dive tools), Corin (2 starter
   variants, Brineworks pipes) keep story teams raised. Each leader's talk script starts with `goto_if_ge VAR_ASHEN_STORY, 39,
   <Leader>Postgame` (Fern's in her lab): a Burn or Seal line about their town, then the rematch offer.
+- Done: radioactive items (double-edged, three tiers: Dim far from the Core, Glowing in the burn zone, Molten near it).
+  Items 882-893 (`include/constants/items.h`, data in `src/data/items.h`, holdEffectParam = tier strength):
+  CORE SHARD (held: moves +20/35/50%, burns 1/16, 1/10, 1/6 max HP each turn; Magic Guard blocks the burn),
+  RAD STIM (held, used on entry: Atk + Sp.Atk +1/+2/+3 for 1/8, 1/4, 1/3 max HP, never fatal),
+  RAD TONIC (held, used at half HP: heals 40/60/100%, then MOVE_EFFECT_TOXIC on the holder),
+  ASH CANDY (bag: 10k/30k/100k Exp. via the Exp. Candy path, EXP_100000 added; scars one random IV by 4/8/12,
+  `AshenApplyAshCandyScar` in party_menu.c). Hold effects HOLD_EFFECT_ASHEN_* in `src/battle_hold_effects.c` + damage
+  modifier in `GetAttackerItemsModifier` (battle_util.c); battle scripts BattleScript_AshenRadStim/RadTonic; tests in
+  `test/battle/hold_effect/ashen_radioactive.c` (add it to TEST_SRCS_IN). 24 hidden spots by `tools/ashen/gen_rad_items.py`
+  (flags FLAG_HIDDEN_ITEM_ASHEN_RAD_01-24 = 0x27B-0x292; re-run after map edits). ITEM_DOWSING_MACHINE is renamed GEIGER
+  COUNTER; Fern gives it with the soil report (story 11; saves past that get it on the next talk).
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
@@ -177,7 +188,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x27A are used now; next free: 0x27B+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x292 are used now; next free: 0x293+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
