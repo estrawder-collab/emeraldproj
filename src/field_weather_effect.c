@@ -16,6 +16,8 @@
 #include "trig.h"
 #include "gpu_regs.h"
 #include "palette.h"
+#include "event_data.h"
+#include "constants/map_groups.h"
 
 EWRAM_DATA static u8 sCurrentAbnormalWeather = 0;
 
@@ -2524,10 +2526,26 @@ u8 GetSavedWeather(void)
     return gSaveBlock1Ptr->weather;
 }
 
+// Ashen Requiem: after the Requiem choice the sky over the burn zone changes with it. The SEAL ending clears the ash
+// and the gloom (the city breathes again); the BURN ending turns the gloomy towns' shade into falling ash. Only our own
+// maps (gMapGroup_AshenRequiem) and only those two weathers are touched; North Reach and the flashback set their own.
+static enum OverworldWeather AshenEndingWeather(enum OverworldWeather weather)
+{
+    u32 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS) || map == MAP_NORTH_REACH || map == MAP_CORE_MEMORY)
+        return weather;
+    if (FlagGet(FLAG_REQUIEM_SEAL) && (weather == WEATHER_VOLCANIC_ASH || weather == WEATHER_SHADE))
+        return WEATHER_SUNNY;
+    if (FlagGet(FLAG_REQUIEM_BURN) && weather == WEATHER_SHADE)
+        return WEATHER_VOLCANIC_ASH;
+    return weather;
+}
+
 void SetSavedWeatherFromCurrMapHeader(void)
 {
     enum OverworldWeather oldWeather = gSaveBlock1Ptr->weather;
-    gSaveBlock1Ptr->weather = TranslateWeatherNum(gMapHeader.weather);
+    gSaveBlock1Ptr->weather = AshenEndingWeather(TranslateWeatherNum(gMapHeader.weather));
     UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
 }
 

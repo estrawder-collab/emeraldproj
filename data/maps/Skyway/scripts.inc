@@ -63,10 +63,14 @@ Skyway_EventScript_GirlAfter::
 	end
 
 Skyway_EventScript_Woman::
+	goto_if_set FLAG_REQUIEM_BURN, Skyway_EventScript_Woman_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, Skyway_EventScript_Woman_Seal  @ requiem
 	msgbox Skyway_Text_Woman, MSGBOX_NPC
 	end
 
 Skyway_EventScript_Boy::
+	goto_if_set FLAG_REQUIEM_BURN, Skyway_EventScript_Boy_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, Skyway_EventScript_Boy_Seal  @ requiem
 	msgbox Skyway_Text_Boy, MSGBOX_NPC
 	end
 
@@ -196,3 +200,45 @@ Skyway_Text_EastRoadClosed:
 	.string "{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}SPIRE ROAD. HALCYON CHECKPOINT\n"
 	.string "AHEAD. EIGHT-BADGE TRAINERS ONLY.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SKYE's badge first, then.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+Skyway_EventScript_Woman_Burn::
+	msgbox Skyway_Text_WomanBurn, MSGBOX_NPC
+	end
+
+Skyway_EventScript_Woman_Seal::
+	msgbox Skyway_Text_WomanSeal, MSGBOX_NPC
+	end
+
+Skyway_Text_WomanBurn:
+	.string "WOMAN: The monorail's dead for\n"
+	.string "good. The Covenant says we'll\l"
+	.string "walk north.$"
+
+Skyway_Text_WomanSeal:
+	.string "WOMAN: They're rebuilding the\n"
+	.string "Skyway line. SKYE's consulting.\l"
+	.string "Of course she is.$"
+
+
+Skyway_EventScript_Boy_Burn::
+	msgbox Skyway_Text_BoyBurn, MSGBOX_NPC
+	end
+
+Skyway_EventScript_Boy_Seal::
+	msgbox Skyway_Text_BoySeal, MSGBOX_NPC
+	end
+
+Skyway_Text_BoyBurn:
+	.string "BOY: I watched the crater burn\n"
+	.string "white from my window. Brightest\l"
+	.string "thing I ever saw.$"
+
+Skyway_Text_BoySeal:
+	.string "BOY: Mom took me to the memorial.\n"
+	.string "I found grandpa's name all by\l"
+	.string "myself.$"
+
+@ <<< requiem towns

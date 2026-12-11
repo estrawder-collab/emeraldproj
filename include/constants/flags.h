@@ -720,10 +720,10 @@
 #define FLAG_ASHEN_REACH_CALLOWAY_BEATEN 0x299 // Ashen Requiem: beat Calloway in North Reach (either ending)
 #define FLAG_ASHEN_HO_OH_CAUGHT 0x29A // Ashen Requiem: caught Ho-Oh in North Reach
 #define FLAG_ASHEN_CELEBI_CAUGHT 0x29B // Ashen Requiem: caught Celebi in North Reach
-#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
-#define FLAG_UNUSED_0x29D  0x29D // Unused Flag
-#define FLAG_UNUSED_0x29E  0x29E // Unused Flag
-#define FLAG_UNUSED_0x29F  0x29F // Unused Flag
+#define FLAG_HIDE_CORE_HALCYON_CREWS 0x29C // Ashen Requiem: Halcyon cement crews at the Core (gone after the BURN)
+#define FLAG_HIDE_CORE_COVENANT 0x29D // Ashen Requiem: Covenant zealots at the Core (gone after the SEAL)
+#define FLAG_HIDE_CORE_MEMORIAL 0x29E // Ashen Requiem: the seal stone at the Core (SEAL only)
+#define FLAG_HIDE_CORE_PILGRIM 0x29F // Ashen Requiem: Covenant pilgrim gathering ash at the Core (BURN only)
 #define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
 #define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
 #define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag

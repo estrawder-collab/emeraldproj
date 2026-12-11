@@ -79,14 +79,20 @@ Rustline_EventScript_GateGuardBadge::
 
 @ ---------------- townsfolk ----------------
 Rustline_EventScript_RailWorker::
+	goto_if_set FLAG_REQUIEM_BURN, Rustline_EventScript_RailWorker_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, Rustline_EventScript_RailWorker_Seal  @ requiem
 	msgbox Rustline_Text_RailWorker, MSGBOX_NPC
 	end
 
 Rustline_EventScript_OldWoman::
+	goto_if_set FLAG_REQUIEM_BURN, Rustline_EventScript_OldWoman_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, Rustline_EventScript_OldWoman_Seal  @ requiem
 	msgbox Rustline_Text_OldWoman, MSGBOX_NPC
 	end
 
 Rustline_EventScript_Kid::
+	goto_if_set FLAG_REQUIEM_BURN, Rustline_EventScript_Kid_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, Rustline_EventScript_Kid_Seal  @ requiem
 	msgbox Rustline_Text_Kid, MSGBOX_NPC
 	end
 
@@ -456,3 +462,67 @@ Rustline_Text_BramToPlayer:
 	.string "west fork.\p"
 	.string "Find me at the clinic. That's\n"
 	.string "where my crew is these days.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+Rustline_EventScript_RailWorker_Burn::
+	msgbox Rustline_Text_RailWorkerBurn, MSGBOX_NPC
+	end
+
+Rustline_EventScript_RailWorker_Seal::
+	msgbox Rustline_Text_RailWorkerSeal, MSGBOX_NPC
+	end
+
+Rustline_Text_RailWorkerBurn:
+	.string "RAIL WORKER: Scrap prices went\n"
+	.string "through the roof. The Covenant\l"
+	.string "buys every beam for NEW\l"
+	.string "CINDERHALL.$"
+
+Rustline_Text_RailWorkerSeal:
+	.string "RAIL WORKER: We got a contract!\n"
+	.string "Real money, from the city, to fix\l"
+	.string "the depot.\p"
+	.string "Feels strange, getting paid.$"
+
+
+Rustline_EventScript_OldWoman_Burn::
+	msgbox Rustline_Text_OldWomanBurn, MSGBOX_NPC
+	end
+
+Rustline_EventScript_OldWoman_Seal::
+	msgbox Rustline_Text_OldWomanSeal, MSGBOX_NPC
+	end
+
+Rustline_Text_OldWomanBurn:
+	.string "OLD WOMAN: My grandson went north\n"
+	.string "with the Covenant. Says they're\l"
+	.string "building a city out of ash.\p"
+	.string "He writes every week. That's\n"
+	.string "something.$"
+
+Rustline_Text_OldWomanSeal:
+	.string "OLD WOMAN: I went to the CORE to\n"
+	.string "see the names. Took me all\l"
+	.string "morning to find my husband's.\p"
+	.string "Then I just sat with him a while.$"
+
+
+Rustline_EventScript_Kid_Burn::
+	msgbox Rustline_Text_KidBurn, MSGBOX_NPC
+	end
+
+Rustline_EventScript_Kid_Seal::
+	msgbox Rustline_Text_KidSeal, MSGBOX_NPC
+	end
+
+Rustline_Text_KidBurn:
+	.string "KID: It snows grey every morning\n"
+	.string "now! Mom says don't eat it.$"
+
+Rustline_Text_KidSeal:
+	.string "KID: The sky's BLUE! Did you know\n"
+	.string "it was blue?$"
+
+@ <<< requiem towns

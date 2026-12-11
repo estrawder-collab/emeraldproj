@@ -66,6 +66,8 @@ Gardenshade_EventScript_Dawson::
 
 @ ---------------- people ----------------
 Gardenshade_EventScript_Gardener::
+	goto_if_set FLAG_REQUIEM_BURN, Gardenshade_EventScript_Gardener_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, Gardenshade_EventScript_Gardener_Seal  @ requiem
 	msgbox Gardenshade_Text_Gardener, MSGBOX_NPC
 	end
 
@@ -251,3 +253,27 @@ Gardenshade_Text_BoardedDoor:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is boarded shut. A\n"
 	.string "HALCYON notice reads:\l"
 	.string "PROPERTY ACQUIRED.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+Gardenshade_EventScript_Gardener_Burn::
+	msgbox Gardenshade_Text_GardenerBurn, MSGBOX_NPC
+	end
+
+Gardenshade_EventScript_Gardener_Seal::
+	msgbox Gardenshade_Text_GardenerSeal, MSGBOX_NPC
+	end
+
+Gardenshade_Text_GardenerBurn:
+	.string "GARDENER: FERN says the fire took\n"
+	.string "the last of the poison with it.\l"
+	.string "The ash on my beds is just ash\l"
+	.string "now.$"
+
+Gardenshade_Text_GardenerSeal:
+	.string "GARDENER: Seedlings from FERN's\n"
+	.string "lab. Every house gets a tray.\l"
+	.string "Mine came up green!$"
+
+@ <<< requiem towns

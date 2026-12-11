@@ -28,6 +28,8 @@ OldQuarter_EventScript_EastRoadClosed::
 	end
 
 OldQuarter_EventScript_Nun::
+	goto_if_set FLAG_REQUIEM_BURN, OldQuarter_EventScript_Nun_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, OldQuarter_EventScript_Nun_Seal  @ requiem
 	msgbox OldQuarter_Text_Nun, MSGBOX_NPC
 	end
 
@@ -36,6 +38,8 @@ OldQuarter_EventScript_Boy::
 	end
 
 OldQuarter_EventScript_Bellringer::
+	goto_if_set FLAG_REQUIEM_BURN, OldQuarter_EventScript_Bellringer_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, OldQuarter_EventScript_Bellringer_Seal  @ requiem
 	msgbox OldQuarter_Text_Bellringer, MSGBOX_NPC
 	end
 
@@ -144,3 +148,47 @@ OldQuarter_Text_EastRoadClosed:
 	.string "SKYWAY. HALCYON sentries walk it.\p"
 	.string "FATHER OSRIC wants a word with\n"
 	.string "you before you go anywhere.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+OldQuarter_EventScript_Bellringer_Burn::
+	msgbox OldQuarter_Text_BellringerBurn, MSGBOX_NPC
+	end
+
+OldQuarter_EventScript_Bellringer_Seal::
+	msgbox OldQuarter_Text_BellringerSeal, MSGBOX_NPC
+	end
+
+OldQuarter_Text_BellringerBurn:
+	.string "BELLRINGER: We rang the bells all\n"
+	.string "night when the crater burned\l"
+	.string "white. Couldn't think what else\l"
+	.string "to do.$"
+
+OldQuarter_Text_BellringerSeal:
+	.string "BELLRINGER: Four hundred and\n"
+	.string "twelve rings at noon, one for\l"
+	.string "every name. My arms still ache.$"
+
+
+OldQuarter_EventScript_Nun_Burn::
+	msgbox OldQuarter_Text_NunBurn, MSGBOX_NPC
+	end
+
+OldQuarter_EventScript_Nun_Seal::
+	msgbox OldQuarter_Text_NunSeal, MSGBOX_NPC
+	end
+
+OldQuarter_Text_NunBurn:
+	.string "SISTER: The Covenant took half\n"
+	.string "our flock north. I pray they find\l"
+	.string "what they're looking for.$"
+
+OldQuarter_Text_NunSeal:
+	.string "SISTER: Father OSRIC reads the\n"
+	.string "names at every vigil now. It\l"
+	.string "takes an hour. Nobody leaves\l"
+	.string "early.$"
+
+@ <<< requiem towns

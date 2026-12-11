@@ -59,6 +59,8 @@ TheKiln_EventScript_WorkerAfter::
 	end
 
 TheKiln_EventScript_OldMan::
+	goto_if_set FLAG_REQUIEM_BURN, TheKiln_EventScript_OldMan_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, TheKiln_EventScript_OldMan_Seal  @ requiem
 	msgbox TheKiln_Text_OldMan, MSGBOX_NPC
 	end
 
@@ -67,6 +69,8 @@ TheKiln_EventScript_Kid::
 	end
 
 TheKiln_EventScript_Officer::
+	goto_if_set FLAG_REQUIEM_BURN, TheKiln_EventScript_Officer_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, TheKiln_EventScript_Officer_Seal  @ requiem
 	msgbox TheKiln_Text_Officer, MSGBOX_NPC
 	end
 
@@ -177,3 +181,45 @@ TheKiln_Text_FurnaceSign:
 	.string "HOLLOWAY FOUNDRY\n"
 	.string "DEEP FURNACE ACCESS\l"
 	.string "CREW ONLY$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+TheKiln_EventScript_OldMan_Burn::
+	msgbox TheKiln_Text_OldManBurn, MSGBOX_NPC
+	end
+
+TheKiln_EventScript_OldMan_Seal::
+	msgbox TheKiln_Text_OldManSeal, MSGBOX_NPC
+	end
+
+TheKiln_Text_OldManBurn:
+	.string "OLD MAN: The springs run hotter\n"
+	.string "since the burn. Good for the\l"
+	.string "joints, bad for the nerves.$"
+
+TheKiln_Text_OldManSeal:
+	.string "OLD MAN: The WELLNESS OFFICE hung\n"
+	.string "a sign: CLOSED FOR GOOD.\p"
+	.string "Best news this town ever had.$"
+
+
+TheKiln_EventScript_Officer_Burn::
+	msgbox TheKiln_Text_OfficerBurn, MSGBOX_NPC
+	end
+
+TheKiln_EventScript_Officer_Seal::
+	msgbox TheKiln_Text_OfficerSeal, MSGBOX_NPC
+	end
+
+TheKiln_Text_OfficerBurn:
+	.string "TECHNICIAN: HALCYON's gone. I'm\n"
+	.string "still here, testing the springs.\l"
+	.string "Old habits.$"
+
+TheKiln_Text_OfficerSeal:
+	.string "TECHNICIAN: I test the springs\n"
+	.string "for the city now, not HALCYON.\l"
+	.string "Same readings. Honest report.$"
+
+@ <<< requiem towns

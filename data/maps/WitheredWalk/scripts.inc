@@ -26,6 +26,8 @@ WitheredWalk_EventScript_Aisha::
 
 @ ---------------- people ----------------
 WitheredWalk_EventScript_Gardener::
+	goto_if_set FLAG_REQUIEM_BURN, WitheredWalk_EventScript_Gardener_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, WitheredWalk_EventScript_Gardener_Seal  @ requiem
 	msgbox WitheredWalk_Text_Gardener, MSGBOX_NPC
 	end
 
@@ -150,3 +152,27 @@ WitheredWalk_Text_DayCareDoor:
 	.string "NOT SINCE THE CORE.\p"
 	.string "If it's about your POKéMON,\n"
 	.string "I'm out front.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+WitheredWalk_EventScript_Gardener_Burn::
+	msgbox WitheredWalk_Text_GardenerBurn, MSGBOX_NPC
+	end
+
+WitheredWalk_EventScript_Gardener_Seal::
+	msgbox WitheredWalk_Text_GardenerSeal, MSGBOX_NPC
+	end
+
+WitheredWalk_Text_GardenerBurn:
+	.string "GARDENER: Ash is good for soil,\n"
+	.string "given time. That's what I tell\l"
+	.string "myself.$"
+
+WitheredWalk_Text_GardenerSeal:
+	.string "GARDENER: The GEIGER COUNTER\n"
+	.string "stopped clicking in my rows last\l"
+	.string "week.\p"
+	.string "I cried a little, if I'm honest.$"
+
+@ <<< requiem towns

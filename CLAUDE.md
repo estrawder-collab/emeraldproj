@@ -137,6 +137,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   HEAL_LOCATION_HALCYON_SPIRE_CLINIC, also in `src/post_battle_event_funcs.c`). Post-credits: Wren's Lantern Press
   epilogue outside the Spire clinic (FLAG_TEMP_2 object, story 38); Maelis at the Core offers the Requiem choice:
   FLAG_REQUIEM_BURN or FLAG_REQUIEM_SEAL (story 39) + an ending card. Built by `tools/ashen/gen_league.py`.
+- Done: the towns answer the Requiem (`tools/ashen/gen_postgame_towns.py`, re-runnable). WEATHER: `AshenEndingWeather`
+  (field_weather_effect.c, our map group only): SEAL turns ash/shade into sun, BURN turns shade into falling ash.
+  TOWNSFOLK: 30 ordinary NPCs across 17 burn-zone maps get a Burn and a Seal line (two `goto_if_set ... @ requiem` lines in
+  front of their msgbox; new scripts/text between `@ >>> requiem towns` / `@ <<< requiem towns`; text auto-wrapped at
+  33 chars). THE CORE (OnTransition): BURN hides the Halcyon crews (FLAG_HIDE_CORE_HALCYON_CREWS) and shows a Covenant
+  pilgrim at 21,17; SEAL hides the zealots (FLAG_HIDE_CORE_COVENANT) and shows the seal stone (TRICK_HOUSE_STATUE) whose
+  inscription ends with the family name (BufferPlayerSurname). Flags 0x29C-0x29F.
 - Done: title screen, intro and credits.
   - TITLE (`tools/ashen/gen_title.py` rewrites graphics/title_screen/): BG2 logo "ASHEN" (charred serif, ember cracks, 8bpp,
     tile 0 must stay blank), the dropping banner sprite reads "REQUIEM" (centred: VERSION_BANNER_LEFT/RIGHT_X 88/152),
@@ -233,7 +240,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x29B are used now; next free: 0x29C+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x29F are used now; next free: 0x2A0+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a

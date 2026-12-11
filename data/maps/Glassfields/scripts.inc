@@ -41,6 +41,8 @@ Glassfields_EventScript_Scavenger::
 	end
 
 Glassfields_EventScript_Trucker::
+	goto_if_set FLAG_REQUIEM_BURN, Glassfields_EventScript_Trucker_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, Glassfields_EventScript_Trucker_Seal  @ requiem
 	msgbox Glassfields_Text_Trucker, MSGBOX_NPC
 	end
 
@@ -277,3 +279,26 @@ Glassfields_Text_Roadblock:
 	.string "old highway's buried past here.\p"
 	.string "We're digging it out for BRAM,\n"
 	.string "but it'll take a while.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+Glassfields_EventScript_Trucker_Burn::
+	msgbox Glassfields_Text_TruckerBurn, MSGBOX_NPC
+	end
+
+Glassfields_EventScript_Trucker_Seal::
+	msgbox Glassfields_Text_TruckerSeal, MSGBOX_NPC
+	end
+
+Glassfields_Text_TruckerBurn:
+	.string "TRUCKER: Covenant convoys every\n"
+	.string "day, hauling glass north for\l"
+	.string "their furnaces.$"
+
+Glassfields_Text_TruckerSeal:
+	.string "TRUCKER: Road crews are clearing\n"
+	.string "the slag. By spring you'll drive\l"
+	.string "this in an hour.$"
+
+@ <<< requiem towns

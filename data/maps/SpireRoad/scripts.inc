@@ -35,6 +35,8 @@ SpireRoad_EventScript_Holm::
 	end
 
 SpireRoad_EventScript_Pilgrim::
+	goto_if_set FLAG_REQUIEM_BURN, SpireRoad_EventScript_Pilgrim_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, SpireRoad_EventScript_Pilgrim_Seal  @ requiem
 	msgbox SpireRoad_Text_Pilgrim, MSGBOX_NPC
 	end
 
@@ -146,3 +148,27 @@ SpireRoad_Text_WestSign:
 SpireRoad_Text_SealedTomb:
 	.string "The cave mouth has been filled\n"
 	.string "with fresh HALCYON concrete.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+SpireRoad_EventScript_Pilgrim_Burn::
+	msgbox SpireRoad_Text_PilgrimBurn, MSGBOX_NPC
+	end
+
+SpireRoad_EventScript_Pilgrim_Seal::
+	msgbox SpireRoad_Text_PilgrimSeal, MSGBOX_NPC
+	end
+
+SpireRoad_Text_PilgrimBurn:
+	.string "PILGRIM: I walked south to see\n"
+	.string "the CORE burn. Now I'm walking\l"
+	.string "north to see what comes after.$"
+
+SpireRoad_Text_PilgrimSeal:
+	.string "PILGRIM: I went to the memorial\n"
+	.string "to read my daughter's name.\p"
+	.string "Now I'm going home. I have a home\n"
+	.string "again.$"
+
+@ <<< requiem towns

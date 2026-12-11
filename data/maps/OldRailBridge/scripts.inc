@@ -30,6 +30,8 @@ OldRailBridge_EventScript_Dale::
 	end
 
 OldRailBridge_EventScript_OldWorker::
+	goto_if_set FLAG_REQUIEM_BURN, OldRailBridge_EventScript_OldWorker_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, OldRailBridge_EventScript_OldWorker_Seal  @ requiem
 	msgbox OldRailBridge_Text_OldWorker, MSGBOX_NPC
 	end
 
@@ -191,3 +193,28 @@ OldRailBridge_Text_VandalizedSign:
 	.string "Someone painted over the sign:\n"
 	.string "“THE CITY DIDN'T BURN.\l"
 	.string "IT WAS BURNED.”$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+OldRailBridge_EventScript_OldWorker_Burn::
+	msgbox OldRailBridge_Text_OldWorkerBurn, MSGBOX_NPC
+	end
+
+OldRailBridge_EventScript_OldWorker_Seal::
+	msgbox OldRailBridge_Text_OldWorkerSeal, MSGBOX_NPC
+	end
+
+OldRailBridge_Text_OldWorkerBurn:
+	.string "OLD WORKER: The rail crews quit\n"
+	.string "when the CORE went up. Covenant\l"
+	.string "folk walk the tracks now,\l"
+	.string "carrying stones north.$"
+
+OldRailBridge_Text_OldWorkerSeal:
+	.string "OLD WORKER: They're relaying the\n"
+	.string "line to the CORE district. A\l"
+	.string "memorial train will run on the\l"
+	.string "anniversary.$"
+
+@ <<< requiem towns

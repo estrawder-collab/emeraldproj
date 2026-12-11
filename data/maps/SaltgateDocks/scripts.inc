@@ -107,10 +107,14 @@ SaltgateDocks_EventScript_IlseAfterBadge::
 	end
 
 SaltgateDocks_EventScript_Dockworker::
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_Dockworker_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_Dockworker_Seal  @ requiem
 	msgbox SaltgateDocks_Text_Dockworker, MSGBOX_NPC
 	end
 
 SaltgateDocks_EventScript_WaterSeller::
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_WaterSeller_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_WaterSeller_Seal  @ requiem
 	msgbox SaltgateDocks_Text_WaterSeller, MSGBOX_NPC
 	end
 
@@ -471,3 +475,51 @@ SaltgateDocks_Text_BoardedDoor:
 SaltgateDocks_Text_HarborMasterDoor:
 	.string "HARBOR MASTER\n"
 	.string "No ferries. Not anymore.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+SaltgateDocks_EventScript_Dockworker_Burn::
+	msgbox SaltgateDocks_Text_DockworkerBurn, MSGBOX_NPC
+	end
+
+SaltgateDocks_EventScript_Dockworker_Seal::
+	msgbox SaltgateDocks_Text_DockworkerSeal, MSGBOX_NPC
+	end
+
+SaltgateDocks_Text_DockworkerBurn:
+	.string "DOCKWORKER: Covenant folk keep\n"
+	.string "coming down the line with carts\l"
+	.string "of ash. They say it's for bricks.\p"
+	.string "Strange times. The ships still\n"
+	.string "run, though.$"
+
+SaltgateDocks_Text_DockworkerSeal:
+	.string "DOCKWORKER: The ferry's back on\n"
+	.string "the morning run. First full deck\l"
+	.string "I've seen in eight years.\p"
+	.string "Half of them are coming home.$"
+
+
+SaltgateDocks_EventScript_WaterSeller_Burn::
+	msgbox SaltgateDocks_Text_WaterSellerBurn, MSGBOX_NPC
+	end
+
+SaltgateDocks_EventScript_WaterSeller_Seal::
+	msgbox SaltgateDocks_Text_WaterSellerSeal, MSGBOX_NPC
+	end
+
+SaltgateDocks_Text_WaterSellerBurn:
+	.string "WATER SELLER: Business is\n"
+	.string "terrible. The Covenant hands out\l"
+	.string "water from the new wells for\l"
+	.string "free.\p"
+	.string "...Can't say I mind, really.$"
+
+SaltgateDocks_Text_WaterSellerSeal:
+	.string "WATER SELLER: The pipes from\n"
+	.string "BRINEWORKS run clean now. Nobody\l"
+	.string "needs my barrels.\p"
+	.string "I'm thinking of selling flowers.$"
+
+@ <<< requiem towns

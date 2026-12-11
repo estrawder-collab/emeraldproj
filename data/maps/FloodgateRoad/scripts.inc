@@ -36,6 +36,8 @@ FloodgateRoad_EventScript_Tammy::
 
 @ ---------------- people / signs ----------------
 FloodgateRoad_EventScript_Pipefitter::
+	goto_if_set FLAG_REQUIEM_BURN, FloodgateRoad_EventScript_Pipefitter_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, FloodgateRoad_EventScript_Pipefitter_Seal  @ requiem
 	msgbox FloodgateRoad_Text_Pipefitter, MSGBOX_NPC
 	end
 
@@ -144,3 +146,26 @@ FloodgateRoad_Text_SluiceDoor:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A sluice control house. The door\n"
 	.string "is chained shut with a HALCYON\l"
 	.string "padlock.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+FloodgateRoad_EventScript_Pipefitter_Burn::
+	msgbox FloodgateRoad_Text_PipefitterBurn, MSGBOX_NPC
+	end
+
+FloodgateRoad_EventScript_Pipefitter_Seal::
+	msgbox FloodgateRoad_Text_PipefitterSeal, MSGBOX_NPC
+	end
+
+FloodgateRoad_Text_PipefitterBurn:
+	.string "PIPEFITTER: With the CORE burned\n"
+	.string "out, the water tests clean for\l"
+	.string "the first time. Funny, that.$"
+
+FloodgateRoad_Text_PipefitterSeal:
+	.string "PIPEFITTER: Sealed CORE, clean\n"
+	.string "pipes. My crew works days now,\l"
+	.string "not nights.$"
+
+@ <<< requiem towns

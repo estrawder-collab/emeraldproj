@@ -36,6 +36,8 @@ OldHighway_EventScript_Coby::
 
 @ ---------------- people / signs ----------------
 OldHighway_EventScript_Drifter::
+	goto_if_set FLAG_REQUIEM_BURN, OldHighway_EventScript_Drifter_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, OldHighway_EventScript_Drifter_Seal  @ requiem
 	msgbox OldHighway_Text_Drifter, MSGBOX_NPC
 	end
 
@@ -167,3 +169,26 @@ OldHighway_Text_WorkshopSign:
 OldHighway_Text_WorkshopDoor:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is locked. Dusty glass\n"
 	.string "flutes line the window.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+OldHighway_EventScript_Drifter_Burn::
+	msgbox OldHighway_Text_DrifterBurn, MSGBOX_NPC
+	end
+
+OldHighway_EventScript_Drifter_Seal::
+	msgbox OldHighway_Text_DrifterSeal, MSGBOX_NPC
+	end
+
+OldHighway_Text_DrifterBurn:
+	.string "DRIFTER: Ash on the highway, ash\n"
+	.string "in my boots. The Covenant calls\l"
+	.string "it a blessing. They call a lot of\l"
+	.string "things that.$"
+
+OldHighway_Text_DrifterSeal:
+	.string "DRIFTER: Cars on the old highway!\n"
+	.string "Real cars, with people in them!$"
+
+@ <<< requiem towns

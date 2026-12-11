@@ -3,6 +3,7 @@
 @ housing: gym leader 10 (Mixed, Wonder Room). Story 35 -> 36 (FLAG_BADGE10_GET, TM Earthquake).
 
 TheCore_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, TheCore_OnTransition
 	.byte 0
 
 TheCore_EventScript_Ilse::
@@ -172,6 +173,8 @@ TheCore_EventScript_Ashe::
 	end
 
 TheCore_EventScript_Survivor::
+	goto_if_set FLAG_REQUIEM_BURN, TheCore_EventScript_Survivor_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, TheCore_EventScript_Survivor_Seal  @ requiem
 	msgbox TheCore_Text_Survivor, MSGBOX_NPC
 	end
 
@@ -476,3 +479,72 @@ TheCore_Text_MaelisSealed:
 	.string "from the chisel.\p"
 	.string "Go and live, CHAMPION. That's what\n"
 	.string "they would have wanted.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+TheCore_EventScript_Survivor_Burn::
+	msgbox TheCore_Text_SurvivorBurn, MSGBOX_NPC
+	end
+
+TheCore_EventScript_Survivor_Seal::
+	msgbox TheCore_Text_SurvivorSeal, MSGBOX_NPC
+	end
+
+TheCore_Text_SurvivorBurn:
+	.string "SURVIVOR: The fire took the CORE\n"
+	.string "and the walls with it. There's\l"
+	.string "nothing left to hate. That's\l"
+	.string "harder.$"
+
+TheCore_Text_SurvivorSeal:
+	.string "SURVIVOR: I've read every name on\n"
+	.string "the stone. Took me three days.\p"
+	.string "I knew fifty-one of them.$"
+
+
+TheCore_OnTransition:
+	clearflag FLAG_HIDE_CORE_HALCYON_CREWS
+	clearflag FLAG_HIDE_CORE_COVENANT
+	setflag FLAG_HIDE_CORE_MEMORIAL
+	setflag FLAG_HIDE_CORE_PILGRIM
+	goto_if_set FLAG_REQUIEM_BURN, TheCore_EventScript_TransitionBurn
+	goto_if_set FLAG_REQUIEM_SEAL, TheCore_EventScript_TransitionSeal
+	end
+
+TheCore_EventScript_TransitionBurn::
+	setflag FLAG_HIDE_CORE_HALCYON_CREWS
+	clearflag FLAG_HIDE_CORE_PILGRIM
+	end
+
+TheCore_EventScript_TransitionSeal::
+	setflag FLAG_HIDE_CORE_COVENANT
+	clearflag FLAG_HIDE_CORE_MEMORIAL
+	end
+
+TheCore_EventScript_Memorial::
+	lockall
+	special BufferPlayerSurname
+	msgbox TheCore_Text_Memorial, MSGBOX_DEFAULT
+	releaseall
+	end
+
+TheCore_EventScript_Pilgrim::
+	msgbox TheCore_Text_Pilgrim, MSGBOX_NPC
+	end
+
+TheCore_Text_Memorial:
+	.string "IN MEMORY OF THE FOUR HUNDRED AND\n"
+	.string "TWELVE OF CINDERHALL.\p"
+	.string "WE SEALED IT. WE DID NOT FORGET.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The first name on the stone ends\n"
+	.string "in {STR_VAR_1}. Your parent's.$"
+
+TheCore_Text_Pilgrim:
+	.string "COVENANT PILGRIM: Each of us\n"
+	.string "carries a handful of ash north\l"
+	.string "from here.\p"
+	.string "One for every hearth in NEW\n"
+	.string "CINDERHALL.$"
+
+@ <<< requiem towns

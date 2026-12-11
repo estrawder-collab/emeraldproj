@@ -80,6 +80,8 @@ Lanternrow_EventScript_WrenAfterReading::
 	end
 
 Lanternrow_EventScript_LanternSeller::
+	goto_if_set FLAG_REQUIEM_BURN, Lanternrow_EventScript_LanternSeller_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, Lanternrow_EventScript_LanternSeller_Seal  @ requiem
 	msgbox Lanternrow_Text_LanternSeller, MSGBOX_NPC
 	end
 
@@ -92,6 +94,8 @@ Lanternrow_EventScript_Gentleman::
 	end
 
 Lanternrow_EventScript_Preacher::
+	goto_if_set FLAG_REQUIEM_BURN, Lanternrow_EventScript_Preacher_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, Lanternrow_EventScript_Preacher_Seal  @ requiem
 	msgbox Lanternrow_Text_Preacher, MSGBOX_NPC
 	end
 
@@ -261,3 +265,48 @@ Lanternrow_Text_WestGuardOpen:
 	.string "Keep your head down in the\n"
 	.string "BRINEWORKS. Two gangs, one water\l"
 	.string "pipe, no patience.$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+Lanternrow_EventScript_LanternSeller_Burn::
+	msgbox Lanternrow_Text_LanternSellerBurn, MSGBOX_NPC
+	end
+
+Lanternrow_EventScript_LanternSeller_Seal::
+	msgbox Lanternrow_Text_LanternSellerSeal, MSGBOX_NPC
+	end
+
+Lanternrow_Text_LanternSellerBurn:
+	.string "LANTERN SELLER: Everyone wants\n"
+	.string "lanterns since the burn. Lights\l"
+	.string "for the dead, lights for the road\l"
+	.string "north.$"
+
+Lanternrow_Text_LanternSellerSeal:
+	.string "LANTERN SELLER: Four hundred and\n"
+	.string "twelve lanterns. We floated them\l"
+	.string "down the canal the night they\l"
+	.string "poured the seal.$"
+
+
+Lanternrow_EventScript_Preacher_Burn::
+	msgbox Lanternrow_Text_PreacherBurn, MSGBOX_NPC
+	end
+
+Lanternrow_EventScript_Preacher_Seal::
+	msgbox Lanternrow_Text_PreacherSeal, MSGBOX_NPC
+	end
+
+Lanternrow_Text_PreacherBurn:
+	.string "PREACHER: The fire came, as we\n"
+	.string "said it would. Go north, child.\l"
+	.string "See what grows from it.$"
+
+Lanternrow_Text_PreacherSeal:
+	.string "PREACHER: Sealed. Buried.\n"
+	.string "Forgotten, they hope.\p"
+	.string "...Sister MAELIS tells us to make\n"
+	.string "our peace with it. I'm trying.$"
+
+@ <<< requiem towns

@@ -20,10 +20,14 @@ HollowRoad_EventScript_Billy::
 	end
 
 HollowRoad_EventScript_Mourner::
+	goto_if_set FLAG_REQUIEM_BURN, HollowRoad_EventScript_Mourner_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, HollowRoad_EventScript_Mourner_Seal  @ requiem
 	msgbox HollowRoad_Text_Mourner, MSGBOX_NPC
 	end
 
 HollowRoad_EventScript_Gravedigger::
+	goto_if_set FLAG_REQUIEM_BURN, HollowRoad_EventScript_Gravedigger_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, HollowRoad_EventScript_Gravedigger_Seal  @ requiem
 	msgbox HollowRoad_Text_Gravedigger, MSGBOX_NPC
 	end
 
@@ -132,3 +136,46 @@ HollowRoad_Text_NorthSign:
 HollowRoad_Text_SouthSign:
 	.string "HOLLOW ROAD\n"
 	.string "{RIGHT_ARROW} OLD QUARTER$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+HollowRoad_EventScript_Mourner_Burn::
+	msgbox HollowRoad_Text_MournerBurn, MSGBOX_NPC
+	end
+
+HollowRoad_EventScript_Mourner_Seal::
+	msgbox HollowRoad_Text_MournerSeal, MSGBOX_NPC
+	end
+
+HollowRoad_Text_MournerBurn:
+	.string "MOURNER: There's nothing left at\n"
+	.string "the CORE to visit. So I come here\l"
+	.string "instead.$"
+
+HollowRoad_Text_MournerSeal:
+	.string "MOURNER: I've been to the\n"
+	.string "memorial. They spelled his name\l"
+	.string "right.\p"
+	.string "That matters more than you'd\n"
+	.string "think.$"
+
+
+HollowRoad_EventScript_Gravedigger_Burn::
+	msgbox HollowRoad_Text_GravediggerBurn, MSGBOX_NPC
+	end
+
+HollowRoad_EventScript_Gravedigger_Seal::
+	msgbox HollowRoad_Text_GravediggerSeal, MSGBOX_NPC
+	end
+
+HollowRoad_Text_GravediggerBurn:
+	.string "GRAVEDIGGER: No new graves this\n"
+	.string "month. First time in eight years.$"
+
+HollowRoad_Text_GravediggerSeal:
+	.string "GRAVEDIGGER: We're moving the\n"
+	.string "unmarked ones to the CORE\l"
+	.string "memorial. Gentle work.$"
+
+@ <<< requiem towns

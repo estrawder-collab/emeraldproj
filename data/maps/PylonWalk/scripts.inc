@@ -29,6 +29,8 @@ PylonWalk_EventScript_Kid::
 	end
 
 PylonWalk_EventScript_Scavenger::
+	goto_if_set FLAG_REQUIEM_BURN, PylonWalk_EventScript_Scavenger_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, PylonWalk_EventScript_Scavenger_Seal  @ requiem
 	msgbox PylonWalk_Text_Scavenger, MSGBOX_NPC
 	end
 
@@ -108,3 +110,26 @@ PylonWalk_Text_WestSign:
 PylonWalk_Text_EastSign:
 	.string "PYLON WALK\n"
 	.string "{RIGHT_ARROW} SKYWAY STATION$"
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+PylonWalk_EventScript_Scavenger_Burn::
+	msgbox PylonWalk_Text_ScavengerBurn, MSGBOX_NPC
+	end
+
+PylonWalk_EventScript_Scavenger_Seal::
+	msgbox PylonWalk_Text_ScavengerSeal, MSGBOX_NPC
+	end
+
+PylonWalk_Text_ScavengerBurn:
+	.string "SCAVENGER: Copper's worthless\n"
+	.string "now. The Covenant only wants\l"
+	.string "stone. Go figure.$"
+
+PylonWalk_Text_ScavengerSeal:
+	.string "SCAVENGER: The city pays for\n"
+	.string "salvage now. Legit work! My mom's\l"
+	.string "proud.$"
+
+@ <<< requiem towns

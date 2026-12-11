@@ -55,7 +55,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "TheCore_EventScript_Duff",
-      "flag": "0"
+      "flag": "FLAG_HIDE_CORE_HALCYON_CREWS"
     },
     {
       "local_id": "LOCALID_CORE_EMBER",
@@ -69,7 +69,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "TheCore_EventScript_Ember",
-      "flag": "0"
+      "flag": "FLAG_HIDE_CORE_COVENANT"
     },
     {
       "local_id": "LOCALID_CORE_GRADY",
@@ -83,7 +83,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
       "script": "TheCore_EventScript_Grady",
-      "flag": "0"
+      "flag": "FLAG_HIDE_CORE_HALCYON_CREWS"
     },
     {
       "local_id": "LOCALID_CORE_SOOT",
@@ -97,7 +97,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "TheCore_EventScript_Soot",
-      "flag": "0"
+      "flag": "FLAG_HIDE_CORE_COVENANT"
     },
     {
       "local_id": "LOCALID_CORE_PIA",
@@ -111,7 +111,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "TheCore_EventScript_Pia",
-      "flag": "0"
+      "flag": "FLAG_HIDE_CORE_HALCYON_CREWS"
     },
     {
       "local_id": "LOCALID_CORE_ASHE",
@@ -125,7 +125,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "5",
       "script": "TheCore_EventScript_Ashe",
-      "flag": "0"
+      "flag": "FLAG_HIDE_CORE_COVENANT"
     },
     {
       "local_id": "LOCALID_CORE_SURVIVOR",
@@ -153,7 +153,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TheCore_EventScript_Surveyor",
-      "flag": "0"
+      "flag": "FLAG_HIDE_CORE_HALCYON_CREWS"
     },
     {
       "local_id": "LOCALID_CORE_MIXER",
@@ -167,7 +167,35 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TheCore_EventScript_Mixer",
-      "flag": "0"
+      "flag": "FLAG_HIDE_CORE_HALCYON_CREWS"
+    },
+    {
+      "local_id": "LOCALID_CORE_MEMORIAL",
+      "graphics_id": "OBJ_EVENT_GFX_TRICK_HOUSE_STATUE",
+      "x": 21,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TheCore_EventScript_Memorial",
+      "flag": "FLAG_HIDE_CORE_MEMORIAL"
+    },
+    {
+      "local_id": "LOCALID_CORE_PILGRIM",
+      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "x": 21,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TheCore_EventScript_Pilgrim",
+      "flag": "FLAG_HIDE_CORE_PILGRIM"
     }
   ],
   "warp_events": [

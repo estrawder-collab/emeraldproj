@@ -86,6 +86,8 @@ HalcyonSpire_Movement_WrenLeave:
 	step_end
 
 HalcyonSpire_EventScript_DoorGuard::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_DoorGuard_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_DoorGuard_Seal  @ requiem
 	msgbox HalcyonSpire_Text_DoorGuard, MSGBOX_NPC
 	end
 
@@ -94,6 +96,8 @@ HalcyonSpire_EventScript_Patrol::
 	end
 
 HalcyonSpire_EventScript_RichBoy::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_RichBoy_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_RichBoy_Seal  @ requiem
 	msgbox HalcyonSpire_Text_RichBoy, MSGBOX_NPC
 	end
 
@@ -147,6 +151,8 @@ HalcyonSpire_EventScript_Docker::
 	end
 
 HalcyonSpire_EventScript_Worker::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_Worker_Burn  @ requiem
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_Worker_Seal  @ requiem
 	msgbox HalcyonSpire_Text_Worker, MSGBOX_NPC
 	end
 
@@ -508,3 +514,65 @@ HalcyonSpire_Text_IlseRematchWon:
 	.string "ILSE: Come back whenever you\nwant. I'm not going anywhere.$"
 
 @ <<< postgame rematch ILSE
+
+@ >>> requiem towns
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns.py)
+
+HalcyonSpire_EventScript_DoorGuard_Burn::
+	msgbox HalcyonSpire_Text_DoorGuardBurn, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_DoorGuard_Seal::
+	msgbox HalcyonSpire_Text_DoorGuardSeal, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_DoorGuardBurn:
+	.string "GUARD: HALCYON's dissolved. I\n"
+	.string "just stand here because nobody\l"
+	.string "told me to stop.$"
+
+HalcyonSpire_Text_DoorGuardSeal:
+	.string "GUARD: The SPIRE is city hall\n"
+	.string "now. I guard the council. Same\l"
+	.string "uniform, better boss.$"
+
+
+HalcyonSpire_EventScript_RichBoy_Burn::
+	msgbox HalcyonSpire_Text_RichBoyBurn, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_RichBoy_Seal::
+	msgbox HalcyonSpire_Text_RichBoySeal, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_RichBoyBurn:
+	.string "RICH BOY: Daddy's HALCYON shares\n"
+	.string "are ash. Literally. The Covenant\l"
+	.string "used them to light a hearth.$"
+
+HalcyonSpire_Text_RichBoySeal:
+	.string "RICH BOY: Daddy's being audited.\n"
+	.string "By MARA! She's terrifying.$"
+
+
+HalcyonSpire_EventScript_Worker_Burn::
+	msgbox HalcyonSpire_Text_WorkerBurn, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Worker_Seal::
+	msgbox HalcyonSpire_Text_WorkerSeal, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_WorkerBurn:
+	.string "CLERK: HALCYON's archives went to\n"
+	.string "the LANTERN PRESS. Every page.\l"
+	.string "Every lie, in print.$"
+
+HalcyonSpire_Text_WorkerSeal:
+	.string "CLERK: I'm on the restoration\n"
+	.string "board now. We meet in the old\l"
+	.string "boardroom.\p"
+	.string "We took the DIRECTOR's portrait\n"
+	.string "down first thing.$"
+
+@ <<< requiem towns
