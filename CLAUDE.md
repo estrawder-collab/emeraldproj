@@ -139,11 +139,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   FLAG_REQUIEM_BURN or FLAG_REQUIEM_SEAL (story 39) + an ending card. Built by `tools/ashen/gen_league.py`.
 - Done: the towns answer the Requiem (`tools/ashen/gen_postgame_towns.py`, re-runnable). WEATHER: `AshenEndingWeather`
   (field_weather_effect.c, our map group only): SEAL turns ash/shade into sun, BURN turns shade into falling ash.
-  TOWNSFOLK: 30 ordinary NPCs across 17 burn-zone maps get a Burn and a Seal line (two `goto_if_set ... @ requiem` lines in
+  TOWNSFOLK: 27 ordinary NPCs across 17 burn-zone maps get a Burn and a Seal line (two `goto_if_set ... @ requiem` lines in
   front of their msgbox; new scripts/text between `@ >>> requiem towns` / `@ <<< requiem towns`; text auto-wrapped at
   33 chars). THE CORE (OnTransition): BURN hides the Halcyon crews (FLAG_HIDE_CORE_HALCYON_CREWS) and shows a Covenant
   pilgrim at 21,17; SEAL hides the zealots (FLAG_HIDE_CORE_COVENANT) and shows the seal stone (TRICK_HOUSE_STATUE) whose
   inscription ends with the family name (BufferPlayerSurname). Flags 0x29C-0x29F.
+  BizHawk pass (both endings, v8 save flipped to Seal by flags): North Reach walked/rafted with raftgo.py, all 6 trainers,
+  both Calloways, Ho-Oh and Celebi caught (hidden on re-entry), every townsperson's line seen in at least one ending,
+  memorial text, Core crews/zealots/pilgrim, weather. The Kiln old man (5,8) can't be talked to from below (that tile is
+  elevation 4, his is 3); from the sides or above is fine.
 - Done: title screen, intro and credits.
   - TITLE (`tools/ashen/gen_title.py` rewrites graphics/title_screen/): BG2 logo "ASHEN" (charred serif, ember cracks, 8bpp,
     tile 0 must stay blank), the dropping banner sprite reads "REQUIEM" (centred: VERSION_BANNER_LEFT/RIGHT_X 88/152),
@@ -310,6 +314,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `surf`, `x,y` blocked, `!x,y` unblocked) is path.py without the repo; `go.sh MAP X Y [adj]` walks there, fighting or
   clicking through interruptions and routing around NPCs that block; `talk.sh MAP X Y` = go adj + A + advw;
   `peek.sh MAP X Y TAG N` screenshots the next N text boxes and declines with B; `elite.sh` runs one League room.
+  `raftgo.py MAP X Y [adj]` = go.sh that may cross water on the RAFT (plans walk/raft legs from the live position and
+  loaded NPCs, boards with A/YES, clears battles with advw, replans). Harness `item ID [QTY]` adds a bag item. Mailbox
+  commands (warp/give/heal/item/credits) are fire-and-forget: put a `wait 30` between two of them or the second
+  overwrites the first. A big follower (Rayquaza) blocks talking; `lead N` a small one first.
   Yes/no prompts: adv/advw always answer YES, so step those by hand (the Requiem choice: NO to Burn, YES to Seal, YES).
 - `path.py MAP sx sy tx ty [x,y ...] [adj]` — on-foot route (check_reach rules) printed as a `walk` command;
   `surfpath.py` the same over water. A ledge jump counts as two steps (the position changes twice).
