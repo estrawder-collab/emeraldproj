@@ -143,7 +143,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
     BG0 = burnt city at dusk with the CORE's cooling-tower stack (rayquaza.png/.bin, palette 14; clouds = smoke, entries
     2/12); `UpdateLegendaryMarkingColor` pulses colour 15 as an ember glow. `--mock out.png` previews without writing.
   - INTRO (`tools/ashen/gen_intro.py`): scene-2 sprites rebuilt from follower sprites (left frames 4-5, native size):
-    Torchic's sheet = SHROODLE (trip = rotated frames), Volbeat = LITWICK, Manectric = TINKATINK, Flygon = HO-OH; scene 1's
+    Torchic's sheet = GRAFAIAI (trip = rotated frames), Volbeat = CHANDELURE, Manectric = TINKATON, Flygon = HO-OH
+    (the starters' final forms); scene 1's
     silhouette = Ho-Oh. The credits' bike scenes share these sheets. Scenes 1-2 get a dusk-and-ash colour grade
     (`AshenSetPaletteGrade`, palette.c: graded in TransferPlttBuffer and in the fade starters' direct PLTT copies, only
     changed colours re-graded, near-white kept so flashes stay white); on in Task_Scene1_Load, off in MainCB2_EndIntro.

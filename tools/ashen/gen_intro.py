@@ -1,9 +1,9 @@
 """Ashen Requiem opening cinematic art. Run from repo root after gen_title.py.
 
 Scene 1/2 sprites are rebuilt from the species' follower (overworld) sprites, left-facing frames 4-5, at native size:
-  scene_2/torchic.png   -> SHROODLE  (runs beside the bike, then trips: frames 3-5 are rotated copies)
-  scene_2/volbeat.png   -> LITWICK   (floats beside the rider)
-  scene_2/manectric.png -> TINKATINK (runs past; 32x32 frames sit at the bottom of the 64x64 cells)
+  scene_2/torchic.png   -> GRAFAIAI  (runs beside the bike, then trips: frames 3-5 are rotated copies)
+  scene_2/volbeat.png   -> CHANDELURE (floats beside the rider)
+  scene_2/manectric.png -> TINKATON  (runs past; 32x32 frames sit at the bottom of the 64x64 cells)
   scene_2/flygon.png    -> HO-OH     (crosses the sky; top 64x64 = the bird, bottom half blank)
   scene_1/flygon.png    -> HO-OH's silhouette over the fields
 The credits' bike scenes use the same sheets.
@@ -51,18 +51,18 @@ def rotated(frame, deg):
     cell.paste(r, ((32 - r.width) // 2, 32 - r.height))
     return cell
 
-# ---- SHROODLE (Torchic's slot: walk 3 frames, trip 3 frames, 32x32)
-f, pal = frames('shroodle'); a, b = f[4], f[5]
+# ---- GRAFAIAI (Torchic's slot: walk 3 frames, trip 3 frames, 32x32)
+f, pal = frames('grafaiai'); a, b = f[4], f[5]
 cells = [place(a, 32, 32), place(b, 32, 32), place(a, 32, 32, dy=-1),
          rotated(a, 25), rotated(a, 60), rotated(a, 90)]
 sheet(cells, 32, 32, pal, S2 + 'torchic.png')
 
-# ---- LITWICK (Volbeat's slot: 2 frames, 32x32)
-f, pal = frames('litwick')
+# ---- CHANDELURE (Volbeat's slot: 2 frames, 32x32)
+f, pal = frames('chandelure')
 sheet([place(f[4], 32, 32), place(f[5], 32, 32, dy=-1)], 32, 32, pal, S2 + 'volbeat.png')
 
-# ---- TINKATINK (Manectric's slot: 4 running frames, 64x64)
-f, pal = frames('tinkatink'); a, b = f[4], f[5]
+# ---- TINKATON (Manectric's slot: 4 running frames, 64x64)
+f, pal = frames('tinkaton'); a, b = f[4], f[5]
 sheet([place(a, 64, 64), place(b, 64, 64, dy=-2), place(a, 64, 64, dy=-1), place(b, 64, 64)], 64, 64, pal,
       S2 + 'manectric.png')
 
