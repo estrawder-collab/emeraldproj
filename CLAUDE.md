@@ -279,8 +279,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - `check_reach.py [MAP...]` — playtest sweep without an emulator: on every reachable map, from the real entrances (warps +
   border tiles facing walkable ground next door), with one-way ledges, water (needs the Raft) and standing NPCs, reports
   TRAP tiles (you can get in but never out), UNREACHED triggers/signs/NPCs and POCKET warps. Known leftovers that are fine:
-  ferry deck (scripted), cable-car props, surf/Rock Smash item balls, the Kiln hot-spring soakers, Nadia's barrier gym
-  (puzzle state the checker doesn't model), the postgame waters (rafting/diving/falls). Elevation 1 counts as water only on
+  ferry deck (scripted), cable-car props, surf/Rock Smash item balls, the Kiln hot-spring soakers, Nadia (the barrier
+  puzzle is checked by `check_nadia_gym.py` instead: reachable in 25 steps, no soft-locks), the postgame waters
+  (rafting/diving/falls). Elevation 1 counts as water only on
   water tiles (Dewford-layout floors use it as plain floor). Osric's dark gym traced: door (5,26) -> Osric (4,3) is 37 steps
   and crosses no acolyte's sight, every acolyte is reachable, each win raises the light a step.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
