@@ -159,6 +159,25 @@ Gardenshade_Lab_Text_SampleShelf:
 	.string "brown, shriveled flower. Every\l"
 	.string "label ends with the same date.$"
 
+
+Gardenshade_Lab_Text_Geiger:
+	.string "FERN: One more thing. Take my old\n"
+	.string "GEIGER COUNTER.\p"
+	.string "The fire scattered pieces of the\n"
+	.string "CORE all over the burn zone.\l"
+	.string "Shards, sludge, worse.\p"
+	.string "The counter clicks when one's\n"
+	.string "buried nearby.$"
+
+Gardenshade_Lab_Text_GeigerUse:
+	.string "FERN: Those fragments are\n"
+	.string "dangerous. They're also powerful.\p"
+	.string "The closer to the CORE you dig,\n"
+	.string "the hotter they get. Stronger...\l"
+	.string "and nastier.\p"
+	.string "Read the label before you hand one\n"
+	.string "to your POKéMON. Please.$"
+
 @ >>> postgame rematch (gen_postgame_rematch.py)
 Gardenshade_Lab_EventScript_FernPostgame::
 	lock
@@ -220,21 +239,3 @@ Gardenshade_Lab_Text_FernPostgameSeal:
 	.string "FERN: The radiation in the soil is\nfalling. Slowly.\pThings will grow here again in my\nlifetime. I didn't think so before.$"
 
 @ <<< postgame rematch
-
-Gardenshade_Lab_Text_Geiger:
-	.string "FERN: One more thing. Take my old\n"
-	.string "GEIGER COUNTER.\p"
-	.string "The fire scattered pieces of the\n"
-	.string "CORE all over the burn zone.\l"
-	.string "Shards, sludge, worse.\p"
-	.string "The counter clicks when one's\n"
-	.string "buried nearby.$"
-
-Gardenshade_Lab_Text_GeigerUse:
-	.string "FERN: Those fragments are\n"
-	.string "dangerous. They're also powerful.\p"
-	.string "The closer to the CORE you dig,\n"
-	.string "the hotter they get. Stronger...\l"
-	.string "and nastier.\p"
-	.string "Read the label before you hand one\n"
-	.string "to your POKéMON. Please.$"

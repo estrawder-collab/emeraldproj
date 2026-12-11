@@ -74,6 +74,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   twins (double, at the tower), Osric (0 Spe IVs), Skye, Mara (roof), Ilse (Spire dock, after the dive tools), Corin (2 starter
   variants, Brineworks pipes) keep story teams raised. Each leader's talk script starts with `goto_if_ge VAR_ASHEN_STORY, 39,
   <Leader>Postgame` (Fern's in her lab): a Burn or Seal line about their town, then the rematch offer.
+  Rematch teams (and Wren) hold radioactive items by town tier (RAD dict in gen_postgame_rematch.py; Wren's in gen_postgame_wren.py).
 - Done: radioactive items (double-edged, three tiers: Dim far from the Core, Glowing in the burn zone, Molten near it).
   Items 882-893 (`include/constants/items.h`, data in `src/data/items.h`, holdEffectParam = tier strength):
   CORE SHARD (held: moves +20/35/50%, burns 1/16, 1/10, 1/6 max HP each turn; Magic Guard blocks the burn),

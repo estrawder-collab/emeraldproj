@@ -100,6 +100,26 @@ for k, (alias, add) in RAISED.items():
     b = re.sub(r'^IVs: .*$', iv, b, flags=re.M)
     blocks[k] = b if b.endswith('\n') else b + '\n'
 
+# radioactive items (gen_rad_items.py), tier by the leader's town: Dim outer, Glowing burn zone, Molten near the Core
+RAD = {
+ 'DEX': {'Floatzel': 'Dim Core Shard', 'Ludicolo': 'Dim Rad Tonic'},
+ 'NADIA': {'Metagross': 'Dim Core Shard', 'Bronzong': 'Dim Rad Tonic'},
+ 'FERN': {'Victreebel': 'Dim Core Shard', 'Venusaur': 'Dim Rad Stim'},
+ 'BRAM': {'Houndoom': 'Glowing Core Shard', 'Centiskorch': 'Glowing Rad Stim'},
+ 'VESPER': {'Reuniclus': 'Glowing Core Shard', 'Xatu': 'Glowing Rad Tonic'},          # Magic Guard: no burn
+ 'JUNO_AND_TAL': {'Vikavolt': 'Glowing Core Shard', 'Ampharos': 'Glowing Rad Tonic'},
+ 'OSRIC': {'Golurk': 'Molten Core Shard', 'Spiritomb': 'Molten Rad Tonic'},
+ 'SKYE': {'Noivern': 'Molten Core Shard', 'Hawlucha': 'Molten Rad Stim'},             # Unburden fires when it's used
+ 'MARA': {'Clefable': 'Molten Core Shard'},                                           # Magic Guard
+ 'ILSE': {'Lucario': 'Molten Core Shard', 'Weavile': 'Molten Rad Stim', 'Gyarados': 'Molten Rad Tonic'},
+ 'CORIN_TINKATON': {'Houndoom': 'Glowing Core Shard', 'Honchkrow': 'Glowing Rad Tonic'},
+ 'CORIN_CHANDELURE': {'Houndoom': 'Glowing Core Shard', 'Honchkrow': 'Glowing Rad Tonic'},
+}
+for k, swaps in RAD.items():
+    for sp, item in swaps.items():
+        blocks[k], n = re.subn(r'^%s @ .*$' % re.escape(sp), '%s @ %s' % (sp, item), blocks[k], flags=re.M)
+        assert n == 1, (k, sp, n)
+
 for k, body in blocks.items():
     const = SLOTS[k]; alias = 'TRAINER_%s_REMATCH' % k
     i = tp.index('=== %s ===\n' % const)
@@ -301,6 +321,7 @@ for k, (m, kind, t) in EXTRA.items():
     # strip this key's previous block
     st, en = '@ >>> postgame rematch %s\n' % k, '@ <<< postgame rematch %s\n' % k
     if st in s: s = s[:s.index(st)] + s[s.index(en) + len(en):]
+    s = re.sub(r'\n{3,}', '\n\n', s)
     K = {'JUNO_AND_TAL': 'Twins', 'CORIN': 'Corin', 'ILSE': 'Ilse'}[k]
     out = [st.rstrip('\n')] + rematch_body(m, K if k != 'CORIN' else 'CORIN', kind, t, 'TRAINER_%s_REMATCH' % k) + [en.rstrip('\n')]
     if k == 'CORIN':   # rematch_body uses the literal key CORIN for the Corin labels

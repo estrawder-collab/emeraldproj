@@ -9990,7 +9990,7 @@ Double Battle: No
 AI: Smart Trainer
 Starting Status: Wonder Room
 
-Weavile @ Focus Sash
+Weavile @ Molten Rad Stim
 Level: 82
 Ability: Pressure
 Nature: Jolly
@@ -10000,7 +10000,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Triple Axel
 - Swords Dance
 
-Gyarados @ Leftovers
+Gyarados @ Molten Rad Tonic
 Level: 83
 Ability: Intimidate
 Nature: Adamant
@@ -10010,7 +10010,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Fang
 - Dragon Dance
 
-Lucario @ Life Orb
+Lucario @ Molten Core Shard
 Level: 83
 Ability: Inner Focus
 Nature: Modest
@@ -10154,7 +10154,7 @@ Music: Male
 Double Battle: No
 AI: Smart Trainer
 
-Honchkrow @ Sitrus Berry
+Honchkrow @ Glowing Rad Tonic
 Level: 82
 Ability: Super Luck
 Nature: Adamant
@@ -10164,7 +10164,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sucker Punch
 - Heat Wave
 
-Houndoom @ Life Orb
+Houndoom @ Glowing Core Shard
 Level: 82
 Ability: Flash Fire
 Nature: Timid
@@ -10318,7 +10318,7 @@ Music: Male
 Double Battle: No
 AI: Smart Trainer
 
-Honchkrow @ Sitrus Berry
+Honchkrow @ Glowing Rad Tonic
 Level: 82
 Ability: Super Luck
 Nature: Adamant
@@ -10328,7 +10328,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sucker Punch
 - Heat Wave
 
-Houndoom @ Life Orb
+Houndoom @ Glowing Core Shard
 Level: 82
 Ability: Flash Fire
 Nature: Timid
@@ -10442,7 +10442,7 @@ EVs: 252 HP / 252 Def / 6 SpD
 - U-turn
 - Roost
 
-Floatzel @ Mystic Water
+Floatzel @ Dim Core Shard
 Level: 78
 Ability: Swift Swim
 Nature: Adamant
@@ -10453,7 +10453,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 - Crunch
 - Aqua Jet
 
-Ludicolo @ Life Orb
+Ludicolo @ Dim Rad Tonic
 Level: 79
 Ability: Swift Swim
 Nature: Modest
@@ -10540,7 +10540,7 @@ EVs: 252 HP / 252 Def / 6 SpD
 - Will-O-Wisp
 - Stone Edge
 
-Centiskorch @ Choice Band
+Centiskorch @ Glowing Rad Stim
 Level: 80
 Ability: Flash Fire
 Nature: Adamant
@@ -10551,7 +10551,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 - Crunch
 - Power Whip
 
-Houndoom @ Life Orb
+Houndoom @ Glowing Core Shard
 Level: 80
 Ability: Flash Fire
 Nature: Timid
@@ -10584,7 +10584,7 @@ Double Battle: No
 AI: Smart Trainer
 Starting Status: Trick Room
 
-Spiritomb @ Leftovers
+Spiritomb @ Molten Rad Tonic
 Level: 79
 Ability: Infiltrator
 Nature: Sassy
@@ -10634,7 +10634,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 - Earthquake
 - Trick Room
 
-Golurk @ Life Orb
+Golurk @ Molten Core Shard
 Level: 83
 Ability: No Guard
 Nature: Brave
@@ -10656,7 +10656,7 @@ Double Battle: No
 AI: Smart Trainer
 Starting Status: Tailwind Opponent Temporary
 
-Bronzong @ Leftovers
+Bronzong @ Dim Rad Tonic
 Level: 78
 Ability: Levitate
 Nature: Relaxed
@@ -10700,7 +10700,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 - Sucker Punch
 - Swords Dance
 
-Metagross @ Life Orb
+Metagross @ Dim Core Shard
 Level: 79
 Ability: Clear Body
 Nature: Jolly
@@ -10733,7 +10733,7 @@ Double Battle: No
 AI: Smart Trainer
 Starting Status: Psychic Terrain
 
-Xatu @ Sitrus Berry
+Xatu @ Glowing Rad Tonic
 Level: 80
 Ability: Magic Bounce
 Nature: Timid
@@ -10766,7 +10766,7 @@ EVs: 252 SpA / 252 Spe / 6 HP
 - Calm Mind
 - Thunderbolt
 
-Reuniclus @ Life Orb
+Reuniclus @ Glowing Core Shard
 Level: 81
 Ability: Magic Guard
 Nature: Modest
@@ -10840,7 +10840,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swords Dance
 - Roost
 
-Hawlucha @ Sitrus Berry
+Hawlucha @ Molten Rad Stim
 Level: 81
 Ability: Unburden
 Nature: Jolly
@@ -10850,7 +10850,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swords Dance
 - Poison Jab
 
-Noivern @ Life Orb
+Noivern @ Molten Core Shard
 Level: 82
 Ability: Infiltrator
 Nature: Timid
@@ -10904,7 +10904,7 @@ EVs: 252 HP / 252 Def / 6 SpD
 - Leech Seed
 - Spikes
 
-Victreebel @ Life Orb
+Victreebel @ Dim Core Shard
 Level: 79
 Ability: Chlorophyll
 Nature: Adamant
@@ -10926,7 +10926,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 - Rock Tomb
 - Spore
 
-Venusaur @ Life Orb
+Venusaur @ Dim Rad Stim
 Level: 80
 Ability: Chlorophyll
 Nature: Modest
@@ -10979,7 +10979,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Play Rough
 - Spark
 
-Ampharos @ Leftovers
+Ampharos @ Glowing Rad Tonic
 Level: 80
 Ability: Static
 Nature: Modest
@@ -10989,7 +10989,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Protect
 
-Vikavolt @ Charcoal
+Vikavolt @ Glowing Core Shard
 Level: 80
 Ability: Levitate
 Nature: Modest
@@ -11072,7 +11072,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Roost
 
-Clefable @ Life Orb
+Clefable @ Molten Core Shard
 Level: 83
 Ability: Magic Guard
 Nature: Modest
@@ -13856,7 +13856,7 @@ EVs: 252 HP / 252 SpD / 6 Def
 - Recover
 - Foul Play
 
-Garbodor @ Black Sludge
+Garbodor @ Molten Rad Tonic
 Level: 81
 Ability: Aftermath
 Nature: Adamant
@@ -13867,7 +13867,7 @@ EVs: 252 HP / 252 Atk / 6 Def
 - Toxic Spikes
 - Explosion
 
-Rotom-Wash @ Sitrus Berry
+Rotom-Wash @ Glowing Rad Stim
 Level: 81
 Ability: Levitate
 Nature: Modest
@@ -13889,7 +13889,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 - Close Combat
 - Obstruct
 
-Grafaiai @ Life Orb
+Grafaiai @ Molten Core Shard
 Level: 84
 Ability: Poison Touch
 Nature: Jolly

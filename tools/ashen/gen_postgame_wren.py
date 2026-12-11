@@ -50,6 +50,8 @@ d['object_events'] = [o for o in d['object_events'] if o['local_id'] not in NEWS
 wj(p, d)
 
 # ---------------- Wren's team (recycled trainer slot) ----------------
+# Wren scavenges radioactive items: Molten Core Shard, Glowing Rad Stim, and a Molten Rad Tonic on Garbodor (Poison type,
+# so it gets the heal without the poisoning)
 IV = 'IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe'
 def mon(sp, lv, item, ability, nature, moves, evs=None):
     lines = ['%s @ %s' % (sp, item), 'Level: %d' % lv, 'Ability: ' + ability, 'Nature: ' + nature, IV]
@@ -60,10 +62,10 @@ block = '\n'.join(['=== %s ===' % CONST, 'Name: WREN', 'Class: Leader', 'Pic: Sc
                    'Double Battle: No', 'AI: Smart Trainer', '']) + '\n' + '\n'.join([
     mon('Klefki', 80, 'Light Clay', 'Prankster', 'Bold', ('Reflect', 'Light Screen', 'Foul Play', 'Thunder Wave'), '252 HP / 252 Def / 6 SpD'),
     mon('Sableye', 80, 'Leftovers', 'Prankster', 'Careful', ('Knock Off', 'Will-O-Wisp', 'Recover', 'Foul Play'), '252 HP / 252 SpD / 6 Def'),
-    mon('Garbodor', 81, 'Black Sludge', 'Aftermath', 'Adamant', ('Gunk Shot', 'Drain Punch', 'Toxic Spikes', 'Explosion'), '252 HP / 252 Atk / 6 Def'),
-    mon('Rotom-Wash', 81, 'Sitrus Berry', 'Levitate', 'Modest', ('Hydro Pump', 'Volt Switch', 'Will-O-Wisp', 'Thunderbolt'), '252 SpA / 252 Spe / 6 HP'),
+    mon('Garbodor', 81, 'Molten Rad Tonic', 'Aftermath', 'Adamant', ('Gunk Shot', 'Drain Punch', 'Toxic Spikes', 'Explosion'), '252 HP / 252 Atk / 6 Def'),
+    mon('Rotom-Wash', 81, 'Glowing Rad Stim', 'Levitate', 'Modest', ('Hydro Pump', 'Volt Switch', 'Will-O-Wisp', 'Thunderbolt'), '252 SpA / 252 Spe / 6 HP'),
     mon('Obstagoon', 82, 'Flame Orb', 'Guts', 'Adamant', ('Facade', 'Knock Off', 'Close Combat', 'Obstruct'), '252 Atk / 252 Spe / 6 HP'),
-    mon('Grafaiai', 84, 'Life Orb', 'Poison Touch', 'Jolly', ('Gunk Shot', 'Knock Off', 'U-turn', 'Super Fang'), '252 Atk / 252 Spe / 6 HP'),
+    mon('Grafaiai', 84, 'Molten Core Shard', 'Poison Touch', 'Jolly', ('Gunk Shot', 'Knock Off', 'U-turn', 'Super Fang'), '252 Atk / 252 Spe / 6 HP'),
 ])
 tp = rd('src/data/trainers.party')
 i = tp.index('=== %s ===\n' % CONST)
