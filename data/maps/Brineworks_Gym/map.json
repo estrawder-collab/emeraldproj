@@ -27,7 +27,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Brineworks_Gym_EventScript_Twins",
-      "flag": "0"
+      "flag": "FLAG_HIDE_BRINE_GYM_TWINS"
     },
     {
       "local_id": "LOCALID_BRINE_GYM_TAL",
@@ -41,7 +41,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Brineworks_Gym_EventScript_Twins",
-      "flag": "0"
+      "flag": "FLAG_HIDE_BRINE_GYM_TWINS"
     },
     {
       "local_id": "LOCALID_BRINE_GYM_JOSH",
@@ -98,6 +98,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Brineworks_Gym_EventScript_Guide",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_BRINE_GYM_WREN",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "x": 5,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Brineworks_Gym_EventScript_Wren",
+      "flag": "FLAG_HIDE_BRINE_GYM_WREN"
     }
   ],
   "warp_events": [

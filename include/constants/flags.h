@@ -683,10 +683,10 @@
 #define FLAG_ITEM_HALCYON_BAY_PP_MAX 0x274 // Ashen Requiem: item ball
 #define FLAG_ITEM_SPILLWAY_ABILITY_PATCH 0x275 // Ashen Requiem: item ball
 #define FLAG_ITEM_SUNKEN_INTAKE_GOLD_BOTTLE_CAP 0x276 // Ashen Requiem: item ball
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
+#define FLAG_HIDE_BRINE_GYM_TWINS 0x277 // Ashen Requiem: twins in the Brineworks gym (gone in the postgame; set on transition)
+#define FLAG_HIDE_BRINE_GYM_WREN 0x278 // Ashen Requiem: Wren as Brineworks gym leader (postgame only; set on transition)
+#define FLAG_HIDE_BRINE_POSTGAME 0x279 // Ashen Requiem: postgame twins at the Purification Tower + Corin at the pipes (set on transition)
+#define FLAG_DEFEATED_WREN_GYM 0x27A // Ashen Requiem: beat Wren in the Brineworks gym once (prize given; rematches after)
 #define FLAG_UNUSED_0x27B  0x27B // Unused Flag
 #define FLAG_UNUSED_0x27C  0x27C // Unused Flag
 #define FLAG_UNUSED_0x27D  0x27D // Unused Flag

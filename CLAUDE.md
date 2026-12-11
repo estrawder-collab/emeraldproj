@@ -63,6 +63,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (heals, stands in the old PC door), Suicune lv70 in front of the sealed Victory Road mouth (setmetatile on load; hidden by
   FLAG_ASHEN_SUICUNE_CAUGHT only when caught). The bay is open from badge 6 (Raft) but dive/falls need the postgame tools.
   check_reach can't follow rafting/diving/the falls, so these maps show UNREACHED/POCKET findings that are fine.
+- Done: postgame Brineworks (`tools/ashen/gen_postgame_wren.py` + hand-written scripts). Story 39: the twins hand the gym to
+  WREN (TRAINER_WREN_1 = recycled MAY_LILYCOVE_MUDKIP, lv 80-84 scrapheap team, Grafaiai ace; first win gives a Master Ball +
+  FLAG_DEFEATED_WREN_GYM, then rematches any time via cleartrainerflag) and run the Purification Tower (stand at its door);
+  CORIN fixes pipes at (9,19). Burn/Seal lines for Wren, the twins and Corin; gym sign + guide change. Visibility flags
+  (FLAG_HIDE_BRINE_GYM_TWINS / _GYM_WREN / FLAG_HIDE_BRINE_POSTGAME, street Wren) are set on transition from VAR_ASHEN_STORY.
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
@@ -142,8 +147,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
-- The main story is complete. Open: postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL (Wren runs the Brineworks
-  gym in the postgame per the bible); Demon cheat code (should unlock the stat editor); playtesting;
+- The main story is complete. Open: more postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL; Demon cheat code (should unlock the stat editor); playtesting;
   removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32); Brineworks north. (Halcyon Spire's east edge = Halcyon Bay now.)
   Gardenshade's tunnel (8,1) is caved in.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
@@ -167,7 +171,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x276 are used now; next free: 0x277+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x27A are used now; next free: 0x27B+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a

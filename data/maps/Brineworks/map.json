@@ -221,6 +221,48 @@
       "trainer_sight_or_berry_tree_id": "ITEM_X_DEFEND",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_RUSTBORO_CITY_X_DEFEND"
+    },
+    {
+      "local_id": "LOCALID_BRINE_POST_JUNO",
+      "graphics_id": "OBJ_EVENT_GFX_LIZA",
+      "x": 10,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Brineworks_EventScript_PostTwins",
+      "flag": "FLAG_HIDE_BRINE_POSTGAME"
+    },
+    {
+      "local_id": "LOCALID_BRINE_POST_TAL",
+      "graphics_id": "OBJ_EVENT_GFX_TATE",
+      "x": 13,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Brineworks_EventScript_PostTwins",
+      "flag": "FLAG_HIDE_BRINE_POSTGAME"
+    },
+    {
+      "local_id": "LOCALID_BRINE_POST_CORIN",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 9,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Brineworks_EventScript_PostCorin",
+      "flag": "FLAG_HIDE_BRINE_POSTGAME"
     }
   ],
   "warp_events": [

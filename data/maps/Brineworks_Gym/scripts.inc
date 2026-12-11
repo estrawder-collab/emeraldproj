@@ -2,7 +2,64 @@
 @ twins' Starting Status. Story 22: battle (after the tower). Badge -> story 23.
 
 Brineworks_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Brineworks_Gym_OnTransition
 	.byte 0
+
+@ Postgame (story 39): the twins hand the gym to WREN and go to run the Purification Tower.
+Brineworks_Gym_OnTransition:
+	setflag FLAG_HIDE_BRINE_GYM_WREN
+	clearflag FLAG_HIDE_BRINE_GYM_TWINS
+	goto_if_lt VAR_ASHEN_STORY, 39, Brineworks_Gym_EventScript_TransitionEnd
+	clearflag FLAG_HIDE_BRINE_GYM_WREN
+	setflag FLAG_HIDE_BRINE_GYM_TWINS
+Brineworks_Gym_EventScript_TransitionEnd:
+	end
+
+@ ---------------- postgame: WREN, gym leader (rematch any time) ----------------
+Brineworks_Gym_EventScript_Wren::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_WREN_GYM, Brineworks_Gym_EventScript_WrenRematch
+	msgbox Brineworks_Gym_Text_WrenHello, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, Brineworks_Gym_EventScript_WrenBurn
+	call_if_set FLAG_REQUIEM_SEAL, Brineworks_Gym_EventScript_WrenSeal
+	trainerbattle_single TRAINER_WREN_1, Brineworks_Gym_Text_WrenIntro, Brineworks_Gym_Text_WrenDefeat, Brineworks_Gym_EventScript_WrenDefeated, NO_MUSIC
+	release
+	end
+
+Brineworks_Gym_EventScript_WrenBurn::
+	msgbox Brineworks_Gym_Text_WrenBurn, MSGBOX_DEFAULT
+	return
+
+Brineworks_Gym_EventScript_WrenSeal::
+	msgbox Brineworks_Gym_Text_WrenSeal, MSGBOX_DEFAULT
+	return
+
+Brineworks_Gym_EventScript_WrenDefeated::
+	msgbox Brineworks_Gym_Text_WrenPrize, MSGBOX_DEFAULT
+	giveitem ITEM_MASTER_BALL
+	setflag FLAG_DEFEATED_WREN_GYM
+	msgbox Brineworks_Gym_Text_WrenAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Gym_EventScript_WrenRematch::
+	msgbox Brineworks_Gym_Text_WrenRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Brineworks_Gym_EventScript_WrenNoRematch
+	cleartrainerflag TRAINER_WREN_1
+	trainerbattle_single TRAINER_WREN_1, Brineworks_Gym_Text_WrenRematchIntro, Brineworks_Gym_Text_WrenRematchDefeat, Brineworks_Gym_EventScript_WrenRematchDone, NO_MUSIC
+	release
+	end
+
+Brineworks_Gym_EventScript_WrenNoRematch::
+	msgbox Brineworks_Gym_Text_WrenNoRematch, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Gym_EventScript_WrenRematchDone::
+	msgbox Brineworks_Gym_Text_WrenRematchAfter, MSGBOX_DEFAULT
+	release
+	end
 
 Brineworks_Gym_EventScript_Twins::
 	lock
@@ -75,7 +132,13 @@ Brineworks_Gym_EventScript_Guide::
 	end
 
 Brineworks_Gym_EventScript_GuideAfter::
+	goto_if_ge VAR_ASHEN_STORY, 39, Brineworks_Gym_EventScript_GuidePostgame
 	msgbox Brineworks_Gym_Text_GuideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Gym_EventScript_GuidePostgame::
+	msgbox Brineworks_Gym_Text_GuidePostgame, MSGBOX_DEFAULT
 	release
 	end
 
@@ -199,3 +262,79 @@ Brineworks_Gym_Text_MarcPost:
 	.string "JUNO and TAL fight as a pair.\n"
 	.string "Break one, and the other wobbles.$"
 
+
+@ ---------------- postgame text ----------------
+Brineworks_Gym_Text_WrenHello:
+	.string "WREN: {PLAYER}! Took you long\n"
+	.string "enough!\p"
+	.string "JUNO and TAL handed me the keys\n"
+	.string "and went to run the PURIFICATION\l"
+	.string "TOWER. Clean water comes first.\p"
+	.string "So now I'm a GYM LEADER. Official!\n"
+	.string "I've got a sign and everything!$"
+
+Brineworks_Gym_Text_WrenBurn:
+	.string "WREN: Ash is still coming down\n"
+	.string "from the CORE fire.\p"
+	.string "Everybody's digging through the\n"
+	.string "ruins for something to keep.\l"
+	.string "Finally, a city that gets me!$"
+
+Brineworks_Gym_Text_WrenSeal:
+	.string "WREN: Since they sealed the CORE,\n"
+	.string "nobody's selling scrap anymore.\p"
+	.string "They're building with it.\n"
+	.string "New roofs out of old car doors!$"
+
+Brineworks_Gym_Text_WrenIntro:
+	.string "WREN: Every POKéMON on my team,\n"
+	.string "I found on a scrapheap.\p"
+	.string "Turns out junk fights back!\n"
+	.string "Finders keepers, {PLAYER}!$"
+
+Brineworks_Gym_Text_WrenDefeat:
+	.string "WREN: Aw, scrap!\p"
+	.string "...Okay. That was a really good\n"
+	.string "fight.$"
+
+Brineworks_Gym_Text_WrenPrize:
+	.string "WREN: Know what I found in the\n"
+	.string "SPIRE, the night of the fire?\p"
+	.string "This. I was saving it for\n"
+	.string "something important.\p"
+	.string "You're the most important thing\n"
+	.string "I ever found. Don't make it weird.$"
+
+Brineworks_Gym_Text_WrenAfter:
+	.string "WREN: Come back any time. My\n"
+	.string "team's still growing, and I want\l"
+	.string "a rematch!$"
+
+Brineworks_Gym_Text_WrenRematchAsk:
+	.string "WREN: Back for more?\n"
+	.string "Same rules: finders keepers!$"
+
+Brineworks_Gym_Text_WrenNoRematch:
+	.string "WREN: Chicken! Ha! Come back\n"
+	.string "when you're ready.$"
+
+Brineworks_Gym_Text_WrenRematchIntro:
+	.string "WREN: I've been training all week.\n"
+	.string "This time the junk wins!$"
+
+Brineworks_Gym_Text_WrenRematchDefeat:
+	.string "WREN: Scrap! Again!$"
+
+Brineworks_Gym_Text_WrenRematchAfter:
+	.string "WREN: Next time I'm finding\n"
+	.string "something BIGGER.$"
+
+Brineworks_Gym_Text_GuidePostgame:
+	.string "Hey, champ! New management!\p"
+	.string "WREN's team is all scrapheap\n"
+	.string "finds. Poison, Dark, a POKéMON\l"
+	.string "living in a washing machine...\p"
+	.string "Lots of tricks. Expect burns,\n"
+	.string "screens and stolen items.\p"
+	.string "And WREN doesn't run out of\n"
+	.string "rematches!$"

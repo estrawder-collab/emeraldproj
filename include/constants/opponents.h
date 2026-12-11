@@ -1008,6 +1008,7 @@
 #define TRAINER_ELITE_VERA                 TRAINER_GLACIA
 #define TRAINER_ELITE_VARRICK              TRAINER_DRAKE
 #define TRAINER_CHAMPION_AUREL             TRAINER_WALLACE
+#define TRAINER_WREN_1                     TRAINER_MAY_LILYCOVE_MUDKIP
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

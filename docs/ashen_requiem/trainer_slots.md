@@ -149,3 +149,4 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_GLACIA | TRAINER_ELITE_VERA | League Elite 3 (Ice) (same role, re-cast; vanilla room scripts) |
 | TRAINER_DRAKE | TRAINER_ELITE_VARRICK | League Elite 4 (Dragon) (same role, re-cast; vanilla room scripts) |
 | TRAINER_WALLACE | TRAINER_CHAMPION_AUREL | League Champion (same role, re-cast; vanilla room scripts) |
+| TRAINER_MAY_LILYCOVE_MUDKIP | TRAINER_WREN_1 | Brineworks gym leader (postgame, rematchable) |

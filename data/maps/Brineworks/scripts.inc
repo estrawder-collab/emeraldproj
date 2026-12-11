@@ -2,7 +2,53 @@
 @ who keep the truce. Story 20 -> 21 on arrival.
 
 Brineworks_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Brineworks_OnTransition
 	.byte 0
+
+@ Postgame (story 39): the twins at the Purification Tower, CORIN at the pipes, WREN moves into the gym.
+Brineworks_OnTransition:
+	setflag FLAG_HIDE_BRINE_POSTGAME
+	goto_if_lt VAR_ASHEN_STORY, 39, Brineworks_EventScript_TransitionEnd
+	clearflag FLAG_HIDE_BRINE_POSTGAME
+	setflag FLAG_HIDE_BRINE_WREN
+Brineworks_EventScript_TransitionEnd:
+	end
+
+@ ---------------- postgame people ----------------
+Brineworks_EventScript_PostTwins::
+	lock
+	faceplayer
+	msgbox Brineworks_Text_PostTwins, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, Brineworks_EventScript_PostTwinsBurn
+	call_if_set FLAG_REQUIEM_SEAL, Brineworks_EventScript_PostTwinsSeal
+	release
+	end
+
+Brineworks_EventScript_PostTwinsBurn::
+	msgbox Brineworks_Text_PostTwinsBurn, MSGBOX_DEFAULT
+	return
+
+Brineworks_EventScript_PostTwinsSeal::
+	msgbox Brineworks_Text_PostTwinsSeal, MSGBOX_DEFAULT
+	return
+
+Brineworks_EventScript_PostCorin::
+	lock
+	faceplayer
+	msgbox Brineworks_Text_PostCorin, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, Brineworks_EventScript_PostCorinBurn
+	call_if_set FLAG_REQUIEM_SEAL, Brineworks_EventScript_PostCorinSeal
+	msgbox Brineworks_Text_PostCorinWren, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_PostCorinBurn::
+	msgbox Brineworks_Text_PostCorinBurn, MSGBOX_DEFAULT
+	return
+
+Brineworks_EventScript_PostCorinSeal::
+	msgbox Brineworks_Text_PostCorinSeal, MSGBOX_DEFAULT
+	return
 
 @ ---------------- arrival: the twins break up a gang fight (story 20 -> 21) ----------------
 Brineworks_EventScript_ArrivalScene::
@@ -110,7 +156,12 @@ Brineworks_EventScript_Boy::
 
 @ ---------------- signs ----------------
 Brineworks_EventScript_GymSign::
+	goto_if_ge VAR_ASHEN_STORY, 39, Brineworks_EventScript_GymSignWren
 	msgbox Brineworks_Text_GymSign, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_GymSignWren::
+	msgbox Brineworks_Text_GymSignWren, MSGBOX_SIGN
 	end
 
 Brineworks_EventScript_TowerSign::
@@ -313,3 +364,50 @@ Brineworks_Text_ExplainRaft:
 	.string "WREN: Walk up to calm water and\n"
 	.string "push off. No POKéMON needed.\p"
 	.string "It floats! Probably. Mostly.$"
+
+@ ---------------- postgame text ----------------
+Brineworks_Text_GymSignWren:
+	.string "BRINEWORKS POKéMON GYM\n"
+	.string "LEADER: WREN\l"
+	.string "“Finders keepers!”$"
+
+Brineworks_Text_PostTwins:
+	.string "JUNO: We run the PURIFICATION\n"
+	.string "TOWER now. No more HALCYON\l"
+	.string "filters, no more HALCYON lies.\p"
+	.string "TAL: WREN got the GYM.\n"
+	.string "We couldn't say no to that face.$"
+
+Brineworks_Text_PostTwinsBurn:
+	.string "JUNO: With the CORE burning,\n"
+	.string "there's ash in every intake.\p"
+	.string "TAL: We change the filters twice\n"
+	.string "a day. It's worth it. It's ours.$"
+
+Brineworks_Text_PostTwinsSeal:
+	.string "TAL: With the CORE sealed, the\n"
+	.string "water's tested clean three days\l"
+	.string "running.\p"
+	.string "JUNO: First time in eight years.$"
+
+Brineworks_Text_PostCorin:
+	.string "CORIN: Oh. It's you.\p"
+	.string "I'm fixing the pipes I broke.\n"
+	.string "It's slow. That's fine.\l"
+	.string "I owe this street slow.$"
+
+Brineworks_Text_PostCorinBurn:
+	.string "CORIN: MAELIS got her fire.\n"
+	.string "Ash on everything again.\p"
+	.string "But this time everybody knows\n"
+	.string "why it's falling.$"
+
+Brineworks_Text_PostCorinSeal:
+	.string "CORIN: They sealed it. THANE's in\n"
+	.string "a cell. MARA visits him every\l"
+	.string "day. I don't know how she does it.$"
+
+Brineworks_Text_PostCorinWren:
+	.string "CORIN: Go see WREN at the GYM.\p"
+	.string "...Don't tell WREN I said so, but\n"
+	.string "that team is no joke.$"
