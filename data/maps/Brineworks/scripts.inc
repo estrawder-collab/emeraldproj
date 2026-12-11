@@ -21,7 +21,7 @@ Brineworks_EventScript_PostTwins::
 	msgbox Brineworks_Text_PostTwins, MSGBOX_DEFAULT
 	call_if_set FLAG_REQUIEM_BURN, Brineworks_EventScript_PostTwinsBurn
 	call_if_set FLAG_REQUIEM_SEAL, Brineworks_EventScript_PostTwinsSeal
-	release
+	goto Brineworks_EventScript_TwinsRematchAsk
 	end
 
 Brineworks_EventScript_PostTwinsBurn::
@@ -39,7 +39,7 @@ Brineworks_EventScript_PostCorin::
 	call_if_set FLAG_REQUIEM_BURN, Brineworks_EventScript_PostCorinBurn
 	call_if_set FLAG_REQUIEM_SEAL, Brineworks_EventScript_PostCorinSeal
 	msgbox Brineworks_Text_PostCorinWren, MSGBOX_DEFAULT
-	release
+	goto Brineworks_EventScript_CorinRematchAsk
 	end
 
 Brineworks_EventScript_PostCorinBurn::
@@ -411,3 +411,85 @@ Brineworks_Text_PostCorinWren:
 	.string "CORIN: Go see WREN at the GYM.\p"
 	.string "...Don't tell WREN I said so, but\n"
 	.string "that team is no joke.$"
+
+@ >>> postgame rematch JUNO_AND_TAL
+Brineworks_EventScript_TwinsRematchAsk::
+	msgbox Brineworks_Text_TwinsRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Brineworks_EventScript_TwinsRematchNo
+	cleartrainerflag TRAINER_JUNO_AND_TAL_REMATCH
+	trainerbattle_double TRAINER_JUNO_AND_TAL_REMATCH, Brineworks_Text_TwinsRematchIntro, Brineworks_Text_TwinsRematchDefeat, Brineworks_Text_TwinsRematchNeedTwo, Brineworks_EventScript_TwinsRematchWon, NO_MUSIC
+	release
+	end
+
+Brineworks_EventScript_TwinsRematchNo::
+	msgbox Brineworks_Text_TwinsRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_TwinsRematchWon::
+	msgbox Brineworks_Text_TwinsRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_TwinsRematchAsk:
+	.string "JUNO: Miss the GYM already?\nTAL: We could go a round. Two on two?$"
+
+Brineworks_Text_TwinsRematchIntro:
+	.string "JUNO: Two currents...\nTAL: ...one circuit! Again!$"
+
+Brineworks_Text_TwinsRematchDefeat:
+	.string "JUNO: Shorted out...\nTAL: ...together, at least.$"
+
+Brineworks_Text_TwinsRematchNeedTwo:
+	.string "TAL: Two currents need two\nPOKéMON. Come back with a pair!$"
+
+Brineworks_Text_TwinsRematchNo:
+	.string "TAL: The tower needs us anyway.$"
+
+Brineworks_Text_TwinsRematchWon:
+	.string "JUNO: Good match. The water's\ncleaner than our battling, though.$"
+
+@ <<< postgame rematch JUNO_AND_TAL
+
+@ >>> postgame rematch CORIN
+Brineworks_EventScript_CorinRematchAsk::
+	msgbox Brineworks_Text_CorinRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Brineworks_EventScript_CorinRematchNo
+	goto_if_eq VAR_STARTER_MON, 0, Brineworks_EventScript_CorinRematchTinkaton
+	cleartrainerflag TRAINER_CORIN_CHANDELURE_REMATCH
+	trainerbattle_single TRAINER_CORIN_CHANDELURE_REMATCH, Brineworks_Text_CorinRematchIntro, Brineworks_Text_CorinRematchDefeat, Brineworks_EventScript_CorinRematchWon, NO_MUSIC
+	release
+	end
+
+Brineworks_EventScript_CorinRematchTinkaton::
+	cleartrainerflag TRAINER_CORIN_TINKATON_REMATCH
+	trainerbattle_single TRAINER_CORIN_TINKATON_REMATCH, Brineworks_Text_CorinRematchIntro, Brineworks_Text_CorinRematchDefeat, Brineworks_EventScript_CorinRematchWon, NO_MUSIC
+	release
+	end
+
+Brineworks_EventScript_CorinRematchNo::
+	msgbox Brineworks_Text_CorinRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_CorinRematchWon::
+	msgbox Brineworks_Text_CorinRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_CorinRematchAsk:
+	.string "CORIN: ...Want to battle?\nNo grudges this time. Just a fight.$"
+
+Brineworks_Text_CorinRematchIntro:
+	.string "CORIN: Don't hold back. I won't.$"
+
+Brineworks_Text_CorinRematchDefeat:
+	.string "CORIN: Ha. Still you. Always you.$"
+
+Brineworks_Text_CorinRematchNo:
+	.string "CORIN: Yeah. Pipes first.$"
+
+Brineworks_Text_CorinRematchWon:
+	.string "CORIN: Thanks. That felt... clean.$"
+
+@ <<< postgame rematch CORIN

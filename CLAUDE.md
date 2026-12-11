@@ -68,6 +68,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   FLAG_DEFEATED_WREN_GYM, then rematches any time via cleartrainerflag) and run the Purification Tower (stand at its door);
   CORIN fixes pipes at (9,19). Burn/Seal lines for Wren, the twins and Corin; gym sign + guide change. Visibility flags
   (FLAG_HIDE_BRINE_GYM_TWINS / _GYM_WREN / FLAG_HIDE_BRINE_POSTGAME, street Wren) are set on transition from VAR_ASHEN_STORY.
+- Done: postgame rematches (`tools/ashen/gen_postgame_rematch.py`, re-runnable: script blocks sit between `@ >>> postgame
+  rematch` / `@ <<<` markers). Story 39: every leader + Corin rematch any time (cleartrainerflag before each battle), lv 78-85,
+  TRAINER_<LEADER>_REMATCH = recycled May/Brendan Route 103/110/119 battles. Dex/Nadia/Fern/Bram/Vesper have new 6-mon teams;
+  twins (double, at the tower), Osric (0 Spe IVs), Skye, Mara (roof), Ilse (Spire dock, after the dive tools), Corin (2 starter
+  variants, Brineworks pipes) keep story teams raised. Each leader's talk script starts with `goto_if_ge VAR_ASHEN_STORY, 39,
+  <Leader>Postgame` (Fern's in her lab): a Burn or Seal line about their town, then the rematch offer.
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log

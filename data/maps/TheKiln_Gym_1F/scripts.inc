@@ -60,6 +60,7 @@ TheKiln_Gym_EventScript_CheckTrainerScriptB1F::
 
 @ ---------------- Bram (story 14 -> 15) ----------------
 TheKiln_Gym_EventScript_Bram::
+	goto_if_ge VAR_ASHEN_STORY, 39, TheKiln_Gym_1F_EventScript_BramPostgame
 	trainerbattle_single TRAINER_BRAM_HOLLOWAY_1, TheKiln_Gym_Text_BramIntro, TheKiln_Gym_Text_BramDefeat, TheKiln_Gym_EventScript_BramDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, TheKiln_Gym_EventScript_GiveOverheat
 	call TheKiln_Gym_EventScript_GiveTools
@@ -367,3 +368,65 @@ TheKiln_Gym_Text_ExplainTools:
 	.string "let you shove boulders around.\p"
 	.string "Walk up to one and use them.\n"
 	.string "No POKéMON needed.$"
+
+@ >>> postgame rematch (gen_postgame_rematch.py)
+TheKiln_Gym_1F_EventScript_BramPostgame::
+	lock
+	faceplayer
+	msgbox TheKiln_Gym_1F_Text_BramPostgame, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, TheKiln_Gym_1F_EventScript_BramPostgameBurn
+	call_if_set FLAG_REQUIEM_SEAL, TheKiln_Gym_1F_EventScript_BramPostgameSeal
+	goto TheKiln_Gym_1F_EventScript_BramRematchAsk
+	end
+
+TheKiln_Gym_1F_EventScript_BramPostgameBurn::
+	msgbox TheKiln_Gym_1F_Text_BramPostgameBurn, MSGBOX_DEFAULT
+	return
+
+TheKiln_Gym_1F_EventScript_BramPostgameSeal::
+	msgbox TheKiln_Gym_1F_Text_BramPostgameSeal, MSGBOX_DEFAULT
+	return
+
+TheKiln_Gym_1F_EventScript_BramRematchAsk::
+	msgbox TheKiln_Gym_1F_Text_BramRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TheKiln_Gym_1F_EventScript_BramRematchNo
+	cleartrainerflag TRAINER_BRAM_REMATCH
+	trainerbattle_single TRAINER_BRAM_REMATCH, TheKiln_Gym_1F_Text_BramRematchIntro, TheKiln_Gym_1F_Text_BramRematchDefeat, TheKiln_Gym_1F_EventScript_BramRematchWon, NO_MUSIC
+	release
+	end
+
+TheKiln_Gym_1F_EventScript_BramRematchNo::
+	msgbox TheKiln_Gym_1F_Text_BramRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_Gym_1F_EventScript_BramRematchWon::
+	msgbox TheKiln_Gym_1F_Text_BramRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_Gym_1F_Text_BramRematchAsk:
+	.string "BRAM: Fires are banked high today.\nCare to step into the heat?$"
+
+TheKiln_Gym_1F_Text_BramRematchIntro:
+	.string "BRAM: Stoke it! All the way up!$"
+
+TheKiln_Gym_1F_Text_BramRematchDefeat:
+	.string "BRAM: Ha! Burned down to\nthe coals!$"
+
+TheKiln_Gym_1F_Text_BramRematchNo:
+	.string "BRAM: The furnace waits for\nnobody, but I'll wait for you.$"
+
+TheKiln_Gym_1F_Text_BramRematchWon:
+	.string "BRAM: Good heat. Come back and\nforge some more.$"
+
+TheKiln_Gym_1F_Text_BramPostgame:
+	.string "BRAM: Champion. The furnace is\nstill burning. Some things should.$"
+
+TheKiln_Gym_1F_Text_BramPostgameBurn:
+	.string "BRAM: Every furnace worker in THE\nKILN gets a checkup now. Free.\pHALCYON's paying, by court order.\nTook a fire to get it.$"
+
+TheKiln_Gym_1F_Text_BramPostgameSeal:
+	.string "BRAM: The cement crews at the CORE\nwere KILN folk.\pThey sealed it with their own\nhands. Proudest I've ever been.$"
+
+@ <<< postgame rematch

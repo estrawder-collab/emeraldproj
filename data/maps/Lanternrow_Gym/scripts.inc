@@ -17,6 +17,7 @@ Lanternrow_Gym_OnFrame:
 
 @ ---------------- Vesper ----------------
 Lanternrow_Gym_EventScript_Vesper::
+	goto_if_ge VAR_ASHEN_STORY, 39, Lanternrow_Gym_EventScript_VesperPostgame
 	lock
 	faceplayer
 	goto_if_lt VAR_ASHEN_STORY, 17, Lanternrow_Gym_EventScript_VesperNotYet
@@ -500,3 +501,64 @@ Lanternrow_Gym_Text_NicholasPost:
 	.string "Almost there. VESPER's table is\n"
 	.string "just up the stairs.$"
 
+@ >>> postgame rematch (gen_postgame_rematch.py)
+Lanternrow_Gym_EventScript_VesperPostgame::
+	lock
+	faceplayer
+	msgbox Lanternrow_Gym_Text_VesperPostgame, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, Lanternrow_Gym_EventScript_VesperPostgameBurn
+	call_if_set FLAG_REQUIEM_SEAL, Lanternrow_Gym_EventScript_VesperPostgameSeal
+	goto Lanternrow_Gym_EventScript_VesperRematchAsk
+	end
+
+Lanternrow_Gym_EventScript_VesperPostgameBurn::
+	msgbox Lanternrow_Gym_Text_VesperPostgameBurn, MSGBOX_DEFAULT
+	return
+
+Lanternrow_Gym_EventScript_VesperPostgameSeal::
+	msgbox Lanternrow_Gym_Text_VesperPostgameSeal, MSGBOX_DEFAULT
+	return
+
+Lanternrow_Gym_EventScript_VesperRematchAsk::
+	msgbox Lanternrow_Gym_Text_VesperRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Lanternrow_Gym_EventScript_VesperRematchNo
+	cleartrainerflag TRAINER_VESPER_REMATCH
+	trainerbattle_single TRAINER_VESPER_REMATCH, Lanternrow_Gym_Text_VesperRematchIntro, Lanternrow_Gym_Text_VesperRematchDefeat, Lanternrow_Gym_EventScript_VesperRematchWon, NO_MUSIC
+	release
+	end
+
+Lanternrow_Gym_EventScript_VesperRematchNo::
+	msgbox Lanternrow_Gym_Text_VesperRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Gym_EventScript_VesperRematchWon::
+	msgbox Lanternrow_Gym_Text_VesperRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Gym_Text_VesperRematchAsk:
+	.string "VESPER: The cards say we fight.\nShall we prove them right?$"
+
+Lanternrow_Gym_Text_VesperRematchIntro:
+	.string "VESPER: I already know how this\nends. Do you?$"
+
+Lanternrow_Gym_Text_VesperRematchDefeat:
+	.string "VESPER: ...I misread the cards.\nHow delightful.$"
+
+Lanternrow_Gym_Text_VesperRematchNo:
+	.string "VESPER: Then the cards lied.\nThey do that.$"
+
+Lanternrow_Gym_Text_VesperRematchWon:
+	.string "VESPER: Same time next week.\nThe cards insist.$"
+
+Lanternrow_Gym_Text_VesperPostgame:
+	.string "VESPER: I knew you'd come today.\nI drew your card this morning.$"
+
+Lanternrow_Gym_Text_VesperPostgameBurn:
+	.string "VESPER: I saw a fire in the cards,\nthat night. I never said whose.\pIt turned out to be the right one.$"
+
+Lanternrow_Gym_Text_VesperPostgameSeal:
+	.string "VESPER: The cards keep showing a\ndoor closing.\pA door. Not a coffin. That's the\nbest card in the deck.$"
+
+@ <<< postgame rematch

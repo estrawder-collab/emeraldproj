@@ -15,6 +15,7 @@ SaltgateDocks_Gym_EventScript_StandDown::
 	return
 
 SaltgateDocks_Gym_EventScript_Dex::
+	goto_if_ge VAR_ASHEN_STORY, 39, SaltgateDocks_Gym_EventScript_DexPostgame
 	trainerbattle_single TRAINER_DEX_HARROW_1, SaltgateDocks_Gym_Text_DexIntro, SaltgateDocks_Gym_Text_DexDefeat, SaltgateDocks_Gym_EventScript_DexDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SaltgateDocks_Gym_EventScript_GiveWaterPulse
 	msgbox SaltgateDocks_Gym_Text_DexPostBattle, MSGBOX_DEFAULT
@@ -153,3 +154,65 @@ SaltgateDocks_Gym_Text_StatueBeaten:
 	.string "LEADER: DEX HARROW\p"
 	.string "CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
+
+@ >>> postgame rematch (gen_postgame_rematch.py)
+SaltgateDocks_Gym_EventScript_DexPostgame::
+	lock
+	faceplayer
+	msgbox SaltgateDocks_Gym_Text_DexPostgame, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, SaltgateDocks_Gym_EventScript_DexPostgameBurn
+	call_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_Gym_EventScript_DexPostgameSeal
+	goto SaltgateDocks_Gym_EventScript_DexRematchAsk
+	end
+
+SaltgateDocks_Gym_EventScript_DexPostgameBurn::
+	msgbox SaltgateDocks_Gym_Text_DexPostgameBurn, MSGBOX_DEFAULT
+	return
+
+SaltgateDocks_Gym_EventScript_DexPostgameSeal::
+	msgbox SaltgateDocks_Gym_Text_DexPostgameSeal, MSGBOX_DEFAULT
+	return
+
+SaltgateDocks_Gym_EventScript_DexRematchAsk::
+	msgbox SaltgateDocks_Gym_Text_DexRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SaltgateDocks_Gym_EventScript_DexRematchNo
+	cleartrainerflag TRAINER_DEX_REMATCH
+	trainerbattle_single TRAINER_DEX_REMATCH, SaltgateDocks_Gym_Text_DexRematchIntro, SaltgateDocks_Gym_Text_DexRematchDefeat, SaltgateDocks_Gym_EventScript_DexRematchWon, NO_MUSIC
+	release
+	end
+
+SaltgateDocks_Gym_EventScript_DexRematchNo::
+	msgbox SaltgateDocks_Gym_Text_DexRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Gym_EventScript_DexRematchWon::
+	msgbox SaltgateDocks_Gym_Text_DexRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Gym_Text_DexRematchAsk:
+	.string "DEX: My crew's grown up since our\nfirst fight. Want to see?$"
+
+SaltgateDocks_Gym_Text_DexRematchIntro:
+	.string "DEX: Batten down! Here comes\nthe storm!$"
+
+SaltgateDocks_Gym_Text_DexRematchDefeat:
+	.string "DEX: Washed out, again!$"
+
+SaltgateDocks_Gym_Text_DexRematchNo:
+	.string "DEX: Tide'll still be here\ntomorrow.$"
+
+SaltgateDocks_Gym_Text_DexRematchWon:
+	.string "DEX: Come back when it rains.\nWe're better in the rain.$"
+
+SaltgateDocks_Gym_Text_DexPostgame:
+	.string "DEX: Champion! Still smells like\nrain in here, doesn't it?$"
+
+SaltgateDocks_Gym_Text_DexPostgameBurn:
+	.string "DEX: Ash on the water again. The\nferries run full anyway.\pHalf the city wants out. The other\nhalf wants in, to see it burn.$"
+
+SaltgateDocks_Gym_Text_DexPostgameSeal:
+	.string "DEX: First ferry full of tourists\ndocked this morning.\pTourists! In SALTGATE! I nearly\nfell off the pier.$"
+
+@ <<< postgame rematch

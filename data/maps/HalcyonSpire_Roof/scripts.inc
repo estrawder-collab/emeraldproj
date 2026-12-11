@@ -6,6 +6,7 @@ HalcyonSpire_Roof_MapScripts::
 	.byte 0
 
 HalcyonSpire_Roof_EventScript_Mara::
+	goto_if_ge VAR_ASHEN_STORY, 39, HalcyonSpire_Roof_EventScript_MaraPostgame
 	lock
 	faceplayer
 	goto_if_set FLAG_BADGE09_GET, HalcyonSpire_Roof_EventScript_MaraAfter
@@ -136,3 +137,65 @@ HalcyonSpire_Roof_Text_Planter:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A planter of white flowers. The\n"
 	.string "only living flowers you've seen\l"
 	.string "in the whole city.$"
+
+@ >>> postgame rematch (gen_postgame_rematch.py)
+HalcyonSpire_Roof_EventScript_MaraPostgame::
+	lock
+	faceplayer
+	msgbox HalcyonSpire_Roof_Text_MaraPostgame, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, HalcyonSpire_Roof_EventScript_MaraPostgameBurn
+	call_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_Roof_EventScript_MaraPostgameSeal
+	goto HalcyonSpire_Roof_EventScript_MaraRematchAsk
+	end
+
+HalcyonSpire_Roof_EventScript_MaraPostgameBurn::
+	msgbox HalcyonSpire_Roof_Text_MaraPostgameBurn, MSGBOX_DEFAULT
+	return
+
+HalcyonSpire_Roof_EventScript_MaraPostgameSeal::
+	msgbox HalcyonSpire_Roof_Text_MaraPostgameSeal, MSGBOX_DEFAULT
+	return
+
+HalcyonSpire_Roof_EventScript_MaraRematchAsk::
+	msgbox HalcyonSpire_Roof_Text_MaraRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalcyonSpire_Roof_EventScript_MaraRematchNo
+	cleartrainerflag TRAINER_MARA_REMATCH
+	trainerbattle_single TRAINER_MARA_REMATCH, HalcyonSpire_Roof_Text_MaraRematchIntro, HalcyonSpire_Roof_Text_MaraRematchDefeat, HalcyonSpire_Roof_EventScript_MaraRematchWon, NO_MUSIC
+	release
+	end
+
+HalcyonSpire_Roof_EventScript_MaraRematchNo::
+	msgbox HalcyonSpire_Roof_Text_MaraRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Roof_EventScript_MaraRematchWon::
+	msgbox HalcyonSpire_Roof_Text_MaraRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Roof_Text_MaraRematchAsk:
+	.string "MARA: Would you battle me? I need\nsomething to make sense today.$"
+
+HalcyonSpire_Roof_Text_MaraRematchIntro:
+	.string "MARA: Don't go easy on me.$"
+
+HalcyonSpire_Roof_Text_MaraRematchDefeat:
+	.string "MARA: ...Thank you. I needed that.$"
+
+HalcyonSpire_Roof_Text_MaraRematchNo:
+	.string "MARA: That's all right. I'll be\nhere a while.$"
+
+HalcyonSpire_Roof_Text_MaraRematchWon:
+	.string "MARA: Come back sometime. I like\nhaving someone to lose to.$"
+
+HalcyonSpire_Roof_Text_MaraPostgame:
+	.string "MARA: {PLAYER}. I still come up\nhere to think. It's quiet.$"
+
+HalcyonSpire_Roof_Text_MaraPostgameBurn:
+	.string "MARA: Dad watched the fire on the\nnews, in his cell.\pHe didn't say anything. He didn't\nhave to.$"
+
+HalcyonSpire_Roof_Text_MaraPostgameSeal:
+	.string "MARA: Dad asked to see the seal.\nThey let him look through a\lwindow.\pI think he cried. I hope he did.$"
+
+@ <<< postgame rematch

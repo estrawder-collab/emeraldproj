@@ -133,6 +133,7 @@ Rustline_Gym_EventScript_SwitchDoNothing::
 
 @ ---------------- Nadia ----------------
 Rustline_Gym_EventScript_Nadia::
+	goto_if_ge VAR_ASHEN_STORY, 39, Rustline_Gym_EventScript_NadiaPostgame
 	trainerbattle_single TRAINER_NADIA_KURZ_1, Rustline_Gym_Text_NadiaIntro, Rustline_Gym_Text_NadiaDefeat, Rustline_Gym_EventScript_NadiaDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_STEEL_WING_RUST, Rustline_Gym_EventScript_GiveSteelWing
 	msgbox Rustline_Gym_Text_NadiaPostBattle, MSGBOX_DEFAULT
@@ -390,3 +391,65 @@ Rustline_Gym_Movement_VivianStepBack:
 	walk_down
 	face_up
 	step_end
+
+@ >>> postgame rematch (gen_postgame_rematch.py)
+Rustline_Gym_EventScript_NadiaPostgame::
+	lock
+	faceplayer
+	msgbox Rustline_Gym_Text_NadiaPostgame, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, Rustline_Gym_EventScript_NadiaPostgameBurn
+	call_if_set FLAG_REQUIEM_SEAL, Rustline_Gym_EventScript_NadiaPostgameSeal
+	goto Rustline_Gym_EventScript_NadiaRematchAsk
+	end
+
+Rustline_Gym_EventScript_NadiaPostgameBurn::
+	msgbox Rustline_Gym_Text_NadiaPostgameBurn, MSGBOX_DEFAULT
+	return
+
+Rustline_Gym_EventScript_NadiaPostgameSeal::
+	msgbox Rustline_Gym_Text_NadiaPostgameSeal, MSGBOX_DEFAULT
+	return
+
+Rustline_Gym_EventScript_NadiaRematchAsk::
+	msgbox Rustline_Gym_Text_NadiaRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Rustline_Gym_EventScript_NadiaRematchNo
+	cleartrainerflag TRAINER_NADIA_REMATCH
+	trainerbattle_single TRAINER_NADIA_REMATCH, Rustline_Gym_Text_NadiaRematchIntro, Rustline_Gym_Text_NadiaRematchDefeat, Rustline_Gym_EventScript_NadiaRematchWon, NO_MUSIC
+	release
+	end
+
+Rustline_Gym_EventScript_NadiaRematchNo::
+	msgbox Rustline_Gym_Text_NadiaRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Gym_EventScript_NadiaRematchWon::
+	msgbox Rustline_Gym_Text_NadiaRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Gym_Text_NadiaRematchAsk:
+	.string "NADIA: I rebuilt my whole team\nfrom the frame up. Test run?$"
+
+Rustline_Gym_Text_NadiaRematchIntro:
+	.string "NADIA: All gears engaged.\nFull speed!$"
+
+Rustline_Gym_Text_NadiaRematchDefeat:
+	.string "NADIA: Derailed! Good run.$"
+
+Rustline_Gym_Text_NadiaRematchNo:
+	.string "NADIA: The yard's open whenever\nyou want a ride.$"
+
+Rustline_Gym_Text_NadiaRematchWon:
+	.string "NADIA: Back to the workbench.\nI know what to fix.$"
+
+Rustline_Gym_Text_NadiaPostgame:
+	.string "NADIA: The rail yard's never been\nthis busy. Feels good.$"
+
+Rustline_Gym_Text_NadiaPostgameBurn:
+	.string "NADIA: The CORE SHUTTLE line is gone\nfor good. The fire took it.\pSo we're laying new track around\nthe burn. Longer. Safer.$"
+
+Rustline_Gym_Text_NadiaPostgameSeal:
+	.string "NADIA: They're reopening the CORE\nSHUTTLE line.\pMy father drove that train. I'm\ndriving the first one back.$"
+
+@ <<< postgame rematch

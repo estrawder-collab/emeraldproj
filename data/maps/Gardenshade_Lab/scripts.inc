@@ -4,6 +4,7 @@ Gardenshade_Lab_MapScripts::
 	.byte 0
 
 Gardenshade_Lab_EventScript_Fern::
+	goto_if_ge VAR_ASHEN_STORY, 39, Gardenshade_Lab_EventScript_FernPostgame
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_SOIL_REPORT, Gardenshade_Lab_EventScript_FernAfter
@@ -142,3 +143,65 @@ Gardenshade_Lab_Text_SampleShelf:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Rows of jars, each holding a\n"
 	.string "brown, shriveled flower. Every\l"
 	.string "label ends with the same date.$"
+
+@ >>> postgame rematch (gen_postgame_rematch.py)
+Gardenshade_Lab_EventScript_FernPostgame::
+	lock
+	faceplayer
+	msgbox Gardenshade_Lab_Text_FernPostgame, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, Gardenshade_Lab_EventScript_FernPostgameBurn
+	call_if_set FLAG_REQUIEM_SEAL, Gardenshade_Lab_EventScript_FernPostgameSeal
+	goto Gardenshade_Lab_EventScript_FernRematchAsk
+	end
+
+Gardenshade_Lab_EventScript_FernPostgameBurn::
+	msgbox Gardenshade_Lab_Text_FernPostgameBurn, MSGBOX_DEFAULT
+	return
+
+Gardenshade_Lab_EventScript_FernPostgameSeal::
+	msgbox Gardenshade_Lab_Text_FernPostgameSeal, MSGBOX_DEFAULT
+	return
+
+Gardenshade_Lab_EventScript_FernRematchAsk::
+	msgbox Gardenshade_Lab_Text_FernRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_FernRematchNo
+	cleartrainerflag TRAINER_FERN_REMATCH
+	trainerbattle_single TRAINER_FERN_REMATCH, Gardenshade_Lab_Text_FernRematchIntro, Gardenshade_Lab_Text_FernRematchDefeat, Gardenshade_Lab_EventScript_FernRematchWon, NO_MUSIC
+	release
+	end
+
+Gardenshade_Lab_EventScript_FernRematchNo::
+	msgbox Gardenshade_Lab_Text_FernRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_FernRematchWon::
+	msgbox Gardenshade_Lab_Text_FernRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_Text_FernRematchAsk:
+	.string "FERN: My POKéMON need the exercise.\nA rematch? Out back?$"
+
+Gardenshade_Lab_Text_FernRematchIntro:
+	.string "FERN: Roots deep, {PLAYER}!$"
+
+Gardenshade_Lab_Text_FernRematchDefeat:
+	.string "FERN: Pruned, again.$"
+
+Gardenshade_Lab_Text_FernRematchNo:
+	.string "FERN: Another time, then.\nThe garden keeps.$"
+
+Gardenshade_Lab_Text_FernRematchWon:
+	.string "FERN: Lovely fight. Now wash your\nhands before you touch anything.$"
+
+Gardenshade_Lab_Text_FernPostgame:
+	.string "FERN: {PLAYER}! Mind the samples.\nThere are a lot more now.$"
+
+Gardenshade_Lab_Text_FernPostgameBurn:
+	.string "FERN: The readings in the soil are\nclimbing again, with the fire.\pBut this time they get published.\nEvery number.$"
+
+Gardenshade_Lab_Text_FernPostgameSeal:
+	.string "FERN: The radiation in the soil is\nfalling. Slowly.\pThings will grow here again in my\nlifetime. I didn't think so before.$"
+
+@ <<< postgame rematch

@@ -194,6 +194,7 @@ OldQuarter_Gym_EventScript_BrendenLit::
 
 @ ---------------- Osric ----------------
 OldQuarter_Gym_EventScript_Osric::
+	goto_if_ge VAR_ASHEN_STORY, 39, OldQuarter_Gym_EventScript_OsricPostgame
 	lock
 	faceplayer
 	goto_if_lt VAR_ASHEN_STORY, 25, OldQuarter_Gym_EventScript_OsricNotYet
@@ -409,3 +410,64 @@ OldQuarter_Gym_Text_BrendenPost:
 	.string "FATHER OSRIC gave me a home when\n"
 	.string "I had nothing. Be kind to him.$"
 
+@ >>> postgame rematch (gen_postgame_rematch.py)
+OldQuarter_Gym_EventScript_OsricPostgame::
+	lock
+	faceplayer
+	msgbox OldQuarter_Gym_Text_OsricPostgame, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, OldQuarter_Gym_EventScript_OsricPostgameBurn
+	call_if_set FLAG_REQUIEM_SEAL, OldQuarter_Gym_EventScript_OsricPostgameSeal
+	goto OldQuarter_Gym_EventScript_OsricRematchAsk
+	end
+
+OldQuarter_Gym_EventScript_OsricPostgameBurn::
+	msgbox OldQuarter_Gym_Text_OsricPostgameBurn, MSGBOX_DEFAULT
+	return
+
+OldQuarter_Gym_EventScript_OsricPostgameSeal::
+	msgbox OldQuarter_Gym_Text_OsricPostgameSeal, MSGBOX_DEFAULT
+	return
+
+OldQuarter_Gym_EventScript_OsricRematchAsk::
+	msgbox OldQuarter_Gym_Text_OsricRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldQuarter_Gym_EventScript_OsricRematchNo
+	cleartrainerflag TRAINER_OSRIC_REMATCH
+	trainerbattle_single TRAINER_OSRIC_REMATCH, OldQuarter_Gym_Text_OsricRematchIntro, OldQuarter_Gym_Text_OsricRematchDefeat, OldQuarter_Gym_EventScript_OsricRematchWon, NO_MUSIC
+	release
+	end
+
+OldQuarter_Gym_EventScript_OsricRematchNo::
+	msgbox OldQuarter_Gym_Text_OsricRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Gym_EventScript_OsricRematchWon::
+	msgbox OldQuarter_Gym_Text_OsricRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Gym_Text_OsricRematchAsk:
+	.string "OSRIC: Will you test your faith\nagainst mine once more?$"
+
+OldQuarter_Gym_Text_OsricRematchIntro:
+	.string "OSRIC: Time runs backwards in\nthis house. Come.$"
+
+OldQuarter_Gym_Text_OsricRematchDefeat:
+	.string "OSRIC: Amen. Well fought.$"
+
+OldQuarter_Gym_Text_OsricRematchNo:
+	.string "OSRIC: Go in peace. The door is\nnever locked.$"
+
+OldQuarter_Gym_Text_OsricRematchWon:
+	.string "OSRIC: Light a candle on your\nway out. For them.$"
+
+OldQuarter_Gym_Text_OsricPostgame:
+	.string "OSRIC: Welcome back, child. The\ncandles are lit for you.$"
+
+OldQuarter_Gym_Text_OsricPostgameBurn:
+	.string "OSRIC: MAELIS and I agree on very\nlittle. On the dead, we do.\pThe fire is their requiem. Let it\nburn as long as it must.$"
+
+OldQuarter_Gym_Text_OsricPostgameSeal:
+	.string "OSRIC: Sealed, but not forgotten.\pEvery year, we will read all four\nhundred and twelve names aloud.$"
+
+@ <<< postgame rematch

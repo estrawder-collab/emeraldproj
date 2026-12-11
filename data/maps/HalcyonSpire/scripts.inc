@@ -414,12 +414,12 @@ HalcyonSpire_EventScript_BeachIlseSeal::
 
 HalcyonSpire_EventScript_BeachIlseHint::
 	msgbox HalcyonSpire_Text_BeachIlseWhere, MSGBOX_DEFAULT
-	release
+	goto HalcyonSpire_EventScript_IlseRematchAsk
 	end
 
 HalcyonSpire_EventScript_BeachIlseFound::
 	msgbox HalcyonSpire_Text_BeachIlseFound, MSGBOX_DEFAULT
-	release
+	goto HalcyonSpire_EventScript_IlseRematchAsk
 	end
 
 HalcyonSpire_Text_BeachIlseHello:
@@ -472,3 +472,39 @@ HalcyonSpire_Text_BeachIlseFound:
 	.string "Eight years, and the city finally\n"
 	.string "gets to hear the truth in their\l"
 	.string "own voices.$"
+
+@ >>> postgame rematch ILSE
+HalcyonSpire_EventScript_IlseRematchAsk::
+	msgbox HalcyonSpire_Text_IlseRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalcyonSpire_EventScript_IlseRematchNo
+	cleartrainerflag TRAINER_ILSE_REMATCH
+	trainerbattle_single TRAINER_ILSE_REMATCH, HalcyonSpire_Text_IlseRematchIntro, HalcyonSpire_Text_IlseRematchDefeat, HalcyonSpire_EventScript_IlseRematchWon, NO_MUSIC
+	release
+	end
+
+HalcyonSpire_EventScript_IlseRematchNo::
+	msgbox HalcyonSpire_Text_IlseRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_IlseRematchWon::
+	msgbox HalcyonSpire_Text_IlseRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Text_IlseRematchAsk:
+	.string "ILSE: If you want to battle, I'm\nhere. I owe you that much.$"
+
+HalcyonSpire_Text_IlseRematchIntro:
+	.string "ILSE: No more lies between us.\nOnly this.$"
+
+HalcyonSpire_Text_IlseRematchDefeat:
+	.string "ILSE: You're stronger than the\nCORE ever was.$"
+
+HalcyonSpire_Text_IlseRematchNo:
+	.string "ILSE: Another day, then.$"
+
+HalcyonSpire_Text_IlseRematchWon:
+	.string "ILSE: Come back whenever you\nwant. I'm not going anywhere.$"
+
+@ <<< postgame rematch ILSE

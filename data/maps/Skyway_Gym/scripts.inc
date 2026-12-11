@@ -307,6 +307,7 @@ Skyway_Gym_EventScript_DoorLocked::
 	end
 
 Skyway_Gym_EventScript_Skye::
+	goto_if_ge VAR_ASHEN_STORY, 39, Skyway_Gym_EventScript_SkyePostgame
 	lock
 	faceplayer
 	goto_if_lt VAR_ASHEN_STORY, 29, Skyway_Gym_EventScript_SkyeNotYet
@@ -565,3 +566,65 @@ Skyway_Gym_Text_StatueCertified:
 	.string "SKYWAY POKéMON GYM\p"
 	.string "SKYE ARDEN'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
+
+@ >>> postgame rematch (gen_postgame_rematch.py)
+Skyway_Gym_EventScript_SkyePostgame::
+	lock
+	faceplayer
+	msgbox Skyway_Gym_Text_SkyePostgame, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, Skyway_Gym_EventScript_SkyePostgameBurn
+	call_if_set FLAG_REQUIEM_SEAL, Skyway_Gym_EventScript_SkyePostgameSeal
+	goto Skyway_Gym_EventScript_SkyeRematchAsk
+	end
+
+Skyway_Gym_EventScript_SkyePostgameBurn::
+	msgbox Skyway_Gym_Text_SkyePostgameBurn, MSGBOX_DEFAULT
+	return
+
+Skyway_Gym_EventScript_SkyePostgameSeal::
+	msgbox Skyway_Gym_Text_SkyePostgameSeal, MSGBOX_DEFAULT
+	return
+
+Skyway_Gym_EventScript_SkyeRematchAsk::
+	msgbox Skyway_Gym_Text_SkyeRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Skyway_Gym_EventScript_SkyeRematchNo
+	cleartrainerflag TRAINER_SKYE_REMATCH
+	trainerbattle_single TRAINER_SKYE_REMATCH, Skyway_Gym_Text_SkyeRematchIntro, Skyway_Gym_Text_SkyeRematchDefeat, Skyway_Gym_EventScript_SkyeRematchWon, NO_MUSIC
+	release
+	end
+
+Skyway_Gym_EventScript_SkyeRematchNo::
+	msgbox Skyway_Gym_Text_SkyeRematchNo, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_Gym_EventScript_SkyeRematchWon::
+	msgbox Skyway_Gym_Text_SkyeRematchWon, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_Gym_Text_SkyeRematchAsk:
+	.string "SKYE: Tailwind's up. Feel like\ncatching it with me?$"
+
+Skyway_Gym_Text_SkyeRematchIntro:
+	.string "SKYE: Clear skies! Full throttle!$"
+
+Skyway_Gym_Text_SkyeRematchDefeat:
+	.string "SKYE: Grounded! Ha, fair enough.$"
+
+Skyway_Gym_Text_SkyeRematchNo:
+	.string "SKYE: The wind'll keep. Fly\nsafe!$"
+
+Skyway_Gym_Text_SkyeRematchWon:
+	.string "SKYE: Next time I'm taking the\nhigh route.$"
+
+Skyway_Gym_Text_SkyePostgame:
+	.string "SKYE: Hey, Champion! The express\nstill flies, sort of.$"
+
+Skyway_Gym_Text_SkyePostgameBurn:
+	.string "SKYE: I flew over the CORE last\nnight. You can see the glow from\lthe coast.\pUgly. Honest, though.$"
+
+Skyway_Gym_Text_SkyePostgameSeal:
+	.string "SKYE: Flew over the CORE yesterday.\nIt's just a gray lid now.\pUgly. Wonderful.$"
+
+@ <<< postgame rematch

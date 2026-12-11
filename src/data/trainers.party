@@ -262,6 +262,7 @@ Litwick
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_FLOOD_MARCEL */
 === TRAINER_MARCEL ===
 Name: MARCEL
 Class: Cooltrainer
@@ -362,6 +363,7 @@ Sableye
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_BRINE_TIDE_RAT */
 === TRAINER_GRUNT_WEATHER_INST_1 ===
 Name: SKIFF
 Class: Sailor
@@ -415,6 +417,7 @@ Metang
 Level: 51
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_TOWER_COVENANT_3 */
 === TRAINER_GRUNT_MUSEUM_1 ===
 Name: EMBERT
 Class: Pokemaniac
@@ -467,6 +470,7 @@ Excadrill
 Level: 63
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
+/* Ashen Requiem: recycled as TRAINER_SKYWAY_AGENT_VANCE */
 === TRAINER_GRUNT_MT_PYRE_1 ===
 Name: VANCE
 Class: Team Rocket Frlg
@@ -528,6 +532,7 @@ Arcanine
 Level: 64
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
+/* Ashen Requiem: recycled as TRAINER_PYLON_MARIS */
 === TRAINER_GRUNT_WEATHER_INST_4 ===
 Name: MARIS
 Class: Team Rocket Frlg
@@ -585,6 +590,7 @@ Klinklang
 Level: 58
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_SPIRE_ROAD_HOLM */
 === TRAINER_FREDRICK ===
 Name: HOLM
 Class: Expert
@@ -666,6 +672,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Earthquake
 - Bullet Punch
 
+/* Ashen Requiem: recycled as TRAINER_CATACOMB_ZANDER */
 === TRAINER_ZANDER ===
 Name: ZANDER
 Class: Black Belt
@@ -683,6 +690,7 @@ Sableye
 Level: 45
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_HOLLOW_WOOD_SCOUT */
 === TRAINER_SHELLY_WEATHER_INSTITUTE ===
 Name: ASHA
 Class: Hex Maniac
@@ -772,6 +780,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sacred Sword
 - Shadow Sneak
 
+/* Ashen Requiem: recycled as TRAINER_FATHER_OSRIC_1 */
 === TRAINER_ARCHIE ===
 Name: OSRIC
 Class: Leader
@@ -843,6 +852,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 - Ice Punch
 - Shadow Punch
 
+/* Ashen Requiem: recycled as TRAINER_CATACOMB_LEAH */
 === TRAINER_LEAH ===
 Name: LEAH
 Class: Hex Maniac
@@ -2903,6 +2913,7 @@ Houndoom
 Level: 46
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_FURNACE_CREW_1 */
 === TRAINER_GRUNT_MT_CHIMNEY_1 ===
 Name: CALLAN
 Class: Scientist Frlg
@@ -3659,6 +3670,7 @@ Electivire
 Level: 59
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_RUSTLINE_GYM_SHAWN */
 === TRAINER_SHAWN ===
 Name: SHAWN
 Class: Engineer Frlg
@@ -3830,6 +3842,7 @@ Numel
 Level: 30
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_KILN_GYM_AXLE */
 === TRAINER_AXLE ===
 Name: AXLE
 Class: Kindler
@@ -4413,6 +4426,7 @@ Grumpig
 Level: 35
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_LANTERN_GYM_BLAKE */
 === TRAINER_BLAKE ===
 Name: BLAKE
 Class: Psychic
@@ -4585,6 +4599,7 @@ Indeedee
 Level: 35
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_LANTERN_GYM_SAMANTHA */
 === TRAINER_SAMANTHA ===
 Name: SAMANTHA
 Class: Psychic
@@ -4602,6 +4617,7 @@ Chimecho
 Level: 34
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_LANTERN_GYM_MAURA */
 === TRAINER_MAURA ===
 Name: MAURA
 Class: Psychic
@@ -4877,6 +4893,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Roar
 
 /* Ashen Requiem: re-cast as TRAINER_ELITE_SABLE */
+/* Ashen Requiem: recycled as TRAINER_ELITE_SABLE */
 === TRAINER_SIDNEY ===
 Name: SABLE
 Class: Elite Four
@@ -4938,6 +4955,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Nasty Plot
 
 /* Ashen Requiem: re-cast as TRAINER_ELITE_MOIRA */
+/* Ashen Requiem: recycled as TRAINER_ELITE_MOIRA */
 === TRAINER_PHOEBE ===
 Name: MOIRA
 Class: Elite Four
@@ -4999,6 +5017,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Pain Split
 
 /* Ashen Requiem: re-cast as TRAINER_ELITE_VERA */
+/* Ashen Requiem: recycled as TRAINER_ELITE_VERA */
 === TRAINER_GLACIA ===
 Name: VERA
 Class: Elite Four
@@ -5060,6 +5079,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Dragon Dance
 
 /* Ashen Requiem: re-cast as TRAINER_ELITE_VARRICK */
+/* Ashen Requiem: recycled as TRAINER_ELITE_VARRICK */
 === TRAINER_DRAKE ===
 Name: VARRICK
 Class: Elite Four
@@ -6312,6 +6332,7 @@ Golbat
 Level: 45
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_BRINE_GYM_JOSH */
 === TRAINER_JOSH ===
 Name: JOSH
 Class: Guitarist
@@ -6587,6 +6608,7 @@ Level: 14
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 /* Ashen Requiem: re-cast as TRAINER_CHAMPION_AUREL */
+/* Ashen Requiem: recycled as TRAINER_CHAMPION_AUREL */
 === TRAINER_WALLACE ===
 Name: AUREL
 Class: Champion
@@ -7702,6 +7724,7 @@ Swellow
 Level: 51
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_GARDENSHADE_GYM_JARED */
 === TRAINER_JARED ===
 Name: JARED
 Class: Camper
@@ -9956,18 +9979,77 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Psychic
 - Future Sight
 
+/* Ashen Requiem: recycled as TRAINER_ILSE_REMATCH */
 === TRAINER_BRENDAN_ROUTE_103_MUDKIP ===
-Name: BRENDAN
-Class: Rival
-Pic: Brendan
-Gender: Male
-Music: Male
+Name: ILSE
+Class: Leader
+Pic: Expert F
+Gender: Female
+Music: Intense
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
+Starting Status: Wonder Room
 
-Treecko
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Weavile @ Focus Sash
+Level: 82
+Ability: Pressure
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Ice Shard
+- Triple Axel
+- Swords Dance
+
+Gyarados @ Leftovers
+Level: 83
+Ability: Intimidate
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Earthquake
+- Ice Fang
+- Dragon Dance
+
+Lucario @ Life Orb
+Level: 83
+Ability: Inner Focus
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
+- Nasty Plot
+
+Milotic @ Leftovers
+Level: 83
+Ability: Marvel Scale
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Ice Beam
+- Recover
+- Haze
+
+Garchomp @ Choice Scarf
+Level: 84
+Ability: Rough Skin
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Outrage
+- Stone Edge
+- Fire Fang
+
+Aegislash @ Leftovers
+Level: 85
+Ability: Stance Change
+Nature: Quiet
+EVs: 252 HP / 252 SpA / 6 Atk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- King's Shield
+- Shadow Ball
+- Sacred Sword
+- Shadow Sneak
 
 /* Ashen Requiem: recycled as TRAINER_CORIN_LANTERN_TINKATUFF */
 === TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
@@ -10062,18 +10144,76 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fake Out
 - Protect
 
+/* Ashen Requiem: recycled as TRAINER_CORIN_TINKATON_REMATCH */
 === TRAINER_BRENDAN_ROUTE_103_TREECKO ===
-Name: BRENDAN
+Name: CORIN
 Class: Rival
-Pic: Brendan
+Pic: Youngster
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Force Setup First Turn
+AI: Smart Trainer
 
-Torchic
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Honchkrow @ Sitrus Berry
+Level: 82
+Ability: Super Luck
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Slash
+- Brave Bird
+- Sucker Punch
+- Heat Wave
+
+Houndoom @ Life Orb
+Level: 82
+Ability: Flash Fire
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Fire Blast
+- Sludge Bomb
+- Nasty Plot
+
+Gengar @ Focus Sash
+Level: 83
+Ability: Cursed Body
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Destiny Bond
+
+Hydreigon @ Choice Specs
+Level: 83
+Ability: Levitate
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Draco Meteor
+- Flamethrower
+- Earth Power
+
+Tinkaton @ Life Orb
+Level: 84
+Ability: Mold Breaker
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gigaton Hammer
+- Play Rough
+- Knock Off
+- Swords Dance
+
+Tyranitar @ Leftovers
+Level: 85
+Ability: Sand Stream
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 6 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Crunch
+- Earthquake
+- Dragon Dance
 
 /* Ashen Requiem: recycled as TRAINER_CORIN_LANTERN_LAMPENT */
 === TRAINER_BRENDAN_ROUTE_110_TREECKO ===
@@ -10168,18 +10308,76 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Will-O-Wisp
 - Protect
 
+/* Ashen Requiem: recycled as TRAINER_CORIN_CHANDELURE_REMATCH */
 === TRAINER_BRENDAN_ROUTE_103_TORCHIC ===
-Name: BRENDAN
+Name: CORIN
 Class: Rival
-Pic: Brendan
+Pic: Youngster
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Mudkip
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Honchkrow @ Sitrus Berry
+Level: 82
+Ability: Super Luck
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Slash
+- Brave Bird
+- Sucker Punch
+- Heat Wave
+
+Houndoom @ Life Orb
+Level: 82
+Ability: Flash Fire
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Fire Blast
+- Sludge Bomb
+- Nasty Plot
+
+Gengar @ Focus Sash
+Level: 83
+Ability: Cursed Body
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Destiny Bond
+
+Hydreigon @ Choice Specs
+Level: 83
+Ability: Levitate
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Draco Meteor
+- Flamethrower
+- Earth Power
+
+Chandelure @ Choice Scarf
+Level: 84
+Ability: Flash Fire
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Flamethrower
+- Energy Ball
+- Trick
+
+Tyranitar @ Leftovers
+Level: 85
+Ability: Sand Stream
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 6 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Crunch
+- Earthquake
+- Dragon Dance
 
 === TRAINER_BRENDAN_ROUTE_110_TORCHIC ===
 Name: BRENDAN
@@ -10223,170 +10421,677 @@ Marshtomp
 Level: 31
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
+/* Ashen Requiem: recycled as TRAINER_DEX_REMATCH */
 === TRAINER_MAY_ROUTE_103_MUDKIP ===
-Name: MAY
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Name: DEX
+Class: Leader
+Pic: Sailor
+Gender: Male
+Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Treecko
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pelipper @ Damp Rock
+Level: 78
+Ability: Drizzle
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 6 SpD
+- Hurricane
+- Scald
+- U-turn
+- Roost
 
+Floatzel @ Mystic Water
+Level: 78
+Ability: Swift Swim
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Liquidation
+- Ice Punch
+- Crunch
+- Aqua Jet
+
+Ludicolo @ Life Orb
+Level: 79
+Ability: Swift Swim
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Focus Blast
+
+Drednaw @ White Herb
+Level: 79
+Ability: Swift Swim
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Liquidation
+- Stone Edge
+- Crunch
+- Shell Smash
+
+Kingdra @ Choice Specs
+Level: 80
+Ability: Swift Swim
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Hurricane
+
+Barraskewda @ Choice Band
+Level: 80
+Ability: Swift Swim
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Liquidation
+- Close Combat
+- Psychic Fangs
+- Aqua Jet
+
+/* Ashen Requiem: recycled as TRAINER_BRAM_REMATCH */
 === TRAINER_MAY_ROUTE_110_MUDKIP ===
-Name: MAY
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Name: BRAM
+Class: Leader
+Pic: Elite Four Bruno Frlg
+Gender: Male
+Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Torkoal @ Heat Rock
+Level: 79
+Ability: Drought
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 6 SpD
+- Lava Plume
+- Body Press
+- Stealth Rock
+- Yawn
 
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Magcargo @ Leftovers
+Level: 79
+Ability: Flame Body
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Lava Plume
+- Power Gem
+- Recover
+- Shell Smash
 
-Grovyle
-Level: 20
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Coalossal @ Heavy-Duty Boots
+Level: 80
+Ability: Steam Engine
+Nature: Quiet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 6 SpD
+- Heat Wave
+- Rapid Spin
+- Will-O-Wisp
+- Stone Edge
 
+Centiskorch @ Choice Band
+Level: 80
+Ability: Flash Fire
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Fire Lash
+- Leech Life
+- Crunch
+- Power Whip
+
+Houndoom @ Life Orb
+Level: 80
+Ability: Flash Fire
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Fire Blast
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Turtonator @ White Herb
+Level: 81
+Ability: Shell Armor
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Shell Smash
+- Flamethrower
+- Draco Meteor
+- Earthquake
+
+/* Ashen Requiem: recycled as TRAINER_OSRIC_REMATCH */
 === TRAINER_MAY_ROUTE_119_MUDKIP ===
-Name: MAY
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Name: OSRIC
+Class: Leader
+Pic: Gentleman
+Gender: Male
+Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
+Starting Status: Trick Room
 
-Slugma
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Spiritomb @ Leftovers
+Level: 79
+Ability: Infiltrator
+Nature: Sassy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+- Foul Play
+- Shadow Sneak
+- Will-O-Wisp
+- Pain Split
 
-Lombre
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Cofagrigus @ Sitrus Berry
+Level: 80
+Ability: Mummy
+Nature: Quiet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+- Shadow Ball
+- Will-O-Wisp
+- Trick Room
+- Nasty Plot
 
-Grovyle
-Level: 31
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Runerigus @ Leftovers
+Level: 80
+Ability: Wandering Spirit
+Nature: Brave
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+- Shadow Claw
+- Earthquake
+- Rock Slide
+- Protect
 
+Trevenant @ Sitrus Berry
+Level: 81
+Ability: Frisk
+Nature: Brave
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+- Horn Leech
+- Phantom Force
+- Will-O-Wisp
+- Trick Room
+
+Dusknoir @ Life Orb
+Level: 81
+Ability: Frisk
+Nature: Brave
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+- Shadow Punch
+- Ice Punch
+- Earthquake
+- Trick Room
+
+Golurk @ Life Orb
+Level: 83
+Ability: No Guard
+Nature: Brave
+EVs: 252 HP / 252 Atk / 6 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+- Poltergeist
+- High Horsepower
+- Ice Punch
+- Shadow Punch
+
+/* Ashen Requiem: recycled as TRAINER_NADIA_REMATCH */
 === TRAINER_MAY_ROUTE_103_TREECKO ===
-Name: MAY
-Class: Rival
-Pic: May
+Name: NADIA
+Class: Leader
+Pic: Leader Roxanne
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
+Starting Status: Tailwind Opponent Temporary
 
-Torchic
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bronzong @ Leftovers
+Level: 78
+Ability: Levitate
+Nature: Relaxed
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 6 SpD
+- Gyro Ball
+- Earthquake
+- Stealth Rock
+- Hypnosis
 
+Magnezone @ Choice Specs
+Level: 78
+Ability: Magnet Pull
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Flash Cannon
+- Thunderbolt
+- Volt Switch
+- Body Press
+
+Scizor @ Choice Band
+Level: 79
+Ability: Technician
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Bullet Punch
+- U-turn
+- Close Combat
+- Knock Off
+
+Kingambit @ Black Glasses
+Level: 79
+Ability: Supreme Overlord
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Metagross @ Life Orb
+Level: 79
+Ability: Clear Body
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
+
+Klinklang @ Life Orb
+Level: 80
+Ability: Clear Body
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Shift Gear
+- Gear Grind
+- Wild Charge
+- Substitute
+
+/* Ashen Requiem: recycled as TRAINER_VESPER_REMATCH */
 === TRAINER_MAY_ROUTE_110_TREECKO ===
-Name: MAY
-Class: Rival
-Pic: May
+Name: VESPER
+Class: Leader
+Pic: Leader Sabrina Frlg
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
+Starting Status: Psychic Terrain
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Xatu @ Sitrus Berry
+Level: 80
+Ability: Magic Bounce
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Psychic
+- Air Slash
+- Heat Wave
+- Roost
 
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Medicham @ Choice Band
+Level: 80
+Ability: Pure Power
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- High Jump Kick
+- Zen Headbutt
+- Bullet Punch
+- Ice Punch
 
-Combusken
-Level: 20
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Farigiraf @ Sitrus Berry
+Level: 81
+Ability: Armor Tail
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Twin Beam
+- Hyper Voice
+- Calm Mind
+- Thunderbolt
 
+Reuniclus @ Life Orb
+Level: 81
+Ability: Magic Guard
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Calm Mind
+
+Espeon @ Twisted Spoon
+Level: 81
+Ability: Magic Bounce
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Expanding Force
+- Shadow Ball
+- Dazzling Gleam
+- Morning Sun
+
+Hatterene @ Life Orb
+Level: 82
+Ability: Magic Bounce
+Nature: Quiet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
+
+/* Ashen Requiem: recycled as TRAINER_SKYE_REMATCH */
 === TRAINER_MAY_ROUTE_119_TREECKO ===
-Name: MAY
-Class: Rival
-Pic: May
+Name: SKYE
+Class: Leader
+Pic: Leader Winona
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
+Starting Status: Tailwind Opponent Temporary
 
-Pelipper
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Staraptor @ Choice Band
+Level: 80
+Ability: Reckless
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
 
-Lombre
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Kilowattrel @ Sitrus Berry
+Level: 81
+Ability: Wind Power
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Hurricane
+- Tailwind
+- Roost
 
-Combusken
-Level: 31
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Talonflame @ Sharp Beak
+Level: 80
+Ability: Gale Wings
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Flare Blitz
+- Swords Dance
+- Roost
 
+Hawlucha @ Sitrus Berry
+Level: 81
+Ability: Unburden
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Acrobatics
+- Close Combat
+- Swords Dance
+- Poison Jab
+
+Noivern @ Life Orb
+Level: 82
+Ability: Infiltrator
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Draco Meteor
+- Flamethrower
+- Tailwind
+
+Corviknight @ Leftovers
+Level: 83
+Ability: Mirror Armor
+Nature: Impish
+EVs: 252 HP / 6 Atk / 252 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Body Press
+- Iron Defense
+- Roost
+
+/* Ashen Requiem: recycled as TRAINER_FERN_REMATCH */
 === TRAINER_MAY_ROUTE_103_TORCHIC ===
-Name: MAY
-Class: Rival
-Pic: May
+Name: FERN
+Class: Leader
+Pic: Leader Erika Frlg
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
+Starting Status: Grassy Terrain
 
-Mudkip
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Vileplume @ Black Sludge
+Level: 79
+Ability: Effect Spore
+Nature: Calm
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 6 SpD
+- Giga Drain
+- Sludge Bomb
+- Strength Sap
+- Sleep Powder
 
+Ferrothorn @ Leftovers
+Level: 79
+Ability: Iron Barbs
+Nature: Relaxed
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 6 SpD
+- Power Whip
+- Gyro Ball
+- Leech Seed
+- Spikes
+
+Victreebel @ Life Orb
+Level: 79
+Ability: Chlorophyll
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Power Whip
+- Sludge Bomb
+- Sucker Punch
+- Sleep Powder
+
+Breloom @ Focus Sash
+Level: 80
+Ability: Technician
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Mach Punch
+- Bullet Seed
+- Rock Tomb
+- Spore
+
+Venusaur @ Life Orb
+Level: 80
+Ability: Chlorophyll
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
+- Giga Drain
+- Sludge Bomb
+- Earth Power
+- Sleep Powder
+
+Lilligant-Hisui @ Choice Scarf
+Level: 81
+Ability: Chlorophyll
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 6 HP
+- Close Combat
+- Leaf Blade
+- Ice Spinner
+- Victory Dance
+
+/* Ashen Requiem: recycled as TRAINER_JUNO_AND_TAL_REMATCH */
 === TRAINER_MAY_ROUTE_110_TORCHIC ===
-Name: MAY
-Class: Rival
-Pic: May
+Name: JUNO & TAL
+Class: Leader
+Pic: Leader Tate And Liza
 Gender: Female
 Music: Female
-Double Battle: No
-AI: Basic Trainer
+Double Battle: Yes
+AI: Smart Trainer
+Starting Status: Electric Terrain
 
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Pachirisu @ Sitrus Berry
+Level: 78
+Ability: Volt Absorb
+Nature: Impish
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Follow Me
+- Nuzzle
+- Super Fang
+- Protect
 
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Boltund @ Choice Scarf
+Level: 79
+Ability: Strong Jaw
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic Fangs
+- Crunch
+- Play Rough
+- Spark
 
-Marshtomp
-Level: 20
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Ampharos @ Leftovers
+Level: 80
+Ability: Static
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Discharge
+- Dragon Pulse
+- Thunder Wave
+- Protect
 
+Vikavolt @ Charcoal
+Level: 80
+Ability: Levitate
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bug Buzz
+- Discharge
+- Air Slash
+- Protect
+
+Rotom-Wash @ Sitrus Berry
+Level: 82
+Ability: Levitate
+Nature: Modest
+EVs: 252 HP / 252 SpA / 6 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Thunderbolt
+- Will-O-Wisp
+- Protect
+
+Toxtricity @ Throat Spray
+Level: 82
+Ability: Punk Rock
+Nature: Modest
+EVs: 252 SpA / 252 Spe / 6 HP
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Overdrive
+- Sludge Bomb
+- Boomburst
+- Protect
+
+/* Ashen Requiem: recycled as TRAINER_MARA_REMATCH */
 === TRAINER_MAY_ROUTE_119_TORCHIC ===
-Name: MAY
-Class: Rival
-Pic: May
+Name: MARA
+Class: Leader
+Pic: Salon Maiden Anabel
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
+Starting Status: Misty Terrain
 
-Lombre
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Grimmsnarl @ Light Clay
+Level: 81
+Ability: Prankster
+Nature: Careful
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spirit Break
+- Reflect
+- Light Screen
+- Thunder Wave
 
-Slugma
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Azumarill @ Sitrus Berry
+Level: 82
+Ability: Huge Power
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Aqua Jet
+- Liquidation
+- Belly Drum
 
-Marshtomp
-Level: 31
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Sylveon @ Choice Specs
+Level: 82
+Ability: Pixilate
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Psyshock
+- Shadow Ball
+- Mystical Fire
+
+Togekiss @ Leftovers
+Level: 83
+Ability: Serene Grace
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Dazzling Gleam
+- Thunder Wave
+- Roost
+
+Clefable @ Life Orb
+Level: 83
+Ability: Magic Guard
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Calm Mind
+- Flamethrower
+- Moonlight
+
+Tinkaton @ Leftovers
+Level: 84
+Ability: Mold Breaker
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 6 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gigaton Hammer
+- Play Rough
+- Knock Off
+- Swords Dance
 
 === TRAINER_ISAAC_1 ===
 Name: ISAAC
@@ -11092,6 +11797,7 @@ Golurk
 Level: 64
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
+/* Ashen Requiem: recycled as TRAINER_FURNACE_CREW_2 */
 === TRAINER_GRUNT_JAGGED_PASS ===
 Name: MIREN
 Class: Scientist Frlg
@@ -11149,6 +11855,7 @@ Jellicent
 Level: 46
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_OLDQ_GYM_LILITH */
 === TRAINER_LILITH ===
 Name: LILITH
 Class: Hex Maniac
@@ -11162,6 +11869,7 @@ Mimikyu
 Level: 46
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_OLDQ_GYM_CRISTIAN */
 === TRAINER_CRISTIAN ===
 Name: CRISTIAN
 Class: Pokemaniac
@@ -11179,6 +11887,7 @@ Gourgeist
 Level: 46
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_LANTERN_GYM_SYLVIA */
 === TRAINER_SYLVIA ===
 Name: SYLVIA
 Class: Hex Maniac
@@ -11325,6 +12034,7 @@ Beheeyem
 Level: 35
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_LANTERN_GYM_CLIFFORD */
 === TRAINER_CLIFFORD ===
 Name: CLIFFORD
 Class: Gentleman
@@ -11526,6 +12236,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Ice Beam
 - Nasty Plot
 
+/* Ashen Requiem: recycled as TRAINER_FURNACE_VOSS */
 === TRAINER_TABITHA_MT_CHIMNEY ===
 Name: VOSS
 Class: Scientist Frlg
@@ -11683,6 +12394,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Mystical Fire
 - Calm Mind
 
+/* Ashen Requiem: recycled as TRAINER_BRAM_HOLLOWAY_1 */
 === TRAINER_MAXIE_MT_CHIMNEY ===
 Name: BRAM
 Class: Leader
@@ -12588,6 +13300,7 @@ Vulpix
 Level: 29
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
+/* Ashen Requiem: recycled as TRAINER_RUSTLINE_GYM_VIVIAN */
 === TRAINER_VIVIAN ===
 Name: VIVIAN
 Class: Engineer Frlg
@@ -12691,6 +13404,7 @@ Accelgor
 Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_GARDENSHADE_GYM_FLINT */
 === TRAINER_FLINT ===
 Name: FLINT
 Class: Camper
@@ -14877,6 +15591,7 @@ Doduo
 Level: 21
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_WITHERED_BRANDI */
 === TRAINER_BRANDI ===
 Name: BRANDI
 Class: Picnicker
@@ -15029,6 +15744,7 @@ Masquerain
 Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
+/* Ashen Requiem: recycled as TRAINER_FLOOD_MYLES */
 === TRAINER_MYLES ===
 Name: MYLES
 Class: Pkmn Breeder

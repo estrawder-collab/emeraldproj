@@ -150,3 +150,15 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_DRAKE | TRAINER_ELITE_VARRICK | League Elite 4 (Dragon) (same role, re-cast; vanilla room scripts) |
 | TRAINER_WALLACE | TRAINER_CHAMPION_AUREL | League Champion (same role, re-cast; vanilla room scripts) |
 | TRAINER_MAY_LILYCOVE_MUDKIP | TRAINER_WREN_1 | Brineworks gym leader (postgame, rematchable) |
+| TRAINER_MAY_ROUTE_103_MUDKIP | TRAINER_DEX_REMATCH | postgame rematch: Saltgate gym |
+| TRAINER_MAY_ROUTE_103_TREECKO | TRAINER_NADIA_REMATCH | postgame rematch: Rustline gym |
+| TRAINER_MAY_ROUTE_103_TORCHIC | TRAINER_FERN_REMATCH | postgame rematch: Gardenshade lab |
+| TRAINER_MAY_ROUTE_110_MUDKIP | TRAINER_BRAM_REMATCH | postgame rematch: The Kiln gym |
+| TRAINER_MAY_ROUTE_110_TREECKO | TRAINER_VESPER_REMATCH | postgame rematch: Lanternrow gym |
+| TRAINER_MAY_ROUTE_110_TORCHIC | TRAINER_JUNO_AND_TAL_REMATCH | postgame rematch: Brineworks, Purification Tower door (double) |
+| TRAINER_MAY_ROUTE_119_MUDKIP | TRAINER_OSRIC_REMATCH | postgame rematch: Old Quarter gym |
+| TRAINER_MAY_ROUTE_119_TREECKO | TRAINER_SKYE_REMATCH | postgame rematch: Skyway gym |
+| TRAINER_MAY_ROUTE_119_TORCHIC | TRAINER_MARA_REMATCH | postgame rematch: Halcyon Spire roof |
+| TRAINER_BRENDAN_ROUTE_103_MUDKIP | TRAINER_ILSE_REMATCH | postgame rematch: Halcyon Spire dock |
+| TRAINER_BRENDAN_ROUTE_103_TREECKO | TRAINER_CORIN_TINKATON_REMATCH | postgame rematch: Brineworks pipes (player chose Litwick) |
+| TRAINER_BRENDAN_ROUTE_103_TORCHIC | TRAINER_CORIN_CHANDELURE_REMATCH | postgame rematch: Brineworks pipes (player chose Shroodle/Tinkatink) |
