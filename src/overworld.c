@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_field_tools.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1111,6 +1112,12 @@ void SetDefaultFlashLevel(void)
         gSaveBlock1Ptr->flashLevel = 0;
     else if (FlagGet(FLAG_SYS_USE_FLASH))
         gSaveBlock1Ptr->flashLevel = 1;
+    else if (AshenHasFlashTool())
+    {
+        // Ashen Requiem: the STORM LANTERN lights a dark cave as you walk in
+        FlagSet(FLAG_SYS_USE_FLASH);
+        gSaveBlock1Ptr->flashLevel = 1;
+    }
     else
         gSaveBlock1Ptr->flashLevel = gMaxFlashLevel - 1;
 }

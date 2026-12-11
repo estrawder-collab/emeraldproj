@@ -16180,6 +16180,54 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_DevonScope,
         .iconPalette = gItemIconPalette_DevonScope,
     },
+
+    [ITEM_GRAPPLE_WINCH] =
+    {
+        .name = ITEM_NAME("Grapple Winch"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A rail winch and a\n"
+            "grapple. Hauls the\n"
+            "RAFT up waterfalls."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_EscapeRope,
+        .iconPalette = gItemIconPalette_EscapeRope,
+    },
+
+    [ITEM_REBREATHER] =
+    {
+        .name = ITEM_NAME("Rebreather"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A diver's mask and\n"
+            "air tank. Lets you\n"
+            "dive in deep water."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_GoGoggles,
+        .iconPalette = gItemIconPalette_GoGoggles,
+    },
+
+    [ITEM_STORM_LANTERN] =
+    {
+        .name = ITEM_NAME("Storm Lantern"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A Lantern Press\n"
+            "lamp. Lights dark\n"
+            "caves from the bag."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_LightBall,
+        .iconPalette = gItemIconPalette_LightBall,
+    },
 };
 
 #undef ITEM_NAME

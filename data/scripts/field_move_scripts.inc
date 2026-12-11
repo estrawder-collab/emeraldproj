@@ -346,8 +346,8 @@ Text_StrengthActivated:
 
 EventScript_UseWaterfall::
 	lockall
-	checkfieldmove FIELD_MOVE_WATERFALL
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWaterfall
+	checkfieldmove FIELD_MOVE_WATERFALL, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_UseGrappleWinch
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
 	msgbox Text_WantToWaterfall, MSGBOX_YESNO
@@ -357,6 +357,27 @@ EventScript_UseWaterfall::
 	dofieldeffect FLDEFF_USE_WATERFALL
 	callnative FollowerNPC_WarpSetEnd
 	goto EventScript_EndWaterfall
+
+@ Ashen Requiem: no POKéMON can use WATERFALL, but the player has the GRAPPLE WINCH
+EventScript_UseGrappleWinch:
+	checkitem ITEM_GRAPPLE_WINCH
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantWaterfall
+	msgbox Text_WantToUseGrappleWinch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndWaterfall
+	msgbox Text_PlayerUsedGrappleWinch, MSGBOX_DEFAULT
+	hidefollowernpc
+	setfieldeffectargument 0, PARTY_SIZE
+	dofieldeffect FLDEFF_USE_WATERFALL
+	callnative FollowerNPC_WarpSetEnd
+	goto EventScript_EndWaterfall
+
+Text_WantToUseGrappleWinch:
+	.string "It's a large waterfall.\n"
+	.string "Use the GRAPPLE WINCH?$"
+
+Text_PlayerUsedGrappleWinch:
+	.string "{PLAYER} fired the grapple and\n"
+	.string "winched the RAFT up the falls!$"
 
 EventScript_CannotUseWaterfall::
 	lockall
@@ -381,8 +402,8 @@ Text_MonUsedWaterfall:
 
 EventScript_UseDive::
 	lockall
-	checkfieldmove FIELD_MOVE_DIVE
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantDive
+	checkfieldmove FIELD_MOVE_DIVE, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_UseRebreather
 	copyvar 0x8004 VAR_RESULT
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
@@ -397,6 +418,46 @@ EventScript_UseDive::
 	goto EventScript_EndDive
 	end
 
+@ Ashen Requiem: no POKéMON can use DIVE, but the player has the REBREATHER
+EventScript_UseRebreather:
+	checkitem ITEM_REBREATHER
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantDive
+	msgbox Text_WantToUseRebreather, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_EndDive
+	msgbox Text_PlayerDoveRebreather, MSGBOX_DEFAULT
+	hidefollowernpc
+	setfieldeffectargument 0, PARTY_SIZE
+	setfieldeffectargument 1, 1
+	dofieldeffect FLDEFF_USE_DIVE
+	goto EventScript_EndDive
+
+EventScript_SurfaceRebreather:
+	checkitem ITEM_REBREATHER
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantSurface
+	msgbox Text_WantToSurfaceRebreather, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_NoSurface
+	msgbox Text_PlayerSurfacedRebreather, MSGBOX_DEFAULT
+	hidefollowernpc
+	setfieldeffectargument 0, PARTY_SIZE
+	setfieldeffectargument 1, 1
+	dofieldeffect FLDEFF_USE_DIVE
+	goto EventScript_EndSurface
+
+Text_WantToUseRebreather:
+	.string "The water is deep here.\n"
+	.string "Use the REBREATHER?$"
+
+Text_PlayerDoveRebreather:
+	.string "{PLAYER} pulled on the REBREATHER\n"
+	.string "and dove under!$"
+
+Text_WantToSurfaceRebreather:
+	.string "Light is filtering down from above.\n"
+	.string "Swim back up?$"
+
+Text_PlayerSurfacedRebreather:
+	.string "{PLAYER} kicked up toward the light!$"
+
 EventScript_CantDive::
 	msgbox Text_CantDive, MSGBOX_DEFAULT
 	releaseall
@@ -408,8 +469,8 @@ EventScript_EndDive::
 
 EventScript_UseDiveUnderwater::
 	lockall
-	checkfieldmove FIELD_MOVE_DIVE
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSurface
+	checkfieldmove FIELD_MOVE_DIVE, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_SurfaceRebreather
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
 	setfieldeffectargument 1, 1

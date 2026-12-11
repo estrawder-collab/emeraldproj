@@ -2082,6 +2082,12 @@ static bool8 WaterfallFieldEffect_ShowMon(struct Task *task, struct ObjectEvent 
     if (!ObjectEventIsMovementOverridden(objectEvent))
     {
         ObjectEventClearHeldMovementIfFinished(objectEvent);
+        // Ashen Requiem: tMonId == PARTY_SIZE means the GRAPPLE WINCH, so no POKéMON cut-in
+        if (task->tMonId == PARTY_SIZE)
+        {
+            task->tState = 3; // WaterfallFieldEffect_RideUp
+            return TRUE;
+        }
         gFieldEffectArguments[0] = task->tMonId;
         FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
         task->tState++;
@@ -2154,7 +2160,9 @@ static bool8 DiveFieldEffect_ShowMon(struct Task *task)
 {
     LockPlayerFieldControls();
     gFieldEffectArguments[0] = task->data[15];
-    FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+    // Ashen Requiem: data[15] == PARTY_SIZE means the REBREATHER, so no POKéMON cut-in
+    if (task->data[15] != PARTY_SIZE)
+        FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
     task->data[0]++;
     return FALSE;
 }

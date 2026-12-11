@@ -1061,6 +1061,11 @@ enum __attribute__((packed)) Item
     // Ashen Requiem: portable Mon Tools menu (data/scripts/ashen_mon_tools.inc), registerable to SELECT
     ITEM_MON_TOOLS = 878,
 
+    // Ashen Requiem: the last three field tools (src/ashen_field_tools.c)
+    ITEM_GRAPPLE_WINCH = 879,   // Waterfall
+    ITEM_REBREATHER = 880,      // Dive
+    ITEM_STORM_LANTERN = 881,   // Flash: lights dark caves while it's in the bag
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

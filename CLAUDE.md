@@ -47,7 +47,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   at the top of EventScript_CutTree / RockSmash / StrengthBoulder (`field_move_scripts.inc`) and EventScript_UseRaft
   (`surf.inc`); `GetInteractedWaterScript` (field_control_avatar.c) offers Surf when the Raft is in the bag, and
   `SurfFieldEffect_Init` (field_effect.c) skips the POKéMON cut-in when tMonId == PARTY_SIZE. Party POKéMON with
-  the HM moves still work as in vanilla. Waterfall/Dive/Flash have no tool yet.
+  the HM moves still work as in vanilla. The last three (`src/ashen_field_tools.c`, items 879-881, tests in
+  `test/ashen_field_tools.c`): ITEM_GRAPPLE_WINCH (Waterfall: GetInteractedWaterScript + EventScript_UseGrappleWinch),
+  ITEM_REBREATHER (Dive down and up: TrySetupDiveDown/EmergeScript + EventScript_UseRebreather / SurfaceRebreather),
+  ITEM_STORM_LANTERN (Flash: SetDefaultFlashLevel lights any `requires_flash` map while it's in the bag, no menu).
+  Tools skip the badge check and the POKéMON cut-in (mon slot PARTY_SIZE in the Waterfall/Dive field effects).
+  NOT GIVEN ANYWHERE YET: no reachable map has a waterfall, dive spot or dark cave (checked over all 86).
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
@@ -128,7 +133,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
 - The main story is complete. Open: postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL (Wren runs the Brineworks
-  gym in the postgame per the bible); Demon cheat code (should unlock the stat editor); Waterfall/Dive/Flash tools; playtesting;
+  gym in the postgame per the bible); Demon cheat code (should unlock the stat editor); places to use + hand out the Winch/Rebreather/Lantern; playtesting;
   removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32); Brineworks north.
   Gardenshade's tunnel (8,1) is caved in.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
