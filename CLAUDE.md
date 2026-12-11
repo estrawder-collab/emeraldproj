@@ -146,8 +146,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   inscription ends with the family name (BufferPlayerSurname). Flags 0x29C-0x29F.
   BizHawk pass (both endings, v8 save flipped to Seal by flags): North Reach walked/rafted with raftgo.py, all 6 trainers,
   both Calloways, Ho-Oh and Celebi caught (hidden on re-entry), every townsperson's line seen in at least one ending,
-  memorial text, Core crews/zealots/pilgrim, weather. The Kiln old man (5,8) can't be talked to from below (that tile is
-  elevation 4, his is 3); from the sides or above is fine.
+  memorial text, Core crews/zealots/pilgrim, weather. The Kiln old man moved from (5,8) to (4,8): below (5,8) is an
+  elevation-4 tile you couldn't talk from; at (4,8) all four sides work (checked headless with libmgba).
 - Done: title screen, intro and credits.
   - TITLE (`tools/ashen/gen_title.py` rewrites graphics/title_screen/): BG2 logo "ASHEN" (charred serif, ember cracks, 8bpp,
     tile 0 must stay blank), the dropping banner sprite reads "REQUIEM" (centred: VERSION_BANNER_LEFT/RIGHT_X 88/152),
