@@ -8,6 +8,8 @@
 #include "script.h"
 #include "script_pokemon_util.h"
 #include "constants/global.h"
+#include "credits.h"
+#include "main.h"
 
 #if DEBUG_OVERWORLD_MENU == TRUE
 EWRAM_DATA struct AshenHarness gAshenHarness = {0};
@@ -34,6 +36,9 @@ void AshenHarness_Poll(void)
         break;
     case ASHEN_HARNESS_HEAL:
         HealPlayerParty();
+        break;
+    case ASHEN_HARNESS_CREDITS:
+        SetMainCallback2(CB2_StartCreditsSequence);
         break;
     }
     h->cmd = ASHEN_HARNESS_NONE;

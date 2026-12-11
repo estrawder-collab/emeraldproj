@@ -1,5 +1,8 @@
 enum
 {
+    PAGE_ASHEN_TITLE,       // Ashen Requiem: three pages up front; the per-page hold in credits.c is shortened so the
+    PAGE_ASHEN_STORY,       // whole roll still ends on the last beat of MUS_CREDITS (see ASHEN_PAGE_HOLD_*).
+    PAGE_ASHEN_ENGINE,
     PAGE_TITLE,
     PAGE_DIRECTOR,
     PAGE_ART_DIRECTOR,
@@ -63,6 +66,17 @@ enum
 #define ENTRIES_PER_PAGE 5
 
 static const u8 sCreditsText_EmptyString[]                    = _("");
+static const u8 sCreditsText_AshenRequiem[]                   = _("ASHEN REQUIEM");
+static const u8 sCreditsText_CreatedBy[]                      = _("Created by");
+static const u8 sCreditsText_DemonQuingar91[]                 = _("Demon{UNDERSCORE}Quingar91");
+static const u8 sCreditsText_StoryScriptsCode[]               = _("Story, Scripts and Code");
+static const u8 sCreditsText_ClaudeAnthropic[]                = _("Claude (Anthropic)");
+static const u8 sCreditsText_WithDemonQuingar91[]             = _("with Demon{UNDERSCORE}Quingar91");
+static const u8 sCreditsText_BuiltOn[]                        = _("Built on");
+static const u8 sCreditsText_PokeemeraldExpansion[]           = _("pokeemerald-expansion");
+static const u8 sCreditsText_RhhCommunity[]                   = _("Rom Hacking Hideout");
+static const u8 sCreditsText_StatEditor[]                     = _("Stat Editor");
+static const u8 sCreditsText_Iriv24[]                         = _("iriv24 (Emerald Imperium)");
 static const u8 sCreditsText_PkmnEmeraldVersion[]             = _("POKéMON EMERALD VERSION");
 static const u8 sCreditsText_Credits[]                        = _("Credits");
 static const u8 sCreditsText_ExecutiveDirector[]              = _("Executive Director");
@@ -222,6 +236,17 @@ static const u8 sCreditsText_NicolaPrattBarlow[]              = _("Nicola Pratt-
 static const u8 sCreditsText_ShellieDow[]                     = _("Shellie Dow");
 static const u8 sCreditsText_ErikJohnson[]                    = _("Erik Johnson");
 static const struct CreditsEntry sCreditsEntry_EmptyString                      = { 0, FALSE, sCreditsText_EmptyString};
+static const struct CreditsEntry sCreditsEntry_AshenRequiem                     = { 0,  TRUE, sCreditsText_AshenRequiem};
+static const struct CreditsEntry sCreditsEntry_CreatedBy                        = { 0,  TRUE, sCreditsText_CreatedBy};
+static const struct CreditsEntry sCreditsEntry_DemonQuingar91                   = { 0, FALSE, sCreditsText_DemonQuingar91};
+static const struct CreditsEntry sCreditsEntry_StoryScriptsCode                 = { 0,  TRUE, sCreditsText_StoryScriptsCode};
+static const struct CreditsEntry sCreditsEntry_ClaudeAnthropic                  = { 0, FALSE, sCreditsText_ClaudeAnthropic};
+static const struct CreditsEntry sCreditsEntry_WithDemonQuingar91               = { 0, FALSE, sCreditsText_WithDemonQuingar91};
+static const struct CreditsEntry sCreditsEntry_BuiltOn                          = { 0,  TRUE, sCreditsText_BuiltOn};
+static const struct CreditsEntry sCreditsEntry_PokeemeraldExpansion             = { 0, FALSE, sCreditsText_PokeemeraldExpansion};
+static const struct CreditsEntry sCreditsEntry_RhhCommunity                     = { 0, FALSE, sCreditsText_RhhCommunity};
+static const struct CreditsEntry sCreditsEntry_StatEditor                       = { 0,  TRUE, sCreditsText_StatEditor};
+static const struct CreditsEntry sCreditsEntry_Iriv24                           = { 0, FALSE, sCreditsText_Iriv24};
 static const struct CreditsEntry sCreditsEntry_PkmnEmeraldVersion               = { 7,  TRUE, sCreditsText_PkmnEmeraldVersion};
 static const struct CreditsEntry sCreditsEntry_Credits                          = {11,  TRUE, sCreditsText_Credits};
 static const struct CreditsEntry sCreditsEntry_ExecutiveDirector                = { 8,  TRUE, sCreditsText_ExecutiveDirector};
@@ -384,6 +409,27 @@ static const struct CreditsEntry sCreditsEntry_ErikJohnson                      
 #define _ &sCreditsEntry_EmptyString
 static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][ENTRIES_PER_PAGE] =
 {
+    [PAGE_ASHEN_TITLE] = {
+        _,
+        &sCreditsEntry_AshenRequiem,
+        &sCreditsEntry_CreatedBy,
+        &sCreditsEntry_DemonQuingar91,
+        _,
+    },
+    [PAGE_ASHEN_STORY] = {
+        _,
+        &sCreditsEntry_StoryScriptsCode,
+        &sCreditsEntry_ClaudeAnthropic,
+        &sCreditsEntry_WithDemonQuingar91,
+        _,
+    },
+    [PAGE_ASHEN_ENGINE] = {
+        &sCreditsEntry_BuiltOn,
+        &sCreditsEntry_PokeemeraldExpansion,
+        &sCreditsEntry_RhhCommunity,
+        &sCreditsEntry_StatEditor,
+        &sCreditsEntry_Iriv24,
+    },
     [PAGE_TITLE] = {
         _,
         &sCreditsEntry_PkmnEmeraldVersion,

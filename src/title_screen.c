@@ -32,8 +32,8 @@ enum {
 };
 
 #define VERSION_BANNER_RIGHT_TILEOFFSET 64
-#define VERSION_BANNER_LEFT_X 98
-#define VERSION_BANNER_RIGHT_X 162
+#define VERSION_BANNER_LEFT_X 88   // Ashen Requiem: "REQUIEM" is centred under "ASHEN" (vanilla 98/162)
+#define VERSION_BANNER_RIGHT_X 152
 #define VERSION_BANNER_Y 2
 #define VERSION_BANNER_Y_GOAL 66
 #define START_BANNER_X 128
@@ -862,10 +862,12 @@ static void UpdateLegendaryMarkingColor(u8 frameNum)
 {
     if ((frameNum % 4) == 0) // Change color every 4th frame
     {
+        // Ashen Requiem: the CORE's stack glows like a coal (bright gold-orange to deep red) instead of
+        // Rayquaza's yellow-to-teal markings. Art: tools/ashen/gen_title.py (palette 14, colour 15).
         s32 intensity = Cos(frameNum, Q_8_8(0.5)) + Q_8_8(0.5);
-        u32 r = 31 - Q_8_8_TO_INT(intensity * 31);
-        u32 g = 31 - Q_8_8_TO_INT(intensity * 22);
-        u32 b = 12;
+        u32 r = 31 - Q_8_8_TO_INT(intensity * 11);
+        u32 g = 25 - Q_8_8_TO_INT(intensity * 21);
+        u32 b = 11 - Q_8_8_TO_INT(intensity * 9);
 
         u16 color = RGB(r, g, b);
         LoadPalette(&color, BG_PLTT_ID(14) + 15, sizeof(color));

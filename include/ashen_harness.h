@@ -9,6 +9,7 @@ enum AshenHarnessCmd
     ASHEN_HARNESS_WARP,
     ASHEN_HARNESS_GIVEMON,
     ASHEN_HARNESS_HEAL,
+    ASHEN_HARNESS_CREDITS,
 };
 
 // Layout is read by tools/ashen/ashen_test.lua: keep the offsets.

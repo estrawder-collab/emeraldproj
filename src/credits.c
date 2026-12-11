@@ -715,6 +715,11 @@ static void ResetGpuAndVram(void)
 #define tCurrentPage data[2]
 #define tDelay       data[3]
 
+// Ashen Requiem: vanilla holds each of its 57 pages for 115 frames (plus ~21 frames of fades), timed so "THE END" lands
+// on the last beat of MUS_CREDITS. With our three extra pages the hold is shortened to keep the same total length:
+// 60 * (108 + 21) ~= 57 * (115 + 21).
+#define ASHEN_PAGE_HOLD 108
+
 static void Task_UpdatePage(u8 taskId)
 {
     int i;
@@ -776,7 +781,7 @@ static void Task_UpdatePage(u8 taskId)
     case 3:
         if (!gPaletteFade.active)
         {
-            gTasks[taskId].tDelay = 115;
+            gTasks[taskId].tDelay = ASHEN_PAGE_HOLD;
             gTasks[taskId].tState++;
         }
         return;

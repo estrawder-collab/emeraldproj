@@ -69,6 +69,8 @@ static void Task_Scene2_Load(u8);
 static void Task_Scene2_CreateSprites(u8);
 static void Task_Scene2_BikeRide(u8);
 static void Task_Scene2_End(u8);
+static void Task_AshenFlash_Load(u8);
+static void Task_AshenFlash_Run(u8);
 
 // Scene 2 supplemental functions
 static void SpriteCB_Torchic(struct Sprite *sprite);
@@ -78,7 +80,7 @@ static void SpriteCB_Flygon(struct Sprite *);
 static void SpriteCB_PlayerOnBicycle(struct Sprite *);
 
 // Scene 3 main tasks
-static void Task_Scene3_Load(u8);
+static void UNUSED Task_Scene3_Load(u8);
 static void Task_Scene3_SpinPokeball(u8);
 static void Task_Scene3_WaitGroudon(u8);
 static void Task_Scene3_LoadGroudon(u8);
@@ -1033,6 +1035,7 @@ void MainCB2_Intro(void)
 
 static void MainCB2_EndIntro(void)
 {
+    AshenSetPaletteGrade(FALSE);
     if (!UpdatePaletteFade())
         SetMainCallback2(CB2_InitTitleScreen);
 }
@@ -1161,6 +1164,7 @@ void CB2_InitCopyrightScreenAfterTitleScreen(void)
 void Task_Scene1_Load(u8 taskId)
 {
     SetVBlankCallback(NULL);
+    AshenSetPaletteGrade(TRUE);   // Ashen Requiem: dusk-and-ash grade over scenes 1-2 (palette.c)
     sIntroCharacterGender = MOD(Random(), GENDER_COUNT);
     IntroResetGpuRegs();
     SetGpuReg(REG_OFFSET_BG3VOFS, 0);
@@ -1455,8 +1459,118 @@ static void Task_Scene2_BikeRide(u8 taskId)
 static void Task_Scene2_End(u8 taskId)
 {
     if (gIntroFrameCounter > TIMER_START_SCENE_3)
-        gTasks[taskId].func = Task_Scene3_Load;
+        gTasks[taskId].func = Task_AshenFlash_Load;   // Ashen Requiem: the flash replaces the Pokeball + legendaries
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Ashen Requiem scene 3: the FLASH. Cinderhall at 03:12, eight years ago: the CORE's stack glows faster and faster
+// while the ground shakes, the music cuts out, everything goes white, and out of the white comes the same city in
+// grey with every light out. Art: tools/ashen/gen_title.py (the skyline) + tools/ashen/gen_intro.py (palettes,
+// caption). Vanilla's scene 3 (Task_Scene3_*) is left in place but no longer reached.
+// ---------------------------------------------------------------------------------------------------------------
+static const u32 sAshenCore_Gfx[]         = INCGFX_U32("graphics/title_screen/rayquaza.png", ".4bpp.smol");
+static const u32 sAshenCore_Tilemap[]     = INCGFX_U32("graphics/title_screen/rayquaza.bin", ".smolTM");
+static const u16 sAshenCoreNight_Pal[]    = INCGFX_U16("graphics/intro/ashen/core_night.pal", ".gbapal");
+static const u16 sAshenCoreAsh_Pal[]      = INCGFX_U16("graphics/intro/ashen/core_ash.pal", ".gbapal");
+static const u32 sAshenCaption_Gfx[]      = INCGFX_U32("graphics/intro/ashen/caption.png", ".4bpp.smol");
+static const u32 sAshenCaption_Tilemap[]  = INCGFX_U32("graphics/intro/ashen/caption.bin", ".smolTM");
+static const u16 sAshenCaption_Pal[]      = INCGFX_U16("graphics/intro/ashen/caption.pal", ".gbapal");
+
+#define ASHEN_FLASH_CAPTION_ON   40
+#define ASHEN_FLASH_CAPTION_OFF  190
+#define ASHEN_FLASH_SHAKE        150
+#define ASHEN_FLASH_BOOM         270
+#define ASHEN_FLASH_AFTER        370   // still white: swap in the burnt city, then fade it in
+#define ASHEN_FLASH_FADE_OUT     520
+#define ASHEN_FLASH_END          560
+
+#define tTimer  data[0]
+#define tPhase  data[1]
+
+static void AshenFlash_SetGlow(u32 level)   // level 0 (coal) .. 64 (white-hot)
+{
+    u16 color = RGB(min(31, 20 + level / 5), min(31, 6 + level / 3), min(31, 2 + level / 4));
+    LoadPalette(&color, BG_PLTT_ID(14) + 15, sizeof(color));
+}
+
+static void Task_AshenFlash_Load(u8 taskId)
+{
+    static const u16 sBlack = RGB_BLACK;
+
+    AshenSetPaletteGrade(FALSE);
+    IntroResetGpuRegs();
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    DecompressDataWithHeaderVram(sAshenCore_Gfx, (void *)(BG_CHAR_ADDR(2)));
+    DecompressDataWithHeaderVram(sAshenCore_Tilemap, (void *)(BG_SCREEN_ADDR(26)));
+    DecompressDataWithHeaderVram(sAshenCaption_Gfx, (void *)(BG_CHAR_ADDR(3)));
+    DecompressDataWithHeaderVram(sAshenCaption_Tilemap, (void *)(BG_SCREEN_ADDR(27)));
+    LoadPalette(&sBlack, BG_PLTT_ID(0), sizeof(sBlack));
+    LoadPalette(sAshenCaption_Pal, BG_PLTT_ID(13), PLTT_SIZE_4BPP);
+    LoadPalette(sAshenCoreNight_Pal, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+    AshenFlash_SetGlow(0);
+    SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON);
+    BeginNormalPaletteFade(PALETTES_ALL, 2, 16, 0, RGB_BLACK);
+    m4aSongNumStart(MUS_INTRO_BATTLE);
+    gTasks[taskId].tTimer = 0;
+    gTasks[taskId].tPhase = 0;
+    gTasks[taskId].func = Task_AshenFlash_Run;
+}
+
+static void Task_AshenFlash_Run(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 t = ++tTimer;
+
+    if (t == ASHEN_FLASH_CAPTION_ON)
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON);
+    if (t == ASHEN_FLASH_CAPTION_OFF)
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON);
+
+    if (t < ASHEN_FLASH_BOOM)
+    {
+        // The glow beats like a pulse that keeps speeding up: one beat every 64 frames at first, every 8 at the end.
+        u32 period = 64 - (56 * t) / ASHEN_FLASH_BOOM;
+        tPhase += 256 / period;   // Sin() takes 256 steps per beat
+        AshenFlash_SetGlow((Sin(tPhase & 0xFF, 32) + 32) * (16 + (48 * t) / ASHEN_FLASH_BOOM) / 64);
+        if (t > ASHEN_FLASH_SHAKE)
+        {
+            s32 amp = 1 + (3 * (t - ASHEN_FLASH_SHAKE)) / (ASHEN_FLASH_BOOM - ASHEN_FLASH_SHAKE);
+            SetGpuReg(REG_OFFSET_BG0HOFS, (Random() % (2 * amp + 1)) - amp);
+            SetGpuReg(REG_OFFSET_BG0VOFS, (Random() % (2 * amp + 1)) - amp);
+            if ((t % 40) == 0)
+                PlaySE(SE_M_EARTHQUAKE);
+        }
+    }
+    else if (t == ASHEN_FLASH_BOOM)
+    {
+        SetGpuReg(REG_OFFSET_BG0HOFS, 0);
+        SetGpuReg(REG_OFFSET_BG0VOFS, 0);
+        m4aMPlayAllStop();
+        PlaySE(SE_M_EXPLOSION);
+        AshenFlash_SetGlow(64);
+        BeginNormalPaletteFade(PALETTES_ALL, -2, 0, 16, RGB_WHITE);
+    }
+    else if (t == ASHEN_FLASH_AFTER)
+    {
+        LoadPalette(sAshenCoreAsh_Pal, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+        BeginNormalPaletteFade(PALETTES_ALL, 6, 16, 0, RGB_WHITE);
+    }
+    else if (t == ASHEN_FLASH_FADE_OUT)
+    {
+        BeginNormalPaletteFade(PALETTES_ALL, 2, 0, 16, RGB_BLACK);
+    }
+    else if (t >= ASHEN_FLASH_END && !gPaletteFade.active)
+    {
+        DestroyTask(taskId);
+        SetMainCallback2(MainCB2_EndIntro);
+    }
+}
+
+#undef tTimer
+#undef tPhase
 
 #define sStateDelay data[1]
 #define sNextState  data[2]

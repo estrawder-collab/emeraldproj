@@ -66,11 +66,68 @@ void FillPalette(u32 value, u32 offset, u32 size)
     CpuFill16(value, &gPlttBufferFaded[offset], size);
 }
 
+// Ashen Requiem: an optional colour grade applied on the way to the screen (the intro's dusk-and-ash look). Colours
+// are desaturated, darkened and tinted towards ember; near-white stays white so a flash still reads as one. Only colours
+// that changed since the last transfer are re-graded.
+static EWRAM_DATA bool8 sAshenGradeOn = FALSE;
+static EWRAM_DATA bool8 sAshenGradeValid = FALSE;
+static EWRAM_DATA u16 sAshenGradeSrc[PLTT_BUFFER_SIZE] = {0};
+
+void AshenSetPaletteGrade(bool32 on)
+{
+    sAshenGradeOn = on;
+    sAshenGradeValid = FALSE;
+}
+
+static inline u16 AshenGradeColor(u32 c)
+{
+    s32 r = c & 31, g = (c >> 5) & 31, b = (c >> 10) & 31;
+    s32 l = (r * 77 + g * 150 + b * 29) >> 8;   // luminance, 0-31
+    s32 keep = l > 26 ? (l - 26) * 6 : 0;       // only near-white keeps its colour (0-30 of 32)
+    s32 dark = 150 + ((106 * l) >> 5);          // mids and shadows sink: x0.59 at black, x1 at white
+    s32 gr = ((((r * 90 + l * 166) >> 8) * 236 >> 8) * dark) >> 8;   // 35% saturation, ember tint
+    s32 gg = ((((g * 90 + l * 166) >> 8) * 178 >> 8) * dark) >> 8;
+    s32 gb = ((((b * 90 + l * 166) >> 8) * 150 >> 8) * dark) >> 8;
+    r = (gr * (32 - keep) + r * keep) >> 5;
+    g = (gg * (32 - keep) + g * keep) >> 5;
+    b = (gb * (32 - keep) + b * keep) >> 5;
+    return RGB2(min(r, 31), min(g, 31), min(b, 31));
+}
+
+static void AshenGradeTransfer(void)
+{
+    u32 i;
+    vu16 *dst = (vu16 *)PLTT;
+    for (i = 0; i < PLTT_BUFFER_SIZE; i++)
+    {
+        u16 c = gPlttBufferFaded[i];
+        if (!sAshenGradeValid || c != sAshenGradeSrc[i])
+        {
+            sAshenGradeSrc[i] = c;
+            dst[i] = AshenGradeColor(c);
+        }
+    }
+    sAshenGradeValid = TRUE;
+}
+
+// The fade starters copy the buffer straight to palette RAM; with the grade on, that copy must be graded too (and the
+// grade's change cache must see it), or the first frame of a fade shows the raw colours.
+static void AshenCopyFadedToPltt(void)
+{
+    if (sAshenGradeOn)
+        AshenGradeTransfer();
+    else
+        CpuCopy32(gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
+}
+
 void TransferPlttBuffer(void)
 {
     if (!gPaletteFade.bufferTransferDisabled)
     {
-        DmaCopy16Defvars(3, gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
+        if (sAshenGradeOn)
+            AshenGradeTransfer();
+        else
+            DmaCopy16Defvars(3, gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
         sPlttBufferTransferPending = FALSE;
         if (gPaletteFade.mode == HARDWARE_FADE && gPaletteFade.active)
             UpdateBlendRegisters();
@@ -139,7 +196,7 @@ bool32 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targ
 
         temp = gPaletteFade.bufferTransferDisabled;
         gPaletteFade.bufferTransferDisabled = FALSE;
-        CpuCopy32(gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
+        AshenCopyFadedToPltt();
         sPlttBufferTransferPending = FALSE;
         if (gPaletteFade.mode == HARDWARE_FADE && gPaletteFade.active)
             UpdateBlendRegisters();
@@ -186,7 +243,7 @@ bool32 BeginTimeOfDayPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 t
 
     temp = gPaletteFade.bufferTransferDisabled;
     gPaletteFade.bufferTransferDisabled = 0;
-    CpuCopy32(gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
+    AshenCopyFadedToPltt();
     sPlttBufferTransferPending = 0;
     if (gPaletteFade.mode == HARDWARE_FADE && gPaletteFade.active)
         UpdateBlendRegisters();

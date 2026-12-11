@@ -13,6 +13,7 @@
 --   warp G N X Y       warp to map group G number N at X,Y (debug ROM harness mailbox)
 --   give SPECIES LV [ITEM]   give a POKeMON (numeric ids)
 --   heal               heal the party
+--   credits            play the credits roll from the overworld
 --   setvar 0x408B 39 / setflag 0x867 / clearflag 0x867   write save vars and flags
 --   lead N             move party slot N (0-based) to the front
 --   walk U3,L2[ FU]     walk tile by tile (path.py prints these), optional final facing
@@ -44,10 +45,10 @@ local FLAGS = { FLAG_SYS_POKEMON_GET=0x860, FLAG_SYS_POKEDEX_GET=0x861, FLAG_BAD
 local TRAINERS = { CORIN_LITWICK=855, CORIN_SHROODLE=856, CORIN_TINKATINK=857, DEX=858, BOONE=859, RIKA=860, TACK=861, MAEVE=862, OTTO=863 }
 
 local HARNESS = 0x02000004  -- gAshenHarness in pokeemerald.map
-local PARTIES, PARTYCOUNTS = 0x02032204, 0x020321f4  -- gParties[4][6] (struct Pokemon 100 bytes, hp at +86), gPartiesCount
+local PARTIES, PARTYCOUNTS = 0x0203260c, 0x020325fc  -- gParties[4][6] (struct Pokemon 100 bytes, hp at +86), gPartiesCount
 local BATTLEMONS = 0x02000514  -- gBattleMons (struct BattlePokemon 140 bytes, hp at +42)
 local BATTLETYPE = 0x020000f0  -- gBattleTypeFlags
-local GMAIN_CB2, BATTLE_CB2 = 0x030066c4, 0x08085989  -- gMain.callback2, BattleMainCB2 | 1 (thumb)
+local GMAIN_CB2, BATTLE_CB2 = 0x030066c4, 0x08085995  -- gMain.callback2, BattleMainCB2 | 1 (thumb)
 -- These addresses move when code or EWRAM changes: refresh them with tools/ashen/harness_addrs.py after a build.
 local function log(s)
   local f = io.open(DIR .. "log.txt", "a"); f:write(s .. "\n"); f:close(); console.log(s)
@@ -204,6 +205,7 @@ local function run(cmd)
       memory.write_u16_le(HARNESS + 12, num(a), BUS); memory.write_u8(HARNESS + 7, num(b), BUS)
       memory.write_u16_le(HARNESS + 14, num(c) or 0, BUS) end)
   elseif op == "heal" then harness(3, function() end)
+  elseif op == "credits" then harness(4, function() end)
   elseif op == "weaken" then weaken(); log("weaken")
   elseif op == "walk" then walk(a, b)
   elseif op == "objs" then log(objdump())

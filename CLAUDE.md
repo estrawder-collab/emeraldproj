@@ -137,6 +137,24 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   HEAL_LOCATION_HALCYON_SPIRE_CLINIC, also in `src/post_battle_event_funcs.c`). Post-credits: Wren's Lantern Press
   epilogue outside the Spire clinic (FLAG_TEMP_2 object, story 38); Maelis at the Core offers the Requiem choice:
   FLAG_REQUIEM_BURN or FLAG_REQUIEM_SEAL (story 39) + an ending card. Built by `tools/ashen/gen_league.py`.
+- Done: title screen, intro and credits.
+  - TITLE (`tools/ashen/gen_title.py` rewrites graphics/title_screen/): BG2 logo "ASHEN" (charred serif, ember cracks, 8bpp,
+    tile 0 must stay blank), the dropping banner sprite reads "REQUIEM" (centred: VERSION_BANNER_LEFT/RIGHT_X 88/152),
+    BG0 = burnt city at dusk with the CORE's cooling-tower stack (rayquaza.png/.bin, palette 14; clouds = smoke, entries
+    2/12); `UpdateLegendaryMarkingColor` pulses colour 15 as an ember glow. `--mock out.png` previews without writing.
+  - INTRO (`tools/ashen/gen_intro.py`): scene-2 sprites rebuilt from follower sprites (left frames 4-5, native size):
+    Torchic's sheet = SHROODLE (trip = rotated frames), Volbeat = LITWICK, Manectric = TINKATINK, Flygon = HO-OH; scene 1's
+    silhouette = Ho-Oh. The credits' bike scenes share these sheets. Scenes 1-2 get a dusk-and-ash colour grade
+    (`AshenSetPaletteGrade`, palette.c: graded in TransferPlttBuffer and in the fade starters' direct PLTT copies, only
+    changed colours re-graded, near-white kept so flashes stay white); on in Task_Scene1_Load, off in MainCB2_EndIntro.
+    Scene 3 is replaced by the FLASH (`Task_AshenFlash_*`, intro.c): the title skyline at night (core_night.pal) + caption
+    "CINDERHALL, EIGHT YEARS AGO / 03:12" (BG1), the stack's glow beats faster, the screen shakes, music cuts to
+    SE_M_EXPLOSION and a white-out, then the same city in grey (core_ash.pal), fade to the title. Vanilla Task_Scene3_* stay
+    in the file, unreached.
+  - CREDITS: three pages before vanilla's (PAGE_ASHEN_TITLE/STORY/ENGINE in src/data/credits.h): ASHEN REQUIEM created by
+    Demon_Quingar91; Story, Scripts and Code: Claude (Anthropic) with Demon_Quingar91; built on pokeemerald-expansion (Rom
+    Hacking Hideout) + stat editor by iriv24. Each page's hold is ASHEN_PAGE_HOLD 108 (vanilla 115) so 60 pages last as long
+    as vanilla's 57 and THE END still lands on the music. Harness: `credits` plays the roll from the overworld.
 - BizHawk playtest (Dec 2026, v7/v8 builds, harness below): every chapter's story scenes, gyms 2-10, the League, Hall of
   Fame, credits, Wren's epilogue, the Requiem choice (Burn), the Raft, Rebreather (bay -> Sunken Intake -> recorder ->
   back), Grapple Winch (Spillway falls), Suicune, the Spillway medic, Wren's gym, Dex's rematch (rad items fire) and a
@@ -148,7 +166,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   gates, Bram's holes, Vesper's statues, Skye's rooms and out of Nadia's maze); Floodgate Road, Pylon Walk and Glassfields
   fixes confirmed on foot; Seal sets FLAG_REQUIEM_SEAL only; Seal lines checked for Maelis, Ilse, Mara and all leaders.
   Celina (Glassfields) and Vivian (Nadia's gym) were female trainers with male battle pics: now Pokemon Ranger F / Lass.
-  Not changed: the credits are still vanilla Emerald's; Gen 8+ obedience still goes by vanilla badge thresholds (traded
+  Not changed: Gen 8+ obedience still goes by vanilla badge thresholds (traded
   or Mon-Tools-added mons over the met-level limit disobey until badge 8); a big follower (e.g. Rayquaza) hides NPCs
   behind it and takes A presses meant for the tile it stands on.
 - TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) and a
@@ -275,7 +293,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `save name`, `load name`, `fast on`, ... full list at the top of the file). Write to a temp file then rename, or a
   half-written file runs. Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Debug builds carry a mailbox
   (`gAshenHarness`, `src/ashen_harness.c`, polled in CB1_Overworld while DEBUG_OVERWORLD_MENU is on) for `warp G N X Y`,
-  `give SPECIES LV`, `heal`; `walk U3,L2 FU` steps tile by tile and stops on a script or a block; `adv`/`advw` tap A until
+  `give SPECIES LV`, `heal`, `credits`; `walk U3,L2 FU` steps tile by tile and stops on a script or a block; `adv`/`advw` tap A until
   the player is free (advw also weakens foes and keeps the lead alive). After a build run `tools/ashen/harness_addrs.py`
   to refresh its RAM/ROM addresses from `pokeemerald.map` and its map-name table from map_groups.json. Savestates don't survive a rebuild (code pointers move):
   save in-game, flush Save RAM, copy `GBA/SaveRAM/<old rom>.SaveRAM` to the new ROM's name, then open the new ROM.
