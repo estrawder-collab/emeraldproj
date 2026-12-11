@@ -244,6 +244,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   tilesets (colour + shape match, same behaviour; structures with no look-alike such as rail cars fall back to the edge's
   own ground). Writes `src/data/ashen_border_subst.h`, applied in `MapGridGetMetatileIdAt` (fieldmap.c) for cells in a
   connection strip. Re-run after editing tilesets or layouts near a connection, or after joining new maps.
+- `gen_edge_extend.py` — map edges whose vanilla connection we cut (or whose edge cells we edited) and whose edge doesn't
+  match the 2x2 border (sand/river running into open sea or a tree wall) draw a precomputed 8-deep strip past the edge
+  instead of the border: tiles the original maps repeat in that direction keep repeating, stairs/rocks/buildings become
+  the plain ground around them. Visual only (collision past the edge stays blocked). Writes `src/data/ashen_edge_extend.h`,
+  read by `AshenEdgeMetatile` in `MapGridGetMetatileIdAt` (fieldmap.c). Re-run after cutting a connection or editing an edge.
+  Covers: Saltgate Docks down/right, Rustline right, Old Rail Bridge left, Brineworks up, Hollow Road down/left,
+  Floodgate Road down, Halcyon Bay up/down.
 - Paths across map borders: a path that reaches a border must continue on the other side (sand path family = General
   primary 280-298: 280/281/282 top, 288/289/290 middle, 296/297/298 bottom; pale road = 256-274 the same way). Joined so
   far: Saltgate<->Old Rail Bridge, Brineworks<->Floodgate Road, Brineworks<->Hollow Road, Hollow Road<->Old Quarter,

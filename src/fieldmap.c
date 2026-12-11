@@ -35,6 +35,7 @@ struct AshenBorderSubst
     u16 count;
 };
 #include "data/ashen_border_subst.h"
+#include "data/ashen_edge_extend.h"
 
 struct AshenBorderRect
 {
@@ -499,12 +500,54 @@ static u32 AshenBorderMetatile(s32 x, s32 y, u32 metatileId)
     return metatileId;
 }
 
+// Ashen Requiem: past an edge whose vanilla connection we cut, keep drawing the edge (gen_edge_extend.py) instead of
+// the border block, so a beach or a river doesn't stop in a straight line against open sea or a wall of trees.
+// Visual only: those cells stay MAPGRID_UNDEFINED, so collision there is unchanged (blocked).
+static u32 AshenEdgeMetatile(s32 x, s32 y)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    s32 mx = x - MAP_OFFSET, my = y - MAP_OFFSET;
+    s32 w = layout->width, h = layout->height;
+    u32 i, side, k, pos;
+
+    if (my < 0 || my >= h)
+    {
+        side = (my < 0) ? ASHEN_EDGE_UP : ASHEN_EDGE_DOWN;
+        k = (my < 0) ? -my - 1 : my - h;
+        pos = (mx < 0) ? 0 : (mx >= w ? w - 1 : mx);
+    }
+    else if (mx < 0 || mx >= w)
+    {
+        side = (mx < 0) ? ASHEN_EDGE_LEFT : ASHEN_EDGE_RIGHT;
+        k = (mx < 0) ? -mx - 1 : mx - w;
+        pos = my;
+    }
+    else
+    {
+        return MAPGRID_UNDEFINED;
+    }
+    if (k >= ASHEN_EDGE_DEPTH)
+        return MAPGRID_UNDEFINED;
+    for (i = 0; i < ARRAY_COUNT(sAshenEdgeStrips); i++)
+    {
+        const struct AshenEdgeStrip *strip = &sAshenEdgeStrips[i];
+        if (strip->layoutId == gMapHeader.mapLayoutId && strip->side == side && pos < strip->length)
+            return strip->cells[pos * ASHEN_EDGE_DEPTH + k];
+    }
+    return MAPGRID_UNDEFINED;
+}
+
 u32 MapGridGetMetatileIdAt(s32 x, s32 y)
 {
     s32 block = GetMapGridBlockAt(x, y);
 
     if (block == MAPGRID_UNDEFINED)
+    {
+        u32 edge = AshenEdgeMetatile(x, y);
+        if (edge != MAPGRID_UNDEFINED)
+            return edge;
         return GetBorderBlockAt(x, y) & MAPGRID_METATILE_ID_MASK;
+    }
 
     if (sAshenBorderRectCount != 0
      && (x < MAP_OFFSET || y < MAP_OFFSET

@@ -126,3 +126,17 @@ TEST("Ashen: Old Rail Bridge strip uses look-alikes from Saltgate Docks")
     EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 3),
               gMapHeader.mapLayout->map[gMapHeader.mapLayout->width * 3 + 3] & MAPGRID_METATILE_ID_MASK);
 }
+
+TEST("Ashen: the docks' beach carries on past the bottom edge")
+{
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_SALTGATE_DOCKS), MAP_NUM(MAP_SALTGATE_DOCKS));
+    InitMap();
+    // sand at the bottom edge (x 10, y 59): the cells past it are sand too, not the water border
+    EXPECT_EQ(gMapHeader.mapLayout->map[gMapHeader.mapLayout->width * 59 + 10] & MAPGRID_METATILE_ID_MASK, 292);
+    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 10, MAP_OFFSET + 60), 292);
+    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 10, MAP_OFFSET + 64), 292);
+    // still impassable: it's only drawn
+    EXPECT_EQ(MapGridGetCollisionAt(MAP_OFFSET + 10, MAP_OFFSET + 60), 1);
+    // water at the bottom-left corner stays water
+    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 0, MAP_OFFSET + 61), 368);
+}
