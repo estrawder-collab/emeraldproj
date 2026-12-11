@@ -233,6 +233,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   primary 280-298: 280/281/282 top, 288/289/290 middle, 296/297/298 bottom; pale road = 256-274 the same way). Joined so
   far: Saltgate<->Old Rail Bridge, Brineworks<->Floodgate Road, Brineworks<->Hollow Road, Hollow Road<->Old Quarter,
   The Kiln<->Glassfields. Rustline has no roads (open ground); Glassfields' road ends at its south junction.
+- `check_reach.py [MAP...]` — playtest sweep without an emulator: on every reachable map, from the real entrances (warps +
+  border tiles facing walkable ground next door), with one-way ledges, water (needs the Raft) and standing NPCs, reports
+  TRAP tiles (you can get in but never out), UNREACHED triggers/signs/NPCs and POCKET warps. Known leftovers that are fine:
+  ferry deck (scripted), cable-car props, surf/Rock Smash item balls, the Kiln hot-spring soakers, Nadia's and Vesper's
+  puzzle gyms and Osric's dark gym (puzzle state / elevation tricks the checker doesn't model; vanilla shows the same).
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
