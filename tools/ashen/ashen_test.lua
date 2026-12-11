@@ -17,6 +17,7 @@
 --   lead N             move party slot N (0-based) to the front
 --   walk U3,L2[ FU]     walk tile by tile (path.py prints these), optional final facing
 --   pos                log the player's live position
+--   where              log "where MAP X Y free inbattle" (tools/ashen/go.sh parses it)
 --   weaken             set every opponent POKeMON (party + active battlers) to 1 HP
 --   advw N             like adv, but weakens the opponents while a battle runs
 --   adv N              tap A (up to N times) until the player is free to move in the overworld
@@ -149,7 +150,7 @@ local function walk(spec, face)
   local x, y = ppos(); log(string.format("walk done at %d,%d", x, y))
   return true
 end
-local GOODMOVES = { 620, 245, 19, 542, 200, 242, 403, 246, 406, 63 }
+local GOODMOVES = { 491, 620, 245, 19, 542, 200, 242, 403, 246, 406, 63 }
 local function pickmove()
   local best, bestRank = nil, 99
   for slot = 0, 3 do
@@ -225,6 +226,12 @@ local function run(cmd)
     if math.floor(v / 512) % 2 == 0 then v = v + 512 end    -- battle style SET (no switch prompt)
     memory.write_u16_le(o, v, BUS); log("opts set")
   elseif op == "moves" then local t = {}; for i = 0, 3 do t[#t + 1] = memory.read_u16_le(BATTLEMONS + 12 + i * 2, BUS) end; log("moves " .. table.concat(t, ",") .. string.format(" ability %d item %d status %08X | foe ability %d item %d", memory.read_u16_le(BATTLEMONS + 32, BUS), memory.read_u16_le(BATTLEMONS + 48, BUS), memory.read_u32_le(BATTLEMONS + 80, BUS), memory.read_u16_le(BATTLEMONS + 140 + 32, BUS), memory.read_u16_le(BATTLEMONS + 140 + 48, BUS)))
+  elseif op == "where" then
+    local b1 = sb(SB1PTR)
+    local g, n = memory.read_s8(b1 + OFF_LOC, BUS), memory.read_s8(b1 + OFF_LOC + 1, BUS)
+    local x, y = ppos()
+    local inbattle = memory.read_u32_le(GMAIN_CB2, BUS) == BATTLE_CB2
+    log(string.format("where %s %d %d %s %s", MAPS[g * 256 + n] or (g .. "." .. n), x, y, tostring(hfree()), tostring(inbattle)))
   elseif op == "pos" then local x, y = ppos(); log(string.format("pos %d,%d free %s", x, y, tostring(hfree())))
   elseif op == "lead" then  -- move party slot N to the front
     local n = num(a)

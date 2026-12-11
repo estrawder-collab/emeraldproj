@@ -13304,7 +13304,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_VIVIAN ===
 Name: VIVIAN
 Class: Engineer Frlg
-Pic: Engineer Frlg
+Pic: Lass
 Gender: Female
 Music: Female
 Double Battle: No
@@ -14668,7 +14668,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_CELINA ===
 Name: CELINA
 Class: Ruin Maniac
-Pic: Ruin Maniac
+Pic: Pokemon Ranger F
 Gender: Female
 Music: Hiker
 Double Battle: No

@@ -132,6 +132,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   invisible walls on Glassfields' bottom edge (15,137)/(16,139); blast scars that cut Floodgate Road (Lanternrow could
   not reach Brineworks) and Pylon Walk's east exit (no way to the Skyway); Halcyon Bay's west strip was cut off from the
   deep water and the Spillway by one solid water tile (Route 128 layout 20,17); the save/continue screens counted 8 badges.
+  Second run (new game, Seal ending): chapter 1 played in full, every chapter walked with go.sh (warps only past Fern's
+  gates, Bram's holes, Vesper's statues, Skye's rooms and out of Nadia's maze); Floodgate Road, Pylon Walk and Glassfields
+  fixes confirmed on foot; Seal sets FLAG_REQUIEM_SEAL only; Seal lines checked for Maelis, Ilse, Mara and all leaders.
+  Celina (Glassfields) and Vivian (Nadia's gym) were female trainers with male battle pics: now Pokemon Ranger F / Lass.
   Not changed: the credits are still vanilla Emerald's; Gen 8+ obedience still goes by vanilla badge thresholds (traded
   or Mon-Tools-added mons over the met-level limit disobey until badge 8); a big follower (e.g. Rayquaza) hides NPCs
   behind it and takes A presses meant for the tile it stands on.
@@ -263,6 +267,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   the player is free (advw also weakens foes and keeps the lead alive). After a build run `tools/ashen/harness_addrs.py`
   to refresh its RAM/ROM addresses from `pokeemerald.map`. Savestates don't survive a rebuild (code pointers move):
   save in-game, flush Save RAM, copy `GBA/SaveRAM/<old rom>.SaveRAM` to the new ROM's name, then open the new ROM.
+- Device-side driver (copy to the playtest VM's home next to `run.sh`, which writes cmd.txt and waits for status.txt):
+  `export_walk.py walk.json` dumps every map's cells/objects/warps; `walkpath.py` (needs walk.json beside it; args `adj`,
+  `surf`, `x,y` blocked, `!x,y` unblocked) is path.py without the repo; `go.sh MAP X Y [adj]` walks there, fighting or
+  clicking through interruptions and routing around NPCs that block; `talk.sh MAP X Y` = go adj + A + advw;
+  `peek.sh MAP X Y TAG N` screenshots the next N text boxes and declines with B; `elite.sh` runs one League room.
+  Yes/no prompts: adv/advw always answer YES, so step those by hand (the Requiem choice: NO to Burn, YES to Seal, YES).
 - `path.py MAP sx sy tx ty [x,y ...] [adj]` — on-foot route (check_reach rules) printed as a `walk` command;
   `surfpath.py` the same over water. A ledge jump counts as two steps (the position changes twice).
 - `reach.py` — on-foot reachability with Gen 3 elevation rules (0/15 tiles connect any level; stepping on a 0 tile
