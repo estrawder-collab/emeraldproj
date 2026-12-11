@@ -1236,6 +1236,11 @@
     "HalcyonSpire_Roof",
     "CoreLift_Spire",
     "CoreLift_Rim",
-    "TheCore"
+    "TheCore",
+    "HalcyonBay",
+    "HalcyonBay_Underwater",
+    "SunkenIntake_Underwater",
+    "SunkenIntake",
+    "Spillway"
   ]
 }

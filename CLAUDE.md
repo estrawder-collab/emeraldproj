@@ -52,7 +52,17 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   ITEM_REBREATHER (Dive down and up: TrySetupDiveDown/EmergeScript + EventScript_UseRebreather / SurfaceRebreather),
   ITEM_STORM_LANTERN (Flash: SetDefaultFlashLevel lights any `requires_flash` map while it's in the bag, no menu).
   Tools skip the badge check and the POKéMON cut-in (mon slot PARTY_SIZE in the Waterfall/Dive field effects).
-  NOT GIVEN ANYWHERE YET: no reachable map has a waterfall, dive spot or dark cave (checked over all 86).
+  The Lantern comes from the Lantern Press editor (story 17; saves past 17 get it on the next talk) and lights the
+  Catacombs (B1F/B2F requires_flash). DexNav works at flash level 1 (lit), not in an unlit cave (`dexnav.c`).
+- Done: postgame waters (`tools/ashen/gen_postgame.py` + hand-written scripts.inc). Story 39: Ilse on the Spire's south dock
+  (62,34; FLAG_HIDE_SPIRE_ILSE set/cleared in HalcyonSpire_OnTransition) gives Rebreather + Grapple Winch
+  (FLAG_RECEIVED_DIVE_TOOLS). Halcyon Spire's east edge -> HalcyonBay (Route 128 layout, offset 0; dive -> HalcyonBay_Underwater,
+  whose water door 38,26 -> SunkenIntake_Underwater -> surface into SunkenIntake (Seafloor Cavern entrance, DARK): the cemented
+  Halcyon crate = the Core's control recorder (parent's last words, Thane's order; FLAG_ASHEN_FOUND_RECORDER)).
+  HalcyonBay's east edge -> Spillway (Ever Grande City layout, offset -40): Winch up the falls; plateau has a Lantern Press medic
+  (heals, stands in the old PC door), Suicune lv70 in front of the sealed Victory Road mouth (setmetatile on load; hidden by
+  FLAG_ASHEN_SUICUNE_CAUGHT only when caught). The bay is open from badge 6 (Raft) but dive/falls need the postgame tools.
+  check_reach can't follow rafting/diving/the falls, so these maps show UNREACHED/POCKET findings that are fine.
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
@@ -133,8 +143,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
 - The main story is complete. Open: postgame keyed on FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL (Wren runs the Brineworks
-  gym in the postgame per the bible); Demon cheat code (should unlock the stat editor); places to use + hand out the Winch/Rebreather/Lantern; playtesting;
-  removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32); Brineworks north.
+  gym in the postgame per the bible); Demon cheat code (should unlock the stat editor); playtesting;
+  removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32); Brineworks north. (Halcyon Spire's east edge = Halcyon Bay now.)
   Gardenshade's tunnel (8,1) is caved in.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
@@ -157,7 +167,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x26F are used now; next free: 0x270+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x276 are used now; next free: 0x277+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a

@@ -10,18 +10,32 @@ Lanternrow_Press_EventScript_Editor::
 	goto_if_ge VAR_ASHEN_STORY, 17, Lanternrow_Press_EventScript_EditorWaiting
 	msgbox Lanternrow_Press_Text_EditorReads, MSGBOX_DEFAULT
 	setvar VAR_ASHEN_STORY, 17
+	call Lanternrow_Press_EventScript_GiveLantern
 	release
 	end
 
 Lanternrow_Press_EventScript_EditorWaiting::
+	call Lanternrow_Press_EventScript_GiveLanternIfMissing
 	msgbox Lanternrow_Press_Text_EditorWaiting, MSGBOX_DEFAULT
 	release
 	end
 
 Lanternrow_Press_EventScript_EditorPrinting::
+	call Lanternrow_Press_EventScript_GiveLanternIfMissing
 	msgbox Lanternrow_Press_Text_EditorPrinting, MSGBOX_DEFAULT
 	release
 	end
+
+@ The STORM LANTERN lights dark caves while it's in the bag (the Catacombs under the Old Quarter, badge 7).
+@ Saves made past story 17 before the lantern existed get it on the next talk.
+Lanternrow_Press_EventScript_GiveLanternIfMissing::
+	checkitem ITEM_STORM_LANTERN
+	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
+Lanternrow_Press_EventScript_GiveLantern::
+	msgbox Lanternrow_Press_Text_Lantern, MSGBOX_DEFAULT
+	giveitem ITEM_STORM_LANTERN
+	msgbox Lanternrow_Press_Text_LanternUse, MSGBOX_DEFAULT
+	return
 
 Lanternrow_Press_EventScript_Typesetter::
 	msgbox Lanternrow_Press_Text_Typesetter, MSGBOX_NPC
@@ -60,3 +74,17 @@ Lanternrow_Press_Text_Typesetter:
 	.string "city except ours.\p"
 	.string "They tried to buy us six times.\n"
 	.string "Then they tried matches.$"
+
+Lanternrow_Press_Text_Lantern:
+	.string "EDITOR: One more thing.\p"
+	.string "HALCYON cuts our power every time\n"
+	.string "we print something they hate.\p"
+	.string "So we set type by lantern light.\n"
+	.string "Take a spare.$"
+
+Lanternrow_Press_Text_LanternUse:
+	.string "EDITOR: Keep it in your bag and\n"
+	.string "dark places stay lit.\p"
+	.string "You'll want it if you ever go\n"
+	.string "down into the CATACOMBS under\l"
+	.string "the OLD QUARTER.$"

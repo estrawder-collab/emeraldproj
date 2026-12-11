@@ -18,6 +18,11 @@
       "map": "MAP_SPIRE_ROAD",
       "offset": -40,
       "direction": "left"
+    },
+    {
+      "map": "MAP_HALCYON_BAY",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -258,6 +263,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_BEACH_ILSE",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 62,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_BeachIlse",
+      "flag": "FLAG_HIDE_SPIRE_ILSE"
     }
   ],
   "warp_events": [

@@ -927,7 +927,8 @@ static bool8 InitDexNavSearch(enum Species species, u32 environment)
     sDexNavSearchDataPtr->isHiddenMon = (environment == ENCOUNTER_TYPE_HIDDEN) ? TRUE : FALSE;
     sDexNavSearchDataPtr->monLevel = DexNavTryGenerateMonLevel(species, environment);
 
-    if (GetFlashLevel() > 0)
+    // Ashen Requiem: a cave lit by Flash or the STORM LANTERN (flash level 1) is bright enough to search
+    if (GetFlashLevel() > 1)
     {
         DexNavSearchBail(EventScript_TooDark);
         return TRUE;
@@ -2555,7 +2556,7 @@ bool32 TryFindHiddenPokemon(void)
             || sDexNavSearchDataPtr != NULL
             || !DexNavDetectorOn()
             || FlagGet(DN_FLAG_SEARCHING)
-            || GetFlashLevel() > 0)
+            || GetFlashLevel() > 1)
     {
         if (stepPtr != NULL)
             (*stepPtr) = 0;

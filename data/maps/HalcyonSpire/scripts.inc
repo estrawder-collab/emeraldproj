@@ -9,7 +9,15 @@ HalcyonSpire_MapScripts::
 @ The epilogue Wren (FLAG_TEMP_2) only stands outside the clinic right after the credits (story 37).
 HalcyonSpire_OnTransition:
 	call_if_ne VAR_ASHEN_STORY, 37, HalcyonSpire_EventScript_HideEpilogueWren
+	call HalcyonSpire_EventScript_SetBeachIlse
 	end
+
+@ Postgame: Ilse waits on the beach once the Requiem choice is made (story 39).
+HalcyonSpire_EventScript_SetBeachIlse::
+	setflag FLAG_HIDE_SPIRE_ILSE
+	goto_if_lt VAR_ASHEN_STORY, 39, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_SPIRE_ILSE
+	return
 
 HalcyonSpire_EventScript_HideEpilogueWren::
 	setflag FLAG_TEMP_2
@@ -378,3 +386,89 @@ HalcyonSpire_Text_EpilogueNews:
 	.string "I'm going home to the BRINEWORKS.\n"
 	.string "Somebody's gotta run that GYM now,\l"
 	.string "right? Ha!$"
+
+@ ---------------- Postgame: Ilse on the beach (Rebreather + Grapple Winch) ----------------
+HalcyonSpire_EventScript_BeachIlse::
+	lock
+	faceplayer
+	goto_if_set FLAG_ASHEN_FOUND_RECORDER, HalcyonSpire_EventScript_BeachIlseFound
+	goto_if_set FLAG_RECEIVED_DIVE_TOOLS, HalcyonSpire_EventScript_BeachIlseHint
+	msgbox HalcyonSpire_Text_BeachIlseHello, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_BeachIlseBurn
+	call_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_BeachIlseSeal
+	msgbox HalcyonSpire_Text_BeachIlseRecorder, MSGBOX_DEFAULT
+	giveitem ITEM_REBREATHER
+	giveitem ITEM_GRAPPLE_WINCH
+	setflag FLAG_RECEIVED_DIVE_TOOLS
+	msgbox HalcyonSpire_Text_BeachIlseWhere, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_BeachIlseBurn::
+	msgbox HalcyonSpire_Text_BeachIlseBurn, MSGBOX_DEFAULT
+	return
+
+HalcyonSpire_EventScript_BeachIlseSeal::
+	msgbox HalcyonSpire_Text_BeachIlseSeal, MSGBOX_DEFAULT
+	return
+
+HalcyonSpire_EventScript_BeachIlseHint::
+	msgbox HalcyonSpire_Text_BeachIlseWhere, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_BeachIlseFound::
+	msgbox HalcyonSpire_Text_BeachIlseFound, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Text_BeachIlseHello:
+	.string "ILSE: {PLAYER}. I hoped you'd come\n"
+	.string "down to the water eventually.$"
+
+HalcyonSpire_Text_BeachIlseBurn:
+	.string "MAELIS's fire is still burning out\n"
+	.string "at the CORE. Nobody's burying\l"
+	.string "anything now.$"
+
+HalcyonSpire_Text_BeachIlseSeal:
+	.string "The cement's still wet out at the\n"
+	.string "CORE. Poured by the people\l"
+	.string "AUREL lied to.$"
+
+HalcyonSpire_Text_BeachIlseRecorder:
+	.string "There's one thing I never told\n"
+	.string "the inspectors.\p"
+	.string "The CORE's control recorder. It\n"
+	.string "kept every word said in the\l"
+	.string "control room that night.\p"
+	.string "HALCYON crated it, poured cement\n"
+	.string "over the lid and dropped it down\l"
+	.string "the old cooling intake.\p"
+	.string "Under this bay. I signed that\n"
+	.string "order too.\p"
+	.string "Your parent's voice is on it.\n"
+	.string "So is his.\p"
+	.string "The intake divers left their gear\n"
+	.string "behind. Take it.$"
+
+HalcyonSpire_Text_BeachIlseWhere:
+	.string "ILSE: The intake is under the deep\n"
+	.string "water out in the bay. Dive there\l"
+	.string "and follow the old pipe in.\p"
+	.string "The outflow runs east to the\n"
+	.string "SPILLWAY. Raft up to the falls\l"
+	.string "and the winch will do the rest.\p"
+	.string "The fishermen say something has\n"
+	.string "been drinking at the top since\l"
+	.string "the CORE went quiet.$"
+
+HalcyonSpire_Text_BeachIlseFound:
+	.string "ILSE: You heard it, then.\n"
+	.string "Every word.\p"
+	.string "Take it to WREN. The LANTERN\n"
+	.string "PRESS will print the transcript\l"
+	.string "on the front page.\p"
+	.string "Eight years, and the city finally\n"
+	.string "gets to hear the truth in their\l"
+	.string "own voices.$"

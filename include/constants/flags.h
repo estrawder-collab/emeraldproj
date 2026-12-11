@@ -676,13 +676,13 @@
 #define FLAG_HIDE_CORE_ILSE 0x26D // Ashen Requiem: Ilse at the Core summit (gone to the League after badge 10)
 #define FLAG_ASHEN_NO_WILD  0x26E // Ashen Requiem: Mon Tools "Field > Encounters" off (WE_FLAG_NO_ENCOUNTER)
 #define FLAG_RECEIVED_MON_TOOLS  0x26F // Ashen Requiem: got the MON TOOLS key item from DEMON
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
+#define FLAG_HIDE_SPIRE_ILSE 0x270 // Ashen Requiem: Ilse on the Halcyon Spire beach (postgame only, set/cleared on transition)
+#define FLAG_RECEIVED_DIVE_TOOLS 0x271 // Ashen Requiem: Rebreather + Grapple Winch from Ilse
+#define FLAG_ASHEN_FOUND_RECORDER 0x272 // Ashen Requiem: opened the Halcyon crate in the Sunken Intake (Core control recorder)
+#define FLAG_ASHEN_SUICUNE_CAUGHT 0x273 // Ashen Requiem: Suicune at the spillway head caught (hides it)
+#define FLAG_ITEM_HALCYON_BAY_PP_MAX 0x274 // Ashen Requiem: item ball
+#define FLAG_ITEM_SPILLWAY_ABILITY_PATCH 0x275 // Ashen Requiem: item ball
+#define FLAG_ITEM_SUNKEN_INTAKE_GOLD_BOTTLE_CAP 0x276 // Ashen Requiem: item ball
 #define FLAG_UNUSED_0x277  0x277 // Unused Flag
 #define FLAG_UNUSED_0x278  0x278 // Unused Flag
 #define FLAG_UNUSED_0x279  0x279 // Unused Flag

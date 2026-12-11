@@ -1710,6 +1710,18 @@
     {
       "id": "MAPSEC_HALCYON_SPIRE",
       "name": "HALCYON SPIRE"
+    },
+    {
+      "id": "MAPSEC_HALCYON_BAY",
+      "name": "HALCYON BAY"
+    },
+    {
+      "id": "MAPSEC_SPILLWAY",
+      "name": "THE SPILLWAY"
+    },
+    {
+      "id": "MAPSEC_SUNKEN_INTAKE",
+      "name": "SUNKEN INTAKE"
     }
   ]
 }
