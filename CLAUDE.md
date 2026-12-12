@@ -190,7 +190,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   teachable learnsets regenerate on build). Built by `tools/ashen/gen_badge9.py`.
 - Done: badge 10 chapter — Halcyon Spire's (36,6) door (old move deleter's house; guard turns you back on story 31-33)
   -> CoreLift_Spire (cable car station, ride = fade + warp) -> CoreLift_Rim: Corin's final rival battle (story 34, two
-  starter variants, Tyranitar 66 ace), he leaves to hold the road -> TheCore (Mt Chimney layout, warps only, no
+  starter variants, Tyranitar 66 ace), he leaves to hold the road -> TheCore (own layout, see THE CORE; warps only, no
   connections): Halcyon cement crews + Covenant zealots, Maelis (waits for the Requiem choice), Ilse at the old control
   housing (Maxie's spot 13,6; Wonder Room, Aegislash 68): confession (she signed the report naming the parent), Ash Badge
   = FLAG_BADGE10_GET (cap 75 via FLAG_IS_CHAMPION), TM Earthquake; Aurel signs the sealing order at the League tomorrow
