@@ -1,7 +1,7 @@
 {
   "id": "MAP_BRINEWORKS_GYM",
   "name": "Brineworks_Gym",
-  "layout": "LAYOUT_RUSTBORO_CITY_GYM",
+  "layout": "LAYOUT_BRINEWORKS_GYM",
   "music": "MUS_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_BRINEWORKS",
@@ -46,10 +46,10 @@
     {
       "local_id": "LOCALID_BRINE_GYM_JOSH",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 5,
-      "y": 13,
+      "x": 8,
+      "y": 17,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -60,10 +60,10 @@
     {
       "local_id": "LOCALID_BRINE_GYM_TOMMY",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 3,
-      "y": 9,
+      "x": 2,
+      "y": 13,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -74,10 +74,10 @@
     {
       "local_id": "LOCALID_BRINE_GYM_MARC",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 1,
-      "y": 6,
+      "x": 9,
+      "y": 9,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -89,7 +89,7 @@
       "local_id": "LOCALID_BRINE_GYM_GUIDE",
       "graphics_id": "OBJ_EVENT_GFX_MAN_2",
       "x": 3,
-      "y": 18,
+      "y": 20,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -117,14 +117,14 @@
   "warp_events": [
     {
       "x": 5,
-      "y": 19,
+      "y": 21,
       "elevation": 0,
       "dest_map": "MAP_BRINEWORKS",
       "dest_warp_id": "0"
     },
     {
       "x": 6,
-      "y": 19,
+      "y": 21,
       "elevation": 0,
       "dest_map": "MAP_BRINEWORKS",
       "dest_warp_id": "0"
@@ -135,7 +135,7 @@
     {
       "type": "sign",
       "x": 2,
-      "y": 18,
+      "y": 20,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Brineworks_Gym_EventScript_Statue"
@@ -143,7 +143,7 @@
     {
       "type": "sign",
       "x": 8,
-      "y": 18,
+      "y": 20,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Brineworks_Gym_EventScript_Statue"

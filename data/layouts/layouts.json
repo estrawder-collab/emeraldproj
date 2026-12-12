@@ -10005,6 +10005,17 @@
       "border_filepath": "data/layouts/SunkenIntakeUnderwater/border.bin",
       "blockdata_filepath": "data/layouts/SunkenIntakeUnderwater/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BRINEWORKS_GYM",
+      "name": "BrineworksGym_Layout",
+      "width": 11,
+      "height": 22,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RustboroGym",
+      "border_filepath": "data/layouts/BrineworksGym/border.bin",
+      "blockdata_filepath": "data/layouts/BrineworksGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
