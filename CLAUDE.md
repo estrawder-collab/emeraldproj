@@ -382,6 +382,14 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   8,52 beside rock 8,53), sealed ruins 28,84 (door 31,88), boarded house 27,101 (door 30,106, sign 33,107), survey station
   32,112 (door 34,119), oasis pool 27-30,113-121. gen_door_lines' Glassfields keys follow these doors. Harness warps take
   y < 128 (signed byte).
+- INTERIOR REDESIGN, tier 3. HOLLOW WOOD (`tools/ashen/gen_hollowwood.py`, own LAYOUT_HOLLOW_WOOD on General + Rustboro,
+  re-runnable; run after gen_badge7.py, which still points it at Petalburg Woods): 40x40 forest burned from its heart, trees
+  charred near the middle (gen_scars' Rustboro scar art: 1d4->209, 1d5->20b, 1dc->20a, 1dd->20c, 1d6->211, 1d7->210,
+  1e6->212, 1e7->20f) and green at the rim. North gate warps 18-19,5 -> glade (sign 13,7, cut-tree pocket 22-23,2-5 with the
+  Great Ball) -> trail down to THE HOLLOW (14-25,16-27) around the dead giant (18-21,20-23; hermit 17,24, Covenant scout
+  23,23). West: ash drift (tall grass, LYLE 6,15) -> south-west clearing -> gate 8-9,34. East: the fallen line (logs
+  d5/87/d6, boy) -> south-east clearing (sign 24,31) -> gate 30-31,34. No ledges; south gates are 204 arrow warps (press
+  Down on the tile).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

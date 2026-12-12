@@ -1,7 +1,7 @@
 {
   "id": "MAP_HOLLOW_WOOD",
   "name": "HollowWood",
-  "layout": "LAYOUT_PETALBURG_WOODS",
+  "layout": "LAYOUT_HOLLOW_WOOD",
   "music": "MUS_PETALBURG_WOODS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HOLLOW_ROAD",
@@ -18,8 +18,8 @@
     {
       "local_id": "LOCALID_HOLLOW_WOOD_LYLE",
       "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
-      "x": 7,
-      "y": 32,
+      "x": 6,
+      "y": 15,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT",
       "movement_range_x": 0,
@@ -32,10 +32,10 @@
     {
       "local_id": "LOCALID_HOLLOW_WOOD_SCOUT",
       "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
-      "x": 26,
-      "y": 17,
+      "x": 23,
+      "y": 23,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -46,8 +46,8 @@
     {
       "local_id": "LOCALID_HOLLOW_WOOD_HERMIT",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 33,
-      "y": 5,
+      "x": 17,
+      "y": 24,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -60,8 +60,8 @@
     {
       "local_id": "LOCALID_HOLLOW_WOOD_BOY",
       "graphics_id": "OBJ_EVENT_GFX_BOY_2",
-      "x": 15,
-      "y": 19,
+      "x": 34,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
       "movement_range_x": 0,
@@ -73,8 +73,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",
-      "x": 19,
-      "y": 10,
+      "x": 22,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -87,8 +87,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",
-      "x": 19,
-      "y": 11,
+      "x": 23,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -101,8 +101,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 45,
-      "y": 7,
+      "x": 22,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -116,7 +116,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 35,
-      "y": 20,
+      "y": 26,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -129,8 +129,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 4,
-      "y": 8,
+      "x": 2,
+      "y": 23,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -144,7 +144,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 4,
-      "y": 26,
+      "y": 33,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -158,44 +158,44 @@
   ],
   "warp_events": [
     {
-      "x": 14,
+      "x": 18,
       "y": 5,
-      "elevation": 0,
+      "elevation": 3,
       "dest_map": "MAP_HOLLOW_ROAD",
       "dest_warp_id": "0"
     },
     {
-      "x": 15,
+      "x": 19,
       "y": 5,
-      "elevation": 0,
+      "elevation": 3,
       "dest_map": "MAP_HOLLOW_ROAD",
       "dest_warp_id": "1"
     },
     {
-      "x": 16,
-      "y": 38,
-      "elevation": 0,
+      "x": 8,
+      "y": 34,
+      "elevation": 3,
       "dest_map": "MAP_HOLLOW_ROAD",
       "dest_warp_id": "2"
     },
     {
-      "x": 17,
-      "y": 38,
-      "elevation": 0,
+      "x": 9,
+      "y": 34,
+      "elevation": 3,
       "dest_map": "MAP_HOLLOW_ROAD",
       "dest_warp_id": "3"
     },
     {
-      "x": 36,
-      "y": 38,
-      "elevation": 0,
+      "x": 30,
+      "y": 34,
+      "elevation": 3,
       "dest_map": "MAP_HOLLOW_ROAD",
       "dest_warp_id": "4"
     },
     {
-      "x": 37,
-      "y": 38,
-      "elevation": 0,
+      "x": 31,
+      "y": 34,
+      "elevation": 3,
       "dest_map": "MAP_HOLLOW_ROAD",
       "dest_warp_id": "5"
     }
@@ -204,48 +204,48 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 14,
-      "y": 32,
+      "x": 13,
+      "y": 7,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HollowWood_EventScript_Sign1"
-    },
-    {
-      "type": "sign",
-      "x": 11,
-      "y": 8,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "HollowWood_EventScript_Sign2"
     },
     {
+      "type": "sign",
+      "x": 24,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HollowWood_EventScript_Sign1"
+    },
+    {
       "type": "hidden_item",
-      "x": 39,
-      "y": 35,
+      "x": 35,
+      "y": 33,
       "elevation": 3,
       "item": "ITEM_POTION",
       "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POTION"
     },
     {
       "type": "hidden_item",
-      "x": 26,
-      "y": 6,
+      "x": 17,
+      "y": 19,
       "elevation": 3,
       "item": "ITEM_TINY_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_1"
     },
     {
       "type": "hidden_item",
-      "x": 40,
-      "y": 29,
+      "x": 22,
+      "y": 24,
       "elevation": 3,
       "item": "ITEM_TINY_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_2"
     },
     {
       "type": "hidden_item",
-      "x": 4,
-      "y": 19,
+      "x": 2,
+      "y": 14,
       "elevation": 3,
       "item": "ITEM_POKE_BALL",
       "flag": "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POKE_BALL"

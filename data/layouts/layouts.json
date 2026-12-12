@@ -9642,6 +9642,17 @@
       "border_filepath": "data/layouts/SpireRoad/border.bin",
       "blockdata_filepath": "data/layouts/SpireRoad/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOLLOW_WOOD",
+      "name": "HollowWood_Layout",
+      "width": 40,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/HollowWood/border.bin",
+      "blockdata_filepath": "data/layouts/HollowWood/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
