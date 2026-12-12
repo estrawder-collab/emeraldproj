@@ -436,6 +436,12 @@ u16 GetCurrentMapWildMonHeaderId(void)
         mapGroup = MAP_GROUP(MAP_ROUTE119);
         mapNum = MAP_NUM(MAP_ROUTE119);
     }
+    // ... and Old Cinderhall's after the SEAL is the (unused) vanilla Route 116 entry: the old town's gardens again.
+    if (mapGroup == MAP_GROUP(MAP_OLD_CINDERHALL) && mapNum == MAP_NUM(MAP_OLD_CINDERHALL) && FlagGet(FLAG_REQUIEM_SEAL))
+    {
+        mapGroup = MAP_GROUP(MAP_ROUTE116);
+        mapNum = MAP_NUM(MAP_ROUTE116);
+    }
 
     for (i = 0; ; i++)
     {

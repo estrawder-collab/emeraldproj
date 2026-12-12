@@ -189,3 +189,11 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_RONALD | TRAINER_MERIDIAN_VERA | Meridian 3F (Elite VERA, postgame) |
 | TRAINER_KIYO | TRAINER_MERIDIAN_VARRICK | Meridian 4F (Elite VARRICK, postgame) |
 | TRAINER_PAXTON | TRAINER_MERIDIAN_AUREL | Meridian roof (AUREL THANE, postgame finale) |
+| TRAINER_CINDY_2 | TRAINER_CINDER_CASS | Old Cinderhall (BURN: Covenant kindle-bearer) |
+| TRAINER_DUDLEY | TRAINER_CINDER_OREN | Old Cinderhall (BURN: Covenant ash monk) |
+| TRAINER_KAYLEE | TRAINER_CINDER_DREG | Old Cinderhall (BURN: Halcyon scavenger) |
+| TRAINER_TERRY | TRAINER_CINDER_TESS | Old Cinderhall (SEAL: Lantern Press, reads the names) |
+| TRAINER_LUCAS_2 | TRAINER_CINDER_HOLT | Old Cinderhall (SEAL: rebuild crew) |
+| TRAINER_MIKE_1 | TRAINER_CINDER_IVY | Old Cinderhall (SEAL: gardener) |
+| TRAINER_GRUNT_UNUSED | TRAINER_CINDER_EMBRY | Old Cinderhall memorial (BURN: Keeper Embry) |
+| TRAINER_GINA_AND_MIA_2 | TRAINER_CINDER_PELL | Old Cinderhall memorial (SEAL: Surveyor Pell) |

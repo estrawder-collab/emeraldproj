@@ -23,6 +23,11 @@
       "map": "MAP_HALCYON_BAY",
       "offset": 0,
       "direction": "right"
+    },
+    {
+      "map": "MAP_OLD_CINDERHALL",
+      "offset": -1,
+      "direction": "up"
     }
   ],
   "object_events": [

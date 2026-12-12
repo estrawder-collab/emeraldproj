@@ -1048,6 +1048,14 @@
 #define TRAINER_MERIDIAN_VERA              TRAINER_RONALD
 #define TRAINER_MERIDIAN_VARRICK           TRAINER_KIYO
 #define TRAINER_MERIDIAN_AUREL             TRAINER_PAXTON
+#define TRAINER_CINDER_CASS                TRAINER_CINDY_2
+#define TRAINER_CINDER_OREN                TRAINER_DUDLEY
+#define TRAINER_CINDER_DREG                TRAINER_KAYLEE
+#define TRAINER_CINDER_TESS                TRAINER_TERRY
+#define TRAINER_CINDER_HOLT                TRAINER_LUCAS_2
+#define TRAINER_CINDER_IVY                 TRAINER_MIKE_1
+#define TRAINER_CINDER_EMBRY               TRAINER_GRUNT_UNUSED
+#define TRAINER_CINDER_PELL                TRAINER_GINA_AND_MIA_2
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

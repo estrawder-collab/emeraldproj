@@ -1182,6 +1182,7 @@ static u32 GetAshenTint(u32 *strength)
     case MAP_SKYWAY:
     case MAP_SPIRE_ROAD:
     case MAP_THE_CORE:
+    case MAP_OLD_CINDERHALL:    // postgame: ash after the BURN, half after the SEAL
         return AshenEndingTint(strength);
     case MAP_CORE_MEMORY:
         return ASHEN_TINT_MEMORY;

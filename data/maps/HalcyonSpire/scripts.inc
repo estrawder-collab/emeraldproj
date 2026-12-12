@@ -11,6 +11,11 @@ HalcyonSpire_MapScripts::
 HalcyonSpire_OnLoad:
 	goto_if_lt VAR_ASHEN_STORY, 39, HalcyonSpire_OnLoadEnd
 	setmetatile 12, 32, 0x2E7, FALSE
+	@ ... and the two trees on the north edge are gone: the street runs up into OLD CINDERHALL
+	setmetatile 14, 0, 0x001, FALSE
+	setmetatile 15, 0, 0x001, FALSE
+	setmetatile 14, 1, 0x001, FALSE
+	setmetatile 15, 1, 0x001, FALSE
 HalcyonSpire_OnLoadEnd:
 	end
 

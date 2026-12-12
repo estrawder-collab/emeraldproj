@@ -1371,64 +1371,84 @@
             "encounter_rate": 20,
             "mons": [
               {
-                "min_level": 6,
-                "max_level": 6,
-                "species": "SPECIES_POOCHYENA"
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_FURRET"
               },
               {
-                "min_level": 6,
-                "max_level": 6,
-                "species": "SPECIES_WHISMUR"
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_LINOONE"
               },
               {
-                "min_level": 6,
-                "max_level": 6,
-                "species": "SPECIES_NINCADA"
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_STOUTLAND"
               },
               {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_ABRA"
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_PERSIAN"
               },
               {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_NINCADA"
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_MEOWSTIC"
               },
               {
-                "min_level": 6,
-                "max_level": 6,
-                "species": "SPECIES_TAILLOW"
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_BELLOSSOM"
               },
               {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_TAILLOW"
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_MAUSHOLD"
               },
               {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_TAILLOW"
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_DUDUNSPARCE"
               },
               {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_POOCHYENA"
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_GARDEVOIR"
               },
               {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_POOCHYENA"
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_MILTANK"
               },
               {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_SKITTY"
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_MR_MIME"
               },
               {
-                "min_level": 8,
-                "max_level": 8,
-                "species": "SPECIES_SKITTY"
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_CHANSEY"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_PICHU"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_HAPPINY"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_IGGLYBUFF"
               }
             ]
           }
@@ -38982,6 +39002,95 @@
                 "min_level": 66,
                 "max_level": 68,
                 "species": "SPECIES_PORYGON"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_OLD_CINDERHALL",
+          "base_label": "gOldCinderhall",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_SALANDIT"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_BANETTE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_DUSKNOIR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_ARCANINE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_SCOVILLAIN"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_CHANDELURE"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_HOUNDSTONE"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_SINISTEA"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_ROLYCOLY"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_LITWICK"
               }
             ]
           }

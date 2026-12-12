@@ -776,7 +776,7 @@
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
 #define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8
 
-#define FLAG_UNUSED_0x2D9                                           0x2D9 // Unused Flag
+#define FLAG_HIDE_CINDER_BURN 0x2D9 // Ashen Requiem: Old Cinderhall people only after the BURN (set/cleared on transition)
 
 #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB
@@ -1300,15 +1300,15 @@
 #define FLAG_ASHEN_NUZLOCKE_AREA_45 0x4DD // Ashen Requiem: nuzlocke, encounter used in area 45
 #define FLAG_ASHEN_NUZLOCKE_AREA_46 0x4DE // Ashen Requiem: nuzlocke, encounter used in area 46
 #define FLAG_ASHEN_NUZLOCKE_AREA_47 0x4DF // Ashen Requiem: nuzlocke, encounter used in area 47
-#define FLAG_UNUSED_0x4E0                                           0x4E0 // Unused Flag
-#define FLAG_UNUSED_0x4E1                                           0x4E1 // Unused Flag
-#define FLAG_UNUSED_0x4E2                                           0x4E2 // Unused Flag
-#define FLAG_UNUSED_0x4E3                                           0x4E3 // Unused Flag
-#define FLAG_UNUSED_0x4E4                                           0x4E4 // Unused Flag
-#define FLAG_UNUSED_0x4E5                                           0x4E5 // Unused Flag
-#define FLAG_UNUSED_0x4E6                                           0x4E6 // Unused Flag
-#define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag
-#define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
+#define FLAG_HIDE_CINDER_SEAL 0x4E0 // Ashen Requiem: Old Cinderhall people only after the SEAL (set/cleared on transition)
+#define FLAG_HIDE_CINDER_EMBRY 0x4E1 // Ashen Requiem: Keeper Embry at the memorial (BURN, until beaten)
+#define FLAG_HIDE_CINDER_PELL 0x4E2 // Ashen Requiem: Surveyor Pell at the memorial (SEAL, until beaten)
+#define FLAG_HIDE_CINDER_HEATRAN 0x4E3 // Ashen Requiem: Heatran at the memorial (BURN, after Embry, until caught)
+#define FLAG_HIDE_CINDER_CRESSELIA 0x4E4 // Ashen Requiem: Cresselia at the memorial (SEAL, after Pell, until caught)
+#define FLAG_ASHEN_CINDER_BOSS_BEATEN 0x4E5 // Ashen Requiem: beat Embry or Pell in Old Cinderhall
+#define FLAG_ASHEN_HEATRAN_CAUGHT 0x4E6 // Ashen Requiem: caught Heatran in Old Cinderhall
+#define FLAG_ASHEN_CRESSELIA_CAUGHT 0x4E7 // Ashen Requiem: caught Cresselia in Old Cinderhall
+#define FLAG_ITEM_CINDER_1 0x4E8 // Ashen Requiem: Old Cinderhall item 1
 #define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
 #define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag
 #define FLAG_UNUSED_0x4EB                                           0x4EB // Unused Flag

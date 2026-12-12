@@ -1738,6 +1738,10 @@
     {
       "id": "MAPSEC_THE_MERIDIAN",
       "name": "THE MERIDIAN"
+    },
+    {
+      "id": "MAPSEC_OLD_CINDERHALL",
+      "name": "OLD CINDERHALL"
     }
   ]
 }

@@ -497,6 +497,7 @@ gStdScripts_End::
 	.include "data/maps/CoreLift_Spire/scripts.inc"
 	.include "data/maps/CoreLift_Rim/scripts.inc"
 	.include "data/maps/TheCore/scripts.inc"
+	.include "data/maps/OldCinderhall/scripts.inc"
 	.include "data/maps/NorthReach/scripts.inc"
 	.include "data/maps/Mirewood/scripts.inc"
 	.include "data/maps/Mirewood_PumpHouse/scripts.inc"

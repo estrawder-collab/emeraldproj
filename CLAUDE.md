@@ -113,6 +113,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   MAP_MIREWOOD = Burn set, Seal reads the unused MAP_ROUTE119 entry. Flags 0x2A0-0x2A8. Fern's postgame line points there.
   Checked headless with tools/ashen/hl.c (both endings: tunnel, arrival, pump house, raft to the beach, both bosses, both
   legendaries appearing and starting their battles, NPC/trainer lines).
+- Done: OLD CINDERHALL (`tools/ashen/gen_postgame_ashfall.py`, re-runnable, + hand-written scripts.inc): the old town north
+  of the Spire. HalcyonSpire_OnLoad takes the two trees at 14-15,0-1 down from story 39 (connection offset -1: Spire x 14-15 =
+  town x 15-16); check_reach can't see that, so Old Cinderhall shows UNREACHED (fine). LAYOUT_OLD_CINDERHALL 32x30 on
+  gTileset_OldHighway (asphalt avenue x 14-17, plaza x 11-20 rows 8-16, cross streets rows 12-14 / 21-23, six shut houses
+  with door signs, the NW one = the family home (mailbox 2,10 reads the family name), ash grass yards, wrecks, medic 13,26).
+  BURN: ash tint + VOLCANIC_ASH, Covenant pilgrims, CASS/OREN/DREG, KEEPER EMBRY (15,11, lv 84-86, Fire/Ghost) -> Life Orb,
+  camera shake, HEATRAN lv70 at 15,10. SEAL: half tint + sun, Lantern Press archivist reading the 412 names, TESS/HOLT/IVY,
+  SURVEYOR PELL (Halcyon Renewal office, demolition order, lv 84-86) -> Leftovers, CRESSELIA lv70. Trainers recycle unused
+  slots (CINDY_2, DUDLEY, KAYLEE, TERRY, LUCAS_2, MIKE_1, GRUNT_UNUSED, GINA_AND_MIA_2). Wild: MAP_OLD_CINDERHALL = Burn set,
+  Seal reads the unused MAP_ROUTE116 entry. Flags 0x2D9, 0x4E0-0x4E8. Headless: crossing, both bosses, both legendaries.
 - Done: PASSWORDS (Reborn / Rejuvenation style; `src/ashen_passwords.c`, `include/ashen_passwords.h`,
   `data/scripts/ashen_passwords.inc`). Typed on NAMING_SCREEN_PASSWORD (15 chars, PC icon; the screen always opens on upper
   case and flips to lower after the first letter, as vanilla). Entered when a new game starts (the ferry asks first:
@@ -517,7 +527,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
-- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting. Free edges: Halcyon Spire top (x=8-14, 65-78). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
+- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting. Free edges: Halcyon Spire top (65-78; x 14-15 = Old Cinderhall now). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
   Gardenshade's tunnel (8,1) = Mirewood now (postgame).
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
@@ -540,7 +550,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x493-0x4AE, 0x4B0-0x4DF are used now; next free: 0x2D9, 0x4E0+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x493-0x4AE, 0x4B0-0x4E8 are used now; next free: 0x4E9+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a

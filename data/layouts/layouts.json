@@ -10192,6 +10192,17 @@
       "border_filepath": "data/layouts/AshenChampion/border.bin",
       "blockdata_filepath": "data/layouts/AshenChampion/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_CINDERHALL",
+      "name": "OldCinderhall_Layout",
+      "width": 32,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_OldHighway",
+      "border_filepath": "data/layouts/OldCinderhall/border.bin",
+      "blockdata_filepath": "data/layouts/OldCinderhall/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
