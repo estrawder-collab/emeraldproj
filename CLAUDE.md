@@ -437,6 +437,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   ROOMS (`tools/ashen/gen_rooms.py`, re-runnable): Gardenshade Lab (15x11, Lab art: shelves, PC desk, notes, the old
   starter machine as the soil analyser, towers, boxes; the 15 lab signs follow their furniture), Rustline Workshop (14x9,
   BikeShop art: counter east, uncle 10,2), Wellness Office (13x8, Shop art: counter, clerk 3,2, planters).
+  ROOMS 2 (`tools/ashen/gen_rooms2.py`, re-runnable): Skyway_Car = LAYOUT_SKYWAY_CAR 20x7 dining carriage (InsideShip art;
+  ride-in 2,4 via Skyway_Station's warpsilent; Calloway 9,4, agents 12,5 / 13,4; exit mat 18,5). The three cable stations
+  share LAYOUT_CABLE_STATION 17x12 (platform stretched east, car 6,3 / operator 6,6 unchanged, mat 8-9,11). CoreMemory =
+  LAYOUT_CORE_MEMORY 20x10 control room (consoles, desks, stairs 17,1; parent walks 15 right + 1 up from 2,2; you at 7,8).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

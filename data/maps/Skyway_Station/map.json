@@ -1,7 +1,7 @@
 {
   "id": "MAP_SKYWAY_STATION",
   "name": "Skyway_Station",
-  "layout": "LAYOUT_CABLE_CAR_STATION",
+  "layout": "LAYOUT_CABLE_STATION",
   "music": "MUS_CABLE_CAR",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SKYWAY",
@@ -46,7 +46,7 @@
     {
       "local_id": "LOCALID_STATION_CALLOWAY",
       "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
-      "x": 8,
+      "x": 10,
       "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -60,7 +60,7 @@
     {
       "local_id": "LOCALID_STATION_SWEEPER",
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 1,
+      "x": 2,
       "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -74,14 +74,14 @@
   ],
   "warp_events": [
     {
-      "x": 6,
+      "x": 8,
       "y": 11,
       "elevation": 0,
       "dest_map": "MAP_SKYWAY",
       "dest_warp_id": "1"
     },
     {
-      "x": 7,
+      "x": 9,
       "y": 11,
       "elevation": 0,
       "dest_map": "MAP_SKYWAY",

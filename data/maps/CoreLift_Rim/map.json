@@ -1,7 +1,7 @@
 {
   "id": "MAP_CORE_LIFT_RIM",
   "name": "CoreLift_Rim",
-  "layout": "LAYOUT_CABLE_CAR_STATION",
+  "layout": "LAYOUT_CABLE_STATION",
   "music": "MUS_CABLE_CAR",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_CORE",
@@ -60,14 +60,14 @@
   ],
   "warp_events": [
     {
-      "x": 6,
+      "x": 8,
       "y": 11,
       "elevation": 0,
       "dest_map": "MAP_THE_CORE",
       "dest_warp_id": "0"
     },
     {
-      "x": 7,
+      "x": 9,
       "y": 11,
       "elevation": 0,
       "dest_map": "MAP_THE_CORE",

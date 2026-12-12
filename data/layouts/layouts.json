@@ -9950,6 +9950,39 @@
       "border_filepath": "data/layouts/TheKilnWellnessOffice/border.bin",
       "blockdata_filepath": "data/layouts/TheKilnWellnessOffice/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYWAY_CAR",
+      "name": "SkywayCar_Layout",
+      "width": 20,
+      "height": 7,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_InsideShip",
+      "border_filepath": "data/layouts/SkywayCar/border.bin",
+      "blockdata_filepath": "data/layouts/SkywayCar/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CABLE_STATION",
+      "name": "CableStation_Layout",
+      "width": 17,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/CableStation/border.bin",
+      "blockdata_filepath": "data/layouts/CableStation/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CORE_MEMORY",
+      "name": "CoreMemory_Layout",
+      "width": 20,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/CoreMemory/border.bin",
+      "blockdata_filepath": "data/layouts/CoreMemory/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

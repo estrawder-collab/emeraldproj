@@ -25,7 +25,7 @@ Skyway_Station_EventScript_Attendant::
 	setflag FLAG_HIDE_STATION_CALLOWAY
 	playse SE_DOOR
 	fadescreen FADE_TO_BLACK
-	warpsilent MAP_SKYWAY_CAR, 2, 10
+	warpsilent MAP_SKYWAY_CAR, 2, 4
 	waitstate
 	release
 	end

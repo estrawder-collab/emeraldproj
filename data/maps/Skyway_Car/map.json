@@ -1,7 +1,7 @@
 {
   "id": "MAP_SKYWAY_CAR",
   "name": "Skyway_Car",
-  "layout": "LAYOUT_SS_TIDAL_CORRIDOR",
+  "layout": "LAYOUT_SKYWAY_CAR",
   "music": "MUS_AQUA_MAGMA_HIDEOUT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SKYWAY",
@@ -19,7 +19,7 @@
       "local_id": "LOCALID_CAR_CALLOWAY",
       "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
       "x": 9,
-      "y": 10,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -33,7 +33,7 @@
       "local_id": "LOCALID_CAR_HALE",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "x": 12,
-      "y": 11,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -47,7 +47,7 @@
       "local_id": "LOCALID_CAR_VANCE",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "x": 13,
-      "y": 10,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -60,8 +60,8 @@
   ],
   "warp_events": [
     {
-      "x": 16,
-      "y": 2,
+      "x": 18,
+      "y": 5,
       "elevation": 0,
       "dest_map": "MAP_SKYWAY_STATION",
       "dest_warp_id": "0"

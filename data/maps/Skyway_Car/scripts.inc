@@ -1,4 +1,4 @@
-@ Ashen Requiem: the Director's monorail car (SS Tidal corridor layout). Story 27: Calloway's agents attack, then he
+@ Ashen Requiem: the Director's monorail car (own layout, gen_rooms2.py). Story 27: Calloway's agents attack, then he
 @ uncouples the car and the line collapses. Story -> 28, warp to Skye's hangar.
 
 Skyway_Car_MapScripts::

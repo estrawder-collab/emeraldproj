@@ -1,4 +1,4 @@
-@ Ashen Requiem: Vesper's reading. The Core control room, eight years ago (Space Center 1F layout, sepia tint in
+@ Ashen Requiem: Vesper's reading. The Core control room, eight years ago (own layout, gen_rooms2.py; sepia tint in
 @ src/fieldmap.c). Story 18 -> 19, then back to Vesper's gym where her aftermath scene runs.
 
 CoreMemory_MapScripts::
@@ -64,6 +64,10 @@ CoreMemory_EventScript_Shake::
 	return
 
 CoreMemory_Movement_ParentToStairs:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
 	walk_fast_right
 	walk_fast_right
 	walk_fast_right
