@@ -6,7 +6,7 @@ top of the sea wall, a grid of 2-wide roads (N-S avenue x 20-21 from North Reach
 cross roads rows 12-13 to Floodgate Road and rows 30-31), lamp posts, iron fences, tree blocks, and the old buildings
 re-placed: gym 26,10, clinic 24,18, mart 27,18, plus the locked houses. The twins break up the gang fight on the east
 road (center 33,12). Road pieces: horizontal 2f8-2fa / 308-30a, vertical 300 / 302, crossings 05e.
-After it: gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
+After it: gen_seam_tiles, gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
 """
 import json, os, struct, subprocess, sys
 from collections import Counter, defaultdict

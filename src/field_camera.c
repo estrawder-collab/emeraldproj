@@ -416,7 +416,10 @@ void CameraUpdateNoObjectRefresh(void)
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         // Ashen Requiem: the view was drawn with the previous map's metatiles; redraw it all after a connection
         if (crossed)
+        {
             DrawWholeMapView();
+            AshenFinishConnectionSwap();
+        }
         else
             RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
     }
@@ -486,7 +489,10 @@ void CameraUpdate(void)
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         // Ashen Requiem: the view was drawn with the previous map's metatiles; redraw it all after a connection
         if (crossed)
+        {
             DrawWholeMapView();
+            AshenFinishConnectionSwap();
+        }
         else
             RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         TryDespawnOWEsCrossingMapConnection();

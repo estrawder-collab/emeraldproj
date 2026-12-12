@@ -199,6 +199,7 @@ void MoveCoords(enum Direction direction, s16 *x, s16 *y);
 bool8 ObjectEventIsHeldMovementActive(struct ObjectEvent *objectEvent);
 u8 ObjectEventClearHeldMovementIfFinished(struct ObjectEvent *objectEvent);
 u8 GetObjectEventIdByPosition(u16 x, u16 y, u8 elevation);
+bool32 AshenIsOtherMapObject(struct ObjectEvent *objectEvent);
 void SetTrainerMovementType(struct ObjectEvent *objectEvent, u8 movementType);
 u8 GetCollisionInDirection(struct ObjectEvent *, enum Direction);
 u8 GetTrainerFacingDirectionMovementType(enum Direction direction);

@@ -10,7 +10,7 @@ Coastline, lawn borders and forest edges are drawn by small rule tables taken fr
 (quay curb 245/25d/234/23c + corners, water shading 189/190/192/188/198/178/179, lawn rim 2de/34c/2dd/345/343/2d6/33c/2d5).
 Buildings, the gate, the statue, market stalls and boats are stamped from the old layout (boards and ruin art included).
 Also updates: events, both sides of the Old Rail Bridge connection, heal locations, the ferry's arrival point.
-After it: gen_border_subst.py, gen_edge_extend.py, gen_rad_items.py, gen_static.py, check_maps / check_reach.
+After it: gen_seam_tiles, gen_border_subst.py, gen_edge_extend.py, gen_rad_items.py, gen_static.py, check_maps / check_reach.
 """
 import json, os, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -875,6 +875,7 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
     AshenTintBeginConnectionBlend(); // Ashen Requiem: fade between the two maps' tints
+    AshenBeginConnectionSwap();      // Ashen Requiem: swap tiles, tilemap and palettes in one VBlank
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
 
     // Dont transition map music between BF Outside West/East

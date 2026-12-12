@@ -7,7 +7,7 @@ the bay edge). The Spire tower stands at the top of a paved plaza; the Museum of
 + a locked office (east) flank it; a 3-wide boulevard (rows 15-17) runs from the Spire Road gate (west, rows 12-19) to
 the terraces; south of it the clinic, the mart (old contest hall), the hotel, the club and a locked house face the
 boulevard, with lanes down to the harbor. Seams to the kept parts are made consistent cell by cell.
-After it: gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach, check_edges.
+After it: gen_seam_tiles, gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach, check_edges.
 """
 import json, os, random, struct, subprocess, sys
 

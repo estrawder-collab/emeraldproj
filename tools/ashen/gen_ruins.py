@@ -92,6 +92,10 @@ def extra_metatiles(lid):
             if j['layout'] == lid and os.path.exists(p):
                 for mm in re.finditer(r'setmetatile\s+\w+,\s*\w+,\s*(0x[0-9A-Fa-f]+|\d+)', open(p).read()):
                     out.add(int(mm.group(1), 0) & 0x3FF)
+    # the neighbours' edge art that gen_seam_tiles.py copied into this tileset (shown in the border strip only)
+    seam = 'tools/ashen/seam_tiles.json'
+    if os.path.exists(seam):
+        out.update(json.load(open(seam)).get(lay['secondary_tileset'], {}).get('metas', []))
     return out
 
 

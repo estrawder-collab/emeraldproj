@@ -9,7 +9,7 @@ rearranged around a long dirt road (rows 9-10, Pylon Walk in the west, Spire Roa
   south-west  the parked express (gym), Halcyon cordon in front of its door until Skye opens it
   south-east  the HANGAR pylon (Skye's), ladder down to the south lane
   between     big dead trees, a south lane (rows 20-21) from the gym to the hangar
-After it: gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
+After it: gen_seam_tiles, gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
 """
 import json, os, random, struct, subprocess, sys
 from collections import Counter, defaultdict

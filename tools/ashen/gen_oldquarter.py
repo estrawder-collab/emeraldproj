@@ -7,7 +7,7 @@ on the east (rows 16-17). West: the ossuary (old house) in its churchyard. South
 gravestone metatiles drawn into gTileset_Petalburg: headstones, stone crosses, broken stones). North-east: a memorial
 garden of crosses and flowers. East: clinic and mart by the east gate. South-east: two burnt houses on a lane above the
 old baptismal pool. Burn-zone scars (charred trees, scorched grass and road) are sprinkled with the gen_scars pieces.
-After it: gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
+After it: gen_seam_tiles, gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
 """
 import json, os, random, struct, subprocess, sys
 from collections import Counter, defaultdict

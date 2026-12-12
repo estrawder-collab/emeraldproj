@@ -452,6 +452,8 @@ bool8 CheckForTrainersWantingBattle(void)
             continue;
         if (gObjectEvents[i].trainerType != TRAINER_TYPE_NORMAL && gObjectEvents[i].trainerType != TRAINER_TYPE_SEE_ALL_DIRECTIONS && gObjectEvents[i].trainerType != TRAINER_TYPE_BURIED)
             continue;
+        if (AshenIsOtherMapObject(&gObjectEvents[i]))   // Ashen Requiem: a trainer across a map edge waits for you
+            continue;
         trainerObjects[trainerObjectsCount++] = i;
     }
 

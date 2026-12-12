@@ -5,7 +5,7 @@ The old town was Verdanturf's plan (20x20). Now 32x24: a wooded hollow under the
 spot gen_postgame_mire.py and the OnLoad script expect), Fern's wrecked dome gym at the head of the main avenue, the avenue
 (rows 9-12) running east to Withered Walk (right edge, rows 8-12 open, offset 0), clinic and mart by the east gate, the
 lab and the burnt garden beds to the south, two boarded cottages. The arrival scene (Wren runs in from the west along
-row 10 or 12) uses the avenue. After it: gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
+row 10 or 12) uses the avenue. After it: gen_seam_tiles, gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
 """
 import json, os, random, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

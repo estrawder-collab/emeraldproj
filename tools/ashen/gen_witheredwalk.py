@@ -5,7 +5,7 @@ from Gardenshade on rows 9-11 (west), bends up past an orchard of burnt fruit tr
 North of it: a fenced plot of dead flowers, a cut-tree pocket (Revive), a big boulder, the shuttered farmhouse (old day care)
 and a fenced meadow of tall grass. South: the charred orchard, a second plot, the irrigation pond, the dead grove with its
 berry planter, and a wide tall-grass field. Trainers watch the road from the verges.
-After it: gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach, check_edges, check_routes.
+After it: gen_seam_tiles, gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach, check_edges, check_routes.
 """
 import json, random, struct, subprocess
 from collections import Counter, defaultdict

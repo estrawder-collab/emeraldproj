@@ -143,8 +143,14 @@ def main():
         clum = (clum - clum.mean(axis=(1, 2), keepdims=True)) / (clum.std(axis=(1, 2), keepdims=True) + 8)
         res = {}
         exact = 0
+        seam = {}
+        if os.path.exists('tools/ashen/seam_tiles.json'):
+            seam = json.load(open('tools/ashen/seam_tiles.json')).get(cs, {}).get('copies', {}).get(ns, {})
         for mid in sorted(ids):
             if mid >= len(nbeh):
+                continue
+            if str(mid) in seam:     # gen_seam_tiles.py copied it into this tileset
+                res[mid] = (seam[str(mid)], 0.0, seam[str(mid)], True, 0.0)
                 continue
             img = nground[mid] if ncover[mid] < SPARSE else nbr[mid]
             # per-pixel colour distance, capped: a few debris pixels on grass cost little, a sign costs a lot

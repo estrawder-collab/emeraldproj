@@ -5,7 +5,7 @@ Old: Fallarbor's T-shaped town. New (40x21): a long town under a cliff, strung a
 Floodgate Road gate in the west to the Old Highway in the east, with a back lane (rows 17-18) behind the south row.
 North of the road: the black-market tutor's house, Vesper's dome, the clinic. South: the Lantern Press, the mart, an
 old crater. Corin and the Covenant herald wait by the east entrance. Road pieces are drawn by neighbour rules (Fallarbor's
-own path set). After it: gen_border_subst, gen_edge_extend; check_maps, check_reach.
+own path set). After it: gen_seam_tiles, gen_border_subst, gen_edge_extend; check_maps, check_reach.
 """
 import json, os, random, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

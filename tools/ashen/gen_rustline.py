@@ -5,7 +5,7 @@ The old town was Mauville's block plan with every building turned into a rail ca
 cross the town east-west and the cars stand ON them (new metatiles: the car's top layer over a track bed), the north
 gate to Glassfields, the west checkpoint to Withered Walk and the south road to the Old Rail Bridge stay where the
 connections expect them (x 13-19 top, rows 7-10 left, x 12-19 bottom), and the eviction scene keeps its open ground
-(rows 14-17). After it: gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
+(rows 14-17). After it: gen_seam_tiles, gen_border_subst, gen_edge_extend, gen_static; check_maps, check_reach.
 """
 import json, os, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

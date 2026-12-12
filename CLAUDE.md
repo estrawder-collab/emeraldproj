@@ -281,7 +281,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   west and south, harbor basin, pier + jetty (pier scene: player 38,49, Ilse 39,49, Corin 32,49; ferry warpsilent 38,49).
   Rule-drawn quay curb / water shading / lawn rim / forest (tables in the generator), buildings + gate + statue + market +
   boats stamped from the old layout. Smugglers stand off the main route (Boone 11,44 up, Rika 3,12 right, Tack 25,49 right).
-  After a re-run: gen_border_subst, gen_edge_extend, gen_static (gen_rad_items only for that map: it reshuffles every map).
+  After a re-run: gen_seam_tiles, gen_border_subst, gen_edge_extend, gen_static (gen_rad_items only for that map: it reshuffles every map).
   RUSTLINE (`tools/ashen/gen_rustline.py`; re-run from a clean `git checkout data/tilesets/secondary/rustline
   src/data/tilesets/graphics.h`): a rail yard, 40x22. Two tracks (rows 9 and 13; new track-bed metatile drawn in palette 6)
   and every car stands ON them (car top layer over the track bed): gym 12,9, clinic 19,9, mart 26,9, workshop 31,13, the
@@ -469,6 +469,19 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   connection or door). Save states from an older build can still show stale tiles until the next map load.
   Crossing a map connection redraws the whole view (`CameraUpdate`, field_camera.c): vanilla only redrew the new edge,
   so cells drawn with the previous map's metatiles stayed on screen (garbage when the two maps' secondary tilesets differ).
+  The new secondary tiles are staged in EWRAM (`sAshenStagedTiles`, fieldmap.c) and queued with the redrawn tilemap, and
+  palette transfers wait (`AshenBeginConnectionSwap` / `AshenFinishConnectionSwap`), so all three land in one VBlank (it
+  used to show 2-3 frames of the old view with the new tiles at every border).
+  People/items of a connected map show past the edge before you cross (`AshenSpawnNeighbourObjectEvents`,
+  event_object_movement.c: spawned as that map's own objects); they can't be talked to and trainers don't see you until
+  you're on their map (`AshenIsOtherMapObject`); after crossing, ones the OnTransition script hid or moved are dropped and
+  respawned (`AshenRefreshObjectsAfterCrossing`).
+- `gen_seam_tiles.py` — run BEFORE gen_border_subst (and after anything that edits tilesets): copies every neighbour
+  metatile that can be seen past a map edge into the current map's secondary tileset (tiles recoloured to its palettes,
+  existing tiles reused, nearest the seam first; when the tileset has no tile slots left it builds the metatile from the
+  closest existing tiles), so the strip looks exactly like the next map and nothing changes when you cross. Slots used
+  are listed in `tools/ashen/seam_tiles.json` (with the neighbour -> copy mapping gen_border_subst reads first); a re-run
+  clears them, and gen_ruins.extra_metatiles reserves them from the other art tools.
 - `gen_border_subst.py` — a connected map's 7-cell strip (8 on the east side) is drawn with the CURRENT map's tilesets, so where two joined maps
   have different secondary tilesets the neighbour's secondary metatiles are swapped for look-alikes from the current
   tilesets (colour + shape match, same behaviour; structures with no look-alike such as rail cars fall back to the edge's

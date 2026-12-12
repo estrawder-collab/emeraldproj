@@ -390,6 +390,9 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
         break;
     }
 
+    // Ashen Requiem: people across a map edge answer once you've crossed over (their scripts belong to their own map)
+    if (objectEventId != OBJECT_EVENTS_COUNT && AshenIsOtherMapObject(&gObjectEvents[objectEventId]))
+        return NULL;
     if (objectEventId == OBJECT_EVENTS_COUNT || gObjectEvents[objectEventId].localId == LOCALID_PLAYER)
     {
         if (MetatileBehavior_IsCounter(metatileBehavior) != TRUE)

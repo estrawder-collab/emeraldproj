@@ -184,6 +184,8 @@ static void MakeSpriteTemplateFromObjectEventTemplate(const struct ObjectEventTe
 static void GetObjectEventMovingCameraOffset(s16 *, s16 *);
 const struct ObjectEventTemplate *GetObjectEventTemplateByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
 static void RemoveObjectEventIfOutsideView(struct ObjectEvent *);
+static void AshenSpawnNeighbourObjectEvents(s16 cameraX, s16 cameraY);
+static void AshenRefreshObjectsAfterCrossing(void);
 static void SpawnObjectEventOnReturnToField(u8, s16, s16);
 static void SetPlayerAvatarObjectEventIdAndObjectId(u8, u8);
 static u8 UpdateSpritePalette(const struct SpritePalette *spritePalette, struct Sprite *sprite);
@@ -2909,6 +2911,94 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
             }
         }
     }
+    AshenSpawnNeighbourObjectEvents(cameraX, cameraY);
+}
+
+// Ashen Requiem: the strip of a connected map past the edge is drawn, so show its people and items there too instead of
+// popping them in when you cross. They belong to their own map (talking and trainer sight wait until you cross over,
+// see AshenIsOtherMapObject); crossing just keeps them, and AshenRefreshObjectsAfterCrossing drops any the new map's
+// OnTransition script hid or moved.
+static void AshenSpawnNeighbourObjectEvents(s16 cameraX, s16 cameraY)
+{
+    s32 i, j;
+    const struct MapConnections *conns = gMapHeader.connections;
+    s16 left = gSaveBlock1Ptr->pos.x - 2;
+    s16 right = gSaveBlock1Ptr->pos.x + MAP_OFFSET_W + 2;
+    s16 top = gSaveBlock1Ptr->pos.y;
+    s16 bottom = gSaveBlock1Ptr->pos.y + MAP_OFFSET_H + 2;
+
+    if (conns == NULL || gMapHeader.mapLayout == NULL || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHill())
+        return;
+    for (i = 0; i < conns->count; i++)
+    {
+        const struct MapConnection *c = &conns->connections[i];
+        const struct MapHeader *nbr;
+        s32 dx, dy;
+
+        if (c->direction < CONNECTION_SOUTH || c->direction > CONNECTION_EAST)
+            continue;
+        nbr = Overworld_GetMapHeaderByGroupAndId(c->mapGroup, c->mapNum);
+        if (nbr == NULL || nbr->events == NULL || nbr->mapLayout == NULL)
+            continue;
+        switch (c->direction)
+        {
+        case CONNECTION_NORTH: dx = c->offset; dy = -nbr->mapLayout->height; break;
+        case CONNECTION_SOUTH: dx = c->offset; dy = gMapHeader.mapLayout->height; break;
+        case CONNECTION_WEST:  dx = -nbr->mapLayout->width; dy = c->offset; break;
+        default:               dx = gMapHeader.mapLayout->width; dy = c->offset; break;
+        }
+        for (j = 0; j < nbr->events->objectEventCount; j++)
+        {
+            struct ObjectEventTemplate t = nbr->events->objectEvents[j];
+            s16 npcX = t.x + dx + MAP_OFFSET;
+            s16 npcY = t.y + dy + MAP_OFFSET;
+
+            if (top > npcY || bottom < npcY || left > npcX || right < npcX)
+                continue;
+            if (t.kind != OBJ_KIND_NORMAL || t.graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE || FlagGet(t.flagId))
+                continue;
+            t.x += dx;
+            t.y += dy;
+            TrySpawnObjectEventTemplate(&t, c->mapNum, c->mapGroup, cameraX, cameraY);
+        }
+    }
+}
+
+// Ashen Requiem: an object of a map the player isn't on (a neighbour's, shown past the edge, or one left behind after
+// crossing). Its scripts name objects by local id on its own map, so they must not run from here.
+bool32 AshenIsOtherMapObject(struct ObjectEvent *objectEvent)
+{
+    if (objectEvent->isPlayer || objectEvent->localId == OBJ_EVENT_ID_FOLLOWER || objectEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER)
+        return FALSE;
+    if (IsOverworldWildEncounter(objectEvent, OWE_ANY))
+        return FALSE;
+    return objectEvent->mapNum != gSaveBlock1Ptr->location.mapNum || objectEvent->mapGroup != gSaveBlock1Ptr->location.mapGroup;
+}
+
+// Ashen Requiem: after crossing into a map, drop the objects of that map that were already showing from across the edge
+// but that its OnTransition script has since hidden (flag set) or moved (setobjectxyperm); TrySpawnObjectEvents then puts
+// back the ones that should be there.
+static void AshenRefreshObjectsAfterCrossing(void)
+{
+    u32 i, k;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        if (!obj->active || obj->isPlayer || AshenIsOtherMapObject(obj))
+            continue;
+        if (obj->localId == OBJ_EVENT_ID_FOLLOWER || obj->localId == OBJ_EVENT_ID_NPC_FOLLOWER || IsOverworldWildEncounter(obj, OWE_ANY))
+            continue;
+        for (k = 0; k < gMapHeader.events->objectEventCount; k++)
+        {
+            struct ObjectEventTemplate *t = &gSaveBlock1Ptr->objectEventTemplates[k];
+            if (t->localId != obj->localId)
+                continue;
+            if (FlagGet(t->flagId) || obj->initialCoords.x != t->x + MAP_OFFSET || obj->initialCoords.y != t->y + MAP_OFFSET)
+                RemoveObjectEvent(obj);
+            break;
+        }
+    }
 }
 
 void RemoveObjectEventsOutsideView(void)
@@ -3485,7 +3575,10 @@ static bool8 ObjectEventDoesElevationMatch(struct ObjectEvent *objectEvent, u8 e
 
 void UpdateObjectEventsForCameraUpdate(s16 x, s16 y)
 {
+    bool32 crossed = gCamera.active;
     UpdateObjectEventCoordsForCameraUpdate();
+    if (crossed && gMapHeader.events != NULL)
+        AshenRefreshObjectsAfterCrossing();
     TrySpawnObjectEvents(x, y);
     RemoveObjectEventsOutsideView();
 }

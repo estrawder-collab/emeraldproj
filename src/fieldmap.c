@@ -1366,9 +1366,59 @@ void CopySecondaryTilesetToVram(struct MapLayout const *mapLayout)
     CopyTilesetToVram(mapLayout->secondaryTileset, NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout), GetNumTilesInPrimary(mapLayout));
 }
 
+// Ashen Requiem: crossing a map connection stages the new secondary tiles here instead of writing them straight to VRAM.
+// AshenFinishConnectionSwap (after the whole view is redrawn) queues them for the same VBlank as the new tilemap and
+// palettes, so the screen never shows the old view with the new tiles (a few frames of garbage at every border).
+static EWRAM_DATA u32 sAshenStagedTiles[(NUM_TILES_TOTAL - NUM_TILES_IN_PRIMARY) * TILE_SIZE_4BPP / 4] = {0};
+static EWRAM_DATA u16 sAshenStagedSize = 0;
+static EWRAM_DATA u16 sAshenStagedOffset = 0;
+static EWRAM_DATA bool8 sAshenSwapPending = FALSE;
+static EWRAM_DATA bool8 sAshenSavedPlttTransfer = FALSE;
+
 void CopySecondaryTilesetToVramUsingHeap(struct MapLayout const *mapLayout)
 {
-    CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout), GetNumTilesInPrimary(mapLayout));
+    struct Tileset const *tileset = mapLayout->secondaryTileset;
+    u16 numTiles = NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout);
+    u16 offset = GetNumTilesInPrimary(mapLayout);
+
+    if (sAshenSwapPending && tileset != NULL)
+    {
+        u32 size = tileset->isCompressed ? GetDecompressedDataSize(tileset->tiles) : numTiles * TILE_SIZE_4BPP;
+        if (size > numTiles * TILE_SIZE_4BPP)
+            size = numTiles * TILE_SIZE_4BPP;
+        if (size <= sizeof(sAshenStagedTiles))
+        {
+            if (tileset->isCompressed)
+                DecompressDataWithHeaderWram(tileset->tiles, sAshenStagedTiles);
+            else
+                CpuCopy32(tileset->tiles, sAshenStagedTiles, size);
+            sAshenStagedSize = size;
+            sAshenStagedOffset = offset;
+            return;
+        }
+    }
+    CopyTilesetToVramUsingHeap(tileset, numTiles, offset);
+}
+
+// Called as a connection is crossed: hold back palette transfers until the new view is ready.
+void AshenBeginConnectionSwap(void)
+{
+    sAshenSwapPending = TRUE;
+    sAshenStagedSize = 0;
+    sAshenSavedPlttTransfer = gPaletteFade.bufferTransferDisabled;
+    gPaletteFade.bufferTransferDisabled = TRUE;
+}
+
+// Called right after the whole view was redrawn with the new map: tiles, tilemap and palettes all land in the next VBlank.
+void AshenFinishConnectionSwap(void)
+{
+    if (!sAshenSwapPending)
+        return;
+    sAshenSwapPending = FALSE;
+    if (sAshenStagedSize != 0)
+        LoadBgTiles(2, sAshenStagedTiles, sAshenStagedSize, sAshenStagedOffset);
+    sAshenStagedSize = 0;
+    gPaletteFade.bufferTransferDisabled = sAshenSavedPlttTransfer;
 }
 
 static void LoadPrimaryTilesetPalette(struct MapLayout const *mapLayout)
