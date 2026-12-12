@@ -352,6 +352,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Lung 70,11, Wyatt 85,8. Art generators that copy a tileset must protect the metatiles the map will use: they write the
   OLD map's blocks into the layout before opening TilesetEditor (otherwise every slot looks free and the art overwrites
   the ground/tree metatiles). gen_pylonwalk does the same.
+  FLOODGATE ROAD (`tools/ashen/gen_floodgate.py`, own LAYOUT_FLOODGATE_ROAD, Lilycove tileset, no new art): 80x20. Levee
+  road rows 8-10 from Lanternrow, drops at x 18-20, rows 12-13 to the Brineworks. The walled CANAL rows 13-16 x 23-74 (Route
+  110 stone edges by autotile.py), its outflow x 23-28 runs off the bottom edge (gen_edge_extend: SOURCE Route121). Sluice
+  house stamped at 32,1 (door 34,6, sign 36,7), old pier into the canal at 43,12 (sign 42,11), berry rows 12-15,5 and
+  60-63,11. Cut-tree pockets: (10,4) -> Carbos 10,2; (60,4) -> Revive 61,2; (18,15) -> Zinc 19,17 (a 0x0C6 canopy cell beside
+  each cut tree). Cale 8,8, Tammy 6,15, pipefitter 24,11, Myles 40,7, Pat 54,11, Vanessa 63,6, Marcel 70,7 (sight 3).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
@@ -528,7 +534,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   the plain ground around them. Visual only (collision past the edge stays blocked). Writes `src/data/ashen_edge_extend.h`,
   read by `AshenEdgeMetatile` in `MapGridGetMetatileIdAt` (fieldmap.c). Re-run after cutting a connection or editing an edge.
   Covers: Saltgate Docks down/right, Rustline right, Old Rail Bridge left, Brineworks up, Hollow Road down/left,
-  Floodgate Road down, Halcyon Bay up/down, North Reach right. Needs `tools/ashen/fix_shores.py` (vanilla-blob helpers).
+  Floodgate Road down, Halcyon Bay up/down, North Reach right. New layouts must be added to SOURCE (layout -> the vanilla
+  map it replaces) or their cut edges are skipped. Needs `tools/ashen/fix_shores.py` (vanilla-blob helpers).
 - Paths across map borders: a path that reaches a border must continue on the other side (sand path family = General
   primary 280-298: 280/281/282 top, 288/289/290 middle, 296/297/298 bottom; pale road = 256-274 the same way). Joined so
   far: Saltgate<->Old Rail Bridge, Brineworks<->Floodgate Road, Brineworks<->Hollow Road, Hollow Road<->Old Quarter,

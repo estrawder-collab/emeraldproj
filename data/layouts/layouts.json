@@ -9620,6 +9620,17 @@
       "border_filepath": "data/layouts/OldHighway/border.bin",
       "blockdata_filepath": "data/layouts/OldHighway/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FLOODGATE_ROAD",
+      "name": "FloodgateRoad_Layout",
+      "width": 80,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lilycove",
+      "border_filepath": "data/layouts/FloodgateRoad/border.bin",
+      "blockdata_filepath": "data/layouts/FloodgateRoad/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
