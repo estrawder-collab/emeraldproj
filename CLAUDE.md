@@ -473,6 +473,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   11x8 with its tatami (red/green/blue) placed differently and its doors where the next cars are. The generator moves every
   coordinate: door bg events + warps, arrival mats (2 cells, warp back), the scripts' mat setmetatiles and warpdoor targets,
   and `src/data/ashen_skyway_gym.h` (door table read by PetalburgGymSetDoorMetatiles on this map). Skye 19,2.
+  SALTGATE GYM (`tools/ashen/gen_gym_saltgate.py`): LAYOUT_SALTGATE_GYM 22x17 (General + Facility, was Stern's shipyard 1F):
+  shipyard wall (hooks, monitors, parts bank), the flooded dry dock behind harbor railings (34d/34e/347/268/356, gap
+  357/355), a yellow gangway (35b) over the water to Dex at its end (11,4), the yard with crate stacks; door 3-4,16.
+  Every gym is now on its own floor plan (tier 4 done).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

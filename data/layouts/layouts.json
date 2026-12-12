@@ -10093,6 +10093,17 @@
       "border_filepath": "data/layouts/SkywayGym/border.bin",
       "blockdata_filepath": "data/layouts/SkywayGym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SALTGATE_GYM",
+      "name": "SaltgateGym_Layout",
+      "width": 22,
+      "height": 17,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/SaltgateGym/border.bin",
+      "blockdata_filepath": "data/layouts/SaltgateGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
