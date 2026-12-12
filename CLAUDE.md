@@ -489,6 +489,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - `check_routes.py [MAP...]` — ledge-aware (one-way) reachability between every pair of a map's entrances; check_reach only
   asks "can you get in and out", which missed a gen_scars crater in Hollow Wood (26-27,20-22) that cut the only south->north
   path (the ledges only go south), so coming back from the Old Quarter you couldn't get through. Fixed by hand.
+- `check_edges.py` — every map connection, from cells a player can reach: WALL (walkable edge cell faces a solid cell the
+  border substitution draws as ground = invisible wall), ELEV (both walkable, elevations can't cross), ROAD (a General
+  path/road cell ends at the seam). Dec 2026 sweep fixed: the Skyway road ran into Pylon Walk's charred tree (PW 48-49,12-13
+  cleared), Hollow Road's north spur (moved from x 15-16 to x 20-21 under Brineworks' avenue), scar craters at Old Rail
+  Bridge (15-16,98-99) and Glassfields (13-14,138-139) restored to ground. Run it after any edge or tileset change.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
