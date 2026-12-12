@@ -172,3 +172,17 @@ SpireRoad_Text_PilgrimSeal:
 	.string "again.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+SpireRoad_EventScript_Static::
+	msgbox SpireRoad_Text_Static, MSGBOX_NPC
+	end
+
+SpireRoad_Text_Static:
+	.string "There's a code the STATIC still\n"
+	.string "can't explain. The network\l"
+	.string "answers to the city's own name.\p"
+	.string "Type CINDERHALL at a PC. See what\n"
+	.string "HALCYON wrote about us.$"
+
+@ <<< static

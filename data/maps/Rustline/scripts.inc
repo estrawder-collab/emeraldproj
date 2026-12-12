@@ -526,3 +526,22 @@ Rustline_Text_KidSeal:
 	.string "it was blue?$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+Rustline_EventScript_Static::
+	msgbox Rustline_Text_Static, MSGBOX_NPC
+	end
+
+Rustline_Text_Static:
+	.string "HALCYON bred perfect POKéMON for\n"
+	.string "its security teams. The lab code\l"
+	.string "was FULLIVS.\p"
+	.string "Type it at a PC and every POKéMON\n"
+	.string "you catch or get comes out\l"
+	.string "flawless. 31 in every stat.\p"
+	.string "EMPTYIVS does the opposite, for\n"
+	.string "people who like it hard.\p"
+	.string "Don't say you heard it from the\n"
+	.string "STATIC.$"
+
+@ <<< static

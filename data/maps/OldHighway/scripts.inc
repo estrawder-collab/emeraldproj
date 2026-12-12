@@ -192,3 +192,19 @@ OldHighway_Text_DrifterSeal:
 	.string "Real cars, with people in them!$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+OldHighway_EventScript_Static::
+	msgbox OldHighway_Text_Static, MSGBOX_NPC
+	end
+
+OldHighway_Text_Static:
+	.string "HALCYON security trained new\n"
+	.string "hires against LITEMODE: trainers\l"
+	.string "with no IVs and no EVs at all.\p"
+	.string "The veterans got FULLEVS. Every\n"
+	.string "stat maxed.\p"
+	.string "The STATIC leaked both. Pick your\n"
+	.string "poison at any PC.$"
+
+@ <<< static

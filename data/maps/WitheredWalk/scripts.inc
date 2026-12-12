@@ -176,3 +176,19 @@ WitheredWalk_Text_GardenerSeal:
 	.string "I cried a little, if I'm honest.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+WitheredWalk_EventScript_Static::
+	msgbox WitheredWalk_Text_Static, MSGBOX_NPC
+	end
+
+WitheredWalk_Text_Static:
+	.string "HALCYON's fitness program sent EV\n"
+	.string "gear to every office in the city.\l"
+	.string "The code still works: POWERPACK.\p"
+	.string "Type it at a PC and the MACHO\n"
+	.string "BRACE and all six POWER items are\l"
+	.string "yours.\p"
+	.string "Compliments of the STATIC.$"
+
+@ <<< static

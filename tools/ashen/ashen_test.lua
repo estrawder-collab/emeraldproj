@@ -47,10 +47,10 @@ local FLAGS = { FLAG_SYS_POKEMON_GET=0x860, FLAG_SYS_POKEDEX_GET=0x861, FLAG_BAD
 local TRAINERS = { CORIN_LITWICK=855, CORIN_SHROODLE=856, CORIN_TINKATINK=857, DEX=858, BOONE=859, RIKA=860, TACK=861, MAEVE=862, OTTO=863 }
 
 local HARNESS = 0x02000004  -- gAshenHarness in pokeemerald.map
-local PARTIES, PARTYCOUNTS = 0x0203260c, 0x020325fc  -- gParties[4][6] (struct Pokemon 100 bytes, hp at +86), gPartiesCount
-local BATTLEMONS = 0x02000514  -- gBattleMons (struct BattlePokemon 140 bytes, hp at +42)
-local BATTLETYPE = 0x020000f0  -- gBattleTypeFlags
-local GMAIN_CB2, BATTLE_CB2 = 0x030066c4, 0x080859b1  -- gMain.callback2, BattleMainCB2 | 1 (thumb)
+local PARTIES, PARTYCOUNTS = 0x02032620, 0x02032610  -- gParties[4][6] (struct Pokemon 100 bytes, hp at +86), gPartiesCount
+local BATTLEMONS = 0x02000528  -- gBattleMons (struct BattlePokemon 140 bytes, hp at +42)
+local BATTLETYPE = 0x02000104  -- gBattleTypeFlags
+local GMAIN_CB2, BATTLE_CB2 = 0x030066c4, 0x0808692d  -- gMain.callback2, BattleMainCB2 | 1 (thumb)
 -- These addresses move when code or EWRAM changes: refresh them with tools/ashen/harness_addrs.py after a build.
 local function log(s)
   local f = io.open(DIR .. "log.txt", "a"); f:write(s .. "\n"); f:close(); console.log(s)
@@ -104,7 +104,7 @@ local function frames(n, buttons)
   for _ = 1, n do if buttons then joypad.set(buttons) end; emu.frameadvance() end
 end
 local function num(s) return tonumber(s) end
-local AVATAR, OBJEVENTS = 0x020015ec, 0x0200161c  -- gPlayerAvatar (objectEventId at +5), gObjectEvents (36 bytes, currentCoords at +16)
+local AVATAR, OBJEVENTS = 0x02001600, 0x02001630  -- gPlayerAvatar (objectEventId at +5), gObjectEvents (36 bytes, currentCoords at +16)
 local function ppos()
   local b1 = memory.read_u32_le(SB1PTR, BUS)
   return memory.read_s16_le(b1, BUS), memory.read_s16_le(b1 + 2, BUS)
@@ -162,8 +162,8 @@ local function pickmove()
     for r, g in ipairs(GOODMOVES) do if mv == g and r < bestRank then best, bestRank = slot, r end end
   end
   if best then
-    memory.write_u8(0x0200026c, 0, BUS)          -- gActionSelectionCursor[0] = FIGHT
-    memory.write_u8(0x02000270, best, BUS)       -- gMoveSelectionCursor[0]
+    memory.write_u8(0x02000280, 0, BUS)          -- gActionSelectionCursor[0] = FIGHT
+    memory.write_u8(0x02000284, best, BUS)       -- gMoveSelectionCursor[0]
   end
 end
 local function weaken()

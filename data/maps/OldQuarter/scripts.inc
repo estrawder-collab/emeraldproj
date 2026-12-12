@@ -192,3 +192,20 @@ OldQuarter_Text_NunSeal:
 	.string "early.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+OldQuarter_EventScript_Static::
+	msgbox OldQuarter_Text_Static, MSGBOX_NPC
+	end
+
+OldQuarter_Text_Static:
+	.string "HALCYON's security AI could read\n"
+	.string "a trainer's whole team before the\l"
+	.string "first POKéMON came out.\p"
+	.string "The test code is OMNISCIENCE.\n"
+	.string "Turn it on and every trainer\l"
+	.string "knows your moves.\p"
+	.string "The STATIC doesn't recommend it.\n"
+	.string "The monks would, probably.$"
+
+@ <<< static

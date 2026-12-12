@@ -179,3 +179,18 @@ HollowRoad_Text_GravediggerSeal:
 	.string "memorial. Gentle work.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+HollowRoad_EventScript_Static::
+	msgbox HollowRoad_Text_Static, MSGBOX_NPC
+	end
+
+HollowRoad_Text_Static:
+	.string "HALCYON gave its executives an\n"
+	.string "EXP. SHARE they could switch off\l"
+	.string "and on.\p"
+	.string "The code is FREEEXPALL. One of\n"
+	.string "the few nice things they ever\l"
+	.string "made. The STATIC set it free.$"
+
+@ <<< static

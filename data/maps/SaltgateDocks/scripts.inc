@@ -523,3 +523,26 @@ SaltgateDocks_Text_WaterSellerSeal:
 	.string "I'm thinking of selling flowers.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+SaltgateDocks_EventScript_Static::
+	msgbox SaltgateDocks_Text_Static, MSGBOX_NPC
+	end
+
+SaltgateDocks_Text_Static:
+	.string "Psst. You're new here. Then you\n"
+	.string "haven't heard of the STATIC.\p"
+	.string "Every PC in CINDERHALL runs on\n"
+	.string "HALCYON's network. Their\l"
+	.string "engineers left back doors in it.\l"
+	.string "Maintenance codes.\p"
+	.string "We collect them. People call them\n"
+	.string "passwords. Pick PASSWORDS on any\l"
+	.string "PC and type one in.\p"
+	.string "Here's an easy one: MONEYBAGS.\n"
+	.string "HALCYON's payroll test. Trainers\l"
+	.string "pay you double.\p"
+	.string "Or NOPENNY, if you like being\n"
+	.string "broke. Pass it on.$"
+
+@ <<< static

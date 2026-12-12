@@ -486,7 +486,7 @@ void AshenPW_Apply(void)
             return;
         }
     }
-    StringCopy(gStringVar4, COMPOUND_STRING("That password isn't recognized."));
+    StringCopy(gStringVar4, COMPOUND_STRING("ACCESS DENIED.\nThat password isn't recognized."));
 }
 
 void AshenPW_ConfirmOff(void)

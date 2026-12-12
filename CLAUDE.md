@@ -129,6 +129,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   party is down. Hooks are marked "Ashen Requiem: password". Checked headless (hl.c): PC flow, typing, toggles off, Demon
   gifts, level menu (+10 seen in battle), noitems Bag lock, nuzlocke block + shiny clause, dead stays dead, ferry prompt.
   Harness command `wild SPECIES LV [1]` (ASHEN_HARNESS_WILD) starts an ordinary wild battle (also in ashen_test.lua).
+- Done: THE STATIC (`tools/ashen/gen_static.py`, re-runnable: LOCALID_STATIC_<MAP> objects + `@ >>> static` blocks at the end
+  of each scripts.inc). The Lantern Press's hacker half: every PC runs on HALCYON NET (the PC's password menu header) and the
+  passwords are Halcyon's maintenance back doors, leaked by word of mouth. 16 ordinary-looking members, one per district
+  (Saltgate explains it; Lanternrow_Press has the operator; each other one hints a password that fits the place). Placed
+  automatically: reachable open floor (8 reachable neighbours), 2+ tiles from warps/signs/triggers/people, out of trainer
+  sight; check_reach findings unchanged. The Halcyon Spire member gives the 0312 hint, and from story 37 names the founder:
+  DEMON (the man in the player's flat). Unknown passwords answer "ACCESS DENIED.".
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log

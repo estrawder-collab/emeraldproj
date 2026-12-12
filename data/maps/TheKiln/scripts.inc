@@ -223,3 +223,18 @@ TheKiln_Text_OfficerSeal:
 	.string "Same readings. Honest report.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+TheKiln_EventScript_Static::
+	msgbox TheKiln_Text_Static, MSGBOX_NPC
+	end
+
+TheKiln_Text_Static:
+	.string "The foundry sims kept the sun up\n"
+	.string "forever. Weather from an Ability\l"
+	.string "never wore off.\p"
+	.string "HALCYON's code for it is\n"
+	.string "GEN5WEATHER. Don't ask me what\l"
+	.string "the 5 means. Ask the STATIC.$"
+
+@ <<< static

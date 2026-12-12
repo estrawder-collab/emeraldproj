@@ -82,7 +82,7 @@ EventScript_AshenPasswordPercent::
 	end
 
 AshenPW_Text_Menu:
-	.string "PASSWORDS$"
+	.string "HALCYON NET: MAINTENANCE ACCESS$"
 
 AshenPW_Text_Enter:
 	.string "ENTER A PASSWORD$"
@@ -97,7 +97,8 @@ AshenPW_Text_IntroAsk:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Before the story begins: do you\n"
 	.string "have any passwords to enter?\p"
 	.string "You can also enter them later at\n"
-	.string "any PC.$"
+	.string "any PC. People in CINDERHALL\l"
+	.string "know a few.$"
 
 AshenPW_Text_IntroDone:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Choose PASSWORDS on any PC to\n"

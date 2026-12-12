@@ -133,3 +133,21 @@ PylonWalk_Text_ScavengerSeal:
 	.string "proud.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+PylonWalk_EventScript_Static::
+	msgbox PylonWalk_Text_Static, MSGBOX_NPC
+	end
+
+PylonWalk_Text_Static:
+	.string "Fine tuning, from the STATIC.\n"
+	.string "NOEXP stops your POKéMON gaining\l"
+	.string "Exp. STOPGAINS stops their EVs.\p"
+	.string "OPP0IV and OPP0EV weaken\n"
+	.string "trainers. HIGHSTANDARD gives them\l"
+	.string "31 IVs. FLATEVS gives them 85\l"
+	.string "EVs.\p"
+	.string "Type any of them again to turn it\n"
+	.string "off.$"
+
+@ <<< static

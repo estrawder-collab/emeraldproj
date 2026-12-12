@@ -576,3 +576,41 @@ HalcyonSpire_Text_WorkerSeal:
 	.string "down first thing.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+HalcyonSpire_EventScript_Static::
+	lock
+	faceplayer
+	goto_if_ge VAR_ASHEN_STORY, 37, HalcyonSpire_EventScript_Static_Late
+	msgbox HalcyonSpire_Text_Static, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_Static_Late::
+	msgbox HalcyonSpire_Text_StaticLate, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Text_Static:
+	.string "This is HALCYON's own district.\n"
+	.string "Even here, the STATIC has ears.\p"
+	.string "Their archive is locked behind\n"
+	.string "the time every clock in the city\l"
+	.string "stopped. Four digits. You know\l"
+	.string "them.\p"
+	.string "Type them at a PC sometime.$"
+
+HalcyonSpire_Text_StaticLate:
+	.string "HALCYON's finished. The STATIC\n"
+	.string "can finally say it.\p"
+	.string "Our founder signed every leak\n"
+	.string "with one name: DEMON. Type it at\l"
+	.string "a PC exactly like that, with a\l"
+	.string "capital D.\p"
+	.string "It's everything we ever took from\n"
+	.string "them, in one word.\p"
+	.string "Funny thing. I hear DEMON lives\n"
+	.string "in SALTGATE DOCKS. Right next\l"
+	.string "door to you.$"
+
+@ <<< static

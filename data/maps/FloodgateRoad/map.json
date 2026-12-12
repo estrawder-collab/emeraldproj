@@ -319,6 +319,20 @@
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_121_ZINC",
       "local_id": "LOCALID_FLOOD_ITEM_BALL_28"
+    },
+    {
+      "local_id": "LOCALID_STATIC_FLOODGATE_ROAD",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 46,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FloodgateRoad_EventScript_Static",
+      "flag": "0"
     }
   ],
   "warp_events": [],

@@ -302,3 +302,21 @@ Glassfields_Text_TruckerSeal:
 	.string "this in an hour.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+Glassfields_EventScript_Static::
+	msgbox Glassfields_Text_Static, MSGBOX_NPC
+	end
+
+Glassfields_Text_Static:
+	.string "HALCYON tested its battle sims\n"
+	.string "out here, where nobody would\l"
+	.string "watch.\p"
+	.string "One setting took the luck out of\n"
+	.string "every hit. NODAMAGEROLL. Every\l"
+	.string "attack does the same damage,\l"
+	.string "every time.\p"
+	.string "The STATIC likes things\n"
+	.string "predictable.$"
+
+@ <<< static

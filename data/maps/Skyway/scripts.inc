@@ -242,3 +242,22 @@ Skyway_Text_BoySeal:
 	.string "myself.$"
 
 @ <<< requiem towns
+
+@ >>> static (tools/ashen/gen_static.py)
+Skyway_EventScript_Static::
+	msgbox Skyway_Text_Static, MSGBOX_NPC
+	end
+
+Skyway_Text_Static:
+	.string "The monorail ran combat sims for\n"
+	.string "the guards on the ride in. You\l"
+	.string "could dial the opposition up or\l"
+	.string "down.\p"
+	.string "LEVELOFFSET shifts every\n"
+	.string "trainer's levels by a set amount.\l"
+	.string "PERCENTLEVEL shifts them by a\l"
+	.string "percentage.\p"
+	.string "The STATIC rode that train for a\n"
+	.string "month to get those.$"
+
+@ <<< static
