@@ -182,7 +182,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: badge 9 chapter — Skyway east edge (sign turns you back on story 27-29) -> Spire Road (Route 120 layout, Skyway's
   right edge at offset 0; its right edge rows 52-61 lead to the city at offset 40, cave entrances sealed) -> Halcyon
   Spire district (Lilycove layout, now LAYOUT_HALCYON_SPIRE; UNTINTED: the only clean place): Wren's arrival plan; clinic (PC), mart (contest hall
-  door), Museum of Renewal (museum 1F, propaganda). The Spire = Lilycove Dept Store 1F-5F + rooftop (elevator signs
+  door), Museum of Renewal (museum 1F, propaganda). The Spire = own floors 1F-5F + roof (see SPIRE TOWER; elevator signs
   only): 1F lobby, Wren's truck fire draws off the escalator guard; 2F PR, 3F archives, 4F security (one forced trainer
   per floor on the escalator path); 5F Director's desk -> CINDERHALL RENEWAL PLAN (dated six months before the
   disaster), Calloway battle, he flees; roof garden: Mara (Misty Terrain, Bloom Badge = FLAG_BADGE09_GET, cap 68) reads
@@ -402,6 +402,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Entrance warp 18,36 -> gallery (generator, warning sign 21,24) -> shaft -> incinerator hall 4-31,10-18 (crew 27,17 / 8,15)
   -> east passage (guard 33,8 faces left, forced) -> burn chamber 16-33,2-6 (VOSS 19,4 faces right, collapsed-shaft sign
   15,4). West pocket behind Strength boulders 8,28/8,29 holds the Fire Stone.
+  SPIRE TOWER (`tools/ashen/gen_spire_floors.py`, re-runnable): HalcyonSpire_1F-5F on own LAYOUT_HALCYON_SPIRE_TOWER_1F..5F
+  (General + Facility, 20 wide; was Lilycove Dept Store). Devon art (wallpaper with windows, red carpet, sofa 349.., table
+  3b8.., armchairs, glass cases 2dd/2e5, desks 3a3.., stools, bins) on 1F/2F/3F/5F, Space Center art on 4F security
+  (grey floor, window wall, monitor bank; its stair door is 2BC, SC's own cell there is plain art). Devon secondary pieces
+  look the same under the General primary (checked). Stairs zig-zag: 1F up 17,1; 2F down 17,1 / up 2,1; 3F down 2,1 /
+  up 17,1; 4F down 17,1 / up 2,1; 5F down 2,1 / roof 17,1 (Calloway 17,2). Elevator doors are solid (signs). 1F guard
+  17,2 runs down column 17. 5F Director's desk = table 7-11,3-7, signs 8-10,4. ROOF = LAYOUT_HALCYON_SPIRE_ROOF 22x15
+  (Building + Shop, the store roof's pieces on a new plan): stair hut door 4,3, six garden beds (signs 11,7 / 12,7),
+  vending 18-19,0-1, benches, Mara 12,5.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

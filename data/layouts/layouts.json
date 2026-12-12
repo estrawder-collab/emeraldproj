@@ -9697,6 +9697,72 @@
       "border_filepath": "data/layouts/FurnaceTunnels/border.bin",
       "blockdata_filepath": "data/layouts/FurnaceTunnels/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_SPIRE_TOWER_1F",
+      "name": "HalcyonSpireTower1F_Layout",
+      "width": 20,
+      "height": 11,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/HalcyonSpireTower1F/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonSpireTower1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_SPIRE_TOWER_2F",
+      "name": "HalcyonSpireTower2F_Layout",
+      "width": 20,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/HalcyonSpireTower2F/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonSpireTower2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_SPIRE_TOWER_3F",
+      "name": "HalcyonSpireTower3F_Layout",
+      "width": 20,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/HalcyonSpireTower3F/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonSpireTower3F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_SPIRE_TOWER_4F",
+      "name": "HalcyonSpireTower4F_Layout",
+      "width": 20,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/HalcyonSpireTower4F/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonSpireTower4F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_SPIRE_TOWER_5F",
+      "name": "HalcyonSpireTower5F_Layout",
+      "width": 20,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/HalcyonSpireTower5F/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonSpireTower5F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_SPIRE_ROOF",
+      "name": "HalcyonSpireRoof_Layout",
+      "width": 22,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Shop",
+      "border_filepath": "data/layouts/HalcyonSpireRoof/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonSpireRoof/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

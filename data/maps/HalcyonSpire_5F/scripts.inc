@@ -1,4 +1,4 @@
-@ Ashen Requiem: Halcyon Spire 5F, the Director's office (department store 5F layout). Story 32: the Renewal Plan is on
+@ Ashen Requiem: Halcyon Spire 5F, the Director's office (own layout, gen_spire_floors.py). Story 32: the Renewal Plan is on
 @ the desk; taking it brings Calloway down on you (battle, he flees, story 33). The roof stairs are behind him.
 
 HalcyonSpire_5F_MapScripts::

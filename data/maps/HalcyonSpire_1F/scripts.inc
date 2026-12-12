@@ -1,4 +1,4 @@
-@ Ashen Requiem: Halcyon Spire lobby (Lilycove department store 1F layout). Story 31: Wren sets a Halcyon truck on
+@ Ashen Requiem: Halcyon Spire lobby (own layout, gen_spire_floors.py). Story 31: Wren sets a Halcyon truck on
 @ fire outside, the escalator guard runs off (story 32).
 
 HalcyonSpire_1F_MapScripts::

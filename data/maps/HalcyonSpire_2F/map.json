@@ -1,7 +1,7 @@
 {
   "id": "MAP_HALCYON_SPIRE_2F",
   "name": "HalcyonSpire_2F",
-  "layout": "LAYOUT_LILYCOVE_CITY_DEPARTMENT_STORE_2F",
+  "layout": "LAYOUT_HALCYON_SPIRE_TOWER_2F",
   "music": "MUS_AQUA_MAGMA_HIDEOUT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HALCYON_SPIRE",
@@ -18,10 +18,10 @@
     {
       "local_id": "LOCALID_SPIRE_2F_LENA",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 13,
-      "y": 4,
+      "x": 16,
+      "y": 5,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -32,7 +32,7 @@
     {
       "local_id": "LOCALID_SPIRE_2F_ORSON",
       "graphics_id": "OBJ_EVENT_GFX_DEVON_EMPLOYEE",
-      "x": 0,
+      "x": 3,
       "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -46,8 +46,8 @@
     {
       "local_id": "LOCALID_SPIRE_2F_INTERN",
       "graphics_id": "OBJ_EVENT_GFX_LASS",
-      "x": 9,
-      "y": 3,
+      "x": 10,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 1,
@@ -60,14 +60,14 @@
   ],
   "warp_events": [
     {
-      "x": 16,
+      "x": 17,
       "y": 1,
       "elevation": 0,
       "dest_map": "MAP_HALCYON_SPIRE_1F",
       "dest_warp_id": "2"
     },
     {
-      "x": 13,
+      "x": 2,
       "y": 1,
       "elevation": 0,
       "dest_map": "MAP_HALCYON_SPIRE_3F",
@@ -78,7 +78,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 2,
+      "x": 9,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
