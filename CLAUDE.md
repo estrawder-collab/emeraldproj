@@ -235,6 +235,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (legendaries) are free (`AshenIsNormalWildBattle`, battle_setup.c); fainted POKéMON aren't healed or revived unless the whole
   party is down. Hooks are marked "Ashen Requiem: password". Checked headless (hl.c): PC flow, typing, toggles off, Demon
   gifts, level menu (+10 seen in battle), noitems Bag lock, nuzlocke block + shiny clause, dead stays dead, ferry prompt.
+  Difficulty check (Dec 2026, real trainer battle, enemy gBattleMons[1] = 0x020005B4 read with hl `mem`): highstandard +
+  fullevs + leveloffset +5 -> Probopass lv 42, IVs 31, HP 141; opp0iv + opp0ev + percentlevel -20 -> lv 30, IVs 0, HP 76.
   Harness command `wild SPECIES LV [1]` (ASHEN_HARNESS_WILD) starts an ordinary wild battle (also in ashen_test.lua).
 - Done: THE STATIC (`tools/ashen/gen_static.py`, re-runnable: LOCALID_STATIC_<MAP> objects + `@ >>> static` blocks at the end
   of each scripts.inc). The Lantern Press's hacker half: every PC runs on HALCYON NET (the PC's password menu header) and the
