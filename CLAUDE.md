@@ -282,6 +282,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   and every car stands ON them (car top layer over the track bed): gym 12,9, clinic 19,9, mart 26,9, workshop 31,13, the
   Core Shuttle wreck 6,13, condemned car, caboose, rusted car. Gateways where the connections expect them (north gate x 13-19,
   west checkpoint rows 7-10, south road x 12-19); the eviction scene plays on the open ground below the tracks (rows 14-17).
+  GARDENSHADE (`tools/ashen/gen_gardenshade.py`): 32x24 hollow under the NW cliff (tunnel kept at 8,1 for Mirewood), Fern's
+  dome gym (door 14,8) at the head of the avenue (rows 9-12, east edge rows 8-12 -> Withered Walk, offset 0), mart 23,5 and
+  clinic 27,5 by the east gate, lab 15,18, fenced beds of dead stalks, broken hedges, two boarded cottages. Wren's arrival runs
+  in from x 21 along row 10 (row 12 if the player came in below row 11) and stops beside the player at the east edge.
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are

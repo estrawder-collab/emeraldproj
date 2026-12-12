@@ -9404,8 +9404,8 @@
     {
       "id": "LAYOUT_GARDENSHADE",
       "name": "Gardenshade_Layout",
-      "width": 20,
-      "height": 20,
+      "width": 32,
+      "height": 24,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Gardenshade",
       "border_filepath": "data/layouts/Gardenshade/border.bin",

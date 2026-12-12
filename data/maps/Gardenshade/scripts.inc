@@ -23,12 +23,12 @@ Gardenshade_EventScript_ArrivalScene::
 	msgbox Gardenshade_Text_WrenCallsOut, MSGBOX_DEFAULT
 	closemessage
 	getplayerxy VAR_0x8004, VAR_0x8005
-	goto_if_ge VAR_0x8005, 12, Gardenshade_EventScript_WrenRunsInSouth
-	setobjectxyperm LOCALID_GARDENSHADE_WREN, 6, 9
+	goto_if_ge VAR_0x8005, 11, Gardenshade_EventScript_WrenRunsInSouth
+	setobjectxyperm LOCALID_GARDENSHADE_WREN, 21, 10
 	goto Gardenshade_EventScript_WrenRunsIn
 
 Gardenshade_EventScript_WrenRunsInSouth::
-	setobjectxyperm LOCALID_GARDENSHADE_WREN, 6, 17
+	setobjectxyperm LOCALID_GARDENSHADE_WREN, 21, 12
 Gardenshade_EventScript_WrenRunsIn::
 	clearflag FLAG_HIDE_GARDEN_WREN
 	addobject LOCALID_GARDENSHADE_WREN

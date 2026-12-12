@@ -379,8 +379,8 @@
     {
       "id": "HEAL_LOCATION_GARDENSHADE_CLINIC",
       "map": "MAP_GARDENSHADE",
-      "x": 16,
-      "y": 4,
+      "x": 27,
+      "y": 6,
       "respawn_map": "MAP_GARDENSHADE_CLINIC",
       "respawn_npc": "LOCALID_GARDENSHADE_NURSE"
     },
