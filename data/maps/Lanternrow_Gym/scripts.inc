@@ -1,4 +1,4 @@
-@ Ashen Requiem: Gym 5, Vesper Lane (Psychic), Mossdeep gym layout. Colored floor switches rotate the statues
+@ Ashen Requiem: Gym 5, Vesper Lane (Psychic), own floor plan (tools/ashen/gen_gym_lanternrow.py). Colored floor switches move the statues
 @ (map-agnostic rotating tile puzzle). Psychic Terrain comes from Vesper's Starting Status.
 @ Story 17: battle. 18: badge, then the reading warps to MAP_CORE_MEMORY. 19: back here, Vesper's aftermath (-> 20).
 
@@ -109,7 +109,7 @@ Lanternrow_Gym_EventScript_Apprentice::
 @ ---------------- puzzle ----------------
 Lanternrow_Gym_EventScript_WarpToEntrance::
 	lockall
-	warpmossdeepgym MAP_LANTERNROW_GYM, 7, 30
+	warpmossdeepgym MAP_LANTERNROW_GYM, 13, 33
 	waitstate
 	releaseall
 	end

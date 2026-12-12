@@ -31,7 +31,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   TM Overheat). Built by `tools/ashen/gen_badge4.py` + hand-written scripts.inc files.
 - Done: badge 5 chapter — Glassfields slag roadblock (VAR_HIGHWAY_STATE, opened by Bram's badge), Old Highway
   (Route 113 layout), Lanternrow (Fallarbor layout): Corin + Covenant herald arrival battle (2 slots by starter),
-  Lantern Press (manifest), black-market move tutor (¥2000 relearner), Vesper's gym (Mossdeep gym, rotating
+  Lantern Press (manifest), black-market move tutor (¥2000 relearner), Vesper's gym (own floor plan, see LANTERNROW GYM; rotating
   statues, Psychic Terrain, Veil Badge, TM Calm Mind), then her reading warps to CoreMemory (Space Center 1F
   layout, sepia tint): the parent tries to vent the Core, "the DIRECTOR'S KEY" locks the safeties.
   Built by `tools/ashen/gen_badge5.py` + hand-written scripts.inc files.
@@ -458,6 +458,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `src/data/ashen_rustline_gym.h` (written by the generator) and scan the whole map on this map; never use FloorTile 0x21A as
   floor (it toggles). SetAltBarriers = `special MauvilleGymSetDefaultBarriers` (one flip). Puzzle from an annealing search
   (longest route, no soft-locks): switches 4 (0,19), 2 (14,24), 1 (14,10); Nadia 8,2; door 7-8,29.
+  LANTERNROW GYM (`tools/ashen/gen_gym_lanternrow.py`): LAYOUT_LANTERNROW_GYM 28x36, rooms joined only by teleport pads,
+  walls/shading by an autotiler learned from vanilla Mossdeep gym; Vesper's dais (x 21-25 rows 4-8, pad 21,6 =
+  WarpToEntrance -> 13,33) stamped in place. Four 2x2 statue loops (two statues each, a switch press moves them one step
+  round) guard one-wide passages: purple (8,22) x2, yellow (17,22) x1, green (22,15, west column) x2, red (11,13) x3;
+  orange blocks (0x214) close the loop sides. The generator searches (position, presses mod 4): no soft-locks, 101-step
+  route (ASHEN_ROUTE=file dumps it for a headless walk). CoreMemory's return warp follows Vesper (23,8).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

@@ -10060,6 +10060,17 @@
       "border_filepath": "data/layouts/RustlineGym/border.bin",
       "blockdata_filepath": "data/layouts/RustlineGym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LANTERNROW_GYM",
+      "name": "LanternrowGym_Layout",
+      "width": 28,
+      "height": 36,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MossdeepGym",
+      "border_filepath": "data/layouts/LanternrowGym/border.bin",
+      "blockdata_filepath": "data/layouts/LanternrowGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
