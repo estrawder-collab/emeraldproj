@@ -87,8 +87,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (flags FLAG_HIDDEN_ITEM_ASHEN_RAD_01-24 = 0x27B-0x292; re-run after map edits). ITEM_DOWSING_MACHINE is renamed GEIGER
   COUNTER; Fern gives it with the soil report (story 11; saves past that get it on the next talk).
 - Done: ending-dependent postgame (`tools/ashen/gen_postgame_reach.py` + hand-written scripts.inc). NORTH REACH = Route 115
-  layout joined to Brineworks' top edge (offset 0); Brineworks' north road is fenced (coord triggers on row 1, VAR_NORTH_REACH_STATE
-  0x40B8 = 0) until Brineworks_OnTransition sees story 39. BURN: grey ASH tint (`AshenEndingTint`, fieldmap.c: every withered map +
+  layout joined to Brineworks' top edge (offset 0); Brineworks' north road is fenced (a real fence on row 2, taken down by Brineworks_OnLoad;
+  VAR_NORTH_REACH_STATE 0x40B8 is still set at 39 but nothing reads it now). BURN: grey ASH tint (`AshenEndingTint`, fieldmap.c: every withered map +
   North Reach), WEATHER_VOLCANIC_ASH set on transition, Covenant elder/settler at NEW CINDERHALL's hearth (sign 16,64), trainers
   FLINT/VESTA/GRIT. SEAL: withered maps at half tint strength, North Reach full colour; Lantern Press volunteer, soil tester,
   trainers PIPPA/MASON/OKORO. Both: CALLOWAY (fled the Spire) at the grove (13,7), lv 83-85 (Burn team holds rad items); beating
@@ -299,8 +299,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   BRINEWORKS (`tools/ashen/gen_brineworks.py`, stamps from the pre-redesign layout at git f041b18a): 40x50 (was 40x60)
   harbour slum behind a sea wall (west x 0-4 sea). Two-wide road grid: N-S x 20-21 full height (north edge -> North Reach,
   south edge -> Hollow Road) and x 30-31 rows 12-44; E-W rows 12-13 (east edge -> Floodgate Road) and rows 30-31.
-  Purification Tower 12,10/13,10 (NW block), gym 26,10, clinic 24,18 (heal 24,19), mart 27,18. Arrival triggers x 37 rows
-  8-13 (rat 32,12, king 34,12, Juno 33,11, Tal 33,13, Wren 35,11); north fence triggers x 18-23 row 1. Pipe King 32,41,
+  Purification Tower 12,10/13,10 (NW block), gym 26,10, clinic 23,18 (heal 23,19), mart 27,18 (both full 4-wide stamps).
+  Arrival triggers x 37 rows 8-13 (rat 32,12, king 34,12, Juno 33,11, Tal 33,13, Wren 35,11). NORTH FENCE: a real iron fence
+  across the north road (row 2, x 18-23, signs on it) that Brineworks_OnLoad replaces with road at story 39 (check_reach
+  can't see that, so Brineworks shows SPLIT up-edge findings and North Reach UNREACHED: fine). Groves have even heights
+  (top + trunk); stray stamp sign posts without a sign event become ground. Floodgate Road's west end bends down to rows
+  11-13 to meet the cross street. Pipe King 32,41,
   postgame twins 11,12 / 14,12, Corin 9,11.
   OLD QUARTER (`tools/ashen/gen_oldquarter.py`, own LAYOUT_OLD_QUARTER; resets gTileset_Petalburg to REV first, then draws
   GRAVESTONE metatiles into it with tsedit: headstone, stone cross, broken stone, palette 3, COVERED layer): 36x30 cathedral

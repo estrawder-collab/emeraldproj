@@ -33,15 +33,24 @@ for x0, y0 in [(1, 3), (0, 14), (2, 24), (1, 37), (3, 45)]:
     put(x0, y0, 0x150); put(x0 + 1, y0, 0x151); put(x0, y0 + 1, 0x158); put(x0 + 1, y0 + 1, 0x159)
 
 # ---------------- trees ----------------
-def grove(x0, y0, x1, y1):
-    for x in range(x0, x1 + 1, 2):
-        for y in range(y0, y1 + 1):
-            r = y - y0
-            a, b = (0x1CE, 0x1CF) if r == 0 else (0x1D6, 0x1D7) if r == 1 else (0x1DC, 0x1DD) if r % 2 == 0 else (0x1D4, 0x1D5)
-            put(x, y, a)
-            if x + 1 <= x1: put(x + 1, y, b)
+TREES = set()
+def grove(x0, y0, x1, y1):                 # even heights: every tree gets its top and its trunk
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1): TREES.add((x, y))
 grove(8, 46, 17, 49); grove(24, 46, 39, 49); grove(38, 14, 39, 45)
-grove(24, 0, 39, 4); grove(8, 0, 17, 1)
+grove(24, 0, 39, 3); grove(8, 0, 17, 1)
+TOPS = {}
+for (x, y) in TREES:                      # rows pair up from the top of each grove
+    y0 = y
+    while (x, y0 - 1) in TREES: y0 -= 1
+    TOPS[(x, y)] = (y - y0) % 2 == 0
+for (x, y) in sorted(TREES):
+    left = (x % 2 == 0)
+    if TOPS[(x, y)]:
+        a, b = (0x1D4, 0x1D5) if (y == 0 or (x, y - 1) in TREES) else (0x1D6, 0x1D7)
+    else:
+        a, b = (0x1DC, 0x1DD) if (y == H - 1 or (x, y + 1) in TREES) else (0x1E6, 0x1E7)
+    put(x, y, a if left else b)
 
 # ---------------- roads ----------------
 road = set()
@@ -70,8 +79,8 @@ STAMPS = [
     ((7, 7, 10, 9), (8, 2)),       # the Purification Tower (doors old 11,15 / 12,15)
     ((24, 15, 6, 5), (23, 6)),     # gym (door old 27,19)
     ((31, 15, 5, 5), (32, 6)),     # locked house (old 33,19)
-    ((15, 35, 3, 4), (23, 15)),    # clinic (door old 16,38)
-    ((15, 42, 3, 4), (26, 15)),    # mart (door old 16,45)
+    ((15, 35, 4, 4), (22, 15)),    # clinic (door old 16,38)
+    ((15, 42, 4, 4), (26, 15)),    # mart (door old 16,45)
     ((9, 25, 9, 6), (9, 15)),      # long locked building (old 13,30)
     ((28, 24, 5, 5), (33, 15)),    # locked house with beds (old 30,28)
     ((24, 30, 7, 5), (22, 23)),    # school (old 27,34)
@@ -104,19 +113,19 @@ for o in d['object_events']:
     if o['local_id'] in POS: o['x'], o['y'] = POS[o['local_id']]
     if o['local_id'] == 'LOCALID_BRINE_KING': o['movement_type'] = 'MOVEMENT_TYPE_FACE_LEFT'
     if o['local_id'] == 'LOCALID_BRINE_POST_CORIN': o['movement_type'] = 'MOVEMENT_TYPE_FACE_LEFT'
-WARPS = [(26, 10), (12, 10), (13, 10), (24, 18), (27, 18)]   # gym, tower x2, clinic, mart (same order as before)
+WARPS = [(26, 10), (12, 10), (13, 10), (23, 18), (27, 18)]   # gym, tower x2, clinic, mart (same order as before)
 for w, (x, y) in zip(d['warp_events'], WARPS): w['x'], w['y'] = x, y
 def trig(x, y, var, val, s): return {'type': 'trigger', 'x': x, 'y': y, 'elevation': 3, 'var': var, 'var_value': val, 'script': s}
-d['coord_events'] = [trig(37, y, 'VAR_ASHEN_STORY', '20', 'Brineworks_EventScript_ArrivalScene') for y in range(8, 14)] + \
-                    [trig(x, 1, 'VAR_NORTH_REACH_STATE', '0', 'Brineworks_EventScript_NorthFence') for x in range(18, 24)]
+d['coord_events'] = [trig(37, y, 'VAR_ASHEN_STORY', '20', 'Brineworks_EventScript_ArrivalScene') for y in range(8, 14)]
 bg = []
 def sign(x, y, s): bg.append({'type': 'sign', 'x': x, 'y': y, 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY', 'script': s})
 SIGNS = {'Brineworks_EventScript_GymSign': (22, 10), 'Brineworks_EventScript_TowerSign': (16, 11),
          'Brineworks_EventScript_CitySign': (19, 45), 'Brineworks_EventScript_RoadSign': (36, 14),
          'Brineworks_EventScript_SchoolSign': (29, 27), 'Brineworks_EventScript_GangSign': (15, 27)}
 for s, (x, y) in SIGNS.items(): put(x, y, 0x003); sign(x, y, s)
-for x in (25,): sign(x, 18, 'Common_EventScript_ShowPokemonCenterSign')
-for x in (28,): sign(x, 18, 'Common_EventScript_ShowPokemartSign')
+for x in range(18, 24): sign(x, 2, 'Brineworks_EventScript_NorthFence')
+for x in (24, 25): sign(x, 18, 'Common_EventScript_ShowPokemonCenterSign')
+for x in (28, 29): sign(x, 18, 'Common_EventScript_ShowPokemartSign')
 for old_door, (so, sn) in [((13, 30), ((9, 25), (9, 15))), ((27, 34), ((24, 30), (22, 23))), ((33, 19), ((31, 15), (32, 6))),
                            ((9, 38), ((7, 34), (9, 23))), ((30, 28), ((28, 24), (33, 15))), ((5, 51), ((3, 43), (9, 34))),
                            ((26, 46), ((24, 42), (22, 34)))]:
@@ -124,10 +133,17 @@ for old_door, (so, sn) in [((13, 30), ((9, 25), (9, 15))), ((27, 34), ((24, 30),
 for b in d['bg_events']:
     if b['type'] == 'hidden_item': b['x'], b['y'] = 21, 17; bg.append(b)
 d['bg_events'] = bg
+signed = {(b['x'], b['y']) for b in bg if b['type'] == 'sign'}
+# the chain-link fence across the north road (Rustboro's iron fence pieces); Brineworks_OnLoad takes it down at story 39
+for x in range(18, 24):
+    out[2][x] = (0x2BE if x == 18 else 0x352 if x == 23 else 0x2A7) | (1 << 10) | (3 << 12)
+for y in range(H):                 # sign posts a stamp brought along without a sign event: plain ground
+    for x in range(W):
+        if (out[y][x] & 0x3FF) == 0x003 and (x, y) not in signed: put(x, y, 0x2BB)
 open(p, 'w').write(json.dumps(d, indent=2, ensure_ascii=False) + '\n')
 open('data/layouts/Brineworks/map.bin', 'wb').write(struct.pack('<%dH' % (W * H), *[v for row in out for v in row]))
 hl = json.load(open('src/data/heal_locations.json'))
 for h in hl['heal_locations']:
-    if h['id'] == 'HEAL_LOCATION_BRINEWORKS_CLINIC': h['x'], h['y'] = 24, 19
+    if h['id'] == 'HEAL_LOCATION_BRINEWORKS_CLINIC': h['x'], h['y'] = 23, 19
 open('src/data/heal_locations.json', 'w').write(json.dumps(hl, indent=2, ensure_ascii=False) + '\n')
 print('ok')

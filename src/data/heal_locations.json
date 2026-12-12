@@ -403,7 +403,7 @@
     {
       "id": "HEAL_LOCATION_BRINEWORKS_CLINIC",
       "map": "MAP_BRINEWORKS",
-      "x": 24,
+      "x": 23,
       "y": 19,
       "respawn_map": "MAP_BRINEWORKS_CLINIC",
       "respawn_npc": "LOCALID_BRINE_NURSE"

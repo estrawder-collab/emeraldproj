@@ -307,7 +307,7 @@
       "dest_warp_id": "1"
     },
     {
-      "x": 24,
+      "x": 23,
       "y": 18,
       "elevation": 0,
       "dest_map": "MAP_BRINEWORKS_CLINIC",
@@ -375,60 +375,6 @@
       "var": "VAR_ASHEN_STORY",
       "var_value": "20",
       "script": "Brineworks_EventScript_ArrivalScene"
-    },
-    {
-      "type": "trigger",
-      "x": 18,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_NORTH_REACH_STATE",
-      "var_value": "0",
-      "script": "Brineworks_EventScript_NorthFence"
-    },
-    {
-      "type": "trigger",
-      "x": 19,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_NORTH_REACH_STATE",
-      "var_value": "0",
-      "script": "Brineworks_EventScript_NorthFence"
-    },
-    {
-      "type": "trigger",
-      "x": 20,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_NORTH_REACH_STATE",
-      "var_value": "0",
-      "script": "Brineworks_EventScript_NorthFence"
-    },
-    {
-      "type": "trigger",
-      "x": 21,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_NORTH_REACH_STATE",
-      "var_value": "0",
-      "script": "Brineworks_EventScript_NorthFence"
-    },
-    {
-      "type": "trigger",
-      "x": 22,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_NORTH_REACH_STATE",
-      "var_value": "0",
-      "script": "Brineworks_EventScript_NorthFence"
-    },
-    {
-      "type": "trigger",
-      "x": 23,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_NORTH_REACH_STATE",
-      "var_value": "0",
-      "script": "Brineworks_EventScript_NorthFence"
     }
   ],
   "bg_events": [
@@ -482,6 +428,62 @@
     },
     {
       "type": "sign",
+      "x": 18,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Brineworks_EventScript_NorthFence"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Common_EventScript_ShowPokemonCenterSign"
+    },
+    {
+      "type": "sign",
       "x": 25,
       "y": 18,
       "elevation": 0,
@@ -491,6 +493,14 @@
     {
       "type": "sign",
       "x": 28,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Common_EventScript_ShowPokemartSign"
+    },
+    {
+      "type": "sign",
+      "x": 29,
       "y": 18,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

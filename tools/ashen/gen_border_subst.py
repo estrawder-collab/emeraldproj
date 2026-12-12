@@ -160,9 +160,11 @@ def main():
             pen = np.where(same, 0.0, np.where(cbeh_a == normal, 3000.0, 1e12))
             cost = np.where(cand_ok, d + pen, 1e13)
             best = int(cost.argmin())
-            fb = [g for g in sorted(ground[key], key=lambda g: -ground[key][g])
-                  if cand_ok[g] and cbeh[g] in (nbeh[mid], normal)]
-            fb = fb[0] if fb else best
+            # fallback: the closest-looking of the edge's commonest grounds or plain grass (a scorched-grass cell next
+            # to a paved town should become grass, not a paving square)
+            fb = [g for g in sorted(ground[key], key=lambda g: -ground[key][g])[:4] + [0x001]
+                  if g < len(cbeh) and cand_ok[g] and cbeh[g] in (nbeh[mid], normal)]
+            fb = min(fb, key=lambda g: d[g]) if fb else best
             res[mid] = (best, float(cost[best]), fb, d[best] == 0, float(shape[best]))
         # no look-alike (a rail car next to a road): show the edge's own ground instead, and grow that over the
         # rest of the same structure so no fragments are left

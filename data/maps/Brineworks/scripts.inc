@@ -2,8 +2,21 @@
 @ who keep the truce. Story 20 -> 21 on arrival.
 
 Brineworks_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, Brineworks_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, Brineworks_OnTransition
 	.byte 0
+
+@ The chain-link fence across the north road (row 2, drawn by gen_brineworks.py) comes down after the Requiem choice.
+Brineworks_OnLoad:
+	goto_if_lt VAR_ASHEN_STORY, 39, Brineworks_EventScript_OnLoadEnd
+	setmetatile 18, 2, 0x2BB, FALSE
+	setmetatile 19, 2, 0x2BB, FALSE
+	setmetatile 20, 2, 0x300, FALSE
+	setmetatile 21, 2, 0x302, FALSE
+	setmetatile 22, 2, 0x2BB, FALSE
+	setmetatile 23, 2, 0x2BB, FALSE
+Brineworks_EventScript_OnLoadEnd:
+	end
 
 @ Postgame (story 39): the twins at the Purification Tower, CORIN at the pipes, WREN moves into the gym.
 Brineworks_OnTransition:
@@ -15,19 +28,12 @@ Brineworks_OnTransition:
 Brineworks_EventScript_TransitionEnd:
 	end
 
-@ The north road (to NORTH REACH) is fenced until the Requiem choice (story 39 sets VAR_NORTH_REACH_STATE above).
+@ The north road (to NORTH REACH) is fenced until the Requiem choice: a real fence (OnLoad), these are its signs.
 Brineworks_EventScript_NorthFence::
-	lockall
-	msgbox Brineworks_Text_NorthFence, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, Brineworks_Movement_StepBackSouth
-	waitmovement 0
-	releaseall
+	goto_if_ge VAR_ASHEN_STORY, 39, Brineworks_EventScript_NorthFenceGone
+	msgbox Brineworks_Text_NorthFence, MSGBOX_SIGN
+Brineworks_EventScript_NorthFenceGone:
 	end
-
-Brineworks_Movement_StepBackSouth:
-	walk_down
-	step_end
 
 Brineworks_Text_NorthFence:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A chain-link fence crosses the\n"
