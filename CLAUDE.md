@@ -181,7 +181,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   TRAINER_CLASS_TEAM_ROCKET_FRLG is renamed "HALCYON" in `src/battle_main.c` (unused in Emerald) for Halcyon security.
 - Done: badge 9 chapter — Skyway east edge (sign turns you back on story 27-29) -> Spire Road (Route 120 layout, Skyway's
   right edge at offset 0; its right edge rows 52-61 lead to the city at offset 40, cave entrances sealed) -> Halcyon
-  Spire district (Lilycove layout, UNTINTED: the only clean place): Wren's arrival plan; clinic (PC), mart (contest hall
+  Spire district (Lilycove layout, now LAYOUT_HALCYON_SPIRE; UNTINTED: the only clean place): Wren's arrival plan; clinic (PC), mart (contest hall
   door), Museum of Renewal (museum 1F, propaganda). The Spire = Lilycove Dept Store 1F-5F + rooftop (elevator signs
   only): 1F lobby, Wren's truck fire draws off the escalator guard; 2F PR, 3F archives, 4F security (one forced trainer
   per floor on the escalator path); 5F Director's desk -> CINDERHALL RENEWAL PLAN (dated six months before the
@@ -319,6 +319,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (29,4 / 36,3), lookout on the far platform 35,4. SW: the parked express = gym 11,18, cordon at 11,19. SE: Skye's hangar
   pylon 28,15 (ladder 28,17-18). South lane rows 20-21; big dead trees. Arrival triggers x 1 rows 6-10 (Calloway 5,9),
   east triggers x 39 rows 7-10. Stamps skip forest/ground cells (BG set in the generator).
+  HALCYON SPIRE (`tools/ashen/gen_halcyonspire.py`, own LAYOUT_HALCYON_SPIRE 80x40, stamps from Lilycove at REV): the core
+  (x 0-47, rows 0-26) is one flat level; the harbor (rows 27+) and the east terraces/beach (x 48+) are the old cells, joined
+  cell by cell (fence stubs where the old side is a ledge/cliff). Spire door 23,6 over a paved plaza; museum doors 6,5/7,5
+  (steps flattened to level 3); Core Lift 35,6 (trigger 35,7); office 40,6, houses 41,12 / 37,23, hotel 20,24, club 31,23
+  (LockedDoor); clinic 4,22 (heal 4,23, epilogue Wren 5,23); mart 13,25. Boulevard rows 15-17 from the Spire Road gate
+  (x 0-3 rows 12-19, arrival triggers x 1 rows 12-19, Wren 4,16; (0,14) fenced: Spire Road has a ledge there). Relay door
+  12,32 unchanged.
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are

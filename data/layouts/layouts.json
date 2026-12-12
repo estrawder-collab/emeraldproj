@@ -9565,6 +9565,17 @@
       "border_filepath": "data/layouts/Skyway/border.bin",
       "blockdata_filepath": "data/layouts/Skyway/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_SPIRE",
+      "name": "HalcyonSpire_Layout",
+      "width": 80,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lilycove",
+      "border_filepath": "data/layouts/HalcyonSpire/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonSpire/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

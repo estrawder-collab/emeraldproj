@@ -427,8 +427,8 @@
     {
       "id": "HEAL_LOCATION_HALCYON_SPIRE_CLINIC",
       "map": "MAP_HALCYON_SPIRE",
-      "x": 24,
-      "y": 15,
+      "x": 4,
+      "y": 23,
       "respawn_map": "MAP_HALCYON_SPIRE_CLINIC",
       "respawn_npc": "LOCALID_SPIRE_NURSE"
     }
