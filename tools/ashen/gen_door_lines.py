@@ -39,8 +39,8 @@ DOORS = {
         (23, 19): 'Boarded shut. Seed packets are still pinned to the door: sunflowers, beans, squash.|Nothing grew.',
     },
     'Glassfields': {
-        (13, 113): 'The door is boarded shut. Ash has drifted against it.',
-        (26, 18): 'Boarded shut. A survey stake is driven into the step, flagged in HALCYON orange.',
+        (30, 106): 'The door is boarded shut. Ash has drifted against it.',
+        (29, 18): 'Boarded shut. A survey stake is driven into the step, flagged in HALCYON orange.',
     },
     'SaltgateDocks': {
         (12, 19): 'The door is boarded shut. Ash has piled against it.',

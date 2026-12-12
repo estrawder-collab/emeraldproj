@@ -34,8 +34,8 @@
     {
       "local_id": "LOCALID_GLASS_CELINA",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
-      "x": 20,
-      "y": 132,
+      "x": 12,
+      "y": 128,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -62,7 +62,7 @@
     {
       "local_id": "LOCALID_GLASS_HEIDI",
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
-      "x": 28,
+      "x": 24,
       "y": 51,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
@@ -76,8 +76,8 @@
     {
       "local_id": "LOCALID_GLASS_BECKY",
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
-      "x": 32,
-      "y": 66,
+      "x": 22,
+      "y": 70,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_ROTATE_CLOCKWISE",
       "movement_range_x": 0,
@@ -90,8 +90,8 @@
     {
       "local_id": "LOCALID_GLASS_BRYAN",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 29,
-      "y": 77,
+      "x": 22,
+      "y": 82,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
       "movement_range_x": 0,
@@ -104,8 +104,8 @@
     {
       "local_id": "LOCALID_GLASS_BRANDEN",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
-      "x": 37,
-      "y": 77,
+      "x": 35,
+      "y": 90,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -118,8 +118,8 @@
     {
       "local_id": "LOCALID_GLASS_SCAVENGER",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 8,
-      "y": 91,
+      "x": 10,
+      "y": 90,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
@@ -132,8 +132,8 @@
     {
       "local_id": "LOCALID_GLASS_TRUCKER",
       "graphics_id": "OBJ_EVENT_GFX_MAN_4",
-      "x": 20,
-      "y": 114,
+      "x": 22,
+      "y": 110,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
@@ -146,7 +146,7 @@
     {
       "local_id": "LOCALID_GLASS_HIKER",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 14,
+      "x": 12,
       "y": 56,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_RIGHT",
@@ -173,8 +173,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
-      "x": 22,
-      "y": 5,
+      "x": 25,
+      "y": 22,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -187,8 +187,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
-      "x": 23,
-      "y": 5,
+      "x": 26,
+      "y": 22,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -201,8 +201,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 33,
-      "y": 104,
+      "x": 36,
+      "y": 102,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -215,8 +215,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
-      "x": 18,
-      "y": 5,
+      "x": 29,
+      "y": 22,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -229,8 +229,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
-      "x": 19,
-      "y": 5,
+      "x": 30,
+      "y": 22,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -243,8 +243,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 12,
-      "y": 54,
+      "x": 3,
+      "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -257,8 +257,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 3,
-      "y": 114,
+      "x": 36,
+      "y": 123,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -271,8 +271,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",
-      "x": 22,
-      "y": 21,
+      "x": 8,
+      "y": 52,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -285,8 +285,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 19,
-      "y": 118,
+      "x": 23,
+      "y": 121,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -328,8 +328,8 @@
     {
       "local_id": "LOCALID_STATIC_GLASSFIELDS",
       "graphics_id": "OBJ_EVENT_GFX_CAMPER",
-      "x": 23,
-      "y": 74,
+      "x": 16,
+      "y": 70,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -373,79 +373,47 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 24,
-      "y": 126,
+      "x": 12,
+      "y": 7,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_SouthSign"
-    },
-    {
-      "type": "sign",
-      "x": 7,
-      "y": 66,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_KilnSign"
-    },
-    {
-      "type": "sign",
-      "x": 13,
-      "y": 6,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Glassfields_EventScript_NorthSign"
     },
     {
       "type": "sign",
-      "x": 16,
-      "y": 114,
+      "x": 5,
+      "y": 64,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_BoardedHouseSign"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Glassfields_EventScript_KilnSign"
     },
     {
       "type": "sign",
-      "x": 13,
-      "y": 113,
+      "x": 12,
+      "y": 130,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_DoorLine2"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Glassfields_EventScript_SouthSign"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 84,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Glassfields_EventScript_GlassTip"
     },
     {
       "type": "sign",
       "x": 31,
-      "y": 113,
+      "y": 121,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_SurveyStation"
-    },
-    {
-      "type": "sign",
-      "x": 24,
-      "y": 116,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Glassfields_EventScript_SurveyStationSign"
     },
     {
       "type": "sign",
       "x": 29,
-      "y": 87,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_SealedRuins"
-    },
-    {
-      "type": "sign",
-      "x": 19,
-      "y": 58,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_CoolingStack"
-    },
-    {
-      "type": "sign",
-      "x": 26,
       "y": 18,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
@@ -453,23 +421,55 @@
     },
     {
       "type": "sign",
-      "x": 25,
+      "x": 28,
       "y": 19,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Glassfields_EventScript_RestStopSign"
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 84,
+      "x": 5,
+      "y": 54,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_GlassTip"
+      "script": "Glassfields_EventScript_CoolingStack"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 88,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Glassfields_EventScript_SealedRuins"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 106,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Glassfields_EventScript_DoorLine2"
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 107,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Glassfields_EventScript_BoardedHouseSign"
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 119,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Glassfields_EventScript_SurveyStation"
     },
     {
       "type": "hidden_item",
-      "x": 26,
+      "x": 24,
       "y": 70,
       "elevation": 0,
       "item": "ITEM_STARDUST",
@@ -477,7 +477,7 @@
     },
     {
       "type": "hidden_item",
-      "x": 19,
+      "x": 20,
       "y": 55,
       "elevation": 0,
       "item": "ITEM_PROTEIN",
@@ -485,23 +485,23 @@
     },
     {
       "type": "hidden_item",
-      "x": 35,
-      "y": 66,
+      "x": 33,
+      "y": 90,
       "elevation": 0,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_111_RARE_CANDY"
     },
     {
       "type": "hidden_item",
-      "x": 17,
-      "y": 27,
+      "x": 11,
+      "y": 26,
       "elevation": 0,
       "item": "ITEM_GLOWING_CORE_SHARD",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_07"
     },
     {
       "type": "hidden_item",
-      "x": 18,
+      "x": 24,
       "y": 108,
       "elevation": 0,
       "item": "ITEM_GLOWING_ASH_CANDY",

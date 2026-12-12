@@ -373,6 +373,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   arrive 10,43 / 30,43). South: sea x 0-7, boarded house 10,49 (door 12,52), meadow, road rows 62-63 east to the Old
   Quarter. Darian 17,62, Billy 23,57, girl 9,56, pilgrim 33,50. Expected check findings: SPLIT up<->right (the route goes
   through Hollow Wood).
+  GLASSFIELDS (`tools/ashen/gen_glassfields.py`, LAYOUT_GLASSFIELDS on its Mauville copy, stamps from its layout at the REV in
+  the script): 40x140 desert valley walled by solid rock. Rock edges by an autotiler whose rules come from vanilla mountain
+  routes (Route 111/112/114/115/113, 8 neighbours + 2 above/below; pond-water metatiles excluded). Deep sand with scattered
+  glass/slag pieces; road x 15-16 from Rustline (bottom x 13-19) north to rows 9-10 and west to the Old Highway (junction
+  rows 6-13, roadblock 2,8/2,10 + triggers 4,8-10); branch rows 66-67 west to the Kiln (open rows 63-69). Stamps: rest stop
+  28,15 (door 29,18, sign 28,19), berry soil 24-31,22, cooling stack 4,49 in the west bay (door 5,54; bay mouth = cut tree
+  8,52 beside rock 8,53), sealed ruins 28,84 (door 31,88), boarded house 27,101 (door 30,106, sign 33,107), survey station
+  32,112 (door 34,119), oasis pool 27-30,113-121. gen_door_lines' Glassfields keys follow these doors. Harness warps take
+  y < 128 (signed byte).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
@@ -569,6 +578,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - `hl.c` — headless libmgba harness (no BizHawk): a script of boot/warp/walk/tap/peek/advw/setflag/getflag/shot/type/wild
   commands against a save; build notes at the top (run with HL_MAP=pokeemerald.map so battle addresses follow the build).
   Good for quick checks of a new map in both endings, and `type` drives the naming screen (passwords).
+- `hl.c` warp coordinates are signed bytes: warp to y < 128 and walk the rest.
 - `check_routes.py [MAP...]` — ledge-aware (one-way) reachability between every pair of a map's entrances; check_reach only
   asks "can you get in and out", which missed a gen_scars crater in Hollow Wood (26-27,20-22) that cut the only south->north
   path (the ledges only go south), so coming back from the Old Quarter you couldn't get through. Fixed by hand.
