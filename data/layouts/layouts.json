@@ -9554,6 +9554,17 @@
       "border_filepath": "data/layouts/OldQuarter/border.bin",
       "blockdata_filepath": "data/layouts/OldQuarter/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYWAY",
+      "name": "Skyway_Layout",
+      "width": 40,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Skyway/border.bin",
+      "blockdata_filepath": "data/layouts/Skyway/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

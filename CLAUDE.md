@@ -309,6 +309,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   two burnt houses on a lane (doors 23,21 / 29,21, LockedDoor) over the baptismal pool. Roads: west edge rows 12-13 (Hollow
   Road), east edge rows 16-17 (Pylon Walk); arrival triggers x 1 rows 12-13 (Osric 4,11), east-gate triggers x 35 rows 16-18.
   Scars use the gen_scars pieces (charred trees 22b-22e, scorched grass 234-240, scorched road 235-242).
+  SKYWAY (`tools/ashen/gen_skyway.py`, own LAYOUT_SKYWAY, stamps from the Fortree layout at REV, no new tiles): 40x24.
+  Long dirt road rows 9-10 (west entry rows 6-10 from Pylon Walk, east rows 7-10 to Spire Road). NW: station pylon (door
+  4,4) + house on its walkway (11,4), ladder 4,6-7. North: clinic 16,7 (heal 16,8), mart 21,7. NE: two locked pylon homes
+  (29,4 / 36,3), lookout on the far platform 35,4. SW: the parked express = gym 11,18, cordon at 11,19. SE: Skye's hangar
+  pylon 28,15 (ladder 28,17-18). South lane rows 20-21; big dead trees. Arrival triggers x 1 rows 6-10 (Calloway 5,9),
+  east triggers x 39 rows 7-10. Stamps skip forest/ground cells (BG set in the generator).
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are
