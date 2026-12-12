@@ -1,7 +1,7 @@
 {
   "id": "MAP_BRINEWORKS_CLINIC",
   "name": "Brineworks_Clinic",
-  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "layout": "LAYOUT_ASHEN_CLINIC",
   "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_BRINEWORKS",
@@ -47,14 +47,14 @@
   "warp_events": [
     {
       "x": 7,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_BRINEWORKS",
       "dest_warp_id": "3"
     },
     {
       "x": 6,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_BRINEWORKS",
       "dest_warp_id": "3"

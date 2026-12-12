@@ -425,6 +425,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   an autotiler from Mt Chimney + Jagged Pass; ground 0x271 (walkable rock top). Molten core = lava 15-24, rows 0-7 (31c/289
   sides, 215/213 corners, 3a3 rim row 8); control housing 14,5-6 (Ilse 13,6 on the west platform). Halcyon's works (Magma
   machines) on the east platform; bowl rows 9-29 with outcrops; Maelis 24,19, memorial/pilgrim 21,17.
+  CLINICS + MARTS (`tools/ashen/gen_clinic_mart.py`, re-runnable): every *_Clinic of ours uses LAYOUT_ASHEN_CLINIC (14x10)
+  and every *_Mart LAYOUT_ASHEN_MART (13x9). The clinic keeps the vanilla counter block (nurse 7,2, machine, PC 10,1)
+  because the heal animation is drawn at fixed screen offsets from the player at 7,4 (also the whiteout respawn,
+  DEFAULT_POKEMON_CENTER_X/Y); new room: no escalator or emblem, stool bench west, table 10-11,5-6, door mat 6-7,9. The
+  mart keeps the clerk's counter (clerk 1,3) and clock wall; new stock layout, door mat 5-6,8.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

@@ -1,7 +1,7 @@
 {
   "id": "MAP_HALCYON_SPIRE_MART",
   "name": "HalcyonSpire_Mart",
-  "layout": "LAYOUT_MART",
+  "layout": "LAYOUT_ASHEN_MART",
   "music": "MUS_POKE_MART",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HALCYON_SPIRE",
@@ -46,15 +46,15 @@
   ],
   "warp_events": [
     {
-      "x": 3,
-      "y": 7,
+      "x": 5,
+      "y": 8,
       "elevation": 0,
       "dest_map": "MAP_HALCYON_SPIRE",
       "dest_warp_id": "2"
     },
     {
-      "x": 4,
-      "y": 7,
+      "x": 6,
+      "y": 8,
       "elevation": 0,
       "dest_map": "MAP_HALCYON_SPIRE",
       "dest_warp_id": "2"

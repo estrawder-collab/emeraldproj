@@ -1,7 +1,7 @@
 {
   "id": "MAP_THE_KILN_CLINIC",
   "name": "TheKiln_Clinic",
-  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "layout": "LAYOUT_ASHEN_CLINIC",
   "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_KILN",
@@ -75,7 +75,7 @@
       "local_id": "LOCALID_KILN_CLINIC_WORKER",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
       "x": 12,
-      "y": 5,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -89,14 +89,14 @@
   "warp_events": [
     {
       "x": 7,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_THE_KILN",
       "dest_warp_id": "3"
     },
     {
       "x": 6,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_THE_KILN",
       "dest_warp_id": "3"

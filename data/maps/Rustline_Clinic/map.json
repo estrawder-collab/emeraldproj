@@ -1,7 +1,7 @@
 {
   "id": "MAP_RUSTLINE_CLINIC",
   "name": "Rustline_Clinic",
-  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "layout": "LAYOUT_ASHEN_CLINIC",
   "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_RUSTLINE",
@@ -32,8 +32,8 @@
     {
       "local_id": "LOCALID_RUSTLINE_CLINIC_MECHANIC",
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 10,
-      "y": 6,
+      "x": 8,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -47,14 +47,14 @@
   "warp_events": [
     {
       "x": 7,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_RUSTLINE",
       "dest_warp_id": "1"
     },
     {
       "x": 6,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_RUSTLINE",
       "dest_warp_id": "1"

@@ -1,7 +1,7 @@
 {
   "id": "MAP_GARDENSHADE_CLINIC",
   "name": "Gardenshade_Clinic",
-  "layout": "LAYOUT_POKEMON_CENTER_1F",
+  "layout": "LAYOUT_ASHEN_CLINIC",
   "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GARDENSHADE",
@@ -47,14 +47,14 @@
   "warp_events": [
     {
       "x": 7,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_GARDENSHADE",
       "dest_warp_id": "2"
     },
     {
       "x": 6,
-      "y": 8,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_GARDENSHADE",
       "dest_warp_id": "2"
