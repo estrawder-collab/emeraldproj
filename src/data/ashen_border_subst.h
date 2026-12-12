@@ -570,13 +570,9 @@ static const u16 sBorder_OldRailBridge_Rustline[][2] = {
     {690, 1}, // 16757
 };
 static const u16 sBorder_OldRailBridge_Slateport[][2] = {
-    {568, 1}, // 24556
-    {618, 1}, // 24297
     {624, 1}, // 25598
     {625, 1}, // 14541
     {626, 1}, // 26614
-    {661, 1}, // 17543
-    {662, 1}, // 19374
 };
 static const u16 sBorder_Petalburg_Fortree[][2] = {
     {554, 198}, // 0

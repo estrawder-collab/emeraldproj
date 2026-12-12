@@ -21,7 +21,7 @@
     },
     {
       "map": "MAP_SALTGATE_DOCKS",
-      "offset": 0,
+      "offset": -10,
       "direction": "down"
     }
   ],

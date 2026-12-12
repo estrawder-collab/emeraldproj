@@ -353,8 +353,8 @@
     {
       "id": "HEAL_LOCATION_SALTGATE_DOCKS",
       "map": "MAP_SALTGATE_DOCKS",
-      "x": 21,
-      "y": 45,
+      "x": 25,
+      "y": 40,
       "respawn_map": "MAP_SALTGATE_DOCKS_PLAYER_FLAT",
       "respawn_npc": "LOCALID_FLAT_LANDLADY",
       "respawn_x": 4,
@@ -363,7 +363,7 @@
     {
       "id": "HEAL_LOCATION_SALTGATE_CLINIC",
       "map": "MAP_SALTGATE_DOCKS",
-      "x": 19,
+      "x": 22,
       "y": 20,
       "respawn_map": "MAP_SALTGATE_DOCKS_CLINIC",
       "respawn_npc": "LOCALID_SALTGATE_NURSE"
