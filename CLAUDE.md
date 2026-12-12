@@ -482,6 +482,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - `hl.c` — headless libmgba harness (no BizHawk): a script of boot/warp/walk/tap/peek/advw/setflag/getflag/shot/type/wild
   commands against a save; build notes at the top (run with HL_MAP=pokeemerald.map so battle addresses follow the build).
   Good for quick checks of a new map in both endings, and `type` drives the naming screen (passwords).
+- `check_routes.py [MAP...]` — ledge-aware (one-way) reachability between every pair of a map's entrances; check_reach only
+  asks "can you get in and out", which missed a gen_scars crater in Hollow Wood (26-27,20-22) that cut the only south->north
+  path (the ledges only go south), so coming back from the Old Quarter you couldn't get through. Fixed by hand.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
