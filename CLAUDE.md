@@ -434,6 +434,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (12x8) on own layouts in GenericBuilding house art (rule-built walls + stamped cabinets, drawers, TV, sink, fridge, tables,
   rug set, plants); Skyway Hangar (12x7) and Skyway House (10x6) in tree-house wood with the trunk pushed east. Skyway_Car's
   warpsilent into the hangar (2,4) is rewritten by the script.
+  ROOMS (`tools/ashen/gen_rooms.py`, re-runnable): Gardenshade Lab (15x11, Lab art: shelves, PC desk, notes, the old
+  starter machine as the soil analyser, towers, boxes; the 15 lab signs follow their furniture), Rustline Workshop (14x9,
+  BikeShop art: counter east, uncle 10,2), Wellness Office (13x8, Shop art: counter, clerk 3,2, planters).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

@@ -1,7 +1,7 @@
 {
   "id": "MAP_RUSTLINE_WORKSHOP",
   "name": "Rustline_Workshop",
-  "layout": "LAYOUT_MAUVILLE_CITY_BIKE_SHOP",
+  "layout": "LAYOUT_RUSTLINE_WORKSHOP",
   "music": "MUS_VERDANTURF",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_RUSTLINE",
@@ -18,8 +18,8 @@
     {
       "local_id": "LOCALID_WORKSHOP_WREN",
       "graphics_id": "OBJ_EVENT_GFX_BOY_2",
-      "x": 5,
-      "y": 5,
+      "x": 4,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -32,8 +32,8 @@
     {
       "local_id": "LOCALID_WORKSHOP_UNCLE",
       "graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
-      "x": 9,
-      "y": 3,
+      "x": 10,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -46,14 +46,14 @@
   ],
   "warp_events": [
     {
-      "x": 3,
+      "x": 6,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_RUSTLINE",
       "dest_warp_id": "2"
     },
     {
-      "x": 4,
+      "x": 7,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_RUSTLINE",
