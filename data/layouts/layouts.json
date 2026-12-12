@@ -10049,6 +10049,17 @@
       "border_filepath": "data/layouts/TheKilnGymB1F/border.bin",
       "blockdata_filepath": "data/layouts/TheKilnGymB1F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUSTLINE_GYM",
+      "name": "RustlineGym_Layout",
+      "width": 16,
+      "height": 30,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MauvilleGym",
+      "border_filepath": "data/layouts/RustlineGym/border.bin",
+      "blockdata_filepath": "data/layouts/RustlineGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

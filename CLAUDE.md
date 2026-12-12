@@ -18,7 +18,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   landlady whiteout scene, player family name, overworld wild encounters.
 - Done: badge 2 chapter — Old Rail Bridge (Route 110 layout, ground path; Saltgate connects up to it) and
   Rustline (Mauville layout): eviction scene + Wren, Wren's workshop, depot guard, wrecked Core Shuttle
-  car (assessor fight, parent's engineer ID), Nadia's gym (Mauville barrier puzzle, Tailwind, Rivet Badge,
+  car (assessor fight, parent's engineer ID), Nadia's gym (Mauville barriers on her own floor plan, see RUSTLINE GYM; Tailwind, Rivet Badge,
   TM Steel Wing), clinic, mart. Built by `tools/ashen/gen_badge2.py` + hand-written scripts.inc files.
 - Done: badge 3 chapter — Rustline west checkpoint (Wren's fake-truck distraction once story = 7),
   Withered Walk (Route 117 layout), Gardenshade (Verdanturf layout): Wren arrival scene, Halcyon decon crew,
@@ -452,6 +452,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   B1F warp i). Rising pops you out ONE TILE EAST (LavaridgeGymB1FWarpExitEffect_PopOut), so the cell east of every pit must
   be clear 1F floor (the generator asserts it). Route: (11,20) -> (12,15) -> (16,14) -> (16,10) -> (7,10) -> (6,5) -> Bram
   9,2 on the stage; ledges at x 9 (rows 8/13/18) drop from Bram back to the hall. Buried trainers lie in warp-less pits.
+  RUSTLINE GYM (`tools/ashen/gen_gym_rustline.py`): LAYOUT_RUSTLINE_GYM 16x30, Mauville dais + hall stamped, three signal
+  lines (rows 11-12/16-17/21-22: pole every 3rd column, 2-wide gates green/red/dead poles) and pole fences (236 head, 246
+  stack, 24e base) as lanes. The Mauville specials (field_specials.c) take switch coords + map size from
+  `src/data/ashen_rustline_gym.h` (written by the generator) and scan the whole map on this map; never use FloorTile 0x21A as
+  floor (it toggles). SetAltBarriers = `special MauvilleGymSetDefaultBarriers` (one flip). Puzzle from an annealing search
+  (longest route, no soft-locks): switches 4 (0,19), 2 (14,24), 1 (14,10); Nadia 8,2; door 7-8,29.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
@@ -638,7 +644,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   border tiles facing walkable ground next door), with one-way ledges, water (needs the Raft) and standing NPCs, reports
   TRAP tiles (you can get in but never out), UNREACHED triggers/signs/NPCs and POCKET warps. Known leftovers that are fine:
   ferry deck (scripted), cable-car props, surf/Rock Smash item balls, the Kiln hot-spring soakers, Nadia (the barrier
-  puzzle is checked by `check_nadia_gym.py` instead: reachable in 25 steps, no soft-locks), the postgame waters
+  puzzle is checked by `check_nadia_gym.py` instead: 98 steps, switches 4-2-1, no soft-locks), the postgame waters
   (rafting/diving/falls). Also reports SPLIT when one connection edge can't be walked to from another (HollowRoad's is
   fine: the route goes through Hollow Wood's warps). Ledge jumps ignore elevation (ShouldJumpLedge), the walker takes the
   landing tile's level. `fix_splits.py MAP` reopens a route that blast scars cut, restoring the fewest scar pieces from

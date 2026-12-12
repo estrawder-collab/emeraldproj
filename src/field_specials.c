@@ -671,27 +671,59 @@ static const struct UCoords8 sMauvilleGymSwitchCoords[] =
     { 8 + MAP_OFFSET,  9 + MAP_OFFSET}
 };
 
+// Ashen Requiem: the Rustline gym (Nadia) has its own floor plan (tools/ashen/gen_gym_rustline.py writes its switch
+// coords and size), so the switches and the barrier scan follow the current map instead of vanilla Mauville's.
+#include "data/ashen_rustline_gym.h"
+
+static bool8 AshenIsRustlineGym(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_RUSTLINE_GYM)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_RUSTLINE_GYM);
+}
+
+static const struct UCoords8 *MauvilleGymSwitches(void)
+{
+    return AshenIsRustlineGym() ? sAshenRustlineGymSwitchCoords : sMauvilleGymSwitchCoords;
+}
+
+// Scan box (map coords incl. MAP_OFFSET), end exclusive
+static void MauvilleGymScanBox(int *x0, int *y0, int *x1, int *y1)
+{
+    if (AshenIsRustlineGym())
+    {
+        *x0 = MAP_OFFSET; *y0 = MAP_OFFSET;
+        *x1 = ASHEN_RUSTLINE_GYM_WIDTH + MAP_OFFSET; *y1 = ASHEN_RUSTLINE_GYM_HEIGHT + MAP_OFFSET;
+    }
+    else
+    {
+        // All switches/barriers are within these coord ranges
+        *x0 = 0 + MAP_OFFSET; *y0 = 5 + MAP_OFFSET;
+        *x1 = 9 + MAP_OFFSET; *y1 = 17 + MAP_OFFSET;
+    }
+}
+
 // Presses the stepped-on switch and raises the rest
 void MauvilleGymPressSwitch(void)
 {
     u8 i;
+    const struct UCoords8 *coords = MauvilleGymSwitches();
     for (i = 0; i < ARRAY_COUNT(sMauvilleGymSwitchCoords); i++)
     {
         if (i == gSpecialVar_0x8004)
-            MapGridSetMetatileIdAt(sMauvilleGymSwitchCoords[i].x, sMauvilleGymSwitchCoords[i].y, METATILE_MauvilleGym_PressedSwitch);
+            MapGridSetMetatileIdAt(coords[i].x, coords[i].y, METATILE_MauvilleGym_PressedSwitch);
         else
-            MapGridSetMetatileIdAt(sMauvilleGymSwitchCoords[i].x, sMauvilleGymSwitchCoords[i].y, METATILE_MauvilleGym_RaisedSwitch);
+            MapGridSetMetatileIdAt(coords[i].x, coords[i].y, METATILE_MauvilleGym_RaisedSwitch);
     }
 }
 
 // Sets the gym barriers back to the default state; their alt state is handled by MauvilleCity_Gym_EventScript_SetAltBarriers
 void MauvilleGymSetDefaultBarriers(void)
 {
-    int x, y;
-    // All switches/barriers are within these coord ranges
-    for (y = 5 + MAP_OFFSET; y < 17 + MAP_OFFSET; y++)
+    int x, y, x0, y0, x1, y1;
+    MauvilleGymScanBox(&x0, &y0, &x1, &y1);
+    for (y = y0; y < y1; y++)
     {
-        for (x = 0 + MAP_OFFSET; x < 9 + MAP_OFFSET; x++)
+        for (x = x0; x < x1; x++)
         {
             switch (MapGridGetMetatileIdAt(x, y))
             {
@@ -781,16 +813,17 @@ void MauvilleGymSetDefaultBarriers(void)
 // Presses all switches and deactivates all beams.
 void MauvilleGymDeactivatePuzzle(void)
 {
-    int i, x, y;
-    const struct UCoords8 *switchCoords = sMauvilleGymSwitchCoords;
+    int i, x, y, x0, y0, x1, y1;
+    const struct UCoords8 *switchCoords = MauvilleGymSwitches();
     for (i = ARRAY_COUNT(sMauvilleGymSwitchCoords) - 1; i >= 0; i--)
     {
         MapGridSetMetatileIdAt(switchCoords->x, switchCoords->y, METATILE_MauvilleGym_PressedSwitch);
         switchCoords++;
     }
-    for (y = 5 + MAP_OFFSET; y < 17 + MAP_OFFSET; y++)
+    MauvilleGymScanBox(&x0, &y0, &x1, &y1);
+    for (y = y0; y < y1; y++)
     {
-        for (x = 0 + MAP_OFFSET; x < 9 + MAP_OFFSET; x++)
+        for (x = x0; x < x1; x++)
         {
             switch (MapGridGetMetatileIdAt(x, y))
             {
