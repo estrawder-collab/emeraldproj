@@ -566,3 +566,9 @@ SaltgateDocks_Text_Static:
 	.string "broke. Pass it on.$"
 
 @ <<< static
+
+@ >>> shuttle (tools/ashen/gen_shuttle.py)
+SaltgateDocks_EventScript_ShuttleStop::
+	setvar VAR_0x8008, 0
+	goto EventScript_AshenShuttleStop
+@ <<< shuttle

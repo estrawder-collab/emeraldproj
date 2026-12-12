@@ -654,6 +654,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "HalcyonSpire_EventScript_VillaSign"
+    },
+    {
+      "type": "sign",
+      "x": 45,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_ShuttleStop"
     }
   ]
 }

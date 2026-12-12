@@ -230,3 +230,9 @@ OldQuarter_Text_Static:
 	.string "The monks would, probably.$"
 
 @ <<< static
+
+@ >>> shuttle (tools/ashen/gen_shuttle.py)
+OldQuarter_EventScript_ShuttleStop::
+	setvar VAR_0x8008, 4
+	goto EventScript_AshenShuttleStop
+@ <<< shuttle

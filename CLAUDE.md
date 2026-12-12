@@ -172,6 +172,21 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   OldCinderhall_FamilyHome (12x8 GenericBuilding room): the parent's desk = the LAST LETTER (02:50 that night; Burn/Seal line
   after, FLAG_ASHEN_HOME_LETTER 0x887), the child's drawing, the TV, and the family's ARCANINE (lv 65, joins you;
   FLAG_ASHEN_HOME_ARCANINE 0x886). Flags 0x881-0x887 are system-range slots that Emerald never used.
+- Done: THE CORE SHUTTLE, postgame side quest + fast travel (`tools/ashen/gen_shuttle.py`, re-runnable; run after the town
+  generators and gen_static.py; original cells under the signs are kept in tools/ashen/shuttle_cells.json). From story 39
+  Wren's UNCLE (Rustline Workshop; hook at the top of his script) takes the job and fixes RUSTLINE's stop. Seven stops =
+  sign posts (General 0x003) placed beside each town's road: Saltgate 30,12, Rustline 7,17, Lanternrow 34,12, Brineworks
+  29,11, Old Quarter 32,19, Skyway 7,14, Halcyon Spire 45,19 (each map's <Map>_EventScript_ShuttleStop sets VAR_0x8008 and
+  jumps to EventScript_AshenShuttleStop in data/scripts/ashen_shuttle.inc). An unfixed stop gets fixed when read; a fixed one
+  offers a dynmultipush menu of the other fixed stops (ids 0x1000+i, warp to the cell south of that sign). All seven: the
+  uncle gives a LUCKY EGG and the CORE LOOP (menu entry 0x1010: Burn/Seal narration ride, back where you started).
+  Flags 0x88E quest, 0x8E3 done, stops 0x8E5-0x8EA + 0x88F. Headless: offer, fixing, a ride Lanternrow -> Rustline, the
+  reward, the full menu, CORE LOOP.
+- Done: OLD CINDERHALL polish (`tools/ashen/gen_cinderhall_polish.py`, after gen_postgame_ashfall / gen_oldhighway /
+  gen_family_home): the five other houses are the same Fallarbor house in palettes 9 / 11 / 6 of gTileset_OldHighway (new
+  metatiles, same tiles; red-brown with glowing windows, ash grey, brown), so only the family home keeps its colours; the
+  memorial plaques (15-16,8) stand in a bed of flowers. Brineworks gym WREN now hands over the RAFT if the player never took
+  it from her on the street (street Wren is gone from story 39).
 - Done: balance pass (`tools/ashen/gen_balance.py`, re-runnable; run after gen_floodgate / gen_halcyonspire). Story trainers'
   levels climb steadily and every leader's ace sits on its cap (checked per chapter). Fishing had Good/Super Rod slots but
   only the Old Rod existed: an OLD ANGLER on Floodgate Road's pier (45,16) gives the GOOD ROD, a dockhand in the Spire
@@ -620,7 +635,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x4AF; then
-  the system range: 0x881-0x887 = the family home now, 0x88E+ free, but 0x920+ are DAILY flags cleared every day) (grep `FLAG_UNUSED_`).
+  the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB+ free, but 0x920+ are DAILY flags cleared every day) (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
@@ -782,6 +797,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   lose the current battle (for testing no-whiteout paths); advw no longer revives a lead that already fainted.
   `count ITEM_ID` (mailbox 8, ASHEN_HARNESS_COUNTITEM) prints how many of an item are in the bag (only while the
   player is free).
+  Reliability (Dec 2026): `face KEY` now checks the player's facing (gObjectEvents[player] +0x18) and retries; `talk KEY` =
+  face + A and reports `ok` only if a script or battle started; `walk` takes `FU`/`FD`/`FL`/`FR` (face) like the BizHawk
+  harness (hl used to read `FU` as a 0-step walk, so "talk from below" silently did nothing); `follow 0/1` and HL_NOFOLLOW=1
+  (hl_drive's default) set FLAG_FOLLOWERS_OFF, because a big follower blocks doors and eats A presses; advw's forced-switch
+  handler picks the first healthy bench slot (gBattlerPartyIndexes) instead of always pressing Down once. hl_drive adds
+  `talk(d)`, `fight()` (advw until free) and `raft(d)` (talk, YES, tap through "pushed off", wait until on the water),
+  plus `mapfile=` for a build's own pokeemerald.map. Keys are A B SELECT START UP DOWN LEFT RIGHT or U D L R.
 - `hl.c` warp coordinates are signed bytes: warp to y < 128 and walk the rest.
 - `check_routes.py [MAP...]` — ledge-aware (one-way) reachability between every pair of a map's entrances; check_reach only
   asks "can you get in and out", which missed a gen_scars crater in Hollow Wood (26-27,20-22) that cut the only south->north

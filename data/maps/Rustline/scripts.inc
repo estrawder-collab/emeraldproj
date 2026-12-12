@@ -545,3 +545,9 @@ Rustline_Text_Static:
 	.string "STATIC.$"
 
 @ <<< static
+
+@ >>> shuttle (tools/ashen/gen_shuttle.py)
+Rustline_EventScript_ShuttleStop::
+	setvar VAR_0x8008, 1
+	goto EventScript_AshenShuttleStop
+@ <<< shuttle

@@ -2,7 +2,7 @@
 // Build: gcc -O1 tools/ashen/hl.c -lmgba -o hl (apt libmgba-dev). Screenshots go to shots/NAME.ppm (make the dir first).
 // Battle/party addresses are read from pokeemerald.map ($HL_MAP); SB1PTR/HARN are fixed (IWRAM / first EWRAM symbol).
 // Script lines: boot | warp G N X Y | setflag ID | clearflag ID | getflag ID | setvar ID V | getvar ID | tap KEY [N]
-//   | press KEY FRAMES | face KEY | wait N | shot NAME | pos | walk U3,L2 | adv [N] | advw [N] (weakens foes, the lead
+//   | press KEY FRAMES | face KEY (checked) | talk KEY (face + A, checked) | follow 0/1 | wait N | shot NAME | pos | walk U3,L2 | adv [N] | advw [N] (weakens foes, the lead
 //   can't faint and uses NIGHT SHADE) | lead N | untilfree [N] | heal | save | give SPECIES LV | item ID [QTY] | wild SPECIES LV [1 = shiny]
 //   | peek NAME N (screenshot + A, N times) | type TEXT (naming screen: starts on upper case, flips to lower after
 //   the first letter, like the game; then OK) | partyhp SLOT [HP]
@@ -33,7 +33,8 @@ static uint32_t mapsym(const char *name, uint32_t dflt)
     }
     fclose(f); return dflt;
 }
-static uint32_t PM_LO, PM_HI;   // party_menu.o's .text: a callback2 in there is the party menu
+static uint32_t PM_LO, PM_HI;
+static uint32_t PARTYIDX = 0x0200015c, AVATAR = 0x02001600, OBJS = 0x02001630;   // party_menu.o's .text: a callback2 in there is the party menu
 static void mapobj(const char *obj)
 {
     const char *path = getenv("HL_MAP"); char line[512]; FILE *f = fopen(path ? path : "pokeemerald.map", "r");
@@ -76,6 +77,29 @@ static void setflag(int id, int on)
 static void pos(int *x, int *y) { uint32_t b = r32(SB1PTR); *x = (int16_t)r16(b); *y = (int16_t)r16(b + 2); }
 static int inbattle(void) { return r32(CB2) == BATTLECB2; }
 static int hfree(void) { return r8(HARN + 19) == 1; }
+// the player's facing direction (1 S, 2 N, 3 W, 4 E) and the d-pad bit for each
+static int facing(void) { return r8(OBJS + r8(AVATAR + 5) * 0x24 + 0x18) & 15; }
+static unsigned dirkey(int d) { return d == 1 ? 1u << 7 : d == 2 ? 1u << 6 : d == 3 ? 1u << 5 : 1u << 4; }
+static int keydir(unsigned k) { return k == 1u << 7 ? 1 : k == 1u << 6 ? 2 : k == 1u << 5 ? 3 : k == 1u << 4 ? 4 : 0; }
+// turn in place and check it took (a 2-frame tap is sometimes eaten after a warp or a text box)
+static int face(unsigned k)
+{
+    int d = keydir(k);
+    for (int i = 0; i < 6 && d; i++)
+    {
+        if (facing() == d) return 1;
+        keys = k; run(2); keys = 0; run(14);
+    }
+    return d && facing() == d;
+}
+// first healthy party slot that isn't the one in battle (for a forced switch)
+static int benchslot(void)
+{
+    unsigned active = r16(PARTYIDX);
+    for (int i = 0; i < 6; i++)
+        if (i != (int)active && r16(PARTIES + i * 100 + 86) > 0 && r32(PARTIES + i * 100) != 0) return i;
+    return -1;
+}
 static void weaken(void)
 {
     for (int t = 1; t <= 3; t += 2)
@@ -104,8 +128,12 @@ static void adv(int t, int w)
         if (w && ib) weaken();
         uint32_t cb = r32(CB2);
         if (w && cb >= PM_LO && cb < PM_HI && (r8(CB2 - 4 + 0x439) & 2))
-        {   // forced switch in battle (the lead "fainted", e.g. Destiny Bond / Perish Song): send in the next one
-            tap(2, 4, 20); tap(2, 4, 20); tap(0x80, 4, 20); tap(1, 4, 20); tap(1, 4, 30); n++; continue;
+        {   // forced switch in battle (the lead "fainted", e.g. Destiny Bond / Perish Song): send in the first healthy
+            // POKeMON on the bench. The cursor starts on slot 0; step down to that slot, open its menu, SHIFT.
+            int sl = benchslot();
+            tap(2, 4, 20); tap(2, 4, 20);
+            for (int i = 0; i < (sl < 0 ? 1 : sl); i++) tap(0x80, 4, 12);
+            tap(1, 4, 20); tap(1, 4, 30); n++; continue;
         }
         uint32_t f = r32(HARN + 20);
         if (!ib && f != lastf && hfree()) stable += 4; else stable = 0;
@@ -126,6 +154,7 @@ int main(int argc, char **argv)
     BMONS = mapsym("gBattleMons", BMONS); PARTIES = mapsym("gParties", PARTIES); CB2 = mapsym("gMain", CB2 - 4) + 4;
     BATTLECB2 = mapsym("BattleMainCB2", BATTLECB2 - 1) | 1; ACTCUR = mapsym("gActionSelectionCursor", ACTCUR);
     MOVECUR = mapsym("gMoveSelectionCursor", MOVECUR); mapobj("src/party_menu.o");
+    PARTYIDX = mapsym("gBattlerPartyIndexes", PARTYIDX); AVATAR = mapsym("gPlayerAvatar", AVATAR); OBJS = mapsym("gObjectEvents", OBJS);
     core = mCoreFind(argv[1]); core->init(core); mCoreInitConfig(core, NULL);
     core->setVideoBuffer(core, fb, W); mCoreLoadFile(core, argv[1]);
     core->loadSave(core, VFileOpen(argv[2], O_RDWR)); core->reset(core);
@@ -140,6 +169,7 @@ int main(int argc, char **argv)
             for (int i = 0; i < 20; i++) tap(1, 4, 30);
             for (int i = 0; i < 1200 && !hfree(); i++) run(1);
             core->busWrite32(core, HARN, 0x41534854);
+            if (getenv("HL_NOFOLLOW")) { setflag(0x26, 1); run(30); }   // no follower POKeMON (they eat A presses)
             printf("boot free=%d\n", hfree());
         }
         else if (!strcmp(op, "warp"))
@@ -208,7 +238,21 @@ int main(int argc, char **argv)
         else if (!strcmp(op, "getvar")) printf("var %s = %u\n", a, r16(r32(SB1PTR) + OFF_VARS + (strtol(a, NULL, 0) - 0x4000) * 2));
         else if (!strcmp(op, "tap")) { int n = b[0] ? atoi(b) : 1; for (int i = 0; i < n; i++) tap(key(a), 6, 10); }
         else if (!strcmp(op, "press")) { keys = key(a); run(atoi(b)); keys = 0; run(1); }
-        else if (!strcmp(op, "face")) { tap(key(a), 2, 12); }
+        else if (!strcmp(op, "face")) { int ok = face(key(a)); printf("face %s %s\n", a, ok ? "ok" : "FAILED"); }
+        else if (!strcmp(op, "talk"))   // talk DIR: face DIR, press A, check a script started (retries; reports)
+        {
+            unsigned k = key(a); int ok = 0;
+            for (int i = 0; i < 4 && !ok; i++)
+            {
+                face(k); tap(1, 4, 2);
+                for (int t = 0; t < 40 && !ok; t++) { run(1); ok = !hfree() || inbattle(); }
+            }
+            printf("talk %s %s\n", a, ok ? "ok" : "NOTHING");
+        }
+        else if (!strcmp(op, "follow"))   // follow 0 hides the follower POKeMON (FLAG_FOLLOWERS_OFF), follow 1 brings it back
+        {
+            setflag(0x26, !atoi(a)); run(30); printf("follow %s\n", a);
+        }
         else if (!strcmp(op, "wait")) run(atoi(a));
         else if (!strcmp(op, "film")) { char nm[64]; keys = key(a); for (int i = 0; i < atoi(b); i++) { run(1); snprintf(nm, sizeof nm, "%s%03d", c, i); shot(nm); } keys = 0; run(1); }
         else if (!strcmp(op, "shot")) { shot(a); printf("shot %s\n", a); }
@@ -219,6 +263,7 @@ int main(int argc, char **argv)
         {
             for (char *seg = strtok(a, ","); seg; seg = strtok(NULL, ","))
             {
+                if (seg[0] == 'F' && seg[1]) { char fk[2] = {seg[1], 0}; if (!face(key(fk))) printf("walk: face %s failed\n", fk); continue; }
                 char dk[2] = {seg[0], 0}; int n = seg[1] ? atoi(seg + 1) : 1; unsigned k = key(dk);
                 for (int i = 0; i < n; i++)
                 {

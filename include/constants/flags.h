@@ -1404,8 +1404,8 @@
 #define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C)
 #define FLAG_SYS_CRUISE_MODE                        (SYSTEM_FLAGS + 0x2D)
 
-#define FLAG_UNUSED_0x88E                           (SYSTEM_FLAGS + 0x2E) // Unused Flag
-#define FLAG_UNUSED_0x88F                           (SYSTEM_FLAGS + 0x2F) // Unused Flag
+#define FLAG_ASHEN_SHUTTLE_QUEST (SYSTEM_FLAGS + 0x2E) // Ashen Requiem: the Core Shuttle (gen_shuttle.py)
+#define FLAG_ASHEN_SHUTTLE_HALCYON_SPIRE (SYSTEM_FLAGS + 0x2F) // Ashen Requiem: the Core Shuttle (gen_shuttle.py)
 
 #define FLAG_SYS_TV_HOME                            (SYSTEM_FLAGS + 0x30)
 #define FLAG_SYS_TV_WATCH                           (SYSTEM_FLAGS + 0x31)
@@ -1504,16 +1504,16 @@
 #define FLAG_ARRIVED_AT_NAVEL_ROCK                  (SYSTEM_FLAGS + 0x81)
 #define FLAG_LANDMARK_TRAINER_HILL                  (SYSTEM_FLAGS + 0x82)
 
-#define FLAG_UNUSED_0x8E3                           (SYSTEM_FLAGS + 0x83) // Unused Flag
+#define FLAG_ASHEN_SHUTTLE_DONE (SYSTEM_FLAGS + 0x83) // Ashen Requiem: the Core Shuttle (gen_shuttle.py)
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag
-#define FLAG_UNUSED_0x8E6                           (SYSTEM_FLAGS + 0x86) // Unused Flag
-#define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
-#define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
-#define FLAG_UNUSED_0x8E9                           (SYSTEM_FLAGS + 0x89) // Unused Flag
-#define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag
+#define FLAG_ASHEN_SHUTTLE_SALTGATE (SYSTEM_FLAGS + 0x85) // Ashen Requiem: the Core Shuttle (gen_shuttle.py)
+#define FLAG_ASHEN_SHUTTLE_RUSTLINE (SYSTEM_FLAGS + 0x86) // Ashen Requiem: the Core Shuttle (gen_shuttle.py)
+#define FLAG_ASHEN_SHUTTLE_LANTERNROW (SYSTEM_FLAGS + 0x87) // Ashen Requiem: the Core Shuttle (gen_shuttle.py)
+#define FLAG_ASHEN_SHUTTLE_BRINEWORKS (SYSTEM_FLAGS + 0x88) // Ashen Requiem: the Core Shuttle (gen_shuttle.py)
+#define FLAG_ASHEN_SHUTTLE_OLD_QUARTER (SYSTEM_FLAGS + 0x89) // Ashen Requiem: the Core Shuttle (gen_shuttle.py)
+#define FLAG_ASHEN_SHUTTLE_SKYWAY (SYSTEM_FLAGS + 0x8A) // Ashen Requiem: the Core Shuttle (gen_shuttle.py)
 #define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
 #define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
 #define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag

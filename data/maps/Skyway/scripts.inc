@@ -283,3 +283,9 @@ Skyway_Text_Static:
 	.string "month to get those.$"
 
 @ <<< static
+
+@ >>> shuttle (tools/ashen/gen_shuttle.py)
+Skyway_EventScript_ShuttleStop::
+	setvar VAR_0x8008, 5
+	goto EventScript_AshenShuttleStop
+@ <<< shuttle

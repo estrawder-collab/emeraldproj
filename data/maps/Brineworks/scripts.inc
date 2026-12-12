@@ -605,3 +605,9 @@ Brineworks_Text_Static:
 	.string "Respect.$"
 
 @ <<< static
+
+@ >>> shuttle (tools/ashen/gen_shuttle.py)
+Brineworks_EventScript_ShuttleStop::
+	setvar VAR_0x8008, 3
+	goto EventScript_AshenShuttleStop
+@ <<< shuttle

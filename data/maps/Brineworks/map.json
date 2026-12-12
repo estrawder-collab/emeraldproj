@@ -569,6 +569,14 @@
       "elevation": 0,
       "item": "ITEM_GLOWING_RAD_TONIC",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_14"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Brineworks_EventScript_ShuttleStop"
     }
   ]
 }

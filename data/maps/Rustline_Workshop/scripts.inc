@@ -34,6 +34,7 @@ Rustline_Workshop_EventScript_WrenAfterBadge::
 	end
 
 Rustline_Workshop_EventScript_Uncle::
+	goto_if_ge VAR_ASHEN_STORY, 39, EventScript_AshenShuttleUncle   @ shuttle
 	msgbox Rustline_Workshop_Text_Uncle, MSGBOX_NPC
 	end
 

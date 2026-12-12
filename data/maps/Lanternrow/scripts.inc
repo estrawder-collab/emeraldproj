@@ -310,3 +310,9 @@ Lanternrow_Text_PreacherSeal:
 	.string "our peace with it. I'm trying.$"
 
 @ <<< requiem towns
+
+@ >>> shuttle (tools/ashen/gen_shuttle.py)
+Lanternrow_EventScript_ShuttleStop::
+	setvar VAR_0x8008, 2
+	goto EventScript_AshenShuttleStop
+@ <<< shuttle

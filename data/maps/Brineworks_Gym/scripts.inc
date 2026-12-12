@@ -19,6 +19,9 @@ Brineworks_Gym_EventScript_TransitionEnd:
 Brineworks_Gym_EventScript_Wren::
 	lock
 	faceplayer
+	@ the RAFT came from street Wren after badge 6; she's in the gym now, so a player who never took it gets it here
+	checkitem ITEM_RAFT
+	call_if_eq VAR_RESULT, FALSE, Brineworks_Gym_EventScript_WrenRaft
 	goto_if_set FLAG_DEFEATED_WREN_GYM, Brineworks_Gym_EventScript_WrenRematch
 	msgbox Brineworks_Gym_Text_WrenHello, MSGBOX_DEFAULT
 	call_if_set FLAG_REQUIEM_BURN, Brineworks_Gym_EventScript_WrenBurn
@@ -26,6 +29,12 @@ Brineworks_Gym_EventScript_Wren::
 	trainerbattle_single TRAINER_WREN_1, Brineworks_Gym_Text_WrenIntro, Brineworks_Gym_Text_WrenDefeat, Brineworks_Gym_EventScript_WrenDefeated, NO_MUSIC
 	release
 	end
+
+Brineworks_Gym_EventScript_WrenRaft::
+	msgbox Brineworks_Gym_Text_WrenRaft, MSGBOX_DEFAULT
+	giveitem ITEM_RAFT
+	msgbox Brineworks_Text_ExplainRaft, MSGBOX_DEFAULT
+	return
 
 Brineworks_Gym_EventScript_WrenBurn::
 	msgbox Brineworks_Gym_Text_WrenBurn, MSGBOX_DEFAULT
@@ -338,3 +347,9 @@ Brineworks_Gym_Text_GuidePostgame:
 	.string "screens and stolen items.\p"
 	.string "And WREN doesn't run out of\n"
 	.string "rematches!$"
+
+Brineworks_Gym_Text_WrenRaft:
+	.string "WREN: Wait, you never took the raft?\n"
+	.string "I built it for you! Here. Don't\l"
+	.string "make me chase you down again.$"
+

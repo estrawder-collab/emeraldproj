@@ -778,3 +778,9 @@ HalcyonSpire_Text_StaticPost:
 	.string "name at a PC sometime.$"
 
 @ <<< static
+
+@ >>> shuttle (tools/ashen/gen_shuttle.py)
+HalcyonSpire_EventScript_ShuttleStop::
+	setvar VAR_0x8008, 6
+	goto EventScript_AshenShuttleStop
+@ <<< shuttle

@@ -424,6 +424,14 @@
       "elevation": 0,
       "item": "ITEM_MOLTEN_ASH_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_19"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Skyway_EventScript_ShuttleStop"
     }
   ]
 }
