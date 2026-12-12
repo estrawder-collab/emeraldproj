@@ -21,7 +21,8 @@ for name in json.load(open('data/maps/map_groups.json'))['gMapGroup_AshenRequiem
         global problems; problems += 1; print(f'{name}: {msg}')
     for o in m['object_events']:
         # OBJ_EVENT_GFX_SPECIES(X) = a POKeMON overworld sprite (OW_POKEMON_OBJECT_EVENTS), valid for any species
-        if o['graphics_id'] not in emer and not re.fullmatch(r'OBJ_EVENT_GFX_SPECIES\(\w+\)', o['graphics_id']): bad(f"{o.get('local_id') or 'obj@%d,%d' % (o['x'], o['y'])} uses {o['graphics_id']}, which is FRLG-only or unknown in Emerald")
+        # OBJ_EVENT_GFX_VAR_0-F = the sprite comes from VAR_OBJ_GFX_ID_0-F (set by the map's scripts)
+        if o['graphics_id'] not in emer and not re.fullmatch(r'OBJ_EVENT_GFX_(SPECIES\(\w+\)|VAR_[0-9A-F])', o['graphics_id']): bad(f"{o.get('local_id') or 'obj@%d,%d' % (o['x'], o['y'])} uses {o['graphics_id']}, which is FRLG-only or unknown in Emerald")
         if not walk(o['x'], o['y']) and o['graphics_id'] != 'OBJ_EVENT_GFX_BERRY_TREE': bad(f"{o.get('local_id') or 'obj@%d,%d' % (o['x'], o['y'])} stands on a blocked tile {o['x']},{o['y']}")
         if o['trainer_type'] != 'TRAINER_TYPE_NONE' and o['movement_type'] in D:
             dx, dy = D[o['movement_type']]

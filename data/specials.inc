@@ -177,6 +177,7 @@ gSpecials::
 	def_special ChooseStarter, waitstate=1
 	def_special ChooseStarterNoBattle, waitstate=1
 	def_special OpenAshenStatEditor, waitstate=1
+	def_special AshenCircuitPrepare
 	def_special AshenShowBadgePopup
 	def_special AshenHideBadgePopup
 	def_special AshenMT_PushNames

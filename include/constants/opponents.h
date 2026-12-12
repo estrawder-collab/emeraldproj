@@ -1056,6 +1056,7 @@
 #define TRAINER_CINDER_IVY                 TRAINER_MIKE_1
 #define TRAINER_CINDER_EMBRY               TRAINER_GRUNT_UNUSED
 #define TRAINER_CINDER_PELL                TRAINER_GINA_AND_MIA_2
+#define TRAINER_CIRCUIT_LIORA              TRAINER_TUCKER
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

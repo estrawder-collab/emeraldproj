@@ -123,6 +123,19 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   SURVEYOR PELL (Halcyon Renewal office, demolition order, lv 84-86) -> Leftovers, CRESSELIA lv70. Trainers recycle unused
   slots (CINDY_2, DUDLEY, KAYLEE, TERRY, LUCAS_2, MIKE_1, GRUNT_UNUSED, GINA_AND_MIA_2). Wild: MAP_OLD_CINDERHALL = Burn set,
   Seal reads the unused MAP_ROUTE116 entry. Flags 0x2D9, 0x4E0-0x4E8. Headless: crossing, both bosses, both legendaries.
+- Done: THE ASHEN CIRCUIT (`tools/ashen/gen_postgame_circuit.py`, re-runnable; run it after gen_door_lines.py, which no
+  longer owns the club door's sign): postgame battle hall in the old GILDED CLUB (Halcyon Spire door 31,23; HalcyonSpire_OnLoad
+  puts METATILE_Lilycove_Door back from story 39; the sign reads ASHEN CIRCUIT from then). HalcyonSpire_Circuit on
+  LAYOUT_ASHEN_CIRCUIT 18x14 (Building + BattleArena art on a new plan: wall, host's desk with LIORA 9,3 reached only from
+  9,4, scoreboard cabinet 1-3,3-4 = best streak, the ring x 5-12 rows 6-11 between spectator benches, mat 9,13). A run =
+  sets of seven: battles 1-6 drawn without repeats from 15 (leader rematch teams, Corin by starter, Wren, the four
+  Meridian Elites) by `AshenCircuitPrepare` (src/ashen_circuit.c; sets VAR_RESULT + VAR_OBJ_GFX_ID_0 from
+  src/data/ashen_circuit.h, the foe appears in the ring as OBJ_EVENT_GFX_VAR_0 at 11,8, you stand at 6,8), the seventh is
+  LIORA (recycled TRAINER_TUCKER, lv 89-90). Healed after every win; a loss doesn't white out (B_FLAG_NO_WHITEOUT =
+  FLAG_ASHEN_CIRCUIT_NO_WHITEOUT, set only during a run, cleared on transition) and ends the streak. Run state in
+  VAR_TEMP_1 (used mask) / _2 streak / _4 wins in set / _5 sets; VAR_CIRCUIT_BEST (0x40F8). Prize per set: Bottle Cap x2,
+  Ability Capsule, Gold Bottle Cap, Ability Patch, Molten Ash Candy x2, PP Max x3, Master Ball (once, 0x4EB), then 3-6
+  again. Spectators have Burn/Seal lines. Headless: door, rules, battles, streak/best, Liora, set prize, retire, loss.
 - Done: PASSWORDS (Reborn / Rejuvenation style; `src/ashen_passwords.c`, `include/ashen_passwords.h`,
   `data/scripts/ashen_passwords.inc`). Typed on NAMING_SCREEN_PASSWORD (15 chars, PC icon; the screen always opens on upper
   case and flips to lower after the first letter, as vanilla). Entered when a new game starts (the ferry asks first:
@@ -474,7 +487,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   WarpToEntrance -> 13,33) stamped in place. Four 2x2 statue loops (two statues each, a switch press moves them one step
   round) guard one-wide passages: purple (8,22) x2, yellow (17,22) x1, green (22,15, west column) x2, red (11,13) x3;
   orange blocks (0x214) close the loop sides. The generator searches (position, presses mod 4): no soft-locks, 101-step
-  route (ASHEN_ROUTE=file dumps it for a headless walk). CoreMemory's return warp follows Vesper (23,8).
+  route (ASHEN_ROUTE=file dumps it for a headless walk). CoreMemory's return warp follows Vesper (23,8). STONE LANTERNS
+  (new art drawn into gTileset_MossdeepGym by the generator, which resets that tileset from git first) stand in 13 room
+  corners (LANTERNS list; the search re-checks the puzzle with them, and none is in a trainer's line of sight).
   GARDENSHADE GYM (`tools/ashen/gen_gym_gardenshade.py`): LAYOUT_GARDENSHADE_GYM 20x25, 2x2 hedge blocks with one-wide paths
   (columns 1/4/7/10/13/16/18, rows 4/7/10/13/16/19), hedges by an autotiler learned from vanilla Fortree gym; Fern's stage
   (x 8-12) and the hall (x 7-12 rows 20-24) stamped. Seven gates (annealing search with rotgate.py, header written by the
@@ -484,7 +499,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   15,44 -> Tailwind/Crosswind row 33 -> Updraft/Gale/Downdraft row 22 -> Jet Stream/Storm row 11 -> cockpit 15,0), each car
   11x8 with its tatami (red/green/blue) placed differently and its doors where the next cars are. The generator moves every
   coordinate: door bg events + warps, arrival mats (2 cells, warp back), the scripts' mat setmetatiles and warpdoor targets,
-  and `src/data/ashen_skyway_gym.h` (door table read by PetalburgGymSetDoorMetatiles on this map). Skye 19,2.
+  and `src/data/ashen_skyway_gym.h` (door table read by PetalburgGymSetDoorMetatiles on this map). Skye 19,2. PASSENGER
+  SEATS (new art in gTileset_PetalburgGym, reset from git each run) fill the side columns beside each tatami, rows 4-6;
+  a search checks every mat still reaches its car's doors.
   SALTGATE GYM (`tools/ashen/gen_gym_saltgate.py`): LAYOUT_SALTGATE_GYM 22x17 (General + Facility, was Stern's shipyard 1F):
   shipyard wall (hooks, monitors, parts bank), the flooded dry dock behind harbor railings (34d/34e/347/268/356, gap
   357/355), a yellow gangway (35b) over the water to Dex at its end (11,4), the yard with crate stacks; door 3-4,16.
@@ -552,8 +569,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x493-0x4AE, 0x4B0-0x4E8 are used now; next free: 0x4E9+ (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7 are taken now).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x493-0x4AE, 0x4B0-0x4EB are used now; next free: 0x4EC+ (grep `FLAG_UNUSED_`).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
@@ -641,7 +658,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   commands (warp/give/heal/item/credits) are fire-and-forget: put a `wait 30` between two of them or the second
   overwrites the first. A big follower (Rayquaza) blocks talking; `lead N` a small one first.
   Yes/no prompts: adv/advw always answer YES, so step those by hand (the Requiem choice: NO to Burn, YES to Seal, YES).
-- `path.py MAP sx sy tx ty [x,y ...] [adj]` — on-foot route (check_reach rules) printed as a `walk` command;
+- `path.py MAP sx sy tx ty [x,y ...] [!x,y ...] [adj]` — on-foot route (check_reach rules) printed as a `walk` command
+  (`!x,y` = a cell a script opened, e.g. a lowered barrier);
   `surfpath.py` the same over water. A ledge jump counts as two steps (the position changes twice).
 - `reach.py` — on-foot reachability with Gen 3 elevation rules (0/15 tiles connect any level; stepping on a 0 tile
   drops the walker to level 0, which is how Fortree-style ladders work); importable.
@@ -705,6 +723,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Corin) through every chapter to the Requiem (Burn) with no soft-lock or script break: chapters by warping next to
   each scene/leader; the Spire 1F-roof, the Core rim -> Ilse and the whole League (lobby guards, four Elites, Champion,
   Hall of Fame, credits, Wren's epilogue) on foot. Double battles need a second POKeMON (`give 25 40`).
+  `d.answer(yes)` taps through text to the next YES/NO box (found by Task_HandleYesNoInput in gTasks via hl's `mem`)
+  and answers it. SEAL PLAYTHROUGH (same save, Seal chosen at Maelis: NO, YES, YES): North Reach on foot from the
+  Brineworks (three trainers, Calloway, Celebi), Mirewood (five trainers, Voss, Pecharunt), Old Cinderhall (trainers,
+  Pell, Cresselia), the Relay (Wire, blue then green pad, Hask, Magearna, Demon's Rotom), the Meridian (all four floors
+  + Aurel with Mara, Zekrom), Ilse's dive tools, Wren's gym, the seal stone: all ran. hl `lose` makes the player's side
+  lose the current battle (for testing no-whiteout paths); advw no longer revives a lead that already fainted.
 - `hl.c` warp coordinates are signed bytes: warp to y < 128 and walk the rest.
 - `check_routes.py [MAP...]` — ledge-aware (one-way) reachability between every pair of a map's entrances; check_reach only
   asks "can you get in and out", which missed a gen_scars crater in Hollow Wood (26-27,20-22) that cut the only south->north

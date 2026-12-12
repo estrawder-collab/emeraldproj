@@ -78,6 +78,55 @@ for name, c in CARS.items():
         g[oy][ox + dx], g[oy + 1][ox + dx] = cell(0x218, 1, 0), cell(0x220, 1, 0)
         doors[(name, t)] = (ox + dx, oy)
     for s, dx in c['mats'].items(): mats[(name, s)] = (ox + dx, oy + 7)
+# ---- passenger seats (polish): new art in gTileset_PetalburgGym (reset from git first, so re-runs are clean): red seats
+# with gold frames down the side columns beside each car's tatami (rows 4-6). Row 3 and the mat row stay clear, and a
+# search checks every car's mats still reach its doors.
+import subprocess
+subprocess.run(['git', 'checkout', 'HEAD', '--', 'data/tilesets/secondary/petalburg_gym'], check=True)
+from tsedit import TilesetEditor
+SEAT = ['..kkkkkkkkkkkk..',
+        '.kuuuuuuuuuuuuk.',
+        '.kuRRRRRRRRRRuk.',
+        '.kuRrrrrrrrrRuk.',
+        '.kuRrrrrrrrrRuk.',
+        '.kuRrrrrrrrrRuk.',
+        '.kuRrrrrrrrrRuk.',
+        '.kuRRRRRRRRRRuk.',
+        '.kuuuuuuuuuuuuk.',
+        'kuuuuuuuuuuuuuuk',
+        'kuRRRRRRRRRRRRuk',
+        'kuRrrrrrrrrrrRuk',
+        'kuRRRRRRRRRRRRuk',
+        'kuuuuuuuuuuuuuuk',
+        '.kk.k......k.kk.',
+        '.kk.k......k.kk.']
+SCI = {'.': 0, 'k': 1, 'u': 13, 'R': 11, 'r': 12}
+SEAT = [[SCI[ch] for ch in r] for r in SEAT]
+ed = TilesetEditor('gTileset_Building', 'gTileset_PetalburgGym')
+seat_mt = {}
+def seat_on(base):
+    if base not in seat_mt:
+        seat_mt[base] = ed.new_metatile(ed.meta(base)[:4] + ed.put_layer(SEAT, [7, 7, 7, 7]), 1 << 12)   # COVERED
+    return seat_mt[base]
+from collections import deque as _dq
+for name, c in CARS.items():
+    ox, oy = c['o']; col, tx = c['tat']
+    side = [x for x in range(1, RW - 1) if not tx <= x <= tx + 6]
+    seats = [(ox + x, oy + y) for x in side for y in (4, 5, 6)]
+    def ok(seats):
+        free = {(ox + x, oy + y) for x in range(1, RW - 1) for y in range(3, 8)} - set(seats) - {(ox + 5, oy + 3)}
+        for t, dx in c['doors'].items():
+            for s_, mx in c['mats'].items():
+                q, seen = _dq([(ox + mx, oy + 7)]), {(ox + mx, oy + 7)}
+                while q:
+                    x, y = q.popleft()
+                    for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                        if (nx, ny) in free and (nx, ny) not in seen: seen.add((nx, ny)); q.append((nx, ny))
+                if (ox + dx, oy + 3) not in seen: return False
+        return True
+    assert ok(seats), name
+    for x, y in seats: g[y][x] = cell(seat_on(g[y][x] & 0x3FF), 1, 0)
+ed.save()
 assert set(doors) == set(DOOR_SCRIPT), set(doors) ^ set(DOOR_SCRIPT)
 for (s, t), (x, y) in doors.items():
     assert (t, s) in mats, (s, t)

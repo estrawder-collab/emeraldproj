@@ -197,3 +197,4 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_MIKE_1 | TRAINER_CINDER_IVY | Old Cinderhall (SEAL: gardener) |
 | TRAINER_GRUNT_UNUSED | TRAINER_CINDER_EMBRY | Old Cinderhall memorial (BURN: Keeper Embry) |
 | TRAINER_GINA_AND_MIA_2 | TRAINER_CINDER_PELL | Old Cinderhall memorial (SEAL: Surveyor Pell) |
+| TRAINER_TUCKER | TRAINER_CIRCUIT_LIORA | Ashen Circuit host (Frontier Brain slot; Frontier unused) |

@@ -84,7 +84,8 @@ static void weaken(void)
     for (int bt = 0; bt <= 2; bt += 2)
     {
         uint32_t m = BMONS + bt * 140; unsigned hp = r16(m + 42), mx = r16(m + 46);
-        if (bt == 0 || hp > 0) { w16(m + 42, 999); w16(m + 46, 999); }   // the test lead can't be knocked out
+        if (hp > 0) { w16(m + 42, 999); w16(m + 46, 999); }   // our side can't be knocked out (a faint that already
+                                                             // happened, e.g. Explosion / Destiny Bond, is left alone)
         unsigned ml = r8(m + 136); if ((ml & 127) > 1) w8(m + 136, (ml & 128) | 1);
     }
     // lead's move 1 = NIGHT SHADE, move 2 = SEISMIC TOSS: between them they hit every type (Night Shade misses
@@ -157,6 +158,12 @@ int main(int argc, char **argv)
             printf("lead %d\n", n);
         }
         else if (!strcmp(op, "untilfree")) { int st = 0, t = 0; uint32_t lf = r32(HARN + 20); while (st < 20 && t < (a[0] ? atoi(a) : 600)) { run(1); t++; uint32_t f = r32(HARN + 20); st = (hfree() && f != lf) ? st + 1 : 0; lf = f; } printf("untilfree %d\n", t); }
+        else if (!strcmp(op, "lose"))   // make the player's side lose the current battle: every other party member at 0 HP, the lead at 1
+        {
+            for (int i = 1; i < 6; i++) { uint32_t a = PARTIES + i * 100 + 86; if (r16(a) > 0) w16(a, 0); }
+            w16(BMONS + 42, 1); w16(BMONS + 2 * 140 + 42, 0); printf("lose\n");
+        }
+        else if (!strcmp(op, "mem")) { unsigned long ad = strtoul(a, NULL, 0); int n = b[0] ? atoi(b) : 1; printf("mem"); for (int i = 0; i < n; i++) printf(" %08x", r32(ad + 4 * i)); printf("\n"); }
         else if (!strcmp(op, "peek")) { int n = atoi(b); for (int i = 0; i < n; i++) { run(30); if (inbattle()) weaken(); char nm[160]; snprintf(nm, sizeof nm, "%s_%02d", a, i); shot(nm); tap(1, 4, 6); } printf("peek %s %d\n", a, n); }
         else if (!strcmp(op, "type"))   // type on the naming screen (starts on the lower-case page, cursor at 0,0), then OK
         {

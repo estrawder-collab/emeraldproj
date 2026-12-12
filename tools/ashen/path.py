@@ -1,4 +1,4 @@
-"""path.py MAP sx sy tx ty [x,y blocked ...] [adj] -> 'walk' command for ashen_test.lua.
+"""path.py MAP sx sy tx ty [x,y blocked ...] [!x,y opened ...] [adj] -> 'walk' command for ashen_test.lua.
 BFS with check_reach.py's rules (elevation, one-way ledges, doors, no water); object events count as blocked unless
 they are the target. 'adj' as the last arg stops next to the target and faces it."""
 import sys
@@ -14,8 +14,10 @@ j = cr.map_json(name)
 L, beh = cr.layout(j['layout'])
 W, H = L.W, L.H
 occ = {(o['x'], o['y']) for o in j['object_events'] if not any(p in o['graphics_id'] for p in ('ITEM_BALL', 'BERRY_TREE', 'CUTTABLE_TREE'))}
+opened = set()     # cells a script has opened (barriers, setmetatile): walkable at the walker's level
 for s in args[5:]:
-    x, y = map(int, s.split(',')); occ.add((x, y))
+    if s.startswith('!'): opened.add(tuple(map(int, s[1:].split(','))))
+    else: x, y = map(int, s.split(',')); occ.add((x, y))
 occ.discard((tx, ty)) if not adj else None
 warps = {(w['x'], w['y']) for w in j.get('warp_events') or []}
 D = {'R': (1, 0), 'L': (-1, 0), 'D': (0, 1), 'U': (0, -1)}
@@ -35,6 +37,7 @@ def step(x, y, z, d):
         if not (0 <= nx < W and 0 <= ny < H): return None
         jumped = True
     _, col, e = L.get(nx, ny)
+    if (nx, ny) in opened: col, e = 0, 0
     if jumped:   # ShouldJumpLedge ignores elevation; the player takes the landing tile's level
         if col or water(nx, ny) or (nx, ny) in occ: return None
         return (nx, ny, z if e == 15 else e)

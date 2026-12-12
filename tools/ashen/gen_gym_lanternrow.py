@@ -105,6 +105,42 @@ for x, y in DOOR: g[y][x] = cell(0x006 if x == DOOR[0][0] else 0x007)
 for (tx, ty), (bx, by) in STATUES: g[ty][tx], g[by][bx] = cell(0x204, 0, 0), cell(0x20C, 1, 0)
 for x, y in BLOCKS: g[y][x] = cell(0x214, 1, 0)
 
+# ---- stone lanterns (polish): new art drawn into gTileset_MossdeepGym (reset from git first, so re-runs are clean), one
+# metatile per floor piece they stand on. Corners and wall sides only; the search below re-checks the puzzle with them.
+LANTERNS = [(9, 30), (18, 30), (2, 22), (2, 25), (10, 25), (16, 25), (25, 25), (2, 12), (17, 15), (19, 13), (26, 13),
+            (26, 9), (19, 18)]
+import subprocess
+subprocess.run(['git', 'checkout', 'HEAD', '--', 'data/tilesets/secondary/mossdeep_gym'], check=True)
+from tsedit import TilesetEditor
+ART = ['.......kk.......',
+       '......khhk......',
+       '....kkhllhkk....',
+       '..kkhhhhhhhhkk..',
+       '.kllllllllllllk.',
+       '..kdddddddddk...',
+       '...kgkuyyukgk...',
+       '...kgkyYYykgk...',
+       '...kgkyYYykgk...',
+       '...kgkuyyukgk...',
+       '..kllllllllllk..',
+       '...kkdggggdkk...',
+       '.....kggggk.....',
+       '.....kgllgk.....',
+       '...kllllllllk...',
+       '...kddddddddk...']
+CI = {'.': 0, 'k': 1, 'd': 5, 'g': 9, 'l': 10, 'w': 11, 'h': 12, 'u': 13, 'y': 14, 'Y': 15}
+ART = [[CI[c] for c in r.ljust(16, '.')[:16]] for r in ART]
+ed = TilesetEditor('gTileset_Building', 'gTileset_MossdeepGym')
+lantern_mt = {}
+for x, y in LANTERNS:
+    base = g[y][x] & 0x3FF
+    assert not (g[y][x] >> 10 & 3), ('lantern on a solid cell', x, y)
+    if base not in lantern_mt:
+        bottom = ed.meta(base)[:4]
+        lantern_mt[base] = ed.new_metatile(bottom + ed.put_layer(ART, [6, 6, 6, 6]), 1 << 12)   # COVERED, no behaviour
+    g[y][x] = cell(lantern_mt[base], 1, 0)
+ed.save()
+
 # ---- check: BFS over (x, y, presses of each colour mod 4)
 COLS = sorted({c for _, c in SWITCHES})
 def statues(ph):
@@ -174,6 +210,11 @@ if os.environ.get('ASHEN_ROUTE'):        # for the headless walk: the route with
                'switches': [list(p_) for p_, _ in SWITCHES]}, open(os.environ['ASHEN_ROUTE'], 'w'))
 assert not bad, bad[:5]
 reach = {s[:2] for s in seen}
+FACE = {'MOVEMENT_TYPE_FACE_RIGHT': (1, 0), 'MOVEMENT_TYPE_FACE_LEFT': (-1, 0), 'MOVEMENT_TYPE_FACE_UP': (0, -1),
+        'MOVEMENT_TYPE_FACE_DOWN': (0, 1)}
+for tx, ty, mv, sight in TRAINERS:
+    dx, dy = FACE[mv]
+    for k in range(1, sight + 1): assert (tx + dx * k, ty + dy * k) not in LANTERNS, ('lantern blocks sight', tx, ty)
 for t in TRAINERS:
     assert any((t[0] + dx, t[1] + dy) in reach for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))), ('trainer', t)
 

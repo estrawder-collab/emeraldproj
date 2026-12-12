@@ -25,7 +25,7 @@ DOORS = {
         (40, 6): 'HALCYON REDEVELOPMENT OFFICE. By appointment only.|A keycard reader blinks red.',
         (41, 12): 'A brass plate: RESIDENCE, HALCYON SENIOR STAFF.|Nobody answers. The lawn is perfect.',
         (20, 24): 'HOTEL ASCENT. Fully booked for the investors\' summit.',
-        (31, 23): 'THE GILDED CLUB. Members only.|Music and laughter leak under the door.',
+        # (31, 23) the GILDED CLUB: gen_postgame_circuit.py owns its sign (the ASHEN CIRCUIT from story 39)
         (37, 23): 'Locked. A HALCYON welcome basket sits on the step, still in its wrapping.',
         (55, 15): 'A beach house, shuttered for the season. The shutters look like they have never been opened.',
         (12, 32): 'HARBOR UTILITIES. MAINTENANCE ACCESS.|The lock is new. Something hums behind the door.',

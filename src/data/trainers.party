@@ -18414,18 +18414,81 @@ Beldum
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Ashen Requiem: recycled as TRAINER_CIRCUIT_LIORA */
 === TRAINER_TUCKER ===
-Name: TUCKER
-Class: Dome Ace
-Pic: Dome Ace Tucker
-Gender: Male
-Music: Male
+Name: LIORA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Beldum
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Volcarona @ Heavy-Duty Boots
+Level: 89
+Ability: Flame Body
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Quiver Dance
+- Fiery Dance
+- Bug Buzz
+- Giga Drain
+
+Primarina @ Leftovers
+Level: 89
+Ability: Liquid Voice
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Moonblast
+- Hyper Voice
+- Energy Ball
+- Calm Mind
+
+Gholdengo @ Choice Specs
+Level: 89
+Ability: Good as Gold
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Make It Rain
+- Shadow Ball
+- Focus Blast
+- Trick
+
+Ursaluna @ Flame Orb
+Level: 89
+Ability: Guts
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+- Facade
+- Headlong Rush
+- Crunch
+- Swords Dance
+
+Dragonite @ Weakness Policy
+Level: 90
+Ability: Multiscale
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+- Dragon Dance
+- Extreme Speed
+- Earthquake
+- Fire Punch
+
+Garchomp @ Life Orb
+Level: 90
+Ability: Rough Skin
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+- Swords Dance
+- Earthquake
+- Dragon Claw
+- Stone Edge
 
 === TRAINER_SPENSER ===
 Name: SPENSER

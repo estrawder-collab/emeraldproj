@@ -1309,9 +1309,9 @@
 #define FLAG_ASHEN_HEATRAN_CAUGHT 0x4E6 // Ashen Requiem: caught Heatran in Old Cinderhall
 #define FLAG_ASHEN_CRESSELIA_CAUGHT 0x4E7 // Ashen Requiem: caught Cresselia in Old Cinderhall
 #define FLAG_ITEM_CINDER_1 0x4E8 // Ashen Requiem: Old Cinderhall item 1
-#define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
-#define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag
-#define FLAG_UNUSED_0x4EB                                           0x4EB // Unused Flag
+#define FLAG_ASHEN_CIRCUIT_NO_WHITEOUT 0x4E9 // Ashen Requiem: set only during an Ashen Circuit run (B_FLAG_NO_WHITEOUT)
+#define FLAG_HIDE_CIRCUIT_FOE 0x4EA // Ashen Requiem: the Ashen Circuit opponent in the ring (VAR_OBJ_GFX_ID_0)
+#define FLAG_ASHEN_CIRCUIT_MASTER_BALL 0x4EB // Ashen Requiem: got the Master Ball for the Ashen Circuit's seventh set
 #define FLAG_UNUSED_0x4EC                                           0x4EC // Unused Flag
 #define FLAG_UNUSED_0x4ED                                           0x4ED // Unused Flag
 #define FLAG_UNUSED_0x4EE                                           0x4EE // Unused Flag

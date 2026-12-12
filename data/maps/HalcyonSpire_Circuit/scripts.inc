@@ -1,0 +1,608 @@
+@ Ashen Requiem postgame: THE ASHEN CIRCUIT (written by tools/ashen/gen_postgame_circuit.py; re-running replaces this file)
+HalcyonSpire_Circuit_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HalcyonSpire_Circuit_OnTransition
+	.byte 0
+
+HalcyonSpire_Circuit_OnTransition:
+	setflag FLAG_HIDE_CIRCUIT_FOE
+	clearflag FLAG_ASHEN_CIRCUIT_NO_WHITEOUT
+	end
+
+HalcyonSpire_Circuit_EventScript_Host::
+	lock
+	faceplayer
+	goto_if_set FLAG_TEMP_1, HalcyonSpire_Circuit_EventScript_HostAsk
+	setflag FLAG_TEMP_1
+	msgbox HalcyonSpire_Circuit_Text_Welcome, MSGBOX_DEFAULT
+	call_if_set FLAG_REQUIEM_BURN, HalcyonSpire_Circuit_EventScript_HostBurn
+	call_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_Circuit_EventScript_HostSeal
+	msgbox HalcyonSpire_Circuit_Text_Rules, MSGBOX_DEFAULT
+HalcyonSpire_Circuit_EventScript_HostAsk::
+	buffernumberstring STR_VAR_1, VAR_CIRCUIT_BEST
+	msgbox HalcyonSpire_Circuit_Text_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalcyonSpire_Circuit_EventScript_Declined
+	msgbox HalcyonSpire_Circuit_Text_Begin, MSGBOX_DEFAULT
+	closemessage
+	special HealPlayerParty
+	setvar VAR_TEMP_2, 0
+	setvar VAR_TEMP_4, 0
+	setvar VAR_TEMP_5, 0
+	setflag FLAG_ASHEN_CIRCUIT_NO_WHITEOUT
+	applymovement LOCALID_PLAYER, HalcyonSpire_Circuit_Movement_ToRing
+	waitmovement 0
+	goto HalcyonSpire_Circuit_EventScript_Next
+	end
+
+HalcyonSpire_Circuit_EventScript_HostBurn::
+	msgbox HalcyonSpire_Circuit_Text_HostBurn, MSGBOX_DEFAULT
+	return
+
+HalcyonSpire_Circuit_EventScript_HostSeal::
+	msgbox HalcyonSpire_Circuit_Text_HostSeal, MSGBOX_DEFAULT
+	return
+
+HalcyonSpire_Circuit_EventScript_Declined::
+	msgbox HalcyonSpire_Circuit_Text_Declined, MSGBOX_DEFAULT
+	release
+	end
+
+@ one battle: draw the opponent, put them in the ring, fight
+HalcyonSpire_Circuit_EventScript_Next::
+	special AshenCircuitPrepare
+	copyvar VAR_TEMP_3, VAR_RESULT
+	call_if_eq VAR_TEMP_3, 15, HalcyonSpire_Circuit_EventScript_HostLeavesDesk
+	clearflag FLAG_HIDE_CIRCUIT_FOE
+	addobject LOCALID_CIRCUIT_FOE
+	playse SE_DOOR
+	copyvar VAR_0x8004, VAR_TEMP_2
+	addvar VAR_0x8004, 1
+	buffernumberstring STR_VAR_1, VAR_0x8004
+	msgbox HalcyonSpire_Circuit_Text_BattleNumber, MSGBOX_DEFAULT
+	switch VAR_TEMP_3
+	case 0, HalcyonSpire_Circuit_EventScript_Fight0
+	case 1, HalcyonSpire_Circuit_EventScript_Fight1
+	case 2, HalcyonSpire_Circuit_EventScript_Fight2
+	case 3, HalcyonSpire_Circuit_EventScript_Fight3
+	case 4, HalcyonSpire_Circuit_EventScript_Fight4
+	case 5, HalcyonSpire_Circuit_EventScript_Fight5
+	case 6, HalcyonSpire_Circuit_EventScript_Fight6
+	case 7, HalcyonSpire_Circuit_EventScript_Fight7
+	case 8, HalcyonSpire_Circuit_EventScript_Fight8
+	case 9, HalcyonSpire_Circuit_EventScript_Fight9
+	case 10, HalcyonSpire_Circuit_EventScript_Fight10
+	case 11, HalcyonSpire_Circuit_EventScript_Fight11
+	case 12, HalcyonSpire_Circuit_EventScript_Fight12
+	case 13, HalcyonSpire_Circuit_EventScript_Fight13
+	case 14, HalcyonSpire_Circuit_EventScript_Fight14
+	case 15, HalcyonSpire_Circuit_EventScript_Fight15
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight0::
+	msgbox HalcyonSpire_Circuit_Text_Intro0, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_DEX_REMATCH
+	trainerbattle_no_intro TRAINER_DEX_REMATCH, HalcyonSpire_Circuit_Text_Defeat0
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight1::
+	msgbox HalcyonSpire_Circuit_Text_Intro1, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_NADIA_REMATCH
+	trainerbattle_no_intro TRAINER_NADIA_REMATCH, HalcyonSpire_Circuit_Text_Defeat1
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight2::
+	msgbox HalcyonSpire_Circuit_Text_Intro2, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_FERN_REMATCH
+	trainerbattle_no_intro TRAINER_FERN_REMATCH, HalcyonSpire_Circuit_Text_Defeat2
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight3::
+	msgbox HalcyonSpire_Circuit_Text_Intro3, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_BRAM_REMATCH
+	trainerbattle_no_intro TRAINER_BRAM_REMATCH, HalcyonSpire_Circuit_Text_Defeat3
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight4::
+	msgbox HalcyonSpire_Circuit_Text_Intro4, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_VESPER_REMATCH
+	trainerbattle_no_intro TRAINER_VESPER_REMATCH, HalcyonSpire_Circuit_Text_Defeat4
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight5::
+	msgbox HalcyonSpire_Circuit_Text_Intro5, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_OSRIC_REMATCH
+	trainerbattle_no_intro TRAINER_OSRIC_REMATCH, HalcyonSpire_Circuit_Text_Defeat5
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight6::
+	msgbox HalcyonSpire_Circuit_Text_Intro6, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_SKYE_REMATCH
+	trainerbattle_no_intro TRAINER_SKYE_REMATCH, HalcyonSpire_Circuit_Text_Defeat6
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight7::
+	msgbox HalcyonSpire_Circuit_Text_Intro7, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_MARA_REMATCH
+	trainerbattle_no_intro TRAINER_MARA_REMATCH, HalcyonSpire_Circuit_Text_Defeat7
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight8::
+	msgbox HalcyonSpire_Circuit_Text_Intro8, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_ILSE_REMATCH
+	trainerbattle_no_intro TRAINER_ILSE_REMATCH, HalcyonSpire_Circuit_Text_Defeat8
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight9::
+	msgbox HalcyonSpire_Circuit_Text_Intro9, MSGBOX_DEFAULT
+	closemessage
+	goto_if_ne VAR_STARTER_MON, 0, HalcyonSpire_Circuit_EventScript_Fight9B
+	cleartrainerflag TRAINER_CORIN_TINKATON_REMATCH
+	trainerbattle_no_intro TRAINER_CORIN_TINKATON_REMATCH, HalcyonSpire_Circuit_Text_Defeat9
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight9B::
+	cleartrainerflag TRAINER_CORIN_CHANDELURE_REMATCH
+	trainerbattle_no_intro TRAINER_CORIN_CHANDELURE_REMATCH, HalcyonSpire_Circuit_Text_Defeat9
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight10::
+	msgbox HalcyonSpire_Circuit_Text_Intro10, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_WREN_1
+	trainerbattle_no_intro TRAINER_WREN_1, HalcyonSpire_Circuit_Text_Defeat10
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight11::
+	msgbox HalcyonSpire_Circuit_Text_Intro11, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_MERIDIAN_SABLE
+	trainerbattle_no_intro TRAINER_MERIDIAN_SABLE, HalcyonSpire_Circuit_Text_Defeat11
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight12::
+	msgbox HalcyonSpire_Circuit_Text_Intro12, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_MERIDIAN_MOIRA
+	trainerbattle_no_intro TRAINER_MERIDIAN_MOIRA, HalcyonSpire_Circuit_Text_Defeat12
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight13::
+	msgbox HalcyonSpire_Circuit_Text_Intro13, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_MERIDIAN_VERA
+	trainerbattle_no_intro TRAINER_MERIDIAN_VERA, HalcyonSpire_Circuit_Text_Defeat13
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight14::
+	msgbox HalcyonSpire_Circuit_Text_Intro14, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_MERIDIAN_VARRICK
+	trainerbattle_no_intro TRAINER_MERIDIAN_VARRICK, HalcyonSpire_Circuit_Text_Defeat14
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_Fight15::
+	msgbox HalcyonSpire_Circuit_Text_Intro15, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_CIRCUIT_LIORA
+	trainerbattle_no_intro TRAINER_CIRCUIT_LIORA, HalcyonSpire_Circuit_Text_Defeat15
+	goto HalcyonSpire_Circuit_EventScript_After
+	end
+
+HalcyonSpire_Circuit_EventScript_HostLeavesDesk::
+	removeobject LOCALID_CIRCUIT_HOST
+	return
+
+HalcyonSpire_Circuit_EventScript_After::
+	specialvar VAR_RESULT, GetBattleOutcome
+	copyvar VAR_TEMP_6, VAR_RESULT
+	removeobject LOCALID_CIRCUIT_FOE
+	setflag FLAG_HIDE_CIRCUIT_FOE
+	call_if_eq VAR_TEMP_3, 15, HalcyonSpire_Circuit_EventScript_HostBack
+	special HealPlayerParty
+	goto_if_ne VAR_TEMP_6, B_OUTCOME_WON, HalcyonSpire_Circuit_EventScript_Lost
+	addvar VAR_TEMP_2, 1
+	addvar VAR_TEMP_4, 1
+	goto_if_le VAR_TEMP_2, VAR_CIRCUIT_BEST, HalcyonSpire_Circuit_EventScript_AfterBest
+	copyvar VAR_CIRCUIT_BEST, VAR_TEMP_2
+HalcyonSpire_Circuit_EventScript_AfterBest::
+	goto_if_eq VAR_TEMP_4, 7, HalcyonSpire_Circuit_EventScript_SetCleared
+	copyvar VAR_0x8004, VAR_TEMP_2
+	addvar VAR_0x8004, 1
+	buffernumberstring STR_VAR_1, VAR_TEMP_2
+	buffernumberstring STR_VAR_2, VAR_0x8004
+	msgbox HalcyonSpire_Circuit_Text_WonNext, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, HalcyonSpire_Circuit_EventScript_Next
+	goto HalcyonSpire_Circuit_EventScript_AskRetire
+	end
+
+HalcyonSpire_Circuit_EventScript_HostBack::
+	addobject LOCALID_CIRCUIT_HOST
+	return
+
+HalcyonSpire_Circuit_EventScript_AskRetire::
+	msgbox HalcyonSpire_Circuit_Text_AskRetire, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalcyonSpire_Circuit_EventScript_Next
+	goto HalcyonSpire_Circuit_EventScript_End
+	end
+
+HalcyonSpire_Circuit_EventScript_SetCleared::
+	setvar VAR_TEMP_4, 0
+	addvar VAR_TEMP_5, 1
+	buffernumberstring STR_VAR_1, VAR_TEMP_2
+	msgbox HalcyonSpire_Circuit_Text_SetCleared, MSGBOX_DEFAULT
+	call HalcyonSpire_Circuit_EventScript_Prize
+	msgbox HalcyonSpire_Circuit_Text_AnotherSet, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, HalcyonSpire_Circuit_EventScript_Next
+	goto HalcyonSpire_Circuit_EventScript_End
+	end
+
+@ prizes by set (this run): 1 Bottle Cap x2, 2 Ability Capsule, 3 Gold Bottle Cap, 4 Ability Patch, 5 Molten Ash Candy x2,
+@ 6 PP Max x3, 7 Master Ball (once; Gold Bottle Cap after), then 3-6 again
+HalcyonSpire_Circuit_EventScript_Prize::
+	copyvar VAR_0x8004, VAR_TEMP_5
+	goto_if_le VAR_0x8004, 7, HalcyonSpire_Circuit_EventScript_PrizePick
+HalcyonSpire_Circuit_EventScript_PrizeWrap::
+	subvar VAR_0x8004, 4
+	goto_if_gt VAR_0x8004, 7, HalcyonSpire_Circuit_EventScript_PrizeWrap
+	goto_if_eq VAR_0x8004, 7, HalcyonSpire_Circuit_EventScript_PrizeWrapTo3
+	goto HalcyonSpire_Circuit_EventScript_PrizePick
+HalcyonSpire_Circuit_EventScript_PrizeWrapTo3::
+	setvar VAR_0x8004, 3
+HalcyonSpire_Circuit_EventScript_PrizePick::
+	switch VAR_0x8004
+	case 1, HalcyonSpire_Circuit_EventScript_Prize1
+	case 2, HalcyonSpire_Circuit_EventScript_Prize2
+	case 3, HalcyonSpire_Circuit_EventScript_Prize3
+	case 4, HalcyonSpire_Circuit_EventScript_Prize4
+	case 5, HalcyonSpire_Circuit_EventScript_Prize5
+	case 6, HalcyonSpire_Circuit_EventScript_Prize6
+	case 7, HalcyonSpire_Circuit_EventScript_Prize7
+	return
+HalcyonSpire_Circuit_EventScript_Prize1::
+	giveitem ITEM_BOTTLE_CAP, 2
+	return
+HalcyonSpire_Circuit_EventScript_Prize2::
+	giveitem ITEM_ABILITY_CAPSULE
+	return
+HalcyonSpire_Circuit_EventScript_Prize3::
+	giveitem ITEM_GOLD_BOTTLE_CAP
+	return
+HalcyonSpire_Circuit_EventScript_Prize4::
+	giveitem ITEM_ABILITY_PATCH
+	return
+HalcyonSpire_Circuit_EventScript_Prize5::
+	giveitem ITEM_MOLTEN_ASH_CANDY, 2
+	return
+HalcyonSpire_Circuit_EventScript_Prize6::
+	giveitem ITEM_PP_MAX, 3
+	return
+HalcyonSpire_Circuit_EventScript_Prize7::
+	goto_if_set FLAG_ASHEN_CIRCUIT_MASTER_BALL, HalcyonSpire_Circuit_EventScript_Prize3
+	giveitem ITEM_MASTER_BALL
+	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_Circuit_EventScript_PrizeFull
+	setflag FLAG_ASHEN_CIRCUIT_MASTER_BALL
+	return
+HalcyonSpire_Circuit_EventScript_PrizeFull::
+	return
+
+HalcyonSpire_Circuit_EventScript_Lost::
+	buffernumberstring STR_VAR_1, VAR_TEMP_2
+	msgbox HalcyonSpire_Circuit_Text_Lost, MSGBOX_DEFAULT
+	goto HalcyonSpire_Circuit_EventScript_End
+	end
+
+HalcyonSpire_Circuit_EventScript_End::
+	clearflag FLAG_ASHEN_CIRCUIT_NO_WHITEOUT
+	buffernumberstring STR_VAR_1, VAR_TEMP_2
+	buffernumberstring STR_VAR_2, VAR_CIRCUIT_BEST
+	msgbox HalcyonSpire_Circuit_Text_End, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, HalcyonSpire_Circuit_Movement_FromRing
+	waitmovement 0
+	release
+	end
+
+HalcyonSpire_Circuit_Movement_ToRing:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_in_place_faster_right
+	step_end
+
+HalcyonSpire_Circuit_Movement_FromRing:
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_in_place_faster_up
+	step_end
+
+HalcyonSpire_Circuit_EventScript_Scoreboard::
+	buffernumberstring STR_VAR_1, VAR_CIRCUIT_BEST
+	msgbox HalcyonSpire_Circuit_Text_Scoreboard, MSGBOX_SIGN
+	end
+
+HalcyonSpire_Circuit_EventScript_Fan1::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_Circuit_EventScript_Fan1Burn
+	msgbox HalcyonSpire_Circuit_Text_Fan1Seal, MSGBOX_NPC
+	end
+HalcyonSpire_Circuit_EventScript_Fan1Burn::
+	msgbox HalcyonSpire_Circuit_Text_Fan1Burn, MSGBOX_NPC
+	end
+
+HalcyonSpire_Circuit_EventScript_Fan2::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_Circuit_EventScript_Fan2Burn
+	msgbox HalcyonSpire_Circuit_Text_Fan2Seal, MSGBOX_NPC
+	end
+HalcyonSpire_Circuit_EventScript_Fan2Burn::
+	msgbox HalcyonSpire_Circuit_Text_Fan2Burn, MSGBOX_NPC
+	end
+
+HalcyonSpire_Circuit_EventScript_Fan3::
+	msgbox HalcyonSpire_Circuit_Text_Fan3, MSGBOX_NPC
+	end
+
+HalcyonSpire_Circuit_Text_Welcome:
+	.string "LIORA: Welcome to the ASHEN\n"
+	.string "CIRCUIT. When this was the GILDED\l"
+	.string "CLUB, Halcyon kept fighters here\l"
+	.string "to amuse its investors.\p"
+	.string "Now the ring is open to anyone.\n"
+	.string "I'm LIORA. I used to book those\l"
+	.string "fights. Now I keep them honest.$"
+
+HalcyonSpire_Circuit_Text_HostBurn:
+	.string "The COVENANT calls every match a\n"
+	.string "trial by fire. I call it a good\l"
+	.string "night's work.$"
+
+HalcyonSpire_Circuit_Text_HostSeal:
+	.string "The LANTERN PRESS broadcasts\n"
+	.string "every match, so the whole region\l"
+	.string "can watch.$"
+
+HalcyonSpire_Circuit_Text_Rules:
+	.string "The rules: seven battles make a\n"
+	.string "set. I heal your team after every\l"
+	.string "win.\p"
+	.string "Lose once and your streak ends.\n"
+	.string "The seventh battle of every set\l"
+	.string "is against me, and every set you\l"
+	.string "clear pays a prize.$"
+
+HalcyonSpire_Circuit_Text_Ask:
+	.string "Your best streak is {STR_VAR_1}. Step\n"
+	.string "into the ring?$"
+
+HalcyonSpire_Circuit_Text_Declined:
+	.string "The ring will be here. So will I.$"
+
+HalcyonSpire_Circuit_Text_Begin:
+	.string "Then take your place! Ladies and\n"
+	.string "gentlemen, a challenger!$"
+
+HalcyonSpire_Circuit_Text_BattleNumber:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}BATTLE {STR_VAR_1}!$"
+
+HalcyonSpire_Circuit_Text_WonNext:
+	.string "LIORA: That's {STR_VAR_1} in a row!\n"
+	.string "Ready for battle {STR_VAR_2}?$"
+
+HalcyonSpire_Circuit_Text_AskRetire:
+	.string "LIORA: Retire now? Your streak\n"
+	.string "ends here.$"
+
+HalcyonSpire_Circuit_Text_SetCleared:
+	.string "LIORA: A clean set! {STR_VAR_1} wins\n"
+	.string "in a row. Here's your purse!$"
+
+HalcyonSpire_Circuit_Text_AnotherSet:
+	.string "LIORA: Go again? Your streak\n"
+	.string "carries on.$"
+
+HalcyonSpire_Circuit_Text_Lost:
+	.string "LIORA: That's the bell! The\n"
+	.string "streak ends at {STR_VAR_1}. Your\l"
+	.string "team's patched up, don't worry.$"
+
+HalcyonSpire_Circuit_Text_End:
+	.string "LIORA: Final streak: {STR_VAR_1}.\n"
+	.string "Best ever: {STR_VAR_2}. Come back any\l"
+	.string "time.$"
+
+HalcyonSpire_Circuit_Text_Scoreboard:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE ASHEN CIRCUIT. Best streak on\n"
+	.string "the board: {STR_VAR_1}.$"
+
+HalcyonSpire_Circuit_Text_Fan1Burn:
+	.string "The COVENANT folks cheer every\n"
+	.string "knockout like it's a sermon.\l"
+	.string "Weird crowd. Great matches.$"
+
+HalcyonSpire_Circuit_Text_Fan1Seal:
+	.string "My kids watch these on the\n"
+	.string "LANTERN PRESS broadcast. Say hi\l"
+	.string "to the camera!$"
+
+HalcyonSpire_Circuit_Text_Fan2Burn:
+	.string "This club wouldn't let my father\n"
+	.string "past the door. Tonight I've got\l"
+	.string "the best seat in the house.$"
+
+HalcyonSpire_Circuit_Text_Fan2Seal:
+	.string "They're rebuilding the old town\n"
+	.string "with the ticket money. Every\l"
+	.string "match lays a brick.$"
+
+HalcyonSpire_Circuit_Text_Fan3:
+	.string "I've got a whole notebook of who\n"
+	.string "beats who. LIORA's never lost a\l"
+	.string "seventh match. Not once!$"
+
+HalcyonSpire_Circuit_Text_Intro0:
+	.string "DEX HARROW: Rain's coming in off\n"
+	.string "the harbor, kid. Same as the day\l"
+	.string "we met. Let's see if you still\l"
+	.string "float!$"
+
+HalcyonSpire_Circuit_Text_Defeat0:
+	.string "Sunk again. Saltgate's going to\n"
+	.string "hear about this.$"
+
+HalcyonSpire_Circuit_Text_Intro1:
+	.string "NADIA: The Rustline crew bet a\n"
+	.string "week of rations on me. Don't make\l"
+	.string "me walk home hungry!$"
+
+HalcyonSpire_Circuit_Text_Defeat1:
+	.string "Barriers down. Guess I'm buying\n"
+	.string "the rations.$"
+
+HalcyonSpire_Circuit_Text_Intro2:
+	.string "FERN: My hedges grow back now. So\n"
+	.string "does my team. Let me show you!$"
+
+HalcyonSpire_Circuit_Text_Defeat2:
+	.string "Pruned to the roots. Well played.$"
+
+HalcyonSpire_Circuit_Text_Intro3:
+	.string "BRAM: The foundry's cold for the\n"
+	.string "night. I brought the heat with\l"
+	.string "me!$"
+
+HalcyonSpire_Circuit_Text_Defeat3:
+	.string "Ha! You'd make a fine smith.$"
+
+HalcyonSpire_Circuit_Text_Intro4:
+	.string "VESPER: I've already seen how\n"
+	.string "this ends. I came anyway.$"
+
+HalcyonSpire_Circuit_Text_Defeat4:
+	.string "I saw it right. I just hoped I\n"
+	.string "hadn't.$"
+
+HalcyonSpire_Circuit_Text_Intro5:
+	.string "OSRIC: Even in the light, the\n"
+	.string "vigil goes on. Stand and be\l"
+	.string "weighed.$"
+
+HalcyonSpire_Circuit_Text_Defeat5:
+	.string "Weighed, and found worthy. Go in\n"
+	.string "peace.$"
+
+HalcyonSpire_Circuit_Text_Intro6:
+	.string "SKYE: No cable cars, no Director.\n"
+	.string "Just wind and wings this time!$"
+
+HalcyonSpire_Circuit_Text_Defeat6:
+	.string "Grounded! Good flying, really.$"
+
+HalcyonSpire_Circuit_Text_Intro7:
+	.string "MARA: My father built this hall\n"
+	.string "for his investors. Tonight it's\l"
+	.string "mine. Let's make it count.$"
+
+HalcyonSpire_Circuit_Text_Defeat7:
+	.string "The first fair fight this room\n"
+	.string "has ever seen.$"
+
+HalcyonSpire_Circuit_Text_Intro8:
+	.string "ILSE: I signed a report I'll\n"
+	.string "regret forever. Losing to you I\l"
+	.string "can live with. Ready?$"
+
+HalcyonSpire_Circuit_Text_Defeat8:
+	.string "Thank you. I needed to lose to\n"
+	.string "someone honest.$"
+
+HalcyonSpire_Circuit_Text_Intro9:
+	.string "CORIN: Hey! They put me on the\n"
+	.string "guest list! No holding back this\l"
+	.string "time!$"
+
+HalcyonSpire_Circuit_Text_Defeat9:
+	.string "Still can't catch you. Never\n"
+	.string "stopped trying, though.$"
+
+HalcyonSpire_Circuit_Text_Intro10:
+	.string "WREN: The Brineworks gym is mine\n"
+	.string "now, so this counts as a leader's\l"
+	.string "challenge! Scrap team, go!$"
+
+HalcyonSpire_Circuit_Text_Defeat10:
+	.string "Ugh! Back to the workshop. I'm\n"
+	.string "adding a turbo.$"
+
+HalcyonSpire_Circuit_Text_Intro11:
+	.string "SABLE: I kept the peace for the\n"
+	.string "wrong people. In this ring at\l"
+	.string "least the rules are fair.$"
+
+HalcyonSpire_Circuit_Text_Defeat11:
+	.string "Fair rules, fair loss. Noted.$"
+
+HalcyonSpire_Circuit_Text_Intro12:
+	.string "MOIRA: I counted all 412 names.\n"
+	.string "Every battle reminds me why I\l"
+	.string "kept counting.$"
+
+HalcyonSpire_Circuit_Text_Defeat12:
+	.string "Rest well. All of you.$"
+
+HalcyonSpire_Circuit_Text_Intro13:
+	.string "VERA: One key, one point of\n"
+	.string "failure. I designed it. Now I\l"
+	.string "test everything twice. Including\l"
+	.string "you.$"
+
+HalcyonSpire_Circuit_Text_Defeat13:
+	.string "Tested. Passed. Unlike my safety.$"
+
+HalcyonSpire_Circuit_Text_Intro14:
+	.string "VARRICK: I cleared the skies that\n"
+	.string "night on orders. Tonight I fly\l"
+	.string "for myself!$"
+
+HalcyonSpire_Circuit_Text_Defeat14:
+	.string "Down in flames. Fitting.$"
+
+HalcyonSpire_Circuit_Text_Intro15:
+	.string "LIORA: Six wins! Then the ring is\n"
+	.string "yours, if you can take it from\l"
+	.string "me!$"
+
+HalcyonSpire_Circuit_Text_Defeat15:
+	.string "The ring changes hands! Take a\n"
+	.string "bow, CHAMPION.$"
+

@@ -16,6 +16,8 @@ HalcyonSpire_OnLoad:
 	setmetatile 15, 0, 0x001, FALSE
 	setmetatile 14, 1, 0x001, FALSE
 	setmetatile 15, 1, 0x001, FALSE
+	@ ... and the GILDED CLUB is open: the ASHEN CIRCUIT (gen_postgame_circuit.py)
+	setmetatile 31, 23, METATILE_Lilycove_Door, FALSE
 HalcyonSpire_OnLoadEnd:
 	end
 
@@ -712,3 +714,24 @@ HalcyonSpire_Text_StaticPost:
 	.string "name at a PC sometime.$"
 
 @ <<< static
+
+@ >>> circuit door
+HalcyonSpire_EventScript_CircuitDoor::
+	goto_if_ge VAR_ASHEN_STORY, 39, HalcyonSpire_EventScript_CircuitDoorOpen
+	msgbox HalcyonSpire_Text_CircuitDoorShut, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_CircuitDoorOpen::
+	msgbox HalcyonSpire_Text_CircuitDoorOpen, MSGBOX_SIGN
+	end
+
+HalcyonSpire_Text_CircuitDoorShut:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE GILDED CLUB. Members only.\p"
+	.string "Music and laughter leak under the\n"
+	.string "door.$"
+
+HalcyonSpire_Text_CircuitDoorOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE GILDED CLUB is painted over.\n"
+	.string "New letters: THE ASHEN CIRCUIT.\l"
+	.string "Open to all.$"
+@ <<< circuit door

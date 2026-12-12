@@ -9,6 +9,8 @@
     print(d.var(), d.pos())                             # VAR_ASHEN_STORY, (map name, x, y, free, battle)
     d.close()
 
+    d.answer(False)                                     # tap through text, answer NO at the next YES/NO box
+
 Warp/stair tiles can't be path targets: go to the tile in front and `press U 20`. The Dec 2026 story playthrough
 (new game -> Requiem) used this for the Spire floors, the Core and the League.
 """
@@ -61,5 +63,21 @@ class D:
                 return True
             s.c('advw', 'adv')
         print('  goto failed', m, tx, ty, s.pos()); return False
+    def sym(s, name):
+        for l in subprocess.run(['arm-none-eabi-nm', REPO + '/pokeemerald.elf'], capture_output=True, text=True).stdout.splitlines():
+            if l.endswith(' ' + name): return int(l.split()[0], 16)
+    def menu_open(s):
+        """True while a YES/NO box is waiting for input (Task_HandleYesNoInput is running)."""
+        if not hasattr(s, '_yn'): s._yn, s._tasks = s.sym('Task_HandleYesNoInput') | 1, s.sym('gTasks')
+        w = [int(v, 16) for v in [l for l in s.c('mem 0x%x 160' % s._tasks) if l.startswith('mem')][-1].split()[1:]]
+        return any(w[i * 10] == s._yn and w[i * 10 + 1] & 0xFF for i in range(16))
+    def answer(s, yes, taps=80):
+        """Tap A through the text until a YES/NO box opens, then answer it. Returns False if none opened."""
+        for _ in range(taps):
+            if s.menu_open():
+                s.c('wait 10'); s.c('tap A' if yes else 'press D 4', *([] if yes else ['wait 10', 'tap A'])); s.c('wait 20')
+                return True
+            s.c('tap A', 'wait 10')
+        return False
     def close(s):
         s.w.close(); s.p.wait(); os.unlink(s.fifo); os.rmdir(s.dir)
