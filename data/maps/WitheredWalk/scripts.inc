@@ -192,3 +192,35 @@ WitheredWalk_Text_Static:
 	.string "Compliments of the STATIC.$"
 
 @ <<< static
+
+@ >>> bounty
+WitheredWalk_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, WitheredWalk_EventScript_BountyEarly
+	trainerbattle_single TRAINER_BOUNTY_KELL, WitheredWalk_Text_BountyIntro, WitheredWalk_Text_BountyDefeat
+	msgbox WitheredWalk_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+WitheredWalk_EventScript_BountyEarly::
+	msgbox WitheredWalk_Text_BountyEarly, MSGBOX_NPC
+	end
+
+WitheredWalk_Text_BountyIntro:
+	.string "Halcyon Renewal survey. This\n"
+	.string "orchard is condemned, and so is\l"
+	.string "the farmhouse.\p"
+	.string "Who sent you? The PRESS? Then the\n"
+	.string "PRESS can pay for your POKéMON\l"
+	.string "CENTER bill.$"
+
+WitheredWalk_Text_BountyDefeat:
+	.string "The survey... can wait.$"
+
+WitheredWalk_Text_BountyAfter:
+	.string "Fine. Tell the PRESS this lot\n"
+	.string "stays on the map. For now.$"
+
+WitheredWalk_Text_BountyEarly:
+	.string "Halcyon Renewal survey. Stay\n"
+	.string "behind the line, please.$"
+
+@ <<< bounty

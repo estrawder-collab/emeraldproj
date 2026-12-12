@@ -217,3 +217,34 @@ FloodgateRoad_Text_Static:
 	.string "The STATIC thinks that's fairer.$"
 
 @ <<< static
+
+@ >>> bounty
+FloodgateRoad_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, FloodgateRoad_EventScript_BountyEarly
+	trainerbattle_single TRAINER_BOUNTY_LYSANDRA, FloodgateRoad_Text_BountyIntro, FloodgateRoad_Text_BountyDefeat
+	msgbox FloodgateRoad_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+FloodgateRoad_EventScript_BountyEarly::
+	msgbox FloodgateRoad_Text_BountyEarly, MSGBOX_NPC
+	end
+
+FloodgateRoad_Text_BountyIntro:
+	.string "When the gates open, this road\n"
+	.string "floods. When it floods, the\l"
+	.string "houses are “uninhabitable”. I\l"
+	.string "just open the gates.\p"
+	.string "Step aside, or get wet.$"
+
+FloodgateRoad_Text_BountyDefeat:
+	.string "Soaked. Wonderful.$"
+
+FloodgateRoad_Text_BountyAfter:
+	.string "The gates stay shut. You can tell\n"
+	.string "the BRINEWORKS who shut them.$"
+
+FloodgateRoad_Text_BountyEarly:
+	.string "Floodgate maintenance. Nothing to\n"
+	.string "see.$"
+
+@ <<< bounty

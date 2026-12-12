@@ -186,3 +186,36 @@ SpireRoad_Text_Static:
 	.string "HALCYON wrote about us.$"
 
 @ <<< static
+
+@ >>> bounty
+SpireRoad_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, SpireRoad_EventScript_BountyEarly
+	trainerbattle_single TRAINER_BOUNTY_QUILL, SpireRoad_Text_BountyIntro, SpireRoad_Text_BountyDefeat
+	msgbox SpireRoad_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+SpireRoad_EventScript_BountyEarly::
+	msgbox SpireRoad_Text_BountyEarly, MSGBOX_NPC
+	end
+
+SpireRoad_Text_BountyIntro:
+	.string "I signed the first demolition\n"
+	.string "order in CINDERHALL. Eight years\l"
+	.string "ago, three days after.\p"
+	.string "I'm the senior assessor. I don't\n"
+	.string "lose to children with a PRESS\l"
+	.string "pass.$"
+
+SpireRoad_Text_BountyDefeat:
+	.string "Senior assessor... retired.$"
+
+SpireRoad_Text_BountyAfter:
+	.string "Seven notices down. Go and\n"
+	.string "collect. The PRESS pays better\l"
+	.string "than Halcyon ever did.$"
+
+SpireRoad_Text_BountyEarly:
+	.string "Senior assessor. The road ahead\n"
+	.string "is Halcyon property.$"
+
+@ <<< bounty

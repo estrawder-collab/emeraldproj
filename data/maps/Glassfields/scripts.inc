@@ -340,3 +340,35 @@ Glassfields_Text_Static:
 	.string "predictable.$"
 
 @ <<< static
+
+@ >>> bounty
+Glassfields_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, Glassfields_EventScript_BountyEarly
+	trainerbattle_single TRAINER_BOUNTY_ODA, Glassfields_Text_BountyIntro, Glassfields_Text_BountyDefeat
+	msgbox Glassfields_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+Glassfields_EventScript_BountyEarly::
+	msgbox Glassfields_Text_BountyEarly, MSGBOX_NPC
+	end
+
+Glassfields_Text_BountyIntro:
+	.string "Every house in this valley is\n"
+	.string "“unsound”. I write it down, the\l"
+	.string "crews come, and the sand takes\l"
+	.string "the rest.\p"
+	.string "Your face is on the PRESS board,\n"
+	.string "too, you know.$"
+
+Glassfields_Text_BountyDefeat:
+	.string "Unsound. Very unsound.$"
+
+Glassfields_Text_BountyAfter:
+	.string "Take my notice down if you want.\n"
+	.string "The sand will still be here.$"
+
+Glassfields_Text_BountyEarly:
+	.string "Halcyon survey. The ground here\n"
+	.string "is unsound. Keep walking.$"
+
+@ <<< bounty

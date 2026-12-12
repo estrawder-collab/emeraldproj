@@ -194,3 +194,34 @@ HollowRoad_Text_Static:
 	.string "made. The STATIC set it free.$"
 
 @ <<< static
+
+@ >>> bounty
+HollowRoad_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, HollowRoad_EventScript_BountyEarly
+	trainerbattle_single TRAINER_BOUNTY_BRANNOCK, HollowRoad_Text_BountyIntro, HollowRoad_Text_BountyDefeat
+	msgbox HollowRoad_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+HollowRoad_EventScript_BountyEarly::
+	msgbox HollowRoad_Text_BountyEarly, MSGBOX_NPC
+	end
+
+HollowRoad_Text_BountyIntro:
+	.string "The village up the road buried\n"
+	.string "its dead in the burn zone.\l"
+	.string "Halcyon wants the graves\l"
+	.string "“relocated”. Quietly.\p"
+	.string "You are not quiet.$"
+
+HollowRoad_Text_BountyDefeat:
+	.string "Loud AND strong. Unfair.$"
+
+HollowRoad_Text_BountyAfter:
+	.string "Nobody moves a grave. I'll file\n"
+	.string "it as “soil too hard”.$"
+
+HollowRoad_Text_BountyEarly:
+	.string "Survey work. The village is\n"
+	.string "closed.$"
+
+@ <<< bounty

@@ -1530,14 +1530,14 @@
 #define FLAG_ASHEN_NAMES_GIFT_2 (SYSTEM_FLAGS + 0x98) // Ashen Requiem: the 412 names (gen_names412.py)
 #define FLAG_ASHEN_NAMES_GIFT_3 (SYSTEM_FLAGS + 0x99) // Ashen Requiem: the 412 names (gen_names412.py)
 #define FLAG_ASHEN_NAMES_DONE (SYSTEM_FLAGS + 0x9A) // Ashen Requiem: the 412 names (gen_names412.py)
-#define FLAG_UNUSED_0x8FB                           (SYSTEM_FLAGS + 0x9B) // Unused Flag
-#define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag
-#define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag
-#define FLAG_UNUSED_0x8FE                           (SYSTEM_FLAGS + 0x9E) // Unused Flag
-#define FLAG_UNUSED_0x8FF                           (SYSTEM_FLAGS + 0x9F) // Unused Flag
-#define FLAG_UNUSED_0x900                           (SYSTEM_FLAGS + 0xA0) // Unused Flag
-#define FLAG_UNUSED_0x901                           (SYSTEM_FLAGS + 0xA1) // Unused Flag
-#define FLAG_UNUSED_0x902                           (SYSTEM_FLAGS + 0xA2) // Unused Flag
+#define FLAG_ASHEN_BOUNTY_1 (SYSTEM_FLAGS + 0x9B) // Ashen Requiem: bounty board
+#define FLAG_ASHEN_BOUNTY_2 (SYSTEM_FLAGS + 0x9C) // Ashen Requiem: bounty board
+#define FLAG_ASHEN_BOUNTY_3 (SYSTEM_FLAGS + 0x9D) // Ashen Requiem: bounty board
+#define FLAG_ASHEN_BOUNTY_4 (SYSTEM_FLAGS + 0x9E) // Ashen Requiem: bounty board
+#define FLAG_ASHEN_BOUNTY_5 (SYSTEM_FLAGS + 0x9F) // Ashen Requiem: bounty board
+#define FLAG_ASHEN_BOUNTY_6 (SYSTEM_FLAGS + 0xA0) // Ashen Requiem: bounty board
+#define FLAG_ASHEN_BOUNTY_7 (SYSTEM_FLAGS + 0xA1) // Ashen Requiem: bounty board
+#define FLAG_ASHEN_BOUNTY_ALL (SYSTEM_FLAGS + 0xA2) // Ashen Requiem: bounty board
 #define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
 #define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
 #define FLAG_UNUSED_0x905                           (SYSTEM_FLAGS + 0xA5) // Unused Flag

@@ -208,3 +208,34 @@ OldHighway_Text_Static:
 	.string "poison at any PC.$"
 
 @ <<< static
+
+@ >>> bounty
+OldHighway_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, OldHighway_EventScript_BountyEarly
+	trainerbattle_single TRAINER_BOUNTY_FENWICK, OldHighway_Text_BountyIntro, OldHighway_Text_BountyDefeat
+	msgbox OldHighway_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+OldHighway_EventScript_BountyEarly::
+	msgbox OldHighway_Text_BountyEarly, MSGBOX_NPC
+	end
+
+OldHighway_Text_BountyIntro:
+	.string "These cars were people's homes\n"
+	.string "for a year. Now they're “debris”.\l"
+	.string "My signature makes it so.\p"
+	.string "You want to argue with a\n"
+	.string "signature?$"
+
+OldHighway_Text_BountyDefeat:
+	.string "My pen ran out.$"
+
+OldHighway_Text_BountyAfter:
+	.string "The wrecks stay. I'll write that\n"
+	.string "they're too heavy to move.$"
+
+OldHighway_Text_BountyEarly:
+	.string "Debris survey. Don't touch the\n"
+	.string "cars.$"
+
+@ <<< bounty

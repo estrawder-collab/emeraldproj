@@ -151,3 +151,33 @@ PylonWalk_Text_Static:
 	.string "off.$"
 
 @ <<< static
+
+@ >>> bounty
+PylonWalk_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, PylonWalk_EventScript_BountyEarly
+	trainerbattle_single TRAINER_BOUNTY_MERRIT, PylonWalk_Text_BountyIntro, PylonWalk_Text_BountyDefeat
+	msgbox PylonWalk_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+PylonWalk_EventScript_BountyEarly::
+	msgbox PylonWalk_Text_BountyEarly, MSGBOX_NPC
+	end
+
+PylonWalk_Text_BountyIntro:
+	.string "These pylons still carry the\n"
+	.string "Core's old line. I'm here to cut\l"
+	.string "the record of where it ran.\p"
+	.string "No line, no lawsuit. Simple.$"
+
+PylonWalk_Text_BountyDefeat:
+	.string "Short circuit.$"
+
+PylonWalk_Text_BountyAfter:
+	.string "The record stays. I'll send a\n"
+	.string "copy to the PRESS myself.$"
+
+PylonWalk_Text_BountyEarly:
+	.string "Line inspection. Stay off the\n"
+	.string "wires.$"
+
+@ <<< bounty

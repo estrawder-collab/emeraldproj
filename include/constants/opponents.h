@@ -1063,6 +1063,13 @@
 #define TRAINER_UNDERTOW_SKIFF             TRAINER_LUCY
 #define TRAINER_UNDERTOW_ISOLDE            TRAINER_GRETA
 #define TRAINER_UNDERTOW_REIN              TRAINER_ANABEL
+#define TRAINER_BOUNTY_KELL                TRAINER_EDGAR
+#define TRAINER_BOUNTY_ODA                 TRAINER_HOPE
+#define TRAINER_BOUNTY_FENWICK             TRAINER_VITO
+#define TRAINER_BOUNTY_LYSANDRA            TRAINER_SHANNON
+#define TRAINER_BOUNTY_BRANNOCK            TRAINER_OWEN
+#define TRAINER_BOUNTY_MERRIT              TRAINER_CAROLINE
+#define TRAINER_BOUNTY_QUILL               TRAINER_SAMUEL
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

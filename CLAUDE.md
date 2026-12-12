@@ -194,6 +194,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   copies it (FLAG_ASHEN_NAMES_1-12 = 0x8EB-0x8F6). From story 39 Old Cinderhall's memorial counts them, gives Rare Candy x5
   / PP Max x3 / Ability Patch at 4 / 8 / 12 lists (0x8F7-0x8F9) and hints the first missing one; with all twelve the Core
   memorial (Seal stone or Burn pilgrim) reads them out, Gold Bottle Cap, 0x8FA. Headless: both endings, list, gift, Core.
+- Done: LANTERN PRESS BOUNTIES, mid-game side content (`tools/ashen/gen_bounties.py`, re-runnable; data/scripts/ashen_bounties.inc).
+  The poster on the Press's back wall (Lanternrow_Press 6-7,1, read facing north) opens at story 17: seven Halcyon
+  ASSESSORS (class HALCYON, talk to battle; before story 17 they wave you off) stand off the road: KELL Withered Walk 20,14
+  (lv 36-37), ODA Glassfields 25,91 (37-38), FENWICK Old Highway 66,10 (37-38), LYSANDRA Floodgate Road 54,5 (43-44),
+  BRANNOCK Hollow Road 26,55 (49-50), MERRIT Pylon Walk 40,5 (55-56), QUILL Spire Road 28,68 (61-62). Trainers recycle
+  Victory Road slots (EDGAR, HOPE, VITO, SHANNON, OWEN, CAROLINE, SAMUEL). Reading the board pays each beaten one once
+  (money + Rare Candy x3 / PP Up x2 / Bottle Cap / Ability Capsule / Bottle Cap x2 / Gold Bottle Cap / Ability Patch;
+  FLAG_ASHEN_BOUNTY_1-7 = 0x8FB-0x901), hints the first still posted, and with all seven gives an Amulet Coin (0x902).
+  Headless: two assessors beaten, board paid both, count and hint shown.
 - Done: playtest art fixes (`tools/ashen/gen_art_fixes.py`, re-runnable, then gen_edge_extend): Saltgate's gate awning got its
   legs (paving + post-top metatiles in gTileset_Slateport at 26,9 / 30,9); the mart's corner plant got its pot (gen_clinic_mart
   m[3][12]); INVISIBLE WALLS where walkable ground ran off an edge with no connection: Saltgate's west quay (sea column x 0-1

@@ -204,3 +204,10 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_LUCY | TRAINER_UNDERTOW_SKIFF | Undertow (SEAL: Halcyon salvage diver) (Frontier Brain slot; Frontier unused) |
 | TRAINER_GRETA | TRAINER_UNDERTOW_ISOLDE | Undertow (SEAL: Halcyon auditor) (Frontier Brain slot; Frontier unused) |
 | TRAINER_ANABEL | TRAINER_UNDERTOW_REIN | Undertow berth (SEAL: Counsel Rein) (Frontier Brain slot; Frontier unused) |
+| TRAINER_EDGAR | TRAINER_BOUNTY_KELL | WitheredWalk (Halcyon assessor, Lantern Press bounty) |
+| TRAINER_HOPE | TRAINER_BOUNTY_ODA | Glassfields (Halcyon assessor, Lantern Press bounty) |
+| TRAINER_VITO | TRAINER_BOUNTY_FENWICK | OldHighway (Halcyon assessor, Lantern Press bounty) |
+| TRAINER_SHANNON | TRAINER_BOUNTY_LYSANDRA | FloodgateRoad (Halcyon assessor, Lantern Press bounty) |
+| TRAINER_OWEN | TRAINER_BOUNTY_BRANNOCK | HollowRoad (Halcyon assessor, Lantern Press bounty) |
+| TRAINER_CAROLINE | TRAINER_BOUNTY_MERRIT | PylonWalk (Halcyon assessor, Lantern Press bounty) |
+| TRAINER_SAMUEL | TRAINER_BOUNTY_QUILL | SpireRoad (Halcyon assessor, Lantern Press bounty) |
