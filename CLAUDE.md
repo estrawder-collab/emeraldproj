@@ -159,8 +159,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   green pad -> boss).
 - Done: THE MERIDIAN, postgame finale (`tools/ashen/gen_postgame_meridian.py`, re-runnable: rewrites its five maps, layouts and
   scripts). Halcyon's old siren mast behind the Museum of Renewal; at 03:12 the sirens never sounded. From story 39 the museum's
-  boarded stairs (16,1) come back (HalcyonSpire_Museum OnLoad, metatile 0x20E; gen_boards keeps them boarded otherwise) and the
-  curator stands aside (17,2). NOT vanilla maps: LAYOUT_MERIDIAN_1F-4F/_ROOF are built from Sky Pillar pieces (General +
+  boarded stairs (17,1; own museum layout, `tools/ashen/gen_museum.py` after gen_postgame_meridian.py) come back (HalcyonSpire_Museum OnLoad, metatile 0x20E; gen_boards keeps them boarded otherwise) and the
+  curator stands aside (18,2). NOT vanilla maps: LAYOUT_MERIDIAN_1F-4F/_ROOF are built from Sky Pillar pieces (General +
   Pacifidlog) with new floor plans (`build()`: chasm rectangles, boulder lines, doors in the top wall). 1F SABLE (+ Lantern
   Press medic by the entrance), 2F MOIRA (crater ring, item inside), 3F VERA (split chasm, switchbacks), 4F VARRICK (rubble
   walls); each blocks the stairs up, steps aside after the win (flags 0x2B4-0x2B7, setobjectxyperm on transition) and offers a

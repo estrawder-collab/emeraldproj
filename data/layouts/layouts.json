@@ -9983,6 +9983,17 @@
       "border_filepath": "data/layouts/CoreMemory/border.bin",
       "blockdata_filepath": "data/layouts/CoreMemory/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_SPIRE_MUSEUM",
+      "name": "HalcyonSpireMuseum_Layout",
+      "width": 24,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_LilycoveMuseum",
+      "border_filepath": "data/layouts/HalcyonSpireMuseum/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonSpireMuseum/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

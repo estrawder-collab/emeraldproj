@@ -9,13 +9,13 @@ HalcyonSpire_Museum_MapScripts::
 @ (gen_boards.py) until story 39; then the stairs come back and the curator stands aside.
 HalcyonSpire_Museum_OnLoad:
 	goto_if_lt VAR_ASHEN_STORY, 39, HalcyonSpire_Museum_OnLoadEnd
-	setmetatile 16, 1, 0x20E, FALSE
+	setmetatile 17, 1, 0x20E, FALSE
 HalcyonSpire_Museum_OnLoadEnd:
 	end
 
 HalcyonSpire_Museum_OnTransition:
 	goto_if_lt VAR_ASHEN_STORY, 39, HalcyonSpire_Museum_OnTransitionEnd
-	setobjectxyperm LOCALID_SPIRE_MUSEUM_CURATOR, 17, 2
+	setobjectxyperm LOCALID_SPIRE_MUSEUM_CURATOR, 18, 2
 	setobjectmovementtype LOCALID_SPIRE_MUSEUM_CURATOR, MOVEMENT_TYPE_FACE_LEFT
 HalcyonSpire_Museum_OnTransitionEnd:
 	end
