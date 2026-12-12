@@ -169,7 +169,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
   (03:12 override, DIRECTOR'S KEY: A. THANE) and asks if you'll help burn the Core (yes/no, flavor only), Corin
-  wavers; Osric's cathedral gym (Dewford gym layout, dark until acolytes are beaten, Trick Room, Vigil Badge,
+  wavers (the Catacombs now have their own floor plans, see CATACOMBS below); Osric's cathedral gym (Dewford gym layout, dark until acolytes are beaten, Trick Room, Vigil Badge,
   TM Shadow Ball). Built by `tools/ashen/gen_badge7.py` + hand-written scripts.inc files.
 - Done: badge 8 chapter — Old Quarter east gate (acolyte turns you back on story 24/25), Pylon Walk (Route 102 layout,
   Old Quarter's right edge at offset 10), the Skyway (Fortree layout, Pylon Walk's right edge at offset 3): Calloway
@@ -339,6 +339,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   island (x 27-37) -> band rows 55-59 -> signal-box island (SIGNAL BOX 3 at 4,73, door 6,78) -> south bank -> Saltgate
   (x 16-18). Shores by `tools/ashen/autotile.py` (learned from Route 110's stone canal edges). Raft-only islet 31-35,70-75
   holds the X Speed. Trainers: Dale 10,22, Edward 4,31, Joseph 17,40 (sight 2), Timmy 33,48, Kaleb 6,66.
+  CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
+  own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
+  wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
+  Quarter ossuary (5,2; arrive 5,3) -> vestibule -> corridor -> gallery of names (keeper 14,4, mourner 24,7) -> south
+  corridor -> lower crypt (MARK 15,15) -> west corridor -> descent chamber, dark passage down (3,13). B2F: stairs up (4,2)
+  -> antechamber -> corridor (LEAH 10,5) -> hall of urns (Ultra Ball 23,3) -> corridor down (ZANDER 21,11) -> chapel,
+  MAELIS 6,15 / CORIN 6,17 at the altar end. One warp per way (Mt Pyre had two surface exits and four B2F warps).
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are
