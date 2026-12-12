@@ -27,7 +27,7 @@ def put(x, y, m): out[y][x] = mt(m)
 
 # ---------------- sea wall (west) ----------------
 for y in range(H):
-    for x in range(5): put(x, y, 0x170)
+    for x in range(5): out[y][x] = 0x170 | (1 << 12)      # sea: elevation 1 (surf only)
     put(5, y, 0x17A); put(6, y, 0x001); put(7, y, 0x318)
 for x0, y0 in [(1, 3), (0, 14), (2, 24), (1, 37), (3, 45)]:
     put(x0, y0, 0x150); put(x0 + 1, y0, 0x151); put(x0, y0 + 1, 0x158); put(x0 + 1, y0 + 1, 0x159)

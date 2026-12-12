@@ -29,7 +29,7 @@ road = set()
 def rect(x0, y0, x1, y1):
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1): road.add((x, y))
-rect(0, 8, 39, 10); rect(0, 17, 39, 18); rect(14, 11, 15, 16); rect(30, 11, 31, 16)
+rect(0, 8, 39, 10); rect(4, 17, 39, 18); rect(14, 11, 15, 16); rect(30, 11, 31, 16)
 for (x, y) in road:
     R = lambda dx, dy: (x + dx, y + dy) in road or not (0 <= x + dx < W)
     n, s, w, e = R(0, -1), R(0, 1), R(-1, 0), R(1, 0)
@@ -53,6 +53,10 @@ for x0 in range(0, W, 6):        # the woods along the south
     for j in range(2):
         for i in range(min(6, W - x0)):
             out[19 + j][x0 + i] = raw(*V[18 + j][14 + i])
+for y in range(11, 19):          # woods on the west edge below the road: Floodgate Road has cliff and water there
+    for x in range(4):
+        m, c, e = V[18 + (y - 19) % 2][14 + x]
+        out[y][x] = raw(m, 1, e)
 SIGNS = {'Lanternrow_EventScript_TownSign': (23, 11), 'Lanternrow_EventScript_GymSign': (21, 7),
          'Lanternrow_EventScript_TutorSign': (7, 7)}
 for x, y in SIGNS.values(): put(x, y, POST, 1, 0)
@@ -80,7 +84,7 @@ WARPS = {'MAP_LANTERNROW_GYM': (17, 7), 'MAP_LANTERNROW_CLINIC': (28, 7), 'MAP_L
 for w in d['warp_events']: w['x'], w['y'] = WARPS[w['dest_map']]
 def trig(x, y, var, val, s): return {'type': 'trigger', 'x': x, 'y': y, 'elevation': 3, 'var': var, 'var_value': val, 'script': s}
 d['coord_events'] = [trig(37, y, 'VAR_ASHEN_STORY', '15', 'Lanternrow_EventScript_CorinScene') for y in range(4, 19)] + \
-                    [trig(1, y, 'VAR_BRINE_ROAD_STATE', '0', 'Lanternrow_EventScript_WestGate') for y in range(4, 19)]
+                    [trig(1, y, 'VAR_BRINE_ROAD_STATE', '0', 'Lanternrow_EventScript_WestGate') for y in range(4, 11)]
 bg = []
 def sign(x, y, s): bg.append({'type': 'sign', 'x': x, 'y': y, 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_ANY', 'script': s})
 for s, (x, y) in SIGNS.items(): sign(x, y, s)

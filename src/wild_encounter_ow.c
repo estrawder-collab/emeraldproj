@@ -316,7 +316,9 @@ void UpdateOverworldWildEncounter(void)
         RemoveObjectEvent(owe);
     objectEventId = SpawnSpecialObjectEvent(&objectEventTemplate);
 
-    assertf(objectEventId < OBJECT_EVENTS_COUNT, "could not spawn generated overworld encounter. too many object events exist")
+    // Ashen Requiem: a full object table (busy map + follower + other spawns) just skips this spawn. Upstream asserted,
+    // which stops debug builds with an error screen.
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
     {
         SetMinimumOWESpawnTimer();
         return;
@@ -880,12 +882,13 @@ static u32 GetGraphicsIdForOWE(const struct InfoOWE *info)
 
 static bool32 CheckCanLoadOWE(enum Species speciesId, bool32 isFemale, bool32 isShiny, s32 x, s32 y)
 {
-    assertf(CheckCanLoadOWE_Palette(speciesId, isFemale, isShiny, x, y), "could not load palette for overworld encounter\nspecies: %d\nfemale: %d\nshiny: %d\ncoords: %d %d", speciesId, isFemale, isShiny, x, y)
+    // Ashen Requiem: no room for the palette or tiles on a busy map is normal; skip quietly (upstream asserted).
+    if (!CheckCanLoadOWE_Palette(speciesId, isFemale, isShiny, x, y))
     {
         return FALSE;
     }
 
-    assertf(CheckCanLoadOWE_Tiles(speciesId, isFemale, isShiny, x, y), "could not load sprite tiles for overworld encounter\nspecies: %d\nfemale: %d\nshiny: %d\ncoords: %d %d", speciesId, isFemale, isShiny, x, y)
+    if (!CheckCanLoadOWE_Tiles(speciesId, isFemale, isShiny, x, y))
     {
         return FALSE;
     }

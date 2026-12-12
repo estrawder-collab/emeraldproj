@@ -294,7 +294,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   LANTERNROW (`tools/ashen/gen_lanternrow.py`, own LAYOUT_LANTERNROW, stamps from vanilla Fallarbor): 40x21 town strung
   along one road (rows 8-10, both edges; back lane rows 17-18) under a north cliff. North: tutor 4,7, Vesper's dome 17,7,
   clinic 28,7; south: Lantern Press 10,16, mart 25,16, crater. Corin + herald at 34,9 / 32,9 (scene triggers x 37), west
-  gate triggers x 1 (rows 4-18). Road pieces by neighbour rule (2e8-2fa).
+  gate triggers x 1 (rows 4-10). Road pieces by neighbour rule (2e8-2fa). The back lane starts at x 4: x 0-3 rows 11-18 are solid
+  woods because Floodgate Road has cliff and water on that stretch of the edge.
   BRINEWORKS (`tools/ashen/gen_brineworks.py`, stamps from the pre-redesign layout at git f041b18a): 40x50 (was 40x60)
   harbour slum behind a sea wall (west x 0-4 sea). Two-wide road grid: N-S x 20-21 full height (north edge -> North Reach,
   south edge -> Hollow Road) and x 30-31 rows 12-44; E-W rows 12-13 (east edge -> Floodgate Road) and rows 30-31.
@@ -367,6 +368,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   must do the same.
 - Family name: `gSaveBlock2Ptr->playerSurname`; scripts `special BufferPlayerSurname` → `{STR_VAR_1}`.
 - Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.
+- Water must be elevation 1 (surf only): vanilla Route 121 had 0x170 water at elevation 3 (walkable from Lanternrow's lane);
+  fixed there and in Brineworks' sea. A full object table / no palette or tile room now skips an OWE spawn quietly
+  (wild_encounter_ow.c; upstream's assertf stopped debug builds with an error screen).
 - Wild Pokemon are overworld-only: `WE_VANILLA_RANDOM` FALSE (no random grass/cave/surf battles; fishing and Rock Smash
   stay). `TryDespawnOWEsCrossingMapConnection` (wild_encounter_ow.c) only clears OWEs when you cross INTO a town/city
   (upstream ran it every step, wiping Saltgate's spawns); standing in tall grass halves an OWE's view distance (sneaking).
