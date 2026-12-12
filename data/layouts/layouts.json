@@ -10027,6 +10027,28 @@
       "border_filepath": "data/layouts/OldQuarterGym/border.bin",
       "blockdata_filepath": "data/layouts/OldQuarterGym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THE_KILN_GYM_1F",
+      "name": "TheKilnGym1F_Layout",
+      "width": 19,
+      "height": 24,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_LavaridgeGym",
+      "border_filepath": "data/layouts/TheKilnGym1F/border.bin",
+      "blockdata_filepath": "data/layouts/TheKilnGym1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THE_KILN_GYM_B1F",
+      "name": "TheKilnGymB1F_Layout",
+      "width": 19,
+      "height": 24,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_LavaridgeGym",
+      "border_filepath": "data/layouts/TheKilnGymB1F/border.bin",
+      "blockdata_filepath": "data/layouts/TheKilnGymB1F/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -27,7 +27,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: badge 4 chapter — Rustline north gate (Bram vouches for you once story = 11), Glassfields (Route 111
   layout, ash weather, desert open, rock-smash rocks removed), The Kiln (own layout since the city redesign, joined to Glassfields'
   west junction at offset 54): clinic pledge scene, Halcyon Wellness Office, Furnace Tunnels (own layout,
-  Voss + burn manifest), Bram's gym (Lavaridge gym 1F/B1F, buried trainers, WEATHER_DROUGHT = sun, Forge Badge,
+  Voss + burn manifest), Bram's gym (own 1F/B1F since the gym redesign, see KILN GYM; buried trainers, WEATHER_DROUGHT = sun, Forge Badge,
   TM Overheat). Built by `tools/ashen/gen_badge4.py` + hand-written scripts.inc files.
 - Done: badge 5 chapter — Glassfields slag roadblock (VAR_HIGHWAY_STATE, opened by Bram's badge), Old Highway
   (Route 113 layout), Lanternrow (Fallarbor layout): Corin + Covenant herald arrival battle (2 slots by starter),
@@ -446,6 +446,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   GYM (`tools/ashen/gen_gym_oldquarter.py`): LAYOUT_OLD_QUARTER_GYM 18x28, one-wide aisles by an autotiler learned from
   Dewford gym (stage/hall excluded from learning; void far from aisles forced to 208); Brenden 15,9 / Lilith 13,5 /
   Jocelyn 11,7 stand in niches with sight 1 over the main aisle (forced); Takao, Laura, Cristian at side-aisle ends.
+  KILN GYM (`tools/ashen/gen_gym_kiln.py`): LAYOUT_THE_KILN_GYM_1F/_B1F 19x24 in Lavaridge gym art. 1F = east-west bays
+  (yellow walls), B1F = four north-south flues (pink walls), so every bay crosses every flue; each pit (1F hole 212/213/
+  227/21d over a B1F vent 238/239/23b/23c/23a) is a two-way warp pair (1F warps 0-1 = door 9-10,23, pit i = 1F warp i+2 =
+  B1F warp i). Rising pops you out ONE TILE EAST (LavaridgeGymB1FWarpExitEffect_PopOut), so the cell east of every pit must
+  be clear 1F floor (the generator asserts it). Route: (11,20) -> (12,15) -> (16,14) -> (16,10) -> (7,10) -> (6,5) -> Bram
+  9,2 on the stage; ledges at x 9 (rows 8/13/18) drop from Bram back to the hall. Buried trainers lie in warp-less pits.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
