@@ -243,6 +243,7 @@ Skyway_Text_BoySeal:
 
 @ <<< requiem towns
 
+
 @ >>> door lines (tools/ashen/gen_door_lines.py)
 Skyway_EventScript_DoorLine1::
 	msgbox Skyway_Text_DoorLine1, MSGBOX_SIGN

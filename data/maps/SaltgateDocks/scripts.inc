@@ -524,6 +524,7 @@ SaltgateDocks_Text_WaterSellerSeal:
 
 @ <<< requiem towns
 
+
 @ >>> door lines (tools/ashen/gen_door_lines.py)
 SaltgateDocks_EventScript_DoorLine1::
 	msgbox SaltgateDocks_Text_DoorLine1, MSGBOX_SIGN

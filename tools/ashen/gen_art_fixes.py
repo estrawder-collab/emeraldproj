@@ -1,0 +1,49 @@
+"""Small art fixes found in playtests (run from repo root, after the generators of the maps they touch; re-runnable).
+
+  SALTGATE north gate (after gen_saltgate.py): the gate's awning (Slateport market canopy 270-27a, 26-30 rows 7-8) had no
+  legs: in Slateport the row under it holds 263 / 264 (a post drawn over grass). The legs here stand on the quay, so they
+  are new metatiles in gTileset_Slateport: paving 202's bottom layer + the post's top layer, at (26,9) and (30,9), solid.
+  INVISIBLE WALLS: walkable ground that ran off a map edge with no connection (Rustline east, the Meridian roof's sides,
+  Halcyon Bay's seabed channel) is closed with forest / sky / rock. (Saltgate's west quay is fixed in gen_saltgate.py,
+  Mirewood's south edge in gen_mirewood.py.) Run gen_edge_extend.py after this.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tsedit import TilesetEditor
+from mapedit import Layout
+
+L = Layout('LAYOUT_SALTGATE_DOCKS')
+LEGS = ((26, 9, 0x263), (30, 9, 0x264))
+for x, y, _ in LEGS: L.set(x, y, 0x202, 0, 3)     # paving first, so a re-run frees the old leg slots
+L.save()
+ed = TilesetEditor('gTileset_General', 'gTileset_Slateport')
+pave = ed.meta(0x202)[:4]
+new = {m: ed.new_metatile(pave + ed.meta(m)[4:], ed.attr(m)) for _, _, m in LEGS}
+ed.save()
+L = Layout('LAYOUT_SALTGATE_DOCKS')
+for x, y, m in LEGS: L.set(x, y, new[m], 1, 3)
+L.save()
+print('legs', {hex(k): hex(v) for k, v in new.items()})
+
+# ---------------- invisible walls at map edges without a connection (walkable ground ran off the map) ----------------
+# RUSTLINE east edge (rows 2-13): the yard's ground and both tracks ran off the edge; the east wood now closes it.
+L = Layout('LAYOUT_RUSTLINE')
+for y in range(2, 14):
+    for x in (38, 39): L.set(x, y, 0x0C6, 1, 0)
+L.save()
+import json
+from ashenlib import wj
+d = json.load(open('data/maps/Rustline/map.json'))
+for o in d['object_events']:
+    if o['local_id'] == 'LOCALID_RUSTLINE_ITEM' and o['x'] >= 38: o['x'] = 37     # the item ball was at 38,6
+wj('data/maps/Rustline/map.json', d)
+# THE MERIDIAN roof: the roof floor ran off both sides; the sky (2c1) comes down to the edge columns instead.
+L = Layout('LAYOUT_MERIDIAN_ROOF')
+for y in list(range(3, 13)) + list(range(15, 18)):
+    for x in (0, L.W - 1): L.set(x, y, 0x2C1, 1, 0)
+L.save()
+# HALCYON BAY seabed: a channel ran off the east edge (rows 6-10) where the bay has no underwater neighbour.
+L = Layout('LAYOUT_HALCYON_BAY_UNDERWATER')
+for y in range(6, 11): L.set(79, y, 0x213, 1, 0)
+L.save()
+print('edges closed')

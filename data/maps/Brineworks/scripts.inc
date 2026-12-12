@@ -521,6 +521,7 @@ Brineworks_Text_CorinRematchWon:
 
 @ <<< postgame rematch CORIN
 
+
 @ >>> door lines (tools/ashen/gen_door_lines.py)
 Brineworks_EventScript_DoorLine1::
 	msgbox Brineworks_Text_DoorLine1, MSGBOX_SIGN

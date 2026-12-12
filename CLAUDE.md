@@ -187,6 +187,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   metatiles, same tiles; red-brown with glowing windows, ash grey, brown), so only the family home keeps its colours; the
   memorial plaques (15-16,8) stand in a bed of flowers. Brineworks gym WREN now hands over the RAFT if the player never took
   it from her on the street (street Wren is gone from story 39).
+- Done: playtest art fixes (`tools/ashen/gen_art_fixes.py`, re-runnable, then gen_edge_extend): Saltgate's gate awning got its
+  legs (paving + post-top metatiles in gTileset_Slateport at 26,9 / 30,9); the mart's corner plant got its pot (gen_clinic_mart
+  m[3][12]); INVISIBLE WALLS where walkable ground ran off an edge with no connection: Saltgate's west quay (sea column x 0-1
+  rows 9-15 in gen_saltgate's plan), Rustline's east edge (forest x 38-39 rows 2-13; its item ball moved to 37,6), Mirewood's
+  south edge (only the 18-19 arrow cells stay open), the Meridian roof's sides (sky 2c1) and Halcyon Bay's seabed channel
+  (rock at 79,6-10). Check for more with: every reachable walkable cell on an edge that has no connection (outdoor maps).
 - Done: balance pass (`tools/ashen/gen_balance.py`, re-runnable; run after gen_floodgate / gen_halcyonspire). Story trainers'
   levels climb steadily and every leader's ace sits on its cap (checked per chapter). Fishing had Good/Super Rod slots but
   only the Old Rod existed: an OLD ANGLER on Floodgate Road's pier (45,16) gives the GOOD ROD, a dockhand in the Spire

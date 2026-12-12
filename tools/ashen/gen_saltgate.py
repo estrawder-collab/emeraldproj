@@ -38,6 +38,7 @@ fill(0, 0, 43, 7, 'T')                 # north forest
 fill(0, 8, 24, 8, 'g'); fill(32, 8, 40, 8, 'g')
 fill(41, 0, 43, 45, 'T'); fill(40, 8, 40, 45, 'g')      # east forest + its lawn margin
 fill(0, 16, 9, 51, '~')                # the open sea down the west side
+fill(0, 9, 1, 15, '~')                 # ... and up past the west quay (it used to run off the map edge: an invisible wall)
 fill(0, 46, 43, 51, '~')               # and along the south
 fill(10, 29, 20, 33, '~')              # the harbor basin
 fill(30, 46, 33, 47, '.')              # the pier

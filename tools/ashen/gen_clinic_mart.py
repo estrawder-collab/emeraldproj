@@ -45,7 +45,7 @@ for y in (0, 1):
     for x in range(6): m[y][x] = raw(MV[y][x])
     for x in range(6, 12): m[y][x] = raw(MV[y][6 + (x - 6) % 4])           # wall shelves all along
     m[y][12] = raw(MV[y][10])
-m[2][12] = raw(MV[2][10])                   # the plant in the corner
+m[2][12] = raw(MV[2][10]); m[3][12] = raw(MV[3][10])   # the plant in the corner (leaves + pot)
 for y in range(2, 7):                       # the counter block, west wall
     for x in range(3): m[y][x] = raw(MV[y][x])
 for x in range(3, 12): m[2][x] = raw(MV[2][3 if x == 3 else 4])          # shadow under the shelves

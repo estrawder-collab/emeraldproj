@@ -527,6 +527,7 @@ Rustline_Text_KidSeal:
 
 @ <<< requiem towns
 
+
 @ >>> static (tools/ashen/gen_static.py)
 Rustline_EventScript_Static::
 	msgbox Rustline_Text_Static, MSGBOX_NPC

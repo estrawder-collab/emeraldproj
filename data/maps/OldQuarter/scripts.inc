@@ -193,6 +193,7 @@ OldQuarter_Text_NunSeal:
 
 @ <<< requiem towns
 
+
 @ >>> door lines (tools/ashen/gen_door_lines.py)
 OldQuarter_EventScript_DoorLine1::
 	msgbox OldQuarter_Text_DoorLine1, MSGBOX_SIGN

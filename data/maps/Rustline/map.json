@@ -160,7 +160,7 @@
     {
       "local_id": "LOCALID_RUSTLINE_ITEM",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 38,
+      "x": 37,
       "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",

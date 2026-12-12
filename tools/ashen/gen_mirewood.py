@@ -78,7 +78,7 @@ for by in range(0, H, 2):
             tree |= set(cells)
 for by in range(0, H, 2):          # the edge of the map is always wood (two trees deep), except the way out
     for bx in range(0, W, 2):
-        if (bx in (0, W - 2) or by in (0, H - 2)) and not (by == H - 2 and 16 <= bx <= 20):
+        if (bx in (0, W - 2) or by in (0, H - 2)) and not (by == H - 2 and bx == 18):
             for dy in (0, 1):
                 for dx in (0, 1):
                     tree.add((bx + dx, by + dy)); kind.pop((bx + dx, by + dy), None)
@@ -95,7 +95,7 @@ road = set()
 def R(x0, y0, x1, y1):
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1): road.add((x, y))
-R(17, 46, 19, 52); R(18, 22, 19, 46)           # from the tunnel north to the pool
+R(18, 22, 19, 52)           # from the tunnel north to the pool
 R(18, 24, 34, 25)                               # east to the pump house
 R(33, 23, 33, 23)
 R(30, 2, 31, 23)                                # north along the east bank
@@ -125,7 +125,7 @@ for y in range(H):
         else:
             put(x, y, TALL if rnd.random() < 0.85 else GRASS, 'reeds')
 # the arrow warp back to the tunnel (pale trodden ground, Fortree 782/783)
-for x, m in ((17, 782), (18, 783), (19, 783)):
+for x, m in ((18, 782), (19, 783)):
     put(x, H - 1, cell(m, 0, 3), 'warp')
 
 ev_free = [(16, 51), (8, 3), (36, 3), (2, 16), (6, 44), (4, 15), (37, 30), (19, 27), (30, 14), (10, 38), (23, 24),
