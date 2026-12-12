@@ -1183,31 +1183,9 @@
   ]
  },
  "gTileset_Mossdeep": {
-  "copies": {
-   "gTileset_EverGrande": {
-    "656": 514,
-    "657": 514,
-    "658": 512,
-    "659": 513
-   }
-  },
-  "metas": [
-   512,
-   513,
-   514
-  ],
-  "tiles": [
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10
-  ]
+  "copies": {},
+  "metas": [],
+  "tiles": []
  },
  "gTileset_OldHighway": {
   "copies": {

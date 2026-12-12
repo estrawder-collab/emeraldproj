@@ -1,7 +1,7 @@
 {
   "id": "MAP_SPILLWAY",
   "name": "Spillway",
-  "layout": "LAYOUT_EVER_GRANDE_CITY",
+  "layout": "LAYOUT_SPILLWAY",
   "music": "MUS_ROUTE120",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SPILLWAY",
@@ -16,7 +16,7 @@
   "connections": [
     {
       "map": "MAP_HALCYON_BAY",
-      "offset": 40,
+      "offset": 0,
       "direction": "left"
     }
   ],
@@ -24,8 +24,8 @@
     {
       "local_id": "LOCALID_SPILLWAY_SUICUNE",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SUICUNE)",
-      "x": 18,
-      "y": 42,
+      "x": 12,
+      "y": 1,
       "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -38,8 +38,8 @@
     {
       "local_id": "LOCALID_SPILLWAY_MEDIC",
       "graphics_id": "OBJ_EVENT_GFX_NURSE",
-      "x": 27,
-      "y": 49,
+      "x": 28,
+      "y": 7,
       "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -52,8 +52,8 @@
     {
       "local_id": "LOCALID_SPILLWAY_ABILITY_PATCH",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 13,
-      "y": 44,
+      "x": 8,
+      "y": 3,
       "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -69,24 +69,24 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 19,
-      "y": 43,
+      "x": 14,
+      "y": 1,
       "elevation": 5,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Spillway_EventScript_HeadSign"
     },
     {
       "type": "sign",
-      "x": 18,
-      "y": 52,
+      "x": 17,
+      "y": 9,
       "elevation": 5,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Spillway_EventScript_OutflowSign"
     },
     {
       "type": "hidden_item",
-      "x": 15,
-      "y": 48,
+      "x": 24,
+      "y": 4,
       "elevation": 0,
       "item": "ITEM_MOLTEN_ASH_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_24"

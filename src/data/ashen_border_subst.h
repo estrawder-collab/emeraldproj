@@ -418,17 +418,6 @@ static const u16 sBorder_Lilycove_Fallarbor[][2] = {
     {803, 710}, // 0
     {804, 745}, // 0
 };
-static const u16 sBorder_Mossdeep_EverGrande[][2] = {
-    {648, 514}, // 6970
-    {652, 514}, // 6970
-    {653, 514}, // 6970
-    {654, 514}, // 14556
-    {655, 514}, // 14556
-    {656, 514}, // 0
-    {657, 514}, // 0
-    {658, 512}, // 0
-    {659, 513}, // 0
-};
 static const u16 sBorder_OldHighway_Fallarbor[][2] = {
     {518, 518}, // 0
     {519, 519}, // 0
@@ -641,7 +630,6 @@ static const u16 sBorder_WitheredWalk_Rustline[][2] = {
 };
 
 extern const struct Tileset gTileset_Brineworks;
-extern const struct Tileset gTileset_EverGrande;
 extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_Fortree;
 extern const struct Tileset gTileset_Gardenshade;
@@ -649,7 +637,6 @@ extern const struct Tileset gTileset_Glassfields;
 extern const struct Tileset gTileset_HollowRoad;
 extern const struct Tileset gTileset_Lavaridge;
 extern const struct Tileset gTileset_Lilycove;
-extern const struct Tileset gTileset_Mossdeep;
 extern const struct Tileset gTileset_OldHighway;
 extern const struct Tileset gTileset_OldRailBridge;
 extern const struct Tileset gTileset_Petalburg;
@@ -673,7 +660,6 @@ static const struct AshenBorderSubst sAshenBorderSubst[] = {
     {&gTileset_Lavaridge, &gTileset_Glassfields, sBorder_Lavaridge_Glassfields, ARRAY_COUNT(sBorder_Lavaridge_Glassfields)},
     {&gTileset_Lilycove, &gTileset_Brineworks, sBorder_Lilycove_Brineworks, ARRAY_COUNT(sBorder_Lilycove_Brineworks)},
     {&gTileset_Lilycove, &gTileset_Fallarbor, sBorder_Lilycove_Fallarbor, ARRAY_COUNT(sBorder_Lilycove_Fallarbor)},
-    {&gTileset_Mossdeep, &gTileset_EverGrande, sBorder_Mossdeep_EverGrande, ARRAY_COUNT(sBorder_Mossdeep_EverGrande)},
     {&gTileset_OldHighway, &gTileset_Fallarbor, sBorder_OldHighway_Fallarbor, ARRAY_COUNT(sBorder_OldHighway_Fallarbor)},
     {&gTileset_OldHighway, &gTileset_Glassfields, sBorder_OldHighway_Glassfields, ARRAY_COUNT(sBorder_OldHighway_Glassfields)},
     {&gTileset_OldRailBridge, &gTileset_Slateport, sBorder_OldRailBridge_Slateport, ARRAY_COUNT(sBorder_OldRailBridge_Slateport)},

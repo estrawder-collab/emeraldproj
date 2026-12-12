@@ -59,8 +59,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (FLAG_RECEIVED_DIVE_TOOLS). Halcyon Spire's east edge -> HalcyonBay (Route 128 layout, offset 0; dive -> HalcyonBay_Underwater,
   whose water door 38,26 -> SunkenIntake_Underwater -> surface into SunkenIntake (Seafloor Cavern entrance, DARK): the cemented
   Halcyon crate = the Core's control recorder (parent's last words, Thane's order; FLAG_ASHEN_FOUND_RECORDER)).
-  HalcyonBay's east edge -> Spillway (Ever Grande City layout, offset -40): Winch up the falls; plateau has a Lantern Press medic
-  (heals, stands in the old PC door), Suicune lv70 in front of the sealed Victory Road mouth (setmetatile on load; hidden by
+  HalcyonBay's east edge -> Spillway (own 40x40 layout, `tools/ashen/gen_spillway.py` run after gen_postgame.py; offset 0): Winch up the falls; plateau has a Lantern Press medic
+  (28,7, heals, stands in the old PC door 28,6), Suicune lv70 (12,1) in front of the sealed tunnel mouth (12,0; setmetatile on load; hidden by
   FLAG_ASHEN_SUICUNE_CAUGHT only when caught). The bay is open from badge 6 (Raft) but dive/falls need the postgame tools.
   check_reach can't follow rafting/diving/the falls, so these maps show UNREACHED/POCKET findings that are fine.
 - Done: postgame Brineworks (`tools/ashen/gen_postgame_wren.py` + hand-written scripts). Story 39: the twins hand the gym to

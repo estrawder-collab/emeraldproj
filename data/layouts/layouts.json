@@ -9796,6 +9796,17 @@
       "border_filepath": "data/layouts/NorthReach/border.bin",
       "blockdata_filepath": "data/layouts/NorthReach/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SPILLWAY",
+      "name": "Spillway_Layout",
+      "width": 40,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_EverGrande",
+      "border_filepath": "data/layouts/Spillway/border.bin",
+      "blockdata_filepath": "data/layouts/Spillway/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

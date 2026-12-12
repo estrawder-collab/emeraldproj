@@ -1,13 +1,13 @@
-@ Ashen Requiem postgame: the Spillway (Ever Grande City layout), where the CORE's cooling outflow falls into Halcyon
+@ Ashen Requiem postgame: the Spillway (own layout, gen_spillway.py), where the CORE's cooling outflow falls into Halcyon
 @ Bay. Climb the falls with the GRAPPLE WINCH; Suicune drinks at the spillway head in front of the old tunnel mouth.
-@ The tunnel (18,41) and the clinic door (27,48) have no warps: the mouth is made solid on load, the medic stands
+@ The tunnel (12,0) and the clinic door (28,6) have no warps: the mouth is made solid on load, the medic stands
 @ in the doorway.
 Spillway_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, Spillway_OnLoad
 	.byte 0
 
 Spillway_OnLoad:
-	setmetatile 18, 41, 167, TRUE
+	setmetatile 12, 0, 167, TRUE
 	end
 
 Spillway_EventScript_Suicune::
