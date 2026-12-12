@@ -9785,6 +9785,17 @@
       "border_filepath": "data/layouts/TheCore/border.bin",
       "blockdata_filepath": "data/layouts/TheCore/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_REACH",
+      "name": "NorthReach_Layout",
+      "width": 40,
+      "height": 80,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/NorthReach/border.bin",
+      "blockdata_filepath": "data/layouts/NorthReach/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

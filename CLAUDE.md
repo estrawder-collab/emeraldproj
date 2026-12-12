@@ -86,8 +86,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `test/battle/hold_effect/ashen_radioactive.c` (add it to TEST_SRCS_IN). 24 hidden spots by `tools/ashen/gen_rad_items.py`
   (flags FLAG_HIDDEN_ITEM_ASHEN_RAD_01-24 = 0x27B-0x292; re-run after map edits). ITEM_DOWSING_MACHINE is renamed GEIGER
   COUNTER; Fern gives it with the soil report (story 11; saves past that get it on the next talk).
-- Done: ending-dependent postgame (`tools/ashen/gen_postgame_reach.py` + hand-written scripts.inc). NORTH REACH = Route 115
-  layout joined to Brineworks' top edge (offset 0); Brineworks' north road is fenced (a real fence on row 2, taken down by Brineworks_OnLoad;
+- Done: ending-dependent postgame (`tools/ashen/gen_postgame_reach.py` + hand-written scripts.inc). NORTH REACH (own layout since
+  the postgame redesign, `tools/ashen/gen_northreach.py`, run after gen_postgame_reach.py) joined to Brineworks' top edge (offset 0); Brineworks' north road is fenced (a real fence on row 2, taken down by Brineworks_OnLoad;
   VAR_NORTH_REACH_STATE 0x40B8 is still set at 39 but nothing reads it now). BURN: grey ASH tint (`AshenEndingTint`, fieldmap.c: every withered map +
   North Reach), WEATHER_VOLCANIC_ASH set on transition, Covenant elder/settler at NEW CINDERHALL's hearth (sign 16,64), trainers
   FLINT/VESTA/GRIT. SEAL: withered maps at half tint strength, North Reach full colour; Lantern Press volunteer, soil tester,
@@ -95,8 +95,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   him gives Sacred Ash (Burn) / Gold Bottle Cap (Seal) and shows HO-OH (Burn) or CELEBI (Seal) lv 70 at 13,6 (hidden only once
   caught, like Suicune). Visibility flags 0x293-0x298 set on transition; 0x299 Calloway beaten, 0x29A/0x29B caught. Wild table:
   MAP_NORTH_REACH = Burn set; after the Seal `GetCurrentMapWildMonHeaderId` reads the unused MAP_ROUTE115 entry (Seal set).
-  The Meteor Falls mouth (27,37) is cliff in the layout. Most of the route needs the Raft, and check_reach stands both endings'
-  NPCs at once, so its UNREACHED list for NorthReach is fine (checked per ending). BizHawk: fence, both endings' people, signs,
+  New plan (40x80, General + Fallarbor): sea west (shore autotiler, primary pieces only), rock wall east (General mountain
+  autotiler), forest between; a walkable road winds the whole way (x 20-21 from the Brineworks, rows 70-71, x 24-25, rows
+  40-41, x 14-15, rows 14-15, x 20-21 to the grove). Hearth field rows 60-79, burnt woods 40-59 (Rock Smash 26,51 -> Full
+  Restore pocket), cliff road 28-39 (sealed cave sign 29,37; raft-only islet with the Leftovers 2,30), meadow 12-27, grove
+  0-11. check_reach's only finding is the islet. BizHawk: fence, both endings' people, signs,
   weather/tints, both Calloway fights, Ho-Oh/Celebi appearing and Ho-Oh staying after a KO all ran; the catch path is Suicune's.
 - Done: MIREWOOD (`tools/ashen/gen_postgame_mire.py`, re-runnable, + hand-written scripts.inc): the swamp where Halcyon drained
   the Core's coolant. Gardenshade's tunnel (8,1) warps there; Gardenshade_OnLoad puts the cave mouth back from story 39 (it stays

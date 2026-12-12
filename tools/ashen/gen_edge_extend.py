@@ -30,7 +30,7 @@ SOURCE = {'LAYOUT_SALTGATE_DOCKS': 'SlateportCity', 'LAYOUT_RUSTLINE': 'Mauville
           'LAYOUT_WITHERED_WALK': 'Route117', 'LAYOUT_GARDENSHADE': 'VerdanturfTown', 'LAYOUT_GLASSFIELDS': 'Route111',
           'LAYOUT_BRINEWORKS': 'RustboroCity', 'LAYOUT_HOLLOW_ROAD': 'Route104', 'LAYOUT_FLOODGATE_ROAD': 'Route121',
           'LAYOUT_OLD_HIGHWAY': 'Route113', 'LAYOUT_PYLON_WALK': 'Route102', 'LAYOUT_SPIRE_ROAD': 'Route120',
-          'LAYOUT_THE_KILN': 'LavaridgeTown'}
+          'LAYOUT_THE_KILN': 'LavaridgeTown', 'LAYOUT_NORTH_REACH': 'Route115'}
 SURF = ('POND_WATER', 'DEEP_WATER', 'OCEAN_WATER', 'NO_SURFACING', 'SEAWEED', 'CURRENT', 'WATERFALL', 'INTERIOR_DEEP')
 SKIP = {'AshenFerryDeck'}   # a ship on open water: the water border is right
 BITS = {'up': 1, 'down': 2, 'left': 4, 'right': 8}
