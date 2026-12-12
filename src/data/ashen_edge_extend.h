@@ -328,15 +328,16 @@ static const u16 sAshenEdge_Route128_up[] = {
 };
 static const u16 sAshenEdge_Rustline_right[] = {
     198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
     22, 22, 22, 22, 22, 22, 22, 22, 1, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 198, 198, 198, 198, 198, 198, 198, 198,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-    393, 393, 393, 393, 393, 393, 393, 393, 368, 368, 368, 368, 368, 368, 368, 368,
+    1, 1, 1, 1, 1, 1, 1, 1, 198, 198, 198, 198, 198, 198, 198, 198,
+    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
+    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
+    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
+    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
 };
 static const u16 sAshenEdge_SaltgateDocks_left[] = {
     198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
@@ -405,7 +406,7 @@ static const struct AshenEdgeStrip { u16 layoutId; u8 side; u16 length; const u1
     {LAYOUT_ROUTE121, ASHEN_EDGE_DOWN, 80, sAshenEdge_Route121_down},
     {LAYOUT_ROUTE128, ASHEN_EDGE_DOWN, 120, sAshenEdge_Route128_down},
     {LAYOUT_ROUTE128, ASHEN_EDGE_UP, 120, sAshenEdge_Route128_up},
-    {LAYOUT_RUSTLINE, ASHEN_EDGE_RIGHT, 20, sAshenEdge_Rustline_right},
+    {LAYOUT_RUSTLINE, ASHEN_EDGE_RIGHT, 22, sAshenEdge_Rustline_right},
     {LAYOUT_SALTGATE_DOCKS, ASHEN_EDGE_LEFT, 52, sAshenEdge_SaltgateDocks_left},
     {LAYOUT_SALTGATE_DOCKS, ASHEN_EDGE_RIGHT, 52, sAshenEdge_SaltgateDocks_right},
 };

@@ -9372,7 +9372,7 @@
       "id": "LAYOUT_RUSTLINE",
       "name": "Rustline_Layout",
       "width": 40,
-      "height": 20,
+      "height": 22,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Rustline",
       "border_filepath": "data/layouts/Rustline/border.bin",

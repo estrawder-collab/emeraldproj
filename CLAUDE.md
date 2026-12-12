@@ -277,6 +277,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Rule-drawn quay curb / water shading / lawn rim / forest (tables in the generator), buildings + gate + statue + market +
   boats stamped from the old layout. Smugglers stand off the main route (Boone 11,44 up, Rika 3,12 right, Tack 25,49 right).
   After a re-run: gen_border_subst, gen_edge_extend, gen_static (gen_rad_items only for that map: it reshuffles every map).
+  RUSTLINE (`tools/ashen/gen_rustline.py`; re-run from a clean `git checkout data/tilesets/secondary/rustline
+  src/data/tilesets/graphics.h`): a rail yard, 40x22. Two tracks (rows 9 and 13; new track-bed metatile drawn in palette 6)
+  and every car stands ON them (car top layer over the track bed): gym 12,9, clinic 19,9, mart 26,9, workshop 31,13, the
+  Core Shuttle wreck 6,13, condemned car, caboose, rusted car. Gateways where the connections expect them (north gate x 13-19,
+  west checkpoint rows 7-10, south road x 12-19); the eviction scene plays on the open ground below the tracks (rows 14-17).
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are

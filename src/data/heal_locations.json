@@ -371,8 +371,8 @@
     {
       "id": "HEAL_LOCATION_RUSTLINE_CLINIC",
       "map": "MAP_RUSTLINE",
-      "x": 22,
-      "y": 6,
+      "x": 19,
+      "y": 10,
       "respawn_map": "MAP_RUSTLINE_CLINIC",
       "respawn_npc": "LOCALID_RUSTLINE_NURSE"
     },
