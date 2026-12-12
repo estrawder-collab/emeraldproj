@@ -1,4 +1,4 @@
-@ Ashen Requiem: The Kiln (Lavaridge layout). Foundry town; Halcyon trades medicine for silence.
+@ Ashen Requiem: The Kiln (own layout, gen_kiln.py). Foundry town; Halcyon trades medicine for silence.
 
 TheKiln_MapScripts::
 	.byte 0

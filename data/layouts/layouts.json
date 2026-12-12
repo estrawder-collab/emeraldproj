@@ -9763,6 +9763,17 @@
       "border_filepath": "data/layouts/HalcyonSpireRoof/border.bin",
       "blockdata_filepath": "data/layouts/HalcyonSpireRoof/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THE_KILN",
+      "name": "TheKiln_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/TheKiln/border.bin",
+      "blockdata_filepath": "data/layouts/TheKiln/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

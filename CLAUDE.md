@@ -25,8 +25,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Fern's gym (Fortree rotating gates, Grassy Terrain, Thorn Badge, TM Bullet Seed), Okonkwo lab (soil report:
   radiation, not fire), clinic, mart. Built by `tools/ashen/gen_badge3.py` + hand-written scripts.inc files.
 - Done: badge 4 chapter — Rustline north gate (Bram vouches for you once story = 11), Glassfields (Route 111
-  layout, ash weather, desert open, rock-smash rocks removed), The Kiln (Lavaridge layout, joined to Glassfields'
-  west junction at offset 57): clinic pledge scene, Halcyon Wellness Office, Furnace Tunnels (own layout,
+  layout, ash weather, desert open, rock-smash rocks removed), The Kiln (own layout since the city redesign, joined to Glassfields'
+  west junction at offset 54): clinic pledge scene, Halcyon Wellness Office, Furnace Tunnels (own layout,
   Voss + burn manifest), Bram's gym (Lavaridge gym 1F/B1F, buried trainers, WEATHER_DROUGHT = sun, Forge Badge,
   TM Overheat). Built by `tools/ashen/gen_badge4.py` + hand-written scripts.inc files.
 - Done: badge 5 chapter — Glassfields slag roadblock (VAR_HIGHWAY_STATE, opened by Bram's badge), Old Highway
@@ -282,6 +282,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Rule-drawn quay curb / water shading / lawn rim / forest (tables in the generator), buildings + gate + statue + market +
   boats stamped from the old layout. Smugglers stand off the main route (Boone 11,44 up, Rika 3,12 right, Tack 25,49 right).
   After a re-run: gen_seam_tiles, gen_border_subst, gen_edge_extend, gen_static (gen_rad_items only for that map: it reshuffles every map).
+  THE KILN (`tools/ashen/gen_kiln.py`, re-runnable; stamps from the untouched LavaridgeTown layout): own LAYOUT_THE_KILN
+  30x24 (General + Lavaridge), a foundry town in a rock bowl (autotiler from Lavaridge/Jagged Pass/Mt Chimney rock), open
+  only east (rows 9-15; road rows 12-13; Glassfields connection offset 54 both ways). North row: Bram's foundry = gym door
+  6,11 (sign 8,11), clinic 13,11, mart 19,11; hot spring on the NE terrace (soakers 24,5 / 25,5). South lane rows 20-21:
+  Wellness Office 13,19, furnace house 19,19 (crew-only trigger 19,20 pushes you to 19,21). Slag yard SW (rad stim 4,19).
   RUSTLINE (`tools/ashen/gen_rustline.py`; re-run from a clean `git checkout data/tilesets/secondary/rustline
   src/data/tilesets/graphics.h`): a rail yard, 40x22. Two tracks (rows 9 and 13; new track-bed metatile drawn in palette 6)
   and every car stands ON them (car top layer over the track bed): gym 12,9, clinic 19,9, mart 26,9, workshop 31,13, the
