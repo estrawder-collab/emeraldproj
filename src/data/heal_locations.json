@@ -395,7 +395,7 @@
     {
       "id": "HEAL_LOCATION_LANTERNROW_CLINIC",
       "map": "MAP_LANTERNROW",
-      "x": 14,
+      "x": 28,
       "y": 8,
       "respawn_map": "MAP_LANTERNROW_CLINIC",
       "respawn_npc": "LOCALID_LANTERN_NURSE"

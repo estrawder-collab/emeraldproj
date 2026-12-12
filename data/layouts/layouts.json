@@ -9532,6 +9532,17 @@
       "border_filepath": "data/layouts/RelayInside/border.bin",
       "blockdata_filepath": "data/layouts/RelayInside/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LANTERNROW",
+      "name": "Lanternrow_Layout",
+      "width": 40,
+      "height": 21,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/Lanternrow/border.bin",
+      "blockdata_filepath": "data/layouts/Lanternrow/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

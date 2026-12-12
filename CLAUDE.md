@@ -286,6 +286,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   dome gym (door 14,8) at the head of the avenue (rows 9-12, east edge rows 8-12 -> Withered Walk, offset 0), mart 23,5 and
   clinic 27,5 by the east gate, lab 15,18, fenced beds of dead stalks, broken hedges, two boarded cottages. Wren's arrival runs
   in from x 21 along row 10 (row 12 if the player came in below row 11) and stops beside the player at the east edge.
+  LANTERNROW (`tools/ashen/gen_lanternrow.py`, own LAYOUT_LANTERNROW, stamps from vanilla Fallarbor): 40x21 town strung
+  along one road (rows 8-10, both edges; back lane rows 17-18) under a north cliff. North: tutor 4,7, Vesper's dome 17,7,
+  clinic 28,7; south: Lantern Press 10,16, mart 25,16, crater. Corin + herald at 34,9 / 32,9 (scene triggers x 37), west
+  gate triggers x 1 (rows 4-18). Road pieces by neighbour rule (2e8-2fa).
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are
