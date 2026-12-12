@@ -512,7 +512,7 @@
       "y": 20,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Brineworks_EventScript_LockedDoor"
+      "script": "Brineworks_EventScript_DoorLine3"
     },
     {
       "type": "sign",
@@ -520,7 +520,7 @@
       "y": 27,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Brineworks_EventScript_LockedDoor"
+      "script": "Brineworks_EventScript_DoorLine5"
     },
     {
       "type": "sign",
@@ -528,7 +528,7 @@
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Brineworks_EventScript_LockedDoor"
+      "script": "Brineworks_EventScript_DoorLine1"
     },
     {
       "type": "sign",
@@ -536,7 +536,7 @@
       "y": 27,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Brineworks_EventScript_LockedDoor"
+      "script": "Brineworks_EventScript_DoorLine4"
     },
     {
       "type": "sign",
@@ -544,7 +544,7 @@
       "y": 19,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Brineworks_EventScript_LockedDoor"
+      "script": "Brineworks_EventScript_DoorLine2"
     },
     {
       "type": "sign",
@@ -552,7 +552,7 @@
       "y": 42,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Brineworks_EventScript_LockedDoor"
+      "script": "Brineworks_EventScript_DoorLine7"
     },
     {
       "type": "sign",
@@ -560,7 +560,7 @@
       "y": 38,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Brineworks_EventScript_LockedDoor"
+      "script": "Brineworks_EventScript_DoorLine6"
     },
     {
       "type": "hidden_item",

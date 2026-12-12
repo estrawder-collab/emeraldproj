@@ -346,6 +346,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   corridor -> lower crypt (MARK 15,15) -> west corridor -> descent chamber, dark passage down (3,13). B2F: stairs up (4,2)
   -> antechamber -> corridor (LEAH 10,5) -> hall of urns (Ultra Ball 23,3) -> corridor down (ZANDER 21,11) -> chapel,
   MAELIS 6,15 / CORIN 6,17 at the altar end. One warp per way (Mt Pyre had two surface exits and four B2F warps).
+  DOOR LINES (`tools/ashen/gen_door_lines.py`, run AFTER the town generators, which write the shared LockedDoor /
+  BoardedDoor signs): every locked/boarded door in Brineworks, Old Quarter, Halcyon Spire, Skyway, Gardenshade, Glassfields
+  and Saltgate has its own line (<Map>_EventScript_DoorLine<N>, between `@ >>> door lines` / `@ <<<` in scripts.inc).
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are

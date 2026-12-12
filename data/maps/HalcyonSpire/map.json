@@ -524,7 +524,7 @@
       "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_LockedDoor"
+      "script": "HalcyonSpire_EventScript_DoorLine1"
     },
     {
       "type": "sign",
@@ -532,7 +532,7 @@
       "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_LockedDoor"
+      "script": "HalcyonSpire_EventScript_DoorLine2"
     },
     {
       "type": "sign",
@@ -540,7 +540,7 @@
       "y": 24,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_LockedDoor"
+      "script": "HalcyonSpire_EventScript_DoorLine6"
     },
     {
       "type": "sign",
@@ -548,7 +548,7 @@
       "y": 23,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_LockedDoor"
+      "script": "HalcyonSpire_EventScript_DoorLine4"
     },
     {
       "type": "sign",
@@ -556,7 +556,7 @@
       "y": 23,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_LockedDoor"
+      "script": "HalcyonSpire_EventScript_DoorLine5"
     },
     {
       "type": "sign",
@@ -572,7 +572,7 @@
       "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_LockedDoor"
+      "script": "HalcyonSpire_EventScript_DoorLine3"
     },
     {
       "type": "sign",
@@ -580,7 +580,7 @@
       "y": 32,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_LockedDoor"
+      "script": "HalcyonSpire_EventScript_DoorLine7"
     },
     {
       "type": "hidden_item",

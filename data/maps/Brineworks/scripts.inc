@@ -537,3 +537,71 @@ Brineworks_Text_Static:
 	.string "Respect.$"
 
 @ <<< static
+
+@ >>> door lines (tools/ashen/gen_door_lines.py)
+Brineworks_EventScript_DoorLine1::
+	msgbox Brineworks_Text_DoorLine1, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_DoorLine2::
+	msgbox Brineworks_Text_DoorLine2, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_DoorLine3::
+	msgbox Brineworks_Text_DoorLine3, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_DoorLine4::
+	msgbox Brineworks_Text_DoorLine4, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_DoorLine5::
+	msgbox Brineworks_Text_DoorLine5, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_DoorLine6::
+	msgbox Brineworks_Text_DoorLine6, MSGBOX_SIGN
+	end
+
+Brineworks_EventScript_DoorLine7::
+	msgbox Brineworks_Text_DoorLine7, MSGBOX_SIGN
+	end
+
+Brineworks_Text_DoorLine1:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}TIDE RATS is sprayed across the\n"
+	.string "boards. Someone painted PIPE\l"
+	.string "KINGS over it.\p"
+	.string "Then someone gave up.$"
+
+Brineworks_Text_DoorLine2:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Locked. A row of buckets waits on\n"
+	.string "the step, each one labelled with\l"
+	.string "a family name.$"
+
+Brineworks_Text_DoorLine3:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A chalk tally on the door counts\n"
+	.string "the days since the taps ran\l"
+	.string "clean.\p"
+	.string "It stops at 212.$"
+
+Brineworks_Text_DoorLine4:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Locked. Through the letterbox, a\n"
+	.string "radio crackles with the LANTERN\l"
+	.string "PRESS night broadcast.$"
+
+Brineworks_Text_DoorLine5:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A paper sign: NIGHT SCHOOL MOVED\n"
+	.string "TO THE PUMP SHED. BRING YOUR OWN\l"
+	.string "CANDLE.$"
+
+Brineworks_Text_DoorLine6:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is locked. Somebody\n"
+	.string "inside is filling buckets.$"
+
+Brineworks_Text_DoorLine7:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON notice: CONDEMNED.\n"
+	.string "UNSAFE WATER SUPPLY.\p"
+	.string "The family's washing still hangs\n"
+	.string "in the window.$"
+
+@ <<< door lines

@@ -640,3 +640,70 @@ HalcyonSpire_Text_StaticPost:
 	.string "name at a PC sometime.$"
 
 @ <<< static
+
+@ >>> door lines (tools/ashen/gen_door_lines.py)
+HalcyonSpire_EventScript_DoorLine1::
+	msgbox HalcyonSpire_Text_DoorLine1, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_DoorLine2::
+	msgbox HalcyonSpire_Text_DoorLine2, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_DoorLine3::
+	msgbox HalcyonSpire_Text_DoorLine3, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_DoorLine4::
+	msgbox HalcyonSpire_Text_DoorLine4, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_DoorLine5::
+	msgbox HalcyonSpire_Text_DoorLine5, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_DoorLine6::
+	msgbox HalcyonSpire_Text_DoorLine6, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_DoorLine7::
+	msgbox HalcyonSpire_Text_DoorLine7, MSGBOX_SIGN
+	end
+
+HalcyonSpire_Text_DoorLine1:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}HALCYON REDEVELOPMENT OFFICE. By\n"
+	.string "appointment only.\p"
+	.string "A keycard reader blinks red.$"
+
+HalcyonSpire_Text_DoorLine2:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A brass plate: RESIDENCE, HALCYON\n"
+	.string "SENIOR STAFF.\p"
+	.string "Nobody answers. The lawn is\n"
+	.string "perfect.$"
+
+HalcyonSpire_Text_DoorLine3:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A beach house, shuttered for the\n"
+	.string "season. The shutters look like\l"
+	.string "they have never been opened.$"
+
+HalcyonSpire_Text_DoorLine4:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE GILDED CLUB. Members only.\p"
+	.string "Music and laughter leak under the\n"
+	.string "door.$"
+
+HalcyonSpire_Text_DoorLine5:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Locked. A HALCYON welcome basket\n"
+	.string "sits on the step, still in its\l"
+	.string "wrapping.$"
+
+HalcyonSpire_Text_DoorLine6:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}HOTEL ASCENT. Fully booked for\n"
+	.string "the investors' summit.$"
+
+HalcyonSpire_Text_DoorLine7:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}HARBOR UTILITIES. MAINTENANCE\n"
+	.string "ACCESS.\p"
+	.string "The lock is new. Something hums\n"
+	.string "behind the door.$"
+
+@ <<< door lines

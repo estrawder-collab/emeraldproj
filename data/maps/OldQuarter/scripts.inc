@@ -209,3 +209,24 @@ OldQuarter_Text_Static:
 	.string "The monks would, probably.$"
 
 @ <<< static
+
+@ >>> door lines (tools/ashen/gen_door_lines.py)
+OldQuarter_EventScript_DoorLine1::
+	msgbox OldQuarter_Text_DoorLine1, MSGBOX_SIGN
+	end
+
+OldQuarter_EventScript_DoorLine2::
+	msgbox OldQuarter_Text_DoorLine2, MSGBOX_SIGN
+	end
+
+OldQuarter_Text_DoorLine1:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is locked. Candles burn\n"
+	.string "in every window.$"
+
+OldQuarter_Text_DoorLine2:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is scorched black. Dried\n"
+	.string "lilies hang from the handle, and\l"
+	.string "a name is scratched into the\l"
+	.string "wood.$"
+
+@ <<< door lines

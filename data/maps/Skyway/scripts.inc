@@ -261,3 +261,25 @@ Skyway_Text_Static:
 	.string "month to get those.$"
 
 @ <<< static
+
+@ >>> door lines (tools/ashen/gen_door_lines.py)
+Skyway_EventScript_DoorLine1::
+	msgbox Skyway_Text_DoorLine1, MSGBOX_SIGN
+	end
+
+Skyway_EventScript_DoorLine2::
+	msgbox Skyway_Text_DoorLine2, MSGBOX_SIGN
+	end
+
+Skyway_Text_DoorLine1:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Wired shut. Scratched into the\n"
+	.string "frame: THE CARS STILL RUN IN MY\l"
+	.string "DREAMS.$"
+
+Skyway_Text_DoorLine2:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The pylon home is wired shut. A\n"
+	.string "note on the door: GONE TO MY\l"
+	.string "SISTER'S IN LANTERNROW. FEED THE\l"
+	.string "BIRDS.$"
+
+@ <<< door lines

@@ -320,7 +320,7 @@
       "y": 19,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "SaltgateDocks_EventScript_BoardedDoor"
+      "script": "SaltgateDocks_EventScript_DoorLine1"
     },
     {
       "type": "sign",
@@ -328,7 +328,7 @@
       "y": 25,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "SaltgateDocks_EventScript_BoardedDoor"
+      "script": "SaltgateDocks_EventScript_DoorLine2"
     },
     {
       "type": "sign",

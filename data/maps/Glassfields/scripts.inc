@@ -320,3 +320,23 @@ Glassfields_Text_Static:
 	.string "predictable.$"
 
 @ <<< static
+
+@ >>> door lines (tools/ashen/gen_door_lines.py)
+Glassfields_EventScript_DoorLine1::
+	msgbox Glassfields_Text_DoorLine1, MSGBOX_SIGN
+	end
+
+Glassfields_EventScript_DoorLine2::
+	msgbox Glassfields_Text_DoorLine2, MSGBOX_SIGN
+	end
+
+Glassfields_Text_DoorLine1:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Boarded shut. A survey stake is\n"
+	.string "driven into the step, flagged in\l"
+	.string "HALCYON orange.$"
+
+Glassfields_Text_DoorLine2:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is boarded shut. Ash has\n"
+	.string "drifted against it.$"
+
+@ <<< door lines

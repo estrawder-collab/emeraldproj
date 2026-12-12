@@ -409,7 +409,7 @@
       "y": 113,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_BoardedDoor"
+      "script": "Glassfields_EventScript_DoorLine2"
     },
     {
       "type": "sign",
@@ -449,7 +449,7 @@
       "y": 18,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Glassfields_EventScript_BoardedDoor"
+      "script": "Glassfields_EventScript_DoorLine1"
     },
     {
       "type": "sign",

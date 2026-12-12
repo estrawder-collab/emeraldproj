@@ -325,3 +325,25 @@ Gardenshade_Text_Static:
 	.string "before HALCYON notices.$"
 
 @ <<< static
+
+@ >>> door lines (tools/ashen/gen_door_lines.py)
+Gardenshade_EventScript_DoorLine1::
+	msgbox Gardenshade_Text_DoorLine1, MSGBOX_SIGN
+	end
+
+Gardenshade_EventScript_DoorLine2::
+	msgbox Gardenshade_Text_DoorLine2, MSGBOX_SIGN
+	end
+
+Gardenshade_Text_DoorLine1:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is boarded shut. A\n"
+	.string "HALCYON notice reads: PROPERTY\l"
+	.string "ACQUIRED.$"
+
+Gardenshade_Text_DoorLine2:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Boarded shut. Seed packets are\n"
+	.string "still pinned to the door:\l"
+	.string "sunflowers, beans, squash.\p"
+	.string "Nothing grew.$"
+
+@ <<< door lines
