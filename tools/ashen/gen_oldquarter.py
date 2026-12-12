@@ -176,10 +176,9 @@ for x in range(21, 33):
     for y in range(24, 27):
         put(x, y, 0x0B8 if x == 21 else 0x0BA if x == 32 else 0x0A1, 'water', 0 if x in (21, 32) else 1)
     put(x, 27, 0x002, 'grass', 0)
-for x in range(21, 33):
-    out[24][x] = out[24][x] & 0x3FF | ((1 if 21 < x < 32 else 0) << 10) | (1 << 12 if 21 < x < 32 else 3 << 12)
-    for y in (25, 26):
-        out[y][x] = out[y][x] & 0x3FF | ((1 if 21 < x < 32 else 0) << 10) | (1 << 12 if 21 < x < 32 else 3 << 12)
+for x in range(21, 33):            # every pool cell is water: elevation 1, surf only
+    for y in range(23, 27):
+        out[y][x] = (out[y][x] & 0x3FF) | (1 << 12)
 
 # the graveyard: hedge wall rows 15-27, gate x 9-10
 hedge_ring(3, 15, 16, 27, gates=(9, 10))
@@ -226,11 +225,13 @@ open('data/layouts/OldQuarter/map.bin', 'wb').write(struct.pack('<%dH' % (W * H)
 open('data/layouts/OldQuarter/border.bin', 'wb').write(
     subprocess.run(['git', 'show', '%s:data/layouts/PetalburgCity/border.bin' % REV], capture_output=True, check=True).stdout)
 LJ = json.load(open('data/layouts/layouts.json'))
-LJ['layouts'] = [l for l in LJ['layouts'] if l.get('id') != 'LAYOUT_OLD_QUARTER']
-LJ['layouts'].append({'id': 'LAYOUT_OLD_QUARTER', 'name': 'OldQuarter_Layout', 'width': W, 'height': H,
-                      'primary_tileset': 'gTileset_General', 'secondary_tileset': 'gTileset_Petalburg',
-                      'border_filepath': 'data/layouts/OldQuarter/border.bin',
-                      'blockdata_filepath': 'data/layouts/OldQuarter/map.bin', 'layout_version': 'emerald'})
+ENTRY = {'id': 'LAYOUT_OLD_QUARTER', 'name': 'OldQuarter_Layout', 'width': W, 'height': H,
+         'primary_tileset': 'gTileset_General', 'secondary_tileset': 'gTileset_Petalburg',
+         'border_filepath': 'data/layouts/OldQuarter/border.bin',
+         'blockdata_filepath': 'data/layouts/OldQuarter/map.bin', 'layout_version': 'emerald'}
+ids = [l.get('id') for l in LJ['layouts']]
+if 'LAYOUT_OLD_QUARTER' in ids: LJ['layouts'][ids.index('LAYOUT_OLD_QUARTER')] = ENTRY   # keep its place (layout ids)
+else: LJ['layouts'].append(ENTRY)
 open('data/layouts/layouts.json', 'w').write(json.dumps(LJ, indent=2, ensure_ascii=False) + '\n')
 
 # ---------------- events ----------------
