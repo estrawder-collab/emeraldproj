@@ -430,6 +430,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   because the heal animation is drawn at fixed screen offsets from the player at 7,4 (also the whiteout respawn,
   DEFAULT_POKEMON_CENTER_X/Y); new room: no escalator or emblem, stool bench west, table 10-11,5-6, door mat 6-7,9. The
   mart keeps the clerk's counter (clerk 1,3) and clock wall; new stock layout, door mat 5-6,8.
+  HOUSES (`tools/ashen/gen_houses.py`, re-runnable): Lanternrow Press (14x9), Lanternrow Tutor (10x8), Mirewood Pump House
+  (12x8) on own layouts in GenericBuilding house art (rule-built walls + stamped cabinets, drawers, TV, sink, fridge, tables,
+  rug set, plants); Skyway Hangar (12x7) and Skyway House (10x6) in tree-house wood with the trunk pushed east. Skyway_Car's
+  warpsilent into the hangar (2,4) is rewritten by the script.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

@@ -9862,6 +9862,61 @@
       "border_filepath": "data/layouts/AshenMart/border.bin",
       "blockdata_filepath": "data/layouts/AshenMart/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LANTERNROW_PRESS",
+      "name": "LanternrowPress_Layout",
+      "width": 14,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/LanternrowPress/border.bin",
+      "blockdata_filepath": "data/layouts/LanternrowPress/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LANTERNROW_TUTOR",
+      "name": "LanternrowTutor_Layout",
+      "width": 10,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/LanternrowTutor/border.bin",
+      "blockdata_filepath": "data/layouts/LanternrowTutor/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MIREWOOD_PUMP_HOUSE",
+      "name": "MirewoodPumpHouse_Layout",
+      "width": 12,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/MirewoodPumpHouse/border.bin",
+      "blockdata_filepath": "data/layouts/MirewoodPumpHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYWAY_HANGAR",
+      "name": "SkywayHangar_Layout",
+      "width": 12,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/SkywayHangar/border.bin",
+      "blockdata_filepath": "data/layouts/SkywayHangar/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYWAY_HOUSE",
+      "name": "SkywayHouse_Layout",
+      "width": 10,
+      "height": 6,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/SkywayHouse/border.bin",
+      "blockdata_filepath": "data/layouts/SkywayHouse/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

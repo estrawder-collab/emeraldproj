@@ -1,7 +1,7 @@
 {
   "id": "MAP_SKYWAY_HANGAR",
   "name": "Skyway_Hangar",
-  "layout": "LAYOUT_FORTREE_CITY_HOUSE2",
+  "layout": "LAYOUT_SKYWAY_HANGAR",
   "music": "MUS_FORTREE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SKYWAY",
@@ -33,14 +33,14 @@
   "warp_events": [
     {
       "x": 3,
-      "y": 5,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_SKYWAY",
       "dest_warp_id": "5"
     },
     {
       "x": 4,
-      "y": 5,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_SKYWAY",
       "dest_warp_id": "5"

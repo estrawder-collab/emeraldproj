@@ -1,4 +1,4 @@
-@ Ashen Requiem: Skye Arden's hangar (Fortree house 2 layout). Story 28: you wake up here after the monorail
+@ Ashen Requiem: Skye Arden's hangar (own layout, gen_houses.py). Story 28: you wake up here after the monorail
 @ collapse; Skye tells you what she saw the night of the Core and opens her gym (story 29).
 
 Skyway_Hangar_MapScripts::
