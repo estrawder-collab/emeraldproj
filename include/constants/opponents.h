@@ -1057,6 +1057,12 @@
 #define TRAINER_CINDER_EMBRY               TRAINER_GRUNT_UNUSED
 #define TRAINER_CINDER_PELL                TRAINER_GINA_AND_MIA_2
 #define TRAINER_CIRCUIT_LIORA              TRAINER_TUCKER
+#define TRAINER_UNDERTOW_HESTA             TRAINER_SPENSER
+#define TRAINER_UNDERTOW_CORM              TRAINER_NOLAND
+#define TRAINER_UNDERTOW_VARN              TRAINER_BRANDON
+#define TRAINER_UNDERTOW_SKIFF             TRAINER_LUCY
+#define TRAINER_UNDERTOW_ISOLDE            TRAINER_GRETA
+#define TRAINER_UNDERTOW_REIN              TRAINER_ANABEL
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

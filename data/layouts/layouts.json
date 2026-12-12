@@ -10214,6 +10214,17 @@
       "border_filepath": "data/layouts/AshenCircuit/border.bin",
       "blockdata_filepath": "data/layouts/AshenCircuit/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UNDERTOW",
+      "name": "Undertow_Layout",
+      "width": 30,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/Undertow/border.bin",
+      "blockdata_filepath": "data/layouts/Undertow/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

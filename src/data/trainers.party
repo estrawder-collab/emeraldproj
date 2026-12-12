@@ -18401,18 +18401,75 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Meteor Mash
 - Shadow Ball
 
+/* Ashen Requiem: recycled as TRAINER_UNDERTOW_REIN */
 === TRAINER_ANABEL ===
-Name: ANABEL
-Class: Salon Maiden
-Pic: Salon Maiden Anabel
+Name: REIN
+Class: Team Rocket Frlg
+Pic: Expert F
 Gender: Female
-Music: Male
+Music: Rich
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Beldum
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pelipper @ Damp Rock
+Level: 85
+Ability: Drizzle
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Scald
+- U-turn
+- Roost
+
+Barraskewda @ Choice Band
+Level: 85
+Ability: Swift Swim
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Liquidation
+- Close Combat
+- Psychic Fangs
+- Aqua Jet
+
+Ferrothorn @ Leftovers
+Level: 86
+Ability: Iron Barbs
+Nature: Relaxed
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Whip
+- Gyro Ball
+- Leech Seed
+- Spikes
+
+Kingdra @ Choice Specs
+Level: 86
+Ability: Swift Swim
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Flash Cannon
+
+Copperajah @ Sitrus Berry
+Level: 86
+Ability: Sheer Force
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- Play Rough
+- Earthquake
+- Rock Slide
+
+Empoleon @ Life Orb
+Level: 87
+Ability: Competitive
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Flash Cannon
+- Ice Beam
+- Grass Knot
 
 /* Ashen Requiem: recycled as TRAINER_CIRCUIT_LIORA */
 === TRAINER_TUCKER ===
@@ -18490,70 +18547,235 @@ EVs: 252 Atk / 4 Def / 252 Spe
 - Dragon Claw
 - Stone Edge
 
+/* Ashen Requiem: recycled as TRAINER_UNDERTOW_HESTA */
 === TRAINER_SPENSER ===
-Name: SPENSER
-Class: Palace Maven
-Pic: Palace Maven Spenser
-Gender: Male
-Music: Male
+Name: HESTA
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Suspicious
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Beldum
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ceruledge @ Life Orb
+Level: 84
+Ability: Flash Fire
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bitter Blade
+- Shadow Sneak
+- Poltergeist
+- Swords Dance
 
+Torkoal @ Heat Rock
+Level: 84
+Ability: Drought
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Eruption
+- Earth Power
+- Stealth Rock
+- Yawn
+
+Houndoom @ Focus Sash
+Level: 85
+Ability: Flash Fire
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fire Blast
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+/* Ashen Requiem: recycled as TRAINER_UNDERTOW_ISOLDE */
 === TRAINER_GRETA ===
-Name: GRETA
-Class: Arena Tycoon
-Pic: Arena Tycoon Greta
+Name: ISOLDE
+Class: Lady
+Pic: Lady
 Gender: Female
-Music: Male
+Music: Rich
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Beldum
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Klefki @ Light Clay
+Level: 84
+Ability: Prankster
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Reflect
+- Light Screen
+- Thunder Wave
+- Play Rough
 
+Bronzong @ Leftovers
+Level: 84
+Ability: Levitate
+Nature: Relaxed
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Earthquake
+- Trick Room
+- Stealth Rock
+
+Corviknight @ Leftovers
+Level: 85
+Ability: Pressure
+Nature: Impish
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Body Press
+- Roost
+- Bulk Up
+
+/* Ashen Requiem: recycled as TRAINER_UNDERTOW_CORM */
 === TRAINER_NOLAND ===
-Name: NOLAND
-Class: Factory Head
-Pic: Factory Head Noland
+Name: CORM
+Class: Black Belt
+Pic: Black Belt
 Gender: Male
-Music: Male
+Music: Intense
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Beldum
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Infernape @ Expert Belt
+Level: 84
+Ability: Iron Fist
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Flare Blitz
+- Mach Punch
+- Thunder Punch
 
+Hariyama @ Flame Orb
+Level: 84
+Ability: Guts
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Knock Off
+- Heavy Slam
+- Bullet Punch
+
+Magmortar @ Choice Specs
+Level: 85
+Ability: Flame Body
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fire Blast
+- Thunderbolt
+- Focus Blast
+- Psychic
+
+/* Ashen Requiem: recycled as TRAINER_UNDERTOW_SKIFF */
 === TRAINER_LUCY ===
-Name: LUCY
-Class: Pike Queen
-Pic: Pike Queen Lucy
+Name: SKIFF
+Class: Swimmer F
+Pic: Swimmer F
 Gender: Female
-Music: Male
+Music: Swimmer
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Beldum
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Barraskewda @ Choice Band
+Level: 84
+Ability: Swift Swim
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Liquidation
+- Close Combat
+- Psychic Fangs
+- Aqua Jet
 
+Pelipper @ Damp Rock
+Level: 84
+Ability: Drizzle
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Scald
+- U-turn
+- Roost
+
+Lanturn @ Leftovers
+Level: 85
+Ability: Volt Absorb
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Scald
+- Ice Beam
+- Thunder Wave
+
+/* Ashen Requiem: recycled as TRAINER_UNDERTOW_VARN */
 === TRAINER_BRANDON ===
-Name: BRANDON
-Class: Pyramid King
-Pic: Pyramid King Brandon
+Name: VARN
+Class: Kindler
+Pic: Kindler
 Gender: Male
-Music: Male
+Music: Intense
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Beldum
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Torkoal @ Heat Rock
+Level: 85
+Ability: Drought
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Eruption
+- Earth Power
+- Solar Beam
+- Stealth Rock
+
+Excadrill @ Life Orb
+Level: 85
+Ability: Mold Breaker
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Iron Head
+- Rock Slide
+- Swords Dance
+
+Armarouge @ Choice Specs
+Level: 86
+Ability: Flash Fire
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Armor Cannon
+- Psyshock
+- Aura Sphere
+- Energy Ball
+
+Rhyperior @ Weakness Policy
+Level: 86
+Ability: Solid Rock
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Fire Punch
+
+Coalossal @ Leftovers
+Level: 86
+Ability: Flame Body
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Rock Slide
+- Will-O-Wisp
+- Rapid Spin
+
+Great Tusk @ Booster Energy
+Level: 87
+Ability: Protosynthesis
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Headlong Rush
+- Close Combat
+- Ice Spinner
+- Rapid Spin
 
 === TRAINER_ANDRES_2 ===
 Name: ANDRES

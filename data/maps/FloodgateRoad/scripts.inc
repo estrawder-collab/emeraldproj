@@ -186,3 +186,34 @@ FloodgateRoad_Text_Static:
 	.string "The STATIC thinks that's fairer.$"
 
 @ <<< static
+
+@ >>> balance
+FloodgateRoad_EventScript_Angler::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_GOOD_ROD, FloodgateRoad_EventScript_AnglerAfter
+	msgbox FloodgateRoad_Text_AnglerGive, MSGBOX_DEFAULT
+	giveitem ITEM_GOOD_ROD
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_GOOD_ROD
+	msgbox FloodgateRoad_Text_AnglerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_AnglerAfter::
+	msgbox FloodgateRoad_Text_AnglerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_Text_AnglerGive:
+	.string "Forty years I've fished this canal.\n"
+	.string "HALCYON says the water's clean now.\p"
+	.string "The fish disagree. They hide deep,\n"
+	.string "where an old rod won't reach.\p"
+	.string "Here, take my GOOD ROD. Hook what\n"
+	.string "they missed.$"
+
+FloodgateRoad_Text_AnglerAfter:
+	.string "A GOOD ROD reaches the bigger ones.\n"
+	.string "Every old water hole hides a few.$"
+@ <<< balance

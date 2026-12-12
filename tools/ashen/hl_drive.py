@@ -75,7 +75,7 @@ class D:
         """Tap A through the text until a YES/NO box opens, then answer it. Returns False if none opened."""
         for _ in range(taps):
             if s.menu_open():
-                s.c('wait 10'); s.c('tap A' if yes else 'press D 4', *([] if yes else ['wait 10', 'tap A'])); s.c('wait 20')
+                s.c('wait 30'); s.c('tap A' if yes else 'press D 4', *([] if yes else ['wait 15', 'tap A'])); s.c('wait 20')
                 return True
             s.c('tap A', 'wait 10')
         return False

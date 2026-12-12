@@ -136,6 +136,25 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   VAR_TEMP_1 (used mask) / _2 streak / _4 wins in set / _5 sets; VAR_CIRCUIT_BEST (0x40F8). Prize per set: Bottle Cap x2,
   Ability Capsule, Gold Bottle Cap, Ability Patch, Molten Ash Candy x2, PP Max x3, Master Ball (once, 0x4EB), then 3-6
   again. Spectators have Burn/Seal lines. Headless: door, rules, battles, streak/best, Liora, set prize, retire, loss.
+- Done: THE UNDERTOW (`tools/ashen/gen_postgame_undertow.py`, re-runnable): Director Thane's private berth in the sea cliff
+  east of the Spire, through the old Aqua Hideout WATER DOOR at Halcyon Spire 70,5 (raft in; you come back out on the raft).
+  Before story 39 a HALCYON chain fence (coord triggers on VAR_TEMP_1 across row 24) turns you back. LAYOUT_UNDERTOW 30x30
+  (General + Cave, Seafloor Cavern art; rock by an autotiler learned from Seafloor Cavern rooms): entrance hall (exit = 207
+  arrow warp 14,27 under the 2e5-2e7 notch; medic 12,21), west/east tunnels to two tide chambers (trainers 3,11 / 26,11,
+  PP Max 27,15), gallery, the BERTH (boss 15,5, legendary 15,4, tide pool set in the north wall x 12-18 rows 1-3, the
+  berth log sign 9,5: the Director's launch was fuelled at 02:40, so he meant to run). BURN: Covenant HESTA/CORM + HIGH
+  KINDLER VARN (Fire/Ground sun, lv 85-87) -> Choice Band, GROUDON lv70. SEAL: Halcyon salvage SKIFF/ISOLDE + COUNSEL
+  REIN (Water/Steel rain) -> Choice Specs, KYOGRE lv70. Trainers = the six unused Frontier Brain slots (Tucker = Liora).
+  Cave OWEs lv 66-71 (one set). Flags 0x468, 0x470, 0x472, 0x4EC-0x4EF, 0x4F9, 0x4FA, 0x4FF. Headless: raft in/out, fence
+  at story 36, both bosses, Groudon and Kyogre appear and their battles start.
+- Done: balance pass (`tools/ashen/gen_balance.py`, re-runnable; run after gen_floodgate / gen_halcyonspire). Story trainers'
+  levels climb steadily and every leader's ace sits on its cap (checked per chapter). Fishing had Good/Super Rod slots but
+  only the Old Rod existed: an OLD ANGLER on Floodgate Road's pier (45,16) gives the GOOD ROD, a dockhand in the Spire
+  harbor (17,34) the SUPER ROD. With the EXP. SHARE on from the start, a simulated team of 3-6 (trainer exp only) still
+  fell 2-9 levels under the caps from chapter 7, so B_LEVEL_CAP_EXP_UP is TRUE (up to double exp 4+ levels under the
+  cap): teams then stay on the caps through badge 9 and 1-3 under for Ilse/League, where wild battles cover the rest.
+  ASHEN CIRCUIT long run (headless): 8 sets in a row paid exactly Bottle Cap x2, Ability Capsule, Gold Bottle Cap, Ability
+  Patch x2, Molten Ash Candy x2, PP Max x3, Master Ball once; retire walked you back, best streak recorded.
 - Done: PASSWORDS (Reborn / Rejuvenation style; `src/ashen_passwords.c`, `include/ashen_passwords.h`,
   `data/scripts/ashen_passwords.inc`). Typed on NAMING_SCREEN_PASSWORD (15 chars, PC icon; the screen always opens on upper
   case and flips to lower after the first letter, as vanilla). Entered when a new game starts (the ferry asks first:
@@ -569,7 +588,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x493-0x4AE, 0x4B0-0x4EB are used now; next free: 0x4EC+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x479, 0x4AF; then
+  the system range 0x881+, but 0x920+ are DAILY flags cleared every day) (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
@@ -729,6 +749,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Pell, Cresselia), the Relay (Wire, blue then green pad, Hask, Magearna, Demon's Rotom), the Meridian (all four floors
   + Aurel with Mara, Zekrom), Ilse's dive tools, Wren's gym, the seal stone: all ran. hl `lose` makes the player's side
   lose the current battle (for testing no-whiteout paths); advw no longer revives a lead that already fainted.
+  `count ITEM_ID` (mailbox 8, ASHEN_HARNESS_COUNTITEM) prints how many of an item are in the bag (only while the
+  player is free).
 - `hl.c` warp coordinates are signed bytes: warp to y < 128 and walk the rest.
 - `check_routes.py [MAP...]` — ledge-aware (one-way) reachability between every pair of a map's entrances; check_reach only
   asks "can you get in and out", which missed a gen_scars crater in Hollow Wood (26-27,20-22) that cut the only south->north

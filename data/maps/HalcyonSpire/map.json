@@ -296,6 +296,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HalcyonSpire_EventScript_Static",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_CITY_ANGLER",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 17,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Angler",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -353,6 +367,13 @@
       "y": 23,
       "elevation": 0,
       "dest_map": "MAP_HALCYON_SPIRE_CIRCUIT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 70,
+      "y": 5,
+      "elevation": 1,
+      "dest_map": "MAP_THE_UNDERTOW",
       "dest_warp_id": "0"
     }
   ],

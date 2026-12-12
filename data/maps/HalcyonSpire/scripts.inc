@@ -735,3 +735,36 @@ HalcyonSpire_Text_CircuitDoorOpen:
 	.string "New letters: THE ASHEN CIRCUIT.\l"
 	.string "Open to all.$"
 @ <<< circuit door
+
+@ >>> balance
+HalcyonSpire_EventScript_Angler::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_SUPER_ROD, HalcyonSpire_EventScript_AnglerAfter
+	msgbox HalcyonSpire_Text_AnglerGive, MSGBOX_DEFAULT
+	giveitem ITEM_SUPER_ROD
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SUPER_ROD
+	msgbox HalcyonSpire_Text_AnglerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_AnglerAfter::
+	msgbox HalcyonSpire_Text_AnglerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Text_AnglerGive:
+	.string "The yacht club threw this out when\n"
+	.string "they bought new ones. A SUPER ROD!\p"
+	.string "Too fancy for a dockhand. You take\n"
+	.string "it. Somebody should use it.$"
+
+HalcyonSpire_Text_AnglerAfter:
+	.string "Deep water holds the strongest\n"
+	.string "catches. Try the bay past the beach.$"
+@ <<< balance
+
+@ >>> undertow door
+@ (the water door at 70,5 leads to THE UNDERTOW; a Halcyon fence inside turns you back before the Requiem)
+@ <<< undertow door

@@ -57,6 +57,12 @@ void AshenHarness_Poll(void)
     case ASHEN_HARNESS_SAVE:
         h->result = TrySavingData(SAVE_NORMAL);
         break;
+    case ASHEN_HARNESS_COUNTITEM:
+    {
+        u16 n = CountTotalItemQuantityInBag(h->item);
+        h->result = n > 255 ? 255 : n;
+        break;
+    }
     case ASHEN_HARNESS_CREDITS:
         SetMainCallback2(CB2_StartCreditsSequence);
         break;

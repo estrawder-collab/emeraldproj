@@ -1,0 +1,288 @@
+{
+  "id": "MAP_THE_UNDERTOW",
+  "name": "Undertow",
+  "layout": "LAYOUT_UNDERTOW",
+  "music": "MUS_SEALED_CHAMBER",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_THE_UNDERTOW",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_UNDERTOW_MEDIC",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE",
+      "x": 12,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Undertow_EventScript_Medic",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_ITEM",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 27,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_PP_MAX",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_UNDERTOW_1"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_HESTA",
+      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "x": 3,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Undertow_EventScript_Hesta",
+      "flag": "FLAG_HIDE_UNDERTOW_BURN"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_CORM",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 26,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Undertow_EventScript_Corm",
+      "flag": "FLAG_HIDE_UNDERTOW_BURN"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_ACOLYTE",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 17,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Undertow_EventScript_Acolyte",
+      "flag": "FLAG_HIDE_UNDERTOW_BURN"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_VARN",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 15,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Undertow_EventScript_Varn",
+      "flag": "FLAG_HIDE_UNDERTOW_VARN"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_GROUDON",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GROUDON)",
+      "x": 15,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Undertow_EventScript_Groudon",
+      "flag": "FLAG_HIDE_UNDERTOW_GROUDON"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_SKIFF",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "x": 3,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Undertow_EventScript_Skiff",
+      "flag": "FLAG_HIDE_UNDERTOW_SEAL"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_ISOLDE",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 26,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "Undertow_EventScript_Isolde",
+      "flag": "FLAG_HIDE_UNDERTOW_SEAL"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_REPORTER",
+      "graphics_id": "OBJ_EVENT_GFX_REPORTER_F",
+      "x": 17,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Undertow_EventScript_Reporter",
+      "flag": "FLAG_HIDE_UNDERTOW_SEAL"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_REIN",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+      "x": 15,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Undertow_EventScript_Rein",
+      "flag": "FLAG_HIDE_UNDERTOW_REIN"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_KYOGRE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(KYOGRE)",
+      "x": 15,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Undertow_EventScript_Kyogre",
+      "flag": "FLAG_HIDE_UNDERTOW_KYOGRE"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 14,
+      "y": 27,
+      "elevation": 3,
+      "dest_map": "MAP_HALCYON_SPIRE",
+      "dest_warp_id": "8"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Undertow_EventScript_Fence"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Undertow_EventScript_Fence"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Undertow_EventScript_Fence"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Undertow_EventScript_Fence"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Undertow_EventScript_Fence"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Undertow_EventScript_Fence"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Undertow_EventScript_Fence"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Undertow_EventScript_Fence"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_WEST",
+      "script": "Undertow_EventScript_BerthLog"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Undertow_EventScript_Pool"
+    }
+  ]
+}

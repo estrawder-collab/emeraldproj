@@ -1178,7 +1178,7 @@
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
+#define FLAG_HIDE_UNDERTOW_BURN 0x468 // Ashen Requiem: Undertow people only after the BURN (set/cleared on transition)
 #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
 #define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
@@ -1186,9 +1186,9 @@
 #define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
 #define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
 #define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
-#define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
+#define FLAG_HIDE_UNDERTOW_SEAL 0x470 // Ashen Requiem: Undertow people only after the SEAL (set/cleared on transition)
 #define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
-#define FLAG_UNUSED_0x472                                           0x472 // Unused Flag
+#define FLAG_HIDE_UNDERTOW_VARN 0x472 // Ashen Requiem: High Kindler Varn in the berth (BURN, until beaten)
 #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
 #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
 #define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475
@@ -1312,10 +1312,10 @@
 #define FLAG_ASHEN_CIRCUIT_NO_WHITEOUT 0x4E9 // Ashen Requiem: set only during an Ashen Circuit run (B_FLAG_NO_WHITEOUT)
 #define FLAG_HIDE_CIRCUIT_FOE 0x4EA // Ashen Requiem: the Ashen Circuit opponent in the ring (VAR_OBJ_GFX_ID_0)
 #define FLAG_ASHEN_CIRCUIT_MASTER_BALL 0x4EB // Ashen Requiem: got the Master Ball for the Ashen Circuit's seventh set
-#define FLAG_UNUSED_0x4EC                                           0x4EC // Unused Flag
-#define FLAG_UNUSED_0x4ED                                           0x4ED // Unused Flag
-#define FLAG_UNUSED_0x4EE                                           0x4EE // Unused Flag
-#define FLAG_UNUSED_0x4EF                                           0x4EF // Unused Flag
+#define FLAG_HIDE_UNDERTOW_REIN 0x4EC // Ashen Requiem: Counsel Rein in the berth (SEAL, until beaten)
+#define FLAG_HIDE_UNDERTOW_GROUDON 0x4ED // Ashen Requiem: Groudon by the tide pool (BURN, after Varn, until caught)
+#define FLAG_HIDE_UNDERTOW_KYOGRE 0x4EE // Ashen Requiem: Kyogre by the tide pool (SEAL, after Rein, until caught)
+#define FLAG_ASHEN_UNDERTOW_BOSS_BEATEN 0x4EF // Ashen Requiem: beat Varn or Rein in the Undertow
 
 #define FLAG_DEFEATED_RUSTBORO_GYM                                  0x4F0
 #define FLAG_DEFEATED_DEWFORD_GYM                                   0x4F1
@@ -1327,15 +1327,15 @@
 #define FLAG_DEFEATED_SOOTOPOLIS_GYM                                0x4F7
 #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
 
-#define FLAG_UNUSED_0x4F9                                           0x4F9 // Unused Flag
-#define FLAG_UNUSED_0x4FA                                           0x4FA // Unused Flag
+#define FLAG_ASHEN_GROUDON_CAUGHT 0x4F9 // Ashen Requiem: caught Groudon in the Undertow
+#define FLAG_ASHEN_KYOGRE_CAUGHT 0x4FA // Ashen Requiem: caught Kyogre in the Undertow
 
 #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB
 #define FLAG_DEFEATED_ELITE_4_PHOEBE                                0x4FC
 #define FLAG_DEFEATED_ELITE_4_GLACIA                                0x4FD
 #define FLAG_DEFEATED_ELITE_4_DRAKE                                 0x4FE
 
-#define FLAG_UNUSED_0x4FF                                           0x4FF // Unused Flag
+#define FLAG_ITEM_UNDERTOW_1 0x4FF // Ashen Requiem: Undertow item 1
 
 // Trainer Flags
 // Trainer flags occupy 0x500 - 0x85F, the last 9 of which are unused

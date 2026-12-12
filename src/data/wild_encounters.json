@@ -39094,6 +39094,95 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_THE_UNDERTOW",
+          "base_label": "gUndertow",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_BARBARACLE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_CLAWITZER"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_TOXAPEX"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_DHELMISE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_GOLISOPOD"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_KINGDRA"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_DRAGALGE"
+              },
+              {
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          },
+          "hidden_mons": {
+            "encounter_rate": 0,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_WIMPOD"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MAREANIE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_SKRELP"
+              }
+            ]
+          }
         }
       ]
     },
