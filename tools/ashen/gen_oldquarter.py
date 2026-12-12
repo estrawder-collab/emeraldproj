@@ -237,7 +237,7 @@ open('data/layouts/layouts.json', 'w').write(json.dumps(LJ, indent=2, ensure_asc
 # ---------------- events ----------------
 p = 'data/maps/OldQuarter/map.json'; d = json.load(open(p))
 d['layout'] = 'LAYOUT_OLD_QUARTER'
-POS = {'LOCALID_OLDQ_OSRIC': (4, 11), 'LOCALID_OLDQ_NUN': (11, 19), 'LOCALID_OLDQ_BOY': (24, 23),
+POS = {'LOCALID_OLDQ_OSRIC': (4, 11), 'LOCALID_OLDQ_NUN': (11, 19), 'LOCALID_OLDQ_BOY': (26, 22),
        'LOCALID_OLDQ_BELLRINGER': (21, 10), 'LOCALID_OLDQ_ACOLYTE': (32, 15), 'LOCALID_OLDQ_GUARD': (5, 7),
        'LOCALID_OLDQ_ITEM_MAX_REVIVE': (28, 7), 'LOCALID_OLDQ_ITEM_ETHER': (4, 26)}
 FACE = {'LOCALID_OLDQ_NUN': 'MOVEMENT_TYPE_FACE_LEFT', 'LOCALID_OLDQ_GUARD': 'MOVEMENT_TYPE_FACE_DOWN',
