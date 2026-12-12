@@ -111,6 +111,8 @@ def main():
         maps_of.setdefault(lid, []).append(m)
         warped.setdefault(lid, set()).update((w['x'], w['y']) for w in j.get('warp_events') or [])
     # NB: a vanilla map that shares a layout but can't be reached doesn't count
+    # Gardenshade's tunnel has a warp (to MIREWOOD) but stays boarded: its OnLoad script opens it at story 39
+    warped.get('LAYOUT_GARDENSHADE', set()).discard((8, 1))
     for lid in maps_of:
         lay = layouts_json[lid]
         pa, sa = attrs(lay['primary_tileset']), attrs(lay['secondary_tileset'])

@@ -9435,6 +9435,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_MIREWOOD",
+      "name": "Mirewood_Layout",
+      "width": 40,
+      "height": 54,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mirewood",
+      "border_filepath": "data/layouts/Mirewood/border.bin",
+      "blockdata_filepath": "data/layouts/Mirewood/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_HOLLOW_ROAD",
       "name": "HollowRoad_Layout",
       "width": 40,

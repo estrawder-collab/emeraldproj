@@ -1029,6 +1029,14 @@
 #define TRAINER_REACH_OKORO                TRAINER_MARLENE
 #define TRAINER_CALLOWAY_REACH_BURN        TRAINER_JAIDEN
 #define TRAINER_CALLOWAY_REACH_SEAL        TRAINER_LENNY
+#define TRAINER_MIRE_TALLOW                TRAINER_BRENT
+#define TRAINER_MIRE_CASK                  TRAINER_DONALD
+#define TRAINER_MIRE_BRACKEN               TRAINER_TAYLOR
+#define TRAINER_MIRE_SEDGE                 TRAINER_GREG
+#define TRAINER_MIRE_TOLLAN                TRAINER_DOUG
+#define TRAINER_MIRE_MARSH                 TRAINER_KENT
+#define TRAINER_MIRE_MAELIS                TRAINER_HUGH
+#define TRAINER_MIRE_VOSS                  TRAINER_FABIAN
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

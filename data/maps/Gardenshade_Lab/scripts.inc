@@ -230,7 +230,7 @@ Gardenshade_Lab_Text_FernRematchWon:
 	.string "FERN: Lovely fight. Now wash your\nhands before you touch anything.$"
 
 Gardenshade_Lab_Text_FernPostgame:
-	.string "FERN: {PLAYER}! Mind the samples.\nThere are a lot more now.$"
+	.string "FERN: {PLAYER}! Mind the samples.\nThere are a lot more now.\pWe broke the concrete off the old\ntunnel. MIREWOOD is past it.\pHALCYON drained the CORE's coolant\nout there for eight years. Go look.$"
 
 Gardenshade_Lab_Text_FernPostgameBurn:
 	.string "FERN: The readings in the soil are\nclimbing again, with the fire.\pBut this time they get published.\nEvery number.$"

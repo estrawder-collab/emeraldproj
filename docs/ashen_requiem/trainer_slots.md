@@ -170,3 +170,11 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_MARLENE | TRAINER_REACH_OKORO | North Reach (SEAL: Fern's student) |
 | TRAINER_JAIDEN | TRAINER_CALLOWAY_REACH_BURN | North Reach grove (BURN: Calloway, selling Core glass) |
 | TRAINER_LENNY | TRAINER_CALLOWAY_REACH_SEAL | North Reach grove (SEAL: Calloway, selling land deeds) |
+| TRAINER_BRENT | TRAINER_MIRE_TALLOW | Mirewood (BURN: Covenant burner) |
+| TRAINER_DONALD | TRAINER_MIRE_CASK | Mirewood (BURN: Halcyon sludge hauler) |
+| TRAINER_TAYLOR | TRAINER_MIRE_BRACKEN | Mirewood (BURN: bog scavenger) |
+| TRAINER_GREG | TRAINER_MIRE_SEDGE | Mirewood (SEAL: Lantern Press reed planter) |
+| TRAINER_DOUG | TRAINER_MIRE_TOLLAN | Mirewood (SEAL: drainage crew) |
+| TRAINER_KENT | TRAINER_MIRE_MARSH | Mirewood (SEAL: Fern's student) |
+| TRAINER_HUGH | TRAINER_MIRE_MAELIS | Mirewood beach (BURN: Sister Maelis) |
+| TRAINER_FABIAN | TRAINER_MIRE_VOSS | Mirewood beach (SEAL: Voss, Halcyon decon) |

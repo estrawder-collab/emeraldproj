@@ -98,6 +98,18 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   The Meteor Falls mouth (27,37) is cliff in the layout. Most of the route needs the Raft, and check_reach stands both endings'
   NPCs at once, so its UNREACHED list for NorthReach is fine (checked per ending). BizHawk: fence, both endings' people, signs,
   weather/tints, both Calloway fights, Ho-Oh/Celebi appearing and Ho-Oh staying after a KO all ran; the catch path is Suicune's.
+- Done: MIREWOOD (`tools/ashen/gen_postgame_mire.py`, re-runnable, + hand-written scripts.inc): the swamp where Halcyon drained
+  the Core's coolant. Gardenshade's tunnel (8,1) warps there; Gardenshade_OnLoad puts the cave mouth back from story 39 (it stays
+  boarded before; gen_boards.py keeps it boarded). Layout = Route 119 rows 86-139 as LAYOUT_MIREWOOD with its own copy of the
+  VANILLA Fortree tileset (gTileset_Mirewood: gen_ruins/gen_scars had reused Route 119's river/cliff metatiles for scar art);
+  the path's bottom row (17-19,53) is a south arrow warp back (Fortree 782/783). PUMP HOUSE (house door 33,23, LAYOUT_HOUSE1):
+  medic heals, Fern's aide, Halcyon's outfall log ("Authorized: A. THANE"). The black pool's NW beach + meadow are raft-only.
+  BURN: ash tint + VOLCANIC_ASH, trainers TALLOW/CASK/BRACKEN, SISTER MAELIS on the beach (12,18; class CHANNELER_FRLG renamed
+  "SISTER" in battle_main.c, Channeler pic, lv 83-86) -> Ability Patch, ENTEI lv70 appears on her tile. SEAL: swamp-murk tint
+  (ASHEN_TINT_MIRE) + rain, trainers SEDGE/TOLLAN/MARSH, VOSS (Halcyon decon) -> Ability Patch, PECHARUNT lv70. Wild table:
+  MAP_MIREWOOD = Burn set, Seal reads the unused MAP_ROUTE119 entry. Flags 0x2A0-0x2A8. Fern's postgame line points there.
+  Checked headless with tools/ashen/hl.c (both endings: tunnel, arrival, pump house, raft to the beach, both bosses, both
+  legendaries appearing and starting their battles, NPC/trainer lines).
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
@@ -220,9 +232,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
-- The main story is complete. Open: more ending-keyed postgame beyond North Reach (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); Demon cheat code (should unlock the stat editor); playtesting;
+- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); Demon cheat code (should unlock the stat editor); playtesting;
   removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32). (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
-  Gardenshade's tunnel (8,1) is caved in.
+  Gardenshade's tunnel (8,1) = Mirewood now (postgame).
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
 - Corin's pier teams use hand-picked moves for fair lv5 fights (see trainers.party comment).
@@ -244,7 +256,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x29F are used now; next free: 0x2A0+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2A8 are used now; next free: 0x2A9+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
@@ -358,6 +370,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   before the art pass. Elevation 1 counts as water only on
   water tiles (Dewford-layout floors use it as plain floor). Osric's dark gym traced: door (5,26) -> Osric (4,3) is 37 steps
   and crosses no acolyte's sight, every acolyte is reachable, each win raises the light a step.
+- `hl.c` — headless libmgba harness (no BizHawk): a script of boot/warp/walk/tap/peek/advw/setflag/getflag/shot commands
+  against a save; build and address notes at the top. Good for quick checks of a new map in both endings.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`

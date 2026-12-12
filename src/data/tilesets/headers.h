@@ -1618,3 +1618,14 @@ const struct Tileset gTileset_HollowRoad =
     .metatileAttributes = gMetatileAttributes_HollowRoad,
     .callback = InitTilesetAnim_Rustboro, // copy of gTileset_Rustboro
 };
+
+const struct Tileset gTileset_Mirewood =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Mirewood,
+    .palettes = gTilesetPalettes_Mirewood,
+    .metatiles = gMetatiles_Mirewood,
+    .metatileAttributes = gMetatileAttributes_Mirewood,
+    .callback = InitTilesetAnim_Fortree, // copy of gTileset_Fortree
+};

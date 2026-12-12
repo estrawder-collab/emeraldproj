@@ -430,6 +430,12 @@ u16 GetCurrentMapWildMonHeaderId(void)
         mapGroup = MAP_GROUP(MAP_ROUTE115);
         mapNum = MAP_NUM(MAP_ROUTE115);
     }
+    // ... and Mirewood's after the SEAL is the (unused) vanilla Route 119 entry: the swamp clearing.
+    if (mapGroup == MAP_GROUP(MAP_MIREWOOD) && mapNum == MAP_NUM(MAP_MIREWOOD) && FlagGet(FLAG_REQUIEM_SEAL))
+    {
+        mapGroup = MAP_GROUP(MAP_ROUTE119);
+        mapNum = MAP_NUM(MAP_ROUTE119);
+    }
 
     for (i = 0; ; i++)
     {

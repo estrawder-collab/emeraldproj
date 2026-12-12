@@ -724,15 +724,15 @@
 #define FLAG_HIDE_CORE_COVENANT 0x29D // Ashen Requiem: Covenant zealots at the Core (gone after the SEAL)
 #define FLAG_HIDE_CORE_MEMORIAL 0x29E // Ashen Requiem: the seal stone at the Core (SEAL only)
 #define FLAG_HIDE_CORE_PILGRIM 0x29F // Ashen Requiem: Covenant pilgrim gathering ash at the Core (BURN only)
-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
-#define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
-#define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
-#define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
-#define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
+#define FLAG_HIDE_MIRE_BURN 0x2A0 // Ashen Requiem: Mirewood people only after the BURN (set/cleared on transition)
+#define FLAG_HIDE_MIRE_SEAL 0x2A1 // Ashen Requiem: Mirewood people only after the SEAL (set/cleared on transition)
+#define FLAG_HIDE_MIRE_MAELIS 0x2A2 // Ashen Requiem: Maelis on the black pool beach (BURN, until beaten)
+#define FLAG_HIDE_MIRE_VOSS 0x2A3 // Ashen Requiem: Voss on the black pool beach (SEAL, until beaten)
+#define FLAG_HIDE_MIRE_ENTEI 0x2A4 // Ashen Requiem: Entei on the black pool beach (BURN, after Maelis, until caught)
+#define FLAG_HIDE_MIRE_PECHARUNT 0x2A5 // Ashen Requiem: Pecharunt on the drained beach (SEAL, after Voss, until caught)
+#define FLAG_ASHEN_MIRE_BOSS_BEATEN 0x2A6 // Ashen Requiem: beat Maelis (BURN) or Voss (SEAL) in Mirewood
+#define FLAG_ASHEN_ENTEI_CAUGHT 0x2A7 // Ashen Requiem: caught Entei in Mirewood
+#define FLAG_ASHEN_PECHARUNT_CAUGHT 0x2A8 // Ashen Requiem: caught Pecharunt in Mirewood
 #define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
 #define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
 #define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag

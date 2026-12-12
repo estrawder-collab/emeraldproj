@@ -1,8 +1,16 @@
 @ Ashen Requiem: Gardenshade (Verdanturf layout). Badge 3 town: the dead garden district.
 
 Gardenshade_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, Gardenshade_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Gardenshade_OnFrame
 	.byte 0
+
+@ postgame: Fern's crew has broken the concrete off the tunnel (8,1); its warp leads to MIREWOOD (gen_postgame_mire.py)
+Gardenshade_OnLoad:
+	goto_if_lt VAR_ASHEN_STORY, 39, Gardenshade_OnLoadEnd
+	setmetatile 8, 1, METATILE_General_CaveEntrance_Bottom, FALSE
+Gardenshade_OnLoadEnd:
+	end
 
 Gardenshade_OnFrame:
 	map_script_2 VAR_ASHEN_STORY, 8, Gardenshade_EventScript_ArrivalScene
@@ -102,11 +110,21 @@ Gardenshade_EventScript_GymSign::
 	end
 
 Gardenshade_EventScript_TunnelSign::
+	goto_if_ge VAR_ASHEN_STORY, 39, Gardenshade_EventScript_TunnelSignOpen
 	msgbox Gardenshade_Text_TunnelSign, MSGBOX_SIGN
 	end
 
+Gardenshade_EventScript_TunnelSignOpen::
+	msgbox Gardenshade_Text_TunnelSignOpen, MSGBOX_SIGN
+	end
+
 Gardenshade_EventScript_TunnelBlocked::
+	goto_if_ge VAR_ASHEN_STORY, 39, Gardenshade_EventScript_TunnelOpen
 	msgbox Gardenshade_Text_TunnelBlocked, MSGBOX_SIGN
+	end
+
+Gardenshade_EventScript_TunnelOpen::
+	msgbox Gardenshade_Text_TunnelOpen, MSGBOX_SIGN
 	end
 
 Gardenshade_EventScript_BoardedDoor::
@@ -243,6 +261,17 @@ Gardenshade_Text_GymSign:
 Gardenshade_Text_TunnelSign:
 	.string "RUSTWAY TUNNEL\n"
 	.string "CLOSED BY ORDER OF HALCYON$"
+
+Gardenshade_Text_TunnelSignOpen:
+	.string "RUSTWAY TUNNEL\n"
+	.string "CLOSED BY ORDER OF HALCYON\p"
+	.string "Someone has chalked over it:\n"
+	.string "MIREWOOD - FERN'S CREW$"
+
+Gardenshade_Text_TunnelOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The concrete has been broken up\n"
+	.string "with picks. Cold, wet air blows\l"
+	.string "out of the tunnel.$"
 
 Gardenshade_Text_TunnelBlocked:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The tunnel has caved in. Fresh\n"

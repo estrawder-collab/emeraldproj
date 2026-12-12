@@ -172,7 +172,9 @@ L = {
    'no': "NADIA: The yard's open whenever\\nyou want a ride.$",
    'won': "NADIA: Back to the workbench.\\nI know what to fix.$"}),
  'FERN': ('Gardenshade_Lab', 'Gardenshade_Lab_EventScript_Fern', 'single', {
-   'hello': "FERN: {PLAYER}! Mind the samples.\\nThere are a lot more now.$",
+   'hello': "FERN: {PLAYER}! Mind the samples.\\nThere are a lot more now.\\p"
+            "We broke the concrete off the old\\ntunnel. MIREWOOD is past it.\\p"
+            "HALCYON drained the CORE's coolant\\nout there for eight years. Go look.$",
    'burn': "FERN: The readings in the soil are\\nclimbing again, with the fire.\\p"
            "But this time they get published.\\nEvery number.$",
    'seal': "FERN: The radiation in the soil is\\nfalling. Slowly.\\p"

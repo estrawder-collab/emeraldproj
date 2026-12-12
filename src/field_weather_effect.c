@@ -2533,7 +2533,7 @@ static enum OverworldWeather AshenEndingWeather(enum OverworldWeather weather)
 {
     u32 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
 
-    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS) || map == MAP_NORTH_REACH || map == MAP_CORE_MEMORY)
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS) || map == MAP_NORTH_REACH || map == MAP_MIREWOOD || map == MAP_CORE_MEMORY)
         return weather;
     if (FlagGet(FLAG_REQUIEM_SEAL) && (weather == WEATHER_VOLCANIC_ASH || weather == WEATHER_SHADE))
         return WEATHER_SUNNY;

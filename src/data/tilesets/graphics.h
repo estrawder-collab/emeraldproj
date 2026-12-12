@@ -3199,3 +3199,26 @@ const u16 gTilesetPalettes_HollowRoad[][16] =
     INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/hollow_road/palettes/15.pal", ".gbapal"),
 };
+
+// Ashen Requiem: Mirewood's own copy of gTileset_Fortree (tools/ashen/own_tileset.py)
+const u32 gTilesetTiles_Mirewood[] = INCGFX_U32("data/tilesets/secondary/mirewood/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Mirewood[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mirewood/palettes/15.pal", ".gbapal"),
+};

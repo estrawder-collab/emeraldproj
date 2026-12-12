@@ -1235,6 +1235,7 @@ static const struct Tileset *const sAshenTilesetCopies[][2] =
     {&gTileset_Glassfields, &gTileset_Mauville},
     {&gTileset_Brineworks, &gTileset_Rustboro},
     {&gTileset_HollowRoad, &gTileset_Rustboro},
+    {&gTileset_Mirewood, &gTileset_Fortree},
     // ASHEN_TILESET_COPIES (own_tileset.py adds lines above this marker)
 };
 
