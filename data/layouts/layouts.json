@@ -9427,7 +9427,7 @@
       "id": "LAYOUT_BRINEWORKS",
       "name": "Brineworks_Layout",
       "width": 40,
-      "height": 60,
+      "height": 50,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Brineworks",
       "border_filepath": "data/layouts/Brineworks/border.bin",

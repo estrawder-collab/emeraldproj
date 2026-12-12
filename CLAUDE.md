@@ -290,6 +290,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   along one road (rows 8-10, both edges; back lane rows 17-18) under a north cliff. North: tutor 4,7, Vesper's dome 17,7,
   clinic 28,7; south: Lantern Press 10,16, mart 25,16, crater. Corin + herald at 34,9 / 32,9 (scene triggers x 37), west
   gate triggers x 1 (rows 4-18). Road pieces by neighbour rule (2e8-2fa).
+  BRINEWORKS (`tools/ashen/gen_brineworks.py`, stamps from the pre-redesign layout at git f041b18a): 40x50 (was 40x60)
+  harbour slum behind a sea wall (west x 0-4 sea). Two-wide road grid: N-S x 20-21 full height (north edge -> North Reach,
+  south edge -> Hollow Road) and x 30-31 rows 12-44; E-W rows 12-13 (east edge -> Floodgate Road) and rows 30-31.
+  Purification Tower 12,10/13,10 (NW block), gym 26,10, clinic 24,18 (heal 24,19), mart 27,18. Arrival triggers x 37 rows
+  8-13 (rat 32,12, king 34,12, Juno 33,11, Tal 33,13, Wren 35,11); north fence triggers x 18-23 row 1. Pipe King 32,41,
+  postgame twins 11,12 / 14,12, Corin 9,11.
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are
