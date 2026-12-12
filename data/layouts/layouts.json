@@ -10016,6 +10016,17 @@
       "border_filepath": "data/layouts/BrineworksGym/border.bin",
       "blockdata_filepath": "data/layouts/BrineworksGym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_QUARTER_GYM",
+      "name": "OldQuarterGym_Layout",
+      "width": 18,
+      "height": 28,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_DewfordGym",
+      "border_filepath": "data/layouts/OldQuarterGym/border.bin",
+      "blockdata_filepath": "data/layouts/OldQuarterGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -441,6 +441,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   ride-in 2,4 via Skyway_Station's warpsilent; Calloway 9,4, agents 12,5 / 13,4; exit mat 18,5). The three cable stations
   share LAYOUT_CABLE_STATION 17x12 (platform stretched east, car 6,3 / operator 6,6 unchanged, mat 8-9,11). CoreMemory =
   LAYOUT_CORE_MEMORY 20x10 control room (consoles, desks, stairs 17,1; parent walks 15 right + 1 up from 2,2; you at 7,8).
+- GYM REDESIGN, tier 4. BRINEWORKS GYM (`tools/ashen/gen_gym_brine.py`): LAYOUT_BRINEWORKS_GYM 11x22, three raised bars
+  (218/219/21a top edge, 220-222 body, 228-22a face) make a switchback; stage + statues stamped; door 5-6,21. OLD QUARTER
+  GYM (`tools/ashen/gen_gym_oldquarter.py`): LAYOUT_OLD_QUARTER_GYM 18x28, one-wide aisles by an autotiler learned from
+  Dewford gym (stage/hall excluded from learning; void far from aisles forced to 208); Brenden 15,9 / Lilith 13,5 /
+  Jocelyn 11,7 stand in niches with sight 1 over the main aisle (forced); Takao, Laura, Cristian at side-aisle ends.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
@@ -632,8 +637,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   fine: the route goes through Hollow Wood's warps). Ledge jumps ignore elevation (ShouldJumpLedge), the walker takes the
   landing tile's level. `fix_splits.py MAP` reopens a route that blast scars cut, restoring the fewest scar pieces from
   before the art pass. Elevation 1 counts as water only on
-  water tiles (Dewford-layout floors use it as plain floor). Osric's dark gym traced: door (5,26) -> Osric (4,3) is 37 steps
-  and crosses no acolyte's sight, every acolyte is reachable, each win raises the light a step.
+  water tiles (Dewford-layout floors use it as plain floor). Osric's dark gym (own maze since the gym redesign) traced:
+  door (5,26) -> Osric (4,3) is 42 steps and passes three acolyte niches (forced), every acolyte is reachable.
 - `hl.c` — headless libmgba harness (no BizHawk): a script of boot/warp/walk/tap/peek/advw/setflag/getflag/shot/type/wild
   commands against a save; build notes at the top (run with HL_MAP=pokeemerald.map so battle addresses follow the build).
   Good for quick checks of a new map in both endings, and `type` drives the naming screen (passwords).
