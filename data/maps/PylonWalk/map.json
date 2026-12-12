@@ -193,6 +193,14 @@
       "elevation": 0,
       "item": "ITEM_MOLTEN_RAD_TONIC",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_18"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "EventScript_AshenNames11"
     }
   ]
 }

@@ -482,6 +482,14 @@
       "elevation": 0,
       "item": "ITEM_GLOWING_ASH_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_15"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 52,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "EventScript_AshenNames9"
     }
   ]
 }

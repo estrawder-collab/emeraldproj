@@ -187,6 +187,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   metatiles, same tiles; red-brown with glowing windows, ash grey, brown), so only the family home keeps its colours; the
   memorial plaques (15-16,8) stand in a bed of flowers. Brineworks gym WREN now hands over the RAFT if the player never took
   it from her on the street (street Wren is gone from story 39).
+- Done: THE 412 NAMES, side quest (`tools/ashen/gen_names412.py`, re-runnable; data/scripts/ashen_names412.inc). Twelve
+  lists of the dead chalked on walls in the burn zone (bg signs, player faces north; Withered Walk 37,5, Gardenshade 6,4,
+  Glassfields 30,88, The Kiln 5,19, Old Highway 50,7, Lanternrow crater 34,15, Floodgate Road 35,6, Brineworks 9,20, Hollow
+  Road 11,52, Hollow Wood 20,23, Pylon Walk 19,4, Spire Road 7,87; the last one ends with the family name). Reading one
+  copies it (FLAG_ASHEN_NAMES_1-12 = 0x8EB-0x8F6). From story 39 Old Cinderhall's memorial counts them, gives Rare Candy x5
+  / PP Max x3 / Ability Patch at 4 / 8 / 12 lists (0x8F7-0x8F9) and hints the first missing one; with all twelve the Core
+  memorial (Seal stone or Burn pilgrim) reads them out, Gold Bottle Cap, 0x8FA. Headless: both endings, list, gift, Core.
 - Done: playtest art fixes (`tools/ashen/gen_art_fixes.py`, re-runnable, then gen_edge_extend): Saltgate's gate awning got its
   legs (paving + post-top metatiles in gTileset_Slateport at 26,9 / 30,9); the mart's corner plant got its pot (gen_clinic_mart
   m[3][12]); INVISIBLE WALLS where walkable ground ran off an edge with no connection: Saltgate's west quay (sea column x 0-1

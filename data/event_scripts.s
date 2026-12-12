@@ -1833,4 +1833,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/wild_encounter.inc"
 	.include "data/scripts/ashen_mon_tools.inc"
 	.include "data/scripts/ashen_passwords.inc"
+	.include "data/scripts/ashen_names412.inc"
 	.include "data/scripts/ashen_shuttle.inc"

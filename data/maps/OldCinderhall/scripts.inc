@@ -65,11 +65,13 @@ OldCinderhall_EventScript_Memorial::
 	lockall
 	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_MemorialBurn
 	msgbox OldCinderhall_Text_MemorialSeal, MSGBOX_DEFAULT
+	call EventScript_AshenNamesMemorial   @ names412
 	releaseall
 	end
 
 OldCinderhall_EventScript_MemorialBurn::
 	msgbox OldCinderhall_Text_MemorialBurn, MSGBOX_DEFAULT
+	call EventScript_AshenNamesMemorial   @ names412
 	releaseall
 	end
 

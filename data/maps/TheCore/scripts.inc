@@ -526,11 +526,16 @@ TheCore_EventScript_Memorial::
 	lockall
 	special BufferPlayerSurname
 	msgbox TheCore_Text_Memorial, MSGBOX_DEFAULT
+	call EventScript_AshenNamesCore   @ names412
 	releaseall
 	end
 
 TheCore_EventScript_Pilgrim::
-	msgbox TheCore_Text_Pilgrim, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox TheCore_Text_Pilgrim, MSGBOX_DEFAULT
+	call EventScript_AshenNamesCore   @ names412
+	release
 	end
 
 TheCore_Text_Memorial:
