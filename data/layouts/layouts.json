@@ -9994,6 +9994,17 @@
       "border_filepath": "data/layouts/HalcyonSpireMuseum/border.bin",
       "blockdata_filepath": "data/layouts/HalcyonSpireMuseum/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUNKEN_INTAKE_UNDERWATER",
+      "name": "SunkenIntakeUnderwater_Layout",
+      "width": 18,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/SunkenIntakeUnderwater/border.bin",
+      "blockdata_filepath": "data/layouts/SunkenIntakeUnderwater/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

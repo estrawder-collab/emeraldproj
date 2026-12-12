@@ -1,7 +1,7 @@
 {
   "id": "MAP_SUNKEN_INTAKE_UNDERWATER",
   "name": "SunkenIntake_Underwater",
-  "layout": "LAYOUT_UNDERWATER_SEAFLOOR_CAVERN",
+  "layout": "LAYOUT_SUNKEN_INTAKE_UNDERWATER",
   "music": "MUS_UNDERWATER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SUNKEN_INTAKE",
@@ -18,7 +18,7 @@
   "warp_events": [
     {
       "x": 6,
-      "y": 7,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_HALCYON_BAY_UNDERWATER",
       "dest_warp_id": "0"
