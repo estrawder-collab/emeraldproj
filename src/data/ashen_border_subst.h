@@ -156,71 +156,68 @@ static const u16 sBorder_Fallarbor_Lilycove[][2] = {
     {833, 697}, // 0
 };
 static const u16 sBorder_Fortree_Lilycove[][2] = {
-    {512, 553}, // 0
-    {513, 606}, // 0
-    {514, 675}, // 0
-    {515, 675}, // 285
-    {517, 591}, // 0
-    {520, 584}, // 0
-    {521, 608}, // 0
-    {522, 676}, // 0
+    {512, 546}, // 0
+    {513, 600}, // 0
+    {514, 627}, // 0
+    {515, 627}, // 285
+    {517, 586}, // 0
+    {520, 547}, // 0
+    {521, 601}, // 0
+    {522, 673}, // 0
     {523, 1}, // 23585
-    {525, 597}, // 0
-    {529, 610}, // 0
-    {530, 677}, // 0
-    {531, 677}, // 0
-    {533, 592}, // 0
-    {535, 585}, // 0
-    {537, 615}, // 0
-    {538, 680}, // 0
-    {539, 680}, // 0
-    {541, 586}, // 0
-    {542, 593}, // 0
-    {545, 616}, // 0
-    {546, 680}, // 0
-    {547, 680}, // 0
-    {549, 588}, // 0
-    {550, 594}, // 0
+    {525, 594}, // 0
+    {529, 602}, // 0
+    {530, 674}, // 0
+    {531, 674}, // 0
+    {533, 588}, // 0
+    {535, 552}, // 0
+    {537, 603}, // 0
+    {538, 675}, // 0
+    {539, 675}, // 0
+    {541, 553}, // 0
+    {542, 590}, // 0
+    {545, 604}, // 0
+    {546, 675}, // 0
+    {547, 675}, // 0
+    {549, 584}, // 0
+    {550, 591}, // 0
     {555, 522}, // 0
     {562, 522}, // 0
     {563, 522}, // 0
     {564, 522}, // 0
     {571, 522}, // 0
     {593, 541}, // 0
-    {608, 599}, // 0
-    {609, 617}, // 0
-    {610, 593}, // 73
-    {611, 595}, // 0
-    {616, 600}, // 0
-    {617, 618}, // 0
-    {618, 618}, // 0
-    {619, 596}, // 0
-    {620, 601}, // 0
-    {621, 627}, // 0
-    {622, 681}, // 0
-    {624, 602}, // 0
-    {625, 673}, // 0
-    {626, 684}, // 0
-    {632, 618}, // 292
+    {608, 595}, // 0
+    {609, 605}, // 0
+    {610, 590}, // 73
+    {611, 592}, // 0
+    {616, 596}, // 0
+    {617, 606}, // 0
+    {618, 606}, // 0
+    {619, 593}, // 0
+    {620, 597}, // 0
+    {621, 608}, // 0
+    {622, 676}, // 0
+    {624, 599}, // 0
+    {625, 610}, // 0
+    {626, 677}, // 0
+    {632, 606}, // 292
     {640, 1}, // 27470
 };
-static const u16 sBorder_Fortree_Petalburg[][2] = {
-    {550, 686}, // 0
-    {555, 545}, // 0
-    {556, 546}, // 0
+static const u16 sBorder_Fortree_PylonWalk[][2] = {
+    {512, 1}, // 25634
+    {513, 1}, // 27510
+    {514, 680}, // 0
+    {515, 615}, // 0
+    {516, 681}, // 0
+    {517, 616}, // 0
+    {524, 585}, // 0
+    {555, 544}, // 0
+    {556, 545}, // 0
     {557, 542}, // 0
     {558, 543}, // 0
-    {564, 603}, // 0
-    {566, 547}, // 0
-    {568, 590}, // 0
-    {576, 604}, // 0
-    {583, 544}, // 0
-    {585, 674}, // 0
-    {587, 552}, // 0
-    {602, 710}, // 0
-    {603, 711}, // 0
-    {606, 605}, // 0
-    {607, 712}, // 0
+    {568, 617}, // 0
+    {576, 618}, // 0
 };
 static const u16 sBorder_Gardenshade_WitheredWalk[][2] = {
     {524, 602}, // 0
@@ -510,38 +507,6 @@ static const u16 sBorder_OldRailBridge_Slateport[][2] = {
     {625, 280}, // 14541
     {626, 1}, // 26614
 };
-static const u16 sBorder_Petalburg_Fortree[][2] = {
-    {548, 575}, // 0
-    {549, 595}, // 0
-    {550, 614}, // 0
-    {554, 198}, // 0
-    {555, 560}, // 0
-    {556, 580}, // 0
-    {557, 598}, // 0
-    {558, 620}, // 0
-    {559, 622}, // 0
-    {563, 561}, // 0
-    {564, 581}, // 0
-    {565, 600}, // 0
-    {566, 621}, // 0
-    {567, 623}, // 0
-    {572, 582}, // 0
-    {573, 601}, // 0
-    {574, 582}, // 0
-    {575, 624}, // 0
-    {579, 562}, // 0
-    {580, 628}, // 0
-    {581, 612}, // 0
-    {582, 592}, // 0
-    {583, 627}, // 0
-    {589, 613}, // 0
-    {598, 629}, // 0
-    {609, 513}, // 0
-    {649, 545}, // 0
-    {672, 522}, // 0
-    {691, 559}, // 0
-    {692, 593}, // 0
-};
 static const u16 sBorder_Petalburg_HollowRoad[][2] = {
     {520, 161}, // 7351
     {521, 161}, // 7351
@@ -553,13 +518,13 @@ static const u16 sBorder_Petalburg_HollowRoad[][2] = {
     {527, 161}, // 7351
     {566, 1}, // 26298
     {567, 1}, // 0
-    {575, 594}, // 0
+    {575, 544}, // 0
     {576, 556}, // 0
-    {577, 522}, // 12037
-    {579, 522}, // 2544
-    {580, 563}, // 0
-    {581, 544}, // 0
-    {582, 522}, // 10602
+    {577, 492}, // 13539
+    {579, 198}, // 11258
+    {580, 522}, // 0
+    {581, 513}, // 0
+    {582, 493}, // 13403
     {583, 579}, // 97
     {584, 583}, // 305
     {589, 587}, // 137
@@ -572,6 +537,86 @@ static const u16 sBorder_Petalburg_HollowRoad[][2] = {
     {775, 22}, // 10151
     {783, 1}, // 23217
     {791, 276}, // 13601
+};
+static const u16 sBorder_Petalburg_PylonWalk[][2] = {
+    {512, 545}, // 0
+    {513, 548}, // 0
+    {514, 546}, // 0
+    {515, 549}, // 0
+    {516, 547}, // 0
+    {517, 550}, // 0
+    {524, 529}, // 0
+    {555, 555}, // 0
+    {556, 556}, // 0
+    {557, 557}, // 0
+    {558, 558}, // 0
+    {564, 564}, // 0
+    {566, 566}, // 0
+    {576, 576}, // 0
+};
+static const u16 sBorder_PylonWalk_Fortree[][2] = {
+    {548, 534}, // 0
+    {549, 542}, // 0
+    {550, 550}, // 0
+    {554, 198}, // 0
+    {555, 531}, // 0
+    {556, 535}, // 0
+    {557, 543}, // 0
+    {558, 551}, // 0
+    {559, 563}, // 0
+    {563, 532}, // 0
+    {564, 536}, // 0
+    {565, 544}, // 0
+    {566, 552}, // 0
+    {567, 565}, // 0
+    {572, 537}, // 0
+    {573, 545}, // 0
+    {574, 537}, // 0
+    {575, 567}, // 0
+    {579, 533}, // 0
+    {580, 575}, // 0
+    {581, 546}, // 0
+    {582, 538}, // 0
+    {583, 569}, // 0
+    {589, 547}, // 0
+    {598, 577}, // 0
+    {609, 526}, // 0
+    {649, 528}, // 0
+    {672, 527}, // 0
+    {691, 529}, // 0
+    {692, 539}, // 0
+};
+static const u16 sBorder_PylonWalk_Petalburg[][2] = {
+    {528, 578}, // 0
+    {530, 548}, // 0
+    {531, 579}, // 0
+    {532, 549}, // 0
+    {533, 571}, // 0
+    {534, 553}, // 0
+    {535, 554}, // 0
+    {536, 580}, // 0
+    {537, 559}, // 0
+    {538, 572}, // 0
+    {539, 581}, // 0
+    {540, 560}, // 0
+    {541, 573}, // 0
+    {543, 574}, // 0
+    {555, 555}, // 0
+    {556, 556}, // 0
+    {557, 557}, // 0
+    {558, 558}, // 0
+    {564, 564}, // 0
+    {566, 566}, // 0
+    {568, 568}, // 0
+    {569, 530}, // 0
+    {571, 561}, // 0
+    {572, 1}, // 0
+    {573, 1}, // 0
+    {574, 1}, // 0
+    {576, 576}, // 0
+    {588, 540}, // 0
+    {590, 562}, // 0
+    {596, 541}, // 0
 };
 static const u16 sBorder_Rustline_Glassfields[][2] = {
     {543, 206}, // 2323
@@ -676,6 +721,7 @@ extern const struct Tileset gTileset_Lilycove;
 extern const struct Tileset gTileset_Mossdeep;
 extern const struct Tileset gTileset_OldRailBridge;
 extern const struct Tileset gTileset_Petalburg;
+extern const struct Tileset gTileset_PylonWalk;
 extern const struct Tileset gTileset_Rustline;
 extern const struct Tileset gTileset_Slateport;
 extern const struct Tileset gTileset_WitheredWalk;
@@ -687,7 +733,7 @@ static const struct AshenBorderSubst sAshenBorderSubst[] = {
     {&gTileset_Fallarbor, &gTileset_Glassfields, sBorder_Fallarbor_Glassfields, ARRAY_COUNT(sBorder_Fallarbor_Glassfields)},
     {&gTileset_Fallarbor, &gTileset_Lilycove, sBorder_Fallarbor_Lilycove, ARRAY_COUNT(sBorder_Fallarbor_Lilycove)},
     {&gTileset_Fortree, &gTileset_Lilycove, sBorder_Fortree_Lilycove, ARRAY_COUNT(sBorder_Fortree_Lilycove)},
-    {&gTileset_Fortree, &gTileset_Petalburg, sBorder_Fortree_Petalburg, ARRAY_COUNT(sBorder_Fortree_Petalburg)},
+    {&gTileset_Fortree, &gTileset_PylonWalk, sBorder_Fortree_PylonWalk, ARRAY_COUNT(sBorder_Fortree_PylonWalk)},
     {&gTileset_Gardenshade, &gTileset_WitheredWalk, sBorder_Gardenshade_WitheredWalk, ARRAY_COUNT(sBorder_Gardenshade_WitheredWalk)},
     {&gTileset_Glassfields, &gTileset_Lavaridge, sBorder_Glassfields_Lavaridge, ARRAY_COUNT(sBorder_Glassfields_Lavaridge)},
     {&gTileset_Glassfields, &gTileset_Rustline, sBorder_Glassfields_Rustline, ARRAY_COUNT(sBorder_Glassfields_Rustline)},
@@ -699,8 +745,10 @@ static const struct AshenBorderSubst sAshenBorderSubst[] = {
     {&gTileset_Lilycove, &gTileset_Fortree, sBorder_Lilycove_Fortree, ARRAY_COUNT(sBorder_Lilycove_Fortree)},
     {&gTileset_Mossdeep, &gTileset_EverGrande, sBorder_Mossdeep_EverGrande, ARRAY_COUNT(sBorder_Mossdeep_EverGrande)},
     {&gTileset_OldRailBridge, &gTileset_Slateport, sBorder_OldRailBridge_Slateport, ARRAY_COUNT(sBorder_OldRailBridge_Slateport)},
-    {&gTileset_Petalburg, &gTileset_Fortree, sBorder_Petalburg_Fortree, ARRAY_COUNT(sBorder_Petalburg_Fortree)},
     {&gTileset_Petalburg, &gTileset_HollowRoad, sBorder_Petalburg_HollowRoad, ARRAY_COUNT(sBorder_Petalburg_HollowRoad)},
+    {&gTileset_Petalburg, &gTileset_PylonWalk, sBorder_Petalburg_PylonWalk, ARRAY_COUNT(sBorder_Petalburg_PylonWalk)},
+    {&gTileset_PylonWalk, &gTileset_Fortree, sBorder_PylonWalk_Fortree, ARRAY_COUNT(sBorder_PylonWalk_Fortree)},
+    {&gTileset_PylonWalk, &gTileset_Petalburg, sBorder_PylonWalk_Petalburg, ARRAY_COUNT(sBorder_PylonWalk_Petalburg)},
     {&gTileset_Rustline, &gTileset_Glassfields, sBorder_Rustline_Glassfields, ARRAY_COUNT(sBorder_Rustline_Glassfields)},
     {&gTileset_Rustline, &gTileset_OldRailBridge, sBorder_Rustline_OldRailBridge, ARRAY_COUNT(sBorder_Rustline_OldRailBridge)},
     {&gTileset_Rustline, &gTileset_WitheredWalk, sBorder_Rustline_WitheredWalk, ARRAY_COUNT(sBorder_Rustline_WitheredWalk)},

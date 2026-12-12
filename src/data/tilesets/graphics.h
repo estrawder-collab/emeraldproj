@@ -3222,3 +3222,26 @@ const u16 gTilesetPalettes_Mirewood[][16] =
     INCGFX_U16("data/tilesets/secondary/mirewood/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/mirewood/palettes/15.pal", ".gbapal"),
 };
+
+// Ashen Requiem: PylonWalk's own copy of gTileset_Petalburg (tools/ashen/own_tileset.py)
+const u32 gTilesetTiles_PylonWalk[] = INCGFX_U32("data/tilesets/secondary/pylon_walk/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_PylonWalk[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/15.pal", ".gbapal"),
+};

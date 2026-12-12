@@ -303,24 +303,6 @@ Glassfields_Text_TruckerSeal:
 
 @ <<< requiem towns
 
-@ >>> static (tools/ashen/gen_static.py)
-Glassfields_EventScript_Static::
-	msgbox Glassfields_Text_Static, MSGBOX_NPC
-	end
-
-Glassfields_Text_Static:
-	.string "HALCYON tested its battle sims\n"
-	.string "out here, where nobody would\l"
-	.string "watch.\p"
-	.string "One setting took the luck out of\n"
-	.string "every hit. NODAMAGEROLL. Every\l"
-	.string "attack does the same damage,\l"
-	.string "every time.\p"
-	.string "The STATIC likes things\n"
-	.string "predictable.$"
-
-@ <<< static
-
 @ >>> door lines (tools/ashen/gen_door_lines.py)
 Glassfields_EventScript_DoorLine1::
 	msgbox Glassfields_Text_DoorLine1, MSGBOX_SIGN
@@ -340,3 +322,21 @@ Glassfields_Text_DoorLine2:
 	.string "drifted against it.$"
 
 @ <<< door lines
+
+@ >>> static (tools/ashen/gen_static.py)
+Glassfields_EventScript_Static::
+	msgbox Glassfields_Text_Static, MSGBOX_NPC
+	end
+
+Glassfields_Text_Static:
+	.string "HALCYON tested its battle sims\n"
+	.string "out here, where nobody would\l"
+	.string "watch.\p"
+	.string "One setting took the luck out of\n"
+	.string "every hit. NODAMAGEROLL. Every\l"
+	.string "attack does the same damage,\l"
+	.string "every time.\p"
+	.string "The STATIC likes things\n"
+	.string "predictable.$"
+
+@ <<< static

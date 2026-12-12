@@ -307,25 +307,6 @@ Gardenshade_Text_GardenerSeal:
 
 @ <<< requiem towns
 
-@ >>> static (tools/ashen/gen_static.py)
-Gardenshade_EventScript_Static::
-	msgbox Gardenshade_Text_Static, MSGBOX_NPC
-	end
-
-Gardenshade_Text_Static:
-	.string "FERN says plants know when the\n"
-	.string "soil's poisoned. HALCYON's\l"
-	.string "pharmacy knew too.\p"
-	.string "Their stock codes still open the\n"
-	.string "crates. MINTYFRESH gets you a box\l"
-	.string "of Nature MINTS.\p"
-	.string "SHINYCHARM gets you the charm\n"
-	.string "they kept for the executives.\p"
-	.string "The STATIC lifted both. Use them\n"
-	.string "before HALCYON notices.$"
-
-@ <<< static
-
 @ >>> door lines (tools/ashen/gen_door_lines.py)
 Gardenshade_EventScript_DoorLine1::
 	msgbox Gardenshade_Text_DoorLine1, MSGBOX_SIGN
@@ -347,3 +328,22 @@ Gardenshade_Text_DoorLine2:
 	.string "Nothing grew.$"
 
 @ <<< door lines
+
+@ >>> static (tools/ashen/gen_static.py)
+Gardenshade_EventScript_Static::
+	msgbox Gardenshade_Text_Static, MSGBOX_NPC
+	end
+
+Gardenshade_Text_Static:
+	.string "FERN says plants know when the\n"
+	.string "soil's poisoned. HALCYON's\l"
+	.string "pharmacy knew too.\p"
+	.string "Their stock codes still open the\n"
+	.string "crates. MINTYFRESH gets you a box\l"
+	.string "of Nature MINTS.\p"
+	.string "SHINYCHARM gets you the charm\n"
+	.string "they kept for the executives.\p"
+	.string "The STATIC lifted both. Use them\n"
+	.string "before HALCYON notices.$"
+
+@ <<< static

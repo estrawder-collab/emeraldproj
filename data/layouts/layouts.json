@@ -9598,6 +9598,17 @@
       "border_filepath": "data/layouts/CatacombsB2F/border.bin",
       "blockdata_filepath": "data/layouts/CatacombsB2F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PYLON_WALK",
+      "name": "PylonWalk_Layout",
+      "width": 50,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PylonWalk",
+      "border_filepath": "data/layouts/PylonWalk/border.bin",
+      "blockdata_filepath": "data/layouts/PylonWalk/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

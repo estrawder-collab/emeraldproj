@@ -339,6 +339,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   island (x 27-37) -> band rows 55-59 -> signal-box island (SIGNAL BOX 3 at 4,73, door 6,78) -> south bank -> Saltgate
   (x 16-18). Shores by `tools/ashen/autotile.py` (learned from Route 110's stone canal edges). Raft-only islet 31-35,70-75
   holds the X Speed. Trainers: Dale 10,22, Edward 4,31, Joseph 17,40 (sight 2), Timmy 33,48, Kaleb 6,66.
+  PYLON WALK (`tools/ashen/gen_pylonwalk.py`, own LAYOUT_PYLON_WALK + gTileset_PylonWalk = copy of Petalburg, reset to
+  git da767010 on each run): 50x20. New art drawn into the copy (palette 3 greys): a 2x3 steel lattice PYLON, the same lying
+  down (3x2, toppled), WIRE and a LOOSE wire end (top layer over grass, walkable). Pylons at x 3/11/27/35/43 rows 2-4, the
+  fallen one at 18-20 rows 3-4. Road rows 6-7 from the Old Quarter, down x 21-22, rows 12-13 to the Skyway. Pond (stamped,
+  3,10), berry soil 23-24,17. Phil 12,5, Maris 31,10, Doran 44,15, Jenna 36,6, kid 28,6, scavenger 20,8.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

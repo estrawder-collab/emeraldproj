@@ -1629,3 +1629,14 @@ const struct Tileset gTileset_Mirewood =
     .metatileAttributes = gMetatileAttributes_Mirewood,
     .callback = InitTilesetAnim_Fortree, // copy of gTileset_Fortree
 };
+
+const struct Tileset gTileset_PylonWalk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PylonWalk,
+    .palettes = gTilesetPalettes_PylonWalk,
+    .metatiles = gMetatiles_PylonWalk,
+    .metatileAttributes = gMetatileAttributes_PylonWalk,
+    .callback = InitTilesetAnim_Petalburg, // copy of gTileset_Petalburg
+};

@@ -521,23 +521,6 @@ Brineworks_Text_CorinRematchWon:
 
 @ <<< postgame rematch CORIN
 
-@ >>> static (tools/ashen/gen_static.py)
-Brineworks_EventScript_Static::
-	msgbox Brineworks_Text_Static, MSGBOX_NPC
-	end
-
-Brineworks_Text_Static:
-	.string "The gang kids down here have one\n"
-	.string "rule. One catch per district, and\l"
-	.string "if it faints, it's gone.\p"
-	.string "HALCYON's engineers played it\n"
-	.string "after hours. The STATIC found\l"
-	.string "their code: NUZLOCKE.\p"
-	.string "Dupes and shinies don't count.\n"
-	.string "Respect.$"
-
-@ <<< static
-
 @ >>> door lines (tools/ashen/gen_door_lines.py)
 Brineworks_EventScript_DoorLine1::
 	msgbox Brineworks_Text_DoorLine1, MSGBOX_SIGN
@@ -605,3 +588,20 @@ Brineworks_Text_DoorLine7:
 	.string "in the window.$"
 
 @ <<< door lines
+
+@ >>> static (tools/ashen/gen_static.py)
+Brineworks_EventScript_Static::
+	msgbox Brineworks_Text_Static, MSGBOX_NPC
+	end
+
+Brineworks_Text_Static:
+	.string "The gang kids down here have one\n"
+	.string "rule. One catch per district, and\l"
+	.string "if it faints, it's gone.\p"
+	.string "HALCYON's engineers played it\n"
+	.string "after hours. The STATIC found\l"
+	.string "their code: NUZLOCKE.\p"
+	.string "Dupes and shinies don't count.\n"
+	.string "Respect.$"
+
+@ <<< static

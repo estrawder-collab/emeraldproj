@@ -524,6 +524,26 @@ SaltgateDocks_Text_WaterSellerSeal:
 
 @ <<< requiem towns
 
+@ >>> door lines (tools/ashen/gen_door_lines.py)
+SaltgateDocks_EventScript_DoorLine1::
+	msgbox SaltgateDocks_Text_DoorLine1, MSGBOX_SIGN
+	end
+
+SaltgateDocks_EventScript_DoorLine2::
+	msgbox SaltgateDocks_Text_DoorLine2, MSGBOX_SIGN
+	end
+
+SaltgateDocks_Text_DoorLine1:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is boarded shut. Ash has\n"
+	.string "piled against it.$"
+
+SaltgateDocks_Text_DoorLine2:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Boarded shut. Faded paint over\n"
+	.string "the lintel: NET MENDING, ASK\l"
+	.string "INSIDE.$"
+
+@ <<< door lines
+
 @ >>> static (tools/ashen/gen_static.py)
 SaltgateDocks_EventScript_Static::
 	msgbox SaltgateDocks_Text_Static, MSGBOX_NPC
@@ -546,23 +566,3 @@ SaltgateDocks_Text_Static:
 	.string "broke. Pass it on.$"
 
 @ <<< static
-
-@ >>> door lines (tools/ashen/gen_door_lines.py)
-SaltgateDocks_EventScript_DoorLine1::
-	msgbox SaltgateDocks_Text_DoorLine1, MSGBOX_SIGN
-	end
-
-SaltgateDocks_EventScript_DoorLine2::
-	msgbox SaltgateDocks_Text_DoorLine2, MSGBOX_SIGN
-	end
-
-SaltgateDocks_Text_DoorLine1:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The door is boarded shut. Ash has\n"
-	.string "piled against it.$"
-
-SaltgateDocks_Text_DoorLine2:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Boarded shut. Faded paint over\n"
-	.string "the lintel: NET MENDING, ASK\l"
-	.string "INSIDE.$"
-
-@ <<< door lines
