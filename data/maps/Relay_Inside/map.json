@@ -1,0 +1,359 @@
+{
+  "id": "MAP_RELAY_INSIDE",
+  "name": "Relay_Inside",
+  "layout": "LAYOUT_NEW_MAUVILLE_INSIDE",
+  "music": "MUS_AQUA_MAGMA_HIDEOUT",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_HALCYON_RELAY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_RELAY_CELL_BATTERY",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 32,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_CELL_BATTERY",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL"
+    },
+    {
+      "local_id": "LOCALID_RELAY_MAGNET",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 16,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MAGNET",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE"
+    },
+    {
+      "local_id": "LOCALID_RELAY_ASH_CANDY",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 39,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MOLTEN_ASH_CANDY",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE"
+    },
+    {
+      "local_id": "LOCALID_RELAY_ELECTRIC_SEED",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_ELECTRIC_SEED",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL"
+    },
+    {
+      "local_id": "LOCALID_RELAY_BOOSTER",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 2,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_BOOSTER_ENERGY",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL"
+    },
+    {
+      "local_id": "LOCALID_RELAY_CINDER",
+      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "x": 33,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Relay_Inside_EventScript_Cinder",
+      "flag": "FLAG_HIDE_RELAY_BURN"
+    },
+    {
+      "local_id": "LOCALID_RELAY_SOOTH",
+      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "x": 19,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Relay_Inside_EventScript_Sooth",
+      "flag": "FLAG_HIDE_RELAY_BURN"
+    },
+    {
+      "local_id": "LOCALID_RELAY_KINDLE",
+      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "x": 33,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Relay_Inside_EventScript_Kindle",
+      "flag": "FLAG_HIDE_RELAY_KINDLE"
+    },
+    {
+      "local_id": "LOCALID_RELAY_RAIKOU",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAIKOU)",
+      "x": 33,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Relay_Inside_EventScript_Raikou",
+      "flag": "FLAG_HIDE_RELAY_RAIKOU"
+    },
+    {
+      "local_id": "LOCALID_RELAY_ONEIL",
+      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
+      "x": 33,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Relay_Inside_EventScript_Oneil",
+      "flag": "FLAG_HIDE_RELAY_SEAL"
+    },
+    {
+      "local_id": "LOCALID_RELAY_PRAKASH",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 19,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Relay_Inside_EventScript_Prakash",
+      "flag": "FLAG_HIDE_RELAY_SEAL"
+    },
+    {
+      "local_id": "LOCALID_RELAY_HASK",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 33,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Relay_Inside_EventScript_Hask",
+      "flag": "FLAG_HIDE_RELAY_HASK"
+    },
+    {
+      "local_id": "LOCALID_RELAY_MAGEARNA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAGEARNA)",
+      "x": 33,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Relay_Inside_EventScript_Magearna",
+      "flag": "FLAG_HIDE_RELAY_MAGEARNA"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 32,
+      "y": 33,
+      "elevation": 0,
+      "dest_map": "MAP_RELAY_ENTRANCE",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 38,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Relay_Inside_EventScript_BlueButton"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "Relay_Inside_EventScript_GreenButton"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Relay_Inside_EventScript_BlueButton"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Relay_Inside_EventScript_BlueButton"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "Relay_Inside_EventScript_GreenButton"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "Relay_Inside_EventScript_GreenButton"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Relay_Inside_EventScript_BlueButton"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Relay_Inside_EventScript_BlueButton"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "Relay_Inside_EventScript_GreenButton"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 4,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Relay_Inside_EventScript_Generator"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 3,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Relay_Inside_EventScript_Generator"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Relay_Inside_EventScript_Generator"
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 4,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Relay_Inside_EventScript_Generator"
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 4,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Relay_Inside_EventScript_Generator"
+    },
+    {
+      "type": "sign",
+      "x": 35,
+      "y": 4,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Relay_Inside_EventScript_Generator"
+    },
+    {
+      "type": "sign",
+      "x": 35,
+      "y": 3,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Relay_Inside_EventScript_Generator"
+    },
+    {
+      "type": "sign",
+      "x": 35,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Relay_Inside_EventScript_Generator"
+    }
+  ]
+}

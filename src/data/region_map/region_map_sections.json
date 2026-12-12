@@ -1730,6 +1730,10 @@
     {
       "id": "MAPSEC_MIREWOOD",
       "name": "MIREWOOD"
+    },
+    {
+      "id": "MAPSEC_HALCYON_RELAY",
+      "name": "HALCYON RELAY"
     }
   ]
 }

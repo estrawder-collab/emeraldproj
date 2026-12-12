@@ -2,9 +2,17 @@
 @ Story 30 -> 31 on arrival: Wren is waiting with a plan to get the player past the Spire's lobby guard.
 
 HalcyonSpire_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, HalcyonSpire_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, HalcyonSpire_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, HalcyonSpire_OnFrame
 	.byte 0
+
+@ Postgame: the harbor door (12,32) is boarded (gen_boards.py) until story 39, then opens onto the HALCYON RELAY.
+HalcyonSpire_OnLoad:
+	goto_if_lt VAR_ASHEN_STORY, 39, HalcyonSpire_OnLoadEnd
+	setmetatile 12, 32, 0x2E7, FALSE
+HalcyonSpire_OnLoadEnd:
+	end
 
 @ The epilogue Wren (FLAG_TEMP_2) only stands outside the clinic right after the credits (story 37).
 HalcyonSpire_OnTransition:
@@ -581,6 +589,7 @@ HalcyonSpire_Text_WorkerSeal:
 HalcyonSpire_EventScript_Static::
 	lock
 	faceplayer
+	goto_if_ge VAR_ASHEN_STORY, 39, HalcyonSpire_EventScript_Static_Post
 	goto_if_ge VAR_ASHEN_STORY, 37, HalcyonSpire_EventScript_Static_Late
 	msgbox HalcyonSpire_Text_Static, MSGBOX_DEFAULT
 	release
@@ -588,6 +597,11 @@ HalcyonSpire_EventScript_Static::
 
 HalcyonSpire_EventScript_Static_Late::
 	msgbox HalcyonSpire_Text_StaticLate, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_Static_Post::
+	msgbox HalcyonSpire_Text_StaticPost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -612,5 +626,17 @@ HalcyonSpire_Text_StaticLate:
 	.string "Funny thing. I hear DEMON lives\n"
 	.string "in SALTGATE DOCKS. Right next\l"
 	.string "door to you.$"
+
+HalcyonSpire_Text_StaticPost:
+	.string "The STATIC is making its last\n"
+	.string "move. HALCYON NET's relay sits\l"
+	.string "under the old harbor door, down\l"
+	.string "by the water.\p"
+	.string "Every record they kept is on\n"
+	.string "those drives. WIRE's waiting\l"
+	.string "there. Bring your best team.\p"
+	.string "Oh, and DEMON lives next door to\n"
+	.string "you in SALTGATE DOCKS. Type his\l"
+	.string "name at a PC sometime.$"
 
 @ <<< static

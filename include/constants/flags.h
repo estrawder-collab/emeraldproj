@@ -733,17 +733,17 @@
 #define FLAG_ASHEN_MIRE_BOSS_BEATEN 0x2A6 // Ashen Requiem: beat Maelis (BURN) or Voss (SEAL) in Mirewood
 #define FLAG_ASHEN_ENTEI_CAUGHT 0x2A7 // Ashen Requiem: caught Entei in Mirewood
 #define FLAG_ASHEN_PECHARUNT_CAUGHT 0x2A8 // Ashen Requiem: caught Pecharunt in Mirewood
-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
+#define FLAG_HIDE_RELAY_BURN 0x2A9 // Ashen Requiem: Relay people only after the BURN
+#define FLAG_HIDE_RELAY_SEAL 0x2AA // Ashen Requiem: Relay people only after the SEAL
+#define FLAG_HIDE_RELAY_KINDLE 0x2AB // Ashen Requiem: Sister Kindle at the generator (BURN, until beaten)
+#define FLAG_HIDE_RELAY_HASK 0x2AC // Ashen Requiem: Orin Hask at the generator (SEAL, until beaten)
+#define FLAG_HIDE_RELAY_RAIKOU 0x2AD // Ashen Requiem: Raikou at the generator (BURN, after Kindle, until caught)
+#define FLAG_HIDE_RELAY_MAGEARNA 0x2AE // Ashen Requiem: Magearna at the generator (SEAL, after Hask, until caught)
+#define FLAG_ASHEN_RELAY_BOSS_BEATEN 0x2AF // Ashen Requiem: beat Kindle (BURN) or Hask (SEAL) in the Relay
+#define FLAG_ASHEN_RAIKOU_CAUGHT 0x2B0 // Ashen Requiem: caught Raikou in the Relay
+#define FLAG_ASHEN_MAGEARNA_CAUGHT 0x2B1 // Ashen Requiem: caught Magearna in the Relay
+#define FLAG_HIDE_RELAY_DEMON 0x2B2 // Ashen Requiem: Demon at the Static camp (after the boss)
+#define FLAG_ASHEN_RELAY_ROTOM 0x2B3 // Ashen Requiem: got Rotom from Demon
 #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
 #define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
 #define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag

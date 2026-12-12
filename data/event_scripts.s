@@ -500,6 +500,8 @@ gStdScripts_End::
 	.include "data/maps/NorthReach/scripts.inc"
 	.include "data/maps/Mirewood/scripts.inc"
 	.include "data/maps/Mirewood_PumpHouse/scripts.inc"
+	.include "data/maps/Relay_Entrance/scripts.inc"
+	.include "data/maps/Relay_Inside/scripts.inc"
 	.include "data/maps/HalcyonBay/scripts.inc"
 	.include "data/maps/HalcyonBay_Underwater/scripts.inc"
 	.include "data/maps/SunkenIntake_Underwater/scripts.inc"

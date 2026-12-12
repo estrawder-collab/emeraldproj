@@ -116,6 +116,14 @@ NPCS = {
     "Funny thing. I hear DEMON lives in SALTGATE DOCKS. Right next door to you."]),
 }
 
+# map -> paragraphs once the Requiem choice is made (story 39); these members point at the postgame HALCYON RELAY.
+POST = {
+ 'HalcyonSpire': [
+    "The STATIC is making its last move. HALCYON NET's relay sits under the old harbor door, down by the water.",
+    "Every record they kept is on those drives. WIRE's waiting there. Bring your best team.",
+    "Oh, and DEMON lives next door to you in SALTGATE DOCKS. Type his name at a PC sometime."],
+}
+
 def esc(s):
     return s.replace('"', '\\"')
 
@@ -171,17 +179,24 @@ for m, (gfx, target, paras, late) in NPCS.items():
 
     p = 'data/maps/%s/scripts.inc' % m
     s = open(p).read()
-    s = re.sub(r'\n?@ >>> static\n.*?@ <<< static\n', '\n', s, flags=re.S)
+    s = re.sub(r'\n*@ >>> static[^\n]*\n.*?@ <<< static\n', '\n', s, flags=re.S)
     blk = '@ >>> static (tools/ashen/gen_static.py)\n%s::\n' % script
     if late:
-        blk += '\tlock\n\tfaceplayer\n\tgoto_if_ge VAR_ASHEN_STORY, 37, %s_Late\n' % script
+        blk += '\tlock\n\tfaceplayer\n'
+        if m in POST:
+            blk += '\tgoto_if_ge VAR_ASHEN_STORY, 39, %s_Post\n' % script
+        blk += '\tgoto_if_ge VAR_ASHEN_STORY, 37, %s_Late\n' % script
         blk += '\tmsgbox %s_Text_Static, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % m
         blk += '%s_Late::\n\tmsgbox %s_Text_StaticLate, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (script, m)
+        if m in POST:
+            blk += '%s_Post::\n\tmsgbox %s_Text_StaticPost, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (script, m)
     else:
         blk += '\tmsgbox %s_Text_Static, MSGBOX_NPC\n\tend\n\n' % m
     blk += text('%s_Text_Static' % m, [esc(q) for q in paras])
     if late:
         blk += text('%s_Text_StaticLate' % m, [esc(q) for q in late])
+    if m in POST:
+        blk += text('%s_Text_StaticPost' % m, [esc(q) for q in POST[m]])
     blk += '@ <<< static\n'
     s = s.rstrip('\n') + '\n\n' + blk
     open(p, 'w').write(s)

@@ -1037,6 +1037,12 @@
 #define TRAINER_MIRE_MARSH                 TRAINER_KENT
 #define TRAINER_MIRE_MAELIS                TRAINER_HUGH
 #define TRAINER_MIRE_VOSS                  TRAINER_FABIAN
+#define TRAINER_RELAY_CINDER               TRAINER_BRAXTON
+#define TRAINER_RELAY_SOOTH                TRAINER_DAVIS
+#define TRAINER_RELAY_ONEIL                TRAINER_JAZMYN
+#define TRAINER_RELAY_PRAKASH              TRAINER_JONAS
+#define TRAINER_RELAY_KINDLE               TRAINER_KAYLEY
+#define TRAINER_RELAY_HASK                 TRAINER_KINDRA
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

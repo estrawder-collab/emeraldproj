@@ -178,3 +178,9 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_KENT | TRAINER_MIRE_MARSH | Mirewood (SEAL: Fern's student) |
 | TRAINER_HUGH | TRAINER_MIRE_MAELIS | Mirewood beach (BURN: Sister Maelis) |
 | TRAINER_FABIAN | TRAINER_MIRE_VOSS | Mirewood beach (SEAL: Voss, Halcyon decon) |
+| TRAINER_BRAXTON | TRAINER_RELAY_CINDER | Halcyon Relay (BURN: Covenant burner) |
+| TRAINER_DAVIS | TRAINER_RELAY_SOOTH | Halcyon Relay (BURN: Covenant burner) |
+| TRAINER_JAZMYN | TRAINER_RELAY_ONEIL | Halcyon Relay (SEAL: Halcyon wipe crew) |
+| TRAINER_JONAS | TRAINER_RELAY_PRAKASH | Halcyon Relay (SEAL: Halcyon wipe crew) |
+| TRAINER_KAYLEY | TRAINER_RELAY_KINDLE | Halcyon Relay generator (BURN: Sister Kindle) |
+| TRAINER_KINDRA | TRAINER_RELAY_HASK | Halcyon Relay generator (SEAL: Orin Hask, chief network engineer) |

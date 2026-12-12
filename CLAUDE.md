@@ -135,7 +135,18 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (Saltgate explains it; Lanternrow_Press has the operator; each other one hints a password that fits the place). Placed
   automatically: reachable open floor (8 reachable neighbours), 2+ tiles from warps/signs/triggers/people, out of trainer
   sight; check_reach findings unchanged. The Halcyon Spire member gives the 0312 hint, and from story 37 names the founder:
-  DEMON (the man in the player's flat). Unknown passwords answer "ACCESS DENIED.".
+  DEMON (the man in the player's flat). Unknown passwords answer "ACCESS DENIED.". From story 39 (POST dict) the Spire member
+  points to the Relay instead.
+- Done: HALCYON RELAY (`tools/ashen/gen_postgame_relay.py` + hand-written scripts.inc): the Static's payoff, both endings.
+  The Spire district's harbor door (12,32; boarded, HalcyonSpire_OnLoad puts the Lilycove door 0x2E7 back from story 39)
+  -> Relay_Entrance (New Mauville entrance layout): WIRE (Static operator) opens the inner door (VAR_RELAY_STATE 0x40F7 = 1,
+  same door metatiles as vanilla), LOOKOUT, and after the boss DEMON himself (gives ROTOM lv70, FLAG_ASHEN_RELAY_ROTOM).
+  Relay_Inside (New Mauville inside layout, vanilla blue/green barrier switches renamed, no Voltorbs/red button): HALCYON NET's
+  drives under the generator. BURN: Covenant CINDER/SOOTH + SISTER KINDLE (lv 84-86, Roaring Moon ace) came to burn them ->
+  RAIKOU lv70. SEAL: Halcyon ONEIL/PRAKASH + ORIN HASK (built HALCYON NET, wiping it; Iron Valiant ace) -> MAGEARNA lv70
+  (stamped PROPERTY OF A. THANE). Trainers recycle Route 123 slots. Flags 0x2A9-0x2B3, item balls reuse New Mauville's.
+  Headless: door boarded at 38 / open at 39, Wire flow, sight, both bosses, both legendaries appear + battles start,
+  walk back out, Demon + Rotom. check_reach can't press the barrier switches, so Relay_Inside's UNREACHED list is fine.
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
@@ -259,7 +270,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
 - The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting;
-  removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32). (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
+  removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
   Gardenshade's tunnel (8,1) = Mirewood now (postgame).
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
@@ -282,8 +293,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2A8, 0x493-0x4A8, 0x4B0-0x4DF are used now; next free: 0x2A9+ (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5 are taken now).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2B3, 0x493-0x4A8, 0x4B0-0x4DF are used now; next free: 0x2B4+ (grep `FLAG_UNUSED_`).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

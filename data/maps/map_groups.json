@@ -1244,6 +1244,8 @@
     "Spillway",
     "NorthReach",
     "Mirewood",
-    "Mirewood_PumpHouse"
+    "Mirewood_PumpHouse",
+    "Relay_Entrance",
+    "Relay_Inside"
   ]
 }
