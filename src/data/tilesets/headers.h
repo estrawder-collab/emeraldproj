@@ -1640,3 +1640,14 @@ const struct Tileset gTileset_PylonWalk =
     .metatileAttributes = gMetatileAttributes_PylonWalk,
     .callback = InitTilesetAnim_Petalburg, // copy of gTileset_Petalburg
 };
+
+const struct Tileset gTileset_OldHighway =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OldHighway,
+    .palettes = gTilesetPalettes_OldHighway,
+    .metatiles = gMetatiles_OldHighway,
+    .metatileAttributes = gMetatileAttributes_OldHighway,
+    .callback = InitTilesetAnim_Fallarbor, // copy of gTileset_Fallarbor
+};

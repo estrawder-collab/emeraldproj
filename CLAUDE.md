@@ -344,6 +344,14 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   down (3x2, toppled), WIRE and a LOOSE wire end (top layer over grass, walkable). Pylons at x 3/11/27/35/43 rows 2-4, the
   fallen one at 18-20 rows 3-4. Road rows 6-7 from the Old Quarter, down x 21-22, rows 12-13 to the Skyway. Pond (stamped,
   3,10), berry soil 23-24,17. Phil 12,5, Maris 31,10, Doran 44,15, Jenna 36,6, kid 28,6, scavenger 20,8.
+  OLD HIGHWAY (`tools/ashen/gen_oldhighway.py`, own LAYOUT_OLD_HIGHWAY + gTileset_OldHighway = copy of Fallarbor reset to
+  git d9624964 each run): 100x20 four-lane highway. New art (palette 3 greys / palette 1 car colours): ASPHALT (3 variants),
+  DASH (centre line on row 9), CRACK, guard RAIL / RAIL_BROKEN, three wrecked CARS (2x1, red/grey/burnt). Asphalt rows 8-11,
+  rails rows 7 and 12 with gaps, ash drifts (ash grass) over the lanes, ash shoulders, ash woods rows 0-3/16-19, glass
+  workshop stamped at 31-36,2-5 (sign 31,5, door 33,5). Dillon 12,8, Sophie 22,4, Coby 44,13 (sight 2), Jaylen 60,8,
+  Lung 70,11, Wyatt 85,8. Art generators that copy a tileset must protect the metatiles the map will use: they write the
+  OLD map's blocks into the layout before opening TilesetEditor (otherwise every slot looks free and the art overwrites
+  the ground/tree metatiles). gen_pylonwalk does the same.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

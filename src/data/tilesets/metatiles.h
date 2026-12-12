@@ -426,3 +426,5 @@ const u16 gMetatiles_Mirewood[] = INCBIN_U16("data/tilesets/secondary/mirewood/m
 const u16 gMetatileAttributes_Mirewood[] = INCBIN_U16("data/tilesets/secondary/mirewood/metatile_attributes.bin");
 const u16 gMetatiles_PylonWalk[] = INCBIN_U16("data/tilesets/secondary/pylon_walk/metatiles.bin");
 const u16 gMetatileAttributes_PylonWalk[] = INCBIN_U16("data/tilesets/secondary/pylon_walk/metatile_attributes.bin");
+const u16 gMetatiles_OldHighway[] = INCBIN_U16("data/tilesets/secondary/old_highway/metatiles.bin");
+const u16 gMetatileAttributes_OldHighway[] = INCBIN_U16("data/tilesets/secondary/old_highway/metatile_attributes.bin");

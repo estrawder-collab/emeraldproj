@@ -47,113 +47,94 @@ static const u16 sBorder_Brineworks_Lilycove[][2] = {
 static const u16 sBorder_Fallarbor_Brineworks[][2] = {
     {513, 1}, // 27323
     {515, 463}, // 20555
-    {530, 642}, // 0
-    {538, 684}, // 0
+    {530, 556}, // 0
+    {538, 574}, // 0
     {548, 1}, // 27063
     {549, 1}, // 25119
     {550, 1}, // 24744
     {574, 1}, // 18948
-    {648, 599}, // 0
-    {649, 600}, // 0
-    {650, 602}, // 0
-    {651, 605}, // 0
-    {652, 606}, // 0
-    {653, 607}, // 0
-    {654, 643}, // 0
-    {655, 644}, // 0
-    {656, 615}, // 0
-    {657, 616}, // 0
-    {658, 618}, // 0
-    {659, 623}, // 0
-    {660, 626}, // 0
-    {661, 631}, // 0
-    {662, 651}, // 0
-    {663, 652}, // 0
-    {664, 654}, // 0
-    {665, 659}, // 0
-    {666, 660}, // 0
-    {667, 662}, // 0
-    {668, 685}, // 0
-    {669, 686}, // 0
-    {670, 687}, // 0
-    {672, 688}, // 0
-    {673, 689}, // 0
-    {674, 690}, // 0
-    {675, 691}, // 0
+    {648, 530}, // 0
+    {649, 531}, // 0
+    {650, 532}, // 0
+    {651, 533}, // 0
+    {652, 534}, // 0
+    {653, 535}, // 0
+    {654, 557}, // 0
+    {655, 558}, // 0
+    {656, 541}, // 0
+    {657, 542}, // 0
+    {658, 543}, // 0
+    {659, 544}, // 0
+    {660, 545}, // 0
+    {661, 546}, // 0
+    {662, 559}, // 0
+    {663, 560}, // 0
+    {664, 561}, // 0
+    {665, 562}, // 0
+    {666, 564}, // 0
+    {667, 565}, // 0
+    {668, 575}, // 0
+    {669, 578}, // 0
+    {670, 582}, // 0
+    {672, 583}, // 0
+    {673, 586}, // 0
+    {674, 590}, // 0
+    {675, 591}, // 0
     {676, 1}, // 18523
     {677, 1}, // 29574
     {678, 1}, // 13840
-    {679, 608}, // 0
-    {699, 560}, // 0
-    {702, 609}, // 0
+    {679, 536}, // 0
+    {699, 512}, // 0
+    {702, 537}, // 0
     {714, 426}, // 4482
     {715, 427}, // 6641
     {731, 428}, // 5926
-    {768, 561}, // 0
-    {770, 583}, // 0
-    {792, 586}, // 0
-    {850, 610}, // 0
-};
-static const u16 sBorder_Fallarbor_Glassfields[][2] = {
-    {537, 465}, // 0
-    {538, 466}, // 5282
-    {539, 128}, // 5803
-    {540, 514}, // 1746
-    {541, 106}, // 5526
-    {542, 14}, // 2065
-    {543, 206}, // 2323
-    {545, 473}, // 0
-    {546, 474}, // 2056
-    {550, 22}, // 8027
-    {555, 144}, // 1151
-    {557, 156}, // 516
-    {567, 1}, // 0
-    {606, 281}, // 0
-    {610, 514}, // 981
-    {611, 106}, // 0
-    {620, 297}, // 0
-    {622, 1}, // 0
-    {629, 288}, // 0
-    {637, 280}, // 0
-    {638, 297}, // 15094
-    {643, 676}, // 19203
-    {645, 668}, // 4872
-    {646, 634}, // 4433
-    {647, 676}, // 3271
-    {649, 635}, // 6290
-    {651, 14}, // 14725
-    {652, 198}, // 12602
-    {653, 22}, // 10997
-    {654, 22}, // 19268
-    {655, 64}, // 18936
-    {657, 260}, // 18769
-    {660, 695}, // 0
-    {661, 692}, // 0
-    {689, 110}, // 16291
-    {697, 1}, // 0
-    {802, 162}, // 1016
+    {768, 513}, // 0
+    {770, 514}, // 0
+    {792, 515}, // 0
+    {850, 538}, // 0
 };
 static const u16 sBorder_Fallarbor_Lilycove[][2] = {
-    {577, 593}, // 0
-    {593, 594}, // 0
-    {594, 590}, // 0
-    {602, 696}, // 0
-    {653, 668}, // 0
-    {654, 634}, // 0
-    {655, 676}, // 0
-    {656, 635}, // 0
-    {657, 636}, // 0
-    {664, 639}, // 0
-    {666, 640}, // 0
-    {672, 614}, // 0
-    {679, 591}, // 0
-    {697, 693}, // 0
-    {700, 592}, // 0
-    {707, 679}, // 0
-    {708, 598}, // 0
-    {711, 641}, // 0
-    {717, 694}, // 0
-    {833, 697}, // 0
+    {577, 526}, // 0
+    {593, 527}, // 0
+    {594, 516}, // 0
+    {602, 594}, // 0
+    {653, 566}, // 0
+    {654, 548}, // 0
+    {655, 567}, // 0
+    {656, 549}, // 0
+    {657, 550}, // 0
+    {664, 551}, // 0
+    {666, 552}, // 0
+    {672, 539}, // 0
+    {679, 517}, // 0
+    {697, 592}, // 0
+    {700, 521}, // 0
+    {707, 570}, // 0
+    {708, 528}, // 0
+    {711, 553}, // 0
+    {717, 593}, // 0
+    {833, 598}, // 0
+};
+static const u16 sBorder_Fallarbor_OldHighway[][2] = {
+    {518, 518}, // 0
+    {519, 519}, // 0
+    {522, 554}, // 0
+    {536, 522}, // 0
+    {547, 523}, // 0
+    {560, 529}, // 0
+    {561, 524}, // 0
+    {568, 568}, // 0
+    {569, 569}, // 0
+    {572, 572}, // 0
+    {573, 573}, // 0
+    {583, 525}, // 0
+    {584, 555}, // 0
+    {585, 540}, // 0
+    {619, 619}, // 0
+    {620, 620}, // 0
+    {627, 627}, // 0
+    {628, 628}, // 0
 };
 static const u16 sBorder_Fortree_Lilycove[][2] = {
     {512, 546}, // 0
@@ -244,45 +225,64 @@ static const u16 sBorder_Gardenshade_WitheredWalk[][2] = {
 static const u16 sBorder_Glassfields_Lavaridge[][2] = {
     {529, 573}, // 0
     {536, 591}, // 0
-    {542, 681}, // 0
-    {543, 679}, // 0
-    {587, 664}, // 0
-    {588, 664}, // 0
-    {590, 664}, // 14612
-    {591, 663}, // 0
+    {542, 698}, // 0
+    {543, 695}, // 0
+    {587, 678}, // 0
+    {588, 678}, // 0
+    {590, 678}, // 14612
+    {591, 675}, // 0
     {620, 631}, // 0
-    {625, 632}, // 0
-    {628, 662}, // 0
-    {633, 680}, // 0
+    {625, 669}, // 0
+    {628, 670}, // 0
+    {633, 696}, // 0
+};
+static const u16 sBorder_Glassfields_OldHighway[][2] = {
+    {518, 679}, // 0
+    {519, 676}, // 0
+    {536, 632}, // 0
+    {547, 662}, // 0
+    {560, 680}, // 0
+    {561, 662}, // 0
+    {568, 671}, // 0
+    {569, 672}, // 0
+    {572, 663}, // 0
+    {573, 664}, // 0
+    {580, 699}, // 0
+    {583, 665}, // 0
+    {585, 677}, // 0
+    {619, 673}, // 0
+    {620, 666}, // 0
+    {627, 674}, // 0
+    {628, 667}, // 0
 };
 static const u16 sBorder_Glassfields_Rustline[][2] = {
-    {512, 669}, // 0
-    {513, 670}, // 0
-    {514, 671}, // 0
-    {515, 672}, // 0
-    {516, 673}, // 0
-    {517, 674}, // 0
-    {518, 1}, // 24385
-    {519, 1}, // 15600
-    {520, 1}, // 15600
-    {521, 1}, // 15600
+    {512, 684}, // 0
+    {513, 685}, // 0
+    {514, 686}, // 0
+    {515, 687}, // 0
+    {516, 688}, // 0
+    {517, 690}, // 0
+    {518, 1}, // 15715
+    {519, 662}, // 304
+    {520, 662}, // 304
+    {521, 662}, // 304
     {522, 1007}, // 13252
     {523, 1}, // 19478
-    {524, 4}, // 27822
-    {525, 1}, // 25474
-    {526, 1}, // 25330
-    {527, 1}, // 29371
-    {528, 1}, // 25727
-    {529, 1}, // 25322
-    {542, 1}, // 21004
-    {543, 670}, // 12271
-    {544, 1}, // 14098
-    {545, 1}, // 18784
-    {546, 1}, // 24385
-    {547, 1}, // 15600
-    {548, 1}, // 15600
-    {549, 1}, // 24567
-    {606, 4}, // 27762
+    {524, 4}, // 24039
+    {525, 1}, // 23370
+    {526, 1}, // 23418
+    {527, 1}, // 24468
+    {528, 1}, // 24478
+    {529, 1}, // 25232
+    {542, 1}, // 20489
+    {543, 685}, // 12271
+    {544, 686}, // 14098
+    {545, 685}, // 18784
+    {546, 1}, // 15715
+    {547, 662}, // 304
+    {548, 662}, // 304
+    {549, 662}, // 15769
+    {606, 4}, // 27460
     {607, 4}, // 25628
     {608, 4}, // 26440
     {609, 4}, // 26602
@@ -290,21 +290,21 @@ static const u16 sBorder_Glassfields_Rustline[][2] = {
     {611, 1}, // 23520
     {612, 4}, // 26193
     {613, 4}, // 26521
-    {622, 1}, // 21004
-    {623, 670}, // 12271
+    {622, 1}, // 20489
+    {623, 685}, // 12271
     {624, 1}, // 14098
     {625, 1}, // 18784
-    {626, 1}, // 24385
-    {628, 1}, // 15600
-    {629, 1}, // 15600
-    {630, 1}, // 24567
-    {664, 665}, // 0
-    {665, 666}, // 0
-    {666, 667}, // 0
-    {669, 675}, // 0
-    {670, 676}, // 0
-    {671, 677}, // 0
-    {672, 678}, // 0
+    {626, 1}, // 15715
+    {628, 662}, // 304
+    {629, 662}, // 304
+    {630, 1}, // 15769
+    {664, 681}, // 0
+    {665, 682}, // 0
+    {666, 683}, // 0
+    {669, 691}, // 0
+    {670, 692}, // 0
+    {671, 693}, // 0
+    {672, 694}, // 0
     {673, 4}, // 24508
     {674, 4}, // 22191
     {675, 1}, // 24335
@@ -501,6 +501,70 @@ static const u16 sBorder_Mossdeep_EverGrande[][2] = {
     {657, 514}, // 0
     {658, 512}, // 0
     {659, 513}, // 0
+};
+static const u16 sBorder_OldHighway_Fallarbor[][2] = {
+    {518, 518}, // 0
+    {519, 519}, // 0
+    {617, 513}, // 0
+    {619, 619}, // 0
+    {620, 620}, // 0
+    {625, 514}, // 0
+    {627, 627}, // 0
+    {628, 628}, // 0
+    {633, 515}, // 0
+    {671, 516}, // 0
+    {745, 517}, // 0
+    {753, 521}, // 0
+    {761, 523}, // 0
+    {798, 526}, // 0
+    {805, 542}, // 0
+    {806, 538}, // 0
+    {807, 531}, // 0
+    {813, 543}, // 0
+    {814, 539}, // 0
+    {815, 534}, // 0
+    {821, 548}, // 0
+    {822, 540}, // 0
+    {823, 537}, // 0
+};
+static const u16 sBorder_OldHighway_Glassfields[][2] = {
+    {537, 465}, // 0
+    {538, 466}, // 5282
+    {539, 128}, // 5803
+    {540, 536}, // 22375
+    {541, 106}, // 5526
+    {542, 14}, // 2065
+    {543, 206}, // 2323
+    {545, 473}, // 0
+    {546, 474}, // 2056
+    {550, 22}, // 8027
+    {555, 144}, // 1151
+    {557, 156}, // 516
+    {567, 1}, // 0
+    {606, 281}, // 0
+    {610, 281}, // 18157
+    {611, 106}, // 0
+    {620, 297}, // 0
+    {622, 1}, // 0
+    {629, 288}, // 0
+    {637, 280}, // 0
+    {638, 297}, // 15094
+    {643, 676}, // 19203
+    {645, 668}, // 4872
+    {646, 634}, // 4433
+    {647, 676}, // 3271
+    {649, 635}, // 6290
+    {651, 527}, // 0
+    {652, 529}, // 0
+    {653, 22}, // 10997
+    {654, 22}, // 19268
+    {655, 527}, // 3164
+    {657, 260}, // 18769
+    {660, 549}, // 0
+    {661, 541}, // 0
+    {689, 110}, // 16291
+    {697, 1}, // 0
+    {802, 162}, // 1016
 };
 static const u16 sBorder_OldRailBridge_Slateport[][2] = {
     {624, 1}, // 25598
@@ -719,6 +783,7 @@ extern const struct Tileset gTileset_HollowRoad;
 extern const struct Tileset gTileset_Lavaridge;
 extern const struct Tileset gTileset_Lilycove;
 extern const struct Tileset gTileset_Mossdeep;
+extern const struct Tileset gTileset_OldHighway;
 extern const struct Tileset gTileset_OldRailBridge;
 extern const struct Tileset gTileset_Petalburg;
 extern const struct Tileset gTileset_PylonWalk;
@@ -730,12 +795,13 @@ static const struct AshenBorderSubst sAshenBorderSubst[] = {
     {&gTileset_Brineworks, &gTileset_HollowRoad, sBorder_Brineworks_HollowRoad, ARRAY_COUNT(sBorder_Brineworks_HollowRoad)},
     {&gTileset_Brineworks, &gTileset_Lilycove, sBorder_Brineworks_Lilycove, ARRAY_COUNT(sBorder_Brineworks_Lilycove)},
     {&gTileset_Fallarbor, &gTileset_Brineworks, sBorder_Fallarbor_Brineworks, ARRAY_COUNT(sBorder_Fallarbor_Brineworks)},
-    {&gTileset_Fallarbor, &gTileset_Glassfields, sBorder_Fallarbor_Glassfields, ARRAY_COUNT(sBorder_Fallarbor_Glassfields)},
     {&gTileset_Fallarbor, &gTileset_Lilycove, sBorder_Fallarbor_Lilycove, ARRAY_COUNT(sBorder_Fallarbor_Lilycove)},
+    {&gTileset_Fallarbor, &gTileset_OldHighway, sBorder_Fallarbor_OldHighway, ARRAY_COUNT(sBorder_Fallarbor_OldHighway)},
     {&gTileset_Fortree, &gTileset_Lilycove, sBorder_Fortree_Lilycove, ARRAY_COUNT(sBorder_Fortree_Lilycove)},
     {&gTileset_Fortree, &gTileset_PylonWalk, sBorder_Fortree_PylonWalk, ARRAY_COUNT(sBorder_Fortree_PylonWalk)},
     {&gTileset_Gardenshade, &gTileset_WitheredWalk, sBorder_Gardenshade_WitheredWalk, ARRAY_COUNT(sBorder_Gardenshade_WitheredWalk)},
     {&gTileset_Glassfields, &gTileset_Lavaridge, sBorder_Glassfields_Lavaridge, ARRAY_COUNT(sBorder_Glassfields_Lavaridge)},
+    {&gTileset_Glassfields, &gTileset_OldHighway, sBorder_Glassfields_OldHighway, ARRAY_COUNT(sBorder_Glassfields_OldHighway)},
     {&gTileset_Glassfields, &gTileset_Rustline, sBorder_Glassfields_Rustline, ARRAY_COUNT(sBorder_Glassfields_Rustline)},
     {&gTileset_HollowRoad, &gTileset_Brineworks, sBorder_HollowRoad_Brineworks, ARRAY_COUNT(sBorder_HollowRoad_Brineworks)},
     {&gTileset_HollowRoad, &gTileset_Petalburg, sBorder_HollowRoad_Petalburg, ARRAY_COUNT(sBorder_HollowRoad_Petalburg)},
@@ -744,6 +810,8 @@ static const struct AshenBorderSubst sAshenBorderSubst[] = {
     {&gTileset_Lilycove, &gTileset_Fallarbor, sBorder_Lilycove_Fallarbor, ARRAY_COUNT(sBorder_Lilycove_Fallarbor)},
     {&gTileset_Lilycove, &gTileset_Fortree, sBorder_Lilycove_Fortree, ARRAY_COUNT(sBorder_Lilycove_Fortree)},
     {&gTileset_Mossdeep, &gTileset_EverGrande, sBorder_Mossdeep_EverGrande, ARRAY_COUNT(sBorder_Mossdeep_EverGrande)},
+    {&gTileset_OldHighway, &gTileset_Fallarbor, sBorder_OldHighway_Fallarbor, ARRAY_COUNT(sBorder_OldHighway_Fallarbor)},
+    {&gTileset_OldHighway, &gTileset_Glassfields, sBorder_OldHighway_Glassfields, ARRAY_COUNT(sBorder_OldHighway_Glassfields)},
     {&gTileset_OldRailBridge, &gTileset_Slateport, sBorder_OldRailBridge_Slateport, ARRAY_COUNT(sBorder_OldRailBridge_Slateport)},
     {&gTileset_Petalburg, &gTileset_HollowRoad, sBorder_Petalburg_HollowRoad, ARRAY_COUNT(sBorder_Petalburg_HollowRoad)},
     {&gTileset_Petalburg, &gTileset_PylonWalk, sBorder_Petalburg_PylonWalk, ARRAY_COUNT(sBorder_Petalburg_PylonWalk)},

@@ -29,7 +29,9 @@ for f in ('tiles.png', 'metatiles.bin', 'metatile_attributes.bin'):
     open(os.path.join(d, f), 'wb').write(blob)
 
 # ---------------- pylon art ----------------
-ed = TilesetEditor('gTileset_General', label, set(ingame_layouts()) - {layout_id})
+# protect every metatile the old map used (the new map only uses those, plus the new art): start from its old blocks
+open('data/layouts/PylonWalk/map.bin', 'wb').write(old)
+ed = TilesetEditor('gTileset_General', label, set(ingame_layouts()) | {layout_id})
 P = 3                                         # palette 3: white 1, greys 2-5, outline 8
 OUT, LIGHT, MID, DARK = 8, 2, 4, 5
 def pylon_image():

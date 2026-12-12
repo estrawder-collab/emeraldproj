@@ -3245,3 +3245,26 @@ const u16 gTilesetPalettes_PylonWalk[][16] =
     INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/pylon_walk/palettes/15.pal", ".gbapal"),
 };
+
+// Ashen Requiem: OldHighway's own copy of gTileset_Fallarbor (tools/ashen/own_tileset.py)
+const u32 gTilesetTiles_OldHighway[] = INCGFX_U32("data/tilesets/secondary/old_highway/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_OldHighway[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/old_highway/palettes/15.pal", ".gbapal"),
+};
