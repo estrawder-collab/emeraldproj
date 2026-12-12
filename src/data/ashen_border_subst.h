@@ -2,34 +2,18 @@
 // Neighbour secondary metatile -> current-tileset metatile, per (current, neighbour) secondary tileset.
 
 static const u16 sBorder_Brineworks_HollowRoad[][2] = {
-    {566, 514}, // 0
-    {567, 522}, // 0
-    {571, 589}, // 0
-    {572, 601}, // 0
-    {573, 695}, // 0
-    {574, 698}, // 0
-    {575, 525}, // 0
-    {576, 531}, // 0
-    {580, 559}, // 0
-    {581, 560}, // 0
-    {583, 709}, // 0
-    {584, 710}, // 0
-    {589, 711}, // 0
-    {593, 700}, // 0
-    {597, 621}, // 0
-    {600, 701}, // 0
-    {601, 575}, // 0
-    {602, 704}, // 0
-    {603, 705}, // 0
-    {604, 276}, // 9030
-    {608, 643}, // 0
-    {610, 703}, // 0
-    {612, 579}, // 0
-    {613, 288}, // 18772
-    {619, 583}, // 0
-    {626, 1}, // 23183
-    {627, 716}, // 0
-    {629, 706}, // 0
+    {514, 1}, // 28199
+    {515, 1}, // 26819
+    {516, 1}, // 27542
+    {517, 1}, // 29869
+    {530, 770}, // 17990
+    {531, 1}, // 29445
+    {535, 1}, // 22826
+    {537, 1}, // 29945
+    {539, 1}, // 25806
+    {541, 1}, // 29830
+    {544, 1}, // 27772
+    {588, 1}, // 22353
 };
 static const u16 sBorder_Fallarbor_Brineworks[][2] = {
     {513, 1}, // 27323
@@ -281,34 +265,34 @@ static const u16 sBorder_Glassfields_Rustline[][2] = {
 };
 static const u16 sBorder_HollowRoad_Brineworks[][2] = {
     {535, 565}, // 8834
-    {540, 297}, // 23007
+    {540, 1}, // 23007
     {541, 66}, // 15621
-    {626, 297}, // 30999
-    {628, 601}, // 26244
-    {637, 297}, // 19771
+    {626, 1}, // 30999
+    {628, 1}, // 26244
+    {637, 1}, // 19771
     {647, 66}, // 16125
-    {699, 628}, // 0
-    {768, 632}, // 0
-    {770, 633}, // 0
-    {792, 634}, // 0
+    {699, 518}, // 0
+    {768, 519}, // 0
+    {770, 520}, // 0
+    {792, 521}, // 0
 };
 static const u16 sBorder_HollowRoad_Petalburg[][2] = {
-    {555, 635}, // 0
-    {556, 576}, // 0
-    {557, 636}, // 0
-    {558, 637}, // 0
-    {564, 642}, // 0
-    {566, 639}, // 0
+    {555, 522}, // 0
+    {556, 523}, // 0
+    {557, 524}, // 0
+    {558, 525}, // 0
+    {564, 566}, // 0
+    {566, 527}, // 0
     {568, 608}, // 17233
-    {571, 646}, // 0
-    {572, 640}, // 0
-    {573, 643}, // 0
-    {576, 638}, // 0
-    {588, 641}, // 0
-    {589, 644}, // 0
-    {590, 1}, // 0
-    {596, 1}, // 26169
-    {597, 645}, // 0
+    {571, 570}, // 0
+    {572, 536}, // 0
+    {573, 567}, // 0
+    {576, 526}, // 0
+    {588, 558}, // 0
+    {589, 568}, // 0
+    {590, 571}, // 0
+    {596, 1}, // 26432
+    {597, 569}, // 0
 };
 static const u16 sBorder_Lavaridge_Glassfields[][2] = {
     {537, 465}, // 0
@@ -508,45 +492,14 @@ static const u16 sBorder_OldRailBridge_Slateport[][2] = {
     {625, 280}, // 14541
     {626, 1}, // 26614
 };
-static const u16 sBorder_Petalburg_HollowRoad[][2] = {
-    {520, 161}, // 7351
-    {521, 161}, // 7351
-    {522, 161}, // 7351
-    {523, 161}, // 7351
-    {524, 161}, // 7351
-    {525, 161}, // 7351
-    {526, 161}, // 7351
-    {527, 161}, // 7351
-    {566, 1}, // 26298
-    {567, 1}, // 0
-    {575, 544}, // 0
-    {576, 556}, // 0
-    {577, 492}, // 13539
-    {579, 198}, // 11258
-    {580, 522}, // 0
-    {581, 513}, // 0
-    {582, 493}, // 13403
-    {583, 579}, // 97
-    {584, 583}, // 305
-    {589, 587}, // 137
-    {595, 22}, // 10767
-    {596, 22}, // 10993
-    {601, 1}, // 13405
-    {604, 276}, // 9030
-    {612, 1}, // 20256
-    {626, 1}, // 23183
-    {775, 22}, // 10151
-    {783, 1}, // 23217
-    {791, 276}, // 13601
-};
 static const u16 sBorder_Petalburg_PylonWalk[][2] = {
-    {512, 545}, // 0
-    {513, 548}, // 0
-    {514, 546}, // 0
-    {515, 549}, // 0
-    {516, 547}, // 0
-    {517, 550}, // 0
-    {524, 529}, // 0
+    {512, 522}, // 0
+    {513, 545}, // 0
+    {514, 529}, // 0
+    {515, 546}, // 0
+    {516, 544}, // 0
+    {517, 547}, // 0
+    {524, 513}, // 0
     {555, 555}, // 0
     {556, 556}, // 0
     {557, 557}, // 0
@@ -747,7 +700,6 @@ static const struct AshenBorderSubst sAshenBorderSubst[] = {
     {&gTileset_OldHighway, &gTileset_Fallarbor, sBorder_OldHighway_Fallarbor, ARRAY_COUNT(sBorder_OldHighway_Fallarbor)},
     {&gTileset_OldHighway, &gTileset_Glassfields, sBorder_OldHighway_Glassfields, ARRAY_COUNT(sBorder_OldHighway_Glassfields)},
     {&gTileset_OldRailBridge, &gTileset_Slateport, sBorder_OldRailBridge_Slateport, ARRAY_COUNT(sBorder_OldRailBridge_Slateport)},
-    {&gTileset_Petalburg, &gTileset_HollowRoad, sBorder_Petalburg_HollowRoad, ARRAY_COUNT(sBorder_Petalburg_HollowRoad)},
     {&gTileset_Petalburg, &gTileset_PylonWalk, sBorder_Petalburg_PylonWalk, ARRAY_COUNT(sBorder_Petalburg_PylonWalk)},
     {&gTileset_PylonWalk, &gTileset_Fortree, sBorder_PylonWalk_Fortree, ARRAY_COUNT(sBorder_PylonWalk_Fortree)},
     {&gTileset_PylonWalk, &gTileset_Petalburg, sBorder_PylonWalk_Petalburg, ARRAY_COUNT(sBorder_PylonWalk_Petalburg)},

@@ -365,6 +365,14 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Elise 31,43; pocket 36-37,40-41 behind cut tree 35,40 -> Revive 37,40), hollow 4-15,34-49 (Rook 13,40), pond 24-35,64-79
   (Holm 25,66, berries 26-29,65), sealed tomb 2-17,82-97 (stamp at 5,84, door/sign 8,87; berries 12-14,84/86). North pocket
   10-11,2-5 behind cut trees 10,5 / 11,5 (hidden Rare Candy 10,2).
+  HOLLOW ROAD (`tools/ashen/gen_hollowroad.py`, LAYOUT_HOLLOW_ROAD on its Rustboro copy, stamps from its layout at the REV
+  in the script): 40x80. North: the sunken lane x 20-21 from the Brineworks straight to Hollow Wood's north arch (20-21,29-31,
+  warp row 30); west the shut-up village (shop stamp 4,6 door 6,9; berry rows 4-8,12-13; gravedigger 4,16, mourner 10,15),
+  east the dead lake 26-36,6-20 (autotile rules from Route 104/102/120 ponds; Ivan 24,12 facing left; berries 28-30,22;
+  pocket 36-37,24-25 behind cut tree 36,23). The wood is a tree wall rows 28-43; south arches 10-11 and 30-31 (warp row 42,
+  arrive 10,43 / 30,43). South: sea x 0-7, boarded house 10,49 (door 12,52), meadow, road rows 62-63 east to the Old
+  Quarter. Darian 17,62, Billy 23,57, girl 9,56, pilgrim 33,50. Expected check findings: SPLIT up<->right (the route goes
+  through Hollow Wood).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
