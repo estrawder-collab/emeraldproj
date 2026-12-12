@@ -326,6 +326,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (LockedDoor); clinic 4,22 (heal 4,23, epilogue Wren 5,23); mart 13,25. Boulevard rows 15-17 from the Spire Road gate
   (x 0-3 rows 12-19, arrival triggers x 1 rows 12-19, Wren 4,16; (0,14) fenced: Spire Road has a ledge there). Relay door
   12,32 unchanged.
+- ROUTE REDESIGN, tier 2 (routes get their own layouts too). WITHERED WALK (`tools/ashen/gen_witheredwalk.py`, stamps from its
+  own layout at git 77aa62b4): 60x20 dead farm belt. Road in from Gardenshade rows 9-11, bends at x 12-14, out to Rustline
+  rows 7-9. North: dead-flower plot (stamp), cut-tree pocket (Revive 2,2, tree 2,6), boulder, farmhouse (old day care,
+  sign 36,5, boarded door 38,5), fenced tall-grass meadow (gate x 48-49). South: charred orchard (two rows of burnt trees),
+  second plot, irrigation pond, dead grove with the berry planter (berries 39-41,15), tall-grass field. Trainers watch the
+  road: Brandi 13,5 / Melina 21,4 (face down), Derek 23,11 / Aisha 34,11 (face up).
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are
