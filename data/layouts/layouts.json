@@ -9510,6 +9510,28 @@
       "border_filepath": "data/layouts/Meridian_Roof/border.bin",
       "blockdata_filepath": "data/layouts/Meridian_Roof/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RELAY_ENTRANCE",
+      "name": "RelayEntrance_Layout",
+      "width": 21,
+      "height": 11,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BikeShop",
+      "border_filepath": "data/layouts/RelayEntrance/border.bin",
+      "blockdata_filepath": "data/layouts/RelayEntrance/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RELAY_INSIDE",
+      "name": "RelayInside_Layout",
+      "width": 38,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BikeShop",
+      "border_filepath": "data/layouts/RelayInside/border.bin",
+      "blockdata_filepath": "data/layouts/RelayInside/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

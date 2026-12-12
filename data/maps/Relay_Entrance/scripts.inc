@@ -1,6 +1,7 @@
 @ Ashen Requiem postgame: the HALCYON RELAY's entrance (New Mauville entrance layout), under the Spire district's harbor
 @ door. The STATIC's camp. Built by tools/ashen/gen_postgame_relay.py; scripts written by hand (composed once with the
-@ 33-character wrapper). WIRE opens the inner door (VAR_RELAY_STATE 1); after the boss, DEMON waits here with ROTOM.
+@ 33-character wrapper). WIRE lowers the maintenance barrier (VAR_RELAY_STATE 1); after the boss, DEMON waits here with ROTOM.
+@ Layout: tools/ashen/gen_relay_maps.py (its own floor plan, not vanilla New Mauville).
 
 Relay_Entrance_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, Relay_Entrance_OnLoad
@@ -8,25 +9,20 @@ Relay_Entrance_MapScripts::
 	.byte 0
 
 Relay_Entrance_OnLoad:
-	call_if_eq VAR_RELAY_STATE, 0, Relay_Entrance_EventScript_CloseDoor
+	call_if_ne VAR_RELAY_STATE, 0, Relay_Entrance_EventScript_LowerLock
 	end
 
-Relay_Entrance_EventScript_CloseDoor::
-	setmetatile 3, 0, METATILE_Facility_NewMauvilleDoor_Closed_Tile0, TRUE
-	setmetatile 4, 0, METATILE_Facility_NewMauvilleDoor_Closed_Tile1, TRUE
-	setmetatile 5, 0, METATILE_Facility_NewMauvilleDoor_Closed_Tile2, TRUE
-	setmetatile 3, 1, METATILE_Facility_NewMauvilleDoor_Closed_Tile3, TRUE
-	setmetatile 4, 1, METATILE_Facility_NewMauvilleDoor_Closed_Tile4, TRUE
-	setmetatile 5, 1, METATILE_Facility_NewMauvilleDoor_Closed_Tile5, TRUE
+@ The maintenance lock is a blue barrier across the corridor (11, 4-7; drawn raised in the layout by
+@ tools/ashen/gen_relay_maps.py). WIRE lowers it for good.
+Relay_Entrance_EventScript_LowerLock::
+	setmetatile 11, 4, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
+	setmetatile 11, 5, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
+	setmetatile 11, 6, METATILE_BikeShop_Floor_Shadow_Top, FALSE
+	setmetatile 11, 7, METATILE_BikeShop_Wall_Edge_Top, FALSE
 	return
 
 Relay_Entrance_EventScript_OpenDoor::
-	setmetatile 3, 0, METATILE_Facility_NewMauvilleDoor_Open_Tile0, FALSE
-	setmetatile 4, 0, METATILE_Facility_NewMauvilleDoor_Open_Tile1, FALSE
-	setmetatile 5, 0, METATILE_Facility_NewMauvilleDoor_Open_Tile2, FALSE
-	setmetatile 3, 1, METATILE_Facility_NewMauvilleDoor_Open_Tile3, TRUE
-	setmetatile 4, 1, METATILE_Facility_NewMauvilleDoor_Open_Tile4, FALSE
-	setmetatile 5, 1, METATILE_Facility_NewMauvilleDoor_Open_Tile5, TRUE
+	call Relay_Entrance_EventScript_LowerLock
 	special DrawWholeMapView
 	return
 
@@ -39,11 +35,11 @@ Relay_Entrance_OnTransitionEnd:
 
 Relay_Entrance_EventScript_Door::
 	lockall
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	msgbox Relay_Entrance_Text_DoorLocked, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
 	waitmovement 0
 	releaseall
 	end

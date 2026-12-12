@@ -48,6 +48,7 @@ Relay_Inside_EventScript_SetupSealAfter::
 Relay_Inside_EventScript_SetupEnd::
 	end
 
+@ >>> relay barriers (tools/ashen/gen_relay_maps.py)
 Relay_Inside_EventScript_BlueButton::
 	lockall
 	setvar VAR_TEMP_1, 1
@@ -68,85 +69,31 @@ Relay_Inside_EventScript_GreenButton::
 	releaseall
 	end
 
+@ blue pressed: blue barriers down, green up
 Relay_Inside_EventScript_SetBarrierStateBlueButton::
-	setmetatile 23, 34, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 23, 35, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 23, 36, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 23, 37, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 10, 16, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 10, 17, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 10, 18, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 10, 19, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 10, 0, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 10, 1, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 10, 2, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 10, 3, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 37, 33, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 37, 34, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 37, 35, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 37, 36, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 28, 22, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 28, 23, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 28, 24, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 28, 25, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 10, 24, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 10, 25, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 10, 26, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 10, 27, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 21, 2, METATILE_BikeShop_Barrier_Green_Top, TRUE
-	setmetatile 21, 3, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
-	setmetatile 21, 4, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
-	setmetatile 21, 5, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
-	setmetatile 6, 11, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 13, 10, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 16, 22, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 4, 26, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 30, 38, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 2, 11, METATILE_BikeShop_Button_Green, FALSE
-	setmetatile 17, 10, METATILE_BikeShop_Button_Green, FALSE
-	setmetatile 25, 18, METATILE_BikeShop_Button_Green, FALSE
-	setmetatile 18, 36, METATILE_BikeShop_Button_Green, FALSE
+	setmetatile 25, 4, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
+	setmetatile 25, 5, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
+	setmetatile 25, 6, METATILE_BikeShop_Floor_Shadow_Top, FALSE
+	setmetatile 25, 7, METATILE_BikeShop_Wall_Edge_Top, FALSE
+	setmetatile 21, 15, METATILE_BikeShop_Barrier_Green_Top, TRUE
+	setmetatile 21, 16, METATILE_BikeShop_Barrier_Green_TopMid, TRUE
+	setmetatile 21, 17, METATILE_BikeShop_Barrier_Green_BottomMid, TRUE
+	setmetatile 21, 18, METATILE_BikeShop_Barrier_Green_Bottom, TRUE
 	return
 
+@ green pressed: green barriers down, blue up (as the layout starts)
 Relay_Inside_EventScript_SetBarrierStateGreenButton::
-	setmetatile 23, 34, METATILE_BikeShop_Barrier_Blue_Top, TRUE
-	setmetatile 23, 35, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
-	setmetatile 23, 36, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
-	setmetatile 23, 37, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
-	setmetatile 10, 16, METATILE_BikeShop_Barrier_Blue_Top, TRUE
-	setmetatile 10, 17, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
-	setmetatile 10, 18, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
-	setmetatile 10, 19, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
-	setmetatile 10, 0, METATILE_BikeShop_Barrier_Blue_Top, TRUE
-	setmetatile 10, 1, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
-	setmetatile 10, 2, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
-	setmetatile 10, 3, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
-	setmetatile 37, 33, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 37, 34, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 37, 35, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 37, 36, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 28, 22, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 28, 23, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 28, 24, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 28, 25, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 10, 24, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 10, 25, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 10, 26, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 10, 27, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 21, 2, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
-	setmetatile 21, 3, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
-	setmetatile 21, 4, METATILE_BikeShop_Floor_Shadow_Top, FALSE
-	setmetatile 21, 5, METATILE_BikeShop_Wall_Edge_Top, FALSE
-	setmetatile 2, 11, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 17, 10, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 25, 18, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 18, 36, METATILE_BikeShop_Button_Pressed, FALSE
-	setmetatile 6, 11, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 13, 10, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 16, 22, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 4, 26, METATILE_BikeShop_Button_Blue, FALSE
-	setmetatile 30, 38, METATILE_BikeShop_Button_Blue, FALSE
+	setmetatile 21, 15, METATILE_BikeShop_Barrier_Hidden_Top, TRUE
+	setmetatile 21, 16, METATILE_BikeShop_Barrier_Hidden_Bottom, TRUE
+	setmetatile 21, 17, METATILE_BikeShop_Floor_Shadow_Top, FALSE
+	setmetatile 21, 18, METATILE_BikeShop_Wall_Edge_Top, FALSE
+	setmetatile 25, 4, METATILE_BikeShop_Barrier_Blue_Top, TRUE
+	setmetatile 25, 5, METATILE_BikeShop_Barrier_Blue_TopMid, TRUE
+	setmetatile 25, 6, METATILE_BikeShop_Barrier_Blue_BottomMid, TRUE
+	setmetatile 25, 7, METATILE_BikeShop_Barrier_Blue_Bottom, TRUE
 	return
+
+@ <<< relay barriers
 
 Relay_Inside_EventScript_Generator::
 	lockall

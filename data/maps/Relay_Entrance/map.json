@@ -1,7 +1,7 @@
 {
   "id": "MAP_RELAY_ENTRANCE",
   "name": "Relay_Entrance",
-  "layout": "LAYOUT_NEW_MAUVILLE_ENTRANCE",
+  "layout": "LAYOUT_RELAY_ENTRANCE",
   "music": "MUS_AQUA_MAGMA_HIDEOUT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HALCYON_RELAY",
@@ -18,10 +18,10 @@
     {
       "local_id": "LOCALID_RELAY_WIRE",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
-      "x": 2,
-      "y": 3,
+      "x": 7,
+      "y": 5,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -32,10 +32,10 @@
     {
       "local_id": "LOCALID_RELAY_LOOKOUT",
       "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
-      "x": 6,
-      "y": 4,
+      "x": 2,
+      "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -46,8 +46,8 @@
     {
       "local_id": "LOCALID_RELAY_DEMON",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
-      "x": 6,
-      "y": 2,
+      "x": 14,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -61,14 +61,14 @@
   "warp_events": [
     {
       "x": 4,
-      "y": 6,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_HALCYON_SPIRE",
       "dest_warp_id": "6"
     },
     {
-      "x": 4,
-      "y": 1,
+      "x": 16,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_RELAY_INSIDE",
       "dest_warp_id": "0"
@@ -77,9 +77,18 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 4,
-      "y": 2,
-      "elevation": 0,
+      "x": 10,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_RELAY_STATE",
+      "var_value": "0",
+      "script": "Relay_Entrance_EventScript_Door"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 7,
+      "elevation": 3,
       "var": "VAR_RELAY_STATE",
       "var_value": "0",
       "script": "Relay_Entrance_EventScript_Door"

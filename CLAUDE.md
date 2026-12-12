@@ -147,6 +147,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (stamped PROPERTY OF A. THANE). Trainers recycle Route 123 slots. Flags 0x2A9-0x2B3, item balls reuse New Mauville's.
   Headless: door boarded at 38 / open at 39, Wire flow, sight, both bosses, both legendaries appear + battles start,
   walk back out, Demon + Rotom. check_reach can't press the barrier switches, so Relay_Inside's UNREACHED list is fine.
+  REDRAWN on their own floor plans by `tools/ashen/gen_relay_maps.py` (run it AFTER gen_postgame_relay.py, which still
+  points the maps at the vanilla layouts): LAYOUT_RELAY_ENTRANCE 21x11 (camp room, Spire door in its top wall at 4,2; a
+  blue barrier at 11,4-7 is the maintenance lock WIRE lowers; second room's door 16,2 leads inside) and LAYOUT_RELAY_INSIDE
+  38x32 (three bands of rooms; blue barrier 25,4-7, green 21,15-18; blue pads 3,8 + 34,4, green pad 34,18; generator stamped
+  at 24,22; boss/legendary 18,27). New Mauville art drawn by an autotiler whose rules come from vanilla New Mauville (8
+  neighbours + 2 above/below). Puzzle checked both ways with a two-state BFS and on foot headless (entry -> blue pad ->
+  green pad -> boss).
 - Done: THE MERIDIAN, postgame finale (`tools/ashen/gen_postgame_meridian.py`, re-runnable: rewrites its five maps, layouts and
   scripts). Halcyon's old siren mast behind the Museum of Renewal; at 03:12 the sirens never sounded. From story 39 the museum's
   boarded stairs (16,1) come back (HalcyonSpire_Museum OnLoad, metatile 0x20E; gen_boards keeps them boarded otherwise) and the
