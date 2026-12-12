@@ -95,6 +95,18 @@ static void ReloadMoveNames(enum BattlerId battler);
 static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId battlerDef);
 static u32 CheckTargetTypeEffectiveness(enum BattlerId battler);
 static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum BattlerId battler);
+static void AshenColorMoveNames(enum BattlerId battler, u32 target);
+
+enum
+{
+    EFFECTIVENESS_CANNOT_VIEW,
+    EFFECTIVENESS_NO_EFFECT,
+    EFFECTIVENESS_MOSTLY_INEFFECTIVE,
+    EFFECTIVENESS_NOT_VERY_EFFECTIVE,
+    EFFECTIVENESS_NORMAL,
+    EFFECTIVENESS_SUPER_EFFECTIVE,
+    EFFECTIVENESS_EXTREMELY_EFFECTIVE,
+};
 
 static void (*const sPlayerBufferCommands[CONTROLLER_CMDS_COUNT])(enum BattlerId battler) =
 {
@@ -523,7 +535,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
                     validTarget = FALSE;
 
                 if (B_SHOW_EFFECTIVENESS && validTarget)
-                    MoveSelectionDisplayMoveEffectiveness(CheckTypeEffectiveness(battler, gMultiUsePlayerCursor), battler);
+                    AshenColorMoveNames(battler, gMultiUsePlayerCursor);
 
             } while (!validTarget);
         }
@@ -572,7 +584,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
                     break;
                 }
                 if (B_SHOW_EFFECTIVENESS)
-                    MoveSelectionDisplayMoveEffectiveness(CheckTypeEffectiveness(battler, gMultiUsePlayerCursor), battler);
+                    AshenColorMoveNames(battler, gMultiUsePlayerCursor);
 
                 if (!CanTargetBattler(battler, gMultiUsePlayerCursor, move)
                  || (moveTarget == TARGET_OPPONENT && IsOnPlayerSide(gMultiUsePlayerCursor)))
@@ -776,7 +788,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             else
                 gMultiUsePlayerCursor = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
             if (B_SHOW_EFFECTIVENESS)
-                MoveSelectionDisplayMoveEffectiveness(CheckTypeEffectiveness(battler, gMultiUsePlayerCursor), battler);
+                AshenColorMoveNames(battler, gMultiUsePlayerCursor);
 
             gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
             break;
@@ -1671,6 +1683,69 @@ static void PlayerHandleYesNoInput(enum BattlerId battler)
     }
 }
 
+// Ashen Requiem: instead of a symbol after "PP", each move's name is coloured by how well it works on the target:
+// green = super effective, red = not very effective, grey = no effect, the normal colour = neutral (or a status move,
+// or a POKeMON not yet seen, as B_SHOW_EFFECTIVENESS says). Colours are spare entries 5-10 of the move window palette
+// (graphics/battle_interface/text.pal). target = MAX_BATTLERS_COUNT picks the foe as the PP symbol did.
+static u32 AshenMoveEffectivenessAt(enum BattlerId battler, u32 moveIndex, u32 target)
+{
+    u32 saved = gMoveSelectionCursor[battler], eff;
+    gMoveSelectionCursor[battler] = moveIndex;
+    eff = (target < MAX_BATTLERS_COUNT) ? CheckTypeEffectiveness(battler, target) : CheckTargetTypeEffectiveness(battler);
+    gMoveSelectionCursor[battler] = saved;
+    return eff;
+}
+
+static void AshenDrawMoveName(enum BattlerId battler, u32 i, u32 target)
+{
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+    u8 *txt = gDisplayedStringBattle;
+    u32 fg = 0, shadow = 0;
+
+    if (B_SHOW_EFFECTIVENESS && moveInfo->moves[i] != MOVE_NONE && !IsBattleMoveStatus(moveInfo->moves[i]))
+    {
+        switch (AshenMoveEffectivenessAt(battler, i, target))
+        {
+        case EFFECTIVENESS_EXTREMELY_EFFECTIVE:
+        case EFFECTIVENESS_SUPER_EFFECTIVE:
+            fg = 5, shadow = 6;
+            break;
+        case EFFECTIVENESS_NOT_VERY_EFFECTIVE:
+        case EFFECTIVENESS_MOSTLY_INEFFECTIVE:
+            fg = 7, shadow = 8;
+            break;
+        case EFFECTIVENESS_NO_EFFECT:
+            fg = 9, shadow = 10;
+            break;
+        default:
+            break;
+        }
+    }
+    if (fg != 0)
+    {
+        *txt++ = EXT_CTRL_CODE_BEGIN;
+        *txt++ = EXT_CTRL_CODE_COLOR;
+        *txt++ = fg;
+        *txt++ = EXT_CTRL_CODE_BEGIN;
+        *txt++ = EXT_CTRL_CODE_SHADOW;
+        *txt++ = shadow;
+    }
+    if (IsGimmickSelected(battler, GIMMICK_DYNAMAX) || GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
+        StringCopy(txt, GetMoveName(GetMaxMove(battler, moveInfo->moves[i])));
+    else
+        StringCopy(txt, GetMoveName(moveInfo->moves[i]));
+    // Prints on windows B_WIN_MOVE_NAME_1, B_WIN_MOVE_NAME_2, B_WIN_MOVE_NAME_3, B_WIN_MOVE_NAME_4
+    BattlePutTextOnWindow(gDisplayedStringBattle, i + B_WIN_MOVE_NAME_1);
+}
+
+// Recolour the names for one target (choosing a target in a double battle).
+static void AshenColorMoveNames(enum BattlerId battler, u32 target)
+{
+    u32 i;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        AshenDrawMoveName(battler, i, target);
+}
+
 static void MoveSelectionDisplayMoveNames(enum BattlerId battler)
 {
     s32 i;
@@ -1680,12 +1755,7 @@ static void MoveSelectionDisplayMoveNames(enum BattlerId battler)
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         MoveSelectionDestroyCursorAt(i);
-        if (IsGimmickSelected(battler, GIMMICK_DYNAMAX) || GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
-            StringCopy(gDisplayedStringBattle, GetMoveName(GetMaxMove(battler, moveInfo->moves[i])));
-        else
-            StringCopy(gDisplayedStringBattle, GetMoveName(moveInfo->moves[i]));
-        // Prints on windows B_WIN_MOVE_NAME_1, B_WIN_MOVE_NAME_2, B_WIN_MOVE_NAME_3, B_WIN_MOVE_NAME_4
-        BattlePutTextOnWindow(gDisplayedStringBattle, i + B_WIN_MOVE_NAME_1);
+        AshenDrawMoveName(battler, i, MAX_BATTLERS_COUNT);
         if (moveInfo->moves[i] != MOVE_NONE)
             gNumberOfMovesToChoose++;
     }
@@ -2369,16 +2439,6 @@ static void PlayerHandleBattleDebug(enum BattlerId battler)
 }
 
 // Order based numerically, with EFFECTIVENESS_CANNOT_VIEW at 0 to always prioritize any other effectiveness during comparison
-enum
-{
-    EFFECTIVENESS_CANNOT_VIEW,
-    EFFECTIVENESS_NO_EFFECT,
-    EFFECTIVENESS_MOSTLY_INEFFECTIVE,
-    EFFECTIVENESS_NOT_VERY_EFFECTIVE,
-    EFFECTIVENESS_NORMAL,
-    EFFECTIVENESS_SUPER_EFFECTIVE,
-    EFFECTIVENESS_EXTREMELY_EFFECTIVE,
-};
 
 static bool32 ShouldShowTypeEffectiveness(u32 targetId)
 {
@@ -2460,6 +2520,11 @@ static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum Bat
 
     txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfacePP);
 
+    if (TRUE) // Ashen Requiem: the move names carry the colour now (AshenDrawMoveName), no symbol after "PP"
+    {
+        BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP);
+        return;
+    }
     if (!IsBattleMoveStatus(moveInfo->moves[gMoveSelectionCursor[battler]]))
     {
         switch (foeEffectiveness)

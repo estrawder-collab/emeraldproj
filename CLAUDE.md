@@ -418,6 +418,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Searching: walking is sneaking (`DEXNAV_REQUIRE_CREEPING` FALSE; vanilla made you hold A within 2 tiles or it fled);
   running/biking within 4 tiles scares a revealed/searched one (an unrevealed rustle ignores running); 30 s timeout.
   Land spawns only go on tiles the player can walk to (`DexNavReachableTiles`, BFS over collision + elevation).
+- Move effectiveness in the FIGHT menu: the move NAMES are coloured (`AshenDrawMoveName`, battle_controller_player.c):
+  green super effective, red not very effective, grey no effect, normal colour neutral/status/unseen species
+  (B_SHOW_EFFECTIVENESS = SEEN; seen flags are set at battle end, so a first encounter shows no colours). No symbol after
+  "PP" any more. Colours are entries 5-10 of graphics/battle_interface/text.pal (BG palette 5). Choosing a target in a
+  double battle recolours for that target.
 - L in the battle action menu runs from a wild battle (`HandleInputChooseAction`, battle_controller_player.c; off in
   L=A button mode); R throws the last used Ball.
 - Running is always available (B to run; `FLAG_SYS_B_DASH` check bypassed in `field_player_avatar.c`), and
