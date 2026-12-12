@@ -9829,6 +9829,17 @@
       "border_filepath": "data/layouts/HalcyonBayUnderwater/border.bin",
       "blockdata_filepath": "data/layouts/HalcyonBayUnderwater/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUNKEN_INTAKE",
+      "name": "SunkenIntake_Layout",
+      "width": 22,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/SunkenIntake/border.bin",
+      "blockdata_filepath": "data/layouts/SunkenIntake/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

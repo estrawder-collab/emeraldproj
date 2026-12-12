@@ -1,7 +1,7 @@
 {
   "id": "MAP_SUNKEN_INTAKE",
   "name": "SunkenIntake",
-  "layout": "LAYOUT_SEAFLOOR_CAVERN_ENTRANCE",
+  "layout": "LAYOUT_SUNKEN_INTAKE",
   "music": "MUS_SEALED_CHAMBER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SUNKEN_INTAKE",
@@ -18,7 +18,7 @@
     {
       "local_id": "LOCALID_SUNKEN_INTAKE_CRATE",
       "graphics_id": "OBJ_EVENT_GFX_MOVING_BOX",
-      "x": 10,
+      "x": 5,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
@@ -32,8 +32,8 @@
     {
       "local_id": "LOCALID_SUNKEN_INTAKE_BOTTLE_CAP",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 4,
-      "y": 8,
+      "x": 3,
+      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -46,8 +46,8 @@
   ],
   "warp_events": [
     {
-      "x": 10,
-      "y": 18,
+      "x": 15,
+      "y": 16,
       "elevation": 0,
       "dest_map": "MAP_SUNKEN_INTAKE_UNDERWATER",
       "dest_warp_id": "0"
@@ -58,7 +58,7 @@
     {
       "type": "hidden_item",
       "x": 13,
-      "y": 3,
+      "y": 5,
       "elevation": 0,
       "item": "ITEM_MOLTEN_RAD_TONIC",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_23"

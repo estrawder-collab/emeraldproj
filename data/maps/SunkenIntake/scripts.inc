@@ -1,5 +1,5 @@
-@ Ashen Requiem postgame: the Sunken Intake (Seafloor Cavern entrance layout, dark: the STORM LANTERN lights it).
-@ The cemented HALCYON crate at the old pipe (10,2) holds the CORE's control recorder from the night of the disaster.
+@ Ashen Requiem postgame: the Sunken Intake (own layout, gen_sunkenintake.py; dark: the STORM LANTERN lights it).
+@ The cemented HALCYON crate at the old pipe (5,2) holds the CORE's control recorder from the night of the disaster.
 SunkenIntake_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, SunkenIntake_OnResume
 	.byte 0

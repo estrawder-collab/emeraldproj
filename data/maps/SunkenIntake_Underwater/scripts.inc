@@ -6,7 +6,7 @@ SunkenIntake_Underwater_MapScripts::
 	.byte 0
 
 SunkenIntake_Underwater_OnResume:
-	setdivewarp MAP_SUNKEN_INTAKE, 10, 17
+	setdivewarp MAP_SUNKEN_INTAKE, 15, 16
 	end
 
 @ No submarine here: rock where vanilla docked Team Aqua's sub
