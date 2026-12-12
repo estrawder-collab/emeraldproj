@@ -60,7 +60,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   whose water door 38,22 (basin north wall; surface D = seabed floor, B surfaces) -> SunkenIntake_Underwater (own 18x12 trench, `tools/ashen/gen_intake_underwater.py`, door 6,10) -> surface into SunkenIntake (own 22x20 grotto, `tools/ashen/gen_sunkenintake.py`, emerge point 15,16, DARK): the cemented
   Halcyon crate = the Core's control recorder (parent's last words, Thane's order; FLAG_ASHEN_FOUND_RECORDER)).
   HalcyonBay's east edge -> Spillway (own 40x40 layout, `tools/ashen/gen_spillway.py` run after gen_postgame.py; offset 0): Winch up the falls; plateau has a Lantern Press medic
-  (28,7, heals, stands in the old PC door 28,6), Suicune lv70 (12,1) in front of the sealed tunnel mouth (12,0; setmetatile on load; hidden by
+  (28,7, heals) in front of the Press's field TENT (`tools/ashen/gen_spillway_camp.py` after gen_spillway.py: new 3x2 canvas
+  art in gTileset_EverGrande at 27-29,5-6 where Ever Grande's clinic was stamped), Suicune lv70 (12,1) in front of the sealed tunnel mouth (12,0; setmetatile on load; hidden by
   FLAG_ASHEN_SUICUNE_CAUGHT only when caught). The bay is open from badge 6 (Raft) but dive/falls need the postgame tools.
   check_reach can't follow rafting/diving/the falls, so these maps show UNREACHED/POCKET findings that are fine.
 - Done: postgame Brineworks (`tools/ashen/gen_postgame_wren.py` + hand-written scripts). Story 39: the twins hand the gym to
@@ -161,10 +162,20 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   plays the finale: Wren, Ilse, Corin and Mara (FLAG_TEMP_11 objects) gather, the last edition prints with a Burn or Seal
   headline and the family name, gift Shiny Charm (Gold Bottle Cap if owned), FLAG_ASHEN_FINALE_DONE (0x479), ending card.
   After it the cast stays in the Press with their own lines. Headless: both endings ran to the card.
+- Done: THE FAMILY HOME, postgame side quest (`tools/ashen/gen_family_home.py`, re-runnable; run it after
+  gen_postgame_ashfall.py and gen_oldhighway.py). Four pages of the parent's notebook (item-ball objects, scripts
+  EventScript_AshenParentPage1-4, flags FLAG_ASHEN_PAGE_1-4 = 0x881-0x884): the Core Shuttle wreck (Rustline_RailCar 7,2),
+  THE CORE's control housing (12,5), the SUNKEN INTAKE by the recorder (6,3), the UNDERTOW berth (10,6). OLD CINDERHALL's
+  family door (4,8) gives the count + a hint for the first missing page; with all four it opens (FLAG_ASHEN_HOME_OPEN 0x885).
+  A door metatile with a warp opens whatever its collision (TryDoorWarp), so the layout holds a SHUT copy of the door (same
+  art, no door behaviour, gTileset_OldHighway) and OnLoad sets the real door 0x2A5 back once open. Inside:
+  OldCinderhall_FamilyHome (12x8 GenericBuilding room): the parent's desk = the LAST LETTER (02:50 that night; Burn/Seal line
+  after, FLAG_ASHEN_HOME_LETTER 0x887), the child's drawing, the TV, and the family's ARCANINE (lv 65, joins you;
+  FLAG_ASHEN_HOME_ARCANINE 0x886). Flags 0x881-0x887 are system-range slots that Emerald never used.
 - Done: balance pass (`tools/ashen/gen_balance.py`, re-runnable; run after gen_floodgate / gen_halcyonspire). Story trainers'
   levels climb steadily and every leader's ace sits on its cap (checked per chapter). Fishing had Good/Super Rod slots but
   only the Old Rod existed: an OLD ANGLER on Floodgate Road's pier (45,16) gives the GOOD ROD, a dockhand in the Spire
-  harbor (17,34) the SUPER ROD. With the EXP. SHARE on from the start, a simulated team of 3-6 (trainer exp only) still
+  harbor (the stone pier's end, 23,37, since the waterfront redraw) the SUPER ROD. With the EXP. SHARE on from the start, a simulated team of 3-6 (trainer exp only) still
   fell 2-9 levels under the caps from chapter 7, so B_LEVEL_CAP_EXP_UP is TRUE (up to double exp 4+ levels under the
   cap): teams then stay on the caps through badge 9 and 1-3 under for Ilse/League, where wild battles cover the rest.
   ASHEN CIRCUIT long run (headless): 8 sets in a row paid exactly Bottle Cap x2, Ability Capsule, Gold Bottle Cap, Ability
@@ -221,7 +232,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Press medic by the entrance), 2F MOIRA (crater ring, item inside), 3F VERA (split chasm, switchbacks), 4F VARRICK (rubble
   walls); each blocks the stairs up, steps aside after the win (flags 0x2B4-0x2B7, setobjectxyperm on transition) and offers a
   rematch after. ROOF: AUREL (lv 88-90). BURN: ash weather, RESHIRAM lv70 rises from the smoke; SEAL: rain (no lightning),
-  MARA escorts him, he sounds the siren, ZEKROM lv70. Tints ASHEN_TINT_EMBER (Burn) / _STORM (Seal) on all five maps. Trainers
+  MARA escorts him, he sounds the siren, ZEKROM lv70. Tints ASHEN_TINT_EMBER (Burn) / _STORM (Seal) on all five maps. The Hall of Fame takes ASHEN_TINT_MEMORIAL (old bronze). Trainers
   recycle Route 132 slots (GILBERT/DANA/RONALD/KIYO/PAXTON). Flags 0x2B4-0x2BB, 0x4A9-0x4AE. Headless: museum stairs, all five
   floors walked (path.py routes), Sable battle + step aside, every Elite's intro, both Aurel fights, both legendaries appear.
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
@@ -388,7 +399,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (steps flattened to level 3); Core Lift 35,6 (trigger 35,7); office 40,6, houses 41,12 / 37,23, hotel 20,24, club 31,23
   (LockedDoor); clinic 4,22 (heal 4,23, epilogue Wren 5,23); mart 13,25. Boulevard rows 15-17 from the Spire Road gate
   (x 0-3 rows 12-19, arrival triggers x 1 rows 12-19, Wren 4,16; (0,14) fenced: Spire Road has a ledge there). Relay door
-  12,32 unchanged.
+  12,32 unchanged. WATERFRONT (`tools/ashen/gen_spire_waterfront.py`, run AFTER gen_halcyonspire.py; re-runnable on the current
+  layout): everything south of row 26 and east of x 47 (Lilycove's old harbor, terraces and beach) is redrawn: EAST TERRACE
+  (villa = core house stamp, locked door 52,6 + VillaSign 54,6; boarded house 55,15 kept; boulevard on to the PROMENADE x
+  59-61), SOUTH QUAY rows 27-32 (lanes, lawns, Relay building kept at 9-15,27-32 with its forecourt rows 33-34), sea walls by
+  the Route 110 stone-edge autotiler, a stone PIER x 21-24 rows 33-38 (General 055-067 platform pieces; docker 22,34, Super Rod
+  angler 23,37), ILSE'S JETTY x 62-67 rows 29-31 (Ilse 66,30), the UNDERTOW headland (Lilycove sea-cave rock x 66-74 rows 0-5,
+  water door 70,5) standing in open sea. Then gen_seam_tiles / gen_border_subst / gen_edge_extend / gen_static.
 - ROUTE REDESIGN, tier 2 (routes get their own layouts too). WITHERED WALK (`tools/ashen/gen_witheredwalk.py`, stamps from its
   own layout at git 77aa62b4): 60x20 dead farm belt. Road in from Gardenshade rows 9-11, bends at x 12-14, out to Rustline
   rows 7-9. North: dead-flower plot (stamp), cut-tree pocket (Revive 2,2, tree 2,6), boulder, farmhouse (old day care,
@@ -603,7 +620,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x4AF; then
-  the system range 0x881+, but 0x920+ are DAILY flags cleared every day) (grep `FLAG_UNUSED_`).
+  the system range: 0x881-0x887 = the family home now, 0x88E+ free, but 0x920+ are DAILY flags cleared every day) (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a

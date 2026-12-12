@@ -1124,7 +1124,7 @@ static void UNUSED ApplyGlobalTintToPaletteSlot(u8 slot, u8 count)
 // are untouched. Preview the same math with
 // ASHEN_TINT=sat,r,g,b (e.g. 200,250,205,170) in tools/ashen/render_map.py.
 // Every write of tileset colors into gPlttBufferUnfaded must call AshenTintBgPalettes.
-enum { ASHEN_TINT_WITHERED, ASHEN_TINT_MEMORY, ASHEN_TINT_ASH, ASHEN_TINT_MIRE, ASHEN_TINT_EMBER, ASHEN_TINT_STORM, ASHEN_TINT_NONE };
+enum { ASHEN_TINT_WITHERED, ASHEN_TINT_MEMORY, ASHEN_TINT_ASH, ASHEN_TINT_MIRE, ASHEN_TINT_EMBER, ASHEN_TINT_STORM, ASHEN_TINT_MEMORIAL, ASHEN_TINT_NONE };
 struct AshenTint
 {
     s16 sat;        // 0 keeps colors, 256 is full grey
@@ -1139,6 +1139,7 @@ static const struct AshenTint sAshenTints[] =
     [ASHEN_TINT_MIRE]     = {140, 236, 236, 150}, // swamp murk, olive water (Mirewood after the SEAL)
     [ASHEN_TINT_EMBER]    = {170, 256, 176, 130}, // fire-lit stone (the Meridian after the BURN)
     [ASHEN_TINT_STORM]    = {150, 186, 200, 256}, // storm light (the Meridian after the SEAL)
+    [ASHEN_TINT_MEMORIAL] = {220, 256, 222, 160}, // old bronze (the Hall of Fame: a memorial, not a trophy room)
     [ASHEN_TINT_NONE]     = {0, 256, 256, 256},
 };
 
@@ -1186,6 +1187,8 @@ static u32 GetAshenTint(u32 *strength)
         return AshenEndingTint(strength);
     case MAP_CORE_MEMORY:
         return ASHEN_TINT_MEMORY;
+    case MAP_EVER_GRANDE_CITY_HALL_OF_FAME:
+        return ASHEN_TINT_MEMORIAL;
     case MAP_NORTH_REACH:   // postgame: ash after the BURN, clean after the SEAL
         if (FlagGet(FLAG_REQUIEM_BURN))
             return ASHEN_TINT_ASH;

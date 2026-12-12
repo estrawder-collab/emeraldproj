@@ -170,23 +170,6 @@ FloodgateRoad_Text_PipefitterSeal:
 
 @ <<< requiem towns
 
-@ >>> static (tools/ashen/gen_static.py)
-FloodgateRoad_EventScript_Static::
-	msgbox FloodgateRoad_Text_Static, MSGBOX_NPC
-	end
-
-FloodgateRoad_Text_Static:
-	.string "HALCYON ran tournaments for its\n"
-	.string "sponsors. House rules: no items.\l"
-	.string "Not even a POTION.\p"
-	.string "NOITEMS shuts the BAG for both\n"
-	.string "sides in trainer battles.\l"
-	.string "STOPITEMS only stops your\l"
-	.string "opponent.\p"
-	.string "The STATIC thinks that's fairer.$"
-
-@ <<< static
-
 @ >>> balance
 FloodgateRoad_EventScript_Angler::
 	lock
@@ -217,3 +200,20 @@ FloodgateRoad_Text_AnglerAfter:
 	.string "A GOOD ROD reaches the bigger ones.\n"
 	.string "Every old water hole hides a few.$"
 @ <<< balance
+
+@ >>> static (tools/ashen/gen_static.py)
+FloodgateRoad_EventScript_Static::
+	msgbox FloodgateRoad_Text_Static, MSGBOX_NPC
+	end
+
+FloodgateRoad_Text_Static:
+	.string "HALCYON ran tournaments for its\n"
+	.string "sponsors. House rules: no items.\l"
+	.string "Not even a POTION.\p"
+	.string "NOITEMS shuts the BAG for both\n"
+	.string "sides in trainer battles.\l"
+	.string "STOPITEMS only stops your\l"
+	.string "opponent.\p"
+	.string "The STATIC thinks that's fairer.$"
+
+@ <<< static

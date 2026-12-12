@@ -659,6 +659,70 @@ HalcyonSpire_Text_DoorLine7:
 
 @ <<< door lines
 
+@ >>> circuit door
+HalcyonSpire_EventScript_CircuitDoor::
+	goto_if_ge VAR_ASHEN_STORY, 39, HalcyonSpire_EventScript_CircuitDoorOpen
+	msgbox HalcyonSpire_Text_CircuitDoorShut, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_CircuitDoorOpen::
+	msgbox HalcyonSpire_Text_CircuitDoorOpen, MSGBOX_SIGN
+	end
+
+HalcyonSpire_Text_CircuitDoorShut:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE GILDED CLUB. Members only.\p"
+	.string "Music and laughter leak under the\n"
+	.string "door.$"
+
+HalcyonSpire_Text_CircuitDoorOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE GILDED CLUB is painted over.\n"
+	.string "New letters: THE ASHEN CIRCUIT.\l"
+	.string "Open to all.$"
+@ <<< circuit door
+
+@ >>> balance
+HalcyonSpire_EventScript_Angler::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_SUPER_ROD, HalcyonSpire_EventScript_AnglerAfter
+	msgbox HalcyonSpire_Text_AnglerGive, MSGBOX_DEFAULT
+	giveitem ITEM_SUPER_ROD
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SUPER_ROD
+	msgbox HalcyonSpire_Text_AnglerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_AnglerAfter::
+	msgbox HalcyonSpire_Text_AnglerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Text_AnglerGive:
+	.string "The yacht club threw this out when\n"
+	.string "they bought new ones. A SUPER ROD!\p"
+	.string "Too fancy for a dockhand. You take\n"
+	.string "it. Somebody should use it.$"
+
+HalcyonSpire_Text_AnglerAfter:
+	.string "Deep water holds the strongest\n"
+	.string "catches. Try the bay past the beach.$"
+@ <<< balance
+
+@ >>> undertow door
+@ (the water door at 70,5 leads to THE UNDERTOW; a Halcyon fence inside turns you back before the Requiem)
+@ <<< undertow door
+
+@ >>> waterfront (tools/ashen/gen_spire_waterfront.py)
+HalcyonSpire_EventScript_VillaSign::
+	msgbox HalcyonSpire_Text_VillaSign, MSGBOX_SIGN
+	end
+
+HalcyonSpire_Text_VillaSign:
+	.string "HALCYON EXECUTIVE RESIDENCE\n"
+	.string "Sea views. Staff by appointment.$"
+@ <<< waterfront
+
 @ >>> static (tools/ashen/gen_static.py)
 HalcyonSpire_EventScript_Static::
 	lock
@@ -714,57 +778,3 @@ HalcyonSpire_Text_StaticPost:
 	.string "name at a PC sometime.$"
 
 @ <<< static
-
-@ >>> circuit door
-HalcyonSpire_EventScript_CircuitDoor::
-	goto_if_ge VAR_ASHEN_STORY, 39, HalcyonSpire_EventScript_CircuitDoorOpen
-	msgbox HalcyonSpire_Text_CircuitDoorShut, MSGBOX_SIGN
-	end
-
-HalcyonSpire_EventScript_CircuitDoorOpen::
-	msgbox HalcyonSpire_Text_CircuitDoorOpen, MSGBOX_SIGN
-	end
-
-HalcyonSpire_Text_CircuitDoorShut:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE GILDED CLUB. Members only.\p"
-	.string "Music and laughter leak under the\n"
-	.string "door.$"
-
-HalcyonSpire_Text_CircuitDoorOpen:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE GILDED CLUB is painted over.\n"
-	.string "New letters: THE ASHEN CIRCUIT.\l"
-	.string "Open to all.$"
-@ <<< circuit door
-
-@ >>> balance
-HalcyonSpire_EventScript_Angler::
-	lock
-	faceplayer
-	goto_if_set FLAG_RECEIVED_SUPER_ROD, HalcyonSpire_EventScript_AnglerAfter
-	msgbox HalcyonSpire_Text_AnglerGive, MSGBOX_DEFAULT
-	giveitem ITEM_SUPER_ROD
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_SUPER_ROD
-	msgbox HalcyonSpire_Text_AnglerAfter, MSGBOX_DEFAULT
-	release
-	end
-
-HalcyonSpire_EventScript_AnglerAfter::
-	msgbox HalcyonSpire_Text_AnglerAfter, MSGBOX_DEFAULT
-	release
-	end
-
-HalcyonSpire_Text_AnglerGive:
-	.string "The yacht club threw this out when\n"
-	.string "they bought new ones. A SUPER ROD!\p"
-	.string "Too fancy for a dockhand. You take\n"
-	.string "it. Somebody should use it.$"
-
-HalcyonSpire_Text_AnglerAfter:
-	.string "Deep water holds the strongest\n"
-	.string "catches. Try the bay past the beach.$"
-@ <<< balance
-
-@ >>> undertow door
-@ (the water door at 70,5 leads to THE UNDERTOW; a Halcyon fence inside turns you back before the Requiem)
-@ <<< undertow door

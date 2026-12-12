@@ -92,33 +92,6 @@ Lanternrow_Press_Text_LanternUse:
 	.string "down into the CATACOMBS under\l"
 	.string "the OLD QUARTER.$"
 
-@ >>> static (tools/ashen/gen_static.py)
-Lanternrow_Press_EventScript_Static::
-	msgbox Lanternrow_Press_Text_Static, MSGBOX_NPC
-	end
-
-Lanternrow_Press_Text_Static:
-	.string "STATIC OPERATOR: So you found us.\n"
-	.string "The STATIC is the LANTERN PRESS's\l"
-	.string "quiet half.\p"
-	.string "The editors print what HALCYON\n"
-	.string "did. We take what HALCYON built\l"
-	.string "and hand it back to the city.\p"
-	.string "Every password is one of their\n"
-	.string "back doors, left open. Some come\l"
-	.string "in packs: EASYMODE, HARDMODE,\l"
-	.string "QOL, CASSPACK.\p"
-	.string "WONDER TRADE runs on their\n"
-	.string "network too. Type MONO and a\l"
-	.string "type, like MONOFIRE, and it only\l"
-	.string "sends you that type.\p"
-	.string "Our founder signed every leak\n"
-	.string "with one name. When HALCYON\l"
-	.string "falls, ask the STATIC in the\l"
-	.string "SPIRE district.$"
-
-@ <<< static
-
 @ >>> finale (tools/ashen/gen_postgame_finale.py)
 Lanternrow_Press_OnTransition:
 	setflag FLAG_TEMP_11
@@ -430,3 +403,30 @@ Lanternrow_Press_Text_EditorHint5:
 	.string "it off.$"
 
 @ <<< finale
+
+@ >>> static (tools/ashen/gen_static.py)
+Lanternrow_Press_EventScript_Static::
+	msgbox Lanternrow_Press_Text_Static, MSGBOX_NPC
+	end
+
+Lanternrow_Press_Text_Static:
+	.string "STATIC OPERATOR: So you found us.\n"
+	.string "The STATIC is the LANTERN PRESS's\l"
+	.string "quiet half.\p"
+	.string "The editors print what HALCYON\n"
+	.string "did. We take what HALCYON built\l"
+	.string "and hand it back to the city.\p"
+	.string "Every password is one of their\n"
+	.string "back doors, left open. Some come\l"
+	.string "in packs: EASYMODE, HARDMODE,\l"
+	.string "QOL, CASSPACK.\p"
+	.string "WONDER TRADE runs on their\n"
+	.string "network too. Type MONO and a\l"
+	.string "type, like MONOFIRE, and it only\l"
+	.string "sends you that type.\p"
+	.string "Our founder signed every leak\n"
+	.string "with one name. When HALCYON\l"
+	.string "falls, ask the STATIC in the\l"
+	.string "SPIRE district.$"
+
+@ <<< static

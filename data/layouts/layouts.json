@@ -10225,6 +10225,17 @@
       "border_filepath": "data/layouts/Undertow/border.bin",
       "blockdata_filepath": "data/layouts/Undertow/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_CINDERHALL_FAMILY_HOME",
+      "name": "OldCinderhallFamilyHome_Layout",
+      "width": 12,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/OldCinderhallFamilyHome/border.bin",
+      "blockdata_filepath": "data/layouts/OldCinderhallFamilyHome/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

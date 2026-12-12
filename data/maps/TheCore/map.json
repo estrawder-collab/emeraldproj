@@ -196,6 +196,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TheCore_EventScript_Pilgrim",
       "flag": "FLAG_HIDE_CORE_PILGRIM"
+    },
+    {
+      "local_id": "LOCALID_THE_CORE_PARENT_PAGE",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 12,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenParentPage2",
+      "flag": "FLAG_ASHEN_PAGE_2"
     }
   ],
   "warp_events": [

@@ -246,7 +246,15 @@
       "flag": "FLAG_HIDE_CINDER_CRESSELIA"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_OLD_CINDERHALL_FAMILY_HOME",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

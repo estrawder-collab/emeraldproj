@@ -1388,13 +1388,13 @@
 #define FLAG_IS_CHAMPION                            (SYSTEM_FLAGS + 0x1F) // Seems to be related to linking.
 #define FLAG_NURSE_UNION_ROOM_REMINDER              (SYSTEM_FLAGS + 0x20)
 
-#define FLAG_UNUSED_0x881                           (SYSTEM_FLAGS + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x882                           (SYSTEM_FLAGS + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x883                           (SYSTEM_FLAGS + 0x23) // Unused Flag
-#define FLAG_UNUSED_0x884                           (SYSTEM_FLAGS + 0x24) // Unused Flag
-#define FLAG_UNUSED_0x885                           (SYSTEM_FLAGS + 0x25) // Unused Flag
-#define FLAG_UNUSED_0x886                           (SYSTEM_FLAGS + 0x26) // Unused Flag
-#define FLAG_UNUSED_0x887                           (SYSTEM_FLAGS + 0x27) // Unused Flag
+#define FLAG_ASHEN_PAGE_1 (SYSTEM_FLAGS + 0x21) // Ashen Requiem: the family home (gen_family_home.py)
+#define FLAG_ASHEN_PAGE_2 (SYSTEM_FLAGS + 0x22) // Ashen Requiem: the family home (gen_family_home.py)
+#define FLAG_ASHEN_PAGE_3 (SYSTEM_FLAGS + 0x23) // Ashen Requiem: the family home (gen_family_home.py)
+#define FLAG_ASHEN_PAGE_4 (SYSTEM_FLAGS + 0x24) // Ashen Requiem: the family home (gen_family_home.py)
+#define FLAG_ASHEN_HOME_OPEN (SYSTEM_FLAGS + 0x25) // Ashen Requiem: the family home (gen_family_home.py)
+#define FLAG_ASHEN_HOME_ARCANINE (SYSTEM_FLAGS + 0x26) // Ashen Requiem: the family home (gen_family_home.py)
+#define FLAG_ASHEN_HOME_LETTER (SYSTEM_FLAGS + 0x27) // Ashen Requiem: the family home (gen_family_home.py)
 
 #define FLAG_SYS_USE_FLASH                          (SYSTEM_FLAGS + 0x28)
 #define FLAG_SYS_USE_STRENGTH                       (SYSTEM_FLAGS + 0x29)

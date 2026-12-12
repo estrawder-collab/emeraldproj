@@ -497,6 +497,7 @@ gStdScripts_End::
 	.include "data/maps/CoreLift_Spire/scripts.inc"
 	.include "data/maps/CoreLift_Rim/scripts.inc"
 	.include "data/maps/TheCore/scripts.inc"
+	.include "data/maps/OldCinderhall_FamilyHome/scripts.inc"
 	.include "data/maps/Undertow/scripts.inc"
 	.include "data/maps/HalcyonSpire_Circuit/scripts.inc"
 	.include "data/maps/OldCinderhall/scripts.inc"

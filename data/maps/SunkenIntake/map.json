@@ -42,6 +42,20 @@
       "trainer_sight_or_berry_tree_id": "ITEM_GOLD_BOTTLE_CAP",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SUNKEN_INTAKE_GOLD_BOTTLE_CAP"
+    },
+    {
+      "local_id": "LOCALID_SUNKEN_INTAKE_PARENT_PAGE",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenParentPage3",
+      "flag": "FLAG_ASHEN_PAGE_3"
     }
   ],
   "warp_events": [

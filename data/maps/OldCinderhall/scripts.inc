@@ -4,6 +4,7 @@
 @   SEAL: clear sky, half tint; the LANTERN PRESS reads the 412 names. SURVEYOR PELL brings a demolition order -> CRESSELIA.
 
 OldCinderhall_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, OldCinderhall_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, OldCinderhall_OnTransition
 	.byte 0
 
@@ -80,7 +81,7 @@ OldCinderhall_EventScript_FamilySign::
 	end
 
 OldCinderhall_EventScript_Door0::
-	msgbox OldCinderhall_Text_FamilyDoor, MSGBOX_SIGN
+	goto OldCinderhall_EventScript_FamilyDoor
 	end
 
 OldCinderhall_EventScript_Door1::
@@ -444,3 +445,70 @@ OldCinderhall_Text_CresseliaSettles:
 OldCinderhall_Text_CresseliaStays:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}CRESSELIA stays by the stone,\n"
 	.string "watching over the names.$"
+
+@ >>> family home (tools/ashen/gen_family_home.py)
+OldCinderhall_OnLoad:
+	goto_if_unset FLAG_ASHEN_HOME_OPEN, OldCinderhall_OnLoadEnd
+	setmetatile 4, 8, 0x2A5, TRUE
+OldCinderhall_OnLoadEnd:
+	end
+
+OldCinderhall_EventScript_FamilyDoor::
+	lockall
+	goto_if_set FLAG_ASHEN_HOME_OPEN, OldCinderhall_EventScript_FamilyDoorStands
+	call EventScript_AshenCountPages
+	goto_if_eq VAR_0x8004, 4, OldCinderhall_EventScript_FamilyDoorOpen
+	msgbox OldCinderhall_Text_FamilyDoor, MSGBOX_DEFAULT
+	goto_if_unset FLAG_ASHEN_PAGE_1, OldCinderhall_EventScript_FamilyDoorHint1
+	goto_if_unset FLAG_ASHEN_PAGE_2, OldCinderhall_EventScript_FamilyDoorHint2
+	goto_if_unset FLAG_ASHEN_PAGE_3, OldCinderhall_EventScript_FamilyDoorHint3
+	goto_if_unset FLAG_ASHEN_PAGE_4, OldCinderhall_EventScript_FamilyDoorHint4
+	releaseall
+	end
+
+OldCinderhall_EventScript_FamilyDoorHint1::
+	msgbox OldCinderhall_FamilyHome_Text_DoorHint1, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8004, 0, OldCinderhall_EventScript_FamilyDoorEnd
+	buffernumberstring STR_VAR_1, VAR_0x8004
+	msgbox OldCinderhall_FamilyHome_Text_DoorCount, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_FamilyDoorEnd
+
+OldCinderhall_EventScript_FamilyDoorHint2::
+	msgbox OldCinderhall_FamilyHome_Text_DoorHint2, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8004, 0, OldCinderhall_EventScript_FamilyDoorEnd
+	buffernumberstring STR_VAR_1, VAR_0x8004
+	msgbox OldCinderhall_FamilyHome_Text_DoorCount, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_FamilyDoorEnd
+
+OldCinderhall_EventScript_FamilyDoorHint3::
+	msgbox OldCinderhall_FamilyHome_Text_DoorHint3, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8004, 0, OldCinderhall_EventScript_FamilyDoorEnd
+	buffernumberstring STR_VAR_1, VAR_0x8004
+	msgbox OldCinderhall_FamilyHome_Text_DoorCount, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_FamilyDoorEnd
+
+OldCinderhall_EventScript_FamilyDoorHint4::
+	msgbox OldCinderhall_FamilyHome_Text_DoorHint4, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8004, 0, OldCinderhall_EventScript_FamilyDoorEnd
+	buffernumberstring STR_VAR_1, VAR_0x8004
+	msgbox OldCinderhall_FamilyHome_Text_DoorCount, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_FamilyDoorEnd
+
+OldCinderhall_EventScript_FamilyDoorEnd::
+	releaseall
+	end
+
+OldCinderhall_EventScript_FamilyDoorOpen::
+	msgbox OldCinderhall_FamilyHome_Text_DoorOpen, MSGBOX_DEFAULT
+	playse SE_DOOR
+	setflag FLAG_ASHEN_HOME_OPEN
+	setmetatile 4, 8, 0x2A5, TRUE
+	special DrawWholeMapView
+	releaseall
+	end
+
+OldCinderhall_EventScript_FamilyDoorStands::
+	msgbox OldCinderhall_FamilyHome_Text_DoorStands, MSGBOX_DEFAULT
+	releaseall
+	end
+@ <<< family home
