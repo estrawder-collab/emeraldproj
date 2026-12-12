@@ -1,4 +1,4 @@
-@ Ashen Requiem: Purification Tower 3F (Devon Corp 3F layout). Corin poisons the main tank intake; double battle;
+@ Ashen Requiem: Purification Tower 3F (own layout, gen_purification.py). Corin poisons the main tank intake; double battle;
 @ Sister Maelis takes him away. Story 21 -> 22.
 
 PurificationTower_3F_MapScripts::
@@ -47,10 +47,6 @@ PurificationTower_3F_EventScript_Gauges::
 	end
 
 PurificationTower_3F_Movement_MaelisEnters:
-	walk_right
-	walk_right
-	walk_right
-	walk_right
 	walk_right
 	walk_right
 	walk_right

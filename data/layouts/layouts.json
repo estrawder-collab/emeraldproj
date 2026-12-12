@@ -9653,6 +9653,39 @@
       "border_filepath": "data/layouts/HollowWood/border.bin",
       "blockdata_filepath": "data/layouts/HollowWood/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PURIFICATION_TOWER_1F",
+      "name": "PurificationTower1F_Layout",
+      "width": 19,
+      "height": 11,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/PurificationTower1F/border.bin",
+      "blockdata_filepath": "data/layouts/PurificationTower1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PURIFICATION_TOWER_2F",
+      "name": "PurificationTower2F_Layout",
+      "width": 19,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/PurificationTower2F/border.bin",
+      "blockdata_filepath": "data/layouts/PurificationTower2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PURIFICATION_TOWER_3F",
+      "name": "PurificationTower3F_Layout",
+      "width": 19,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/PurificationTower3F/border.bin",
+      "blockdata_filepath": "data/layouts/PurificationTower3F/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

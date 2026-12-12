@@ -37,8 +37,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Built by `tools/ashen/gen_badge5.py` + hand-written scripts.inc files.
 - Done: badge 6 chapter — Lanternrow west gate (VAR_BRINE_ROAD_STATE, open from story 20), Floodgate Road
   (Route 121 layout, rain), Brineworks (Rustboro layout; joined to Floodgate Road's west edge at offset 0): twins
-  break up a gang fight, Wren's home district, Tide Rat / Pipe King street trainers, Purification Tower (Devon Corp
-  1F-3F: Covenant grunts, Corin DOUBLE battle at the tank intake, Sister Maelis' first appearance), twins' gym
+  break up a gang fight, Wren's home district, Tide Rat / Pipe King street trainers, Purification Tower (own
+  water-works floors, see PURIFICATION TOWER: Covenant grunts, Corin DOUBLE battle at the tank intake, Sister Maelis' first appearance), twins' gym
   (Rustboro gym layout, double battle, Electric Terrain, Current Badge, TM Shock Wave).
   Built by `tools/ashen/gen_badge6.py` + hand-written scripts.inc files. Route 114 was skipped: it needs Surf.
 - Done: HM-free field moves. Key items ITEM_MACHETE (Cut, from Fern after badge 3), ITEM_SLEDGEHAMMER (Rock Smash)
@@ -390,6 +390,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   23,23). West: ash drift (tall grass, LYLE 6,15) -> south-west clearing -> gate 8-9,34. East: the fallen line (logs
   d5/87/d6, boy) -> south-east clearing (sign 24,31) -> gate 30-31,34. No ledges; south gates are 204 arrow warps (press
   Down on the tile).
+  PURIFICATION TOWER (`tools/ashen/gen_purification.py`, re-runnable): own LAYOUT_PURIFICATION_TOWER_1F/2F/3F on General +
+  Facility in Aqua Hideout's art (was Devon Corp's office). Each floor = one hall drawn by rule (frame 2e0 / face 221 / shadowed
+  229 first floor row and column / 228 floor; 2DF is a warp PAD, never floor) + stamps: stairwells in the north wall (2b3 up,
+  2c3 down, warp = middle face cell), generators, wall cabinets, railed tanks (water forced solid), crates, the main tank
+  (B1F reactor). 1F lobby 19x11 (mat 9-10,10; stairs 16,1; displays = signs 5,1 / 12,1), 2F filter hall 19x14 (two filter
+  beds; stairs 16,1 down / 2,1 up), 3F main tank 19x12 (stairs 2,1; Corin 12,4 by the tank; Maelis walks 8 steps along row 2).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

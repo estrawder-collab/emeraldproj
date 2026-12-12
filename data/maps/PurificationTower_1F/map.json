@@ -1,7 +1,7 @@
 {
   "id": "MAP_PURIFICATION_TOWER_1F",
   "name": "PurificationTower_1F",
-  "layout": "LAYOUT_RUSTBORO_CITY_DEVON_CORP_1F",
+  "layout": "LAYOUT_PURIFICATION_TOWER_1F",
   "music": "MUS_AQUA_MAGMA_HIDEOUT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_BRINEWORKS",
@@ -18,8 +18,8 @@
     {
       "local_id": "LOCALID_PURIFY_RECEPTIONIST",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 5,
-      "y": 3,
+      "x": 8,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -32,8 +32,8 @@
     {
       "local_id": "LOCALID_TOWER_GRUNT_1",
       "graphics_id": "OBJ_EVENT_GFX_MANIAC",
-      "x": 13,
-      "y": 5,
+      "x": 14,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -46,21 +46,21 @@
   ],
   "warp_events": [
     {
-      "x": 5,
-      "y": 8,
+      "x": 9,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_BRINEWORKS",
       "dest_warp_id": "1"
     },
     {
-      "x": 6,
-      "y": 8,
+      "x": 10,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_BRINEWORKS",
       "dest_warp_id": "2"
     },
     {
-      "x": 14,
+      "x": 16,
       "y": 1,
       "elevation": 0,
       "dest_map": "MAP_PURIFICATION_TOWER_2F",
@@ -71,16 +71,16 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 3,
-      "y": 2,
+      "x": 5,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "PurificationTower_1F_EventScript_Display"
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 2,
+      "x": 12,
+      "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "PurificationTower_1F_EventScript_Display"
