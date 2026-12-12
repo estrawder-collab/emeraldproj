@@ -26,7 +26,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   radiation, not fire), clinic, mart. Built by `tools/ashen/gen_badge3.py` + hand-written scripts.inc files.
 - Done: badge 4 chapter — Rustline north gate (Bram vouches for you once story = 11), Glassfields (Route 111
   layout, ash weather, desert open, rock-smash rocks removed), The Kiln (Lavaridge layout, joined to Glassfields'
-  west junction at offset 57): clinic pledge scene, Halcyon Wellness Office, Furnace Tunnels (Fiery Path layout,
+  west junction at offset 57): clinic pledge scene, Halcyon Wellness Office, Furnace Tunnels (own layout,
   Voss + burn manifest), Bram's gym (Lavaridge gym 1F/B1F, buried trainers, WEATHER_DROUGHT = sun, Forge Badge,
   TM Overheat). Built by `tools/ashen/gen_badge4.py` + hand-written scripts.inc files.
 - Done: badge 5 chapter — Glassfields slag roadblock (VAR_HIGHWAY_STATE, opened by Bram's badge), Old Highway
