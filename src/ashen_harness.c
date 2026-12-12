@@ -14,6 +14,7 @@
 #include "battle_setup.h"
 #include "pokemon.h"
 #include "wild_encounter.h"
+#include "save.h"
 
 #if DEBUG_OVERWORLD_MENU == TRUE
 EWRAM_DATA struct AshenHarness gAshenHarness = {0};
@@ -52,6 +53,9 @@ void AshenHarness_Poll(void)
             SetMonData(&gEnemyParty[0], MON_DATA_IS_SHINY, &shiny);
         }
         BattleSetup_StartWildBattle();
+        break;
+    case ASHEN_HARNESS_SAVE:
+        h->result = TrySavingData(SAVE_NORMAL);
         break;
     case ASHEN_HARNESS_CREDITS:
         SetMainCallback2(CB2_StartCreditsSequence);

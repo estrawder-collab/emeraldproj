@@ -60,6 +60,14 @@ for y in range(H):
         near = any(not solid[yy][xx] for yy in range(max(0, y - 1), min(H, y + 2)) for xx in range(max(0, x - 1), min(W, x + 2))) \
             or any(not solid[yy][xx] for yy in range(y + 1, min(H, y + 3)) for xx in range(max(0, x - 1), min(W, x + 2)))
         g[y][x] = raw(pick(key(solid, x, y))) if near or not solid[y][x] else VOID
+# Polish: two vanilla pieces leave stray rim stubs in this plan. 0x204 (a lone rim end) becomes plain void; 0x228 (a
+# double rim, for a one-wide wall between two aisles) becomes the single left rim 0x20F when there is no aisle on its
+# right (the map's east edge keeps it: there it reads as the outer border).
+for y in range(H):
+    for x in range(W):
+        m = g[y][x] & 0x3FF
+        if m == 0x204: g[y][x] = VOID
+        elif m == 0x228 and x + 1 < W and solid[y][x + 1]: g[y][x] = (g[y][x] & ~0x3FF) | 0x20F
 for (sx, sy, w, h) in (STAGE, HALL):
     for y in range(sy, sy + h):
         for x in range(sx, sx + w):

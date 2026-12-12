@@ -451,9 +451,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   share LAYOUT_CABLE_STATION 17x12 (platform stretched east, car 6,3 / operator 6,6 unchanged, mat 8-9,11). CoreMemory =
   LAYOUT_CORE_MEMORY 20x10 control room (consoles, desks, stairs 17,1; parent walks 15 right + 1 up from 2,2; you at 7,8).
 - GYM REDESIGN, tier 4. BRINEWORKS GYM (`tools/ashen/gen_gym_brine.py`): LAYOUT_BRINEWORKS_GYM 11x22, three raised bars
-  (218/219/21a top edge, 220-222 body, 228-22a face) make a switchback; stage + statues stamped; door 5-6,21. OLD QUARTER
+  (218/219/21a top edge, 220-222 body, 228-22a face, vanilla's shadow pieces 237/203/22f/204 right of and below each bar)
+  make a switchback; stage + statues stamped; door 5-6,21. OLD QUARTER
   GYM (`tools/ashen/gen_gym_oldquarter.py`): LAYOUT_OLD_QUARTER_GYM 18x28, one-wide aisles by an autotiler learned from
-  Dewford gym (stage/hall excluded from learning; void far from aisles forced to 208); Brenden 15,9 / Lilith 13,5 /
+  Dewford gym (stage/hall excluded from learning; void far from aisles forced to 208; vanilla's lone rim end 204 -> void
+  and the double rim 228 -> single 20f where no aisle is on its right, which left stray wall stubs); Brenden 15,9 / Lilith 13,5 /
   Jocelyn 11,7 stand in niches with sight 1 over the main aisle (forced); Takao, Laura, Cristian at side-aisle ends.
   KILN GYM (`tools/ashen/gen_gym_kiln.py`): LAYOUT_THE_KILN_GYM_1F/_B1F 19x24 in Lavaridge gym art. 1F = east-west bays
   (yellow walls), B1F = four north-south flues (pink walls), so every bay crosses every flue; each pit (1F hole 212/213/
@@ -694,7 +696,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   door (5,26) -> Osric (4,3) is 42 steps and passes three acolyte niches (forced), every acolyte is reachable.
 - `hl.c` — headless libmgba harness (no BizHawk): a script of boot/warp/walk/tap/peek/advw/setflag/getflag/shot/type/wild
   commands against a save; build notes at the top (run with HL_MAP=pokeemerald.map so battle addresses follow the build).
-  Good for quick checks of a new map in both endings, and `type` drives the naming screen (passwords).
+  Good for quick checks of a new map in both endings, and `type` drives the naming screen (passwords). `save` (mailbox 7)
+  saves the game (TrySavingData). advw's lead alternates Night Shade / Seismic Toss (one of them hits every type) and,
+  when a forced switch opens the party menu (Destiny Bond, Perish Song), sends in the second POKeMON.
+- `hl_drive.py` — drives hl.c live from Python through a FIFO (`D(rom, sav, hl=...)`: `c(cmds)`, `pos()`, `var()`,
+  `goto(map, x, y, adj)` = path.py route from the live position, clearing battles/scripts on the way and re-planning).
+  STORY PLAYTHROUGH (Dec 2026, this build): a fresh save from NEW GAME (name, family name, ferry passwords NO, starter,
+  Corin) through every chapter to the Requiem (Burn) with no soft-lock or script break: chapters by warping next to
+  each scene/leader; the Spire 1F-roof, the Core rim -> Ilse and the whole League (lobby guards, four Elites, Champion,
+  Hall of Fame, credits, Wren's epilogue) on foot. Double battles need a second POKeMON (`give 25 40`).
 - `hl.c` warp coordinates are signed bytes: warp to y < 128 and walk the rest.
 - `check_routes.py [MAP...]` — ledge-aware (one-way) reachability between every pair of a map's entrances; check_reach only
   asks "can you get in and out", which missed a gen_scars crater in Hollow Wood (26-27,20-22) that cut the only south->north

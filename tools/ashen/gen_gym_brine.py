@@ -27,7 +27,12 @@ def bar(x0, x1, y0):
         g[y0][x] = cell(0x218 if L else 0x21A if R else 0x219)
         g[y0 + 1][x] = cell(0x220 if L else 0x222 if R else 0x221, 1)
         g[y0 + 2][x] = cell(0x228 if L else 0x22A if R else 0x229, 1)
-        if y0 + 3 < H: g[y0 + 3][x] = cell(0x203)
+        if y0 + 3 < H: g[y0 + 3][x] = cell(0x237 if L else 0x203)
+    # Polish: the light comes from the top left, as in vanilla: a shadow strip down the right end (0x22F) and a
+    # corner (0x204) where it meets the shadow row
+    if x1 + 1 < W:
+        g[y0 + 1][x1 + 1] = g[y0 + 2][x1 + 1] = cell(0x22F)
+        if y0 + 3 < H: g[y0 + 3][x1 + 1] = cell(0x204)
 bar(0, 6, 6)
 bar(4, 10, 10)
 bar(0, 3, 14); bar(7, 10, 14)

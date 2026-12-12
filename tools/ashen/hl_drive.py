@@ -1,0 +1,65 @@
+"""Drive the headless harness (hl.c) step by step from Python, deciding each step from the live position.
+
+    from hl_drive import D, num
+    d = D('pokeemerald.gba', 'game.sav', hl='./hl')     # HL_MAP is set to the repo's pokeemerald.map
+    d.c('boot', 'adv')                                  # any hl.c commands; returns their output lines
+    d.goto('HalcyonSpire_1F', 17, 2)                    # path.py route from where the player stands; battles and
+                                                        # scripts on the way are cleared with advw, then it re-plans
+    d.goto('TheCore', 13, 6, adj=True)                  # stand next to a person and face them
+    print(d.var(), d.pos())                             # VAR_ASHEN_STORY, (map name, x, y, free, battle)
+    d.close()
+
+Warp/stair tiles can't be path targets: go to the tile in front and `press U 20`. The Dec 2026 story playthrough
+(new game -> Requiem) used this for the Spire floors, the Core and the League.
+"""
+import json, os, re, subprocess, tempfile
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_J = json.load(open(REPO + '/data/maps/map_groups.json'))
+GRP = [_J[g] for g in _J['group_order']]
+def num(m): return GRP[75].index(m) if m in GRP[75] else next(g.index(m) for g in GRP if m in g)
+
+class D:
+    def __init__(s, rom, sav, hl='./hl', log='hl_drive.log'):
+        s.dir = tempfile.mkdtemp(); s.fifo = os.path.join(s.dir, 'cmds'); os.mkfifo(s.fifo)
+        env = dict(os.environ, HL_MAP=REPO + '/pokeemerald.map')
+        s.p = subprocess.Popen([hl, rom, sav, s.fifo], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+                               env=env, bufsize=1)
+        s.w = open(s.fifo, 'w'); s.log = open(log, 'a')
+    def c(s, *lines):
+        out = []
+        for l in lines:
+            s.w.write(l + '\nwait 1\npos\n'); s.w.flush()
+            while True:
+                r = s.p.stdout.readline()
+                if not r: raise SystemExit('hl stopped')
+                r = r.rstrip('\n')
+                if r.startswith('GBA'): continue
+                s.log.write(r + '\n'); s.log.flush()
+                if r.startswith('pos '): s.last = r; break
+                out.append(r)
+        return out
+    def pos(s):
+        s.c('wait 1')
+        g, n, x, y, f, b = map(int, re.match(r'pos (\d+)/(\d+) (\d+),(\d+) free=(\d) battle=(\d)', s.last).groups())
+        return GRP[g][n], x, y, f, b
+    def var(s, v='0x408B'):
+        return int([l for l in s.c('getvar ' + v) if l.startswith('var')][-1].split('=')[1])
+    def goto(s, m, tx, ty, adj=False, extra=(), tries=6):
+        for _ in range(tries):
+            cm, x, y, f, b = s.pos()
+            if cm != m: print('  not on', m, 'but', cm, x, y); return False
+            if not f or b: s.c('advw', 'adv'); continue
+            if (x, y) == (tx, ty) and not adj: return True
+            a = ['python3', 'tools/ashen/path.py', m, str(x), str(y), str(tx), str(ty)] + list(extra) + (['adj'] if adj else [])
+            out = subprocess.run(a, cwd=REPO, capture_output=True, text=True).stdout.split()
+            if not out or out[0] != 'walk': print('  no path', m, x, y, tx, ty); return False
+            if len(out) > 1 and not out[1].startswith('F'): s.c('walk ' + out[1])
+            face = [o for o in out[1:] if o.startswith('F')]
+            cm, x2, y2, f, b = s.pos()
+            if f and not b and ((adj and abs(x2 - tx) + abs(y2 - ty) == 1) or (not adj and (x2, y2) == (tx, ty))):
+                if face: s.c('press %s 8' % face[0][1])
+                return True
+            s.c('advw', 'adv')
+        print('  goto failed', m, tx, ty, s.pos()); return False
+    def close(s):
+        s.w.close(); s.p.wait(); os.unlink(s.fifo); os.rmdir(s.dir)

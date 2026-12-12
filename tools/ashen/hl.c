@@ -3,7 +3,7 @@
 // Battle/party addresses are read from pokeemerald.map ($HL_MAP); SB1PTR/HARN are fixed (IWRAM / first EWRAM symbol).
 // Script lines: boot | warp G N X Y | setflag ID | clearflag ID | getflag ID | setvar ID V | getvar ID | tap KEY [N]
 //   | press KEY FRAMES | face KEY | wait N | shot NAME | pos | walk U3,L2 | adv [N] | advw [N] (weakens foes, the lead
-//   can't faint and uses NIGHT SHADE) | lead N | untilfree [N] | heal | give SPECIES LV | item ID [QTY] | wild SPECIES LV [1 = shiny]
+//   can't faint and uses NIGHT SHADE) | lead N | untilfree [N] | heal | save | give SPECIES LV | item ID [QTY] | wild SPECIES LV [1 = shiny]
 //   | peek NAME N (screenshot + A, N times) | type TEXT (naming screen: starts on upper case, flips to lower after
 //   the first letter, like the game; then OK) | partyhp SLOT [HP]
 // KEY: A B SELECT START RIGHT LEFT UP DOWN (or U D), RR = R button, LL = L button.
@@ -32,6 +32,18 @@ static uint32_t mapsym(const char *name, uint32_t dflt)
         if (sscanf(line, " 0x%lx %255s", &a, n) == 2 && !strcmp(n, name) && !strchr(line, '(')) { fclose(f); return (uint32_t)a; }
     }
     fclose(f); return dflt;
+}
+static uint32_t PM_LO, PM_HI;   // party_menu.o's .text: a callback2 in there is the party menu
+static void mapobj(const char *obj)
+{
+    const char *path = getenv("HL_MAP"); char line[512]; FILE *f = fopen(path ? path : "pokeemerald.map", "r");
+    if (!f) return;
+    while (fgets(line, sizeof line, f))
+    {
+        unsigned long a, n; char o[256];
+        if (sscanf(line, " .text 0x%lx 0x%lx %255s", &a, &n, o) == 3 && !strcmp(o, obj)) { PM_LO = a; PM_HI = a + n; break; }
+    }
+    fclose(f);
 }
 static struct mCore *core; static color_t fb[W * H]; static unsigned keys; static unsigned frame;
 static void run(int n) { while (n-- > 0) { core->setKeys(core, keys); core->runFrame(core); frame++; } }
@@ -75,8 +87,11 @@ static void weaken(void)
         if (bt == 0 || hp > 0) { w16(m + 42, 999); w16(m + 46, 999); }   // the test lead can't be knocked out
         unsigned ml = r8(m + 136); if ((ml & 127) > 1) w8(m + 136, (ml & 128) | 1);
     }
-    w16(BMONS + 12, 101); w8(BMONS + 37, 30);   // lead's move 1 = NIGHT SHADE (hits everything we fight here)
-    w8(ACTCUR, 0); w8(MOVECUR, 0);
+    // lead's move 1 = NIGHT SHADE, move 2 = SEISMIC TOSS: between them they hit every type (Night Shade misses
+    // Normal types, Seismic Toss misses Ghosts), so the cursor alternates every 64 calls
+    static unsigned wc; wc++;
+    w16(BMONS + 12, 101); w8(BMONS + 37, 30); w16(BMONS + 14, 69); w8(BMONS + 38, 30);
+    w8(ACTCUR, 0); w8(MOVECUR, (wc >> 6) & 1);
 }
 static void adv(int t, int w)
 {
@@ -86,6 +101,11 @@ static void adv(int t, int w)
     {
         int ib = inbattle();
         if (w && ib) weaken();
+        uint32_t cb = r32(CB2);
+        if (w && cb >= PM_LO && cb < PM_HI && (r8(CB2 - 4 + 0x439) & 2))
+        {   // forced switch in battle (the lead "fainted", e.g. Destiny Bond / Perish Song): send in the next one
+            tap(2, 4, 20); tap(2, 4, 20); tap(0x80, 4, 20); tap(1, 4, 20); tap(1, 4, 30); n++; continue;
+        }
         uint32_t f = r32(HARN + 20);
         if (!ib && f != lastf && hfree()) stable += 4; else stable = 0;
         lastf = f;
@@ -104,7 +124,7 @@ int main(int argc, char **argv)
 {
     BMONS = mapsym("gBattleMons", BMONS); PARTIES = mapsym("gParties", PARTIES); CB2 = mapsym("gMain", CB2 - 4) + 4;
     BATTLECB2 = mapsym("BattleMainCB2", BATTLECB2 - 1) | 1; ACTCUR = mapsym("gActionSelectionCursor", ACTCUR);
-    MOVECUR = mapsym("gMoveSelectionCursor", MOVECUR);
+    MOVECUR = mapsym("gMoveSelectionCursor", MOVECUR); mapobj("src/party_menu.o");
     core = mCoreFind(argv[1]); core->init(core); mCoreInitConfig(core, NULL);
     core->setVideoBuffer(core, fb, W); mCoreLoadFile(core, argv[1]);
     core->loadSave(core, VFileOpen(argv[2], O_RDWR)); core->reset(core);
@@ -169,6 +189,7 @@ int main(int argc, char **argv)
         }
         else if (!strcmp(op, "partyhp")) { int i = atoi(a); uint32_t ad = PARTIES + i * 100 + 86; if (b[0]) w16(ad, atoi(b)); printf("party %d hp %u/%u\n", i, r16(ad), r16(ad + 2)); }
         else if (!strcmp(op, "heal")) { mailbox(3); printf("heal\n"); }
+        else if (!strcmp(op, "save")) { mailbox(7); run(60); printf("save %d\n", r8(HARN + 18)); }
         else if (!strcmp(op, "give")) { w16(HARN + 12, atoi(a)); w8(HARN + 7, atoi(b)); w16(HARN + 14, 0); mailbox(2); printf("give %s %s\n", a, b); }
         else if (!strcmp(op, "wild")) { core->busWrite32(core, HARN, 0x41534854); w16(HARN + 12, strtol(a, NULL, 0)); w8(HARN + 7, atoi(b)); w16(HARN + 14, c[0] ? atoi(c) : 0); mailbox(6); printf("wild %s %s\n", a, b); }
         else if (!strcmp(op, "item")) { w16(HARN + 14, strtol(a, NULL, 0)); w8(HARN + 7, b[0] ? atoi(b) : 1); mailbox(5); printf("item %s\n", a); }
@@ -181,6 +202,7 @@ int main(int argc, char **argv)
         else if (!strcmp(op, "press")) { keys = key(a); run(atoi(b)); keys = 0; run(1); }
         else if (!strcmp(op, "face")) { tap(key(a), 2, 12); }
         else if (!strcmp(op, "wait")) run(atoi(a));
+        else if (!strcmp(op, "film")) { char nm[64]; keys = key(a); for (int i = 0; i < atoi(b); i++) { run(1); snprintf(nm, sizeof nm, "%s%03d", c, i); shot(nm); } keys = 0; run(1); }
         else if (!strcmp(op, "shot")) { shot(a); printf("shot %s\n", a); }
         else if (!strcmp(op, "pos")) { int x, y; pos(&x, &y); uint32_t s = r32(SB1PTR); printf("pos %d/%d %d,%d free=%d battle=%d\n", r8(s + 4), r8(s + 5), x, y, hfree(), inbattle()); }
         else if (!strcmp(op, "adv")) adv(b[0] ? atoi(b) : (a[0] ? atoi(a) : 200), 0);
