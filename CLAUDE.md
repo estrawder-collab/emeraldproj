@@ -377,7 +377,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.
 - Water must be elevation 1 (surf only): vanilla Route 121 had 0x170 water at elevation 3 (walkable from Lanternrow's lane);
   fixed there and in Brineworks' sea. A full object table / no palette or tile room now skips an OWE spawn quietly
-  (wild_encounter_ow.c; upstream's assertf stopped debug builds with an error screen).
+  (wild_encounter_ow.c; upstream's assertf stopped debug builds with an error screen), and no OWE spawns while fewer than
+  5 object slots are free, so map people, items and trees always have room (Floodgate Road's east end filled up).
 - Wild Pokemon are overworld-only: `WE_VANILLA_RANDOM` FALSE (no random grass/cave/surf battles; fishing and Rock Smash
   stay). `TryDespawnOWEsCrossingMapConnection` (wild_encounter_ow.c) only clears OWEs when you cross INTO a town/city
   (upstream ran it every step, wiping Saltgate's spawns); standing in tall grass halves an OWE's view distance (sneaking).

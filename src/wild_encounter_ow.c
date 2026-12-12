@@ -269,6 +269,22 @@ void UpdateOverworldWildEncounter(void)
     if (player->currentCoords.x != player->previousCoords.x || player->currentCoords.y != player->previousCoords.y)
         return;
 
+    // Ashen Requiem: keep a few object slots free for the map's own people, items and trees, which spawn as the camera
+    // scrolls onto them and simply don't appear when the table is full (Floodgate Road's east end is busy).
+    {
+        u32 i, freeSlots = 0;
+        for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        {
+            if (!gObjectEvents[i].active)
+                freeSlots++;
+        }
+        if (freeSlots < 5)
+        {
+            SetMinimumOWESpawnTimer();
+            return;
+        }
+    }
+
     // Check for a valid tile.
 
     u32 spawnSlot = GetNextOWESpawnSlot();
