@@ -332,6 +332,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   sign 36,5, boarded door 38,5), fenced tall-grass meadow (gate x 48-49). South: charred orchard (two rows of burnt trees),
   second plot, irrigation pond, dead grove with the berry planter (berries 39-41,15), tall-grass field. Trainers watch the
   road: Brandi 13,5 / Melina 21,4 (face down), Derek 23,11 / Aisha 34,11 (face up).
+  OLD RAIL BRIDGE (`tools/ashen/gen_oldrailbridge.py`, stamps from its own layout at git c2475938): 40x100 canal valley.
+  The HIGH LINE is a straight viaduct x 20-25 (sides 20/24, deck 21-23, shade 25) from the north gatehouse (18,6; door
+  19,10) to the south gatehouse (18,88; door 19,92), boarded, with a collapsed span rows 62-70 (rock pile in the water).
+  The low road: west embankment (x 2-13) -> crossing band rows 39-43 under the viaduct (vanilla Route 110 block) -> east
+  island (x 27-37) -> band rows 55-59 -> signal-box island (SIGNAL BOX 3 at 4,73, door 6,78) -> south bank -> Saltgate
+  (x 16-18). Shores by `tools/ashen/autotile.py` (learned from Route 110's stone canal edges). Raft-only islet 31-35,70-75
+  holds the X Speed. Trainers: Dale 10,22, Edward 4,31, Joseph 17,40 (sight 2), Timmy 33,48, Kaleb 6,66.
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are

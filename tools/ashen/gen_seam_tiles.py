@@ -38,6 +38,8 @@ def clear_previous():
         return
     man = json.load(open(MANIFEST))
     for sec, ent in man.items():
+        if not ent['tiles'] and not ent['metas']:
+            continue
         d = _ts_dir(sec)
         img = Image.open(os.path.join(d, 'tiles.png'))
         px = img.load()
@@ -249,7 +251,8 @@ def main():
             have[key] = new
             added += 1
             copies.setdefault(nkey[1], {})[mid] = new
-        ed.save()
+        if added or approx:
+            ed.save()
         manifest[cs] = {'tiles': sorted(before_tiles - set(ed.free_tiles)),
                         'metas': sorted(512 + m for m in before_metas - set(ed.free_meta)),
                         'copies': {n: {str(k): v for k, v in sorted(d.items())} for n, d in sorted(copies.items())}}

@@ -29,8 +29,8 @@
     {
       "local_id": "LOCALID_RAILBRIDGE_KALEB",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 7,
-      "y": 76,
+      "x": 6,
+      "y": 66,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -44,7 +44,7 @@
       "local_id": "LOCALID_RAILBRIDGE_TIMMY",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "x": 33,
-      "y": 69,
+      "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
       "movement_range_x": 0,
@@ -57,22 +57,22 @@
     {
       "local_id": "LOCALID_RAILBRIDGE_JOSEPH",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 36,
+      "x": 17,
       "y": 40,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
+      "trainer_sight_or_berry_tree_id": "2",
       "script": "OldRailBridge_EventScript_Joseph",
       "flag": "0"
     },
     {
       "local_id": "LOCALID_RAILBRIDGE_EDWARD",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
-      "x": 3,
-      "y": 39,
+      "x": 4,
+      "y": 31,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -86,9 +86,9 @@
       "local_id": "LOCALID_RAILBRIDGE_DALE",
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
       "x": 10,
-      "y": 19,
+      "y": 22,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
@@ -99,8 +99,8 @@
     {
       "local_id": "LOCALID_RAILBRIDGE_OLD_WORKER",
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 17,
-      "y": 90,
+      "x": 21,
+      "y": 94,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -113,8 +113,8 @@
     {
       "local_id": "LOCALID_RAILBRIDGE_HIKER",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 14,
-      "y": 69,
+      "x": 15,
+      "y": 67,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
       "movement_range_x": 0,
@@ -127,8 +127,8 @@
     {
       "local_id": "LOCALID_RAILBRIDGE_ITEM_1",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 6,
-      "y": 38,
+      "x": 4,
+      "y": 37,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -141,8 +141,8 @@
     {
       "local_id": "LOCALID_RAILBRIDGE_ITEM_2",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 30,
-      "y": 69,
+      "x": 36,
+      "y": 35,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -155,8 +155,8 @@
     {
       "local_id": "LOCALID_RAILBRIDGE_ITEM_3",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 24,
-      "y": 41,
+      "x": 33,
+      "y": 72,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -172,128 +172,128 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 20,
-      "y": 94,
+      "x": 13,
+      "y": 4,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "OldRailBridge_EventScript_SouthSign"
-    },
-    {
-      "type": "sign",
-      "x": 3,
-      "y": 17,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldRailBridge_EventScript_NorthSign"
     },
     {
       "type": "sign",
       "x": 15,
-      "y": 16,
+      "y": 96,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldRailBridge_EventScript_SouthSign"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldRailBridge_EventScript_GateClosed"
     },
     {
       "type": "sign",
-      "x": 16,
-      "y": 88,
+      "x": 17,
+      "y": 92,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldRailBridge_EventScript_GateClosed"
     },
     {
       "type": "sign",
-      "x": 14,
-      "y": 88,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "OldRailBridge_EventScript_GateClosed"
-    },
-    {
-      "type": "sign",
-      "x": 13,
-      "y": 16,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "OldRailBridge_EventScript_GateClosed"
-    },
-    {
-      "type": "sign",
-      "x": 11,
-      "y": 66,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "OldRailBridge_EventScript_SignalBox"
-    },
-    {
-      "type": "sign",
-      "x": 8,
-      "y": 67,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "OldRailBridge_EventScript_SignalBox"
-    },
-    {
-      "type": "sign",
-      "x": 33,
-      "y": 39,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "OldRailBridge_EventScript_VandalizedSign"
-    },
-    {
-      "type": "sign",
-      "x": 7,
+      "x": 3,
       "y": 79,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldRailBridge_EventScript_SignalBox"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 58,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldRailBridge_EventScript_CanalSign"
     },
     {
       "type": "sign",
-      "x": 37,
-      "y": 70,
+      "x": 13,
+      "y": 9,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldRailBridge_EventScript_HalcyonNotice"
     },
     {
       "type": "sign",
-      "x": 37,
-      "y": 67,
+      "x": 24,
+      "y": 94,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldRailBridge_EventScript_HalcyonNotice"
     },
     {
       "type": "sign",
-      "x": 35,
-      "y": 39,
+      "x": 28,
+      "y": 44,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldRailBridge_EventScript_TrainerTip"
     },
     {
       "type": "sign",
-      "x": 33,
-      "y": 45,
+      "x": 32,
+      "y": 44,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OldRailBridge_EventScript_VandalizedSign"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 38,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldRailBridge_EventScript_FadedSign"
     },
     {
       "type": "sign",
-      "x": 4,
-      "y": 35,
+      "x": 36,
+      "y": 50,
       "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldRailBridge_EventScript_FadedSign"
     },
     {
+      "type": "sign",
+      "x": 19,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "OldRailBridge_EventScript_GateClosed"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 92,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "OldRailBridge_EventScript_GateClosed"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 78,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "OldRailBridge_EventScript_SignalBox"
+    },
+    {
       "type": "hidden_item",
-      "x": 8,
-      "y": 87,
+      "x": 12,
+      "y": 97,
       "elevation": 0,
       "item": "ITEM_DIM_RAD_STIM",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_02"
