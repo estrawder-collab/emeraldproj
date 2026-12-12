@@ -197,8 +197,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   housing (Maxie's spot 13,6; Wonder Room, Aegislash 68): confession (she signed the report naming the parent), Ash Badge
   = FLAG_BADGE10_GET (cap 75 via FLAG_IS_CHAMPION), TM Earthquake; Aurel signs the sealing order at the League tomorrow
   at noon. Built by `tools/ashen/gen_badge10.py`.
-- Done: finale — the Core's south arrow path (vanilla Jagged Pass exit, 20/21,41) warps to the VANILLA Ever Grande League
-  maps, re-cast in place (MAPSEC_THE_CORE): lobby guards need FLAG_BADGE10_GET; Elites SABLE (Dark, police chief),
+- Done: finale — the Core's south arrow path (vanilla Jagged Pass exit, 20/21,41) warps to the Ever Grande League
+  maps (own floor plans since the League redesign, see LEAGUE), re-cast in place (MAPSEC_THE_CORE): lobby guards need FLAG_BADGE10_GET; Elites SABLE (Dark, police chief),
   MOIRA (Ghost, coroner: 412 dead), VERA (Ice, designed the one-key safety), VARRICK (Dragon, cleared the airspace) =
   TRAINER_SIDNEY/PHOEBE/GLACIA/DRAKE; Champion AUREL = TRAINER_WALLACE (Steven sprite/pic, Genesect lead, Magnezone 75
   ace). ChampionsRoom script rewritten: Ilse (rival object) reveals the Lantern Press wired the room, Mara (Birch object)
@@ -477,6 +477,14 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   shipyard wall (hooks, monitors, parts bank), the flooded dry dock behind harbor railings (34d/34e/347/268/356, gap
   357/355), a yellow gangway (35b) over the water to Dex at its end (11,4), the yard with crate stacks; door 3-4,16.
   Every gym is now on its own floor plan (tier 4 done).
+- LEAGUE (`tools/ashen/gen_league_rooms.py`, re-runnable, reads the vanilla layouts): LAYOUT_ASHEN_ELITE_SABLE/MOIRA/VERA/
+  VARRICK 17x20 (one plan in Sidney's metatiles translated to each Elite's family: exit door 8,1-2, arena x 6-10 rows 4-9,
+  Elite 8,5, capsules on both walls + a standing pair, entry doors 7-9,18-19, warp 8,19; data/scripts/elite_four.inc
+  coordinates rewritten), LAYOUT_ASHEN_LEAGUE_HALL 15x14 / _HALL_LONG 15x24 (stairs climb the west side, landing runs
+  east to the door 11,2; stair foot 2-4 = warps 0/2/3), LAYOUT_ASHEN_LEAGUE_LOBBY 23x14 (nurse counter kept in place for
+  the heal anim + respawn 3,4; shop counter x 7-11, clerk 10,2; gate 16-17,1, guards 15,2 / 18,2, script thresholds
+  moved; door 11-12,13), LAYOUT_ASHEN_CHAMPION 19x13 (the octagon widened: vanilla columns 4 and 8 repeated, everything
+  3 east; Aurel 9,5). Headless: lobby -> Hall5 -> Sable walk-in, Hall4 -> the whole Champion scene into the Hall of Fame.
 - Sweep after the gym redesign (Dec 2026): check_maps 6 known, check_edges 0, check_reach / check_routes only the known
   exceptions (puzzle gyms, raft/dive/falls, scripted props, Brineworks fence, Hollow Road via Hollow Wood, Relay barriers);
   all 89 maps of our group load headless (warp in at their first warp, player free, on the right map).
