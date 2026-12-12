@@ -310,6 +310,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HalcyonSpire_EventScript_Static",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_MOLTRES",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MOLTRES)",
+      "x": 56,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Moltres",
+      "flag": "FLAG_HIDE_SPIRE_MOLTRES"
+    },
+    {
+      "local_id": "LOCALID_SPIRE_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LUGIA)",
+      "x": 61,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalcyonSpire_EventScript_Lugia",
+      "flag": "FLAG_HIDE_SPIRE_LUGIA"
     }
   ],
   "warp_events": [
@@ -374,6 +402,13 @@
       "y": 5,
       "elevation": 1,
       "dest_map": "MAP_THE_UNDERTOW",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_THANE_RESIDENCE",
       "dest_warp_id": "0"
     }
   ],
@@ -645,7 +680,7 @@
       "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_LockedDoor"
+      "script": "HalcyonSpire_EventScript_VillaDoor"
     },
     {
       "type": "sign",

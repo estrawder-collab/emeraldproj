@@ -18,6 +18,8 @@ HalcyonSpire_OnLoad:
 	setmetatile 15, 1, 0x001, FALSE
 	@ ... and the GILDED CLUB is open: the ASHEN CIRCUIT (gen_postgame_circuit.py)
 	setmetatile 31, 23, METATILE_Lilycove_Door, FALSE
+	@ ... and the Director's house on the east terrace: the THANE RESIDENCE (gen_postgame_residence.py)
+	setmetatile 52, 6, METATILE_Lilycove_Door, FALSE
 HalcyonSpire_OnLoadEnd:
 	end
 
@@ -25,6 +27,7 @@ HalcyonSpire_OnLoadEnd:
 HalcyonSpire_OnTransition:
 	call_if_ne VAR_ASHEN_STORY, 37, HalcyonSpire_EventScript_HideEpilogueWren
 	call HalcyonSpire_EventScript_SetBeachIlse
+	call HalcyonSpire_EventScript_SetResidenceLegends
 	end
 
 @ Postgame: Ilse waits on the beach once the Requiem choice is made (story 39).
@@ -777,3 +780,91 @@ HalcyonSpire_EventScript_ShuttleStop::
 	setvar VAR_0x8008, 6
 	goto EventScript_AshenShuttleStop
 @ <<< shuttle
+
+@ >>> residence
+HalcyonSpire_EventScript_SetResidenceLegends::
+	setflag FLAG_HIDE_SPIRE_MOLTRES
+	setflag FLAG_HIDE_SPIRE_LUGIA
+	goto_if_unset FLAG_ASHEN_RESIDENCE_BOSS_BEATEN, Common_EventScript_NopReturn
+	call_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_ShowMoltres
+	call_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_ShowLugia
+	return
+
+HalcyonSpire_EventScript_ShowMoltres::
+	goto_if_set FLAG_ASHEN_MOLTRES_CAUGHT, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_SPIRE_MOLTRES
+	return
+
+HalcyonSpire_EventScript_ShowLugia::
+	goto_if_set FLAG_ASHEN_LUGIA_CAUGHT, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_SPIRE_LUGIA
+	return
+
+HalcyonSpire_EventScript_VillaDoor::
+	goto_if_ge VAR_ASHEN_STORY, 39, HalcyonSpire_EventScript_VillaDoorOpen
+	msgbox HalcyonSpire_Text_LockedDoor, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_VillaDoorOpen::
+	msgbox HalcyonSpire_Text_VillaDoorOpen, MSGBOX_SIGN
+	end
+
+HalcyonSpire_EventScript_Moltres::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_MOLTRES, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_MOLTRES, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HalcyonSpire_EventScript_MoltresCaught
+	msgbox HalcyonSpire_Text_MoltresStays, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_MoltresCaught::
+	setflag FLAG_ASHEN_MOLTRES_CAUGHT
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalcyonSpire_EventScript_Lugia::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_LUGIA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_LUGIA, 70
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HalcyonSpire_EventScript_LugiaCaught
+	msgbox HalcyonSpire_Text_LugiaStays, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_LugiaCaught::
+	setflag FLAG_ASHEN_LUGIA_CAUGHT
+	goto Common_EventScript_RemoveStaticPokemon
+	end
+
+HalcyonSpire_Text_VillaDoorOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The lock has been forced. The\n"
+	.string "door to the Director's house\l"
+	.string "stands open.$"
+
+HalcyonSpire_Text_MoltresStays:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}MOLTRES shakes the ash from its\n"
+	.string "wings and settles back among the\l"
+	.string "burnt roses.$"
+
+HalcyonSpire_Text_LugiaStays:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}LUGIA folds its wings on the sea\n"
+	.string "wall and watches the water.$"
+
+@ <<< residence

@@ -1538,17 +1538,17 @@
 #define FLAG_ASHEN_BOUNTY_6 (SYSTEM_FLAGS + 0xA0) // Ashen Requiem: bounty board
 #define FLAG_ASHEN_BOUNTY_7 (SYSTEM_FLAGS + 0xA1) // Ashen Requiem: bounty board
 #define FLAG_ASHEN_BOUNTY_ALL (SYSTEM_FLAGS + 0xA2) // Ashen Requiem: bounty board
-#define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
-#define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
-#define FLAG_UNUSED_0x905                           (SYSTEM_FLAGS + 0xA5) // Unused Flag
-#define FLAG_UNUSED_0x906                           (SYSTEM_FLAGS + 0xA6) // Unused Flag
-#define FLAG_UNUSED_0x907                           (SYSTEM_FLAGS + 0xA7) // Unused Flag
-#define FLAG_UNUSED_0x908                           (SYSTEM_FLAGS + 0xA8) // Unused Flag
-#define FLAG_UNUSED_0x909                           (SYSTEM_FLAGS + 0xA9) // Unused Flag
-#define FLAG_UNUSED_0x90A                           (SYSTEM_FLAGS + 0xAA) // Unused Flag
-#define FLAG_UNUSED_0x90B                           (SYSTEM_FLAGS + 0xAB) // Unused Flag
-#define FLAG_UNUSED_0x90C                           (SYSTEM_FLAGS + 0xAC) // Unused Flag
-#define FLAG_UNUSED_0x90D                           (SYSTEM_FLAGS + 0xAD) // Unused Flag
+#define FLAG_HIDE_RESIDENCE_BURN (SYSTEM_FLAGS + 0xA3) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_HIDE_RESIDENCE_SEAL (SYSTEM_FLAGS + 0xA4) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_HIDE_RESIDENCE_HERALD (SYSTEM_FLAGS + 0xA5) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_HIDE_RESIDENCE_HOLLIS (SYSTEM_FLAGS + 0xA6) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_HIDE_SPIRE_MOLTRES (SYSTEM_FLAGS + 0xA7) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_HIDE_SPIRE_LUGIA (SYSTEM_FLAGS + 0xA8) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_ASHEN_RESIDENCE_BOSS_BEATEN (SYSTEM_FLAGS + 0xA9) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_ASHEN_MOLTRES_CAUGHT (SYSTEM_FLAGS + 0xAA) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_ASHEN_LUGIA_CAUGHT (SYSTEM_FLAGS + 0xAB) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_ITEM_RESIDENCE_1 (SYSTEM_FLAGS + 0xAC) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
+#define FLAG_ASHEN_RESIDENCE_LETTER (SYSTEM_FLAGS + 0xAD) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
 #define FLAG_UNUSED_0x90E                           (SYSTEM_FLAGS + 0xAE) // Unused Flag
 #define FLAG_UNUSED_0x90F                           (SYSTEM_FLAGS + 0xAF) // Unused Flag
 #define FLAG_UNUSED_0x910                           (SYSTEM_FLAGS + 0xB0) // Unused Flag

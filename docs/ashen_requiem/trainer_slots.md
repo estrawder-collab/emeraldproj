@@ -211,3 +211,11 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_OWEN | TRAINER_BOUNTY_BRANNOCK | HollowRoad (Halcyon assessor, Lantern Press bounty) |
 | TRAINER_CAROLINE | TRAINER_BOUNTY_MERRIT | PylonWalk (Halcyon assessor, Lantern Press bounty) |
 | TRAINER_SAMUEL | TRAINER_BOUNTY_QUILL | SpireRoad (Halcyon assessor, Lantern Press bounty) |
+| TRAINER_FELIX | TRAINER_RESIDENCE_ASHA | Thane Residence (BURN: Covenant kindler) |
+| TRAINER_MICHELLE | TRAINER_RESIDENCE_BRAND | Thane Residence (BURN: Covenant ash monk) |
+| TRAINER_JULIE | TRAINER_RESIDENCE_MARL | Thane Residence (BURN: Covenant looter) |
+| TRAINER_DECLAN | TRAINER_RESIDENCE_HERALD | Thane Residence desk (BURN: the Covenant herald) |
+| TRAINER_DAISY | TRAINER_RESIDENCE_GRAVES | Thane Residence (SEAL: Halcyon liquidator) |
+| TRAINER_VIOLET | TRAINER_RESIDENCE_ELLIS | Thane Residence (SEAL: Halcyon appraiser) |
+| TRAINER_CHIP | TRAINER_RESIDENCE_MORROW | Thane Residence (SEAL: Halcyon records clerk) |
+| TRAINER_FOSTER | TRAINER_RESIDENCE_HOLLIS | Thane Residence desk (SEAL: Steward Hollis) |

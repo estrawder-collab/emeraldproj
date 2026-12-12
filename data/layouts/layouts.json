@@ -10236,6 +10236,17 @@
       "border_filepath": "data/layouts/OldCinderhallFamilyHome/border.bin",
       "blockdata_filepath": "data/layouts/OldCinderhallFamilyHome/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THANE_RESIDENCE",
+      "name": "ThaneResidence_Layout",
+      "width": 18,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/ThaneResidence/border.bin",
+      "blockdata_filepath": "data/layouts/ThaneResidence/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

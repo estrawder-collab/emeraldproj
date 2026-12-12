@@ -1070,6 +1070,14 @@
 #define TRAINER_BOUNTY_BRANNOCK            TRAINER_OWEN
 #define TRAINER_BOUNTY_MERRIT              TRAINER_CAROLINE
 #define TRAINER_BOUNTY_QUILL               TRAINER_SAMUEL
+#define TRAINER_RESIDENCE_ASHA             TRAINER_FELIX
+#define TRAINER_RESIDENCE_BRAND            TRAINER_MICHELLE
+#define TRAINER_RESIDENCE_MARL             TRAINER_JULIE
+#define TRAINER_RESIDENCE_HERALD           TRAINER_DECLAN
+#define TRAINER_RESIDENCE_GRAVES           TRAINER_DAISY
+#define TRAINER_RESIDENCE_ELLIS            TRAINER_VIOLET
+#define TRAINER_RESIDENCE_MORROW           TRAINER_CHIP
+#define TRAINER_RESIDENCE_HOLLIS           TRAINER_FOSTER
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

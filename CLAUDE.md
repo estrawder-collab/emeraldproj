@@ -203,6 +203,22 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (money + Rare Candy x3 / PP Up x2 / Bottle Cap / Ability Capsule / Bottle Cap x2 / Gold Bottle Cap / Ability Patch;
   FLAG_ASHEN_BOUNTY_1-7 = 0x8FB-0x901), hints the first still posted, and with all seven gives an Amulet Coin (0x902).
   Headless: two assessors beaten, board paid both, count and hint shown.
+- Done: THE THANE RESIDENCE, postgame (`tools/ashen/gen_postgame_residence.py`, re-runnable; run after gen_spire_waterfront.py
+  and gen_door_lines.py). The villa on the Spire's east terrace ("HALCYON EXECUTIVE RESIDENCE", door 52,6 = shut 0x284) gets
+  METATILE_Lilycove_Door from story 39 (HalcyonSpire_OnLoad) and a warp into ThaneResidence (LAYOUT_THANE_RESIDENCE 18x12,
+  GenericBuilding house art: portraits, cabinets, the Director's desk 7-10,4-5 = Thane's unsent letter to MARA, signs on both
+  desk rows; FLAG_ASHEN_RESIDENCE_LETTER). BURN: Covenant ASHA/BRAND/MARL + THE HERALD (the Lanternrow preacher, lv 84-86)
+  at 8,3 -> Choice Scarf, MOLTRES lv70 lands in the villa garden (Spire 56,7). SEAL: Halcyon liquidators GRAVES/ELLIS/MORROW
+  + STEWARD HOLLIS -> Weakness Policy, LUGIA lv70 on the promenade sea wall (Spire 61,7). The legendaries are Spire objects
+  shown by HalcyonSpire_EventScript_SetResidenceLegends (OnTransition). Flags 0x903-0x90D; trainers recycle FELIX,
+  MICHELLE, JULIE, DECLAN, DAISY, VIOLET, CHIP, FOSTER. Headless: door, both bosses, letter, both legendaries' battles.
+- Done: HALL OF FAME as a memorial hall (`tools/ashen/gen_hof.py`, re-runnable): the last vanilla-looking room we reach. Same
+  back wall, monitors and machine (the record effect lights are fixed screen spots), new bronze runner x 6-8 rows 6-15 and six
+  name steles (x 3 / 11, rows 7-8, 10-11, 13-14), new metatiles in gTileset_CableClub (cable club rooms are unused). Every
+  map we can reach is now on its own floor plan.
+- Tester kit: `tools/ashen/make_bps.py CLEAN_EMERALD.gba pokeemerald.gba AshenRequiem.bps` (numpy-only BPS encoder +
+  `--apply` checker; refuses a base that isn't the clean US Emerald, SHA-1 f3ae088181bf583e55daf962a92bb46f4f1d07b7).
+  Tester guide (Docs): https://claude.ai/artifact/2dX6fGdkrq6jpxQpaAyosu (patching, emulator settings, how to report).
 - Done: playtest art fixes (`tools/ashen/gen_art_fixes.py`, re-runnable, then gen_edge_extend): Saltgate's gate awning got its
   legs (paving + post-top metatiles in gTileset_Slateport at 26,9 / 30,9); the mart's corner plant got its pot (gen_clinic_mart
   m[3][12]); INVISIBLE WALLS where walkable ground ran off an edge with no connection: Saltgate's west quay (sea column x 0-1
@@ -640,7 +656,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
 - The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting. Free edges: Halcyon Spire top (65-78; x 14-15 = Old Cinderhall now). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
-  Gardenshade's tunnel (8,1) = Mirewood now (postgame).
+  Gardenshade's tunnel (8,1) = Mirewood now (postgame). The Spire's villa = the Thane Residence now.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
 - Corin's pier teams use hand-picked moves for fair lv5 fights (see trainers.party comment).
