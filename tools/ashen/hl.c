@@ -225,6 +225,7 @@ int main(int argc, char **argv)
             printf("type %s\n", a);
         }
         else if (!strcmp(op, "partyhp")) { int i = atoi(a); uint32_t ad = PARTIES + i * 100 + 86; if (b[0]) w16(ad, atoi(b)); printf("party %d hp %u/%u\n", i, r16(ad), r16(ad + 2)); }
+        else if (!strcmp(op, "credits")) { mailbox(4); printf("credits\n"); }
         else if (!strcmp(op, "heal")) { mailbox(3); printf("heal\n"); }
         else if (!strcmp(op, "count")) { w16(HARN + 14, atoi(a)); mailbox(8); printf("count %s = %d\n", a, r8(HARN + 18)); }
         else if (!strcmp(op, "save")) { mailbox(7); run(60); printf("save %d\n", r8(HARN + 18)); }

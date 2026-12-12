@@ -328,9 +328,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
     SE_M_EXPLOSION and a white-out, then the same city in grey (core_ash.pal), fade to the title. Vanilla Task_Scene3_* stay
     in the file, unreached.
   - CREDITS: three pages before vanilla's (PAGE_ASHEN_TITLE/STORY/ENGINE in src/data/credits.h): ASHEN REQUIEM created by
-    Demon_Quingar91; Story, Scripts and Code: Claude (Anthropic) with Demon_Quingar91; built on pokeemerald-expansion (Rom
-    Hacking Hideout) + stat editor by iriv24. Each page's hold is ASHEN_PAGE_HOLD 108 (vanilla 115) so 60 pages last as long
-    as vanilla's 57 and THE END still lands on the music. Harness: `credits` plays the roll from the overworld.
+    Demon_Quingar91; Story, Scripts and Code: Claude (Anthropic) with Demon_Quingar91; PLAYTESTING (PAGE_ASHEN_TESTERS);
+    built on pokeemerald-expansion (Rom Hacking Hideout) + stat editor by iriv24. ASHEN_PAGE_HOLD is worked out from
+    PAGE_COUNT (57 * (115 + 21) / PAGE_COUNT - 21) so THE END still lands on the music however many pages we add.
+    TESTERS: every tester who sends back a filled copy of the Playtest Checklist (Sheets artifact
+    https://claude.ai/artifact/3g7UCAbxFwba5zy3w7QFaw, name in cell F1 "Tester (username)") goes on the Playtesting page
+    (src/data/credits.h, four names a page; add PAGE_ASHEN_TESTERS_2 etc. after it when it fills). Player-facing password
+    list: Docs artifact https://claude.ai/artifact/13wnjhaoeF7VNbE1txqGDX (update it when passwords change). Harness: `credits` plays the roll from the overworld.
 - BizHawk playtest (Dec 2026, v7/v8 builds, harness below): every chapter's story scenes, gyms 2-10, the League, Hall of
   Fame, credits, Wren's epilogue, the Requiem choice (Burn), the Raft, Rebreather (bay -> Sunken Intake -> recorder ->
   back), Grapple Winch (Spillway falls), Suicune, the Spillway medic, Wren's gym, Dex's rematch (rad items fire) and a
@@ -723,7 +727,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `save name`, `load name`, `fast on`, ... full list at the top of the file). Write to a temp file then rename, or a
   half-written file runs. Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Debug builds carry a mailbox
   (`gAshenHarness`, `src/ashen_harness.c`, polled in CB1_Overworld while DEBUG_OVERWORLD_MENU is on) for `warp G N X Y`,
-  `give SPECIES LV`, `heal`, `credits`; `walk U3,L2 FU` steps tile by tile and stops on a script or a block; `adv`/`advw` tap A until
+  `give SPECIES LV`, `heal`, `credits` (hl.c has `credits` too); `walk U3,L2 FU` steps tile by tile and stops on a script or a block; `adv`/`advw` tap A until
   the player is free (advw also weakens foes and keeps the lead alive). After a build run `tools/ashen/harness_addrs.py`
   to refresh its RAM/ROM addresses from `pokeemerald.map` and its map-name table from map_groups.json. Savestates don't survive a rebuild (code pointers move):
   save in-game, flush Save RAM, copy `GBA/SaveRAM/<old rom>.SaveRAM` to the new ROM's name, then open the new ROM.

@@ -1,7 +1,8 @@
 enum
 {
     PAGE_ASHEN_TITLE,       // Ashen Requiem: three pages up front; the per-page hold in credits.c is shortened so the
-    PAGE_ASHEN_STORY,       // whole roll still ends on the last beat of MUS_CREDITS (see ASHEN_PAGE_HOLD_*).
+    PAGE_ASHEN_STORY,       // whole roll still ends on the last beat of MUS_CREDITS (see ASHEN_PAGE_HOLD).
+    PAGE_ASHEN_TESTERS,     // playtesters: up to four names a page; add PAGE_ASHEN_TESTERS_2 etc. as the list grows
     PAGE_ASHEN_ENGINE,
     PAGE_TITLE,
     PAGE_DIRECTOR,
@@ -72,6 +73,7 @@ static const u8 sCreditsText_DemonQuingar91[]                 = _("Demon{UNDERSC
 static const u8 sCreditsText_StoryScriptsCode[]               = _("Story, Scripts and Code");
 static const u8 sCreditsText_ClaudeAnthropic[]                = _("Claude (Anthropic)");
 static const u8 sCreditsText_WithDemonQuingar91[]             = _("with Demon{UNDERSCORE}Quingar91");
+static const u8 sCreditsText_Playtesting[]                    = _("Playtesting");
 static const u8 sCreditsText_BuiltOn[]                        = _("Built on");
 static const u8 sCreditsText_PokeemeraldExpansion[]           = _("pokeemerald-expansion");
 static const u8 sCreditsText_RhhCommunity[]                   = _("Rom Hacking Hideout");
@@ -242,6 +244,7 @@ static const struct CreditsEntry sCreditsEntry_DemonQuingar91                   
 static const struct CreditsEntry sCreditsEntry_StoryScriptsCode                 = { 0,  TRUE, sCreditsText_StoryScriptsCode};
 static const struct CreditsEntry sCreditsEntry_ClaudeAnthropic                  = { 0, FALSE, sCreditsText_ClaudeAnthropic};
 static const struct CreditsEntry sCreditsEntry_WithDemonQuingar91               = { 0, FALSE, sCreditsText_WithDemonQuingar91};
+static const struct CreditsEntry sCreditsEntry_Playtesting                      = { 0,  TRUE, sCreditsText_Playtesting};
 static const struct CreditsEntry sCreditsEntry_BuiltOn                          = { 0,  TRUE, sCreditsText_BuiltOn};
 static const struct CreditsEntry sCreditsEntry_PokeemeraldExpansion             = { 0, FALSE, sCreditsText_PokeemeraldExpansion};
 static const struct CreditsEntry sCreditsEntry_RhhCommunity                     = { 0, FALSE, sCreditsText_RhhCommunity};
@@ -421,6 +424,14 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_StoryScriptsCode,
         &sCreditsEntry_ClaudeAnthropic,
         &sCreditsEntry_WithDemonQuingar91,
+        _,
+    },
+    // Ashen Requiem: testers who sent back a playtest checklist, by the name on it.
+    [PAGE_ASHEN_TESTERS] = {
+        _,
+        &sCreditsEntry_Playtesting,
+        &sCreditsEntry_DemonQuingar91,
+        _,
         _,
     },
     [PAGE_ASHEN_ENGINE] = {
