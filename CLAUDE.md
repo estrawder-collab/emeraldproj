@@ -416,6 +416,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   17,2 runs down column 17. 5F Director's desk = table 7-11,3-7, signs 8-10,4. ROOF = LAYOUT_HALCYON_SPIRE_ROOF 22x15
   (Building + Shop, the store roof's pieces on a new plan): stair hut door 4,3, six garden beds (signs 11,7 / 12,7),
   vending 18-19,0-1, benches, Mara 12,5.
+  THE CORE (`tools/ashen/gen_core.py`, re-runnable): own LAYOUT_THE_CORE 40x47 (General + Lavaridge; was Mt Chimney). The
+  south rim (Core Lift station, fence, cable, path down to the League; rows 31-43, x 13-30) is stamped from Mt Chimney IN
+  PLACE so warps 17-18,36 / 20-21,41 and the rim signs keep their cells; the bowl reaches it by the ladder at 26,32. Rock by
+  an autotiler from Mt Chimney + Jagged Pass; ground 0x271 (walkable rock top). Molten core = lava 15-24, rows 0-7 (31c/289
+  sides, 215/213 corners, 3a3 rim row 8); control housing 14,5-6 (Ilse 13,6 on the west platform). Halcyon's works (Magma
+  machines) on the east platform; bowl rows 9-29 with outcrops; Maelis 24,19, memorial/pilgrim 21,17.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

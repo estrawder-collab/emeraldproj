@@ -9774,6 +9774,17 @@
       "border_filepath": "data/layouts/TheKiln/border.bin",
       "blockdata_filepath": "data/layouts/TheKiln/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THE_CORE",
+      "name": "TheCore_Layout",
+      "width": 40,
+      "height": 47,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/TheCore/border.bin",
+      "blockdata_filepath": "data/layouts/TheCore/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

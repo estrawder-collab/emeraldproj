@@ -1,4 +1,4 @@
-@ Ashen Requiem: the Core (Mt Chimney layout). The crater at the city's heart, where Halcyon is staging tomorrow's
+@ Ashen Requiem: the Core (own layout, gen_core.py). The crater at the city's heart, where Halcyon is staging tomorrow's
 @ "sealing ceremony". Halcyon cement crews and Covenant zealots, Maelis waiting, and Ilse Marrow at the old control
 @ housing: gym leader 10 (Mixed, Wonder Room). Story 35 -> 36 (FLAG_BADGE10_GET, TM Earthquake).
 

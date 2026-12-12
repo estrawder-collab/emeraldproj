@@ -1,7 +1,7 @@
 {
   "id": "MAP_THE_CORE",
   "name": "TheCore",
-  "layout": "LAYOUT_MT_CHIMNEY",
+  "layout": "LAYOUT_THE_CORE",
   "music": "MUS_MT_CHIMNEY",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_CORE",
@@ -103,7 +103,7 @@
       "local_id": "LOCALID_CORE_PIA",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "x": 29,
-      "y": 7,
+      "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
       "movement_range_x": 0,
@@ -158,8 +158,8 @@
     {
       "local_id": "LOCALID_CORE_MIXER",
       "graphics_id": "OBJ_EVENT_GFX_MAN_4",
-      "x": 32,
-      "y": 5,
+      "x": 31,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -256,16 +256,16 @@
     },
     {
       "type": "hidden_item",
-      "x": 30,
-      "y": 33,
+      "x": 32,
+      "y": 28,
       "elevation": 0,
       "item": "ITEM_MOLTEN_CORE_SHARD",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_21"
     },
     {
       "type": "hidden_item",
-      "x": 10,
-      "y": 9,
+      "x": 9,
+      "y": 4,
       "elevation": 0,
       "item": "ITEM_MOLTEN_RAD_STIM",
       "flag": "FLAG_HIDDEN_ITEM_ASHEN_RAD_22"
