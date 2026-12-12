@@ -1,7 +1,7 @@
 {
   "id": "MAP_SKYWAY_GYM",
   "name": "Skyway_Gym",
-  "layout": "LAYOUT_PETALBURG_CITY_GYM",
+  "layout": "LAYOUT_SKYWAY_GYM",
   "music": "MUS_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SKYWAY",
@@ -18,7 +18,7 @@
     {
       "local_id": "LOCALID_SKY_GYM_SKYE",
       "graphics_id": "OBJ_EVENT_GFX_WINONA",
-      "x": 4,
+      "x": 19,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -32,8 +32,8 @@
     {
       "local_id": "LOCALID_SKY_GYM_MARY",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 4,
-      "y": 94,
+      "x": 26,
+      "y": 36,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -46,8 +46,8 @@
     {
       "local_id": "LOCALID_SKY_GYM_RANDALL",
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 4,
-      "y": 81,
+      "x": 12,
+      "y": 36,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -60,8 +60,8 @@
     {
       "local_id": "LOCALID_SKY_GYM_PARKER",
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 4,
-      "y": 42,
+      "x": 6,
+      "y": 25,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -74,8 +74,8 @@
     {
       "local_id": "LOCALID_SKY_GYM_ALEXIA",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 4,
-      "y": 55,
+      "x": 19,
+      "y": 25,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -88,8 +88,8 @@
     {
       "local_id": "LOCALID_SKY_GYM_GEORGE",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 4,
-      "y": 68,
+      "x": 32,
+      "y": 25,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -102,8 +102,8 @@
     {
       "local_id": "LOCALID_SKY_GYM_JODY",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 4,
-      "y": 16,
+      "x": 12,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -116,8 +116,8 @@
     {
       "local_id": "LOCALID_SKY_GYM_BERKE",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 4,
-      "y": 29,
+      "x": 26,
+      "y": 14,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -130,8 +130,8 @@
     {
       "local_id": "LOCALID_SKY_GYM_GUIDE",
       "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 3,
-      "y": 109,
+      "x": 18,
+      "y": 49,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -144,382 +144,382 @@
   ],
   "warp_events": [
     {
-      "x": 4,
-      "y": 111,
+      "x": 19,
+      "y": 51,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY",
       "dest_warp_id": "2"
     },
     {
-      "x": 5,
-      "y": 111,
+      "x": 20,
+      "y": 51,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY",
       "dest_warp_id": "2"
     },
     {
-      "x": 1,
-      "y": 105,
+      "x": 29,
+      "y": 34,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "3"
     },
     {
-      "x": 7,
-      "y": 85,
+      "x": 29,
+      "y": 29,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "2"
     },
     {
-      "x": 6,
-      "y": 85,
+      "x": 30,
+      "y": 29,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "2"
     },
     {
-      "x": 7,
-      "y": 105,
+      "x": 22,
+      "y": 34,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "6"
     },
     {
-      "x": 1,
-      "y": 98,
+      "x": 22,
+      "y": 29,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "5"
     },
     {
-      "x": 2,
-      "y": 98,
+      "x": 23,
+      "y": 29,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "5"
     },
     {
-      "x": 1,
-      "y": 79,
+      "x": 28,
+      "y": 23,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "10"
+      "dest_warp_id": "9"
     },
     {
-      "x": 7,
-      "y": 79,
+      "x": 29,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 30,
+      "y": 18,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 15,
+      "y": 23,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "12"
     },
     {
-      "x": 7,
-      "y": 46,
+      "x": 15,
+      "y": 18,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "8"
+      "dest_warp_id": "11"
     },
     {
-      "x": 6,
-      "y": 46,
+      "x": 16,
+      "y": 18,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "8"
+      "dest_warp_id": "11"
     },
     {
-      "x": 1,
-      "y": 59,
+      "x": 23,
+      "y": 23,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "9"
+      "dest_warp_id": "15"
     },
     {
-      "x": 2,
-      "y": 59,
+      "x": 22,
+      "y": 18,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "9"
+      "dest_warp_id": "14"
     },
     {
-      "x": 1,
-      "y": 92,
+      "x": 23,
+      "y": 18,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "16"
+      "dest_warp_id": "14"
     },
     {
-      "x": 7,
-      "y": 92,
+      "x": 22,
+      "y": 45,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "18"
     },
     {
-      "x": 7,
-      "y": 59,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "14"
-    },
-    {
-      "x": 6,
-      "y": 59,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "14"
-    },
-    {
-      "x": 1,
-      "y": 72,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "15"
-    },
-    {
-      "x": 2,
-      "y": 72,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "15"
-    },
-    {
-      "x": 7,
+      "x": 22,
       "y": 40,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "17"
+    },
+    {
+      "x": 23,
+      "y": 40,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "17"
+    },
+    {
+      "x": 16,
+      "y": 45,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "21"
+    },
+    {
+      "x": 15,
+      "y": 40,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "20"
+    },
+    {
+      "x": 16,
+      "y": 40,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "20"
+    },
+    {
+      "x": 16,
+      "y": 12,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "24"
     },
     {
-      "x": 1,
-      "y": 53,
+      "x": 16,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "23"
+    },
+    {
+      "x": 17,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "23"
+    },
+    {
+      "x": 22,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_SKYWAY_GYM",
+      "dest_warp_id": "27"
+    },
+    {
+      "x": 21,
+      "y": 7,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "26"
     },
     {
-      "x": 7,
-      "y": 53,
+      "x": 22,
+      "y": 7,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "28"
+      "dest_warp_id": "26"
     },
     {
-      "x": 1,
-      "y": 66,
+      "x": 16,
+      "y": 34,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "30"
     },
     {
-      "x": 1,
-      "y": 20,
+      "x": 15,
+      "y": 29,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "20"
+      "dest_warp_id": "29"
     },
     {
-      "x": 2,
-      "y": 20,
+      "x": 16,
+      "y": 29,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "20"
+      "dest_warp_id": "29"
     },
     {
-      "x": 7,
-      "y": 20,
+      "x": 8,
+      "y": 34,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "21"
+      "dest_warp_id": "33"
     },
     {
-      "x": 6,
-      "y": 20,
+      "x": 8,
+      "y": 29,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "21"
+      "dest_warp_id": "32"
     },
     {
-      "x": 1,
-      "y": 33,
+      "x": 9,
+      "y": 29,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "22"
+      "dest_warp_id": "32"
     },
     {
-      "x": 2,
-      "y": 33,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "22"
-    },
-    {
-      "x": 7,
-      "y": 33,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "23"
-    },
-    {
-      "x": 6,
-      "y": 33,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "23"
-    },
-    {
-      "x": 7,
-      "y": 14,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "34"
-    },
-    {
-      "x": 1,
-      "y": 27,
+      "x": 10,
+      "y": 23,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
       "dest_warp_id": "36"
     },
     {
-      "x": 1,
-      "y": 7,
+      "x": 8,
+      "y": 18,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "32"
+      "dest_warp_id": "35"
     },
     {
-      "x": 2,
-      "y": 7,
+      "x": 9,
+      "y": 18,
       "elevation": 3,
       "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "32"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "33"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "elevation": 3,
-      "dest_map": "MAP_SKYWAY_GYM",
-      "dest_warp_id": "33"
+      "dest_warp_id": "35"
     }
   ],
   "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 1,
-      "y": 105,
+      "x": 16,
+      "y": 45,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorTailwind"
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 105,
+      "x": 22,
+      "y": 45,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorCrosswind"
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 79,
+      "x": 8,
+      "y": 34,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorUpdraft"
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 79,
+      "x": 16,
+      "y": 34,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorGaleLeft"
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 92,
+      "x": 22,
+      "y": 34,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorGaleRight"
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 92,
+      "x": 29,
+      "y": 34,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorDowndraft"
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 40,
+      "x": 10,
+      "y": 23,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorJetStreamLeft"
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 53,
+      "x": 15,
+      "y": 23,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorJetStreamRight"
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 53,
+      "x": 23,
+      "y": 23,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorStormLeft"
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 66,
+      "x": 28,
+      "y": 23,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorStormRight"
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 14,
+      "x": 16,
+      "y": 12,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorCockpitLeft"
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 27,
+      "x": 22,
+      "y": 12,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Skyway_Gym_EventScript_DoorCockpitRight"
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 110,
+      "x": 16,
+      "y": 50,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Skyway_Gym_EventScript_Statue"
     },
     {
       "type": "sign",
-      "x": 7,
-      "y": 110,
+      "x": 22,
+      "y": 50,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Skyway_Gym_EventScript_Statue"

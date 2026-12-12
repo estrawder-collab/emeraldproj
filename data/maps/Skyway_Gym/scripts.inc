@@ -1,6 +1,5 @@
-@ Ashen Requiem: Skye Arden's gym, the old Skyway express parked atop the line (Petalburg gym layout). Each car's
-@ trainer unlocks the sliding doors to the next car (PetalburgGymSlideOpenRoomDoors / UnlockRoomDoors work on any map
-@ with this layout). Left and right routes, like Norman's gym. Skye waits in the cockpit (top room). Badge 8, story 30.
+@ Ashen Requiem: Skye Arden's gym, the old Skyway express parked atop the line (own car-yard floor plan, tools/ashen/gen_gym_skyway.py). Each car's
+@ trainer unlocks the sliding doors to the next car (PetalburgGymSlideOpenRoomDoors / UnlockRoomDoors read this map's door table). Left and right routes, like Norman's gym. Skye waits in the cockpit (top room). Badge 8, story 30.
 
 Skyway_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, Skyway_Gym_OnLoad
@@ -22,72 +21,72 @@ Skyway_Gym_EventScript_OpenEntranceDoors::
 	setvar VAR_0x8004, 1
 	call_if_eq VAR_0x8005, 0, Skyway_Gym_EventScript_SlideOpenRoomDoors
 	call_if_eq VAR_0x8005, 1, Skyway_Gym_EventScript_UnlockRoomDoors
-	setmetatile 6, 85, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 7, 85, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
-	setmetatile 1, 98, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 2, 98, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 22, 40, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 23, 40, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 15, 40, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 16, 40, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
 
 Skyway_Gym_EventScript_OpenTailwindCarDoors::
 	setvar VAR_0x8004, 2
 	call_if_eq VAR_0x8005, 0, Skyway_Gym_EventScript_SlideOpenRoomDoors
 	call_if_eq VAR_0x8005, 1, Skyway_Gym_EventScript_UnlockRoomDoors
-	setmetatile 6, 46, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 7, 46, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
-	setmetatile 1, 59, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 2, 59, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 15, 29, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 16, 29, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 8, 29, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 9, 29, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
 
 Skyway_Gym_EventScript_OpenCrosswindCarDoors::
 	setvar VAR_0x8004, 3
 	call_if_eq VAR_0x8005, 0, Skyway_Gym_EventScript_SlideOpenRoomDoors
 	call_if_eq VAR_0x8005, 1, Skyway_Gym_EventScript_UnlockRoomDoors
-	setmetatile 6, 59, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 7, 59, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
-	setmetatile 1, 72, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 2, 72, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 29, 29, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 30, 29, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 22, 29, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 23, 29, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
 
 Skyway_Gym_EventScript_OpenUpdraftCarDoors::
 	setvar VAR_0x8004, 4
 	call_if_eq VAR_0x8005, 0, Skyway_Gym_EventScript_SlideOpenRoomDoors
 	call_if_eq VAR_0x8005, 1, Skyway_Gym_EventScript_UnlockRoomDoors
-	setmetatile 1, 20, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 2, 20, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 8, 18, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 9, 18, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
 
 Skyway_Gym_EventScript_OpenGaleCarDoors::
 	setvar VAR_0x8004, 5
 	call_if_eq VAR_0x8005, 0, Skyway_Gym_EventScript_SlideOpenRoomDoors
 	call_if_eq VAR_0x8005, 1, Skyway_Gym_EventScript_UnlockRoomDoors
-	setmetatile 6, 20, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 7, 20, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
-	setmetatile 1, 33, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 2, 33, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 15, 18, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 16, 18, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 22, 18, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 23, 18, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
 
 Skyway_Gym_EventScript_OpenDowndraftCarDoors::
 	setvar VAR_0x8004, 6
 	call_if_eq VAR_0x8005, 0, Skyway_Gym_EventScript_SlideOpenRoomDoors
 	call_if_eq VAR_0x8005, 1, Skyway_Gym_EventScript_UnlockRoomDoors
-	setmetatile 6, 33, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 7, 33, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 29, 18, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 30, 18, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
 
 Skyway_Gym_EventScript_OpenJetStreamCarDoors::
 	setvar VAR_0x8004, 7
 	call_if_eq VAR_0x8005, 0, Skyway_Gym_EventScript_SlideOpenRoomDoors
 	call_if_eq VAR_0x8005, 1, Skyway_Gym_EventScript_UnlockRoomDoors
-	setmetatile 1, 7, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 2, 7, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 16, 7, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 17, 7, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
 
 Skyway_Gym_EventScript_OpenStormCarDoors::
 	setvar VAR_0x8004, 8
 	call_if_eq VAR_0x8005, 0, Skyway_Gym_EventScript_SlideOpenRoomDoors
 	call_if_eq VAR_0x8005, 1, Skyway_Gym_EventScript_UnlockRoomDoors
-	setmetatile 6, 7, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
-	setmetatile 7, 7, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
+	setmetatile 21, 7, METATILE_PetalburgGym_RoomEntrance_Left, FALSE
+	setmetatile 22, 7, METATILE_PetalburgGym_RoomEntrance_Right, FALSE
 	return
 
 Skyway_Gym_EventScript_SlideOpenRoomDoors::
@@ -184,16 +183,16 @@ Skyway_Gym_EventScript_SlideOpenStormCar::
 
 Skyway_Gym_EventScript_DoorTailwind::
 	lockall
-	setvar VAR_0x8008, 7
-	setvar VAR_0x8009, 85
+	setvar VAR_0x8008, 15
+	setvar VAR_0x8009, 40
 	msgbox Skyway_Gym_Text_EnterTailwindCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
 
 Skyway_Gym_EventScript_DoorCrosswind::
 	lockall
-	setvar VAR_0x8008, 1
-	setvar VAR_0x8009, 98
+	setvar VAR_0x8008, 22
+	setvar VAR_0x8009, 40
 	msgbox Skyway_Gym_Text_EnterCrosswindCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
@@ -201,8 +200,8 @@ Skyway_Gym_EventScript_DoorCrosswind::
 Skyway_Gym_EventScript_DoorUpdraft::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_RANDALL, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 7
-	setvar VAR_0x8009, 46
+	setvar VAR_0x8008, 8
+	setvar VAR_0x8009, 29
 	msgbox Skyway_Gym_Text_EnterUpdraftCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
@@ -210,8 +209,8 @@ Skyway_Gym_EventScript_DoorUpdraft::
 Skyway_Gym_EventScript_DoorGaleLeft::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_RANDALL, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 1
-	setvar VAR_0x8009, 59
+	setvar VAR_0x8008, 15
+	setvar VAR_0x8009, 29
 	msgbox Skyway_Gym_Text_EnterGaleCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
@@ -219,8 +218,8 @@ Skyway_Gym_EventScript_DoorGaleLeft::
 Skyway_Gym_EventScript_DoorGaleRight::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_MARY, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 7
-	setvar VAR_0x8009, 59
+	setvar VAR_0x8008, 22
+	setvar VAR_0x8009, 29
 	msgbox Skyway_Gym_Text_EnterGaleCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
@@ -228,8 +227,8 @@ Skyway_Gym_EventScript_DoorGaleRight::
 Skyway_Gym_EventScript_DoorDowndraft::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_MARY, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 1
-	setvar VAR_0x8009, 72
+	setvar VAR_0x8008, 29
+	setvar VAR_0x8009, 29
 	msgbox Skyway_Gym_Text_EnterDowndraftCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
@@ -237,8 +236,8 @@ Skyway_Gym_EventScript_DoorDowndraft::
 Skyway_Gym_EventScript_DoorJetStreamLeft::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_PARKER, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 1
-	setvar VAR_0x8009, 20
+	setvar VAR_0x8008, 8
+	setvar VAR_0x8009, 18
 	msgbox Skyway_Gym_Text_EnterJetStreamCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
@@ -246,8 +245,8 @@ Skyway_Gym_EventScript_DoorJetStreamLeft::
 Skyway_Gym_EventScript_DoorJetStreamRight::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_ALEXIA, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 7
-	setvar VAR_0x8009, 20
+	setvar VAR_0x8008, 15
+	setvar VAR_0x8009, 18
 	msgbox Skyway_Gym_Text_EnterJetStreamCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
@@ -255,8 +254,8 @@ Skyway_Gym_EventScript_DoorJetStreamRight::
 Skyway_Gym_EventScript_DoorStormLeft::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_ALEXIA, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 1
-	setvar VAR_0x8009, 33
+	setvar VAR_0x8008, 22
+	setvar VAR_0x8009, 18
 	msgbox Skyway_Gym_Text_EnterStormCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
@@ -264,8 +263,8 @@ Skyway_Gym_EventScript_DoorStormLeft::
 Skyway_Gym_EventScript_DoorStormRight::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_GEORGE, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 7
-	setvar VAR_0x8009, 33
+	setvar VAR_0x8008, 29
+	setvar VAR_0x8009, 18
 	msgbox Skyway_Gym_Text_EnterStormCar, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
 	end
@@ -273,7 +272,7 @@ Skyway_Gym_EventScript_DoorStormRight::
 Skyway_Gym_EventScript_DoorCockpitLeft::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_JODY, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 1
+	setvar VAR_0x8008, 16
 	setvar VAR_0x8009, 7
 	msgbox Skyway_Gym_Text_EnterCockpit, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter
@@ -282,7 +281,7 @@ Skyway_Gym_EventScript_DoorCockpitLeft::
 Skyway_Gym_EventScript_DoorCockpitRight::
 	lockall
 	goto_if_not_defeated TRAINER_SKY_GYM_BERKE, Skyway_Gym_EventScript_DoorLocked
-	setvar VAR_0x8008, 7
+	setvar VAR_0x8008, 21
 	setvar VAR_0x8009, 7
 	msgbox Skyway_Gym_Text_EnterCockpit, MSGBOX_YESNO
 	goto Skyway_Gym_EventScript_TryEnter

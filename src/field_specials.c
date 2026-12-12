@@ -905,6 +905,8 @@ static void Task_PetalburgGymSlideOpenRoomDoors(u8 taskId)
     }
 }
 
+#include "data/ashen_skyway_gym.h"
+
 static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId)
 {
     u16 doorCoordsX[4];
@@ -961,6 +963,18 @@ static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId)
         doorCoordsX[0] = 1;
         doorCoordsY[0] = 26;
         break;
+    }
+    // Ashen Requiem: Skye's gym (Skyway) has its own car yard; its doors come from tools/ashen/gen_gym_skyway.py
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SKYWAY_GYM)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SKYWAY_GYM)
+     && roomNumber < ARRAY_COUNT(sAshenSkywayGymDoors))
+    {
+        nDoors = sAshenSkywayGymDoors[roomNumber].count;
+        for (i = 0; i < nDoors; i++)
+        {
+            doorCoordsX[i] = sAshenSkywayGymDoors[roomNumber].xy[i].x;
+            doorCoordsY[i] = sAshenSkywayGymDoors[roomNumber].xy[i].y;
+        }
     }
     for (i = 0; i < nDoors; i++)
     {

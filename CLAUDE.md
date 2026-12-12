@@ -22,7 +22,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   TM Steel Wing), clinic, mart. Built by `tools/ashen/gen_badge2.py` + hand-written scripts.inc files.
 - Done: badge 3 chapter — Rustline west checkpoint (Wren's fake-truck distraction once story = 7),
   Withered Walk (Route 117 layout), Gardenshade (Verdanturf layout): Wren arrival scene, Halcyon decon crew,
-  Fern's gym (Fortree rotating gates, Grassy Terrain, Thorn Badge, TM Bullet Seed), Okonkwo lab (soil report:
+  Fern's gym (rotating gates in her own hedge maze, see GARDENSHADE GYM; Grassy Terrain, Thorn Badge, TM Bullet Seed), Okonkwo lab (soil report:
   radiation, not fire), clinic, mart. Built by `tools/ashen/gen_badge3.py` + hand-written scripts.inc files.
 - Done: badge 4 chapter — Rustline north gate (Bram vouches for you once story = 11), Glassfields (Route 111
   layout, ash weather, desert open, rock-smash rocks removed), The Kiln (own layout since the city redesign, joined to Glassfields'
@@ -179,8 +179,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (Halcyon fixer) invites you onto the Director's car; Skyway_Station (cable car station) -> Skyway_Car (SS Tidal
   corridor): two Halcyon agents (single battles back to back), Calloway uncouples the car, collapse; Skyway_Hangar
   (Fortree house 2): Skye saw Thane on the Core roof at 03:13 with his key, heals you, opens the gym (cordon at the old
-  Kecleon spot 25,8 goes). Skye's gym = Petalburg gym layout as the parked express (door specials work on any map with
-  that layout), Tailwind (opponent, temporary), Gale Badge, TM Aerial Ace. Built by `tools/ashen/gen_badge8.py`.
+  Kecleon spot 25,8 goes). Skye's gym = the parked express (own car yard since the gym redesign, see SKYWAY GYM), Tailwind (opponent, temporary), Gale Badge, TM Aerial Ace. Built by `tools/ashen/gen_badge8.py`.
   TRAINER_CLASS_TEAM_ROCKET_FRLG is renamed "HALCYON" in `src/battle_main.c` (unused in Emerald) for Halcyon security.
 - Done: badge 9 chapter — Skyway east edge (sign turns you back on story 27-29) -> Spire Road (Route 120 layout, Skyway's
   right edge at offset 0; its right edge rows 52-61 lead to the city at offset 40, cave entrances sealed) -> Halcyon
@@ -464,6 +463,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   round) guard one-wide passages: purple (8,22) x2, yellow (17,22) x1, green (22,15, west column) x2, red (11,13) x3;
   orange blocks (0x214) close the loop sides. The generator searches (position, presses mod 4): no soft-locks, 101-step
   route (ASHEN_ROUTE=file dumps it for a headless walk). CoreMemory's return warp follows Vesper (23,8).
+  GARDENSHADE GYM (`tools/ashen/gen_gym_gardenshade.py`): LAYOUT_GARDENSHADE_GYM 20x25, 2x2 hedge blocks with one-wide paths
+  (columns 1/4/7/10/13/16/18, rows 4/7/10/13/16/19), hedges by an autotiler learned from vanilla Fortree gym; Fern's stage
+  (x 8-12) and the hall (x 7-12 rows 20-24) stamped. Seven gates (annealing search with rotgate.py, header written by the
+  generator): 85 steps / six gate turns instead of 27, no soft-locks (checked on the finished layout). Fern 10,2; door 9-10,24;
+  trainers at the dead ends (ASHEN_SPOTS=1 lists them).
+  SKYWAY GYM (`tools/ashen/gen_gym_skyway.py`): LAYOUT_SKYWAY_GYM 39x52, the cars stand in a yard, one row per step (hall
+  15,44 -> Tailwind/Crosswind row 33 -> Updraft/Gale/Downdraft row 22 -> Jet Stream/Storm row 11 -> cockpit 15,0), each car
+  11x8 with its tatami (red/green/blue) placed differently and its doors where the next cars are. The generator moves every
+  coordinate: door bg events + warps, arrival mats (2 cells, warp back), the scripts' mat setmetatiles and warpdoor targets,
+  and `src/data/ashen_skyway_gym.h` (door table read by PetalburgGymSetDoorMetatiles on this map). Skye 19,2.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
@@ -522,7 +531,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
   `render_map.py`. Anything that writes tileset colors to `gPlttBufferUnfaded` must call `AshenTintBgPalettes`.
-- Rotating gates are keyed by map in `src/rotating_gate.c` (`MAP_GARDENSHADE_GYM` shares the Fortree puzzle).
+- Rotating gates are keyed by map in `src/rotating_gate.c` (`MAP_GARDENSHADE_GYM` has its own table, `src/data/ashen_gardenshade_gates.h`).
+  `tools/ashen/rotgate.py` = the gate puzzle in Python (step/solve/softlocks) for checking gate mazes offline.
 - Trainers: free trainer slots are used up (855–863 are ours). New trainers RECYCLE unused vanilla
   Hoenn trainers in `src/data/trainers.party`: rename the constant in `include/constants/opponents.h`
   add an alias, and log it in `docs/ashen_requiem/trainer_slots.md`. Never recycle anything in `gRematchTable`.

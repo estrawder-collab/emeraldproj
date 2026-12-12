@@ -10071,6 +10071,28 @@
       "border_filepath": "data/layouts/LanternrowGym/border.bin",
       "blockdata_filepath": "data/layouts/LanternrowGym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GARDENSHADE_GYM",
+      "name": "GardenshadeGym_Layout",
+      "width": 20,
+      "height": 25,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_FortreeGym",
+      "border_filepath": "data/layouts/GardenshadeGym/border.bin",
+      "blockdata_filepath": "data/layouts/GardenshadeGym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYWAY_GYM",
+      "name": "SkywayGym_Layout",
+      "width": 39,
+      "height": 52,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PetalburgGym",
+      "border_filepath": "data/layouts/SkywayGym/border.bin",
+      "blockdata_filepath": "data/layouts/SkywayGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

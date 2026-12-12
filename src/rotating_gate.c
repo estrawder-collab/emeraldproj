@@ -178,6 +178,7 @@ enum
     PUZZLE_NONE,
     PUZZLE_FORTREE_CITY_GYM,
     PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6,
+    PUZZLE_GARDENSHADE_GYM, // Ashen Requiem: Fern's hedge maze (tools/ashen/gen_gym_gardenshade.py)
 };
 
 struct RotatingGatePuzzle
@@ -217,8 +218,11 @@ static const struct RotatingGatePuzzle sRotatingGate_TrickHousePuzzleConfig[] =
     {10, 19, GATE_SHAPE_L3, GATE_ORIENTATION_180},
 };
 
-#define MAX_GATES max(ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig), \
-                      ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig))
+// Ashen Requiem: Fern's gym (Gardenshade) has its own hedge maze; written by tools/ashen/gen_gym_gardenshade.py
+#include "data/ashen_gardenshade_gates.h"
+
+#define MAX_GATES max(max(ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig), \
+                          ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig)), ARRAY_COUNT(sAshenGardenshadeGates))
 
 // Rotating gate puzzles use the temp vars as a byte array to track the orientation of each gate.
 // The assert below makes sure the existing puzzles don't have too many gates, and aren't quietly
@@ -622,12 +626,16 @@ static EWRAM_DATA u8 sRotatingGate_PuzzleCount = 0;
 
 static s32 GetCurrentMapRotatingGatePuzzleType(void)
 {
-    if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FORTREE_CITY_GYM) &&
-         gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FORTREE_CITY_GYM))
-     || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_GARDENSHADE_GYM) && // Ashen Requiem: same layout
-         gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_GARDENSHADE_GYM)))
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FORTREE_CITY_GYM) &&
+        gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FORTREE_CITY_GYM))
     {
         return PUZZLE_FORTREE_CITY_GYM;
+    }
+
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_GARDENSHADE_GYM) &&
+        gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_GARDENSHADE_GYM))
+    {
+        return PUZZLE_GARDENSHADE_GYM;
     }
 
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE110_TRICK_HOUSE_PUZZLE6) &&
@@ -691,6 +699,10 @@ static void RotatingGate_LoadPuzzleConfig(void)
     case PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6:
         sRotatingGate_PuzzleConfig = sRotatingGate_TrickHousePuzzleConfig;
         sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig);
+        break;
+    case PUZZLE_GARDENSHADE_GYM:
+        sRotatingGate_PuzzleConfig = sAshenGardenshadeGates;
+        sRotatingGate_PuzzleCount = ARRAY_COUNT(sAshenGardenshadeGates);
         break;
     case PUZZLE_NONE:
     default:
