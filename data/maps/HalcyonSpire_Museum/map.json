@@ -100,6 +100,13 @@
       "elevation": 0,
       "dest_map": "MAP_HALCYON_SPIRE",
       "dest_warp_id": "4"
+    },
+    {
+      "x": 16,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -1,0 +1,100 @@
+{
+  "id": "MAP_MERIDIAN_ROOF",
+  "name": "Meridian_Roof",
+  "layout": "LAYOUT_MERIDIAN_ROOF",
+  "music": "MUS_VICTORY_ROAD",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_THE_MERIDIAN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "coord_events": [],
+  "bg_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_MERIDIAN_AUREL",
+      "graphics_id": "OBJ_EVENT_GFX_STEVEN",
+      "x": 12,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Meridian_Roof_EventScript_Aurel",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_MARA",
+      "graphics_id": "OBJ_EVENT_GFX_ANABEL",
+      "x": 10,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Meridian_Roof_EventScript_Mara",
+      "flag": "FLAG_HIDE_MERIDIAN_MARA"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_RESHIRAM",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RESHIRAM)",
+      "x": 12,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Meridian_Roof_EventScript_Reshiram",
+      "flag": "FLAG_HIDE_MERIDIAN_RESHIRAM"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_ZEKROM",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ZEKROM)",
+      "x": 12,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Meridian_Roof_EventScript_Zekrom",
+      "flag": "FLAG_HIDE_MERIDIAN_ZEKROM"
+    },
+    {
+      "local_id": "LOCALID_MERIDIAN_ITEM_ROOF",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 22,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MASTER_BALL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_MERIDIAN_ROOF"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 18,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_MERIDIAN_4F",
+      "dest_warp_id": "1"
+    }
+  ]
+}

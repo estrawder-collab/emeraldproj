@@ -974,7 +974,9 @@ void DroughtStateRun(void)
         {
             gWeatherPtr->droughtTimer = 0;
             SetDroughtColorMap(gWeatherPtr->droughtBrightnessStage++);
-            if (gWeatherPtr->droughtBrightnessStage > 5)
+            // Ashen Requiem: ramp up to a steady glare (stage 3) and hold it. Vanilla went to 5 and then pulsed
+            // between 2 and 5 forever, a bright flicker that's hard on the eyes (and a photosensitivity risk).
+            if (gWeatherPtr->droughtBrightnessStage > 3)
             {
                 gWeatherPtr->droughtLastBrightnessStage = gWeatherPtr->droughtBrightnessStage;
                 gWeatherPtr->droughtState = 1;
@@ -983,12 +985,7 @@ void DroughtStateRun(void)
         }
         break;
     case 1:
-        gWeatherPtr->droughtTimer = (gWeatherPtr->droughtTimer + 3) & 0x7F;
-        gWeatherPtr->droughtBrightnessStage = ((gSineTable[gWeatherPtr->droughtTimer] - 1) >> 6) + 2;
-        if (gWeatherPtr->droughtBrightnessStage != gWeatherPtr->droughtLastBrightnessStage)
-            SetDroughtColorMap(gWeatherPtr->droughtBrightnessStage);
-        gWeatherPtr->droughtLastBrightnessStage = gWeatherPtr->droughtBrightnessStage;
-        break;
+        break; // Ashen Requiem: no pulsing (see case 0)
     case 2:
         if (++gWeatherPtr->droughtTimer > 5)
         {

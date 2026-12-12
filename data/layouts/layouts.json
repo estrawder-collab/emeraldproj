@@ -9455,6 +9455,61 @@
       "border_filepath": "data/layouts/HollowRoad/border.bin",
       "blockdata_filepath": "data/layouts/HollowRoad/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MERIDIAN_1F",
+      "name": "Meridian_1F_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/Meridian_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Meridian_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MERIDIAN_2F",
+      "name": "Meridian_2F_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/Meridian_2F/border.bin",
+      "blockdata_filepath": "data/layouts/Meridian_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MERIDIAN_3F",
+      "name": "Meridian_3F_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/Meridian_3F/border.bin",
+      "blockdata_filepath": "data/layouts/Meridian_3F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MERIDIAN_4F",
+      "name": "Meridian_4F_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/Meridian_4F/border.bin",
+      "blockdata_filepath": "data/layouts/Meridian_4F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MERIDIAN_ROOF",
+      "name": "Meridian_Roof_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/Meridian_Roof/border.bin",
+      "blockdata_filepath": "data/layouts/Meridian_Roof/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

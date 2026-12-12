@@ -276,7 +276,7 @@ void Drought_Main(void)
         break;
     case 4:
         DroughtStateRun();
-        if (gWeatherPtr->droughtBrightnessStage == 6)
+        if (gWeatherPtr->droughtState == 1) // Ashen Requiem: the glare holds at stage 3 (field_weather.c), no pulse to 6
         {
             gWeatherPtr->weatherGfxLoaded = TRUE;
             gWeatherPtr->initStep++;

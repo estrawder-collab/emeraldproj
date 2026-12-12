@@ -744,14 +744,14 @@
 #define FLAG_ASHEN_MAGEARNA_CAUGHT 0x2B1 // Ashen Requiem: caught Magearna in the Relay
 #define FLAG_HIDE_RELAY_DEMON 0x2B2 // Ashen Requiem: Demon at the Static camp (after the boss)
 #define FLAG_ASHEN_RELAY_ROTOM 0x2B3 // Ashen Requiem: got Rotom from Demon
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_ASHEN_BEAT_MERIDIAN_SABLE 0x2B4 // Ashen Requiem: beat Sable on the Meridian 1F
+#define FLAG_ASHEN_BEAT_MERIDIAN_MOIRA 0x2B5 // Ashen Requiem: beat Moira on the Meridian 2F
+#define FLAG_ASHEN_BEAT_MERIDIAN_VERA 0x2B6 // Ashen Requiem: beat Vera on the Meridian 3F
+#define FLAG_ASHEN_BEAT_MERIDIAN_VARRICK 0x2B7 // Ashen Requiem: beat Varrick on the Meridian 4F
+#define FLAG_ASHEN_BEAT_MERIDIAN_AUREL 0x2B8 // Ashen Requiem: beat Aurel on the Meridian roof
+#define FLAG_HIDE_MERIDIAN_RESHIRAM 0x2B9 // Ashen Requiem: Reshiram on the Meridian roof (BURN, after Aurel, until caught)
+#define FLAG_HIDE_MERIDIAN_ZEKROM 0x2BA // Ashen Requiem: Zekrom on the Meridian roof (SEAL, after Aurel, until caught)
+#define FLAG_ASHEN_RESHIRAM_CAUGHT 0x2BB // Ashen Requiem: caught Reshiram on the Meridian
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
@@ -1244,12 +1244,12 @@
 #define FLAG_ASHEN_PW_GOT_SHINY_CHARM 0x4A6 // Ashen Requiem: password (ashen_passwords.c)
 #define FLAG_ASHEN_PW_GOT_MINTS 0x4A7 // Ashen Requiem: password (ashen_passwords.c)
 #define FLAG_ASHEN_PW_GOT_POWER_PACK 0x4A8 // Ashen Requiem: password (ashen_passwords.c)
-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
+#define FLAG_ASHEN_ZEKROM_CAUGHT 0x4A9 // Ashen Requiem: caught Zekrom on the Meridian
+#define FLAG_HIDE_MERIDIAN_MARA 0x4AA // Ashen Requiem: Mara with her father on the Meridian roof (SEAL only)
+#define FLAG_ITEM_MERIDIAN_2F 0x4AB // Ashen Requiem: Meridian 2F item ball
+#define FLAG_ITEM_MERIDIAN_3F 0x4AC // Ashen Requiem: Meridian 3F item ball
+#define FLAG_ITEM_MERIDIAN_4F 0x4AD // Ashen Requiem: Meridian 4F item ball
+#define FLAG_ITEM_MERIDIAN_ROOF 0x4AE // Ashen Requiem: Meridian roof item ball
 #define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
 #define FLAG_ASHEN_NUZLOCKE_AREAS_START 0x4B0 // 48 flags, one per Ashen MAPSEC (MAPSEC - MAPSEC_SALTGATE_DOCKS)
 #define FLAG_ASHEN_NUZLOCKE_AREA_00 0x4B0 // Ashen Requiem: nuzlocke, encounter used in area 0

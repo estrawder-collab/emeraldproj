@@ -1246,6 +1246,11 @@
     "Mirewood",
     "Mirewood_PumpHouse",
     "Relay_Entrance",
-    "Relay_Inside"
+    "Relay_Inside",
+    "Meridian_1F",
+    "Meridian_2F",
+    "Meridian_3F",
+    "Meridian_4F",
+    "Meridian_Roof"
   ]
 }

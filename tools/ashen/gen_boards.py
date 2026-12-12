@@ -113,6 +113,7 @@ def main():
     # NB: a vanilla map that shares a layout but can't be reached doesn't count
     # Gardenshade's tunnel has a warp (to MIREWOOD) but stays boarded: its OnLoad script opens it at story 39
     warped.get('LAYOUT_GARDENSHADE', set()).discard((8, 1))
+    warped.get('LAYOUT_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F', set()).discard((16, 1))   # the Meridian stairs, opened at story 39
     warped.get('LAYOUT_LILYCOVE_CITY', set()).discard((12, 32))   # the Relay door, opened at story 39 the same way
     for lid in maps_of:
         lay = layouts_json[lid]

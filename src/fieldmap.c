@@ -1124,7 +1124,7 @@ static void UNUSED ApplyGlobalTintToPaletteSlot(u8 slot, u8 count)
 // are untouched. Preview the same math with
 // ASHEN_TINT=sat,r,g,b (e.g. 200,250,205,170) in tools/ashen/render_map.py.
 // Every write of tileset colors into gPlttBufferUnfaded must call AshenTintBgPalettes.
-enum { ASHEN_TINT_WITHERED, ASHEN_TINT_MEMORY, ASHEN_TINT_ASH, ASHEN_TINT_MIRE, ASHEN_TINT_NONE };
+enum { ASHEN_TINT_WITHERED, ASHEN_TINT_MEMORY, ASHEN_TINT_ASH, ASHEN_TINT_MIRE, ASHEN_TINT_EMBER, ASHEN_TINT_STORM, ASHEN_TINT_NONE };
 struct AshenTint
 {
     s16 sat;        // 0 keeps colors, 256 is full grey
@@ -1137,6 +1137,8 @@ static const struct AshenTint sAshenTints[] =
     [ASHEN_TINT_MEMORY]   = {256, 240, 228, 200}, // sepia-grey flashback
     [ASHEN_TINT_ASH]      = {236, 226, 214, 204}, // burnt-out grey (BURN ending)
     [ASHEN_TINT_MIRE]     = {140, 236, 236, 150}, // swamp murk, olive water (Mirewood after the SEAL)
+    [ASHEN_TINT_EMBER]    = {170, 256, 176, 130}, // fire-lit stone (the Meridian after the BURN)
+    [ASHEN_TINT_STORM]    = {150, 186, 200, 256}, // storm light (the Meridian after the SEAL)
     [ASHEN_TINT_NONE]     = {0, 256, 256, 256},
 };
 
@@ -1191,6 +1193,14 @@ static u32 GetAshenTint(u32 *strength)
         if (FlagGet(FLAG_REQUIEM_BURN))
             return ASHEN_TINT_ASH;
         return ASHEN_TINT_MIRE;
+    case MAP_MERIDIAN_1F:   // postgame finale: the mast is fire-lit after the BURN, storm-lit after the SEAL
+    case MAP_MERIDIAN_2F:
+    case MAP_MERIDIAN_3F:
+    case MAP_MERIDIAN_4F:
+    case MAP_MERIDIAN_ROOF:
+        if (FlagGet(FLAG_REQUIEM_BURN))
+            return ASHEN_TINT_EMBER;
+        return ASHEN_TINT_STORM;
     }
     *strength = 0;
     return ASHEN_TINT_NONE;

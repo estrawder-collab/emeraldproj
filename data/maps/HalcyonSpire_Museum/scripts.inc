@@ -1,14 +1,46 @@
 @ Ashen Requiem: Museum of Renewal (Lilycove museum 1F layout). Halcyon's version of the city's history.
 
 HalcyonSpire_Museum_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, HalcyonSpire_Museum_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, HalcyonSpire_Museum_OnTransition
 	.byte 0
 
+@ Postgame: the "closed" upstairs (16,1) is the stairwell of the MERIDIAN, Halcyon's old siren mast. Boarded
+@ (gen_boards.py) until story 39; then the stairs come back and the curator stands aside.
+HalcyonSpire_Museum_OnLoad:
+	goto_if_lt VAR_ASHEN_STORY, 39, HalcyonSpire_Museum_OnLoadEnd
+	setmetatile 16, 1, 0x20E, FALSE
+HalcyonSpire_Museum_OnLoadEnd:
+	end
+
+HalcyonSpire_Museum_OnTransition:
+	goto_if_lt VAR_ASHEN_STORY, 39, HalcyonSpire_Museum_OnTransitionEnd
+	setobjectxyperm LOCALID_SPIRE_MUSEUM_CURATOR, 17, 2
+	setobjectmovementtype LOCALID_SPIRE_MUSEUM_CURATOR, MOVEMENT_TYPE_FACE_LEFT
+HalcyonSpire_Museum_OnTransitionEnd:
+	end
+
 HalcyonSpire_Museum_EventScript_Guide::
+	goto_if_ge VAR_ASHEN_STORY, 39, HalcyonSpire_Museum_EventScript_GuidePost
 	msgbox HalcyonSpire_Museum_Text_Guide, MSGBOX_NPC
 	end
 
+HalcyonSpire_Museum_EventScript_GuidePost::
+	msgbox HalcyonSpire_Museum_Text_GuidePost, MSGBOX_NPC
+	end
+
 HalcyonSpire_Museum_EventScript_Curator::
+	goto_if_ge VAR_ASHEN_STORY, 39, HalcyonSpire_Museum_EventScript_CuratorPost
 	msgbox HalcyonSpire_Museum_Text_Curator, MSGBOX_NPC
+	end
+
+HalcyonSpire_Museum_EventScript_CuratorPost::
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_Museum_EventScript_CuratorSeal
+	msgbox HalcyonSpire_Museum_Text_CuratorBurn, MSGBOX_NPC
+	end
+
+HalcyonSpire_Museum_EventScript_CuratorSeal::
+	msgbox HalcyonSpire_Museum_Text_CuratorSeal, MSGBOX_NPC
 	end
 
 HalcyonSpire_Museum_EventScript_Kid::
@@ -63,6 +95,26 @@ HalcyonSpire_Museum_Text_Guide:
 	.string "Welcome to the MUSEUM OF RENEWAL!\n"
 	.string "The upstairs gallery is closed\l"
 	.string "for the ceremony.$"
+
+HalcyonSpire_Museum_Text_GuidePost:
+	.string "The upstairs was never a gallery.\n"
+	.string "The stairs go up the MERIDIAN, the\l"
+	.string "old siren mast. It's open now.$"
+
+HalcyonSpire_Museum_Text_CuratorBurn:
+	.string "I wrote every caption in here.\n"
+	.string "Now I let people climb the stairs\l"
+	.string "I kept locked.\p"
+	.string "The ELITE FOUR went up last night.\n"
+	.string "So did someone in handcuffs.$"
+
+HalcyonSpire_Museum_Text_CuratorSeal:
+	.string "The inquiry asked for my captions.\n"
+	.string "All of them. I gave them the stairs\l"
+	.string "instead.\p"
+	.string "The ELITE FOUR are up there giving\n"
+	.string "statements. And the DIRECTOR, with\l"
+	.string "his daughter.$"
 
 HalcyonSpire_Museum_Text_Curator:
 	.string "Every exhibit here was approved by\n"

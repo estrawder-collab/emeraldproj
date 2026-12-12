@@ -147,6 +147,17 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (stamped PROPERTY OF A. THANE). Trainers recycle Route 123 slots. Flags 0x2A9-0x2B3, item balls reuse New Mauville's.
   Headless: door boarded at 38 / open at 39, Wire flow, sight, both bosses, both legendaries appear + battles start,
   walk back out, Demon + Rotom. check_reach can't press the barrier switches, so Relay_Inside's UNREACHED list is fine.
+- Done: THE MERIDIAN, postgame finale (`tools/ashen/gen_postgame_meridian.py`, re-runnable: rewrites its five maps, layouts and
+  scripts). Halcyon's old siren mast behind the Museum of Renewal; at 03:12 the sirens never sounded. From story 39 the museum's
+  boarded stairs (16,1) come back (HalcyonSpire_Museum OnLoad, metatile 0x20E; gen_boards keeps them boarded otherwise) and the
+  curator stands aside (17,2). NOT vanilla maps: LAYOUT_MERIDIAN_1F-4F/_ROOF are built from Sky Pillar pieces (General +
+  Pacifidlog) with new floor plans (`build()`: chasm rectangles, boulder lines, doors in the top wall). 1F SABLE (+ Lantern
+  Press medic by the entrance), 2F MOIRA (crater ring, item inside), 3F VERA (split chasm, switchbacks), 4F VARRICK (rubble
+  walls); each blocks the stairs up, steps aside after the win (flags 0x2B4-0x2B7, setobjectxyperm on transition) and offers a
+  rematch after. ROOF: AUREL (lv 88-90). BURN: ash weather, RESHIRAM lv70 rises from the smoke; SEAL: rain (no lightning),
+  MARA escorts him, he sounds the siren, ZEKROM lv70. Tints ASHEN_TINT_EMBER (Burn) / _STORM (Seal) on all five maps. Trainers
+  recycle Route 132 slots (GILBERT/DANA/RONALD/KIYO/PAXTON). Flags 0x2B4-0x2BB, 0x4A9-0x4AE. Headless: museum stairs, all five
+  floors walked (path.py routes), Sable battle + step aside, every Elite's intro, both Aurel fights, both legendaries appear.
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
@@ -227,8 +238,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   gates, Bram's holes, Vesper's statues, Skye's rooms and out of Nadia's maze); Floodgate Road, Pylon Walk and Glassfields
   fixes confirmed on foot; Seal sets FLAG_REQUIEM_SEAL only; Seal lines checked for Maelis, Ilse, Mara and all leaders.
   Celina (Glassfields) and Vivian (Nadia's gym) were female trainers with male battle pics: now Pokemon Ranger F / Lass.
-  Not changed: Gen 8+ obedience still goes by vanilla badge thresholds (traded
-  or Mon-Tools-added mons over the met-level limit disobey until badge 8); a big follower (e.g. Rayquaza) hides NPCs
+  Obedience now follows the level cap (`GetAttackerObedienceForAction`, battle_util.c): a POKeMON obeys while its level is at
+  or below `GetCurrentLevelCap()` (ten badges, then the League; no limit once Champion), whoever its OT is, so Wonder Trade
+  and MON TOOLS mons at the cap obey. Drought weather (Bram's gym) holds a steady glare instead of pulsing (field_weather.c
+  DroughtStateRun, Drought_Main): the vanilla flicker was harsh and a photosensitivity risk. A big follower (e.g. Rayquaza) hides NPCs
   behind it and takes A presses meant for the tile it stands on.
 - TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) and a
   second one in the player's flat (SaltgateDocks_PlayerFlat, LOCALID_FLAT_CANDY at 1,6) give 99 RARE CANDY every time
@@ -293,7 +306,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2B3, 0x493-0x4A8, 0x4B0-0x4DF are used now; next free: 0x2B4+ (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x493-0x4AE, 0x4B0-0x4DF are used now; next free: 0x2D9, 0x4E0+ (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a

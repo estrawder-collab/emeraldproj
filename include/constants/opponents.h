@@ -1043,6 +1043,11 @@
 #define TRAINER_RELAY_PRAKASH              TRAINER_JONAS
 #define TRAINER_RELAY_KINDLE               TRAINER_KAYLEY
 #define TRAINER_RELAY_HASK                 TRAINER_KINDRA
+#define TRAINER_MERIDIAN_SABLE             TRAINER_GILBERT
+#define TRAINER_MERIDIAN_MOIRA             TRAINER_DANA
+#define TRAINER_MERIDIAN_VERA              TRAINER_RONALD
+#define TRAINER_MERIDIAN_VARRICK           TRAINER_KIYO
+#define TRAINER_MERIDIAN_AUREL             TRAINER_PAXTON
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

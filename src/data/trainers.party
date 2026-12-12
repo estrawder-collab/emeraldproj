@@ -3295,18 +3295,76 @@ Wailmer
 Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Ashen Requiem: recycled as TRAINER_MERIDIAN_SABLE */
 === TRAINER_GILBERT ===
-Name: GILBERT
-Class: Swimmer M
-Pic: Swimmer M
+Name: SABLE
+Class: Elite Four
+Pic: Elite Four Sidney
 Gender: Male
-Music: Swimmer
+Music: Elite Four
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
+Mugshot: Purple
 
-Sharpedo
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Umbreon @ Leftovers
+Level: 86
+Ability: Inner Focus
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Wish
+- Protect
+- Toxic
+
+Krookodile @ Choice Scarf
+Level: 86
+Ability: Moxie
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Knock Off
+- Stone Edge
+- Close Combat
+
+Weavile @ Focus Sash
+Level: 86
+Ability: Pressure
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Ice Shard
+- Triple Axel
+- Low Kick
+
+Grimmsnarl @ Light Clay
+Level: 87
+Ability: Prankster
+Nature: Careful
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Reflect
+- Light Screen
+- Spirit Break
+- Thunder Wave
+
+Absol @ Dim Core Shard
+Level: 87
+Ability: Super Luck
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sucker Punch
+- Knock Off
+- Swords Dance
+- Play Rough
+
+Hydreigon @ Life Orb
+Level: 88
+Ability: Levitate
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Dark Pulse
+- Flash Cannon
+- Fire Blast
 
 === TRAINER_FRANKLIN ===
 Name: FRANKLIN
@@ -3480,18 +3538,76 @@ Machoke
 Level: 32
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
+/* Ashen Requiem: recycled as TRAINER_MERIDIAN_VARRICK */
 === TRAINER_KIYO ===
-Name: KIYO
-Class: Black Belt
-Pic: Black Belt
+Name: VARRICK
+Class: Elite Four
+Pic: Elite Four Drake
 Gender: Male
-Music: Intense
+Music: Elite Four
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
+Mugshot: Blue
 
-Hariyama
-Level: 34
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Haxorus @ Lum Berry
+Level: 86
+Ability: Mold Breaker
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Outrage
+- Earthquake
+- Close Combat
+
+Kommo-o @ Throat Spray
+Level: 86
+Ability: Bulletproof
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Clangorous Soul
+- Clanging Scales
+- Aura Sphere
+- Flamethrower
+
+Goodra @ Assault Vest
+Level: 86
+Ability: Sap Sipper
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Fire Blast
+- Thunderbolt
+- Sludge Bomb
+
+Dragonite @ Heavy-Duty Boots
+Level: 87
+Ability: Multiscale
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Extreme Speed
+- Earthquake
+- Fire Punch
+
+Garchomp @ Rocky Helmet
+Level: 87
+Ability: Rough Skin
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Swords Dance
+- Scale Shot
+- Earthquake
+- Stone Edge
+
+Salamence @ Dim Core Shard
+Level: 88
+Ability: Intimidate
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Dual Wingbeat
+- Earthquake
+- Outrage
 
 /* Ashen Requiem: recycled as TRAINER_REACH_GRIT */
 === TRAINER_KOICHI ===
@@ -6995,38 +7111,76 @@ Tentacruel
 Level: 35
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
+/* Ashen Requiem: recycled as TRAINER_MERIDIAN_VERA */
 === TRAINER_RONALD ===
-Name: RONALD
-Class: Fisherman
-Pic: Fisherman
-Gender: Male
-Music: Hiker
+Name: VERA
+Class: Elite Four
+Pic: Elite Four Glacia
+Gender: Female
+Music: Elite Four
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
+Mugshot: Blue
 
-Magikarp
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Abomasnow @ Light Clay
+Level: 86
+Ability: Snow Warning
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aurora Veil
+- Blizzard
+- Giga Drain
+- Earth Power
 
-Gyarados
-Level: 21
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Cloyster @ White Herb
+Level: 86
+Ability: Skill Link
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shell Smash
+- Icicle Spear
+- Rock Blast
+- Ice Shard
 
-Gyarados
-Level: 23
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lapras @ Leftovers
+Level: 86
+Ability: Water Absorb
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Freeze-Dry
+- Hydro Pump
+- Thunderbolt
+- Sparkling Aria
 
-Gyarados
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Mamoswine @ Dim Core Shard
+Level: 87
+Ability: Thick Fat
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Crash
+- Earthquake
+- Ice Shard
+- Knock Off
 
-Gyarados
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Frosmoth @ Heavy-Duty Boots
+Level: 87
+Ability: Ice Scales
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Quiver Dance
+- Ice Beam
+- Bug Buzz
+- Giga Drain
 
-Gyarados
-Level: 35
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Baxcalibur @ Loaded Dice
+Level: 88
+Ability: Thermal Exchange
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Glaive Rush
+- Icicle Spear
+- Earthquake
+- Dragon Dance
 
 === TRAINER_JACOB ===
 Name: JACOB
@@ -8884,18 +9038,76 @@ Seaking
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Ashen Requiem: recycled as TRAINER_MERIDIAN_MOIRA */
 === TRAINER_DANA ===
-Name: DANA
-Class: Swimmer F
-Pic: Swimmer F
+Name: MOIRA
+Class: Elite Four
+Pic: Elite Four Phoebe
 Gender: Female
-Music: Swimmer
+Music: Elite Four
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
+Mugshot: Green
 
-Azumarill
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Froslass @ Focus Sash
+Level: 86
+Ability: Cursed Body
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spikes
+- Ice Beam
+- Shadow Ball
+- Will-O-Wisp
+
+Gengar @ Life Orb
+Level: 86
+Ability: Cursed Body
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Wave
+- Focus Blast
+- Nasty Plot
+
+Ceruledge @ Dim Rad Stim
+Level: 86
+Ability: Flash Fire
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bitter Blade
+- Poltergeist
+- Close Combat
+- Swords Dance
+
+Dusknoir @ Leftovers
+Level: 87
+Ability: Frisk
+Nature: Impish
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poltergeist
+- Earthquake
+- Will-O-Wisp
+- Pain Split
+
+Gholdengo @ Choice Specs
+Level: 87
+Ability: Good as Gold
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Make It Rain
+- Shadow Ball
+- Focus Blast
+- Trick
+
+Dragapult @ Choice Band
+Level: 88
+Ability: Clear Body
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Darts
+- Phantom Force
+- U-turn
+- Sucker Punch
 
 === TRAINER_SIENNA ===
 Name: SIENNA
@@ -12356,22 +12568,76 @@ Treecko
 Level: 15
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
+/* Ashen Requiem: recycled as TRAINER_MERIDIAN_AUREL */
 === TRAINER_PAXTON ===
-Name: PAXTON
-Class: Expert
-Pic: Expert M
+Name: AUREL
+Class: Champion
+Pic: Steven
 Gender: Male
-Music: Intense
+Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
+Mugshot: Yellow
 
-Swellow
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Genesect @ Choice Scarf
+Level: 88
+Ability: Download
+Nature: Naive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- U-turn
+- Iron Head
+- Flamethrower
+- Thunderbolt
 
-Breloom
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Kingambit @ Black Glasses
+Level: 88
+Ability: Supreme Overlord
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Archaludon @ Leftovers
+Level: 89
+Ability: Stamina
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flash Cannon
+- Draco Meteor
+- Body Press
+- Thunderbolt
+
+Porygon-Z @ Choice Specs
+Level: 89
+Ability: Adaptability
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Shadow Ball
+
+Metagross @ Dim Rad Stim
+Level: 89
+Ability: Clear Body
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
+
+Magnezone @ Molten Core Shard
+Level: 90
+Ability: Magnet Pull
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Body Press
 
 === TRAINER_ISABELLA ===
 Name: ISABELLA

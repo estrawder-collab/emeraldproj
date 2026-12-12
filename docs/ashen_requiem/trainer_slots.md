@@ -184,3 +184,8 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_JONAS | TRAINER_RELAY_PRAKASH | Halcyon Relay (SEAL: Halcyon wipe crew) |
 | TRAINER_KAYLEY | TRAINER_RELAY_KINDLE | Halcyon Relay generator (BURN: Sister Kindle) |
 | TRAINER_KINDRA | TRAINER_RELAY_HASK | Halcyon Relay generator (SEAL: Orin Hask, chief network engineer) |
+| TRAINER_GILBERT | TRAINER_MERIDIAN_SABLE | Meridian 1F (Elite SABLE, postgame) |
+| TRAINER_DANA | TRAINER_MERIDIAN_MOIRA | Meridian 2F (Elite MOIRA, postgame) |
+| TRAINER_RONALD | TRAINER_MERIDIAN_VERA | Meridian 3F (Elite VERA, postgame) |
+| TRAINER_KIYO | TRAINER_MERIDIAN_VARRICK | Meridian 4F (Elite VARRICK, postgame) |
+| TRAINER_PAXTON | TRAINER_MERIDIAN_AUREL | Meridian roof (AUREL THANE, postgame finale) |

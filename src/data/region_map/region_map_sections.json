@@ -1734,6 +1734,10 @@
     {
       "id": "MAPSEC_HALCYON_RELAY",
       "name": "HALCYON RELAY"
+    },
+    {
+      "id": "MAPSEC_THE_MERIDIAN",
+      "name": "THE MERIDIAN"
     }
   ]
 }
