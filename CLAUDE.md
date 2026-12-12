@@ -477,6 +477,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   shipyard wall (hooks, monitors, parts bank), the flooded dry dock behind harbor railings (34d/34e/347/268/356, gap
   357/355), a yellow gangway (35b) over the water to Dex at its end (11,4), the yard with crate stacks; door 3-4,16.
   Every gym is now on its own floor plan (tier 4 done).
+- Sweep after the gym redesign (Dec 2026): check_maps 6 known, check_edges 0, check_reach / check_routes only the known
+  exceptions (puzzle gyms, raft/dive/falls, scripted props, Brineworks fence, Hollow Road via Hollow Wood, Relay barriers);
+  all 89 maps of our group load headless (warp in at their first warp, player free, on the right map).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
