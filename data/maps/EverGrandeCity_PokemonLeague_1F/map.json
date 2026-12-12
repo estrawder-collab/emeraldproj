@@ -1,7 +1,7 @@
 {
   "id": "MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
   "name": "EverGrandeCity_PokemonLeague_1F",
-  "layout": "LAYOUT_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
+  "layout": "LAYOUT_ASHEN_LEAGUE_LOBBY",
   "music": "MUS_POKE_CENTER",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_CORE",
@@ -31,7 +31,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
-      "x": 16,
+      "x": 10,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -45,7 +45,7 @@
     {
       "local_id": "LOCALID_LEAGUE_GUARD_1",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 8,
+      "x": 15,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -59,7 +59,7 @@
     {
       "local_id": "LOCALID_LEAGUE_GUARD_2",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 11,
+      "x": 18,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -73,28 +73,28 @@
   ],
   "warp_events": [
     {
-      "x": 9,
-      "y": 11,
+      "x": 11,
+      "y": 13,
       "elevation": 3,
       "dest_map": "MAP_THE_CORE",
       "dest_warp_id": "2"
     },
     {
-      "x": 10,
-      "y": 11,
+      "x": 12,
+      "y": 13,
       "elevation": 3,
       "dest_map": "MAP_THE_CORE",
       "dest_warp_id": "3"
     },
     {
-      "x": 9,
+      "x": 16,
       "y": 1,
       "elevation": 3,
       "dest_map": "MAP_EVER_GRANDE_CITY_HALL5",
       "dest_warp_id": "0"
     },
     {
-      "x": 10,
+      "x": 17,
       "y": 1,
       "elevation": 3,
       "dest_map": "MAP_EVER_GRANDE_CITY_HALL5",

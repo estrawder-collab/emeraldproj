@@ -1,7 +1,7 @@
 {
   "id": "MAP_EVER_GRANDE_CITY_DRAKES_ROOM",
   "name": "EverGrandeCity_DrakesRoom",
-  "layout": "LAYOUT_EVER_GRANDE_CITY_DRAKES_ROOM",
+  "layout": "LAYOUT_ASHEN_ELITE_VARRICK",
   "music": "MUS_VICTORY_ROAD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_CORE",
@@ -17,7 +17,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_DRAKE",
-      "x": 6,
+      "x": 8,
       "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -31,14 +31,14 @@
   ],
   "warp_events": [
     {
-      "x": 6,
-      "y": 13,
+      "x": 8,
+      "y": 19,
       "elevation": 3,
       "dest_map": "MAP_EVER_GRANDE_CITY_HALL3",
       "dest_warp_id": "1"
     },
     {
-      "x": 6,
+      "x": 8,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_EVER_GRANDE_CITY_HALL4",

@@ -10104,6 +10104,94 @@
       "border_filepath": "data/layouts/SaltgateGym/border.bin",
       "blockdata_filepath": "data/layouts/SaltgateGym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHEN_ELITE_SABLE",
+      "name": "AshenEliteSable_Layout",
+      "width": 17,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_EliteFour",
+      "border_filepath": "data/layouts/AshenEliteSable/border.bin",
+      "blockdata_filepath": "data/layouts/AshenEliteSable/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHEN_ELITE_MOIRA",
+      "name": "AshenEliteMoira_Layout",
+      "width": 17,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_EliteFour",
+      "border_filepath": "data/layouts/AshenEliteMoira/border.bin",
+      "blockdata_filepath": "data/layouts/AshenEliteMoira/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHEN_ELITE_VERA",
+      "name": "AshenEliteVera_Layout",
+      "width": 17,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_EliteFour",
+      "border_filepath": "data/layouts/AshenEliteVera/border.bin",
+      "blockdata_filepath": "data/layouts/AshenEliteVera/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHEN_ELITE_VARRICK",
+      "name": "AshenEliteVarrick_Layout",
+      "width": 17,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_EliteFour",
+      "border_filepath": "data/layouts/AshenEliteVarrick/border.bin",
+      "blockdata_filepath": "data/layouts/AshenEliteVarrick/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHEN_LEAGUE_HALL",
+      "name": "AshenLeagueHall_Layout",
+      "width": 15,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_EliteFour",
+      "border_filepath": "data/layouts/AshenLeagueHall/border.bin",
+      "blockdata_filepath": "data/layouts/AshenLeagueHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHEN_LEAGUE_HALL_LONG",
+      "name": "AshenLeagueHallLong_Layout",
+      "width": 15,
+      "height": 24,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_EliteFour",
+      "border_filepath": "data/layouts/AshenLeagueHallLong/border.bin",
+      "blockdata_filepath": "data/layouts/AshenLeagueHallLong/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHEN_LEAGUE_LOBBY",
+      "name": "AshenLeagueLobby_Layout",
+      "width": 23,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonCenter",
+      "border_filepath": "data/layouts/AshenLeagueLobby/border.bin",
+      "blockdata_filepath": "data/layouts/AshenLeagueLobby/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHEN_CHAMPION",
+      "name": "AshenChampion_Layout",
+      "width": 19,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_EliteFour",
+      "border_filepath": "data/layouts/AshenChampion/border.bin",
+      "blockdata_filepath": "data/layouts/AshenChampion/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

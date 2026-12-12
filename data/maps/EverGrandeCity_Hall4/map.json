@@ -1,7 +1,7 @@
 {
   "id": "MAP_EVER_GRANDE_CITY_HALL4",
   "name": "EverGrandeCity_Hall4",
-  "layout": "LAYOUT_EVER_GRANDE_CITY_HALL4",
+  "layout": "LAYOUT_ASHEN_LEAGUE_HALL_LONG",
   "music": "MUS_VICTORY_ROAD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_CORE",
@@ -17,14 +17,14 @@
   "object_events": [],
   "warp_events": [
     {
-      "x": 5,
-      "y": 33,
+      "x": 3,
+      "y": 23,
       "elevation": 3,
       "dest_map": "MAP_EVER_GRANDE_CITY_DRAKES_ROOM",
       "dest_warp_id": "1"
     },
     {
-      "x": 5,
+      "x": 11,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM",

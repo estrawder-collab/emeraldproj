@@ -1,7 +1,7 @@
 {
   "id": "MAP_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
   "name": "EverGrandeCity_ChampionsRoom",
-  "layout": "LAYOUT_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
+  "layout": "LAYOUT_ASHEN_CHAMPION",
   "music": "MUS_VICTORY_ROAD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_CORE",
@@ -18,7 +18,7 @@
     {
       "local_id": "LOCALID_CHAMPIONS_ROOM_WALLACE",
       "graphics_id": "OBJ_EVENT_GFX_STEVEN",
-      "x": 6,
+      "x": 9,
       "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -32,7 +32,7 @@
     {
       "local_id": "LOCALID_CHAMPIONS_ROOM_RIVAL",
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
-      "x": 6,
+      "x": 9,
       "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
@@ -46,7 +46,7 @@
     {
       "local_id": "LOCALID_CHAMPIONS_ROOM_BIRCH",
       "graphics_id": "OBJ_EVENT_GFX_ANABEL",
-      "x": 6,
+      "x": 9,
       "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
@@ -60,14 +60,14 @@
   ],
   "warp_events": [
     {
-      "x": 6,
+      "x": 9,
       "y": 12,
       "elevation": 3,
       "dest_map": "MAP_EVER_GRANDE_CITY_HALL4",
       "dest_warp_id": "1"
     },
     {
-      "x": 6,
+      "x": 9,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_EVER_GRANDE_CITY_HALL_OF_FAME",
