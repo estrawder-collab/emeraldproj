@@ -3,7 +3,7 @@
 // Battle/party addresses are read from pokeemerald.map ($HL_MAP); SB1PTR/HARN are fixed (IWRAM / first EWRAM symbol).
 // Script lines: boot | warp G N X Y | setflag ID | clearflag ID | getflag ID | setvar ID V | getvar ID | tap KEY [N]
 //   | press KEY FRAMES | face KEY | wait N | shot NAME | pos | walk U3,L2 | adv [N] | advw [N] (weakens foes, the lead
-//   can't faint and uses NIGHT SHADE) | lead N | untilfree [N] | heal | item ID [QTY] | wild SPECIES LV [1 = shiny]
+//   can't faint and uses NIGHT SHADE) | lead N | untilfree [N] | heal | give SPECIES LV | item ID [QTY] | wild SPECIES LV [1 = shiny]
 //   | peek NAME N (screenshot + A, N times) | type TEXT (naming screen: starts on upper case, flips to lower after
 //   the first letter, like the game; then OK) | partyhp SLOT [HP]
 // KEY: A B SELECT START RIGHT LEFT UP DOWN (or U D), RR = R button, LL = L button.
@@ -169,6 +169,7 @@ int main(int argc, char **argv)
         }
         else if (!strcmp(op, "partyhp")) { int i = atoi(a); uint32_t ad = PARTIES + i * 100 + 86; if (b[0]) w16(ad, atoi(b)); printf("party %d hp %u/%u\n", i, r16(ad), r16(ad + 2)); }
         else if (!strcmp(op, "heal")) { mailbox(3); printf("heal\n"); }
+        else if (!strcmp(op, "give")) { w16(HARN + 12, atoi(a)); w8(HARN + 7, atoi(b)); w16(HARN + 14, 0); mailbox(2); printf("give %s %s\n", a, b); }
         else if (!strcmp(op, "wild")) { core->busWrite32(core, HARN, 0x41534854); w16(HARN + 12, strtol(a, NULL, 0)); w8(HARN + 7, atoi(b)); w16(HARN + 14, c[0] ? atoi(c) : 0); mailbox(6); printf("wild %s %s\n", a, b); }
         else if (!strcmp(op, "item")) { w16(HARN + 14, strtol(a, NULL, 0)); w8(HARN + 7, b[0] ? atoi(b) : 1); mailbox(5); printf("item %s\n", a); }
         else if (!strcmp(op, "setflag")) { setflag(strtol(a, NULL, 0), 1); printf("setflag %s\n", a); }

@@ -389,6 +389,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   fixed there and in Brineworks' sea. A full object table / no palette or tile room now skips an OWE spawn quietly
   (wild_encounter_ow.c; upstream's assertf stopped debug builds with an error screen), and no OWE spawns while fewer than
   5 object slots are free, so map people, items and trees always have room (Floodgate Road's east end filled up).
+- Trade evolutions without trading: I_USE_EVO_HELD_ITEMS_FROM_BAG is TRUE (Metal Coat, King's Rock, Up-Grade etc. are used
+  from the bag like stones), the plain trade evos use the LINKING CORD (expansion's EVO_ITEM entries; Karrablast/Shelmet got
+  one too, gen_5_families.h). The Lanternrow market stall sells the Cord and every trade item; its shopper explains.
+  Harness: hl.c `give SPECIES LV` (mailbox ASHEN_HARNESS_GIVEMON).
 - Wild Pokemon are overworld-only: `WE_VANILLA_RANDOM` FALSE (no random grass/cave/surf battles; fishing and Rock Smash
   stay). `TryDespawnOWEsCrossingMapConnection` (wild_encounter_ow.c) only clears OWEs when you cross INTO a town/city
   (upstream ran it every step, wiping Saltgate's spawns); standing in tall grass halves an OWE's view distance (sneaking).
