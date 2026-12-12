@@ -9631,6 +9631,17 @@
       "border_filepath": "data/layouts/FloodgateRoad/border.bin",
       "blockdata_filepath": "data/layouts/FloodgateRoad/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SPIRE_ROAD",
+      "name": "SpireRoad_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/SpireRoad/border.bin",
+      "blockdata_filepath": "data/layouts/SpireRoad/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

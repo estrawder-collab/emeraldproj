@@ -358,6 +358,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   house stamped at 32,1 (door 34,6, sign 36,7), old pier into the canal at 43,12 (sign 42,11), berry rows 12-15,5 and
   60-63,11. Cut-tree pockets: (10,4) -> Carbos 10,2; (60,4) -> Revive 61,2; (18,15) -> Zinc 19,17 (a 0x0C6 canopy cell beside
   each cut tree). Cale 8,8, Tammy 6,15, pipefitter 24,11, Myles 40,7, Pat 54,11, Vanessa 63,6, Marcel 70,7 (sight 3).
+  SPIRE ROAD (`tools/ashen/gen_spireroad.py`, own LAYOUT_SPIRE_ROAD, Fortree tileset, no new art): 40x100 forest road. All
+  forest; clearings carved on an even grid (2x2 trees stay whole). In from the Skyway rows 6-11 (road rows 8-9), south at
+  x 18-21 (road 19-20), out east to the Spire on rows 52-59 (road 55-56 = Spire rows 15-16). Clearings: pilgrims' rest
+  24-37,2-15 (Kira 26,9, pilgrim 34,8), marsh 2-15,14-31 (Hayate 14,22, Nest Ball 6,15), meadow 24-35,20-45 (Brandt 24,36,
+  Elise 31,43; pocket 36-37,40-41 behind cut tree 35,40 -> Revive 37,40), hollow 4-15,34-49 (Rook 13,40), pond 24-35,64-79
+  (Holm 25,66, berries 26-29,65), sealed tomb 2-17,82-97 (stamp at 5,84, door/sign 8,87; berries 12-14,84/86). North pocket
+  10-11,2-5 behind cut trees 10,5 / 11,5 (hidden Rare Candy 10,2).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old
