@@ -9543,6 +9543,17 @@
       "border_filepath": "data/layouts/Lanternrow/border.bin",
       "blockdata_filepath": "data/layouts/Lanternrow/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_QUARTER",
+      "name": "OldQuarter_Layout",
+      "width": 36,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/OldQuarter/border.bin",
+      "blockdata_filepath": "data/layouts/OldQuarter/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

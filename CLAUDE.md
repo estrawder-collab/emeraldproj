@@ -302,6 +302,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Purification Tower 12,10/13,10 (NW block), gym 26,10, clinic 24,18 (heal 24,19), mart 27,18. Arrival triggers x 37 rows
   8-13 (rat 32,12, king 34,12, Juno 33,11, Tal 33,13, Wren 35,11); north fence triggers x 18-23 row 1. Pipe King 32,41,
   postgame twins 11,12 / 14,12, Corin 9,11.
+  OLD QUARTER (`tools/ashen/gen_oldquarter.py`, own LAYOUT_OLD_QUARTER; resets gTileset_Petalburg to REV first, then draws
+  GRAVESTONE metatiles into it with tsedit: headstone, stone cross, broken stone, palette 3, COVERED layer): 36x30 cathedral
+  precinct. Cathedral (gym building) door 18,7 over a paved forecourt; ossuary 6,6 in its churchyard (NW); hedge-walled
+  graveyard (SW, gate x 9-10 row 15); memorial garden of crosses (NE, item inside); clinic 26,14 (heal 26,15), mart 30,13;
+  two burnt houses on a lane (doors 23,21 / 29,21, LockedDoor) over the baptismal pool. Roads: west edge rows 12-13 (Hollow
+  Road), east edge rows 16-17 (Pylon Walk); arrival triggers x 1 rows 12-13 (Osric 4,11), east-gate triggers x 35 rows 16-18.
+  Scars use the gen_scars pieces (charred trees 22b-22e, scorched grass 234-240, scorched road 235-242).
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are
