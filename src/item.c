@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_passwords.h"
 #include "item.h"
 #include "berry.h"
 #include "pokeball.h"
@@ -957,7 +958,10 @@ u32 GetItemStatus1Mask(enum Item itemId)
 
 u32 GetItemSellPrice(enum Item itemId)
 {
-    return GetItemPrice(itemId) / ITEM_SELL_FACTOR;
+    u32 price = GetItemPrice(itemId) / ITEM_SELL_FACTOR;
+    if (AshenPW_On(FLAG_ASHEN_PW_NOPENNY))
+        price /= 5; // Ashen Requiem: password nopenny
+    return price;
 }
 
 bool32 IsHoldEffectChoice(enum HoldEffect holdEffect)

@@ -15,6 +15,7 @@
 --   heal               heal the party
 --   credits            play the credits roll from the overworld
 --   item ID [QTY]      add a bag item (numeric id)
+--   wild SPECIES LV [1]  start an ordinary wild battle (1 = shiny)
 --   setvar 0x408B 39 / setflag 0x867 / clearflag 0x867   write save vars and flags
 --   lead N             move party slot N (0-based) to the front
 --   walk U3,L2[ FU]     walk tile by tile (path.py prints these), optional final facing
@@ -209,6 +210,9 @@ local function run(cmd)
   elseif op == "credits" then harness(4, function() end)
   elseif op == "item" then harness(5, function()
       memory.write_u16_le(HARNESS + 14, num(a), BUS); memory.write_u8(HARNESS + 7, num(b) or 1, BUS) end)
+  elseif op == "wild" then harness(6, function()   -- wild SPECIES LV [1 = shiny]: an ordinary wild battle
+      memory.write_u16_le(HARNESS + 12, num(a), BUS); memory.write_u8(HARNESS + 7, num(b), BUS)
+      memory.write_u16_le(HARNESS + 14, num(c) or 0, BUS) end)
   elseif op == "weaken" then weaken(); log("weaken")
   elseif op == "walk" then walk(a, b)
   elseif op == "objs" then log(objdump())

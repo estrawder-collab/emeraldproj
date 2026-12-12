@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_passwords.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -2957,6 +2958,8 @@ u8 GiveCapturedMonToPlayer(struct Pokemon *mon)
 {
     s32 i;
 
+    AshenPW_ApplyObtainedIVs(mon); // Ashen Requiem: password fullivs / emptyivs
+
     SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
     SetMonData(mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);
@@ -3688,7 +3691,8 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, u8 partyIndex, 
                         }
                         // Check use validity.
                         if ((effectFlags & (ITEM4_REVIVE >> 2) && currentHP != 0)
-                              || (!(effectFlags & (ITEM4_REVIVE >> 2)) && currentHP == 0))
+                              || (!(effectFlags & (ITEM4_REVIVE >> 2)) && currentHP == 0)
+                              || AshenNuzlocke_IsDead(mon)) // Ashen Requiem: password nuzlocke, fainted = dead
                         {
                             itemEffectParam++;
                             break;
@@ -4947,6 +4951,8 @@ void MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies)
     u8 bonus;
     u32 currentEVCap = GetCurrentEVCap();
 
+    if (AshenPW_On(FLAG_ASHEN_PW_STOPGAINS))
+        return; // Ashen Requiem: password stopgains
     heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, 0);
     holdEffect = GetItemHoldEffect(heldItem);
 

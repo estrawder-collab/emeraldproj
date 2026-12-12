@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_passwords.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_message.h"
@@ -2294,6 +2295,8 @@ static void Cmd_getexp(void)
                     }
 
                     ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
+                    if (AshenPW_On(FLAG_ASHEN_PW_NOEXP))
+                        gBattleStruct->battlerExpReward = 0; // Ashen Requiem: password noexp
 
                     if (B_EXP_CAP_TYPE == EXP_CAP_HARD && gBattleStruct->battlerExpReward != 0)
                     {
@@ -4070,6 +4073,7 @@ static void Cmd_getmoneyreward(void)
         money = GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentA);
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             money += GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentB);
+        money = AshenPW_MoneyMultiplier(money); // Ashen Requiem: password moneybags / nopenny
         AddMoney(&gSaveBlock1Ptr->money, money);
     }
     else

@@ -205,6 +205,12 @@ gSpecials::
 	def_special AshenMT_CheckWonderTrade
 	def_special AshenMT_DoWonderTrade
 	def_special AshenMT_SetTimeOfDay
+	def_special AshenPW_Enter
+	def_special AshenPW_Apply
+	def_special AshenPW_ConfirmOff
+	def_special AshenPW_SetLevelOffset
+	def_special AshenPW_SetLevelPercent
+	def_special AshenPW_BufferActive
 	def_special BufferPlayerSurname
 	def_special BufferPlayerSurnameWithArticle
 	def_special StartWallyTutorialBattle, waitstate=1

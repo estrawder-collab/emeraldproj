@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_passwords.h"
 #include "data.h"
 #include "main.h"
 #include "battle.h"
@@ -336,6 +337,7 @@ static bool8 CheckSilphScopeInPokemonTower(u16 mapGroup, u16 mapNum)
 
 void BattleSetup_StartWildBattle(void)
 {
+    AshenNuzlocke_OnWildBattleStart(); // Ashen Requiem: password nuzlocke
     if (GetSafariZoneFlag())
         DoSafariBattle();
     else if (CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
@@ -346,6 +348,7 @@ void BattleSetup_StartWildBattle(void)
 
 void BattleSetup_StartDoubleWildBattle(void)
 {
+    AshenNuzlocke_OnWildBattleStart(); // Ashen Requiem: password nuzlocke
     DoStandardWildBattle(TRUE);
 }
 
@@ -692,10 +695,17 @@ static void DowngradeBadPoison(void)
     }
 }
 
+// Ashen Requiem: TRUE in an ordinary wild battle (walking/overworld/fishing), not a scripted one (legendaries, statics)
+bool32 AshenIsNormalWildBattle(void)
+{
+    return gMain.savedCallback == CB2_EndWildBattle;
+}
+
 static void CB2_EndWildBattle(void)
 {
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
+    AshenNuzlocke_OnWildBattleEnd(); // Ashen Requiem: password (nuzlocke uses up the area)
 
     if (IsNPCFollowerWildBattle())
     {
@@ -2232,6 +2242,8 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
         GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
     }
     Free(trainerGen);
+    if (party != gParties[B_TRAINER_PLAYER] && party != gParties[B_TRAINER_PARTNER])
+        AshenPW_AdjustTrainerParty(party, monsCount);   // Ashen Requiem: password (litemode, fullevs, leveloffset...)
 }
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_passwords.h"
 #include "battle.h"
 #include "constants/battle_ai.h"
 #include "battle_ai_items.h"
@@ -32,6 +33,8 @@ bool32 ShouldUseItem(enum BattlerId battler)
 
     if (IsAiVsAiBattle())
         return FALSE;
+    if (AshenPW_On(FLAG_ASHEN_PW_NOITEMS) || AshenPW_On(FLAG_ASHEN_PW_STOPITEMS))
+        return FALSE; // Ashen Requiem: password
 
     // If teaming up with player and Pokemon is on the right, or Pokemon is currently held by Sky Drop
     if ((gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)

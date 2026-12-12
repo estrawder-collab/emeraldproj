@@ -1222,28 +1222,28 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
+#define FLAG_ASHEN_PW_NOITEMS 0x493 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_STOPITEMS 0x494 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_NOPENNY 0x495 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_MONEYBAGS 0x496 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_FULLIVS 0x497 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_EMPTYIVS 0x498 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_NOEXP 0x499 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_STOPGAINS 0x49A // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_OPP0IV 0x49B // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_OPP0EV 0x49C // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_OPP31IV 0x49D // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_OPP252EV 0x49E // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_OPP85EV 0x49F // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_NOROLLS 0x4A0 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_GEN5WEATHER 0x4A1 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_AICHEATS 0x4A2 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_NUZLOCKE 0x4A3 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_DEMON 0x4A4 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_GOT_EXP_SHARE 0x4A5 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_GOT_SHINY_CHARM 0x4A6 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_GOT_MINTS 0x4A7 // Ashen Requiem: password (ashen_passwords.c)
+#define FLAG_ASHEN_PW_GOT_POWER_PACK 0x4A8 // Ashen Requiem: password (ashen_passwords.c)
 #define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
 #define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
 #define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
@@ -1251,54 +1251,55 @@
 #define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
 #define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
 #define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
-#define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
-#define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
-#define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
-#define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
-#define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
-#define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
-#define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
-#define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag
-#define FLAG_UNUSED_0x4BB                                           0x4BB // Unused Flag
-#define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
-#define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
-#define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
-#define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
-#define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
-#define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag
-#define FLAG_UNUSED_0x4C2                                           0x4C2 // Unused Flag
-#define FLAG_UNUSED_0x4C3                                           0x4C3 // Unused Flag
-#define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
-#define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
-#define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
-#define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
-#define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
-#define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
-#define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
-#define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
-#define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
-#define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
-#define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
-#define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
-#define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag
-#define FLAG_UNUSED_0x4D1                                           0x4D1 // Unused Flag
-#define FLAG_UNUSED_0x4D2                                           0x4D2 // Unused Flag
-#define FLAG_UNUSED_0x4D3                                           0x4D3 // Unused Flag
-#define FLAG_UNUSED_0x4D4                                           0x4D4 // Unused Flag
-#define FLAG_UNUSED_0x4D5                                           0x4D5 // Unused Flag
-#define FLAG_UNUSED_0x4D6                                           0x4D6 // Unused Flag
-#define FLAG_UNUSED_0x4D7                                           0x4D7 // Unused Flag
-#define FLAG_UNUSED_0x4D8                                           0x4D8 // Unused Flag
-#define FLAG_UNUSED_0x4D9                                           0x4D9 // Unused Flag
-#define FLAG_UNUSED_0x4DA                                           0x4DA // Unused Flag
-#define FLAG_UNUSED_0x4DB                                           0x4DB // Unused Flag
-#define FLAG_UNUSED_0x4DC                                           0x4DC // Unused Flag
-#define FLAG_UNUSED_0x4DD                                           0x4DD // Unused Flag
-#define FLAG_UNUSED_0x4DE                                           0x4DE // Unused Flag
-#define FLAG_UNUSED_0x4DF                                           0x4DF // Unused Flag
+#define FLAG_ASHEN_NUZLOCKE_AREAS_START 0x4B0 // 48 flags, one per Ashen MAPSEC (MAPSEC - MAPSEC_SALTGATE_DOCKS)
+#define FLAG_ASHEN_NUZLOCKE_AREA_00 0x4B0 // Ashen Requiem: nuzlocke, encounter used in area 0
+#define FLAG_ASHEN_NUZLOCKE_AREA_01 0x4B1 // Ashen Requiem: nuzlocke, encounter used in area 1
+#define FLAG_ASHEN_NUZLOCKE_AREA_02 0x4B2 // Ashen Requiem: nuzlocke, encounter used in area 2
+#define FLAG_ASHEN_NUZLOCKE_AREA_03 0x4B3 // Ashen Requiem: nuzlocke, encounter used in area 3
+#define FLAG_ASHEN_NUZLOCKE_AREA_04 0x4B4 // Ashen Requiem: nuzlocke, encounter used in area 4
+#define FLAG_ASHEN_NUZLOCKE_AREA_05 0x4B5 // Ashen Requiem: nuzlocke, encounter used in area 5
+#define FLAG_ASHEN_NUZLOCKE_AREA_06 0x4B6 // Ashen Requiem: nuzlocke, encounter used in area 6
+#define FLAG_ASHEN_NUZLOCKE_AREA_07 0x4B7 // Ashen Requiem: nuzlocke, encounter used in area 7
+#define FLAG_ASHEN_NUZLOCKE_AREA_08 0x4B8 // Ashen Requiem: nuzlocke, encounter used in area 8
+#define FLAG_ASHEN_NUZLOCKE_AREA_09 0x4B9 // Ashen Requiem: nuzlocke, encounter used in area 9
+#define FLAG_ASHEN_NUZLOCKE_AREA_10 0x4BA // Ashen Requiem: nuzlocke, encounter used in area 10
+#define FLAG_ASHEN_NUZLOCKE_AREA_11 0x4BB // Ashen Requiem: nuzlocke, encounter used in area 11
+#define FLAG_ASHEN_NUZLOCKE_AREA_12 0x4BC // Ashen Requiem: nuzlocke, encounter used in area 12
+#define FLAG_ASHEN_NUZLOCKE_AREA_13 0x4BD // Ashen Requiem: nuzlocke, encounter used in area 13
+#define FLAG_ASHEN_NUZLOCKE_AREA_14 0x4BE // Ashen Requiem: nuzlocke, encounter used in area 14
+#define FLAG_ASHEN_NUZLOCKE_AREA_15 0x4BF // Ashen Requiem: nuzlocke, encounter used in area 15
+#define FLAG_ASHEN_NUZLOCKE_AREA_16 0x4C0 // Ashen Requiem: nuzlocke, encounter used in area 16
+#define FLAG_ASHEN_NUZLOCKE_AREA_17 0x4C1 // Ashen Requiem: nuzlocke, encounter used in area 17
+#define FLAG_ASHEN_NUZLOCKE_AREA_18 0x4C2 // Ashen Requiem: nuzlocke, encounter used in area 18
+#define FLAG_ASHEN_NUZLOCKE_AREA_19 0x4C3 // Ashen Requiem: nuzlocke, encounter used in area 19
+#define FLAG_ASHEN_NUZLOCKE_AREA_20 0x4C4 // Ashen Requiem: nuzlocke, encounter used in area 20
+#define FLAG_ASHEN_NUZLOCKE_AREA_21 0x4C5 // Ashen Requiem: nuzlocke, encounter used in area 21
+#define FLAG_ASHEN_NUZLOCKE_AREA_22 0x4C6 // Ashen Requiem: nuzlocke, encounter used in area 22
+#define FLAG_ASHEN_NUZLOCKE_AREA_23 0x4C7 // Ashen Requiem: nuzlocke, encounter used in area 23
+#define FLAG_ASHEN_NUZLOCKE_AREA_24 0x4C8 // Ashen Requiem: nuzlocke, encounter used in area 24
+#define FLAG_ASHEN_NUZLOCKE_AREA_25 0x4C9 // Ashen Requiem: nuzlocke, encounter used in area 25
+#define FLAG_ASHEN_NUZLOCKE_AREA_26 0x4CA // Ashen Requiem: nuzlocke, encounter used in area 26
+#define FLAG_ASHEN_NUZLOCKE_AREA_27 0x4CB // Ashen Requiem: nuzlocke, encounter used in area 27
+#define FLAG_ASHEN_NUZLOCKE_AREA_28 0x4CC // Ashen Requiem: nuzlocke, encounter used in area 28
+#define FLAG_ASHEN_NUZLOCKE_AREA_29 0x4CD // Ashen Requiem: nuzlocke, encounter used in area 29
+#define FLAG_ASHEN_NUZLOCKE_AREA_30 0x4CE // Ashen Requiem: nuzlocke, encounter used in area 30
+#define FLAG_ASHEN_NUZLOCKE_AREA_31 0x4CF // Ashen Requiem: nuzlocke, encounter used in area 31
+#define FLAG_ASHEN_NUZLOCKE_AREA_32 0x4D0 // Ashen Requiem: nuzlocke, encounter used in area 32
+#define FLAG_ASHEN_NUZLOCKE_AREA_33 0x4D1 // Ashen Requiem: nuzlocke, encounter used in area 33
+#define FLAG_ASHEN_NUZLOCKE_AREA_34 0x4D2 // Ashen Requiem: nuzlocke, encounter used in area 34
+#define FLAG_ASHEN_NUZLOCKE_AREA_35 0x4D3 // Ashen Requiem: nuzlocke, encounter used in area 35
+#define FLAG_ASHEN_NUZLOCKE_AREA_36 0x4D4 // Ashen Requiem: nuzlocke, encounter used in area 36
+#define FLAG_ASHEN_NUZLOCKE_AREA_37 0x4D5 // Ashen Requiem: nuzlocke, encounter used in area 37
+#define FLAG_ASHEN_NUZLOCKE_AREA_38 0x4D6 // Ashen Requiem: nuzlocke, encounter used in area 38
+#define FLAG_ASHEN_NUZLOCKE_AREA_39 0x4D7 // Ashen Requiem: nuzlocke, encounter used in area 39
+#define FLAG_ASHEN_NUZLOCKE_AREA_40 0x4D8 // Ashen Requiem: nuzlocke, encounter used in area 40
+#define FLAG_ASHEN_NUZLOCKE_AREA_41 0x4D9 // Ashen Requiem: nuzlocke, encounter used in area 41
+#define FLAG_ASHEN_NUZLOCKE_AREA_42 0x4DA // Ashen Requiem: nuzlocke, encounter used in area 42
+#define FLAG_ASHEN_NUZLOCKE_AREA_43 0x4DB // Ashen Requiem: nuzlocke, encounter used in area 43
+#define FLAG_ASHEN_NUZLOCKE_AREA_44 0x4DC // Ashen Requiem: nuzlocke, encounter used in area 44
+#define FLAG_ASHEN_NUZLOCKE_AREA_45 0x4DD // Ashen Requiem: nuzlocke, encounter used in area 45
+#define FLAG_ASHEN_NUZLOCKE_AREA_46 0x4DE // Ashen Requiem: nuzlocke, encounter used in area 46
+#define FLAG_ASHEN_NUZLOCKE_AREA_47 0x4DF // Ashen Requiem: nuzlocke, encounter used in area 47
 #define FLAG_UNUSED_0x4E0                                           0x4E0 // Unused Flag
 #define FLAG_UNUSED_0x4E1                                           0x4E1 // Unused Flag
 #define FLAG_UNUSED_0x4E2                                           0x4E2 // Unused Flag

@@ -13,6 +13,7 @@ enum {
     NAMING_SCREEN_CODE,
     NAMING_SCREEN_RIVAL,
     NAMING_SCREEN_SURNAME, // Ashen Requiem
+    NAMING_SCREEN_PASSWORD, // Ashen Requiem: passwords (ashen_passwords.c)
 };
 
 extern void BattleMainCB2(void);

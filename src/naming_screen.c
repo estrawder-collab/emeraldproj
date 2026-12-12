@@ -482,7 +482,7 @@ static void NamingScreen_Init(void)
     sNamingScreen->template = sNamingScreenTemplates[sNamingScreen->templateNum];
     sNamingScreen->currentPage = sNamingScreen->template->initialPage;
     sNamingScreen->inputCharBaseXPos = (DISPLAY_WIDTH - sNamingScreen->template->maxChars * 8) / 2 + 6;
-    if (sNamingScreen->templateNum == NAMING_SCREEN_WALDA)
+    if (sNamingScreen->templateNum == NAMING_SCREEN_WALDA || sNamingScreen->templateNum == NAMING_SCREEN_PASSWORD)
         sNamingScreen->inputCharBaseXPos += 11;
     sNamingScreen->keyRepeatStartDelayCopy = gKeyRepeatStartDelay;
     memset(sNamingScreen->textBuffer, EOS, sizeof(sNamingScreen->textBuffer));
@@ -1797,6 +1797,7 @@ static void (*const sDrawTextEntryBoxFuncs[])(void) =
     [NAMING_SCREEN_CODE]       = DrawNormalTextEntryBox,
     [NAMING_SCREEN_RIVAL]      = DrawNormalTextEntryBox,
     [NAMING_SCREEN_SURNAME]    = DrawNormalTextEntryBox,
+    [NAMING_SCREEN_PASSWORD]   = DrawNormalTextEntryBox,
 };
 
 static void DrawTextEntryBox(void)
@@ -2225,6 +2226,18 @@ static const struct NamingScreenTemplate sSurnameNamingScreenTemplate =
     .title = COMPOUND_STRING("FAMILY NAME?"),
 };
 
+// Ashen Requiem: a password (Reborn-style), 15 characters, typed at a PC
+static const struct NamingScreenTemplate sPasswordScreenTemplate =
+{
+    .copyExistingString = FALSE,
+    .maxChars = 15,
+    .iconFunction = 2,
+    .addGenderIcon = FALSE,
+    .initialPage = KBPAGE_LETTERS_UPPER,
+    .unused = 35,
+    .title = COMPOUND_STRING("PASSWORD?"),
+};
+
 static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
 {
     [NAMING_SCREEN_PLAYER]     = &sPlayerNamingScreenTemplate,
@@ -2235,6 +2248,7 @@ static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
     [NAMING_SCREEN_CODE]       = &sCodeScreenTemplate,
     [NAMING_SCREEN_RIVAL]      = &sRivalNamingScreenTemplate,
     [NAMING_SCREEN_SURNAME]    = &sSurnameNamingScreenTemplate,
+    [NAMING_SCREEN_PASSWORD]   = &sPasswordScreenTemplate,
 };
 
 static const struct OamData sOam_8x8 =

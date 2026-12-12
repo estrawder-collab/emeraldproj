@@ -11,6 +11,9 @@
 #include "credits.h"
 #include "item.h"
 #include "main.h"
+#include "battle_setup.h"
+#include "pokemon.h"
+#include "wild_encounter.h"
 
 #if DEBUG_OVERWORLD_MENU == TRUE
 EWRAM_DATA struct AshenHarness gAshenHarness = {0};
@@ -40,6 +43,15 @@ void AshenHarness_Poll(void)
         break;
     case ASHEN_HARNESS_GIVEITEM:   // item id in .item, quantity in .level
         h->result = AddBagItem(h->item, h->level ? h->level : 1);
+        break;
+    case ASHEN_HARNESS_WILD:
+        CreateWildMon(h->species, h->level);
+        if (h->item == 1)
+        {
+            bool8 shiny = TRUE;
+            SetMonData(&gEnemyParty[0], MON_DATA_IS_SHINY, &shiny);
+        }
+        BattleSetup_StartWildBattle();
         break;
     case ASHEN_HARNESS_CREDITS:
         SetMainCallback2(CB2_StartCreditsSequence);

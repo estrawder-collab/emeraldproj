@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_passwords.h"
 #include "main.h"
 #include "malloc.h"
 #include "battle.h"
@@ -290,6 +291,10 @@ static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
     {
         flags |= AI_FLAG_DOUBLE_BATTLE;
     }
+
+    // Ashen Requiem: password omniscience / aicheats
+    if (trainerId != 0xFFFF && flags != 0 && AshenPW_On(FLAG_ASHEN_PW_AICHEATS))
+        flags |= AI_FLAG_OMNISCIENT;
 
     // Automatically includes AI_FLAG_SMART_MON_CHOICES to improve smart switching
     if (flags & AI_FLAG_SMART_SWITCHING)

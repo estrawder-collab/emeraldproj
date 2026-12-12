@@ -110,6 +110,25 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   MAP_MIREWOOD = Burn set, Seal reads the unused MAP_ROUTE119 entry. Flags 0x2A0-0x2A8. Fern's postgame line points there.
   Checked headless with tools/ashen/hl.c (both endings: tunnel, arrival, pump house, raft to the beach, both bosses, both
   legendaries appearing and starting their battles, NPC/trainer lines).
+- Done: PASSWORDS (Reborn / Rejuvenation style; `src/ashen_passwords.c`, `include/ashen_passwords.h`,
+  `data/scripts/ashen_passwords.inc`). Typed on NAMING_SCREEN_PASSWORD (15 chars, PC icon; the screen always opens on upper
+  case and flips to lower after the first letter, as vanilla). Entered when a new game starts (the ferry asks first:
+  AshenFerryDeck_EventScript_Intro calls EventScript_AshenPasswordsIntro) or at any PC: PASSWORDS is the third PC choice
+  (`CreatePCMultichoice`, script_menu.c; pc.inc cases 0 storage, 1 player's PC, 2 passwords, 3 HoF or log off, 4 log off),
+  with ENTER A PASSWORD / PASSWORDS ON. Case-insensitive except `Demon`. Re-entering an active toggle asks to turn it off.
+  Toggles (FLAG_ASHEN_PW_* 0x493-0x4A4): noitems, stopitems, nopenny, moneybags, fullivs, emptyivs, noexp, stopgains,
+  opp0iv, opp0ev, highstandard/opp31iv, fullevs/opp252ev, flatevs/85evs, nodamageroll (93%), gen5weather, omniscience/
+  aicheats (AI_FLAG_OMNISCIENT), nuzlocke; rivals switch each other off. Packs: litemode, easymode, hardmode, casspack,
+  qol (gifts). Gifts once (0x4A5-0x4A8): freeexpall (EXP. SHARE toggle item), shinycharm, mintyfresh (5 of each mint),
+  powerpack. leveloffset / percentlevel = menus (VAR_ASHEN_PW_LEVEL_OFFSET / _PERCENT, s16). mono<type> or the type name =
+  WONDER TRADE only gives that type (VAR_ASHEN_PW_MONO = type + 1). Built-in already, so just a message: easyhms, nopoisondam,
+  hardcap, noevcap. Secrets: 0312, cinderhall. `Demon` = gifts + MON TOOLS + fullivs + moneybags (not Exp, Mono, Nuzlocke);
+  entering it again turns its toggles off. NUZLOCKE: first wild encounter per area (area = our MAPSEC, flags 0x4B0-0x4DF =
+  MAPSEC - MAPSEC_SALTGATE_DOCKS) is the only catch, dupes (already caught) and shinies don't count, scripted battles
+  (legendaries) are free (`AshenIsNormalWildBattle`, battle_setup.c); fainted POKéMON aren't healed or revived unless the whole
+  party is down. Hooks are marked "Ashen Requiem: password". Checked headless (hl.c): PC flow, typing, toggles off, Demon
+  gifts, level menu (+10 seen in battle), noitems Bag lock, nuzlocke block + shiny clause, dead stays dead, ferry prompt.
+  Harness command `wild SPECIES LV [1]` (ASHEN_HARNESS_WILD) starts an ordinary wild battle (also in ashen_test.lua).
 - Done: badge 7 chapter — Hollow Road (Route 104 layout, south of Brineworks at offset 0) with Hollow Wood (Petalburg
   Woods) in the middle, Old Quarter (Petalburg layout, Hollow Road's right edge at offset 50): Osric meets you at the
   gate, the ossuary (Wally's house door) leads to the Catacombs (Mt Pyre 1F/2F) where Maelis shows the control log
@@ -212,7 +231,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (9 spare bits of PokemonSubstruct0, 0 = none) and applied by `ApplyAshenAbilityOverride` in GetMonAbility,
   PokemonToBattleMon, both switch-in spots (battle_main.c, Cmd_switchindataupdate) and the summary screen.
   DEMON in the player's flat (LOCALID_FLAT_STAT_EDITOR at 8,3) gives it (FLAG_RECEIVED_MON_TOOLS), so does the
-  Lanternrow fence; the bible wants it unlocked by the Demon cheat code later.
+  Lanternrow fence, and so does the `Demon` password (see PASSWORDS).
 - Done: map art pass 1. Blank signposts removed; Rustline_RailCar has its own one-room layout (LAYOUT_RUSTLINE_RAILCAR);
   Old Rail Bridge's path below the signal box ends at its door. RUSTLINE: every building is a rail car
   (`tools/ashen/gen_rustline_cars.py`, tileset gTileset_Rustline + LAYOUT_RUSTLINE; cars in palette 6; doors are
@@ -232,7 +251,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
-- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); Demon cheat code (should unlock the stat editor); playtesting;
+- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting;
   removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78), harbor door (12,32). (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
   Gardenshade's tunnel (8,1) = Mirewood now (postgame).
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
@@ -256,8 +275,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2A8 are used now; next free: 0x2A9+ (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8 are taken now).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2A8, 0x493-0x4A8, 0x4B0-0x4DF are used now; next free: 0x2A9+ (grep `FLAG_UNUSED_`).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before
@@ -370,8 +389,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   before the art pass. Elevation 1 counts as water only on
   water tiles (Dewford-layout floors use it as plain floor). Osric's dark gym traced: door (5,26) -> Osric (4,3) is 37 steps
   and crosses no acolyte's sight, every acolyte is reachable, each win raises the light a step.
-- `hl.c` — headless libmgba harness (no BizHawk): a script of boot/warp/walk/tap/peek/advw/setflag/getflag/shot commands
-  against a save; build and address notes at the top. Good for quick checks of a new map in both endings.
+- `hl.c` — headless libmgba harness (no BizHawk): a script of boot/warp/walk/tap/peek/advw/setflag/getflag/shot/type/wild
+  commands against a save; build notes at the top (run with HL_MAP=pokeemerald.map so battle addresses follow the build).
+  Good for quick checks of a new map in both endings, and `type` drives the naming screen (passwords).
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`

@@ -1,10 +1,12 @@
-// Headless harness for Ashen Requiem (libmgba, no emulator window): hl ROM SAVE SCRIPT > log
+// Headless harness for Ashen Requiem (libmgba, no emulator window): HL_MAP=pokeemerald.map ./hl ROM SAVE SCRIPT > log
 // Build: gcc -O1 tools/ashen/hl.c -lmgba -o hl (apt libmgba-dev). Screenshots go to shots/NAME.ppm (make the dir first).
-// The RAM addresses below are for the current build: refresh them from pokeemerald.map (same symbols as ashen_test.lua).
-// Extra commands: lead N, untilfree [N], heal, item ID [QTY], peek NAME N (screenshot + A, N times; weakens foes in battle).
-// advw keeps the test lead alive (999 HP) and makes its first move NIGHT SHADE.
-// Script lines: boot | warp G N X Y | setflag ID | clearflag ID | setvar ID V | getflag ID | getvar ID | tap KEY [N]
-//   | press KEY FRAMES | wait N | shot NAME | pos | walk U3,L2 | adv [N] | advw [N] | face KEY | savestate | loadstate
+// Battle/party addresses are read from pokeemerald.map ($HL_MAP); SB1PTR/HARN are fixed (IWRAM / first EWRAM symbol).
+// Script lines: boot | warp G N X Y | setflag ID | clearflag ID | getflag ID | setvar ID V | getvar ID | tap KEY [N]
+//   | press KEY FRAMES | face KEY | wait N | shot NAME | pos | walk U3,L2 | adv [N] | advw [N] (weakens foes, the lead
+//   can't faint and uses NIGHT SHADE) | lead N | untilfree [N] | heal | item ID [QTY] | wild SPECIES LV [1 = shiny]
+//   | peek NAME N (screenshot + A, N times) | type TEXT (naming screen: starts on upper case, flips to lower after
+//   the first letter, like the game; then OK) | partyhp SLOT [HP]
+// KEY: A B SELECT START RIGHT LEFT UP DOWN (or U D), RR = R button, LL = L button.
 #include <mgba/core/core.h>
 #include <mgba/core/serialize.h>
 #include <mgba-util/vfs.h>
@@ -18,10 +20,19 @@
 #define SB1PTR 0x030051c4
 #define OFF_FLAGS 4720
 #define OFF_VARS 5020
-#define BMONS 0x02000514
-#define PARTIES 0x0203260c
-#define CB2 0x030066c4
-#define BATTLECB2 0x080859b1
+static uint32_t BMONS = 0x02000514, PARTIES = 0x0203260c, CB2 = 0x030066c4, BATTLECB2 = 0x080859b1, ACTCUR = 0x0200026c, MOVECUR = 0x02000270;
+// Reads symbol addresses from pokeemerald.map (path in $HL_MAP, default ./pokeemerald.map) so a rebuild doesn't break them.
+static uint32_t mapsym(const char *name, uint32_t dflt)
+{
+    const char *path = getenv("HL_MAP"); char line[512]; FILE *f = fopen(path ? path : "pokeemerald.map", "r");
+    if (!f) return dflt;
+    while (fgets(line, sizeof line, f))
+    {
+        unsigned long a; char n[256];
+        if (sscanf(line, " 0x%lx %255s", &a, n) == 2 && !strcmp(n, name) && !strchr(line, '(')) { fclose(f); return (uint32_t)a; }
+    }
+    fclose(f); return dflt;
+}
 static struct mCore *core; static color_t fb[W * H]; static unsigned keys; static unsigned frame;
 static void run(int n) { while (n-- > 0) { core->setKeys(core, keys); core->runFrame(core); frame++; } }
 static void tap(unsigned k, int hold, int after) { keys = k; run(hold); keys = 0; run(after); }
@@ -65,7 +76,7 @@ static void weaken(void)
         unsigned ml = r8(m + 136); if ((ml & 127) > 1) w8(m + 136, (ml & 128) | 1);
     }
     w16(BMONS + 12, 101); w8(BMONS + 37, 30);   // lead's move 1 = NIGHT SHADE (hits everything we fight here)
-    w8(0x0200026c, 0); w8(0x02000270, 0);
+    w8(ACTCUR, 0); w8(MOVECUR, 0);
 }
 static void adv(int t, int w)
 {
@@ -91,6 +102,9 @@ static void mailbox(int cmd)
 }
 int main(int argc, char **argv)
 {
+    BMONS = mapsym("gBattleMons", BMONS); PARTIES = mapsym("gParties", PARTIES); CB2 = mapsym("gMain", CB2 - 4) + 4;
+    BATTLECB2 = mapsym("BattleMainCB2", BATTLECB2 - 1) | 1; ACTCUR = mapsym("gActionSelectionCursor", ACTCUR);
+    MOVECUR = mapsym("gMoveSelectionCursor", MOVECUR);
     core = mCoreFind(argv[1]); core->init(core); mCoreInitConfig(core, NULL);
     core->setVideoBuffer(core, fb, W); mCoreLoadFile(core, argv[1]);
     core->loadSave(core, VFileOpen(argv[2], O_RDWR)); core->reset(core);
@@ -124,7 +138,38 @@ int main(int argc, char **argv)
         }
         else if (!strcmp(op, "untilfree")) { int st = 0, t = 0; uint32_t lf = r32(HARN + 20); while (st < 20 && t < (a[0] ? atoi(a) : 600)) { run(1); t++; uint32_t f = r32(HARN + 20); st = (hfree() && f != lf) ? st + 1 : 0; lf = f; } printf("untilfree %d\n", t); }
         else if (!strcmp(op, "peek")) { int n = atoi(b); for (int i = 0; i < n; i++) { run(30); if (inbattle()) weaken(); char nm[160]; snprintf(nm, sizeof nm, "%s_%02d", a, i); shot(nm); tap(1, 4, 6); } printf("peek %s %d\n", a, n); }
+        else if (!strcmp(op, "type"))   // type on the naming screen (starts on the lower-case page, cursor at 0,0), then OK
+        {
+            static const char *pages[3][4] = {{"abcdef .", "ghijkl ,", "mnopqrs ", "tuvwxyz "},
+                                              {"01234   ", "56789   ", "!?  /-  ", "        "},
+                                              {"ABCDEF .", "GHIJKL ,", "MNOPQRS ", "TUVWXYZ "}};
+            int page = 2, cx = 0, cy = 0;    // page: 0 lower, 1 symbols, 2 upper (starts upper; SELECT cycles 2->0->1->2)
+            for (char *ch = a; *ch; ch++)
+            {
+                int tp = -1, tr = 0, tc = 0;
+                for (int pg = 0; pg < 3 && tp < 0; pg++)
+                    for (int r = 0; r < 4 && tp < 0; r++)
+                        for (int c = 0; c < 8; c++)
+                            if (pages[pg][r][c] == *ch && *ch != ' ') { tp = pg; tr = r; tc = c; break; }
+                if (tp < 0) { printf("type: no key for %c\n", *ch); continue; }
+                if (tp != page)
+                {
+                    while (cx > 0) { tap(1u << 5, 4, 16); cx--; }
+                    while (page != tp) { tap(1u << 2, 4, 70); page = (page + 1) % 3; }
+                }
+                while (cy < tr) { tap(1u << 7, 4, 16); cy++; }
+                while (cy > tr) { tap(1u << 6, 4, 16); cy--; }
+                while (cx < tc) { tap(1u << 4, 4, 16); cx++; }
+                while (cx > tc) { tap(1u << 5, 4, 16); cx--; }
+                tap(1, 4, 16);
+                if (page == 2 && ch == a) { page = 0; run(30); }   // the first upper-case letter flips to lower case
+            }
+            run(20); shot("typed"); tap(1u << 3, 3, 20); tap(1, 3, 10);   // START (cursor to OK), A
+            printf("type %s\n", a);
+        }
+        else if (!strcmp(op, "partyhp")) { int i = atoi(a); uint32_t ad = PARTIES + i * 100 + 86; if (b[0]) w16(ad, atoi(b)); printf("party %d hp %u/%u\n", i, r16(ad), r16(ad + 2)); }
         else if (!strcmp(op, "heal")) { mailbox(3); printf("heal\n"); }
+        else if (!strcmp(op, "wild")) { core->busWrite32(core, HARN, 0x41534854); w16(HARN + 12, strtol(a, NULL, 0)); w8(HARN + 7, atoi(b)); w16(HARN + 14, c[0] ? atoi(c) : 0); mailbox(6); printf("wild %s %s\n", a, b); }
         else if (!strcmp(op, "item")) { w16(HARN + 14, strtol(a, NULL, 0)); w8(HARN + 7, b[0] ? atoi(b) : 1); mailbox(5); printf("item %s\n", a); }
         else if (!strcmp(op, "setflag")) { setflag(strtol(a, NULL, 0), 1); printf("setflag %s\n", a); }
         else if (!strcmp(op, "clearflag")) { setflag(strtol(a, NULL, 0), 0); printf("clearflag %s\n", a); }

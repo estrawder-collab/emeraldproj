@@ -10,6 +10,7 @@ AshenFerryDeck_OnFrame:
 
 AshenFerryDeck_EventScript_Intro::
 	lockall
+	call EventScript_AshenPasswordsIntro
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	delay 30

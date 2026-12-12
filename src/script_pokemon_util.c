@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_passwords.h"
 #include "battle.h"
 #include "battle_gfx_sfx_util.h"
 #include "berry.h"
@@ -38,8 +39,12 @@ static void HealPlayerBoxes(void);
 void HealPlayerParty(void)
 {
     u32 i;
+    bool8 dead[PARTY_SIZE];
     for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
-        HealPokemon(&gParties[B_TRAINER_PLAYER][i]);
+        dead[i] = AshenNuzlocke_IsDead(&gParties[B_TRAINER_PLAYER][i]); // Ashen Requiem: password nuzlocke
+    for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+        if (!dead[i])
+            HealPokemon(&gParties[B_TRAINER_PLAYER][i]);
     if (OW_PC_HEAL >= GEN_8)
         HealPlayerBoxes();
 

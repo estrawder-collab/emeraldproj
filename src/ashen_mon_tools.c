@@ -11,6 +11,7 @@
 // MULTI_B_PRESSED can't clash with a real id), the script shows them with dynmultistack, then
 // AshenMT_TakePick turns VAR_RESULT back into an id in VAR_0x8006.
 #include "global.h"
+#include "ashen_passwords.h"
 #include "ashen_mon_tools.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
@@ -637,6 +638,9 @@ void AshenMT_DoWonderTrade(void)
     for (tries = 0; tries < 2000; tries++)
     {
         enum Species candidate = 1 + Random() % (NUM_SPECIES - 1);
+        u32 mono = AshenPW_MonoType(); // Ashen Requiem: password mono<type>
+        if (mono != TYPE_NONE && tries < 1990 && GetSpeciesType(candidate, 0) != mono && GetSpeciesType(candidate, 1) != mono)
+            continue;
         if (IsPickableSpecies(candidate))
         {
             species = candidate;
@@ -647,6 +651,7 @@ void AshenMT_DoWonderTrade(void)
         species = SPECIES_ZIGZAGOON;
 
     CreateRandomMon(&newMon, species, level);
+    AshenPW_ApplyObtainedIVs(&newMon); // Ashen Requiem: password fullivs / emptyivs
     *mon = newMon;
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
