@@ -1,6 +1,8 @@
 @ Ashen Requiem: The Lantern Press (Cozmo's house layout). Story 16 -> 17: hand over the burn manifest.
 
 Lanternrow_Press_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Lanternrow_Press_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Lanternrow_Press_OnFrame
 	.byte 0
 
 Lanternrow_Press_EventScript_Editor::
@@ -22,6 +24,7 @@ Lanternrow_Press_EventScript_EditorWaiting::
 
 Lanternrow_Press_EventScript_EditorPrinting::
 	call Lanternrow_Press_EventScript_GiveLanternIfMissing
+	goto_if_ge VAR_ASHEN_STORY, 39, Lanternrow_Press_EventScript_EditorPostgame  @ finale
 	msgbox Lanternrow_Press_Text_EditorPrinting, MSGBOX_DEFAULT
 	release
 	end
@@ -115,3 +118,315 @@ Lanternrow_Press_Text_Static:
 	.string "SPIRE district.$"
 
 @ <<< static
+
+@ >>> finale (tools/ashen/gen_postgame_finale.py)
+Lanternrow_Press_OnTransition:
+	setflag FLAG_TEMP_11
+	setvar VAR_TEMP_1, 0
+	goto_if_lt VAR_ASHEN_STORY, 39, Lanternrow_Press_EventScript_FinaleNo
+	goto_if_set FLAG_ASHEN_FINALE_DONE, Lanternrow_Press_EventScript_FinaleShowCast
+	goto_if_unset FLAG_ASHEN_REACH_CALLOWAY_BEATEN, Lanternrow_Press_EventScript_FinaleNo
+	goto_if_unset FLAG_ASHEN_MIRE_BOSS_BEATEN, Lanternrow_Press_EventScript_FinaleNo
+	goto_if_unset FLAG_ASHEN_CINDER_BOSS_BEATEN, Lanternrow_Press_EventScript_FinaleNo
+	goto_if_unset FLAG_ASHEN_RELAY_BOSS_BEATEN, Lanternrow_Press_EventScript_FinaleNo
+	goto_if_unset FLAG_ASHEN_BEAT_MERIDIAN_AUREL, Lanternrow_Press_EventScript_FinaleNo
+	goto_if_unset FLAG_ASHEN_UNDERTOW_BOSS_BEATEN, Lanternrow_Press_EventScript_FinaleNo
+	setvar VAR_TEMP_1, 1
+Lanternrow_Press_EventScript_FinaleShowCast::
+	clearflag FLAG_TEMP_11
+Lanternrow_Press_EventScript_FinaleNo::
+	end
+
+Lanternrow_Press_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, Lanternrow_Press_EventScript_Finale
+	.2byte 0
+
+Lanternrow_Press_EventScript_Finale::
+	lockall
+	setvar VAR_TEMP_1, 0
+	applymovement LOCALID_PLAYER, Lanternrow_Press_Movement_WalkIn
+	waitmovement 0
+	msgbox Lanternrow_Press_Text_FinaleWren1, MSGBOX_DEFAULT
+	msgbox Lanternrow_Press_Text_FinaleEvidence, MSGBOX_DEFAULT
+	applymovement LOCALID_PRESS_ILSE, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox Lanternrow_Press_Text_FinaleIlse, MSGBOX_DEFAULT
+	applymovement LOCALID_PRESS_CORIN, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	call_if_set FLAG_REQUIEM_BURN, Lanternrow_Press_EventScript_FinaleBurn1
+	call_if_set FLAG_REQUIEM_SEAL, Lanternrow_Press_EventScript_FinaleSeal1
+	applymovement LOCALID_PRESS_EDITOR, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Lanternrow_Press_Text_FinaleEditor, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_OBTAIN_TMHM
+	waitfanfare
+	call_if_set FLAG_REQUIEM_BURN, Lanternrow_Press_EventScript_FinaleBurnHeadline
+	call_if_set FLAG_REQUIEM_SEAL, Lanternrow_Press_EventScript_FinaleSealHeadline
+	special BufferPlayerSurname
+	msgbox Lanternrow_Press_Text_FinaleName, MSGBOX_DEFAULT
+	checkitem ITEM_SHINY_CHARM
+	goto_if_eq VAR_RESULT, TRUE, Lanternrow_Press_EventScript_FinaleCap
+	msgbox Lanternrow_Press_Text_FinaleGift, MSGBOX_DEFAULT
+	giveitem ITEM_SHINY_CHARM
+	goto Lanternrow_Press_EventScript_FinaleCard
+	end
+
+Lanternrow_Press_EventScript_FinaleCap::
+	msgbox Lanternrow_Press_Text_FinaleGift, MSGBOX_DEFAULT
+	giveitem ITEM_GOLD_BOTTLE_CAP
+Lanternrow_Press_EventScript_FinaleCard::
+	setflag FLAG_ASHEN_FINALE_DONE
+	closemessage
+	fadescreen FADE_TO_BLACK
+	msgbox Lanternrow_Press_Text_FinaleCard, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+Lanternrow_Press_EventScript_FinaleBurn1::
+	msgbox Lanternrow_Press_Text_FinaleCorinBurn, MSGBOX_DEFAULT
+	applymovement LOCALID_PRESS_MARA, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox Lanternrow_Press_Text_FinaleMaraBurn, MSGBOX_DEFAULT
+	return
+
+Lanternrow_Press_EventScript_FinaleSeal1::
+	msgbox Lanternrow_Press_Text_FinaleCorinSeal, MSGBOX_DEFAULT
+	applymovement LOCALID_PRESS_MARA, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox Lanternrow_Press_Text_FinaleMaraSeal, MSGBOX_DEFAULT
+	return
+
+Lanternrow_Press_EventScript_FinaleBurnHeadline::
+	msgbox Lanternrow_Press_Text_FinaleHeadlineBurn, MSGBOX_DEFAULT
+	return
+
+Lanternrow_Press_EventScript_FinaleSealHeadline::
+	msgbox Lanternrow_Press_Text_FinaleHeadlineSeal, MSGBOX_DEFAULT
+	return
+
+Lanternrow_Press_Movement_WalkIn:
+	walk_up
+	walk_up
+	walk_in_place_faster_up
+	step_end
+
+Lanternrow_Press_EventScript_FinaleWren::
+	msgbox Lanternrow_Press_Text_AfterWren, MSGBOX_NPC
+	end
+
+Lanternrow_Press_EventScript_FinaleIlse::
+	msgbox Lanternrow_Press_Text_AfterIlse, MSGBOX_NPC
+	end
+
+Lanternrow_Press_EventScript_FinaleCorin::
+	msgbox Lanternrow_Press_Text_AfterCorin, MSGBOX_NPC
+	end
+
+Lanternrow_Press_EventScript_FinaleMara::
+	msgbox Lanternrow_Press_Text_AfterMara, MSGBOX_NPC
+	end
+
+@ the editor after the Requiem: counts the stories you've brought in and hints at the rest
+Lanternrow_Press_EventScript_EditorPostgame::
+	goto_if_set FLAG_ASHEN_FINALE_DONE, Lanternrow_Press_EventScript_EditorSoldOut
+	setvar VAR_0x8004, 0
+	call_if_set FLAG_ASHEN_REACH_CALLOWAY_BEATEN, Lanternrow_Press_EventScript_EditorCount
+	call_if_set FLAG_ASHEN_MIRE_BOSS_BEATEN, Lanternrow_Press_EventScript_EditorCount
+	call_if_set FLAG_ASHEN_CINDER_BOSS_BEATEN, Lanternrow_Press_EventScript_EditorCount
+	call_if_set FLAG_ASHEN_RELAY_BOSS_BEATEN, Lanternrow_Press_EventScript_EditorCount
+	call_if_set FLAG_ASHEN_BEAT_MERIDIAN_AUREL, Lanternrow_Press_EventScript_EditorCount
+	call_if_set FLAG_ASHEN_UNDERTOW_BOSS_BEATEN, Lanternrow_Press_EventScript_EditorCount
+	buffernumberstring STR_VAR_1, VAR_0x8004
+	msgbox Lanternrow_Press_Text_EditorCount, MSGBOX_DEFAULT
+	goto_if_unset FLAG_ASHEN_REACH_CALLOWAY_BEATEN, Lanternrow_Press_EventScript_EditorHint0
+	goto_if_unset FLAG_ASHEN_MIRE_BOSS_BEATEN, Lanternrow_Press_EventScript_EditorHint1
+	goto_if_unset FLAG_ASHEN_CINDER_BOSS_BEATEN, Lanternrow_Press_EventScript_EditorHint2
+	goto_if_unset FLAG_ASHEN_RELAY_BOSS_BEATEN, Lanternrow_Press_EventScript_EditorHint3
+	goto_if_unset FLAG_ASHEN_BEAT_MERIDIAN_AUREL, Lanternrow_Press_EventScript_EditorHint4
+	goto_if_unset FLAG_ASHEN_UNDERTOW_BOSS_BEATEN, Lanternrow_Press_EventScript_EditorHint5
+	release
+	end
+
+Lanternrow_Press_EventScript_EditorHint0::
+	msgbox Lanternrow_Press_Text_EditorHint0, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Press_EventScript_EditorHint1::
+	msgbox Lanternrow_Press_Text_EditorHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Press_EventScript_EditorHint2::
+	msgbox Lanternrow_Press_Text_EditorHint2, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Press_EventScript_EditorHint3::
+	msgbox Lanternrow_Press_Text_EditorHint3, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Press_EventScript_EditorHint4::
+	msgbox Lanternrow_Press_Text_EditorHint4, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Press_EventScript_EditorHint5::
+	msgbox Lanternrow_Press_Text_EditorHint5, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Press_EventScript_EditorCount::
+	addvar VAR_0x8004, 1
+	return
+
+Lanternrow_Press_EventScript_EditorSoldOut::
+	msgbox Lanternrow_Press_Text_EditorSoldOut, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Press_Text_FinaleWren1:
+	.string "WREN: There you are! Sit down,\n"
+	.string "CHAMPION. Everybody's here, and\l"
+	.string "the press is warm.$"
+
+Lanternrow_Press_Text_FinaleEvidence:
+	.string "WREN: Look at it all. CALLOWAY's\n"
+	.string "confession. HALCYON's outfall log\l"
+	.string "from the swamp. The demolition\l"
+	.string "order for OLD CINDERHALL.\p"
+	.string "HALCYON NET's drives. The siren\n"
+	.string "on the MERIDIAN that never\l"
+	.string "sounded. And THANE's launch,\l"
+	.string "fuelled at 02:40.$"
+
+Lanternrow_Press_Text_FinaleIlse:
+	.string "ILSE: Every piece says the same\n"
+	.string "thing. He knew. He planned it,\l"
+	.string "and he planned to leave before it\l"
+	.string "went.$"
+
+Lanternrow_Press_Text_FinaleCorinBurn:
+	.string "CORIN: The COVENANT will say the\n"
+	.string "fire was right. Maybe it was. But\l"
+	.string "now everybody knows why it had to\l"
+	.string "burn.$"
+
+Lanternrow_Press_Text_FinaleMaraBurn:
+	.string "MARA: My father's name goes on\n"
+	.string "the memorial stone, under the\l"
+	.string "412. So nobody forgets who put\l"
+	.string "them there.$"
+
+Lanternrow_Press_Text_FinaleCorinSeal:
+	.string "CORIN: The CORE's sealed, and now\n"
+	.string "the truth's out too. Feels like I\l"
+	.string "can finally breathe.$"
+
+Lanternrow_Press_Text_FinaleMaraSeal:
+	.string "MARA: My father will answer for\n"
+	.string "every line of it. In court, in\l"
+	.string "daylight. I'll be there.$"
+
+Lanternrow_Press_Text_FinaleEditor:
+	.string "EDITOR: Stop the press! Pull the\n"
+	.string "front page. Here's tomorrow's!$"
+
+Lanternrow_Press_Text_FinaleHeadlineBurn:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE LANTERN PRESS: CINDERHALL\n"
+	.string "REMEMBERS. THE DIRECTOR KNEW.$"
+
+Lanternrow_Press_Text_FinaleHeadlineSeal:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE LANTERN PRESS: THE WHOLE\n"
+	.string "TRUTH. HALCYON PLANNED IT, AND\l"
+	.string "PLANNED TO RUN.$"
+
+Lanternrow_Press_Text_FinaleName:
+	.string "WREN: Read the first line.\n"
+	.string "Engineer {STR_VAR_1}. Cleared.\l"
+	.string "Tried to vent the CORE, locked\l"
+	.string "out by the DIRECTOR'S KEY.\p"
+	.string "In print, where everybody can\n"
+	.string "read it. Eight years late, but\l"
+	.string "it's there.$"
+
+Lanternrow_Press_Text_FinaleGift:
+	.string "WREN: The LANTERN PRESS wants you\n"
+	.string "to have this. You found every\l"
+	.string "story. You might as well find the\l"
+	.string "rare ones too.$"
+
+Lanternrow_Press_Text_FinaleCard:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The last edition went out at\n"
+	.string "dawn. By noon, every town from\l"
+	.string "SALTGATE to the SPIRE had read\l"
+	.string "it.\p"
+	.string "ASHEN REQUIEM. Thank you for\n"
+	.string "playing.$"
+
+Lanternrow_Press_Text_AfterWren:
+	.string "WREN: First print run sold out by\n"
+	.string "lunch. Second one too. The\l"
+	.string "BRINEWORKS kids are selling them\l"
+	.string "door to door.$"
+
+Lanternrow_Press_Text_AfterIlse:
+	.string "ILSE: I signed my name to a lie\n"
+	.string "once. This time it's under the\l"
+	.string "truth. That helps more than I\l"
+	.string "thought.$"
+
+Lanternrow_Press_Text_AfterCorin:
+	.string "CORIN: Hey, battle me again\n"
+	.string "sometime? Just for fun. That's\l"
+	.string "allowed now, right?$"
+
+Lanternrow_Press_Text_AfterMara:
+	.string "MARA: I keep a copy on the roof\n"
+	.string "garden. It's the only thing my\l"
+	.string "father ever built that I'm proud\l"
+	.string "of.$"
+
+Lanternrow_Press_Text_EditorCount:
+	.string "EDITOR: After the REQUIEM, one\n"
+	.string "story's not enough. We have\l"
+	.string "{STR_VAR_1} of the six we need for\l"
+	.string "the last edition.$"
+
+Lanternrow_Press_Text_EditorSoldOut:
+	.string "EDITOR: The last edition sold out\n"
+	.string "twice. We're printing a third.\l"
+	.string "Thank you, CHAMPION.$"
+
+Lanternrow_Press_Text_EditorHint0:
+	.string "EDITOR: CALLOWAY was seen running\n"
+	.string "north of the BRINEWORKS.$"
+
+Lanternrow_Press_Text_EditorHint1:
+	.string "EDITOR: Something's wrong with\n"
+	.string "the swamp behind GARDENSHADE's\l"
+	.string "old tunnel.$"
+
+Lanternrow_Press_Text_EditorHint2:
+	.string "EDITOR: The old town above the\n"
+	.string "SPIRE has visitors again.$"
+
+Lanternrow_Press_Text_EditorHint3:
+	.string "EDITOR: The STATIC says HALCYON\n"
+	.string "NET is still running under the\l"
+	.string "SPIRE's harbor.$"
+
+Lanternrow_Press_Text_EditorHint4:
+	.string "EDITOR: AUREL was taken up the\n"
+	.string "old siren mast behind the MUSEUM.$"
+
+Lanternrow_Press_Text_EditorHint5:
+	.string "EDITOR: A cave in the sea cliff\n"
+	.string "east of the SPIRE. HALCYON fenced\l"
+	.string "it off.$"
+
+@ <<< finale

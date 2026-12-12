@@ -27,7 +27,21 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Undertow_EventScript_Medic",
-      "flag": "0"
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_UNDERTOW_GUARD",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 12,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Undertow_EventScript_Guard",
+      "flag": "FLAG_TEMP_11"
     },
     {
       "local_id": "LOCALID_UNDERTOW_ITEM",
@@ -193,81 +207,16 @@
       "dest_warp_id": "8"
     }
   ],
-  "coord_events": [
+  "coord_events": [],
+  "bg_events": [
     {
-      "type": "trigger",
-      "x": 11,
-      "y": 24,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "1",
-      "script": "Undertow_EventScript_Fence"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 24,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "1",
-      "script": "Undertow_EventScript_Fence"
-    },
-    {
-      "type": "trigger",
-      "x": 13,
-      "y": 24,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "1",
-      "script": "Undertow_EventScript_Fence"
-    },
-    {
-      "type": "trigger",
+      "type": "sign",
       "x": 14,
       "y": 24,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "1",
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Undertow_EventScript_Fence"
     },
-    {
-      "type": "trigger",
-      "x": 15,
-      "y": 24,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "1",
-      "script": "Undertow_EventScript_Fence"
-    },
-    {
-      "type": "trigger",
-      "x": 16,
-      "y": 24,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "1",
-      "script": "Undertow_EventScript_Fence"
-    },
-    {
-      "type": "trigger",
-      "x": 17,
-      "y": 24,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "1",
-      "script": "Undertow_EventScript_Fence"
-    },
-    {
-      "type": "trigger",
-      "x": 18,
-      "y": 24,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "1",
-      "script": "Undertow_EventScript_Fence"
-    }
-  ],
-  "bg_events": [
     {
       "type": "sign",
       "x": 9,

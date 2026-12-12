@@ -2,7 +2,8 @@
 Hideout water door at Halcyon Spire 70,5; reached by RAFT). Run from repo root. Re-runnable: everything it writes is keyed
 and replaced (the layout is drawn from scratch).
 
-Before story 39 a HALCYON chain fence across the entrance hall turns you back (coord triggers on VAR_TEMP_1). The reveal:
+Before story 39 a HALCYON chain fence (new art in gTileset_Cave, set by OnLoad) closes the entrance hall at row 24 and a
+guard stands in front of it; no medic and no wild POKeMON (GetCurrentMapWildMonHeaderId) until then. The reveal:
 the berth's log shows the Director's launch was fuelled at 02:40 that night, half an hour before the override. He meant
 to leave. The tide came in first and the launch never sailed.
 Layout LAYOUT_UNDERTOW 30x30 on General + Cave (Seafloor Cavern art): rock walls by an autotiler whose rules come from
@@ -193,6 +194,35 @@ for i, l in enumerate(LJ['layouts']):
 else: LJ['layouts'].append(e)
 wj('data/layouts/layouts.json', LJ)
 
+# ---------------- the Halcyon chain fence (new art in gTileset_Cave, reset to its pre-fence state first) ----------------
+import subprocess
+subprocess.run(['git', 'checkout', '644e9b9d', '--', 'data/tilesets/secondary/cave'], check=True)
+from tsedit import TilesetEditor
+def fence_px(sign):
+    px = [[0] * 16 for _ in range(16)]
+    for y in range(3, 13):
+        for x in range(16):
+            if (x + y) % 4 == 0 or (x - y) % 4 == 0: px[y][x] = 3          # chain-link mesh
+    for x in range(16): px[2][x] = px[13][x] = 6                          # rails
+    for y in range(1, 16): px[y][0], px[y][1] = 7, 5                     # post
+    px[1][0] = px[1][1] = 4
+    if sign:
+        for y in range(4, 11):
+            for x in range(4, 13):
+                px[y][x] = 14 if y in (4, 10) or x in (4, 12) else 12        # yellow plate, darker rim
+        for x in (6, 7, 9, 10):
+            px[6][x] = px[8][x] = 7                                         # two lines of black lettering
+        px[7][6] = px[7][9] = 7
+    return px
+ed = TilesetEditor('gTileset_General', 'gTileset_Cave')
+floor_bottom = ed.meta(FLOOR)[:4]
+FENCE_MT = ed.new_metatile(floor_bottom + ed.put_layer(fence_px(False), [5, 5, 5, 5]), 1 << 12)     # COVERED
+FENCE_SIGN_MT = ed.new_metatile(floor_bottom + ed.put_layer(fence_px(True), [5, 5, 5, 5]), 1 << 12)
+ed.save()
+FENCE_ROW = 24
+FENCESET = ''.join('\tsetmetatile %d, %d, 0x%X, TRUE\n' % (x, FENCE_ROW, FENCE_SIGN_MT if x == 14 else FENCE_MT)
+                   for x in range(11, 19))
+
 # ---------------- map.json ----------------
 def obj(lid, gfx, x, y, move, script, flag='0', ttype='TRAINER_TYPE_NONE', sight='0'):
     return {'local_id': lid, 'graphics_id': gfx, 'x': x, 'y': y, 'elevation': 3, 'movement_type': move,
@@ -202,7 +232,8 @@ P = 'Undertow'
 BU, SE = 'FLAG_HIDE_UNDERTOW_BURN', 'FLAG_HIDE_UNDERTOW_SEAL'
 BOSS, LEGEND = (15, 5), (15, 4)
 objs = [
-    obj('LOCALID_UNDERTOW_MEDIC', 'OBJ_EVENT_GFX_NURSE', 12, 21, 'MOVEMENT_TYPE_FACE_DOWN', P + '_EventScript_Medic'),
+    obj('LOCALID_UNDERTOW_MEDIC', 'OBJ_EVENT_GFX_NURSE', 12, 21, 'MOVEMENT_TYPE_FACE_DOWN', P + '_EventScript_Medic', 'FLAG_TEMP_12'),
+    obj('LOCALID_UNDERTOW_GUARD', 'OBJ_EVENT_GFX_SCIENTIST_1', 12, 25, 'MOVEMENT_TYPE_FACE_DOWN', P + '_EventScript_Guard', 'FLAG_TEMP_11'),
     obj('LOCALID_UNDERTOW_ITEM', 'OBJ_EVENT_GFX_ITEM_BALL', 27, 15, 'MOVEMENT_TYPE_LOOK_AROUND', 'Common_EventScript_FindItem',
         'FLAG_ITEM_UNDERTOW_1', sight='ITEM_PP_MAX'),
     obj('LOCALID_UNDERTOW_HESTA', 'OBJ_EVENT_GFX_HEX_MANIAC', 3, 11, 'MOVEMENT_TYPE_FACE_RIGHT', P + '_EventScript_Hesta', BU,
@@ -230,15 +261,15 @@ spire['warp_events'] = [w for w in spire['warp_events'] if (w['x'], w['y']) != D
     [{'x': DOOR[0], 'y': DOOR[1], 'elevation': 1, 'dest_map': 'MAP_THE_UNDERTOW', 'dest_warp_id': '0'}]
 door_warp = len(spire['warp_events']) - 1
 wj('data/maps/HalcyonSpire/map.json', spire)
-FENCE = [(x, 24) for x in range(11, 19)]
 h = {'id': 'MAP_THE_UNDERTOW', 'name': P, 'layout': 'LAYOUT_UNDERTOW', 'music': 'MUS_SEALED_CHAMBER',
      'region': 'REGION_HOENN', 'region_map_section': 'MAPSEC_THE_UNDERTOW', 'requires_flash': False, 'weather': 'WEATHER_NONE',
      'map_type': 'MAP_TYPE_UNDERGROUND', 'allow_cycling': False, 'allow_escaping': True, 'allow_running': True,
      'show_map_name': True, 'battle_scene': 'MAP_BATTLE_SCENE_NORMAL', 'connections': None, 'object_events': objs,
      'warp_events': [{'x': 14, 'y': 27, 'elevation': 3, 'dest_map': 'MAP_HALCYON_SPIRE', 'dest_warp_id': str(door_warp)}],
-     'coord_events': [{'type': 'trigger', 'x': x, 'y': y, 'elevation': 3, 'var': 'VAR_TEMP_1', 'var_value': '1',
-                       'script': P + '_EventScript_Fence'} for x, y in FENCE],
-     'bg_events': [{'type': 'sign', 'x': 9, 'y': 5, 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_WEST',
+     'coord_events': [],
+     'bg_events': [{'type': 'sign', 'x': 14, 'y': 24, 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_NORTH',
+                    'script': P + '_EventScript_Fence'},
+                   {'type': 'sign', 'x': 9, 'y': 5, 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_WEST',
                     'script': P + '_EventScript_BerthLog'},
                    {'type': 'sign', 'x': 15, 'y': 3, 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_NORTH',
                     'script': P + '_EventScript_Pool'}]}
@@ -290,8 +321,14 @@ def text(label, t):
 BLUE = '{COLOR BLUE}{SHADOW LIGHT_BLUE}'
 S = '''@ Ashen Requiem postgame: THE UNDERTOW, the Director's private berth (written by tools/ashen/gen_postgame_undertow.py).
 %(P)s_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, %(P)s_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, %(P)s_OnTransition
 	.byte 0
+
+%(P)s_OnLoad:
+	goto_if_ge VAR_ASHEN_STORY, 39, %(P)s_EventScript_OnLoadEnd
+%(FENCESET)s%(P)s_EventScript_OnLoadEnd:
+	end
 
 %(P)s_OnTransition:
 	setflag FLAG_HIDE_UNDERTOW_BURN
@@ -300,14 +337,14 @@ S = '''@ Ashen Requiem postgame: THE UNDERTOW, the Director's private berth (wri
 	setflag FLAG_HIDE_UNDERTOW_REIN
 	setflag FLAG_HIDE_UNDERTOW_GROUDON
 	setflag FLAG_HIDE_UNDERTOW_KYOGRE
-	setvar VAR_TEMP_1, 0
 	goto_if_lt VAR_ASHEN_STORY, 39, %(P)s_EventScript_Fenced
+	setflag FLAG_TEMP_11
 	goto_if_set FLAG_REQUIEM_BURN, %(P)s_EventScript_SetupBurn
 	goto_if_set FLAG_REQUIEM_SEAL, %(P)s_EventScript_SetupSeal
 	end
 
 %(P)s_EventScript_Fenced::
-	setvar VAR_TEMP_1, 1
+	setflag FLAG_TEMP_12
 	end
 
 %(P)s_EventScript_SetupBurn::
@@ -335,17 +372,14 @@ S = '''@ Ashen Requiem postgame: THE UNDERTOW, the Director's private berth (wri
 
 @ ---------------- before the Requiem: Halcyon's fence ----------------
 %(P)s_EventScript_Fence::
-	lockall
-	msgbox %(P)s_Text_Fence, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, %(P)s_Movement_StepBack
-	waitmovement 0
-	releaseall
+	goto_if_ge VAR_ASHEN_STORY, 39, %(P)s_EventScript_FenceGone
+	msgbox %(P)s_Text_Fence, MSGBOX_SIGN
+%(P)s_EventScript_FenceGone::
 	end
 
-%(P)s_Movement_StepBack:
-	walk_down
-	step_end
+%(P)s_EventScript_Guard::
+	msgbox %(P)s_Text_Guard, MSGBOX_NPC
+	end
 
 @ ---------------- both endings ----------------
 %(P)s_EventScript_Medic::
@@ -501,9 +535,10 @@ S = '''@ Ashen Requiem postgame: THE UNDERTOW, the Director's private berth (wri
 	end
 
 @ ---------------- text ----------------
-''' % {'P': P}
+''' % {'P': P, 'FENCESET': FENCESET}
 TEXT = {
     'Fence': BLUE + "A HALCYON chain fence blocks the tunnel. PRIVATE BERTH. DIRECTOR'S STAFF ONLY.|Beyond it, water slaps against stone in the dark.",
+    'Guard': "HALCYON SECURITY. Private property. The Director's berth is closed until further notice. Whatever that sound is, it's not your business.",
     'Medic': "MEDIC: LANTERN PRESS. Nobody was meant to find this place. Let me patch your team up first.",
     'MedicDone': "MEDIC: There. Watch your footing. The tide still comes in down here.",
     'BerthLog': BLUE + "A mooring ring, and a HALCYON logbook nailed beside it.|DIRECTOR'S LAUNCH. Fuelled 02:40. Bags aboard 02:55. Departure: ...|The last line is blank. The tide came in at 03:12, and the launch is still tied to the ring, under the water.",

@@ -443,6 +443,10 @@ u16 GetCurrentMapWildMonHeaderId(void)
         mapNum = MAP_NUM(MAP_ROUTE116);
     }
 
+    // ... and the Undertow has no wild POKeMON until the Requiem (Halcyon's fence keeps you in its entrance hall).
+    if (mapGroup == MAP_GROUP(MAP_THE_UNDERTOW) && mapNum == MAP_NUM(MAP_THE_UNDERTOW) && VarGet(VAR_ASHEN_STORY) < 39)
+        return HEADER_NONE;
+
     for (i = 0; ; i++)
     {
         const struct WildPokemonHeader *wildHeader = &gWildMonHeaders[i];

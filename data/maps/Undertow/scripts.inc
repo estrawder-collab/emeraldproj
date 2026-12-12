@@ -1,7 +1,21 @@
 @ Ashen Requiem postgame: THE UNDERTOW, the Director's private berth (written by tools/ashen/gen_postgame_undertow.py).
 Undertow_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, Undertow_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, Undertow_OnTransition
 	.byte 0
+
+Undertow_OnLoad:
+	goto_if_ge VAR_ASHEN_STORY, 39, Undertow_EventScript_OnLoadEnd
+	setmetatile 11, 24, 0x200, TRUE
+	setmetatile 12, 24, 0x200, TRUE
+	setmetatile 13, 24, 0x200, TRUE
+	setmetatile 14, 24, 0x202, TRUE
+	setmetatile 15, 24, 0x200, TRUE
+	setmetatile 16, 24, 0x200, TRUE
+	setmetatile 17, 24, 0x200, TRUE
+	setmetatile 18, 24, 0x200, TRUE
+Undertow_EventScript_OnLoadEnd:
+	end
 
 Undertow_OnTransition:
 	setflag FLAG_HIDE_UNDERTOW_BURN
@@ -10,14 +24,14 @@ Undertow_OnTransition:
 	setflag FLAG_HIDE_UNDERTOW_REIN
 	setflag FLAG_HIDE_UNDERTOW_GROUDON
 	setflag FLAG_HIDE_UNDERTOW_KYOGRE
-	setvar VAR_TEMP_1, 0
 	goto_if_lt VAR_ASHEN_STORY, 39, Undertow_EventScript_Fenced
+	setflag FLAG_TEMP_11
 	goto_if_set FLAG_REQUIEM_BURN, Undertow_EventScript_SetupBurn
 	goto_if_set FLAG_REQUIEM_SEAL, Undertow_EventScript_SetupSeal
 	end
 
 Undertow_EventScript_Fenced::
-	setvar VAR_TEMP_1, 1
+	setflag FLAG_TEMP_12
 	end
 
 Undertow_EventScript_SetupBurn::
@@ -45,17 +59,14 @@ Undertow_EventScript_SetupEnd::
 
 @ ---------------- before the Requiem: Halcyon's fence ----------------
 Undertow_EventScript_Fence::
-	lockall
-	msgbox Undertow_Text_Fence, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, Undertow_Movement_StepBack
-	waitmovement 0
-	releaseall
+	goto_if_ge VAR_ASHEN_STORY, 39, Undertow_EventScript_FenceGone
+	msgbox Undertow_Text_Fence, MSGBOX_SIGN
+Undertow_EventScript_FenceGone::
 	end
 
-Undertow_Movement_StepBack:
-	walk_down
-	step_end
+Undertow_EventScript_Guard::
+	msgbox Undertow_Text_Guard, MSGBOX_NPC
+	end
 
 @ ---------------- both endings ----------------
 Undertow_EventScript_Medic::
@@ -217,6 +228,13 @@ Undertow_Text_Fence:
 	.string "STAFF ONLY.\p"
 	.string "Beyond it, water slaps against\n"
 	.string "stone in the dark.$"
+
+Undertow_Text_Guard:
+	.string "HALCYON SECURITY. Private\n"
+	.string "property. The Director's berth is\l"
+	.string "closed until further notice.\l"
+	.string "Whatever that sound is, it's not\l"
+	.string "your business.$"
 
 Undertow_Text_Medic:
 	.string "MEDIC: LANTERN PRESS. Nobody was\n"

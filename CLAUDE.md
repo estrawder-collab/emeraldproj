@@ -103,11 +103,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   weather/tints, both Calloway fights, Ho-Oh/Celebi appearing and Ho-Oh staying after a KO all ran; the catch path is Suicune's.
 - Done: MIREWOOD (`tools/ashen/gen_postgame_mire.py`, re-runnable, + hand-written scripts.inc): the swamp where Halcyon drained
   the Core's coolant. Gardenshade's tunnel (8,1) warps there; Gardenshade_OnLoad puts the cave mouth back from story 39 (it stays
-  boarded before; gen_boards.py keeps it boarded). Layout = Route 119 rows 86-139 as LAYOUT_MIREWOOD with its own copy of the
-  VANILLA Fortree tileset (gTileset_Mirewood: gen_ruins/gen_scars had reused Route 119's river/cliff metatiles for scar art);
-  the path's bottom row (17-19,53) is a south arrow warp back (Fortree 782/783). PUMP HOUSE (house door 33,23, LAYOUT_HOUSE1):
-  medic heals, Fern's aide, Halcyon's outfall log ("Authorized: A. THANE"). The black pool's NW beach + meadow are raft-only.
-  BURN: ash tint + VOLCANIC_ASH, trainers TALLOW/CASK/BRACKEN, SISTER MAELIS on the beach (12,18; class CHANNELER_FRLG renamed
+  boarded before; gen_boards.py keeps it boarded). LAYOUT_MIREWOOD 40x54 (own copy of the VANILLA Fortree
+  tileset, gTileset_Mirewood: gen_ruins/gen_scars had reused Route 119's river/cliff metatiles for scar art) is REDRAWN by
+  `tools/ashen/gen_mirewood.py` (run it AFTER gen_postgame_mire.py, which still crops Route 119): General pieces only, pond
+  shores by the autotiler learned from Route 102/120 ponds. The BLACK POOL (8-28, 5-19) with a west arm (2-7, 5-9); below the
+  arm the raft-only SHELF (2-6, 10-17; Maelis/Voss/legendary 4,12, Focus Sash 2,16, Ash Candy 4,15), closed by the pool's west
+  bank and trees; trail from the arrow warp (17-19,53, Fortree 782/783) north on x 18-19, east trail rows 24-25 to the PUMP
+  HOUSE (General house, door 33,23, LAYOUT_HOUSE1 / own house layout): medic heals, Fern's aide, Halcyon's outfall log
+  ("Authorized: A. THANE"); east-bank path x 30-31 to the lookout (35,6); west trail rows 38-39; reeds and marsh pools.
+  BURN: ash tint + VOLCANIC_ASH, trainers TALLOW/CASK/BRACKEN, SISTER MAELIS on the shelf (4,12; class CHANNELER_FRLG renamed
   "SISTER" in battle_main.c, Channeler pic, lv 83-86) -> Ability Patch, ENTEI lv70 appears on her tile. SEAL: swamp-murk tint
   (ASHEN_TINT_MIRE) + rain, trainers SEDGE/TOLLAN/MARSH, VOSS (Halcyon decon) -> Ability Patch, PECHARUNT lv70. Wild table:
   MAP_MIREWOOD = Burn set, Seal reads the unused MAP_ROUTE119 entry. Flags 0x2A0-0x2A8. Fern's postgame line points there.
@@ -138,7 +142,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   again. Spectators have Burn/Seal lines. Headless: door, rules, battles, streak/best, Liora, set prize, retire, loss.
 - Done: THE UNDERTOW (`tools/ashen/gen_postgame_undertow.py`, re-runnable): Director Thane's private berth in the sea cliff
   east of the Spire, through the old Aqua Hideout WATER DOOR at Halcyon Spire 70,5 (raft in; you come back out on the raft).
-  Before story 39 a HALCYON chain fence (coord triggers on VAR_TEMP_1 across row 24) turns you back. LAYOUT_UNDERTOW 30x30
+  Before story 39 a drawn HALCYON chain fence (new FENCE / FENCE_SIGN metatiles in gTileset_Cave, palette 5; the generator resets
+  the cave tileset from git first) is set across row 24 (x 11-18, sign plate 14,24 = its bg sign) by Undertow_OnLoad, a Halcyon
+  guard stands at 12,25 (FLAG_TEMP_11, hidden from 39), the medic only shows from 39 (FLAG_TEMP_12), and the cave has no wild
+  POKeMON before 39 (GetCurrentMapWildMonHeaderId, wild_encounter.c). LAYOUT_UNDERTOW 30x30
   (General + Cave, Seafloor Cavern art; rock by an autotiler learned from Seafloor Cavern rooms): entrance hall (exit = 207
   arrow warp 14,27 under the 2e5-2e7 notch; medic 12,21), west/east tunnels to two tide chambers (trainers 3,11 / 26,11,
   PP Max 27,15), gallery, the BERTH (boss 15,5, legendary 15,4, tide pool set in the north wall x 12-18 rows 1-3, the
@@ -147,6 +154,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   REIN (Water/Steel rain) -> Choice Specs, KYOGRE lv70. Trainers = the six unused Frontier Brain slots (Tucker = Liora).
   Cave OWEs lv 66-71 (one set). Flags 0x468, 0x470, 0x472, 0x4EC-0x4EF, 0x4F9, 0x4FA, 0x4FF. Headless: raft in/out, fence
   at story 36, both bosses, Groudon and Kyogre appear and their battles start.
+- Done: THE LAST EDITION, postgame finale (`tools/ashen/gen_postgame_finale.py`, re-runnable: Lanternrow_Press objects +
+  an `@ >>> finale` / `@ <<< finale` block, MapScripts header with ON_TRANSITION + ON_FRAME). From story 39 the Lantern Press
+  editor counts the six postgame bosses (Calloway at North Reach 0x299, Mirewood 0x2A6, Old Cinderhall 0x4E5, the Relay
+  0x2AF, Aurel at the Meridian 0x2B8, the Undertow 0x4EF) and hints the first one missing. With all six, entering the Press
+  plays the finale: Wren, Ilse, Corin and Mara (FLAG_TEMP_11 objects) gather, the last edition prints with a Burn or Seal
+  headline and the family name, gift Shiny Charm (Gold Bottle Cap if owned), FLAG_ASHEN_FINALE_DONE (0x479), ending card.
+  After it the cast stays in the Press with their own lines. Headless: both endings ran to the card.
 - Done: balance pass (`tools/ashen/gen_balance.py`, re-runnable; run after gen_floodgate / gen_halcyonspire). Story trainers'
   levels climb steadily and every leader's ace sits on its cap (checked per chapter). Fishing had Good/Super Rod slots but
   only the Old Rod existed: an OLD ANGLER on Floodgate Road's pier (45,16) gives the GOOD ROD, a dockhand in the Spire
@@ -588,7 +602,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x479, 0x4AF; then
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x4AF; then
   the system range 0x881+, but 0x920+ are DAILY flags cleared every day) (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
