@@ -9807,6 +9807,28 @@
       "border_filepath": "data/layouts/Spillway/border.bin",
       "blockdata_filepath": "data/layouts/Spillway/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_BAY",
+      "name": "HalcyonBay_Layout",
+      "width": 80,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mossdeep",
+      "border_filepath": "data/layouts/HalcyonBay/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonBay/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_BAY_UNDERWATER",
+      "name": "HalcyonBayUnderwater_Layout",
+      "width": 80,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/HalcyonBayUnderwater/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonBayUnderwater/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

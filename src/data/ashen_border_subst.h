@@ -15,6 +15,14 @@ static const u16 sBorder_Brineworks_HollowRoad[][2] = {
     {544, 1}, // 27772
     {588, 1}, // 22353
 };
+static const u16 sBorder_EverGrande_Mossdeep[][2] = {
+    {523, 368}, // 0
+    {534, 335}, // 0
+    {539, 368}, // 0
+    {540, 368}, // 0
+    {761, 512}, // 0
+    {804, 513}, // 0
+};
 static const u16 sBorder_Fallarbor_Brineworks[][2] = {
     {513, 1}, // 27323
     {515, 1}, // 20555
@@ -418,6 +426,9 @@ static const u16 sBorder_Lilycove_Fallarbor[][2] = {
     {803, 710}, // 0
     {804, 745}, // 0
 };
+static const u16 sBorder_Lilycove_Mossdeep[][2] = {
+    {760, 751}, // 0
+};
 static const u16 sBorder_OldHighway_Fallarbor[][2] = {
     {518, 518}, // 0
     {519, 519}, // 0
@@ -630,6 +641,7 @@ static const u16 sBorder_WitheredWalk_Rustline[][2] = {
 };
 
 extern const struct Tileset gTileset_Brineworks;
+extern const struct Tileset gTileset_EverGrande;
 extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_Fortree;
 extern const struct Tileset gTileset_Gardenshade;
@@ -637,6 +649,7 @@ extern const struct Tileset gTileset_Glassfields;
 extern const struct Tileset gTileset_HollowRoad;
 extern const struct Tileset gTileset_Lavaridge;
 extern const struct Tileset gTileset_Lilycove;
+extern const struct Tileset gTileset_Mossdeep;
 extern const struct Tileset gTileset_OldHighway;
 extern const struct Tileset gTileset_OldRailBridge;
 extern const struct Tileset gTileset_Petalburg;
@@ -647,6 +660,7 @@ extern const struct Tileset gTileset_WitheredWalk;
 
 static const struct AshenBorderSubst sAshenBorderSubst[] = {
     {&gTileset_Brineworks, &gTileset_HollowRoad, sBorder_Brineworks_HollowRoad, ARRAY_COUNT(sBorder_Brineworks_HollowRoad)},
+    {&gTileset_EverGrande, &gTileset_Mossdeep, sBorder_EverGrande_Mossdeep, ARRAY_COUNT(sBorder_EverGrande_Mossdeep)},
     {&gTileset_Fallarbor, &gTileset_Brineworks, sBorder_Fallarbor_Brineworks, ARRAY_COUNT(sBorder_Fallarbor_Brineworks)},
     {&gTileset_Fallarbor, &gTileset_OldHighway, sBorder_Fallarbor_OldHighway, ARRAY_COUNT(sBorder_Fallarbor_OldHighway)},
     {&gTileset_Fortree, &gTileset_Lilycove, sBorder_Fortree_Lilycove, ARRAY_COUNT(sBorder_Fortree_Lilycove)},
@@ -660,6 +674,7 @@ static const struct AshenBorderSubst sAshenBorderSubst[] = {
     {&gTileset_Lavaridge, &gTileset_Glassfields, sBorder_Lavaridge_Glassfields, ARRAY_COUNT(sBorder_Lavaridge_Glassfields)},
     {&gTileset_Lilycove, &gTileset_Brineworks, sBorder_Lilycove_Brineworks, ARRAY_COUNT(sBorder_Lilycove_Brineworks)},
     {&gTileset_Lilycove, &gTileset_Fallarbor, sBorder_Lilycove_Fallarbor, ARRAY_COUNT(sBorder_Lilycove_Fallarbor)},
+    {&gTileset_Lilycove, &gTileset_Mossdeep, sBorder_Lilycove_Mossdeep, ARRAY_COUNT(sBorder_Lilycove_Mossdeep)},
     {&gTileset_OldHighway, &gTileset_Fallarbor, sBorder_OldHighway_Fallarbor, ARRAY_COUNT(sBorder_OldHighway_Fallarbor)},
     {&gTileset_OldHighway, &gTileset_Glassfields, sBorder_OldHighway_Glassfields, ARRAY_COUNT(sBorder_OldHighway_Glassfields)},
     {&gTileset_OldRailBridge, &gTileset_Slateport, sBorder_OldRailBridge_Slateport, ARRAY_COUNT(sBorder_OldRailBridge_Slateport)},

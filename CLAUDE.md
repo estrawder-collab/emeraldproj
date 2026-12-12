@@ -56,8 +56,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Catacombs (B1F/B2F requires_flash). DexNav works at flash level 1 (lit), not in an unlit cave (`dexnav.c`).
 - Done: postgame waters (`tools/ashen/gen_postgame.py` + hand-written scripts.inc). Story 39: Ilse on the Spire's south dock
   (62,34; FLAG_HIDE_SPIRE_ILSE set/cleared in HalcyonSpire_OnTransition) gives Rebreather + Grapple Winch
-  (FLAG_RECEIVED_DIVE_TOOLS). Halcyon Spire's east edge -> HalcyonBay (Route 128 layout, offset 0; dive -> HalcyonBay_Underwater,
-  whose water door 38,26 -> SunkenIntake_Underwater -> surface into SunkenIntake (Seafloor Cavern entrance, DARK): the cemented
+  (FLAG_RECEIVED_DIVE_TOOLS). Halcyon Spire's east edge -> HalcyonBay (own 80x40 layout + seabed from one mask, `tools/ashen/gen_halcyonbay.py` after gen_postgame.py; offset 0; dive -> HalcyonBay_Underwater,
+  whose water door 38,22 (basin north wall; surface D = seabed floor, B surfaces) -> SunkenIntake_Underwater -> surface into SunkenIntake (Seafloor Cavern entrance, DARK): the cemented
   Halcyon crate = the Core's control recorder (parent's last words, Thane's order; FLAG_ASHEN_FOUND_RECORDER)).
   HalcyonBay's east edge -> Spillway (own 40x40 layout, `tools/ashen/gen_spillway.py` run after gen_postgame.py; offset 0): Winch up the falls; plateau has a Lantern Press medic
   (28,7, heals, stands in the old PC door 28,6), Suicune lv70 (12,1) in front of the sealed tunnel mouth (12,0; setmetatile on load; hidden by
