@@ -205,6 +205,8 @@ gSpecials::
 	def_special AshenMT_CheckWonderTrade
 	def_special AshenMT_DoWonderTrade
 	def_special AshenMT_SetTimeOfDay
+	def_special AshenMT_TimeNeedsRefresh
+	def_special AshenMT_RefreshMapInPlace
 	def_special AshenPW_Enter
 	def_special AshenPW_Apply
 	def_special AshenPW_ConfirmOff

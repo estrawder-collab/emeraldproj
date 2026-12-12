@@ -267,7 +267,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   level incl. pre-evos, egg moves, all compatible TMs/HMs owned or not, tutors; MAX_RELEARNER_MOVES raised to 300; forget = vanilla), Ability
   (species slots or any ability), Any Move, Customize (nature/shiny/ball/nickname/gender/form), Add POKeMON (+ level,
   learn move, customize), Friendship, Field (wild encounters on/off = FLAG_ASHEN_NO_WILD via WE_FLAG_NO_ENCOUNTER;
-  time of day via RtcCalcLocalTimeOffset, forward only), Wonder Trade, Release Box. Long lists = first letter then a
+  time of day via RtcCalcLocalTimeOffset, forward only; outdoors the script then reloads the map in place with
+  AshenMT_RefreshMapInPlace (silent warp, keeps surf/bike + facing) so the new light shows at once), Wonder Trade, Release Box. Long lists = first letter then a
   dynmultistack (ids + 0x1000 so MULTI_B_PRESSED can't clash); move/ability lists use DYN_MULTICHOICE_CB_ASHEN_INFO
   (info panel over the message box: type, category, power, accuracy, PP, description / ability description). "Any ability" is stored in MON_DATA_ASHEN_ABILITY
   (9 spare bits of PokemonSubstruct0, 0 = none) and applied by `ApplyAshenAbilityOverride` in GetMonAbility,

@@ -681,6 +681,22 @@ void AshenMT_SetTimeOfDay(void)
     UpdateTimeOfDay(TRUE);
 }
 
+// Outdoors the new time only shows after a map load (day/night palettes, time-based NPCs and wild spawns), so the
+// script reloads the map in place. Indoors nothing changes on screen, so it doesn't.
+bool8 AshenMT_TimeNeedsRefresh(void)
+{
+    return MapHasNaturalLight(gMapHeader.mapType);
+}
+
+// Silent warp to where the player stands (keeps surfing/biking and facing direction). Use with waitstate.
+void AshenMT_RefreshMapInPlace(void)
+{
+    SetWarpDestination(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, WARP_ID_NONE,
+                       gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
+    StoreInitialPlayerAvatarState();
+    DoDiveWarp();
+}
+
 // ---------------------------------------------------------------------------
 // Info panel for the move / ability lists (DYN_MULTICHOICE_CB_ASHEN_INFO, hooked up in script_menu.c).
 // Covers the message box while the list is open. Kind comes from VAR_0x8005.

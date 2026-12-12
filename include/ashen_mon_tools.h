@@ -27,6 +27,8 @@ void AshenMT_ReleaseBox(void);
 void AshenMT_CheckWonderTrade(void);
 void AshenMT_DoWonderTrade(void);
 void AshenMT_SetTimeOfDay(void);
+bool8 AshenMT_TimeNeedsRefresh(void);
+void AshenMT_RefreshMapInPlace(void);
 
 void AshenMT_InfoPanelInit(u8 listWindowId);
 void AshenMT_InfoPanelShow(s32 itemId);

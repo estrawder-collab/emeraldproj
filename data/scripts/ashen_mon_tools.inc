@@ -387,7 +387,13 @@ AshenMT_EventScript_TimeOfDay::
 	copyvar VAR_0x8006, VAR_RESULT
 	special AshenMT_SetTimeOfDay
 	msgbox AshenMT_Text_TimeChanged, MSGBOX_DEFAULT
-	goto AshenMT_EventScript_Field
+	specialvar VAR_RESULT, AshenMT_TimeNeedsRefresh
+	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_Field
+	closemessage
+	special AshenMT_RefreshMapInPlace
+	waitstate
+	releaseall
+	end
 
 @ ---------------------------------------------------------------- Wonder Trade
 AshenMT_EventScript_WonderTrade::
