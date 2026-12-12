@@ -250,9 +250,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   and MON TOOLS mons at the cap obey. Drought weather (Bram's gym) holds a steady glare instead of pulsing (field_weather.c
   DroughtStateRun, Drought_Main): the vanilla flicker was harsh and a photosensitivity risk. A big follower (e.g. Rayquaza) hides NPCs
   behind it and takes A presses meant for the tile it stands on.
-- TESTING ONLY: a fence NPC in the Lanternrow black market (Lanternrow_Tutor, LOCALID_LANTERN_FENCE at 8,4) and a
-  second one in the player's flat (SaltgateDocks_PlayerFlat, LOCALID_FLAT_CANDY at 1,6) give 99 RARE CANDY every time
-  you talk to them. Remove both objects + their scripts before release.
+- Done: release prep. The Rare Candy test NPCs (Lanternrow black-market fence, the flat's candy man) are gone; MON TOOLS
+  still come from DEMON in the flat and the `Demon` password. PHOTOSENSITIVITY NOTICE (`src/ashen_notice.c`,
+  CB2_AshenPhotosensitivityNotice = gInitialMainCB2 in ld_script_modern.ld): shown once at power-on before the copyright
+  screen (the intro ends in a white flash), A/START after 1 s or on its own after 10 s. The art tools (gen_ruins,
+  gen_boards, tsedit) now also reserve the tiles of each layout's border metatiles and of every `setmetatile` value
+  (`extra_metatiles` in gen_ruins.py): gen_boards had drawn the museum's boarded stairs over its black border tile (magenta
+  outside the walls); the board art moved to tiles 432-435 of gTileset_LilycoveMuseum.
 - Done: Demon stat editor (`src/ashen_stat_editor.c`, `special OpenAshenStatEditor` after `ChoosePartyMon`): Emerald
   Imperium's full-screen Stat Editor ported from iriv24's pokeemerald-expansion `release` branch (`src/ui_stat_editor.c`,
   graphics in `graphics/ashen_stat_editor/`): mon pic + Stat/Actual/EV/IV table, L/R cycle party, A edit, Left/Right
@@ -268,8 +272,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (info panel over the message box: type, category, power, accuracy, PP, description / ability description). "Any ability" is stored in MON_DATA_ASHEN_ABILITY
   (9 spare bits of PokemonSubstruct0, 0 = none) and applied by `ApplyAshenAbilityOverride` in GetMonAbility,
   PokemonToBattleMon, both switch-in spots (battle_main.c, Cmd_switchindataupdate) and the summary screen.
-  DEMON in the player's flat (LOCALID_FLAT_STAT_EDITOR at 8,3) gives it (FLAG_RECEIVED_MON_TOOLS), so does the
-  Lanternrow fence, and so does the `Demon` password (see PASSWORDS).
+  DEMON in the player's flat (LOCALID_FLAT_STAT_EDITOR at 8,3) gives it (FLAG_RECEIVED_MON_TOOLS), and so does the
+  `Demon` password (see PASSWORDS).
 - Done: CITY REDESIGN, tier 1 (towns get their own layouts instead of the vanilla city shapes; the user wants no map that
   looks like Emerald's). SALTGATE DOCKS (`tools/ashen/gen_saltgate.py`, re-runnable from the pre-redesign layout at git
   d818d2ae): 44x52 stone quay town, north forest + gate road (x 27-28; Old Rail Bridge offset -10 / Saltgate up +10), open sea
@@ -315,8 +319,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
-- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting;
-  removing the Rare Candy fence. Free edges: Halcyon Spire top (x=8-14, 65-78). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
+- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting. Free edges: Halcyon Spire top (x=8-14, 65-78). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
   Gardenshade's tunnel (8,1) = Mirewood now (postgame).
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).

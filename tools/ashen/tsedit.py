@@ -16,7 +16,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mapedit import Layout, _ts_dir
-from gen_ruins import ANIM_RESERVED, DOOR_RESERVED, ingame_layouts, load_pals
+from gen_ruins import extra_metatiles, ANIM_RESERVED, DOOR_RESERVED, ingame_layouts, load_pals
 from own_tileset import callback_of
 import json
 
@@ -64,6 +64,7 @@ class TilesetEditor:
             for v in L.a:
                 if (v & 0x3FF) >= 512:
                     tile_meta.add((v & 0x3FF) - 512)
+            tile_meta.update(m - 512 for m in extra_metatiles(lid) if m >= 512)
         for mi in tile_meta:
             if mi < len(self.smeta):
                 for e in self.smeta[mi]:

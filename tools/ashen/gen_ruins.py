@@ -77,6 +77,24 @@ def load_pals(ts_label):
     return pals
 
 
+def extra_metatiles(lid):
+    """Metatiles a layout shows that aren't in its block data: its 2x2 border and every value a script of a map using it
+    puts down with setmetatile. Their tiles must never be reused (the museum's black border once became boards)."""
+    lay = next(l for l in json.load(open('data/layouts/layouts.json'))['layouts'] if l.get('id') == lid)
+    out = set()
+    raw = open(lay['border_filepath'], 'rb').read()
+    out.update(v & 0x3FF for v in struct.unpack('<%dH' % (len(raw) // 2), raw))
+    groups = json.load(open('data/maps/map_groups.json'))
+    for g in groups['group_order']:
+        for m in groups[g]:
+            j = json.load(open(f'data/maps/{m}/map.json'))
+            p = f'data/maps/{m}/scripts.inc'
+            if j['layout'] == lid and os.path.exists(p):
+                for mm in re.finditer(r'setmetatile\s+\w+,\s*\w+,\s*(0x[0-9A-Fa-f]+|\d+)', open(p).read()):
+                    out.add(int(mm.group(1), 0) & 0x3FF)
+    return out
+
+
 def ingame_layouts():
     """Layouts of the Ashen maps and everything reachable from them by warps or connections."""
     groups = json.load(open('data/maps/map_groups.json'))
@@ -223,6 +241,10 @@ def main():
                         tile_meta.add(mid - 512)
                         if (lid, x, y) not in replace:
                             used_meta.add(mid - 512)
+            for mid in extra_metatiles(lid):
+                if mid >= 512:
+                    tile_meta.add(mid - 512)
+                    used_meta.add(mid - 512)
         for mi in tile_meta:
             if mi < len(smeta):
                 for e in smeta[mi]:

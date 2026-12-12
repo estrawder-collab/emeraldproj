@@ -122,21 +122,6 @@ SaltgateDocks_PlayerFlat_EventScript_OpenMonTools::
 	msgbox SaltgateDocks_PlayerFlat_Text_MonToolsAgain, MSGBOX_DEFAULT
 	goto EventScript_AshenMonTools
 
-@ TESTING ONLY: 99 Rare Candy every time. Remove before release (same as the Lanternrow fence).
-SaltgateDocks_PlayerFlat_EventScript_Candy::
-	lock
-	faceplayer
-	msgbox SaltgateDocks_PlayerFlat_Text_CandyPitch, MSGBOX_DEFAULT
-	giveitem ITEM_RARE_CANDY, 99
-	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_CandyFull
-	release
-	end
-
-SaltgateDocks_PlayerFlat_EventScript_CandyFull::
-	msgbox SaltgateDocks_PlayerFlat_Text_CandyFull, MSGBOX_DEFAULT
-	release
-	end
-
 SaltgateDocks_PlayerFlat_Text_MonToolsPitch:
 	.string "DEMON: Heh. I tune POKéMON. Their\n"
 	.string "stats, their moves, their nature…\p"
@@ -153,10 +138,4 @@ SaltgateDocks_PlayerFlat_Text_MonToolsAgain:
 	.string "DEMON: Forgot how the kit works?\n"
 	.string "Fine. I'll open it for you.$"
 
-SaltgateDocks_PlayerFlat_Text_CandyPitch:
-	.string "These fell off a HALCYON truck.\n"
-	.string "Take them. On the house.$"
 
-SaltgateDocks_PlayerFlat_Text_CandyFull:
-	.string "Your bag's stuffed. Use some\n"
-	.string "first.$"

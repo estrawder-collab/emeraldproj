@@ -13,7 +13,7 @@ from PIL import Image
 
 sys.path.insert(0, 'tools/ashen')
 from mapedit import Layout, _ts_dir
-from gen_ruins import ANIM_RESERVED, DOOR_RESERVED, ingame_layouts, load_pals, nearest, lum, chroma
+from gen_ruins import extra_metatiles, ANIM_RESERVED, DOOR_RESERVED, ingame_layouts, load_pals, nearest, lum, chroma
 from own_tileset import callback_of
 
 # 16x16 planks: L light edge, M body, D grain, O shadow/outline, N nail, . transparent
@@ -180,6 +180,7 @@ def main():
                     mid = L.get(x, y)[0]
                     if mid >= 512:
                         tile_meta.add(mid - 512)
+            tile_meta.update(m - 512 for m in extra_metatiles(lid) if m >= 512)
         for mi in tile_meta:
             if mi < len(smeta):
                 for e in smeta[mi]:
