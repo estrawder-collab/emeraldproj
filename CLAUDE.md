@@ -396,6 +396,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   2c3 down, warp = middle face cell), generators, wall cabinets, railed tanks (water forced solid), crates, the main tank
   (B1F reactor). 1F lobby 19x11 (mat 9-10,10; stairs 16,1; displays = signs 5,1 / 12,1), 2F filter hall 19x14 (two filter
   beds; stairs 16,1 down / 2,1 up), 3F main tank 19x12 (stairs 2,1; Corin 12,4 by the tank; Maelis walks 8 steps along row 2).
+  FURNACE TUNNELS (`tools/ashen/gen_furnace.py`, re-runnable): own LAYOUT_FURNACE_TUNNELS 36x38 on General + Lavaridge (was
+  Fiery Path). Rock by an autotiler learned from Fiery Path + Magma Hideout 1F, floor 0x308; machines from Magma Hideout 4F
+  (tank 36d.., generator 386.., drills); lava channel 10-25,10-12 (347 top, 346/289 sides, 215/213 bottom corners, 3a3 rim).
+  Entrance warp 18,36 -> gallery (generator, warning sign 21,24) -> shaft -> incinerator hall 4-31,10-18 (crew 27,17 / 8,15)
+  -> east passage (guard 33,8 faces left, forced) -> burn chamber 16-33,2-6 (VOSS 19,4 faces right, collapsed-shaft sign
+  15,4). West pocket behind Strength boulders 8,28/8,29 holds the Fire Stone.
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
   own layouts LAYOUT_CATACOMBS_B1F 30x22 / _B2F 26x20 in Mt Pyre's art (General + Facility), walls drawn by rule (two-row
   wall with a pillar every 3rd column above floor, end caps, shadowed top/left floor, void). B1F: stairs up to the Old

@@ -9686,6 +9686,17 @@
       "border_filepath": "data/layouts/PurificationTower3F/border.bin",
       "blockdata_filepath": "data/layouts/PurificationTower3F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FURNACE_TUNNELS",
+      "name": "FurnaceTunnels_Layout",
+      "width": 36,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/FurnaceTunnels/border.bin",
+      "blockdata_filepath": "data/layouts/FurnaceTunnels/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
