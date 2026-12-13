@@ -16,6 +16,13 @@ import sys
 from PIL import Image
 
 SRC = 'graphics/trainers/front_pics/%s.png'
+PIC_REV = '716f1639'
+
+
+def vanilla_pic(base):
+    import io, subprocess
+    data = subprocess.run(['git', 'show', '%s:%s' % (PIC_REV, SRC % base)], capture_output=True, check=True).stdout
+    return Image.open(io.BytesIO(data))
 OUT = 'graphics/trainers/front_pics/ashen_%s.png'
 DARK = 15
 
@@ -78,7 +85,7 @@ def edits(name):
 
 def build(name):
     base, cmap = CAST[name]
-    im = Image.open(SRC % base)
+    im = vanilla_pic(base)          # the vanilla picture: gen_trainer_pics.py recolours the files in place
     assert im.mode == 'P'
     pal = im.getpalette()[:48]
     cols = [tuple(pal[i * 3:i * 3 + 3]) for i in range(16)]

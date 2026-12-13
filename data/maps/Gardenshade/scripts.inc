@@ -347,3 +347,57 @@ Gardenshade_Text_Static:
 	.string "before HALCYON notices.$"
 
 @ <<< static
+
+@ >>> last post (tools/ashen/gen_letters.py)
+Gardenshade_EventScript_Letter::
+	lock
+	faceplayer
+	goto_if_unset FLAG_ASHEN_LETTERS_STARTED, Gardenshade_EventScript_LetterPlain
+	setvar VAR_0x8004, 5
+	special AshenLetterTest
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_EventScript_LetterAfter
+	msgbox Gardenshade_Text_LetterHand, MSGBOX_DEFAULT
+	msgbox Gardenshade_Text_LetterRead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenLetterMark
+	copyvar VAR_0x8009, VAR_RESULT   @ giveitem uses 0x8006 and 0x8007
+	giveitem ITEM_MAX_REVIVE
+	goto_if_eq VAR_0x8009, 7, EventScript_AshenLettersDone
+	release
+	end
+
+Gardenshade_EventScript_LetterPlain::
+	msgbox Gardenshade_Text_LetterPlain, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_LetterAfter::
+	msgbox Gardenshade_Text_LetterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Text_LetterHand:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You hand over the letter. To\n"
+	.string "ROWAN, GARDENSHADE. From his\l"
+	.string "sister in the OLD CINDERHALL\n"
+	.string "allotments.$"
+
+Gardenshade_Text_LetterRead:
+	.string "ROWAN: Seeds! She sent me seeds.\n"
+	.string "Her blue tomatoes. “Plant them by\l"
+	.string "the south wall, they like the\n"
+	.string "sun.”\p"
+	.string "The packet's still sealed. Some\n"
+	.string "seeds keep.$"
+
+Gardenshade_Text_LetterAfter:
+	.string "ROWAN: FERN says the soil by the\n"
+	.string "south wall is clean enough now.\l"
+	.string "We'll see what comes up.$"
+
+Gardenshade_Text_LetterPlain:
+	.string "OLD ROWAN: The post stopped\n"
+	.string "coming the night of 03:12. I\l"
+	.string "still check, out of habit.$"
+
+@ <<< last post

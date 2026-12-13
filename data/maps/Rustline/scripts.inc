@@ -552,3 +552,56 @@ Rustline_EventScript_ShuttleStop::
 	setvar VAR_0x8008, 1
 	goto EventScript_AshenShuttleStop
 @ <<< shuttle
+
+@ >>> last post (tools/ashen/gen_letters.py)
+Rustline_EventScript_Letter::
+	lock
+	faceplayer
+	goto_if_unset FLAG_ASHEN_LETTERS_STARTED, Rustline_EventScript_LetterPlain
+	setvar VAR_0x8004, 6
+	special AshenLetterTest
+	goto_if_eq VAR_RESULT, TRUE, Rustline_EventScript_LetterAfter
+	msgbox Rustline_Text_LetterHand, MSGBOX_DEFAULT
+	msgbox Rustline_Text_LetterRead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 6
+	special AshenLetterMark
+	copyvar VAR_0x8009, VAR_RESULT   @ giveitem uses 0x8006 and 0x8007
+	giveitem ITEM_PP_MAX
+	goto_if_eq VAR_0x8009, 7, EventScript_AshenLettersDone
+	release
+	end
+
+Rustline_EventScript_LetterPlain::
+	msgbox Rustline_Text_LetterPlain, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_LetterAfter::
+	msgbox Rustline_Text_LetterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Text_LetterHand:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You hand over the letter. To\n"
+	.string "CONDUCTOR AMSEL, RUSTLINE. From\l"
+	.string "CORE SHUTTLE operations.$"
+
+Rustline_Text_LetterRead:
+	.string "AMSEL: “Shuttle service suspended\n"
+	.string "after the 02:30 run. Do not take\l"
+	.string "passengers to the CORE platform.”\p"
+	.string "They knew at half past two. And\n"
+	.string "this sat in a satchel on the\l"
+	.string "highway for eight years.$"
+
+Rustline_Text_LetterAfter:
+	.string "AMSEL: I'm taking this to the\n"
+	.string "LANTERN PRESS. People should see\l"
+	.string "the time on it.$"
+
+Rustline_Text_LetterPlain:
+	.string "CONDUCTOR AMSEL: The post stopped\n"
+	.string "coming the night of 03:12. I\l"
+	.string "still check, out of habit.$"
+
+@ <<< last post

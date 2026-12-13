@@ -313,6 +313,31 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   overworld.c / field_effect.c), MUS_ASHEN_UNDERWATER, and the 14 trainer approach themes (MUS_ASHEN_ENC_*,
   src/data/trainer_approach_music.h). Minor-key sources keep their mode (only slower and lower). mido loads with clip=True
   (mus_encounter_suspicious has out-of-range bytes). Map generators write vanilla music back: re-run gen_music.py after.
+- Done: GENERIC TRAINER PICTURES (`tools/ashen/gen_trainer_pics.py`, from git REV): the 41 vanilla pictures our trainers use
+  are recoloured by colour family (townsfolk: ember / ochre / moss / slate ash / maroon; HALCYON grunts, scientists,
+  engineers: corporate teal, the grunts' chest letter painted out for a small emblem; COVENANT hex maniacs, kindlers,
+  psychics: ash robes, ember accents); skin, greys, white and black kept. The kitbash portrait tools read the vanilla
+  pictures from git (vanilla_pic, PIL_REV) so they don't pick up these colours.
+- Done: BAG, MEDICS, CLERKS, STARTER SCREEN, DIVING: `gen_bag_art.py` (bag.pal leather + soot blotches on both sheets),
+  `gen_clinic_people.py` (NURSE / MART_EMPLOYEE get their own palettes, tags 0x1176 / 0x1177: auburn medic in sage scrubs,
+  clerk in a brown apron; starter_choose tiles: Ilse's ink-navy case on dry ash grass, which the credits and the save-failed
+  screen share), gen_player_look.py also recolours player_underwater.pal.
+- Done: START MENU FIELD NOTES (src/start_menu.c ShowAshenInfoWindow): a box at the top left beside the start menu with the
+  map name, BADGES n/10 + the clock, PLAYED h:mm (not in the Safari Zone / Pyramid; sAshenInfoShown, reset on menu init).
+  POKEDEX + TRAINER CARD (`gen_dex_screens.py`, from git REV): dex palettes (list, search, cry, size) and card palettes
+  (plain, female, star tiers) remapped to ash/charcoal/parchment/ember; interface.png's HOENN label beside SEEN/OWN is
+  redrawn as LOCAL in the same pixel font.
+- Done: WILD REVIEW (`gen_wild_review.py`, re-runnable): raft-only water on Saltgate / Old Rail Bridge / Withered Walk
+  raised to 38-44, those maps' Good Rod slots 38-44 and Super Rod slots 55-62; new water + fishing tables for Floodgate
+  Road's canal (Wooper/Chinchou lines, Basculin, Eelektross) and Hollow Road's dead lake and sea (Frillish line, Mantine).
+- Done: THE LAST POST, mid-game side quest (`gen_letters.py`, re-runnable; data/scripts/ashen_letters.inc, src/ashen_letters.c
+  specials AshenLetterTest / Mark / Count over VAR_ASHEN_LETTERS 0x40FA bits; FLAG_ASHEN_LETTERS_STARTED / _DONE 0x91C /
+  0x91D). POSTMISTRESS GALE on the Old Highway (48,14) gives HAL's satchel (his van went off the road the night of 03:12);
+  seven letters to new townsfolk placed like the Static: MRS. ODELL Lanternrow, MAE Brineworks, BROTHER AMMON Old Quarter,
+  SIGNALMAN PIKE Skyway, SMITH TOVE the Kiln, OLD ROWAN Gardenshade, CONDUCTOR AMSEL Rustline (each letter a story beat:
+  vents, alarm panel "down for maintenance", shredded inspections, the 02:30 shuttle suspension); an item each; the
+  seventh opens the last letter, to the player's family (the parent's note), Leftovers + Rare Candy x5. Gale counts and
+  hints. giveitem clobbers VAR_0x8006/7, so the count is kept in VAR_0x8009. Headless: the whole round.
 - Done: HARBOR LIGHT / THE BREAKWATER (`tools/ashen/gen_postgame_breakwater.py`, re-runnable; then gen_seam_tiles /
   gen_border_subst / gen_edge_extend): HalcyonBreakwater 30x36 (General + Lilycove, MAPSEC_HALCYON_BAY, MAP_TYPE_OCEAN_ROUTE)
   joined to the Spire's top edge at offset 75 (Spire x 75-79 = map x 0-4, open sea east of the Undertow headland), reached by
@@ -797,8 +822,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x4AF; then
-  the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91B used (412 names, bounties, residence, breakwater, camp), 0x91C-0x91F free, but 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8 are taken now).
+  the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91D used (412 names, bounties, residence, breakwater, camp, last post), 0x91E-0x91F free, but 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

@@ -316,3 +316,56 @@ Lanternrow_EventScript_ShuttleStop::
 	setvar VAR_0x8008, 2
 	goto EventScript_AshenShuttleStop
 @ <<< shuttle
+
+@ >>> last post (tools/ashen/gen_letters.py)
+Lanternrow_EventScript_Letter::
+	lock
+	faceplayer
+	goto_if_unset FLAG_ASHEN_LETTERS_STARTED, Lanternrow_EventScript_LetterPlain
+	setvar VAR_0x8004, 0
+	special AshenLetterTest
+	goto_if_eq VAR_RESULT, TRUE, Lanternrow_EventScript_LetterAfter
+	msgbox Lanternrow_Text_LetterHand, MSGBOX_DEFAULT
+	msgbox Lanternrow_Text_LetterRead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	special AshenLetterMark
+	copyvar VAR_0x8009, VAR_RESULT   @ giveitem uses 0x8006 and 0x8007
+	giveitem ITEM_RARE_CANDY
+	goto_if_eq VAR_0x8009, 7, EventScript_AshenLettersDone
+	release
+	end
+
+Lanternrow_EventScript_LetterPlain::
+	msgbox Lanternrow_Text_LetterPlain, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_LetterAfter::
+	msgbox Lanternrow_Text_LetterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_LetterHand:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You hand over the letter. To MRS.\n"
+	.string "ODELL, LANTERNROW. From her son\l"
+	.string "TOMAS, CORE maintenance.$"
+
+Lanternrow_Text_LetterRead:
+	.string "ODELL: Tomas... that's his\n"
+	.string "writing. “Home Thursday, Ma. They\l"
+	.string "have us on doubles till the vents\n"
+	.string "are fixed. Save me some pie.”\p"
+	.string "He never came home that Thursday.\n"
+	.string "Eight years I've been saving him\l"
+	.string "pie.$"
+
+Lanternrow_Text_LetterAfter:
+	.string "ODELL: I'm framing it. Above the\n"
+	.string "stove, where he'd have seen it.$"
+
+Lanternrow_Text_LetterPlain:
+	.string "MRS. ODELL: The post stopped\n"
+	.string "coming the night of 03:12. I\l"
+	.string "still check, out of habit.$"
+
+@ <<< last post

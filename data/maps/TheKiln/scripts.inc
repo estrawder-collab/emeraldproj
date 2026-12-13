@@ -238,3 +238,55 @@ TheKiln_Text_Static:
 	.string "the 5 means. Ask the STATIC.$"
 
 @ <<< static
+
+@ >>> last post (tools/ashen/gen_letters.py)
+TheKiln_EventScript_Letter::
+	lock
+	faceplayer
+	goto_if_unset FLAG_ASHEN_LETTERS_STARTED, TheKiln_EventScript_LetterPlain
+	setvar VAR_0x8004, 4
+	special AshenLetterTest
+	goto_if_eq VAR_RESULT, TRUE, TheKiln_EventScript_LetterAfter
+	msgbox TheKiln_Text_LetterHand, MSGBOX_DEFAULT
+	msgbox TheKiln_Text_LetterRead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 4
+	special AshenLetterMark
+	copyvar VAR_0x8009, VAR_RESULT   @ giveitem uses 0x8006 and 0x8007
+	giveitem ITEM_BOTTLE_CAP
+	goto_if_eq VAR_0x8009, 7, EventScript_AshenLettersDone
+	release
+	end
+
+TheKiln_EventScript_LetterPlain::
+	msgbox TheKiln_Text_LetterPlain, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_LetterAfter::
+	msgbox TheKiln_Text_LetterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_Text_LetterHand:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You hand over the letter. To\n"
+	.string "TOVE, the KILN foundry. From your\l"
+	.string "apprentice BRIN.$"
+
+TheKiln_Text_LetterRead:
+	.string "TOVE: Brin's drawing of a new\n"
+	.string "bellows. “Can we build it Monday,\l"
+	.string "boss?”\p"
+	.string "We'll build it this Monday, kid.\n"
+	.string "Your design.$"
+
+TheKiln_Text_LetterAfter:
+	.string "TOVE: The bellows go in next\n"
+	.string "week. Brin's name goes on the\l"
+	.string "side.$"
+
+TheKiln_Text_LetterPlain:
+	.string "SMITH TOVE: The post stopped\n"
+	.string "coming the night of 03:12. I\l"
+	.string "still check, out of habit.$"
+
+@ <<< last post

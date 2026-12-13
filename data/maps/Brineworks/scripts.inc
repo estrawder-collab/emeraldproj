@@ -612,3 +612,55 @@ Brineworks_EventScript_ShuttleStop::
 	setvar VAR_0x8008, 3
 	goto EventScript_AshenShuttleStop
 @ <<< shuttle
+
+@ >>> last post (tools/ashen/gen_letters.py)
+Brineworks_EventScript_Letter::
+	lock
+	faceplayer
+	goto_if_unset FLAG_ASHEN_LETTERS_STARTED, Brineworks_EventScript_LetterPlain
+	setvar VAR_0x8004, 1
+	special AshenLetterTest
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_EventScript_LetterAfter
+	msgbox Brineworks_Text_LetterHand, MSGBOX_DEFAULT
+	msgbox Brineworks_Text_LetterRead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 1
+	special AshenLetterMark
+	copyvar VAR_0x8009, VAR_RESULT   @ giveitem uses 0x8006 and 0x8007
+	giveitem ITEM_PP_UP
+	goto_if_eq VAR_0x8009, 7, EventScript_AshenLettersDone
+	release
+	end
+
+Brineworks_EventScript_LetterPlain::
+	msgbox Brineworks_Text_LetterPlain, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_LetterAfter::
+	msgbox Brineworks_Text_LetterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_LetterHand:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You hand over the letter. To MAE,\n"
+	.string "BRINEWORKS docks. From JORAN,\l"
+	.string "CORE welding crew.$"
+
+Brineworks_Text_LetterRead:
+	.string "MAE: “Night shift again. The\n"
+	.string "foremen say the alarm panel is\l"
+	.string "down for maintenance. Don't wait\n"
+	.string "up.”\p"
+	.string "Down for maintenance. That week,\n"
+	.string "of all weeks.$"
+
+Brineworks_Text_LetterAfter:
+	.string "MAE: I'll show the twins. They\n"
+	.string "should know what he was told.$"
+
+Brineworks_Text_LetterPlain:
+	.string "MAE: The post stopped coming the\n"
+	.string "night of 03:12. I still check,\l"
+	.string "out of habit.$"
+
+@ <<< last post

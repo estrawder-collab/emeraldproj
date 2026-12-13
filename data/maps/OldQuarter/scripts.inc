@@ -237,3 +237,58 @@ OldQuarter_EventScript_ShuttleStop::
 	setvar VAR_0x8008, 4
 	goto EventScript_AshenShuttleStop
 @ <<< shuttle
+
+@ >>> last post (tools/ashen/gen_letters.py)
+OldQuarter_EventScript_Letter::
+	lock
+	faceplayer
+	goto_if_unset FLAG_ASHEN_LETTERS_STARTED, OldQuarter_EventScript_LetterPlain
+	setvar VAR_0x8004, 2
+	special AshenLetterTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_LetterAfter
+	msgbox OldQuarter_Text_LetterHand, MSGBOX_DEFAULT
+	msgbox OldQuarter_Text_LetterRead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 2
+	special AshenLetterMark
+	copyvar VAR_0x8009, VAR_RESULT   @ giveitem uses 0x8006 and 0x8007
+	giveitem ITEM_ABILITY_CAPSULE
+	goto_if_eq VAR_0x8009, 7, EventScript_AshenLettersDone
+	release
+	end
+
+OldQuarter_EventScript_LetterPlain::
+	msgbox OldQuarter_Text_LetterPlain, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_LetterAfter::
+	msgbox OldQuarter_Text_LetterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_LetterHand:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You hand over the letter. To\n"
+	.string "BROTHER AMMON, OLD QUARTER. From\l"
+	.string "a HALCYON clerk who signed only\n"
+	.string "“E.”$"
+
+OldQuarter_Text_LetterRead:
+	.string "AMMON: A confession. “Brother,\n"
+	.string "they had us shred the inspection\l"
+	.string "reports this week. I didn't ask\n"
+	.string "why. Forgive me.”\p"
+	.string "Dated the day before 03:12.\n"
+	.string "Whoever E. was, they knew\l"
+	.string "something.$"
+
+OldQuarter_Text_LetterAfter:
+	.string "AMMON: I will pray for E., and\n"
+	.string "keep this where HALCYON cannot\l"
+	.string "reach it.$"
+
+OldQuarter_Text_LetterPlain:
+	.string "BROTHER AMMON: The post stopped\n"
+	.string "coming the night of 03:12. I\l"
+	.string "still check, out of habit.$"
+
+@ <<< last post

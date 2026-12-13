@@ -290,3 +290,56 @@ Skyway_EventScript_ShuttleStop::
 	setvar VAR_0x8008, 5
 	goto EventScript_AshenShuttleStop
 @ <<< shuttle
+
+@ >>> last post (tools/ashen/gen_letters.py)
+Skyway_EventScript_Letter::
+	lock
+	faceplayer
+	goto_if_unset FLAG_ASHEN_LETTERS_STARTED, Skyway_EventScript_LetterPlain
+	setvar VAR_0x8004, 3
+	special AshenLetterTest
+	goto_if_eq VAR_RESULT, TRUE, Skyway_EventScript_LetterAfter
+	msgbox Skyway_Text_LetterHand, MSGBOX_DEFAULT
+	msgbox Skyway_Text_LetterRead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 3
+	special AshenLetterMark
+	copyvar VAR_0x8009, VAR_RESULT   @ giveitem uses 0x8006 and 0x8007
+	giveitem ITEM_BIG_NUGGET
+	goto_if_eq VAR_0x8009, 7, EventScript_AshenLettersDone
+	release
+	end
+
+Skyway_EventScript_LetterPlain::
+	msgbox Skyway_Text_LetterPlain, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_LetterAfter::
+	msgbox Skyway_Text_LetterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_Text_LetterHand:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You hand over the letter. To\n"
+	.string "SIGNALMAN PIKE, the SKYWAY. From\l"
+	.string "the rail office: REVISED ROTA.$"
+
+Skyway_Text_LetterRead:
+	.string "PIKE: My overtime rota? Ha!\n"
+	.string "“Double shift on the express\l"
+	.string "line, 03:00 to 07:00.”\p"
+	.string "If this had reached me, I'd have\n"
+	.string "been on the line when it went.\l"
+	.string "HAL's crash saved my life and I\n"
+	.string "never knew.$"
+
+Skyway_Text_LetterAfter:
+	.string "PIKE: I owe HAL's widow a drink.\n"
+	.string "Several.$"
+
+Skyway_Text_LetterPlain:
+	.string "SIGNALMAN PIKE: The post stopped\n"
+	.string "coming the night of 03:12. I\l"
+	.string "still check, out of habit.$"
+
+@ <<< last post

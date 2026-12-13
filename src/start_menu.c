@@ -50,6 +50,8 @@
 #include "constants/battle_frontier.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "region_map.h"
+#include "rtc.h"
 
 // Menu actions
 enum
@@ -154,6 +156,21 @@ static const struct WindowTemplate sWindowTemplate_SafariBalls = {
     .paletteNum = 15,
     .baseBlock = 0x8
 };
+
+// Ashen Requiem: a field-notes box beside the start menu (where you are, badges, clock, time played)
+static const struct WindowTemplate sWindowTemplate_AshenInfo = {
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 13,
+    .height = 6,
+    .paletteNum = 15,
+    .baseBlock = 0x8
+};
+EWRAM_DATA static u8 sAshenInfoWindowId = 0;
+EWRAM_DATA static bool8 sAshenInfoShown = FALSE;   // EWRAM starts zeroed, so a flag rather than WINDOW_NONE
+static const u8 sText_AshenInfoBadges[] = _("BADGES {STR_VAR_1}/10   {STR_VAR_2}");
+static const u8 sText_AshenInfoPlayed[] = _("PLAYED {STR_VAR_1}:{STR_VAR_2}");
 
 static const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] =
 {
@@ -450,6 +467,35 @@ static void ShowSafariBallsWindow(void)
     CopyWindowToVram(sSafariBallsWindowId, COPYWIN_GFX);
 }
 
+static void ShowAshenInfoWindow(void)
+{
+    u32 badges = 0, i;
+    u8 *p;
+
+    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
+        badges += FlagGet(i);
+    badges += FlagGet(FLAG_BADGE09_GET) + FlagGet(FLAG_BADGE10_GET);
+    sAshenInfoWindowId = AddWindow(&sWindowTemplate_AshenInfo);
+    sAshenInfoShown = TRUE;
+    PutWindowTilemap(sAshenInfoWindowId);
+    DrawStdWindowFrame(sAshenInfoWindowId, FALSE);
+    FillWindowPixelBuffer(sAshenInfoWindowId, PIXEL_FILL(1));
+    GetMapName(gStringVar4, gMapHeader.regionMapSectionId, 0);
+    AddTextPrinterParameterized(sAshenInfoWindowId, FONT_NORMAL, gStringVar4, 2, 1, TEXT_SKIP_DRAW, NULL);
+    RtcCalcLocalTime();
+    ConvertIntToDecimalStringN(gStringVar1, badges, STR_CONV_MODE_LEFT_ALIGN, 2);
+    p = ConvertIntToDecimalStringN(gStringVar2, gLocalTime.hours, STR_CONV_MODE_LEADING_ZEROS, 2);
+    *p++ = CHAR_COLON;
+    ConvertIntToDecimalStringN(p, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
+    StringExpandPlaceholders(gStringVar4, sText_AshenInfoBadges);
+    AddTextPrinterParameterized(sAshenInfoWindowId, FONT_NARROW, gStringVar4, 2, 17, TEXT_SKIP_DRAW, NULL);
+    ConvertIntToDecimalStringN(gStringVar1, gSaveBlock2Ptr->playTimeHours, STR_CONV_MODE_LEFT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar2, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
+    StringExpandPlaceholders(gStringVar4, sText_AshenInfoPlayed);
+    AddTextPrinterParameterized(sAshenInfoWindowId, FONT_NARROW, gStringVar4, 2, 33, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(sAshenInfoWindowId, COPYWIN_GFX);
+}
+
 static void ShowPyramidFloorWindow(void)
 {
     if (gSaveBlock2Ptr->frontier.curChallengeBattleNum == FRONTIER_STAGES_PER_CHALLENGE)
@@ -467,6 +513,13 @@ static void ShowPyramidFloorWindow(void)
 
 static void RemoveExtraStartMenuWindows(void)
 {
+    if (sAshenInfoShown)
+    {
+        ClearStdWindowAndFrameToTransparent(sAshenInfoWindowId, FALSE);
+        CopyWindowToVram(sAshenInfoWindowId, COPYWIN_GFX);
+        RemoveWindow(sAshenInfoWindowId);
+        sAshenInfoShown = FALSE;
+    }
     if (GetSafariZoneFlag())
     {
         ClearStdWindowAndFrameToTransparent(sSafariBallsWindowId, FALSE);
@@ -521,6 +574,7 @@ static bool32 InitStartMenuStep(void)
         sInitStartMenuData[0]++;
         break;
     case 1:
+        sAshenInfoShown = FALSE;
         BuildStartMenuActions();
         sInitStartMenuData[0]++;
         break;
@@ -535,6 +589,8 @@ static bool32 InitStartMenuStep(void)
             ShowSafariBallsWindow();
         if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             ShowPyramidFloorWindow();
+        else if (!GetSafariZoneFlag())
+            ShowAshenInfoWindow();
         sInitStartMenuData[0]++;
         break;
     case 4:

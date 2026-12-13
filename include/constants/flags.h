@@ -1563,8 +1563,8 @@
 #define FLAG_ASHEN_DARKRAI_CAUGHT (SYSTEM_FLAGS + 0xB9) // Ashen Requiem: the Holding Camp (gen_postgame_camp.py)
 #define FLAG_ASHEN_JIRACHI_CAUGHT (SYSTEM_FLAGS + 0xBA) // Ashen Requiem: the Holding Camp (gen_postgame_camp.py)
 #define FLAG_ITEM_NORTH_STRAND_1 (SYSTEM_FLAGS + 0xBB) // Ashen Requiem: the Holding Camp (gen_postgame_camp.py)
-#define FLAG_UNUSED_0x91C                           (SYSTEM_FLAGS + 0xBC) // Unused Flag
-#define FLAG_UNUSED_0x91D                           (SYSTEM_FLAGS + 0xBD) // Unused Flag
+#define FLAG_ASHEN_LETTERS_STARTED                  (SYSTEM_FLAGS + 0xBC) // Ashen Requiem: THE LAST POST
+#define FLAG_ASHEN_LETTERS_DONE                     (SYSTEM_FLAGS + 0xBD) // Ashen Requiem: THE LAST POST
 #define FLAG_UNUSED_0x91E                           (SYSTEM_FLAGS + 0xBE) // Unused Flag
 #define FLAG_UNUSED_0x91F                           (SYSTEM_FLAGS + 0xBF) // Unused Flag
 

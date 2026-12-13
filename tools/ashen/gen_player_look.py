@@ -3,7 +3,7 @@
 
 Both players' overworld palettes (walking/running/bike/surf/field move/fishing all share them), their reflection
 palettes and the battle palettes (front picture = trainer card / intro / Hall of Fame, and the back picture) are recoloured
-by index from the vanilla files:
+by index from the vanilla files (and the shared underwater palette, tinted the way vanilla tints it):
   BRENDAN  ash-grey cap, charcoal jacket and trousers, ember-orange strap and band, mustard shirt.
   MAY      ash-grey bandana, ember-orange top, dark brown shorts.
 """
@@ -48,6 +48,14 @@ def main():
         for i, c in m.items():
             cols[i] = reflect(c)
         writepal(path, cols)
+    # diving (both players share this palette): the same outfit, pulled towards the vanilla deep-water blue
+    path = G + 'object_events/palettes/player_underwater.pal'
+    cols = vanilla(path)
+    under = {9: (156, 150, 150), 5: (116, 114, 122), 6: (86, 84, 94), 7: (60, 58, 68), 8: (36, 34, 42),
+             10: (244, 152, 72), 11: (196, 98, 44), 12: (232, 160, 80), 13: (180, 96, 44)}
+    for i, c in under.items():
+        cols[i] = tuple(int(round(v * 0.72 + t * 0.28)) for v, t in zip(c, (40, 80, 150)))
+    writepal(path, cols)
     print('player palettes written')
 
 

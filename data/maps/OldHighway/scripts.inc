@@ -239,3 +239,137 @@ OldHighway_Text_BountyEarly:
 	.string "cars.$"
 
 @ <<< bounty
+
+@ >>> last post (tools/ashen/gen_letters.py)
+OldHighway_EventScript_Gale::
+	lock
+	faceplayer
+	goto_if_set FLAG_ASHEN_LETTERS_DONE, OldHighway_EventScript_GaleDone
+	goto_if_set FLAG_ASHEN_LETTERS_STARTED, OldHighway_EventScript_GaleCount
+	msgbox OldHighway_Text_GaleIntro, MSGBOX_DEFAULT
+	setflag FLAG_ASHEN_LETTERS_STARTED
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox OldHighway_Text_GaleGot, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox OldHighway_Text_GaleGo, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_GaleCount::
+	special AshenLetterCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox OldHighway_Text_GaleCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, OldHighway_EventScript_GaleHint0
+	goto_if_eq VAR_0x8005, 1, OldHighway_EventScript_GaleHint1
+	goto_if_eq VAR_0x8005, 2, OldHighway_EventScript_GaleHint2
+	goto_if_eq VAR_0x8005, 3, OldHighway_EventScript_GaleHint3
+	goto_if_eq VAR_0x8005, 4, OldHighway_EventScript_GaleHint4
+	goto_if_eq VAR_0x8005, 5, OldHighway_EventScript_GaleHint5
+	goto_if_eq VAR_0x8005, 6, OldHighway_EventScript_GaleHint6
+	release
+	end
+
+OldHighway_EventScript_GaleHint0::
+	msgbox OldHighway_Text_GaleHint0, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_GaleHint1::
+	msgbox OldHighway_Text_GaleHint1, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_GaleHint2::
+	msgbox OldHighway_Text_GaleHint2, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_GaleHint3::
+	msgbox OldHighway_Text_GaleHint3, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_GaleHint4::
+	msgbox OldHighway_Text_GaleHint4, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_GaleHint5::
+	msgbox OldHighway_Text_GaleHint5, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_GaleHint6::
+	msgbox OldHighway_Text_GaleHint6, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_GaleDone::
+	msgbox OldHighway_Text_GaleDone, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_Text_GaleIntro:
+	.string "GALE: This is where my HAL went\n"
+	.string "off the road. Last mail van out\l"
+	.string "of CINDERHALL, the night of\n"
+	.string "03:12.\p"
+	.string "I come out here every year. This\n"
+	.string "time I found his satchel, wedged\l"
+	.string "under what's left of the seat.\p"
+	.string "Eight letters, posted the evening\n"
+	.string "before. Nobody ever got them.\p"
+	.string "My knees won't take me to every\n"
+	.string "town. Would you carry them? The\l"
+	.string "names are on the envelopes.$"
+
+OldHighway_Text_GaleGot:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You were handed HAL's mail\n"
+	.string "satchel.$"
+
+OldHighway_Text_GaleGo:
+	.string "GALE: Seven of them go to people\n"
+	.string "still in the burn zone. The\l"
+	.string "eighth... read the address and\n"
+	.string "you'll see.\p"
+	.string "HAL always said a letter isn't\n"
+	.string "finished until somebody reads it.$"
+
+OldHighway_Text_GaleCount:
+	.string "GALE: {STR_VAR_1} of the seven\n"
+	.string "delivered.$"
+
+OldHighway_Text_GaleHint0:
+	.string "GALE: There's still one for\n"
+	.string "LANTERNROW, to MRS. ODELL.$"
+
+OldHighway_Text_GaleHint1:
+	.string "GALE: There's still one for the\n"
+	.string "BRINEWORKS docks, to MAE.$"
+
+OldHighway_Text_GaleHint2:
+	.string "GALE: There's still one for the\n"
+	.string "OLD QUARTER, to BROTHER AMMON.$"
+
+OldHighway_Text_GaleHint3:
+	.string "GALE: There's still one for the\n"
+	.string "SKYWAY, to SIGNALMAN PIKE.$"
+
+OldHighway_Text_GaleHint4:
+	.string "GALE: There's still one for the\n"
+	.string "KILN, to SMITH TOVE.$"
+
+OldHighway_Text_GaleHint5:
+	.string "GALE: There's still one for\n"
+	.string "GARDENSHADE, to OLD ROWAN.$"
+
+OldHighway_Text_GaleHint6:
+	.string "GALE: There's still one for\n"
+	.string "RUSTLINE, to CONDUCTOR AMSEL.$"
+
+OldHighway_Text_GaleDone:
+	.string "GALE: All of them read, at last.\n"
+	.string "Thank you. HAL's round is\l"
+	.string "finished.$"
+
+@ <<< last post
