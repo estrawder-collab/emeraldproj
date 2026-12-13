@@ -244,7 +244,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   longer are flattened, so chromatic runs survive): MUS_ASHEN_VS_WILD / _VS_TRAINER / _VS_LEADER (C Phrygian), _VS_CORIN
   (rival, natural minor), _VS_ELITE (Elite Four + Frontier Brain classes), _VS_COVENANT (Aqua/Magma classes and SISTER =
   CHANNELER_FRLG: Maelis, Kindle, Embry); original _VS_AUREL (Champion class; the Requiem melody at half speed in its second
-  half). GetBattleBGM (pokemon.c) returns them; legendary battles keep vanilla's themes.
+  half). GetBattleBGM (pokemon.c) returns them. ROUND 3 (same generator): MUS_ASHEN_VS_LEGEND (FRLG legend theme; every
+  legendary but Kyogre/Groudon, pokemon.c + battle_setup.c), _VS_TITAN (Kyogre/Groudon), _VICTORY_WILD / _TRAINER / _LEADER /
+  _LEAGUE (major -> Mixolydian: battle_main.c, battle_script_commands.c; Aqua/Magma victory = _TRAINER), _CLINIC and _MART
+  (slower, lower; every *_Clinic / *_Mart map of ours).
 - Done: CINDERHALL REGION MAP (`tools/ashen/gen_region_map.py`, re-runnable): one painting -> the Town Map / Fly map
   (graphics/pokenav/region_map/map.*, affine 64x64 u8 tilemap) and the Pokedex AREA map (graphics/pokedex/region_map.*,
   32x32 u16), 230 tiles after merging rare ones, palette entries 112-144. The road rings THE CORE (crater in the middle):
@@ -263,7 +266,30 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   OBJ_EVENT_GFX_ASHEN_<NAME> (base frames on palette OBJ_EVENT_PAL_TAG_ASHEN_<NAME> 0x1170-0x1175, ashen_<name>.pal).
   The script points map objects whose local id names the character (plus the Champion room / Hall of Fame objects),
   trainers named after them and the Circuit table at the new graphics.
-- 3x PLAYTHROUGH (Dec 2026, ROM 911fd992): NEW GAME to the Requiem at GAME SPEED 3x (VAR 0x40F9 = 2) headless, every
+- Done: ASH-AND-EMBER UI (`tools/ashen/gen_ui_theme.py`, re-runnable from git REV): the 20 text window frames, message/sign/
+  name boxes, party menu, summary screen, bag menu palettes, battle text box + action menu, main menu background remapped in
+  HSV (cool panels -> warm ash, saturated accents -> ember, brightness kept; text palettes untouched).
+- Done: TOWNSFOLK (`tools/ashen/gen_townsfolk.py`): npc_1..4_ash.pal; `AshenObjectPalette` (event_object_movement.c) hands
+  them out for the NPC_1-4 tags while `AshenIsBurnZoneMap()` (fieldmap.c: withered/ash tint at 160+ strength, so not after the
+  SEAL and not on the edge towns). Every object palette load goes through it.
+- Done: CAST PORTRAITS drawn from scratch (`tools/ashen/gen_cast_portraits.py`, run by gen_cast_sprites.py): each 64x64 battle
+  picture is built from material shapes (skin/hair/cloth/cloth2/accent/white), auto-shaded (light up-left, dark down-right),
+  outlined, with ink strokes for overlapping limbs and a hand-placed face. Wren (wrench, goggles), Corin (throwing a ball),
+  Ilse (storm lantern), Mara (arms folded), Maelis (hooded, ember charm), Aurel (adjusting his cuff). `--preview out.png`.
+- Done: HARBOR LIGHT / THE BREAKWATER (`tools/ashen/gen_postgame_breakwater.py`, re-runnable; then gen_seam_tiles /
+  gen_border_subst / gen_edge_extend): HalcyonBreakwater 30x36 (General + Lilycove, MAPSEC_HALCYON_BAY, MAP_TYPE_OCEAN_ROUTE)
+  joined to the Spire's top edge at offset 75 (Spire x 75-79 = map x 0-4, open sea east of the Undertow headland), reached by
+  RAFT. Stone platform pieces (rails 055-067 solid, landing gaps 2,26-27 and 9-10,28), the island 14-27,1-9 with the keeper's
+  hut (Spire house 40-43,9-12, door chained = sign) and the notice post. BURN (ash): FINCH 13,26 / WICK 21,17, LAMPLIGHTER ODO
+  19,7 -> Expert Belt, LATIOS 22,7. SEAL (fog): SOREN 13,27 / NELL 20,17, HARBORMASTER QUENT -> Assault Vest, LATIAS 22,7.
+  Flags 0x90E-0x917; trainers recycle DOMINIK, DOUGLAS, DARRIN, JEROME, MATTHEW, DAVID. Headless at 3x: both bosses, both
+  legendaries, raft back south into the Spire.
+- Fixed: GAME SPEED lost sprites' frame uploads (the extra passes cleared the sprite copy queue; a legendary showed only its
+  shadow at 3x). Now every pass's copies are kept, the newest per VRAM destination (`AddSpriteCopyRequest`, sprite.c).
+- POSTGAME AT 3x (Dec 2026, both endings, headless): Calloway, Maelis/Voss, Embry/Pell, Kindle/Hask, Aurel (roof), Varn/Rein,
+  the Herald/Hollis, Odo/Quent all beaten and every legendary's battle started; the Last Edition played. path.py's `!x,y` now
+  also ignores an object on that cell (the other ending's trainer standing in the same spot).
+- 3x PLAYTHROUGH (Dec 2026, ROM 911fd992; postgame at 3x on ROM 58cd54d2): NEW GAME to the Requiem at GAME SPEED 3x (VAR 0x40F9 = 2) headless, every
   chapter's scenes and leaders, the whole League on foot, Hall of Fame, credits, epilogue, Requiem: no game bug. Harness
   lessons: frame-timed `press DIR N` / `wait` scripts drift at 2x/3x (use `walk` / `talk` / hl_drive.goto); hl's `boot` can
   leave an extra A press that talks to whoever you face (clear text after boot); a save made with text open isn't written
@@ -704,7 +730,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
-- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting. Free edges: Halcyon Spire top (65-78; x 14-15 = Old Cinderhall now). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
+- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting. Free edges: Halcyon Spire top x 62-74 (x 14-15 = Old Cinderhall, x 75-79 = the Breakwater now). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
   Gardenshade's tunnel (8,1) = Mirewood now (postgame). The Spire's villa = the Thane Residence now.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
