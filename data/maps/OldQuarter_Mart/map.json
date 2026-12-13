@@ -2,7 +2,7 @@
   "id": "MAP_OLD_QUARTER_MART",
   "name": "OldQuarter_Mart",
   "layout": "LAYOUT_ASHEN_MART",
-  "music": "MUS_POKE_MART",
+  "music": "MUS_ASHEN_MART",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_OLD_QUARTER",
   "requires_flash": false,

@@ -35,6 +35,17 @@ REWORKS = [
     ('MUS_ASHEN_VS_CORIN', 'mus_ashen_vs_corin', 'mus_vs_rival', 0.96, -2, True, (0, [9])),
     ('MUS_ASHEN_VS_ELITE', 'mus_ashen_vs_elite', 'mus_vs_elite_four', 0.95, -2, True, (2, [4, 11])),
     ('MUS_ASHEN_VS_COVENANT', 'mus_ashen_vs_covenant', 'mus_vs_aqua_magma', 0.92, -2, True, (10, [])),
+    # legendary battles (the FRLG legend theme for most of ours, Kyogre/Groudon's own at the Undertow): natural minor
+    ('MUS_ASHEN_VS_LEGEND', 'mus_ashen_vs_legend', 'mus_rg_vs_legend', 0.97, -1, True, (0, [11])),
+    ('MUS_ASHEN_VS_TITAN', 'mus_ashen_vs_titan', 'mus_vs_kyogre_groudon', 0.95, -2, True, (0, [11])),
+    # victory fanfares stay bright but lose the leading tone (major -> Mixolydian: a win, not a parade)
+    ('MUS_ASHEN_VICTORY_WILD', 'mus_ashen_victory_wild', 'mus_victory_wild', 0.95, -1, True, (0, [11])),
+    ('MUS_ASHEN_VICTORY_TRAINER', 'mus_ashen_victory_trainer', 'mus_victory_trainer', 0.95, -2, True, (7, [11])),
+    ('MUS_ASHEN_VICTORY_LEADER', 'mus_ashen_victory_leader', 'mus_victory_gym_leader', 0.95, -1, True, (3, [11])),
+    ('MUS_ASHEN_VICTORY_LEAGUE', 'mus_ashen_victory_league', 'mus_victory_league', 0.95, -1, True, (10, [11])),
+    # the clinics and marts are makeshift: same tunes, slower and lower
+    ('MUS_ASHEN_CLINIC', 'mus_ashen_clinic', 'mus_poke_center', 0.86, -2, True, (0, [])),
+    ('MUS_ASHEN_MART', 'mus_ashen_mart', 'mus_poke_mart', 0.9, -2, True, (0, [])),
 ]
 ORIGINALS = [
     ('MUS_ASHEN_TITLE', 'mus_ashen_title'),
@@ -525,6 +536,36 @@ def wire():
     p = 'src/title_screen.c'; s = rd(p)
     s = s.replace('m4aSongNumStart(MUS_TITLE);', 'm4aSongNumStart(MUS_ASHEN_TITLE); // Ashen Requiem: own title theme', 1)
     open(p, 'w').write(s)
+    # legendary + victory music (gen_music.py round 3)
+    p = 'src/pokemon.c'; s = rd(p)
+    if 'MUS_ASHEN_VS_LEGEND' not in s:
+        for a, b in (('            return MUS_VS_KYOGRE_GROUDON;\n', '            return MUS_ASHEN_VS_TITAN;\n'),
+                     ('        default:\n            return MUS_RG_VS_LEGEND;\n', '        default:\n            return MUS_ASHEN_VS_LEGEND;\n')):
+            assert s.count(a) == 1, a
+            s = s.replace(a, b)
+        open(p, 'w').write(s)
+    p = 'src/battle_setup.c'; s = rd(p)
+    if 'MUS_ASHEN_VS_LEGEND' not in s:
+        s = s.replace('MUS_VS_KYOGRE_GROUDON', 'MUS_ASHEN_VS_TITAN').replace('MUS_RG_VS_LEGEND', 'MUS_ASHEN_VS_LEGEND')
+        open(p, 'w').write(s)
+    for p in ('src/battle_main.c', 'src/battle_script_commands.c'):
+        s = rd(p)
+        for a, b in (('PlayBGM(MUS_VICTORY_GYM_LEADER)', 'PlayBGM(MUS_ASHEN_VICTORY_LEADER)'),
+                     ('PlayBGM(MUS_VICTORY_TRAINER)', 'PlayBGM(MUS_ASHEN_VICTORY_TRAINER)'),
+                     ('PlayBGM(MUS_VICTORY_LEAGUE)', 'PlayBGM(MUS_ASHEN_VICTORY_LEAGUE)'),
+                     ('PlayBGM(MUS_VICTORY_AQUA_MAGMA)', 'PlayBGM(MUS_ASHEN_VICTORY_TRAINER)'),
+                     ('PlayBGM(MUS_VICTORY_WILD)', 'PlayBGM(MUS_ASHEN_VICTORY_WILD)'),
+                     ('B_COMM_TO_CONTROLLER, MUS_VICTORY_TRAINER, TRUE)', 'B_COMM_TO_CONTROLLER, MUS_ASHEN_VICTORY_TRAINER, TRUE)')):
+            s = s.replace(a, b)
+        open(p, 'w').write(s)
+    # our clinics and marts
+    for m in json.load(open('data/maps/map_groups.json'))['gMapGroup_AshenRequiem']:
+        f = 'data/maps/%s/map.json' % m
+        j = json.load(open(f))
+        want = 'MUS_ASHEN_CLINIC' if m.endswith('_Clinic') else 'MUS_ASHEN_MART' if m.endswith('_Mart') else None
+        if want and j.get('music') != want:
+            j['music'] = want
+            open(f, 'w').write(json.dumps(j, indent=2) + '\n')
     p = 'src/pokemon.c'; s = rd(p)
     if 'MUS_ASHEN_VS_WILD' not in s:   # the rest of the battle themes (see REWORKS / vs_aurel)
         for a, b in (('            return MUS_VS_AQUA_MAGMA_LEADER;\n', '            return MUS_ASHEN_VS_COVENANT;\n'),

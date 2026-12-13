@@ -578,6 +578,14 @@ gSongTable::
 	song mus_ashen_vs_corin, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_vs_elite, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_vs_covenant, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_legend, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_titan, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_victory_wild, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_victory_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_victory_leader, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_victory_league, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_clinic, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_mart, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_title, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_memorial, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_core, MUSIC_PLAYER_BGM, 0

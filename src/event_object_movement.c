@@ -599,6 +599,23 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 #endif
 };
 
+// Ashen Requiem: townsfolk in the burn zone wear ash-worn colours (tools/ashen/gen_townsfolk.py). Every load of an object
+// palette goes through here, so the shared NPC palettes swap to their ash variants on burn-zone maps.
+static const struct SpritePalette sAshenNpcAshPalettes[] = {
+    {gObjectEventPal_Npc1Ash, OBJ_EVENT_PAL_TAG_NPC_1},
+    {gObjectEventPal_Npc2Ash, OBJ_EVENT_PAL_TAG_NPC_2},
+    {gObjectEventPal_Npc3Ash, OBJ_EVENT_PAL_TAG_NPC_3},
+    {gObjectEventPal_Npc4Ash, OBJ_EVENT_PAL_TAG_NPC_4},
+};
+
+static const struct SpritePalette *AshenObjectPalette(u32 i)
+{
+    u32 tag = sObjectEventSpritePalettes[i].tag;
+    if (tag >= OBJ_EVENT_PAL_TAG_NPC_1 && tag <= OBJ_EVENT_PAL_TAG_NPC_4 && AshenIsBurnZoneMap())
+        return &sAshenNpcAshPalettes[tag - OBJ_EVENT_PAL_TAG_NPC_1];
+    return &sObjectEventSpritePalettes[i];
+}
+
 static const u16 sReflectionPaletteTags_Brendan[] = {
     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
@@ -2290,7 +2307,7 @@ static void RefreshFollowerGraphics(struct ObjectEvent *objEvent)
     }
     else if (i != 0xFF)
     {
-        UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+        UpdateSpritePalette(AshenObjectPalette(i), sprite);
         if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
             UpdateSpritePaletteWithWeather(sprite->oam.paletteNum, FALSE);
     }
@@ -3189,7 +3206,7 @@ u8 UpdateSpritePaletteByTemplate(const struct SpriteTemplate *template, struct S
     u8 i = FindObjectEventPaletteIndexByTag(template->paletteTag);
     if (i == 0xFF)
         return i;
-    return UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+    return UpdateSpritePalette(AshenObjectPalette(i), sprite);
 }
 
 // Set graphics *by info*
@@ -3198,7 +3215,7 @@ static void ObjectEventSetGraphics(struct ObjectEvent *objectEvent, const struct
     struct Sprite *sprite = &gSprites[objectEvent->spriteId];
     u32 i = FindObjectEventPaletteIndexByTag(graphicsInfo->paletteTag);
     if (i != 0xFF)
-        UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+        UpdateSpritePalette(AshenObjectPalette(i), sprite);
 
     // If frame size changes, we need to reallocate tiles.
     if (OW_LARGE_OW_SUPPORT && !OW_GFX_COMPRESS && graphicsInfo->images->size != sprite->images->size)
@@ -3395,13 +3412,13 @@ u8 LoadObjectEventPalette(u16 paletteTag)
     u16 i = FindObjectEventPaletteIndexByTag(paletteTag);
     if (i == 0xFF)
         return i;
-    return LoadSpritePaletteIfTagExists(&sObjectEventSpritePalettes[i]);
+    return LoadSpritePaletteIfTagExists(AshenObjectPalette(i));
 }
 
 u8 LoadObjectEventPaletteCopy(u16 originalTag, u16 copyTag)
 {
     u32 i = FindObjectEventPaletteIndexByTag(originalTag);
-    const struct SpritePalette palette = {sObjectEventSpritePalettes[i].data, copyTag};
+    const struct SpritePalette palette = {AshenObjectPalette(i)->data, copyTag};
     return LoadSpritePalette(&palette);
 }
 
@@ -3446,7 +3463,7 @@ void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
     // paletteTag is assumed to exist in sObjectEventSpritePalettes
     u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
 
-    LoadPalette(sObjectEventSpritePalettes[paletteIndex].data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
+    LoadPalette(AshenObjectPalette(paletteIndex)->data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
 }
 
 void PatchObjectPaletteRange(const u16 *paletteTags, u8 minSlot, u8 maxSlot)
@@ -11112,7 +11129,7 @@ void SetVirtualObjectGraphics(u8 virtualObjId, u16 graphicsId)
         u16 tileNum = sprite->oam.tileNum;
         u8 i = FindObjectEventPaletteIndexByTag(graphicsInfo->paletteTag);
         if (i != 0xFF)
-            UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+            UpdateSpritePalette(AshenObjectPalette(i), sprite);
 
         sprite->oam = *graphicsInfo->oam;
         sprite->oam.tileNum = tileNum;

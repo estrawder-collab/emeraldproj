@@ -2,7 +2,7 @@
   "id": "MAP_THE_KILN_CLINIC",
   "name": "TheKiln_Clinic",
   "layout": "LAYOUT_ASHEN_CLINIC",
-  "music": "MUS_POKE_CENTER",
+  "music": "MUS_ASHEN_CLINIC",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_KILN",
   "requires_flash": false,

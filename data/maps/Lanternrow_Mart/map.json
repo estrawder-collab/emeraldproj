@@ -2,7 +2,7 @@
   "id": "MAP_LANTERNROW_MART",
   "name": "Lanternrow_Mart",
   "layout": "LAYOUT_ASHEN_MART",
-  "music": "MUS_POKE_MART",
+  "music": "MUS_ASHEN_MART",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LANTERNROW",
   "requires_flash": false,

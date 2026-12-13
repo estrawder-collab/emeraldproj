@@ -1210,6 +1210,14 @@ static u32 GetAshenTint(u32 *strength)
     return ASHEN_TINT_NONE;
 }
 
+// Ashen Requiem: a burn-zone map (withered or ash, at 160+ strength): its townsfolk wear ash-worn colours. Not after the
+// SEAL (the tint halves), not on the edge towns.
+bool32 AshenIsBurnZoneMap(void)
+{
+    u32 strength, id = GetAshenTint(&strength);
+    return (id == ASHEN_TINT_WITHERED || id == ASHEN_TINT_ASH) && strength >= 160;
+}
+
 static void GetAshenTargetTint(struct AshenTint *out)
 {
     u32 strength, id = GetAshenTint(&strength);
