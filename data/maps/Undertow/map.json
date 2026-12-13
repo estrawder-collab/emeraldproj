@@ -2,7 +2,7 @@
   "id": "MAP_THE_UNDERTOW",
   "name": "Undertow",
   "layout": "LAYOUT_UNDERTOW",
-  "music": "MUS_SEALED_CHAMBER",
+  "music": "MUS_ASHEN_DEPTHS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_UNDERTOW",
   "requires_flash": false,

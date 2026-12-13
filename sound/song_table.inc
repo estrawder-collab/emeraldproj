@@ -586,6 +586,36 @@ gSongTable::
 	song mus_ashen_victory_league, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_clinic, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_mart, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_halcyon_halls, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_harbor, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_circuit, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_cable, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_spire_city, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_museum, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_kiln, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_cathedral, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_hollow_wood, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_office, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_open_sea, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_depths, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_underwater, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_workshop, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_meridian, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_raft, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_male, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_female, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_girl, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_suspicious, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_intense, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_cool, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_aqua, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_magma, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_swimmer, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_twins, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_elite_four, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_hiker, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_interviewer, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_enc_rich, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_title, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_memorial, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_core, MUSIC_PLAYER_BGM, 0

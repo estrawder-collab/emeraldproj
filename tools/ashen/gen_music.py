@@ -17,6 +17,8 @@ MID = 'sound/songs/midi'
 TPB = 24
 
 # ---------------------------------------------------------------- song registry
+ENCOUNTERS = ['male', 'female', 'girl', 'suspicious', 'intense', 'cool', 'aqua', 'magma', 'swimmer', 'twins',
+              'elite_four', 'hiker', 'interviewer', 'rich']
 REWORKS = [
     # constant, file stem, source stem, tempo factor (<1 = slower), semitones, minor
     ('MUS_ASHEN_BURNT_TOWN', 'mus_ashen_burnt_town', 'mus_fallarbor', 0.86, 0, True),
@@ -46,6 +48,26 @@ REWORKS = [
     # the clinics and marts are makeshift: same tunes, slower and lower
     ('MUS_ASHEN_CLINIC', 'mus_ashen_clinic', 'mus_poke_center', 0.86, -2, True, (0, [])),
     ('MUS_ASHEN_MART', 'mus_ashen_mart', 'mus_poke_mart', 0.9, -2, True, (0, [])),
+    # round 4: the vanilla map tracks still playing, the raft and the trainers' approach themes
+    ('MUS_ASHEN_HALCYON_HALLS', 'mus_ashen_halcyon_halls', 'mus_aqua_magma_hideout', 0.94, -1, False),
+    ('MUS_ASHEN_HARBOR', 'mus_ashen_harbor', 'mus_abandoned_ship', 0.92, -1, False),
+    ('MUS_ASHEN_CIRCUIT', 'mus_ashen_circuit', 'mus_b_arena', 0.95, -2, True),
+    ('MUS_ASHEN_CABLE', 'mus_ashen_cable', 'mus_cable_car', 0.9, -2, True),
+    ('MUS_ASHEN_SPIRE_CITY', 'mus_ashen_spire_city', 'mus_lilycove', 0.9, -1, False),
+    ('MUS_ASHEN_MUSEUM', 'mus_ashen_museum', 'mus_lilycove_museum', 0.9, -2, True),
+    ('MUS_ASHEN_KILN', 'mus_ashen_kiln', 'mus_mt_chimney', 0.92, -1, True),
+    ('MUS_ASHEN_CATHEDRAL', 'mus_ashen_cathedral', 'mus_mt_pyre', 0.9, -1, False),
+    ('MUS_ASHEN_HOLLOW_WOOD', 'mus_ashen_hollow_wood', 'mus_petalburg_woods', 0.88, -1, True),
+    ('MUS_ASHEN_OFFICE', 'mus_ashen_office', 'mus_rg_silph', 0.92, -2, False),
+    ('MUS_ASHEN_OPEN_SEA', 'mus_ashen_open_sea', 'mus_sailing', 0.9, -2, True),
+    ('MUS_ASHEN_DEPTHS', 'mus_ashen_depths', 'mus_sealed_chamber', 0.9, -2, False),
+    ('MUS_ASHEN_UNDERWATER', 'mus_ashen_underwater', 'mus_underwater', 0.9, -2, False),
+    ('MUS_ASHEN_WORKSHOP', 'mus_ashen_workshop', 'mus_verdanturf', 0.9, -1, True),
+    ('MUS_ASHEN_MERIDIAN', 'mus_ashen_meridian', 'mus_victory_road', 0.95, -1, False),
+    ('MUS_ASHEN_RAFT', 'mus_ashen_raft', 'mus_surf', 0.9, -2, True),
+] + [('MUS_ASHEN_ENC_%s' % n.upper(), 'mus_ashen_enc_%s' % n, 'mus_encounter_%s' % n, 0.95, -1,
+       n not in ('suspicious', 'intense', 'aqua', 'magma', 'elite_four'))      # the dark ones are minor already
+      for n in ENCOUNTERS] + [
 ]
 ORIGINALS = [
     ('MUS_ASHEN_TITLE', 'mus_ashen_title'),
@@ -66,6 +88,23 @@ MAP_MUSIC = {
                       'SaltgateDocks_Gym', 'Skyway_Gym', 'TheKiln_Gym_1F', 'TheKiln_Gym_B1F'],
     'MUS_ASHEN_MEMORIAL': ['OldCinderhall', 'OldCinderhall_FamilyHome', 'Catacombs_B1F', 'Catacombs_B2F'],
     'MUS_ASHEN_CORE': ['TheCore', 'FurnaceTunnels'],
+    'MUS_ASHEN_HALCYON_HALLS': ['PurificationTower_1F', 'PurificationTower_2F', 'PurificationTower_3F', 'Skyway_Car',
+                                'HalcyonSpire_1F', 'HalcyonSpire_2F', 'HalcyonSpire_3F', 'HalcyonSpire_4F', 'HalcyonSpire_5F',
+                                'Relay_Entrance', 'Relay_Inside'],
+    'MUS_ASHEN_HARBOR': ['SaltgateDocks', 'SaltgateDocks_PlayerFlat', 'Rustline_RailCar'],
+    'MUS_ASHEN_CIRCUIT': ['HalcyonSpire_Circuit'],
+    'MUS_ASHEN_CABLE': ['Skyway_Station', 'CoreLift_Spire', 'CoreLift_Rim'],
+    'MUS_ASHEN_SPIRE_CITY': ['HalcyonSpire', 'HalcyonSpire_Roof'],
+    'MUS_ASHEN_MUSEUM': ['HalcyonSpire_Museum', 'ThaneResidence'],
+    'MUS_ASHEN_KILN': ['TheKiln'],
+    'MUS_ASHEN_CATHEDRAL': ['OldQuarter'],
+    'MUS_ASHEN_HOLLOW_WOOD': ['HollowWood'],
+    'MUS_ASHEN_OFFICE': ['TheKiln_WellnessOffice'],
+    'MUS_ASHEN_OPEN_SEA': ['AshenFerryDeck', 'HalcyonBay', 'HalcyonBreakwater'],
+    'MUS_ASHEN_DEPTHS': ['SunkenIntake', 'Undertow'],
+    'MUS_ASHEN_UNDERWATER': ['HalcyonBay_Underwater', 'SunkenIntake_Underwater'],
+    'MUS_ASHEN_WORKSHOP': ['Rustline_Workshop', 'Gardenshade_Lab'],
+    'MUS_ASHEN_MERIDIAN': ['Meridian_1F', 'Meridian_2F', 'Meridian_3F', 'Meridian_4F', 'Meridian_Roof'],
 }
 
 
@@ -142,7 +181,7 @@ def find_key(mf, drums):
 
 
 def rework(src, dst, factor, semis, minor, given=None):
-    mf = mido.MidiFile(MID + '/' + src + '.mid')
+    mf = mido.MidiFile(MID + '/' + src + '.mid', clip=True)   # a few vanilla midis carry out-of-range bytes
     drums = drum_tracks(mf)
     if given:
         key, flats = given
@@ -581,6 +620,16 @@ def wire():
             assert s.count(a) == 1, a
             s = s.replace(a, b)
         open(p, 'w').write(s)
+    # round 4: the raft, underwater, and the trainers' approach themes
+    for p in ('src/overworld.c', 'src/field_effect.c'):
+        t = rd(p)
+        t = re.sub(r'\bMUS_SURF\b', 'MUS_ASHEN_RAFT', t)
+        t = re.sub(r'\bMUS_UNDERWATER\b', 'MUS_ASHEN_UNDERWATER', t)
+        open(p, 'w').write(t)
+    p = 'src/data/trainer_approach_music.h'; t = rd(p)
+    for n in ENCOUNTERS:
+        t = re.sub(r'= MUS_ENCOUNTER_%s,' % n.upper(), '= MUS_ASHEN_ENC_%s,' % n.upper(), t)
+    open(p, 'w').write(t)
     if 'MUS_ASHEN_VS_HALCYON' not in s:
         a = '        case TRAINER_CLASS_TEAM_AQUA:\n'
         assert s.count(a) == 1

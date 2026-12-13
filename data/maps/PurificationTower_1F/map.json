@@ -2,7 +2,7 @@
   "id": "MAP_PURIFICATION_TOWER_1F",
   "name": "PurificationTower_1F",
   "layout": "LAYOUT_PURIFICATION_TOWER_1F",
-  "music": "MUS_AQUA_MAGMA_HIDEOUT",
+  "music": "MUS_ASHEN_HALCYON_HALLS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_BRINEWORKS",
   "requires_flash": false,

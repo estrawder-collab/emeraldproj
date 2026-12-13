@@ -2,7 +2,7 @@
   "id": "MAP_OLD_QUARTER",
   "name": "OldQuarter",
   "layout": "LAYOUT_OLD_QUARTER",
-  "music": "MUS_MT_PYRE",
+  "music": "MUS_ASHEN_CATHEDRAL",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_OLD_QUARTER",
   "requires_flash": false,

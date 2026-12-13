@@ -2,7 +2,7 @@
   "id": "MAP_SKYWAY_STATION",
   "name": "Skyway_Station",
   "layout": "LAYOUT_CABLE_STATION",
-  "music": "MUS_CABLE_CAR",
+  "music": "MUS_ASHEN_CABLE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SKYWAY",
   "requires_flash": false,

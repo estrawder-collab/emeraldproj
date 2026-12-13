@@ -2,7 +2,7 @@
   "id": "MAP_MERIDIAN_ROOF",
   "name": "Meridian_Roof",
   "layout": "LAYOUT_MERIDIAN_ROOF",
-  "music": "MUS_VICTORY_ROAD",
+  "music": "MUS_ASHEN_MERIDIAN",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_MERIDIAN",
   "requires_flash": false,

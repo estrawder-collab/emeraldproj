@@ -2,7 +2,7 @@
   "id": "MAP_SUNKEN_INTAKE",
   "name": "SunkenIntake",
   "layout": "LAYOUT_SUNKEN_INTAKE",
-  "music": "MUS_SEALED_CHAMBER",
+  "music": "MUS_ASHEN_DEPTHS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SUNKEN_INTAKE",
   "requires_flash": true,

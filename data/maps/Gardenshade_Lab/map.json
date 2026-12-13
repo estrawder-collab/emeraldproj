@@ -2,7 +2,7 @@
   "id": "MAP_GARDENSHADE_LAB",
   "name": "Gardenshade_Lab",
   "layout": "LAYOUT_GARDENSHADE_LAB",
-  "music": "MUS_VERDANTURF",
+  "music": "MUS_ASHEN_WORKSHOP",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_GARDENSHADE",
   "requires_flash": false,

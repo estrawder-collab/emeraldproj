@@ -2,7 +2,7 @@
   "id": "MAP_SKYWAY_CAR",
   "name": "Skyway_Car",
   "layout": "LAYOUT_SKYWAY_CAR",
-  "music": "MUS_AQUA_MAGMA_HIDEOUT",
+  "music": "MUS_ASHEN_HALCYON_HALLS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SKYWAY",
   "requires_flash": false,

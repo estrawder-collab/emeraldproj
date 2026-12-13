@@ -2,7 +2,7 @@
   "id": "MAP_CORE_LIFT_RIM",
   "name": "CoreLift_Rim",
   "layout": "LAYOUT_CABLE_STATION",
-  "music": "MUS_CABLE_CAR",
+  "music": "MUS_ASHEN_CABLE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_CORE",
   "requires_flash": false,

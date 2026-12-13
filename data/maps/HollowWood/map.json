@@ -2,7 +2,7 @@
   "id": "MAP_HOLLOW_WOOD",
   "name": "HollowWood",
   "layout": "LAYOUT_HOLLOW_WOOD",
-  "music": "MUS_PETALBURG_WOODS",
+  "music": "MUS_ASHEN_HOLLOW_WOOD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HOLLOW_ROAD",
   "requires_flash": false,

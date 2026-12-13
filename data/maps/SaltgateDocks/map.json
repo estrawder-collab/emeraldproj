@@ -2,7 +2,7 @@
   "id": "MAP_SALTGATE_DOCKS",
   "name": "SaltgateDocks",
   "layout": "LAYOUT_SALTGATE_DOCKS",
-  "music": "MUS_ABANDONED_SHIP",
+  "music": "MUS_ASHEN_HARBOR",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SALTGATE_DOCKS",
   "requires_flash": false,
