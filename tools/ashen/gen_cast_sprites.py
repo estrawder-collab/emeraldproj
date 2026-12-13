@@ -91,9 +91,7 @@ def make_art():
             for pred, f in d['rules']:
                 if pred(h, s, v):
                     new[i] = rgb(*f(h, s, v)); break
-        out = pic.copy()
-        out.putpalette(sum([list(c) for c in new], []) + [0] * (768 - 48))
-        out.save(G + 'trainers/front_pics/ashen_%s.png' % n.lower())
+        # (the battle pictures used to be these recolours; gen_cast_portraits.py now draws them from scratch)
         opal = readpal(G + 'object_events/palettes/%s.pal' % d['owpal'])
         for i, c in d['ow_map'].items():
             opal[i] = c
@@ -203,3 +201,5 @@ if __name__ == '__main__':
     make_art()
     wire_code()
     wire_data()
+    import subprocess, sys
+    subprocess.run([sys.executable, 'tools/ashen/gen_cast_portraits.py'], check=True)
