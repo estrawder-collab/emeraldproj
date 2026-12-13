@@ -121,7 +121,7 @@ static const u16 sRegionMapCursorPal[] = INCGFX_U16("graphics/pokenav/region_map
 static const u32 sRegionMapCursorSmallGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_small.png", ".4bpp.smol");
 static const u32 sRegionMapCursorLargeGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_large.png", ".4bpp.smol");
 static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map.pal", ".gbapal");
-static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 233 -Wnum_tiles");
+static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 230 -Wnum_tiles");
 static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.bin", ".smolTM");
 static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
@@ -294,7 +294,7 @@ static const u16 sFlyTargetIcons_Pal[] = INCGFX_U16("graphics/pokenav/region_map
 static const u32 sFlyTargetIcons_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/fly_target_icons.png", ".4bpp.smol");
 
 static const u16 ALIGNED(4) sPokedexAreaMap_Pal[] = INCGFX_U16("graphics/pokedex/region_map.pal", ".gbapal");
-static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/region_map.png", ".8bpp.smol", "-num_tiles 232 -Wnum_tiles");
+static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/region_map.png", ".8bpp.smol", "-num_tiles 230 -Wnum_tiles");
 static const u32 sPokedexAreaMap_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map.bin", ".smolTM");
 
 static const u16 ALIGNED(4) sPokedexAreaMapKanto_Pal[] = INCGFX_U16("graphics/pokedex/region_map_kanto.pal", ".gbapal");
@@ -381,6 +381,16 @@ const struct RegionMapInfo gRegionMapInfos[] =
 
 static const u8 sMapHealLocations[][3] =
 {
+    // Ashen Requiem: fly targets (gen_region_map.py)
+    [MAPSEC_SALTGATE_DOCKS] = {MAP_GROUP(MAP_SALTGATE_DOCKS), MAP_NUM(MAP_SALTGATE_DOCKS), HEAL_LOCATION_SALTGATE_CLINIC},
+    [MAPSEC_RUSTLINE] = {MAP_GROUP(MAP_RUSTLINE), MAP_NUM(MAP_RUSTLINE), HEAL_LOCATION_RUSTLINE_CLINIC},
+    [MAPSEC_GARDENSHADE] = {MAP_GROUP(MAP_GARDENSHADE), MAP_NUM(MAP_GARDENSHADE), HEAL_LOCATION_GARDENSHADE_CLINIC},
+    [MAPSEC_THE_KILN] = {MAP_GROUP(MAP_THE_KILN), MAP_NUM(MAP_THE_KILN), HEAL_LOCATION_THE_KILN_CLINIC},
+    [MAPSEC_LANTERNROW] = {MAP_GROUP(MAP_LANTERNROW), MAP_NUM(MAP_LANTERNROW), HEAL_LOCATION_LANTERNROW_CLINIC},
+    [MAPSEC_BRINEWORKS] = {MAP_GROUP(MAP_BRINEWORKS), MAP_NUM(MAP_BRINEWORKS), HEAL_LOCATION_BRINEWORKS_CLINIC},
+    [MAPSEC_OLD_QUARTER] = {MAP_GROUP(MAP_OLD_QUARTER), MAP_NUM(MAP_OLD_QUARTER), HEAL_LOCATION_OLD_QUARTER_CLINIC},
+    [MAPSEC_SKYWAY] = {MAP_GROUP(MAP_SKYWAY), MAP_NUM(MAP_SKYWAY), HEAL_LOCATION_SKYWAY_CLINIC},
+    [MAPSEC_HALCYON_SPIRE] = {MAP_GROUP(MAP_HALCYON_SPIRE), MAP_NUM(MAP_HALCYON_SPIRE), HEAL_LOCATION_HALCYON_SPIRE_CLINIC},
     [MAPSEC_LITTLEROOT_TOWN] = {MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F},
     [MAPSEC_OLDALE_TOWN] = {MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), HEAL_LOCATION_OLDALE_TOWN},
     [MAPSEC_DEWFORD_TOWN] = {MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), HEAL_LOCATION_DEWFORD_TOWN},
@@ -1426,6 +1436,25 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     {
     case MAPSEC_NONE:
         return MAPSECTYPE_NONE;
+    // Ashen Requiem: town flags (gen_region_map.py)
+    case MAPSEC_SALTGATE_DOCKS:
+        return FlagGet(FLAG_VISITED_LITTLEROOT_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_RUSTLINE:
+        return FlagGet(FLAG_VISITED_OLDALE_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_GARDENSHADE:
+        return FlagGet(FLAG_VISITED_DEWFORD_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_THE_KILN:
+        return FlagGet(FLAG_VISITED_LAVARIDGE_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_LANTERNROW:
+        return FlagGet(FLAG_VISITED_FALLARBOR_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_BRINEWORKS:
+        return FlagGet(FLAG_VISITED_VERDANTURF_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_OLD_QUARTER:
+        return FlagGet(FLAG_VISITED_PACIFIDLOG_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_SKYWAY:
+        return FlagGet(FLAG_VISITED_PETALBURG_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_HALCYON_SPIRE:
+        return FlagGet(FLAG_VISITED_SLATEPORT_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_LITTLEROOT_TOWN:
         return FlagGet(FLAG_VISITED_LITTLEROOT_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_OLDALE_TOWN:
@@ -2139,85 +2168,51 @@ struct FlyLocation
 
 static const struct FlyLocation sFlyLocations[] =
 {
+    // Ashen Requiem: our towns (tools/ashen/gen_region_map.py)
     {
         .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_LITTLEROOT_TOWN,
+        .mapsec = MAPSEC_SALTGATE_DOCKS,
         .flag = FLAG_VISITED_LITTLEROOT_TOWN,
     },
     {
         .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_OLDALE_TOWN,
+        .mapsec = MAPSEC_RUSTLINE,
         .flag = FLAG_VISITED_OLDALE_TOWN,
     },
     {
         .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_DEWFORD_TOWN,
+        .mapsec = MAPSEC_GARDENSHADE,
         .flag = FLAG_VISITED_DEWFORD_TOWN,
     },
     {
         .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_LAVARIDGE_TOWN,
+        .mapsec = MAPSEC_THE_KILN,
         .flag = FLAG_VISITED_LAVARIDGE_TOWN,
     },
     {
         .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_FALLARBOR_TOWN,
+        .mapsec = MAPSEC_LANTERNROW,
         .flag = FLAG_VISITED_FALLARBOR_TOWN,
     },
     {
         .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_VERDANTURF_TOWN,
+        .mapsec = MAPSEC_BRINEWORKS,
         .flag = FLAG_VISITED_VERDANTURF_TOWN,
     },
     {
         .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_PACIFIDLOG_TOWN,
+        .mapsec = MAPSEC_OLD_QUARTER,
         .flag = FLAG_VISITED_PACIFIDLOG_TOWN,
     },
     {
         .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_PETALBURG_CITY,
+        .mapsec = MAPSEC_SKYWAY,
         .flag = FLAG_VISITED_PETALBURG_CITY,
     },
     {
         .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_SLATEPORT_CITY,
+        .mapsec = MAPSEC_HALCYON_SPIRE,
         .flag = FLAG_VISITED_SLATEPORT_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_MAUVILLE_CITY,
-        .flag = FLAG_VISITED_MAUVILLE_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_RUSTBORO_CITY,
-        .flag = FLAG_VISITED_RUSTBORO_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_FORTREE_CITY,
-        .flag = FLAG_VISITED_FORTREE_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_LILYCOVE_CITY,
-        .flag = FLAG_VISITED_LILYCOVE_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_MOSSDEEP_CITY,
-        .flag = FLAG_VISITED_MOSSDEEP_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_SOOTOPOLIS_CITY,
-        .flag = FLAG_VISITED_SOOTOPOLIS_CITY,
-    },
-    {
-        .regionMapType = REGION_MAP_HOENN,
-        .mapsec = MAPSEC_EVER_GRANDE_CITY,
-        .flag = FLAG_VISITED_EVER_GRANDE_CITY,
     },
     {
         .regionMapType = REGION_MAP_KANTO,
@@ -2318,7 +2313,7 @@ static const struct FlyLocation sFlyLocations[] =
         .regionMapType = REGION_MAP_KANTO,
         .mapsec = MAPSEC_ROUTE_10_POKECENTER,
         .flag = FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F,
-    },
+    }
 };
 
 

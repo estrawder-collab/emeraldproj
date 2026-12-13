@@ -1072,7 +1072,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_MANSION",
-      "name": "POKéMON MANSION",
+      "name": "POK\u00e9MON MANSION",
       "x": 4,
       "y": 14,
       "width": 1,
@@ -1088,7 +1088,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_LEAGUE",
-      "name": "POKéMON LEAGUE",
+      "name": "POK\u00e9MON LEAGUE",
       "x": 2,
       "y": 3,
       "width": 1,
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_TOWER",
-      "name": "POKéMON TOWER",
+      "name": "POK\u00e9MON TOWER",
       "x": 18,
       "y": 6,
       "width": 1,
@@ -1633,119 +1633,235 @@
     },
     {
       "id": "MAPSEC_SALTGATE_DOCKS",
-      "name": "SALTGATE DOCKS"
+      "name": "SALTGATE DOCKS",
+      "x": 20,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_LAST_FERRY",
-      "name": "LAST FERRY"
+      "name": "LAST FERRY",
+      "x": 21,
+      "y": 14,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_OLD_RAIL_BRIDGE",
-      "name": "OLD RAIL BRIDGE"
+      "name": "OLD RAIL BRIDGE",
+      "x": 20,
+      "y": 11,
+      "width": 1,
+      "height": 2
     },
     {
       "id": "MAPSEC_RUSTLINE",
-      "name": "RUSTLINE"
+      "name": "RUSTLINE",
+      "x": 20,
+      "y": 10,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_WITHERED_WALK",
-      "name": "WITHERED WALK"
+      "name": "WITHERED WALK",
+      "x": 17,
+      "y": 10,
+      "width": 3,
+      "height": 1
     },
     {
       "id": "MAPSEC_GARDENSHADE",
-      "name": "GARDENSHADE"
+      "name": "GARDENSHADE",
+      "x": 16,
+      "y": 10,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_GLASSFIELDS",
-      "name": "GLASSFIELDS"
+      "name": "GLASSFIELDS",
+      "x": 20,
+      "y": 3,
+      "width": 1,
+      "height": 7
     },
     {
       "id": "MAPSEC_THE_KILN",
-      "name": "THE KILN"
+      "name": "THE KILN",
+      "x": 18,
+      "y": 6,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_FURNACE_TUNNELS",
-      "name": "FURNACE TUNNELS"
+      "name": "FURNACE TUNNELS",
+      "x": 17,
+      "y": 6,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OLD_HIGHWAY",
-      "name": "OLD HIGHWAY"
+      "name": "OLD HIGHWAY",
+      "x": 14,
+      "y": 3,
+      "width": 6,
+      "height": 1
     },
     {
       "id": "MAPSEC_LANTERNROW",
-      "name": "LANTERNROW"
+      "name": "LANTERNROW",
+      "x": 13,
+      "y": 3,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_THE_CORE",
-      "name": "THE CORE"
+      "name": "THE CORE",
+      "x": 13,
+      "y": 5,
+      "width": 3,
+      "height": 3
     },
     {
       "id": "MAPSEC_FLOODGATE_ROAD",
-      "name": "FLOODGATE ROAD"
+      "name": "FLOODGATE ROAD",
+      "x": 8,
+      "y": 3,
+      "width": 5,
+      "height": 1
     },
     {
       "id": "MAPSEC_BRINEWORKS",
-      "name": "BRINEWORKS"
+      "name": "BRINEWORKS",
+      "x": 7,
+      "y": 3,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_HOLLOW_ROAD",
-      "name": "HOLLOW ROAD"
+      "name": "HOLLOW ROAD",
+      "x": 7,
+      "y": 4,
+      "width": 1,
+      "height": 5
     },
     {
       "id": "MAPSEC_OLD_QUARTER",
-      "name": "OLD QUARTER"
+      "name": "OLD QUARTER",
+      "x": 8,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_PYLON_WALK",
-      "name": "PYLON WALK"
+      "name": "PYLON WALK",
+      "x": 9,
+      "y": 8,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_SKYWAY",
-      "name": "SKYWAY"
+      "name": "SKYWAY",
+      "x": 11,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_SPIRE_ROAD",
-      "name": "SPIRE ROAD"
+      "name": "SPIRE ROAD",
+      "x": 12,
+      "y": 8,
+      "width": 1,
+      "height": 5
     },
     {
       "id": "MAPSEC_HALCYON_SPIRE",
-      "name": "HALCYON SPIRE"
+      "name": "HALCYON SPIRE",
+      "x": 13,
+      "y": 12,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_HALCYON_BAY",
-      "name": "HALCYON BAY"
+      "name": "HALCYON BAY",
+      "x": 16,
+      "y": 12,
+      "width": 3,
+      "height": 2
     },
     {
       "id": "MAPSEC_SPILLWAY",
-      "name": "THE SPILLWAY"
+      "name": "THE SPILLWAY",
+      "x": 19,
+      "y": 11,
+      "width": 1,
+      "height": 2
     },
     {
       "id": "MAPSEC_SUNKEN_INTAKE",
-      "name": "SUNKEN INTAKE"
+      "name": "SUNKEN INTAKE",
+      "x": 17,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_NORTH_REACH",
-      "name": "NORTH REACH"
+      "name": "NORTH REACH",
+      "x": 7,
+      "y": 0,
+      "width": 1,
+      "height": 3
     },
     {
       "id": "MAPSEC_MIREWOOD",
-      "name": "MIREWOOD"
+      "name": "MIREWOOD",
+      "x": 15,
+      "y": 8,
+      "width": 2,
+      "height": 2
     },
     {
       "id": "MAPSEC_HALCYON_RELAY",
-      "name": "HALCYON RELAY"
+      "name": "HALCYON RELAY",
+      "x": 13,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_THE_MERIDIAN",
-      "name": "THE MERIDIAN"
+      "name": "THE MERIDIAN",
+      "x": 13,
+      "y": 11,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OLD_CINDERHALL",
-      "name": "OLD CINDERHALL"
+      "name": "OLD CINDERHALL",
+      "x": 14,
+      "y": 11,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_THE_UNDERTOW",
-      "name": "THE UNDERTOW"
+      "name": "THE UNDERTOW",
+      "x": 15,
+      "y": 12,
+      "width": 1,
+      "height": 1
     }
   ]
 }

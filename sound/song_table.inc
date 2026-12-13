@@ -572,11 +572,18 @@ gSongTable::
 	song mus_ashen_skyway, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_forest_road, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_gym, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_wild, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_trainer, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_leader, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_corin, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_elite, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_covenant, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_title, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_memorial, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_core, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_vs_halcyon, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_requiem, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_aurel, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2

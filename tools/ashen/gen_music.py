@@ -26,6 +26,15 @@ REWORKS = [
     ('MUS_ASHEN_SKYWAY', 'mus_ashen_skyway', 'mus_fortree', 0.9, 0, True),
     ('MUS_ASHEN_FOREST_ROAD', 'mus_ashen_forest_road', 'mus_route120', 0.9, 0, True),
     ('MUS_ASHEN_GYM', 'mus_ashen_gym', 'mus_gym', 0.92, 0, True),
+    # battle themes: Hoenn's are already dark and chromatic, so the key is given by hand (tonic pitch class, scale degrees
+    # to flatten, in semitones above the tonic) and only notes an eighth or longer are flattened: fast chromatic runs
+    # stay as they are (flattening them would turn steps into repeated notes). C with E -> C Phrygian, etc.
+    ('MUS_ASHEN_VS_WILD', 'mus_ashen_vs_wild', 'mus_vs_wild', 0.97, -1, True, (0, [4])),
+    ('MUS_ASHEN_VS_TRAINER', 'mus_ashen_vs_trainer', 'mus_vs_trainer', 0.97, -2, True, (0, [4])),
+    ('MUS_ASHEN_VS_LEADER', 'mus_ashen_vs_leader', 'mus_vs_gym_leader', 0.96, -1, True, (0, [4])),
+    ('MUS_ASHEN_VS_CORIN', 'mus_ashen_vs_corin', 'mus_vs_rival', 0.96, -2, True, (0, [9])),
+    ('MUS_ASHEN_VS_ELITE', 'mus_ashen_vs_elite', 'mus_vs_elite_four', 0.95, -2, True, (2, [4, 11])),
+    ('MUS_ASHEN_VS_COVENANT', 'mus_ashen_vs_covenant', 'mus_vs_aqua_magma', 0.92, -2, True, (10, [])),
 ]
 ORIGINALS = [
     ('MUS_ASHEN_TITLE', 'mus_ashen_title'),
@@ -33,6 +42,7 @@ ORIGINALS = [
     ('MUS_ASHEN_CORE', 'mus_ashen_core'),
     ('MUS_ASHEN_VS_HALCYON', 'mus_ashen_vs_halcyon'),
     ('MUS_ASHEN_REQUIEM', 'mus_ashen_requiem'),
+    ('MUS_ASHEN_VS_AUREL', 'mus_ashen_vs_aurel'),
 ]
 MAP_MUSIC = {
     'MUS_ASHEN_BURNT_TOWN': ['Lanternrow', 'Lanternrow_Press', 'Lanternrow_Tutor', 'Gardenshade'],
@@ -81,7 +91,7 @@ def register():
     src = {l.split(':')[0]: l.split(':', 1)[1].strip() for l in cfg}
     for c, f, s, *_ in REWORKS:
         cfg.append('%-31s %s' % (f + '.mid:', src[s + '.mid']))
-    vol = {'mus_ashen_vs_halcyon': 127, 'mus_ashen_core': 120}
+    vol = {'mus_ashen_vs_halcyon': 127, 'mus_ashen_core': 120, 'mus_ashen_vs_aurel': 124}
     for c, f in ORIGINALS:
         cfg.append('%-31s -E -R50 -G_ashen -V%03d' % (f + '.mid:', vol.get(f, 110)))
     open(MID + '/midi.cfg', 'w').write('\n'.join(cfg) + '\n')
@@ -120,9 +130,31 @@ def find_key(mf, drums):
     return best[1], best[2]
 
 
-def rework(src, dst, factor, semis, minor):
+def rework(src, dst, factor, semis, minor, given=None):
     mf = mido.MidiFile(MID + '/' + src + '.mid')
     drums = drum_tracks(mf)
+    if given:
+        key, flats = given
+        shift = {(key + f) % 12: -1 for f in flats}
+        minlen = mf.ticks_per_beat // 2
+        for i, tr in enumerate(mf.tracks):
+            ab = []; t = 0
+            for m in tr: t += m.time; ab.append(t)
+            open_ = {}
+            short = set()
+            for j, m in enumerate(tr):
+                if m.type == 'note_on' and m.velocity: open_[(m.channel, m.note)] = j
+                elif m.type in ('note_on', 'note_off') and (m.channel, m.note) in open_:
+                    k = open_.pop((m.channel, m.note))
+                    if ab[j] - ab[k] < minlen: short.update((k, j))
+            for j, m in enumerate(tr):
+                if m.type == 'set_tempo': m.tempo = int(m.tempo / factor)
+                if i in drums: continue
+                if m.type in ('note_on', 'note_off'):
+                    d = 0 if j in short else shift.get(m.note % 12, 0)
+                    m.note = max(0, min(127, m.note + semis + d))
+        mf.save(MID + '/' + dst + '.mid')
+        return key, 'given'
     key, mode = find_key(mf, drums)
     shift = {}
     if mode == 'minor':
@@ -372,8 +404,61 @@ def requiem():
     return s
 
 
+def vs_aurel():
+    """Champion AUREL: cold and relentless (D minor, 160), and in the second half the horns take up the Requiem's
+    melody at half speed over the battle's pulse."""
+    s = Song(160)
+    intro = 16
+    A = ['Dm', 'Dm', 'Bb', 'Bb', 'Gm', 'Gm', 'A', 'A', 'Dm', 'Dm', 'Bb', 'Bb', 'C', 'C', 'A', 'A']
+    B = ['F', 'F', 'C', 'C', 'Dm', 'Dm', 'Bb', 'Bb', 'F', 'F', 'C', 'C', 'Bb', 'Bb', 'A7', 'A7']
+    sb, drums, trumpet, horn, strings, piano, choir, timp, lead = (s.track(SBASS, 100, 60), s.track(DRUMS, 90, 64),
+        s.track(TRUMPET, 96, 58), s.track(HORN, 100, 70), s.track(STRINGS, 66, 50), s.track(PIANO, 70, 80),
+        s.track(CHOIR, 66, 64), s.track(TIMP, 92, 64), s.track(LEAD, 70, 40))
+    # intro: timpani roll under four brass stabs, then a snare build
+    for b, c in ((0, 'Dm'), (4, 'Bb'), (8, 'Gm'), (12, 'A')):
+        s.add(trumpet, [(b, 1.5, chord(c, 4))], 100, 0.8)
+        s.add(sb, [(b, 1.5, [chord(c, 2)[0]])], 100, 0.9)
+        s.add(timp, [(b + 2 + i * 0.25, 0.25, [chord(c, 2)[0]]) for i in range(8)], 70)
+    s.add(drums, [(12 + i * 0.25, 0.25, [SNARE]) for i in range(16)] + [(0, 1, [CRASH])], 84)
+    chords = A + B
+    for bar, c in enumerate(chords):
+        b = intro + bar * 4
+        r = chord(c, 2)[0]
+        half = bar >= 16
+        for i in range(8):
+            s.add(sb, [(b + i * 0.5, 0.5, [r + (12 if i % 4 == 2 else 0)])], 100, 0.85)
+        if half:   # B: half-time, the horns carry it
+            s.add(drums, [(b, .5, [KICK]), (b + 2, .5, [SNARE]), (b + 2.5, .5, [KICK])], 96)
+            s.add(drums, [(b + i, 1, [OHAT if i % 2 else HAT]) for i in range(4)], 56)
+        else:
+            s.add(drums, [(b, .5, [KICK]), (b + 1, .5, [SNARE]), (b + 2, .5, [KICK]), (b + 2.5, .5, [KICK]), (b + 3, .5, [SNARE])], 96)
+            s.add(drums, [(b + i * 0.5, 0.5, [HAT]) for i in range(8)], 58)
+        if bar % 8 == 0: s.add(drums, [(b, 1, [CRASH])], 82)
+        if bar % 4 == 0: s.add(timp, [(b, 1, [r])], 88)
+    pad(s, strings, A[::2] + B[::2], 2, 3, 62, intro)
+    arp(s, piano, A, 1, 4, 62, intro, 0.5, (0, 1, 2, 3, 2, 1, 2, 1))
+    pad(s, choir, B[::2], 2, 4, 60, intro + 64)
+    mel, _ = seq('D5:1.5 A4:.5 D5:1 F5:1 E5:1.5 D5:.5 C#5:1 A4:1 '
+                 'D5:1.5 F5:.5 Bb5:1 A5:1 G5:2 F5:1 D5:1 '
+                 'G5:1.5 Bb5:.5 D6:1 C6:1 Bb5:1.5 A5:.5 G5:1 F5:1 '
+                 'E5:1 F5:1 G5:1 A5:1 C#5:3 r:1 '
+                 'A5:1.5 F5:.5 D5:1 A5:1 G5:1.5 F5:.5 E5:1 D5:1 '
+                 'F5:1.5 D5:.5 Bb4:1 D5:1 F5:2 Bb5:2 '
+                 'C6:1.5 Bb5:.5 A5:1 G5:1 E5:2 C5:2 '
+                 'E5:1 C#5:1 E5:1 G5:1 A5:4', intro)
+    s.add(trumpet, mel, 98, 0.9)
+    s.add(lead, [(t + 0.25, d, [p - 12]) for (t, d, ps) in mel for p in ps], 62, 0.6)
+    # the Requiem, half speed (its own melody, F major, over B's chords)
+    req, _ = seq('C5:6 A4:2 G4:8 F4:4 A4:4 D5:8 C5:6 A4:2 G4:8 F4:4 G4:2 A4:2 G4:8', intro + 64)
+    s.add(horn, req, 100, 0.97)
+    s.add(trumpet, [(t, d, [p + 12]) for (t, d, ps) in req[-3:] for p in ps], 84, 0.9)
+    s.loop = (intro, intro + 128)
+    return s
+
+
 COMPOSE = {'mus_ashen_title': title, 'mus_ashen_memorial': memorial, 'mus_ashen_core': core,
-           'mus_ashen_vs_halcyon': vs_halcyon, 'mus_ashen_requiem': requiem}
+           'mus_ashen_vs_halcyon': vs_halcyon, 'mus_ashen_requiem': requiem,
+           'mus_ashen_vs_aurel': vs_aurel}
 
 VOICES = {DRUMS: '\tvoice_keysplit_all voicegroup_rs_drumset',
           PIANO: '\tvoice_keysplit voicegroup_piano_keysplit, keysplit_piano',
@@ -441,6 +526,20 @@ def wire():
     s = s.replace('m4aSongNumStart(MUS_TITLE);', 'm4aSongNumStart(MUS_ASHEN_TITLE); // Ashen Requiem: own title theme', 1)
     open(p, 'w').write(s)
     p = 'src/pokemon.c'; s = rd(p)
+    if 'MUS_ASHEN_VS_WILD' not in s:   # the rest of the battle themes (see REWORKS / vs_aurel)
+        for a, b in (('            return MUS_VS_AQUA_MAGMA_LEADER;\n', '            return MUS_ASHEN_VS_COVENANT;\n'),
+                     ('            return MUS_VS_AQUA_MAGMA;\n', '            return MUS_ASHEN_VS_COVENANT;\n'),
+                     ('            return MUS_VS_GYM_LEADER;\n', '            return MUS_ASHEN_VS_LEADER;\n'),
+                     ('            return MUS_VS_CHAMPION;\n', '            return MUS_ASHEN_VS_AUREL;\n'),
+                     ('            return MUS_VS_ELITE_FOUR;\n', '            return MUS_ASHEN_VS_ELITE;\n'),
+                     ('            return MUS_VS_FRONTIER_BRAIN;\n', '            return MUS_ASHEN_VS_ELITE;\n'),
+                     ('            return MUS_VS_RIVAL;\n        case TRAINER_CLASS_ELITE_FOUR:', '            return MUS_ASHEN_VS_CORIN;\n        case TRAINER_CLASS_ELITE_FOUR:'),
+                     ('            else\n                return MUS_VS_TRAINER;\n', '            else\n                return MUS_ASHEN_VS_TRAINER;\n'),
+                     ('        else\n            return MUS_VS_WILD;\n', '        else\n            return MUS_ASHEN_VS_WILD;\n'),
+                     ('        case TRAINER_CLASS_TEAM_AQUA:\n', '        case TRAINER_CLASS_CHANNELER_FRLG: // Ashen Requiem: SISTER (Covenant)\n        case TRAINER_CLASS_TEAM_AQUA:\n')):
+            assert s.count(a) == 1, a
+            s = s.replace(a, b)
+        open(p, 'w').write(s)
     if 'MUS_ASHEN_VS_HALCYON' not in s:
         a = '        case TRAINER_CLASS_TEAM_AQUA:\n'
         assert s.count(a) == 1
@@ -450,8 +549,8 @@ def wire():
 
 if __name__ == '__main__':
     register()
-    for c, f, src, fac, semis, minor in REWORKS:
-        k, mode = rework(src, f, fac, semis, minor)
+    for c, f, src, fac, semis, minor, *given in REWORKS:
+        k, mode = rework(src, f, fac, semis, minor, given[0] if given else None)
         print('%-24s from %-16s key %s %s' % (f, src, 'C C# D Eb E F F# G Ab A Bb B'.split()[k], mode))
     for c, f in ORIGINALS:
         COMPOSE[f]().save(MID + '/' + f + '.mid')

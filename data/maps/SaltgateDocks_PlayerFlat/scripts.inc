@@ -9,10 +9,19 @@ SaltgateDocks_PlayerFlat_EventScript_Landlady::
 	faceplayer
 	goto_if_unset FLAG_SYS_POKEMON_GET, SaltgateDocks_PlayerFlat_EventScript_LandladyNoMon
 	goto_if_eq VAR_ASHEN_STORY, 2, SaltgateDocks_PlayerFlat_EventScript_Morning
+	checkitem ITEM_TOWN_MAP
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateTownMap
 	msgbox SaltgateDocks_PlayerFlat_Text_Rest, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	msgbox SaltgateDocks_PlayerFlat_Text_Rested, MSGBOX_DEFAULT
+	release
+	end
+
+@ Saves made past the morning scene before the region map existed get the map on the next talk.
+SaltgateDocks_PlayerFlat_EventScript_LateTownMap::
+	msgbox SaltgateDocks_PlayerFlat_Text_LateTownMap, MSGBOX_DEFAULT
+	giveitem ITEM_TOWN_MAP
 	release
 	end
 
@@ -41,6 +50,8 @@ SaltgateDocks_PlayerFlat_EventScript_Morning::
 	special EnableNationalPokedex
 	msgbox SaltgateDocks_PlayerFlat_Text_TakeBalls, MSGBOX_DEFAULT
 	giveitem ITEM_POKE_BALL, 5
+	msgbox SaltgateDocks_PlayerFlat_Text_TownMap, MSGBOX_DEFAULT
+	giveitem ITEM_TOWN_MAP
 	msgbox SaltgateDocks_PlayerFlat_Text_GoSeeDex, MSGBOX_DEFAULT
 	setvar VAR_ASHEN_STORY, 3
 	release
@@ -57,6 +68,18 @@ EventScript_AfterWhiteOutLandladyHeal::
 	fadedefaultbgm
 	releaseall
 	end
+
+SaltgateDocks_PlayerFlat_Text_TownMap:
+	.string "And take this map. Old survey of\n"
+	.string "CINDERHALL, before the burn.\p"
+	.string "The roads are mostly still where\n"
+	.string "it says they are.$"
+
+SaltgateDocks_PlayerFlat_Text_LateTownMap:
+	.string "LANDLADY: Found this in a drawer.\n"
+	.string "Old map of CINDERHALL.\p"
+	.string "You get around more than I do.\n"
+	.string "Take it.$"
 
 SaltgateDocks_PlayerFlat_Text_WhiteOut:
 	.string "LANDLADY: Dragged yourself home\n"
