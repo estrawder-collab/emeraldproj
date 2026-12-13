@@ -278,6 +278,41 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   red shirt), Ilse = Agatha FRLG (navy dress, storm lantern on her stick), Mara = Cooltrainer F (platinum, Halcyon white
   and teal), Maelis = Channeler (ash robe, ember sash/eyes), Aurel = Rich Boy (charcoal suit, silver hair, teal tie).
   `--preview out.png`. Wren is a woman: her overworld sprite is the Picnicker's frames (palette tag 0x1170, from npc_3).
+- Done: LEADER / ELITE / BOSS PORTRAITS (`tools/ashen/gen_npc_portraits.py`, re-runnable): same kitbash method, PEOPLE dict =
+  key -> (base pic, palette ramps, trainer Names). Dex fisherman (yellow slicker), Nadia breeder F (rust bandana, steel
+  coveralls), Fern painter (field khaki), Bram hiker (leather apron), Vesper hex maniac FRLG (teal + gold), Juno & Tal cool
+  couple (electric yellow), Osric expert M (black cassock), Skye ranger F (aviator leather), Sable rocket grunt (navy, the
+  letter painted into a police shield), Moira parasol lady (black), Vera psychic F (ice glow), Varrick dragon tamer (slate
+  air force), Calloway rich boy FRLG (burgundy), Herald magma admin (ash hood, emblem painted out, an ember), Hollis, Hask,
+  Odo, Varn, Quent, Pell, Voss, Kindle, Embry, Rein, Liora, Selwyn, Vale. TRAINER_PIC_ASHEN_<KEY> added one by one; every
+  trainer whose Name matches gets `Pic: Ashen <Key>`. Trainer generators (gen_postgame_*.py, gen_league, gen_badge*) write
+  vanilla pics back, so RE-RUN gen_npc_portraits.py AFTER any of them.
+- Done: CAST OVERWORLD BASES (gen_cast_sprites.py CAST, its struct sync step rewrites each OBJ_EVENT_GFX_ASHEN_* from its
+  base on every run): Wren picnicker, Corin camper, Ilse old woman, Mara woman 4, Maelis woman 5, Aurel Devon employee,
+  each on its own recoloured palette.
+- Done: PLAYER LOOK (`tools/ashen/gen_player_look.py`, from git REV): Brendan/May overworld, reflection and battle palettes
+  recoloured by index (Brendan: ash cap, charcoal jacket, ember strap, mustard shirt; May: ash bandana, ember top, brown
+  shorts). Underwater palette left vanilla.
+- Done: ITEM ICONS (`tools/ashen/gen_item_icons.py`): 24x24 icons drawn from shapes (auto-shaded + outlined like Gen 3
+  icons) for the eight field tools / MON TOOLS and the twelve radioactive items (one picture per kind, tier = colour).
+  Declares gItemIcon_Ashen* in src/data/graphics/items.h + include/graphics.h, points src/data/items.h at them.
+- Done: THE HOLDING CAMP, postgame (`tools/ashen/gen_postgame_camp.py`, re-runnable; then gen_npc_portraits, gen_seam_tiles,
+  gen_border_subst, gen_edge_extend): HalcyonNorthStrand 44x40 (General + Lilycove, MAPSEC_HALCYON_BAY) on the Spire's top
+  edge at offset 31 (Spire x 31-74; forest carries the Spire's tree line on, the sea channel Spire x 62-65 = x 31-34, the
+  Undertow headland's rock runs up the east side as a ridge x 35-43; border = forest). By RAFT: the camp's pier tip 22,14.
+  The camp where Halcyon held the survivors for forty days: PROCESSING (chained), DORMITORY B, INFIRMARY (boarded), the
+  intake board 9,13 ("INTAKE 917 / RELEASED 905 / TRANSFERRED 12"), the wall of wishes 14,19, notice 17,13. BURN: ash,
+  Covenant PYRE / HUSH, CANTOR SELWYN (detainee 214) 9,18 -> Rocky Helmet, DARKRAI 9,20. SEAL: rain, Halcyon DUNMORE / PRUE,
+  REGISTRAR VALE -> Heavy-Duty Boots, JIRACHI. Hide flags = FLAG_TEMP_11-16 (set on transition); 0x918 beaten, 0x919/0x91A
+  caught, 0x91B PP Max ball (31,3). Trainers recycle CEDRIC, IRENE, HUEY, EDMOND, LEONARD, ATHENA. Headless at 3x: both
+  bosses, Darkrai/Jirachi battles, raft back to the Spire (64,2). The Spire has no free top edge left.
+- Done: MUSIC round 4 (gen_music.py): the vanilla map tracks still playing are reworked (Halcyon halls = hideout, harbor =
+  abandoned ship, circuit = battle arena, cable = cable car, Spire city = Lilycove kept major, museum, Kiln = Mt Chimney,
+  cathedral = Mt Pyre, Hollow Wood = Petalburg Woods, office = Silph, open sea = sailing (ferry, bay, breakwater), depths =
+  sealed chamber, underwater, workshop = Verdanturf, Meridian = Victory Road), plus MUS_ASHEN_RAFT (replaces MUS_SURF in
+  overworld.c / field_effect.c), MUS_ASHEN_UNDERWATER, and the 14 trainer approach themes (MUS_ASHEN_ENC_*,
+  src/data/trainer_approach_music.h). Minor-key sources keep their mode (only slower and lower). mido loads with clip=True
+  (mus_encounter_suspicious has out-of-range bytes). Map generators write vanilla music back: re-run gen_music.py after.
 - Done: HARBOR LIGHT / THE BREAKWATER (`tools/ashen/gen_postgame_breakwater.py`, re-runnable; then gen_seam_tiles /
   gen_border_subst / gen_edge_extend): HalcyonBreakwater 30x36 (General + Lilycove, MAPSEC_HALCYON_BAY, MAP_TYPE_OCEAN_ROUTE)
   joined to the Spire's top edge at offset 75 (Spire x 75-79 = map x 0-4, open sea east of the Undertow headland), reached by
@@ -296,6 +331,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   lessons: frame-timed `press DIR N` / `wait` scripts drift at 2x/3x (use `walk` / `talk` / hl_drive.goto); hl's `boot` can
   leave an extra A press that talks to whoever you face (clear text after boot); a save made with text open isn't written
   (`save 0`); hl segfaults without a `shots/` folder or with a missing save file (blank save = 131072 x 0xFF + 16 zero bytes).
+- 3x PLAYTHROUGH again (Dec 2026, ROM 2c347d61, scripts in the scratchpad's play/x4): NEW GAME to the Requiem, the whole
+  League on foot, plus the postgame in both endings (every boss, every legendary's battle, the Last Edition) and the Holding
+  Camp: no game bug. Harness lessons: a scripted chapter that ends with text open saves nothing (check `save 1`); clear()
+  can't pick a healthy POKeMON on a forced-switch party screen outside battle, so give a lv100 lead (`give 150 100`, `lead N`)
+  before the Core rim; the redesigned Elite rooms need walking AROUND the Elite (8,5) to the exit (drive.goto ignores NPCs);
+  FLAG_BADGE07_GET is 0x86D, FLAG_BADGE08_GET 0x86E; the Hall of Fame saves the game by itself.
 - Done: playtest art fixes (`tools/ashen/gen_art_fixes.py`, re-runnable, then gen_edge_extend): Saltgate's gate awning got its
   legs (paving + post-top metatiles in gTileset_Slateport at 26,9 / 30,9); the mart's corner plant got its pot (gen_clinic_mart
   m[3][12]); INVISIBLE WALLS where walkable ground ran off an edge with no connection: Saltgate's west quay (sea column x 0-1
@@ -732,7 +773,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   field_door.c sAshenTilesetCopies so doors animate): OldRailBridge, WitheredWalk, Gardenshade, Glassfields (from
   Mauville), Brineworks, HollowRoad (from Rustboro); each now has LAYOUT_<MAP>. `tools/ashen/mapedit.py` = layout edit +
   preview helpers (render with tint='withered').
-- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting. Free edges: Halcyon Spire top x 62-74 (x 14-15 = Old Cinderhall, x 75-79 = the Breakwater now). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
+- The main story is complete. Open: more ending-keyed postgame beyond North Reach and Mirewood (FLAG_REQUIEM_BURN / FLAG_REQUIEM_SEAL); playtesting. Free edges: none left on the Spire's top (x 14-15 = Old Cinderhall, x 31-74 = the North Strand, x 75-79 = the Breakwater). (Harbor door = Halcyon Relay now.) (Brineworks north = North Reach now.) (Halcyon Spire's east edge = Halcyon Bay now.)
   Gardenshade's tunnel (8,1) = Mirewood now (postgame). The Spire's villa = the Thane Residence now.
 - LOCALID names are global: check `include/constants/map_event_ids.h` for clashes (e.g. vanilla LOCALID_TOWER_*).
 - Corin's teams switch on `VAR_STARTER_MON` (0 Litwick player -> Corin's Tinkatink line, else Litwick line).
@@ -756,7 +797,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x4AF; then
-  the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB+ free, but 0x920+ are DAILY flags cleared every day) (grep `FLAG_UNUSED_`).
+  the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91B used (412 names, bounties, residence, breakwater, camp), 0x91C-0x91F free, but 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8 are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
