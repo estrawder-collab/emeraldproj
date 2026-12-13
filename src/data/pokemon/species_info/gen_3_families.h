@@ -2625,10 +2625,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 12,
         .weight = 280,
         .description = COMPOUND_STRING(
-            "It skims the tops of waves as it flies.\n"
-            "When it spots prey, it uses its large beak\n"
-            "to scoop up the victim with water.\n"
-            "It protects its eggs in its beak."),
+            "PELIPPER carried messages between\n"
+            "the camps after the phones died. Some\n"
+            "still land on old porches with\n"
+            "nothing in their bills, out of habit."),
         .pokemonScale = 288,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -7047,10 +7047,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 5,
         .weight = 804,
         .description = COMPOUND_STRING(
-            "It battles using energy it gets from\n"
-            "burning coal. When loosing smoke from its\n"
-            "nostrils, it lets off a sound that is\n"
-            "similar to a locomotive's horn."),
+            "Foundry crews in THE KILN keep TORKOAL\n"
+            "to fire the furnaces. Since 03:12\n"
+            "they say its smoke has smelled\n"
+            "different. Nobody likes to say how."),
         .pokemonScale = 390,
         .pokemonOffset = 9,
         .trainerScale = 256,
@@ -9707,10 +9707,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 11,
         .weight = 125,
         .description = COMPOUND_STRING(
-            "An abandoned plush doll became this\n"
-            "Pokémon. They are said to live in garbage\n"
-            "dumps and wander about in search of the\n"
-            "children that threw them away."),
+            "Toys left in the burnt houses of OLD\n"
+            "CINDERHALL became BANETTE. They\n"
+            "wander the streets looking for\n"
+            "children who never came back."),
         .pokemonScale = 262,
         .pokemonOffset = 9,
         .trainerScale = 256,
@@ -10030,10 +10030,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 22,
         .weight = 1066,
         .description = COMPOUND_STRING(
-            "This feared Pokémon is said to travel to\n"
-            "worlds unknown. Some even believe that\n"
-            "it takes lost spirits into its pliant body\n"
-            "and guides them home."),
+            "Mourners say DUSKNOIR guides the\n"
+            "dead. The coroner's has not left her\n"
+            "office since the night she signed\n"
+            "four hundred and twelve names."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 348,
@@ -11762,10 +11762,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 15,
         .weight = 1026,
         .description = COMPOUND_STRING(
-            "After many long years, its cellular\n"
-            "structure underwent a sudden mutation to\n"
-            "grow wings. When angered, it loses all\n"
-            "thought and rampages out of control."),
+            "The air force grounded every flight\n"
+            "over CINDERHALL that night except\n"
+            "one. VARRICK's SALAMENCE was the\n"
+            "escort. He will not say for whom."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -12063,10 +12063,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 16,
         .weight = 5500,
         .description = COMPOUND_STRING(
-            "Metagross has four brains that are joined\n"
-            "by a complex neural network. As a result of\n"
-            "integration, this Pokémon is smarter than\n"
-            "a supercomputer."),
+            "HALCYON security breeds METAGROSS for\n"
+            "their minds: four brains, one\n"
+            "contract. CALLOWAY's never forgets\n"
+            "a face, or a debt."),
         .pokemonScale = 256,
         .pokemonOffset = 4,
         .trainerScale = 447,

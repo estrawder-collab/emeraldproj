@@ -181,11 +181,29 @@ bool8 IsNotWaitingForBGMStop(void)
     return TRUE;
 }
 
+// Ashen Requiem: the fanfares are reworked copies (tools/ashen/gen_music.py); scripts still name the vanilla ones
+static u16 AshenFanfareSong(u16 songNum)
+{
+    switch (songNum)
+    {
+    case MUS_LEVEL_UP: return MUS_ASHEN_FF_LEVEL_UP;
+    case MUS_OBTAIN_ITEM: return MUS_ASHEN_FF_OBTAIN_ITEM;
+    case MUS_EVOLVED: return MUS_ASHEN_FF_EVOLVED;
+    case MUS_OBTAIN_TMHM: return MUS_ASHEN_FF_OBTAIN_TMHM;
+    case MUS_HEAL: return MUS_ASHEN_FF_HEAL;
+    case MUS_OBTAIN_BADGE: return MUS_ASHEN_FF_OBTAIN_BADGE;
+    case MUS_MOVE_DELETED: return MUS_ASHEN_FF_MOVE_DELETED;
+    case MUS_OBTAIN_BERRY: return MUS_ASHEN_FF_OBTAIN_BERRY;
+    case MUS_RG_OBTAIN_KEY_ITEM: return MUS_ASHEN_FF_KEY_ITEM;
+    default: return songNum;
+    }
+}
+
 void PlayFanfareByFanfareNum(u8 fanfareNum)
 {
     u16 songNum;
     m4aMPlayStop(&gMPlayInfo_BGM);
-    songNum = sFanfares[fanfareNum].songNum;
+    songNum = AshenFanfareSong(sFanfares[fanfareNum].songNum);
     sFanfareCounter = sFanfares[fanfareNum].duration;
     m4aSongNumStart(songNum);
 }

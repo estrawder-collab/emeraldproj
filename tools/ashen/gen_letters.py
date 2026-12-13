@@ -85,7 +85,7 @@ WHERE = {0: 'LANTERNROW', 1: 'the BRINEWORKS docks', 2: 'the OLD QUARTER', 3: 't
 GALE = ('OldHighway', 'POSTMISTRESS GALE', 'OBJ_EVENT_GFX_WOMAN_5', (48, 13))
 
 
-def place(m, lid, gfx, target, script):
+def place(m, lid, gfx, target, script, ok_beh=('MB_NORMAL',)):
     j = cr.map_json(m)
     j['object_events'] = [o for o in j['object_events'] if o.get('local_id') != lid]
     cr._maps[m] = j
@@ -106,7 +106,7 @@ def place(m, lid, gfx, target, script):
     for strict in (True, False):
         for (x, y), z in goodxy.items():
             if not (2 <= x < L.W - 2 and 2 <= y < L.H - 2) or (x, y) in sight: continue
-            if beh[(x, y)] != 'MB_NORMAL' or L.get(x, y)[2] in (0, 15): continue
+            if beh[(x, y)] not in ok_beh or L.get(x, y)[2] in (0, 15): continue
             if any(abs(x - bx) <= 2 and abs(y - by) <= 2 for (bx, by) in busy): continue
             nb = [(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx, dy) != (0, 0)]
             if strict and not all(p in goodxy for p in nb): continue

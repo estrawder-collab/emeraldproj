@@ -1,9 +1,9 @@
 gText_HowMayIServeYou::
-	.string "Welcome!\p"
-	.string "How may I serve you?$"
+	.string "Supplies, while they last.\p"
+	.string "What do you need?$"
 
 gText_PleaseComeAgain::
-	.string "Please come again!$"
+	.string "Stay safe out there.$"
 
 gText_PlayerWhatCanIDoForYou::
 	.string "{PLAYER}{KUN}, welcome!\p"

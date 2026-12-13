@@ -3,6 +3,8 @@
 #include "global.h"
 #include "event_data.h"
 #include "constants/vars.h"
+#include "pokemon.h"
+#include "rtc.h"
 
 #define ASHEN_LETTER_COUNT 7
 
@@ -89,4 +91,62 @@ void AshenStrayNextReward(void)
     }
     gSpecialVar_Result = i;
     gSpecialVar_0x8005 = CountStrays(v, 8);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE INQUIRY (tools/ashen/gen_inquiry.py). VAR_ASHEN_INQUIRY: bits 0-5 statements taken,
+// 14 the advocate's questions answered, 15 started.
+#define ASHEN_WITNESS_COUNT 6
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenInquiryTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_INQUIRY) >> gSpecialVar_0x8004) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenInquirySet(void)
+{
+    VarSet(VAR_ASHEN_INQUIRY, VarGet(VAR_ASHEN_INQUIRY) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = statements taken, VAR_0x8005 = the first witness still to see (ASHEN_WITNESS_COUNT if none)
+void AshenInquiryCount(void)
+{
+    u32 i, n = 0, v = VarGet(VAR_ASHEN_INQUIRY);
+    for (i = 0; i < ASHEN_WITNESS_COUNT; i++)
+        n += (v >> i) & 1;
+    gSpecialVar_Result = n;
+    for (i = 0; i < ASHEN_WITNESS_COUNT && ((v >> i) & 1); i++)
+        ;
+    gSpecialVar_0x8005 = i;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: the LANTERN PRESS job board (tools/ashen/gen_jobs.py). One job a day (FLAG_DAILY_ASHEN_JOB).
+#define ASHEN_JOB_COUNT 8
+
+// VAR_RESULT = today's job (the RTC's day count mod ASHEN_JOB_COUNT)
+void AshenJobToday(void)
+{
+    RtcCalcLocalTime();
+    gSpecialVar_Result = gLocalTime.days % ASHEN_JOB_COUNT;
+}
+
+// VAR_0x8004 = type -> VAR_RESULT = TRUE if a POKeMON of that type (not an egg) is in the party
+void AshenPartyHasType(void)
+{
+    u32 i;
+    gSpecialVar_Result = FALSE;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        if (species == SPECIES_NONE || species == SPECIES_EGG)
+            continue;
+        if (GetSpeciesType(species, 0) == gSpecialVar_0x8004 || GetSpeciesType(species, 1) == gSpecialVar_0x8004)
+        {
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
 }

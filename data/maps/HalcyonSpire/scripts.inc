@@ -868,3 +868,51 @@ HalcyonSpire_Text_LugiaStays:
 	.string "wall and watches the water.$"
 
 @ <<< residence
+
+@ >>> inquiry (tools/ashen/gen_inquiry.py)
+HalcyonSpire_EventScript_Witness::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_EventScript_WitnessPlain
+	setvar VAR_0x8004, 5
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, TRUE, HalcyonSpire_EventScript_WitnessAgain
+	msgbox HalcyonSpire_Text_WitnessStatement, MSGBOX_DEFAULT
+	msgbox HalcyonSpire_Text_WitnessNoted, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenInquirySet
+	release
+	end
+
+HalcyonSpire_EventScript_WitnessAgain::
+	msgbox HalcyonSpire_Text_WitnessStatement, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_EventScript_WitnessPlain::
+	msgbox HalcyonSpire_Text_WitnessPlain, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Text_WitnessStatement:
+	.string "OONA: I kept the key log at\n"
+	.string "HALCYON. The DIRECTOR'S KEY went\l"
+	.string "out at 02:58.\p"
+	.string "It came back in at 03:20. Eight\n"
+	.string "minutes after the CORE went. I\l"
+	.string "wrote it in ink.$"
+
+HalcyonSpire_Text_WitnessNoted:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You write OONA's statement into\n"
+	.string "SOLANGE's notebook, word for\l"
+	.string "word.$"
+
+HalcyonSpire_Text_WitnessPlain:
+	.string "OONA: Nobody's ever asked me\n"
+	.string "about that night. If somebody\l"
+	.string "came asking properly, with a\n"
+	.string "notebook, I'd tell them.$"
+
+@ <<< inquiry

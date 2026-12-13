@@ -65,6 +65,23 @@ REWORKS = [
     ('MUS_ASHEN_WORKSHOP', 'mus_ashen_workshop', 'mus_verdanturf', 0.9, -1, True),
     ('MUS_ASHEN_MERIDIAN', 'mus_ashen_meridian', 'mus_victory_road', 0.95, -1, False),
     ('MUS_ASHEN_RAFT', 'mus_ashen_raft', 'mus_surf', 0.9, -2, True),
+    # round 5: fanfares keep their tempo (sound.c times them in frames) and lose the leading tone ('mixo'),
+    # the clinic heal and the move deleter go minor; evolution / Hall of Fame are slower; the credits keep their tempo
+    # (the pages are timed to the song) and go Mixolydian.
+    ('MUS_ASHEN_FF_LEVEL_UP', 'mus_ashen_ff_level_up', 'mus_level_up', 1.0, -1, 'mixo'),
+    ('MUS_ASHEN_FF_OBTAIN_ITEM', 'mus_ashen_ff_obtain_item', 'mus_obtain_item', 1.0, -2, 'mixo'),
+    ('MUS_ASHEN_FF_EVOLVED', 'mus_ashen_ff_evolved', 'mus_evolved', 1.0, -1, 'mixo'),
+    ('MUS_ASHEN_FF_OBTAIN_TMHM', 'mus_ashen_ff_obtain_tmhm', 'mus_obtain_tmhm', 1.0, -2, 'mixo'),
+    ('MUS_ASHEN_FF_HEAL', 'mus_ashen_ff_heal', 'mus_heal', 1.0, -2, True),
+    ('MUS_ASHEN_FF_OBTAIN_BADGE', 'mus_ashen_ff_obtain_badge', 'mus_obtain_badge', 1.0, -1, 'mixo'),
+    ('MUS_ASHEN_FF_MOVE_DELETED', 'mus_ashen_ff_move_deleted', 'mus_move_deleted', 1.0, -2, True),
+    ('MUS_ASHEN_FF_OBTAIN_BERRY', 'mus_ashen_ff_obtain_berry', 'mus_obtain_berry', 1.0, -2, 'mixo'),
+    ('MUS_ASHEN_FF_KEY_ITEM', 'mus_ashen_ff_key_item', 'mus_rg_obtain_key_item', 1.0, -2, 'mixo'),
+    ('MUS_ASHEN_EVOLUTION', 'mus_ashen_evolution', 'mus_evolution', 0.92, -2, True),
+    ('MUS_ASHEN_HALL_OF_FAME', 'mus_ashen_hall_of_fame', 'mus_hall_of_fame', 0.9, -2, True),
+    ('MUS_ASHEN_HOF_ROOM', 'mus_ashen_hof_room', 'mus_hall_of_fame_room', 0.9, -2, True),
+    ('MUS_ASHEN_CREDITS', 'mus_ashen_credits', 'mus_credits', 1.0, -1, 'mixo'),
+    ('MUS_ASHEN_END', 'mus_ashen_end', 'mus_end', 1.0, -1, 'mixo'),
 ] + [('MUS_ASHEN_ENC_%s' % n.upper(), 'mus_ashen_enc_%s' % n, 'mus_encounter_%s' % n, 0.95, -1,
        n not in ('suspicious', 'intense', 'aqua', 'magma', 'elite_four'))      # the dark ones are minor already
       for n in ENCOUNTERS] + [
@@ -104,6 +121,7 @@ MAP_MUSIC = {
     'MUS_ASHEN_DEPTHS': ['SunkenIntake', 'Undertow'],
     'MUS_ASHEN_UNDERWATER': ['HalcyonBay_Underwater', 'SunkenIntake_Underwater'],
     'MUS_ASHEN_WORKSHOP': ['Rustline_Workshop', 'Gardenshade_Lab'],
+    'MUS_ASHEN_HOF_ROOM': ['EverGrandeCity_HallOfFame'],
     'MUS_ASHEN_MERIDIAN': ['Meridian_1F', 'Meridian_2F', 'Meridian_3F', 'Meridian_4F', 'Meridian_Roof'],
 }
 
@@ -132,10 +150,14 @@ def register():
             nextph[0] += 1
     open('include/constants/songs.h', 'w').write('\n'.join(lines))
     t = rd('sound/song_table.inc')
-    t = re.sub(r'\tsong mus_ashen_\w+, MUSIC_PLAYER_BGM, 0\n', '', t)
+    t = re.sub(r'\tsong mus_ashen_\w+, MUSIC_PLAYER_\w+, \d+\n', '', t)
     a = '\tsong mus_rg_teachy_tv_menu, MUSIC_PLAYER_BGM, 0\n'
     assert t.count(a) == 1
-    t = t.replace(a, a + ''.join('\tsong %s, MUSIC_PLAYER_BGM, 0\n' % f for c, f in songs))
+    player = {}
+    for c, f, src, *_ in REWORKS:   # fanfares like mus_level_up / mus_heal play on SE2 with a priority: keep it
+        mm = re.search(r'\tsong %s, (MUSIC_PLAYER_\w+), (\d+)\n' % src, t)
+        if mm: player[f] = (mm.group(1), mm.group(2))
+    t = t.replace(a, a + ''.join('\tsong %s, %s, %s\n' % ((f,) + player.get(f, ('MUSIC_PLAYER_BGM', '0'))) for c, f in songs))
     open('sound/song_table.inc', 'w').write(t)
     cfg = [l for l in rd(MID + '/midi.cfg').split('\n') if l and not l.startswith('mus_ashen_')]
     src = {l.split(':')[0]: l.split(':', 1)[1].strip() for l in cfg}
@@ -211,7 +233,9 @@ def rework(src, dst, factor, semis, minor, given=None):
         # Hoenn's town and route themes are all in major keys: a 'minor' reading is the relative minor of
         # the real key (the profiles confuse the two), so use the relative major.
         key, mode = (key + 3) % 12, 'major'
-    if minor and mode == 'major':
+    if minor == 'mixo' and mode == 'major':
+        shift = {(key + 11) % 12: -1}
+    elif minor and mode == 'major':
         shift = {(key + 4) % 12: -1, (key + 9) % 12: -1, (key + 11) % 12: -1}
     for i, tr in enumerate(mf.tracks):
         for m in tr:
@@ -629,6 +653,35 @@ def wire():
     p = 'src/data/trainer_approach_music.h'; t = rd(p)
     for n in ENCOUNTERS:
         t = re.sub(r'= MUS_ENCOUNTER_%s,' % n.upper(), '= MUS_ASHEN_ENC_%s,' % n.upper(), t)
+    open(p, 'w').write(t)
+    # round 5: fanfares (played by sound.c through AshenFanfareSong), evolution, Hall of Fame, credits
+    p = 'src/sound.c'; t = rd(p)
+    if 'AshenFanfareSong' not in t:
+        pairs = [('MUS_LEVEL_UP', 'MUS_ASHEN_FF_LEVEL_UP'), ('MUS_OBTAIN_ITEM', 'MUS_ASHEN_FF_OBTAIN_ITEM'),
+                 ('MUS_EVOLVED', 'MUS_ASHEN_FF_EVOLVED'), ('MUS_OBTAIN_TMHM', 'MUS_ASHEN_FF_OBTAIN_TMHM'),
+                 ('MUS_HEAL', 'MUS_ASHEN_FF_HEAL'), ('MUS_OBTAIN_BADGE', 'MUS_ASHEN_FF_OBTAIN_BADGE'),
+                 ('MUS_MOVE_DELETED', 'MUS_ASHEN_FF_MOVE_DELETED'), ('MUS_OBTAIN_BERRY', 'MUS_ASHEN_FF_OBTAIN_BERRY'),
+                 ('MUS_RG_OBTAIN_KEY_ITEM', 'MUS_ASHEN_FF_KEY_ITEM')]
+        fn = ('// Ashen Requiem: the fanfares are reworked copies (tools/ashen/gen_music.py); scripts still name the vanilla ones\n'
+              'static u16 AshenFanfareSong(u16 songNum)\n{\n    switch (songNum)\n    {\n' +
+              ''.join('    case %s: return %s;\n' % pr for pr in pairs) + '    default: return songNum;\n    }\n}\n\n')
+        a = 'void PlayFanfareByFanfareNum(u8 fanfareNum)\n'
+        assert t.count(a) == 1
+        t = t.replace(a, fn + a)
+        a = '    songNum = sFanfares[fanfareNum].songNum;\n'
+        assert t.count(a) == 1
+        t = t.replace(a, '    songNum = AshenFanfareSong(sFanfares[fanfareNum].songNum);\n')
+        open(p, 'w').write(t)
+    for p in ('src/evolution_scene.c', 'src/egg_hatch.c', 'src/trade.c'):
+        t = rd(p)
+        t = re.sub(r'\bMUS_EVOLUTION\b', 'MUS_ASHEN_EVOLUTION', t)
+        t = t.replace('PlayBGM(MUS_EVOLVED)', 'PlayBGM(MUS_ASHEN_FF_EVOLVED)')
+        open(p, 'w').write(t)
+    for p in ('src/hall_of_fame.c',):
+        t = rd(p); t = re.sub(r'\bMUS_HALL_OF_FAME\b', 'MUS_ASHEN_HALL_OF_FAME', t); open(p, 'w').write(t)
+    p = 'src/credits.c'; t = rd(p)
+    t = t.replace('m4aSongNumStart(MUS_CREDITS);', 'm4aSongNumStart(MUS_ASHEN_CREDITS);')
+    t = t.replace('m4aSongNumStart(MUS_END);', 'm4aSongNumStart(MUS_ASHEN_END);')
     open(p, 'w').write(t)
     if 'MUS_ASHEN_VS_HALCYON' not in s:
         a = '        case TRAINER_CLASS_TEAM_AQUA:\n'

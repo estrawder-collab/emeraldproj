@@ -602,6 +602,20 @@ gSongTable::
 	song mus_ashen_workshop, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_meridian, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_raft, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_ff_level_up, MUSIC_PLAYER_SE2, 2
+	song mus_ashen_ff_obtain_item, MUSIC_PLAYER_SE2, 2
+	song mus_ashen_ff_evolved, MUSIC_PLAYER_SE2, 2
+	song mus_ashen_ff_obtain_tmhm, MUSIC_PLAYER_SE2, 2
+	song mus_ashen_ff_heal, MUSIC_PLAYER_SE2, 2
+	song mus_ashen_ff_obtain_badge, MUSIC_PLAYER_SE2, 2
+	song mus_ashen_ff_move_deleted, MUSIC_PLAYER_SE2, 2
+	song mus_ashen_ff_obtain_berry, MUSIC_PLAYER_SE2, 2
+	song mus_ashen_ff_key_item, MUSIC_PLAYER_SE2, 2
+	song mus_ashen_evolution, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_hall_of_fame, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_hof_room, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_credits, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_end, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_enc_male, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_enc_female, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_enc_girl, MUSIC_PLAYER_BGM, 0

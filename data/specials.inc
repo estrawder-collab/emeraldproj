@@ -185,6 +185,11 @@ gSpecials::
 	def_special AshenStraySet
 	def_special AshenStrayFound
 	def_special AshenStrayNextReward
+	def_special AshenInquiryTest
+	def_special AshenInquirySet
+	def_special AshenInquiryCount
+	def_special AshenJobToday
+	def_special AshenPartyHasType
 	def_special AshenShowBadgePopup
 	def_special AshenHideBadgePopup
 	def_special AshenMT_PushNames

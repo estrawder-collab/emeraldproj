@@ -4454,10 +4454,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 12,
         .weight = 192,
         .description = COMPOUND_STRING(
-            "Its well-developed legs are the result of\n"
-            "a life spent on mountains covered in deep\n"
-            "snow. The scent it exudes from its flower\n"
-            "crown heartens those in proximity."),
+            "The one flower that came back to\n"
+            "GARDENSHADE. FERN says its petals\n"
+            "fold shut when the soil reads hot,\n"
+            "so it doubles as her warning bell."),
         .pokemonScale = 320,
         .pokemonOffset = 7,
         .trainerScale = 256,
@@ -6564,10 +6564,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 6,
         .weight = 310,
         .description = COMPOUND_STRING(
-            "It gorges on trash until its stomach\n"
-            "is full. Then it belches toxic gas.\n"
-            "An unlucky whiff of this gas will put\n"
-            "a person in the hospital."),
+            "Whole streets of evacuated homes left\n"
+            "their rubbish behind. TRUBBISH moved\n"
+            "in. HALCYON's renewal plan lists\n"
+            "them as 'pre-existing tenants'."),
         .pokemonScale = 422,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -6841,10 +6841,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 16,
         .weight = 811,
         .description = COMPOUND_STRING(
-            "Bonds between these Pokémon are very\n"
-            "strong. It protects the safety of its\n"
-            "pack by tricking its opponents. They\n"
-            "defend their lair with illusory scenery."),
+            "Police chief SABLE's ZOROARK walked\n"
+            "the cordon in a hundred faces. The\n"
+            "night of 03:12 it wore a HALCYON\n"
+            "guard's. Nobody asked it why."),
         .pokemonScale = 259,
         .pokemonOffset = 1,
         .trainerScale = 296,
@@ -9415,10 +9415,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 3,
         .weight = 210,
         .description = COMPOUND_STRING(
-            "Two bodies comprise a fixed pair.\n"
-            "The two minigears that mesh together\n"
-            "are predetermined. Each will rebound from\n"
-            "other minigears without meshing."),
+            "Loose KLINK roll through RUSTLINE's\n"
+            "yard, looking for a machine to join.\n"
+            "Wren's uncle swears one restarted\n"
+            "the workshop generator on its own."),
         .pokemonScale = 530,
         .pokemonOffset = 15,
         .trainerScale = 256,
@@ -9557,10 +9557,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 6,
         .weight = 810,
         .description = COMPOUND_STRING(
-            "Its red core functions as an energy tank.\n"
-            "It is rotated at high speed for a rapid\n"
-            "energy charge. It fires the charged energy\n"
-            "through its spikes into an area."),
+            "The rail yard runs on KLINKLANG gears.\n"
+            "NADIA keeps hers greased with oil\n"
+            "drained from the dead CORE SHUTTLE\n"
+            "cars. It never misses a turn."),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -11338,10 +11338,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 28,
         .weight = 3300,
         .description = COMPOUND_STRING(
-            "Golurk were created to protect people\n"
-            "and Pokémon by an ancient civilisation.\n"
-            "Removing the seal on its chest makes its\n"
-            "internal energy go out of control."),
+            "Golems like GOLURK were built to guard\n"
+            "the dead. The one in the OLD QUARTER\n"
+            "cathedral has stood at OSRIC's side\n"
+            "since the funerals began."),
         .pokemonScale = 275,
         .pokemonOffset = 3,
         .trainerScale = 300,
@@ -12466,10 +12466,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 11,
         .weight = 288,
         .description = COMPOUND_STRING(
-            "This Pokémon was believed to have\n"
-            "been born from the sun. It spews fire from\n"
-            "its horns and encases itself in a cocoon\n"
-            "of fire when it evolves."),
+            "LARVESTA hatch in the ash near the\n"
+            "CORE, where nothing else can. The\n"
+            "COVENANT calls them the first sign\n"
+            "the land is ready to burn clean."),
         .pokemonScale = 320,
         .pokemonOffset = 10,
         .trainerScale = 256,

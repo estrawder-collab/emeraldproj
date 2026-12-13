@@ -2366,10 +2366,10 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 16,
         .weight = 620,
         .description = COMPOUND_STRING(
-            "The fiery blades on its arms burn\n"
-            "fiercely with the lingering\n"
-            "resentment of a sword wielder who fell\n"
-            "before accomplishing their goal."),
+            "The COVENANT says CERULEDGE wears the\n"
+            "armour of those who fell in the\n"
+            "fire. SISTER MAELIS will not say\n"
+            "whose hers belonged to."),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -6553,10 +6553,10 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 21,
         .weight = 2100,
         .description = COMPOUND_STRING(
-            "It launches itself into battle by\n"
-            "flipping upside down and spewing\n"
-            "frigid air from its mouth. It finishes\n"
-            "opponents off with its dorsal blade."),
+            "VERA cooled the CORE's backup\n"
+            "turbines with BAXCALIBUR's breath.\n"
+            "The one-key safety was her design.\n"
+            "She has not used the dragon since."),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,

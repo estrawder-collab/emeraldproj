@@ -3336,10 +3336,10 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 10,
         .weight = 115,
         .description = COMPOUND_STRING(
-            "Forests where Shiinotic live are\n"
-            "treacherous to enter at night.\n"
-            "People confused by its strange lights\n"
-            "can never find their way home again."),
+            "SHIINOTIC light the MIREWOOD at\n"
+            "night. The glow is pretty, and\n"
+            "drains the strength of anyone who\n"
+            "stops to admire it. Keep walking."),
         .pokemonScale = 305,
         .pokemonOffset = 7,
         .trainerScale = 257,
@@ -3407,10 +3407,10 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 6,
         .weight = 48,
         .description = COMPOUND_STRING(
-            "It burns its bodily fluids to create a\n"
-            "sweet-smelling poisonous gas. When its\n"
-            "enemies become disoriented from inhaling\n"
-            "the gas, it attacks them."),
+            "SALANDIT bask on the hot slag of the\n"
+            "GLASSFIELDS. Their gas makes the\n"
+            "glass hum at night. Travellers who\n"
+            "follow the sound are seldom found."),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,

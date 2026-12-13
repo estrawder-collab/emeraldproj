@@ -369,3 +369,321 @@ Lanternrow_Text_LetterPlain:
 	.string "still check, out of habit.$"
 
 @ <<< last post
+
+@ >>> jobs (tools/ashen/gen_jobs.py)
+Lanternrow_EventScript_Dispatcher::
+	lock
+	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 17, Lanternrow_EventScript_DispatcherClosed
+	goto_if_set FLAG_DAILY_ASHEN_JOB, Lanternrow_EventScript_DispatcherDoneToday
+	special AshenJobToday
+	goto_if_eq VAR_RESULT, 0, Lanternrow_EventScript_DispatcherJob0
+	goto_if_eq VAR_RESULT, 1, Lanternrow_EventScript_DispatcherJob1
+	goto_if_eq VAR_RESULT, 2, Lanternrow_EventScript_DispatcherJob2
+	goto_if_eq VAR_RESULT, 3, Lanternrow_EventScript_DispatcherJob3
+	goto_if_eq VAR_RESULT, 4, Lanternrow_EventScript_DispatcherJob4
+	goto_if_eq VAR_RESULT, 5, Lanternrow_EventScript_DispatcherJob5
+	goto_if_eq VAR_RESULT, 6, Lanternrow_EventScript_DispatcherJob6
+	goto_if_eq VAR_RESULT, 7, Lanternrow_EventScript_DispatcherJob7
+	release
+	end
+
+Lanternrow_EventScript_DispatcherJob0::
+	msgbox Lanternrow_Text_DispatcherJob0, MSGBOX_DEFAULT
+	checkitem ITEM_BURN_HEAL, 2
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_DispatcherNeed0
+	msgbox Lanternrow_Text_DispatcherHandOver, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Lanternrow_EventScript_DispatcherLater
+	removeitem ITEM_BURN_HEAL, 2
+	setflag FLAG_DAILY_ASHEN_JOB
+	msgbox Lanternrow_Text_DispatcherPaid, MSGBOX_DEFAULT
+	addmoney 1000
+	playse SE_SHOP
+	giveitem ITEM_RARE_CANDY
+	msgbox Lanternrow_Text_DispatcherTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherNeed0::
+	msgbox Lanternrow_Text_DispatcherNeed0, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherJob1::
+	msgbox Lanternrow_Text_DispatcherJob1, MSGBOX_DEFAULT
+	checkitem ITEM_POTION, 3
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_DispatcherNeed1
+	msgbox Lanternrow_Text_DispatcherHandOver, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Lanternrow_EventScript_DispatcherLater
+	removeitem ITEM_POTION, 3
+	setflag FLAG_DAILY_ASHEN_JOB
+	msgbox Lanternrow_Text_DispatcherPaid, MSGBOX_DEFAULT
+	addmoney 1000
+	playse SE_SHOP
+	giveitem ITEM_NUGGET
+	msgbox Lanternrow_Text_DispatcherTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherNeed1::
+	msgbox Lanternrow_Text_DispatcherNeed1, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherJob2::
+	msgbox Lanternrow_Text_DispatcherJob2, MSGBOX_DEFAULT
+	checkitem ITEM_REPEL, 2
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_DispatcherNeed2
+	msgbox Lanternrow_Text_DispatcherHandOver, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Lanternrow_EventScript_DispatcherLater
+	removeitem ITEM_REPEL, 2
+	setflag FLAG_DAILY_ASHEN_JOB
+	msgbox Lanternrow_Text_DispatcherPaid, MSGBOX_DEFAULT
+	addmoney 1000
+	playse SE_SHOP
+	giveitem ITEM_PP_UP
+	msgbox Lanternrow_Text_DispatcherTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherNeed2::
+	msgbox Lanternrow_Text_DispatcherNeed2, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherJob3::
+	msgbox Lanternrow_Text_DispatcherJob3, MSGBOX_DEFAULT
+	setvar VAR_0x8004, TYPE_FIRE
+	special AshenPartyHasType
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_DispatcherNeed3
+	msgbox Lanternrow_Text_DispatcherShowed, MSGBOX_DEFAULT
+	setflag FLAG_DAILY_ASHEN_JOB
+	msgbox Lanternrow_Text_DispatcherPaid, MSGBOX_DEFAULT
+	addmoney 1000
+	playse SE_SHOP
+	giveitem ITEM_GLOWING_ASH_CANDY
+	msgbox Lanternrow_Text_DispatcherTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherNeed3::
+	msgbox Lanternrow_Text_DispatcherNeed3, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherJob4::
+	msgbox Lanternrow_Text_DispatcherJob4, MSGBOX_DEFAULT
+	setvar VAR_0x8004, TYPE_WATER
+	special AshenPartyHasType
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_DispatcherNeed4
+	msgbox Lanternrow_Text_DispatcherShowed, MSGBOX_DEFAULT
+	setflag FLAG_DAILY_ASHEN_JOB
+	msgbox Lanternrow_Text_DispatcherPaid, MSGBOX_DEFAULT
+	addmoney 1000
+	playse SE_SHOP
+	giveitem ITEM_RARE_CANDY
+	msgbox Lanternrow_Text_DispatcherTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherNeed4::
+	msgbox Lanternrow_Text_DispatcherNeed4, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherJob5::
+	msgbox Lanternrow_Text_DispatcherJob5, MSGBOX_DEFAULT
+	checkitem ITEM_ANTIDOTE, 2
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_DispatcherNeed5
+	msgbox Lanternrow_Text_DispatcherHandOver, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Lanternrow_EventScript_DispatcherLater
+	removeitem ITEM_ANTIDOTE, 2
+	setflag FLAG_DAILY_ASHEN_JOB
+	msgbox Lanternrow_Text_DispatcherPaid, MSGBOX_DEFAULT
+	addmoney 1000
+	playse SE_SHOP
+	giveitem ITEM_NUGGET
+	msgbox Lanternrow_Text_DispatcherTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherNeed5::
+	msgbox Lanternrow_Text_DispatcherNeed5, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherJob6::
+	msgbox Lanternrow_Text_DispatcherJob6, MSGBOX_DEFAULT
+	setvar VAR_0x8004, TYPE_FLYING
+	special AshenPartyHasType
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_DispatcherNeed6
+	msgbox Lanternrow_Text_DispatcherShowed, MSGBOX_DEFAULT
+	setflag FLAG_DAILY_ASHEN_JOB
+	msgbox Lanternrow_Text_DispatcherPaid, MSGBOX_DEFAULT
+	addmoney 1000
+	playse SE_SHOP
+	giveitem ITEM_PP_UP
+	msgbox Lanternrow_Text_DispatcherTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherNeed6::
+	msgbox Lanternrow_Text_DispatcherNeed6, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherJob7::
+	msgbox Lanternrow_Text_DispatcherJob7, MSGBOX_DEFAULT
+	checkitem ITEM_POKE_BALL, 3
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_DispatcherNeed7
+	msgbox Lanternrow_Text_DispatcherHandOver, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Lanternrow_EventScript_DispatcherLater
+	removeitem ITEM_POKE_BALL, 3
+	setflag FLAG_DAILY_ASHEN_JOB
+	msgbox Lanternrow_Text_DispatcherPaid, MSGBOX_DEFAULT
+	addmoney 1000
+	playse SE_SHOP
+	giveitem ITEM_RARE_CANDY
+	msgbox Lanternrow_Text_DispatcherTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherNeed7::
+	msgbox Lanternrow_Text_DispatcherNeed7, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherLater::
+	msgbox Lanternrow_Text_DispatcherLater, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherClosed::
+	msgbox Lanternrow_Text_DispatcherClosed, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_DispatcherDoneToday::
+	msgbox Lanternrow_Text_DispatcherDoneToday, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_DispatcherJob0:
+	.string "JUNE: Today's job for the PRESS:\p"
+	.string "The BRINEWORKS clinic is out of\n"
+	.string "BURN HEAL again. Bring me two and\l"
+	.string "I'll send them down.$"
+
+Lanternrow_Text_DispatcherNeed0:
+	.string "JUNE: Come back with two BURN\n"
+	.string "HEALS. The job's open till\l"
+	.string "midnight.$"
+
+Lanternrow_Text_DispatcherJob1:
+	.string "JUNE: Today's job for the PRESS:\p"
+	.string "The field medic at the SPILLWAY\n"
+	.string "camp wants POTIONS. Three will\l"
+	.string "do.$"
+
+Lanternrow_Text_DispatcherNeed1:
+	.string "JUNE: Come back with three\n"
+	.string "POTIONS. The job's open till\l"
+	.string "midnight.$"
+
+Lanternrow_Text_DispatcherJob2:
+	.string "JUNE: Today's job for the PRESS:\p"
+	.string "Soil testers going into the\n"
+	.string "GLASSFIELDS need REPELS. Two,\l"
+	.string "please.$"
+
+Lanternrow_Text_DispatcherNeed2:
+	.string "JUNE: Come back with two REPELS.\n"
+	.string "The job's open till midnight.$"
+
+Lanternrow_Text_DispatcherJob3:
+	.string "JUNE: Today's job for the PRESS:\p"
+	.string "THE KILN wants a FIRE-type\n"
+	.string "POKéMON to relight a cold\l"
+	.string "furnace. Show me one and I'll\n"
+	.string "vouch for you.$"
+
+Lanternrow_Text_DispatcherNeed3:
+	.string "JUNE: Come back with a FIRE-type\n"
+	.string "POKéMON. The job's open till\l"
+	.string "midnight.$"
+
+Lanternrow_Text_DispatcherJob4:
+	.string "JUNE: Today's job for the PRESS:\p"
+	.string "The PURIFICATION TOWER needs a\n"
+	.string "WATER-type POKéMON to test a\l"
+	.string "pump. Show me one.$"
+
+Lanternrow_Text_DispatcherNeed4:
+	.string "JUNE: Come back with a WATER-type\n"
+	.string "POKéMON. The job's open till\l"
+	.string "midnight.$"
+
+Lanternrow_Text_DispatcherJob5:
+	.string "JUNE: Today's job for the PRESS:\p"
+	.string "MIREWOOD runoff got into a well\n"
+	.string "in HOLLOW ROAD. Two ANTIDOTES for\l"
+	.string "the family.$"
+
+Lanternrow_Text_DispatcherNeed5:
+	.string "JUNE: Come back with two\n"
+	.string "ANTIDOTES. The job's open till\l"
+	.string "midnight.$"
+
+Lanternrow_Text_DispatcherJob6:
+	.string "JUNE: Today's job for the PRESS:\p"
+	.string "We're short a courier. Show me a\n"
+	.string "FLYING-type POKéMON and the PRESS\l"
+	.string "will sign it up.$"
+
+Lanternrow_Text_DispatcherNeed6:
+	.string "JUNE: Come back with a\n"
+	.string "FLYING-type POKéMON. The job's\l"
+	.string "open till midnight.$"
+
+Lanternrow_Text_DispatcherJob7:
+	.string "JUNE: Today's job for the PRESS:\p"
+	.string "BRIGID's shelter in SALTGATE\n"
+	.string "needs POKé BALLS for the strays.\l"
+	.string "Three, if you can spare them.$"
+
+Lanternrow_Text_DispatcherNeed7:
+	.string "JUNE: Come back with three POKé\n"
+	.string "BALLS. The job's open till\l"
+	.string "midnight.$"
+
+Lanternrow_Text_DispatcherHandOver:
+	.string "JUNE: You've got them. Hand them\n"
+	.string "over?$"
+
+Lanternrow_Text_DispatcherShowed:
+	.string "JUNE: That'll do nicely. I'll\n"
+	.string "write you up as the volunteer.$"
+
+Lanternrow_Text_DispatcherPaid:
+	.string "JUNE: Job done. The PRESS pays\n"
+	.string "what it can.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You got ¥1000 for the job.$"
+
+Lanternrow_Text_DispatcherTomorrow:
+	.string "JUNE: New board goes up tomorrow.$"
+
+Lanternrow_Text_DispatcherLater:
+	.string "JUNE: Suit yourself. The job's\n"
+	.string "open till midnight.$"
+
+Lanternrow_Text_DispatcherClosed:
+	.string "JUNE: The PRESS isn't taking on\n"
+	.string "help. Not till we know who we can\l"
+	.string "trust.$"
+
+Lanternrow_Text_DispatcherDoneToday:
+	.string "JUNE: That's today's job done.\n"
+	.string "Come back tomorrow, there's\l"
+	.string "always something.$"
+
+@ <<< jobs

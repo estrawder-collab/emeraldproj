@@ -50,7 +50,7 @@ local HARNESS = 0x02000004  -- gAshenHarness in pokeemerald.map
 local PARTIES, PARTYCOUNTS = 0x02036628, 0x02036618  -- gParties[4][6] (struct Pokemon 100 bytes, hp at +86), gPartiesCount
 local BATTLEMONS = 0x02000528  -- gBattleMons (struct BattlePokemon 140 bytes, hp at +42)
 local BATTLETYPE = 0x02000104  -- gBattleTypeFlags
-local GMAIN_CB2, BATTLE_CB2 = 0x030066c4, 0x08086f15  -- gMain.callback2, BattleMainCB2 | 1 (thumb)
+local GMAIN_CB2, BATTLE_CB2 = 0x030066c4, 0x08087065  -- gMain.callback2, BattleMainCB2 | 1 (thumb)
 -- These addresses move when code or EWRAM changes: refresh them with tools/ashen/harness_addrs.py after a build.
 local function log(s)
   local f = io.open(DIR .. "log.txt", "a"); f:write(s .. "\n"); f:close(); console.log(s)

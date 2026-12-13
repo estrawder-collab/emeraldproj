@@ -225,3 +225,51 @@ HollowRoad_Text_BountyEarly:
 	.string "closed.$"
 
 @ <<< bounty
+
+@ >>> inquiry (tools/ashen/gen_inquiry.py)
+HollowRoad_EventScript_Witness::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, FALSE, HollowRoad_EventScript_WitnessPlain
+	setvar VAR_0x8004, 2
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, TRUE, HollowRoad_EventScript_WitnessAgain
+	msgbox HollowRoad_Text_WitnessStatement, MSGBOX_DEFAULT
+	msgbox HollowRoad_Text_WitnessNoted, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 2
+	special AshenInquirySet
+	release
+	end
+
+HollowRoad_EventScript_WitnessAgain::
+	msgbox HollowRoad_Text_WitnessStatement, MSGBOX_DEFAULT
+	release
+	end
+
+HollowRoad_EventScript_WitnessPlain::
+	msgbox HollowRoad_Text_WitnessPlain, MSGBOX_DEFAULT
+	release
+	end
+
+HollowRoad_Text_WitnessStatement:
+	.string "NELL: People ask about the\n"
+	.string "sirens. There weren't any. Not\l"
+	.string "before, not after.\p"
+	.string "Just a bang at 03:12, and the\n"
+	.string "whole sky went white over the\l"
+	.string "hill.$"
+
+HollowRoad_Text_WitnessNoted:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You write NELL's statement into\n"
+	.string "SOLANGE's notebook, word for\l"
+	.string "word.$"
+
+HollowRoad_Text_WitnessPlain:
+	.string "NELL: Nobody's ever asked me\n"
+	.string "about that night. If somebody\l"
+	.string "came asking properly, with a\n"
+	.string "notebook, I'd tell them.$"
+
+@ <<< inquiry

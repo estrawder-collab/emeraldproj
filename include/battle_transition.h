@@ -18,6 +18,8 @@ enum MugshotColor
     MUGSHOT_COLOR_PINK,
     MUGSHOT_COLOR_BLUE,
     MUGSHOT_COLOR_YELLOW,
+    MUGSHOT_COLOR_EMBER, // Ashen Requiem (tools/ashen/gen_mugshots.py); mugshotColor is 3 bits
+    MUGSHOT_COLOR_TEAL,
     MUGSHOT_COLOR_COUNT
 };
 

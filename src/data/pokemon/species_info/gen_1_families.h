@@ -11816,10 +11816,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 9,
         .weight = 300,
         .description = COMPOUND_STRING(
-            "Born from polluted sludge in the sea,\n"
-            "Grimer's favorite food is anything filthy.\n"
-            "They feed on wastewater pumped out from\n"
-            "factories."),
+            "GRIMER thrive in the runoff ditches\n"
+            "below the PURIFICATION TOWER. The\n"
+            "BRINEWORKS calls them the cleanup\n"
+            "crew. The tower calls them a problem."),
         .pokemonScale = 258,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -12335,10 +12335,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 16,
         .weight = 1,
         .description = COMPOUND_STRING(
-            "If a Haunter beckons you while it is\n"
-            "floating in darkness, don't approach it.\n"
-            "This Pokémon will try to lick you with its\n"
-            "tongue and steal your life away."),
+            "HAUNTER drift through the CATACOMBS\n"
+            "reading the names on the walls. The\n"
+            "keeper swears they've learned them\n"
+            "all, and mouth them in the dark."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 293,

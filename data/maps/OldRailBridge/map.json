@@ -165,6 +165,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_X_SPEED",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_110_RARE_CANDY"
+    },
+    {
+      "local_id": "LOCALID_INQUIRY_OLD_RAIL_BRIDGE",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
+      "x": 11,
+      "y": 84,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OldRailBridge_EventScript_Witness",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_INQUIRY_ADVOCATE",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "x": 14,
+      "y": 92,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OldRailBridge_EventScript_Advocate",
+      "flag": "0"
     }
   ],
   "warp_events": [],

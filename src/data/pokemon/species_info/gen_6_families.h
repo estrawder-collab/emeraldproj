@@ -5546,10 +5546,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .height = 4,
         .weight = 70,
         .description = COMPOUND_STRING(
-            "According to legend, medicine to cure\n"
-            "any illness can be made by plucking the\n"
-            "green leaves on its head, brewing them,\n"
-            "and boiling down the liquid."),
+            "Where a child was lost in the fire,\n"
+            "HOLLOW WOOD grows a PHANTUMP, the\n"
+            "hermit says. There are a great many\n"
+            "of them in the hollow now."),
         .pokemonScale = 491,
         .pokemonOffset = 12,
         .trainerScale = 256,

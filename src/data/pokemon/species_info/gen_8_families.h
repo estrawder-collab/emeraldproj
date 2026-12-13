@@ -1110,10 +1110,10 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 22,
         .weight = 750,
         .description = COMPOUND_STRING(
-            "This Pokémon reigns supreme in the skies\n"
-            "of the Galar region. The black luster of\n"
-            "its steel body could drive terror into\n"
-            "the heart of any foe."),
+            "SKYE's CORVIKNIGHT flew rescue runs\n"
+            "over the burn zone for forty days.\n"
+            "The Skyway counts the families it\n"
+            "carried out: one hundred and six."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 348,
@@ -2229,10 +2229,10 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 3,
         .weight = 120,
         .description = COMPOUND_STRING(
-            "Most of its body has the same composition\n"
-            "as coal. Fittingly, this Pokémon was\n"
-            "first discovered in coal mines about\n"
-            "400 years ago."),
+            "ROLYCOLY roll along the OLD HIGHWAY\n"
+            "picking up coal dust from the\n"
+            "wrecks. Stokers in THE KILN trade\n"
+            "berries for them in a cold snap."),
         .pokemonScale = 530,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -3528,10 +3528,10 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 16,
         .weight = 400,
         .description = COMPOUND_STRING(
-            "When this Pokémon sounds as if it's\n"
-            "strumming a guitar, it's actually clawing\n"
-            "at the protrusions on its chest to\n"
-            "generate electricity."),
+            "Brineworks street bands plug\n"
+            "TOXTRICITY into dead amplifiers.\n"
+            "JUNO and TAL's pair powered half the\n"
+            "district the winter the grid failed."),
         .pokemonScale = 259,
         .pokemonOffset = 1,
         .trainerScale = 296,
@@ -4484,9 +4484,10 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 21,
         .weight = 51,
         .description = COMPOUND_STRING(
-            "It emits psychic power strong enough to\n"
-            "cause headaches as a deterrent to the\n"
-            "approach of others."),
+            "VESPER's HATTERENE reads the feelings\n"
+            "in a room. Near the CORE it goes\n"
+            "quiet and pulls its brim low, as if\n"
+            "something there is still grieving."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 365,

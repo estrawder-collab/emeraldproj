@@ -128,3 +128,51 @@ FurnaceTunnels_Text_WarningSign:
 	.string "DEEP FURNACE ACCESS\n"
 	.string "MASKS REQUIRED BEYOND THIS POINT\l"
 	.string "(HALCYON STAFF ONLY)$"
+
+@ >>> inquiry (tools/ashen/gen_inquiry.py)
+FurnaceTunnels_EventScript_Witness::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, FALSE, FurnaceTunnels_EventScript_WitnessPlain
+	setvar VAR_0x8004, 4
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, TRUE, FurnaceTunnels_EventScript_WitnessAgain
+	msgbox FurnaceTunnels_Text_WitnessStatement, MSGBOX_DEFAULT
+	msgbox FurnaceTunnels_Text_WitnessNoted, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 4
+	special AshenInquirySet
+	release
+	end
+
+FurnaceTunnels_EventScript_WitnessAgain::
+	msgbox FurnaceTunnels_Text_WitnessStatement, MSGBOX_DEFAULT
+	release
+	end
+
+FurnaceTunnels_EventScript_WitnessPlain::
+	msgbox FurnaceTunnels_Text_WitnessPlain, MSGBOX_DEFAULT
+	release
+	end
+
+FurnaceTunnels_Text_WitnessStatement:
+	.string "RHYS: Three days after, they had\n"
+	.string "us feed the furnace with boxes of\l"
+	.string "CORE maintenance records.\p"
+	.string "Paid double for it. I kept one\n"
+	.string "page back. It's an inspection,\l"
+	.string "marked FAILED.$"
+
+FurnaceTunnels_Text_WitnessNoted:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You write RHYS's statement into\n"
+	.string "SOLANGE's notebook, word for\l"
+	.string "word.$"
+
+FurnaceTunnels_Text_WitnessPlain:
+	.string "RHYS: Nobody's ever asked me\n"
+	.string "about that night. If somebody\l"
+	.string "came asking properly, with a\n"
+	.string "notebook, I'd tell them.$"
+
+@ <<< inquiry

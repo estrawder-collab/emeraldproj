@@ -674,6 +674,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Name: CALLOWAY
 Class: Team Rocket Frlg
 Pic: Ashen Calloway
+Mugshot: Teal
 Gender: Male
 Music: Rich
 Double Battle: No
@@ -770,6 +771,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Name: ILSE
 Class: Leader
 Pic: Ashen Ilse
+Mugshot: Blue
 Gender: Female
 Music: Intense
 Double Battle: No
@@ -842,6 +844,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Name: OSRIC
 Class: Leader
 Pic: Ashen Osric
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -3562,11 +3565,11 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: SABLE
 Class: Elite Four
 Pic: Ashen Sable
+Mugshot: Purple
 Gender: Male
 Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Purple
 
 Umbreon @ Leftovers
 Level: 86
@@ -3806,11 +3809,11 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Name: VARRICK
 Class: Elite Four
 Pic: Ashen Varrick
+Mugshot: Blue
 Gender: Male
 Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Blue
 
 Haxorus @ Lum Berry
 Level: 86
@@ -5320,11 +5323,11 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 Name: SABLE
 Class: Elite Four
 Pic: Ashen Sable
+Mugshot: Purple
 Gender: Male
 Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Purple
 
 Umbreon @ Leftovers
 Level: 70
@@ -5382,11 +5385,11 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Name: MOIRA
 Class: Elite Four
 Pic: Ashen Moira
+Mugshot: Green
 Gender: Female
 Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Green
 
 Froslass @ Focus Sash
 Level: 71
@@ -5444,11 +5447,11 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Name: VERA
 Class: Elite Four
 Pic: Ashen Vera
+Mugshot: Pink
 Gender: Female
 Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Pink
 
 Abomasnow @ Light Clay
 Level: 72
@@ -5506,11 +5509,11 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Name: VARRICK
 Class: Elite Four
 Pic: Ashen Varrick
+Mugshot: Blue
 Gender: Male
 Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Blue
 
 Haxorus @ Focus Sash
 Level: 73
@@ -7035,11 +7038,11 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Name: AUREL
 Class: Champion
 Pic: Ashen Aurel
+Mugshot: Yellow
 Gender: Male
 Music: Male
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Yellow
 
 Genesect @ Choice Scarf
 Level: 73
@@ -7379,11 +7382,11 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 Name: VERA
 Class: Elite Four
 Pic: Ashen Vera
+Mugshot: Pink
 Gender: Female
 Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Blue
 
 Abomasnow @ Light Clay
 Level: 86
@@ -8150,6 +8153,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: MAELIS
 Class: Channeler Frlg
 Pic: Ashen Maelis
+Mugshot: Ember
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -8260,6 +8264,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 Name: FERN
 Class: Leader
 Pic: Ashen Fern
+Mugshot: Green
 Gender: Female
 Music: Female
 Double Battle: No
@@ -9306,11 +9311,11 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: MOIRA
 Class: Elite Four
 Pic: Ashen Moira
+Mugshot: Green
 Gender: Female
 Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Green
 
 Froslass @ Focus Sash
 Level: 86
@@ -10563,6 +10568,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Name: MARA
 Class: Leader
 Pic: Ashen Mara
+Mugshot: Teal
 Gender: Female
 Music: Female
 Double Battle: No
@@ -10753,6 +10759,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 Name: ILSE
 Class: Leader
 Pic: Ashen Ilse
+Mugshot: Blue
 Gender: Female
 Music: Intense
 Double Battle: No
@@ -10825,6 +10832,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -10867,6 +10875,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -10918,6 +10927,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -10989,6 +10999,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11031,6 +11042,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -11082,6 +11094,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11195,6 +11208,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 Name: DEX
 Class: Leader
 Pic: Ashen Dex
+Mugshot: Blue
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11271,6 +11285,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 Name: BRAM
 Class: Leader
 Pic: Ashen Bram
+Mugshot: Ember
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11347,6 +11362,7 @@ EVs: 252 SpA / 252 Spe / 6 HP
 Name: OSRIC
 Class: Leader
 Pic: Ashen Osric
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11419,6 +11435,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 Name: NADIA
 Class: Leader
 Pic: Ashen Nadia
+Mugshot: Ember
 Gender: Female
 Music: Female
 Double Battle: No
@@ -11496,6 +11513,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 Name: VESPER
 Class: Leader
 Pic: Ashen Vesper
+Mugshot: Teal
 Gender: Female
 Music: Female
 Double Battle: No
@@ -11573,6 +11591,7 @@ EVs: 252 SpA / 252 Spe / 6 HP
 Name: SKYE
 Class: Leader
 Pic: Ashen Skye
+Mugshot: Blue
 Gender: Female
 Music: Female
 Double Battle: No
@@ -11645,6 +11664,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Name: FERN
 Class: Leader
 Pic: Ashen Fern
+Mugshot: Green
 Gender: Female
 Music: Female
 Double Battle: No
@@ -11722,6 +11742,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 Name: JUNO & TAL
 Class: Leader
 Pic: Ashen Twins
+Mugshot: Yellow
 Gender: Female
 Music: Female
 Double Battle: Yes
@@ -11795,6 +11816,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Name: MARA
 Class: Leader
 Pic: Ashen Mara
+Mugshot: Teal
 Gender: Female
 Music: Female
 Double Battle: No
@@ -13072,11 +13094,11 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 Name: AUREL
 Class: Champion
 Pic: Ashen Aurel
+Mugshot: Yellow
 Gender: Male
 Music: Male
 Double Battle: No
 AI: Smart Trainer
-Mugshot: Yellow
 
 Genesect @ Choice Scarf
 Level: 88
@@ -13268,6 +13290,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 Name: VESPER
 Class: Leader
 Pic: Ashen Vesper
+Mugshot: Teal
 Gender: Female
 Music: Female
 Double Battle: No
@@ -13340,6 +13363,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Name: BRAM
 Class: Leader
 Pic: Ashen Bram
+Mugshot: Ember
 Gender: Male
 Music: Male
 Double Battle: No
@@ -13865,6 +13889,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: CALLOWAY
 Class: Team Rocket Frlg
 Pic: Ashen Calloway
+Mugshot: Teal
 Gender: Male
 Music: Rich
 Double Battle: No
@@ -14684,6 +14709,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -14755,6 +14781,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -14851,6 +14878,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Name: WREN
 Class: Leader
 Pic: Ashen Wren
+Mugshot: Ember
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -16090,6 +16118,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: SKYE
 Class: Leader
 Pic: Ashen Skye
+Mugshot: Blue
 Gender: Female
 Music: Female
 Double Battle: No
@@ -16180,6 +16209,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: JUNO & TAL
 Class: Leader
 Pic: Ashen Twins
+Mugshot: Yellow
 Gender: Female
 Music: Female
 Double Battle: Yes
@@ -16503,6 +16533,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Name: CALLOWAY
 Class: Team Rocket Frlg
 Pic: Ashen Calloway
+Mugshot: Teal
 Gender: Male
 Music: Rich
 Double Battle: No
@@ -18653,6 +18684,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Name: NADIA
 Class: Leader
 Pic: Ashen Nadia
+Mugshot: Ember
 Gender: Female
 Music: Female
 Double Battle: No
@@ -20033,6 +20065,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -20048,6 +20081,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -20064,6 +20098,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: CORIN
 Class: Rival
 Pic: Ashen Corin
+Mugshot: Purple
 Gender: Male
 Music: Male
 Double Battle: No
@@ -20081,6 +20116,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Name: DEX
 Class: Leader
 Pic: Ashen Dex
+Mugshot: Blue
 Gender: Male
 Music: Male
 Double Battle: No

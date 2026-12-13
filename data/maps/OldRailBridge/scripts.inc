@@ -218,3 +218,272 @@ OldRailBridge_Text_OldWorkerSeal:
 	.string "anniversary.$"
 
 @ <<< requiem towns
+
+@ >>> inquiry (tools/ashen/gen_inquiry.py)
+OldRailBridge_EventScript_Witness::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, FALSE, OldRailBridge_EventScript_WitnessPlain
+	setvar VAR_0x8004, 0
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, TRUE, OldRailBridge_EventScript_WitnessAgain
+	msgbox OldRailBridge_Text_WitnessStatement, MSGBOX_DEFAULT
+	msgbox OldRailBridge_Text_WitnessNoted, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	special AshenInquirySet
+	release
+	end
+
+OldRailBridge_EventScript_WitnessAgain::
+	msgbox OldRailBridge_Text_WitnessStatement, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_WitnessPlain::
+	msgbox OldRailBridge_Text_WitnessPlain, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_Text_WitnessStatement:
+	.string "DORA: I worked the board in\n"
+	.string "SIGNAL BOX 3. The CORE SHUTTLE\l"
+	.string "ran its last trip out at 02:30.\p"
+	.string "The board said ALL CLEAR the\n"
+	.string "whole night. No stop order ever\l"
+	.string "came down the line. Not one.$"
+
+OldRailBridge_Text_WitnessNoted:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You write DORA's statement into\n"
+	.string "SOLANGE's notebook, word for\l"
+	.string "word.$"
+
+OldRailBridge_Text_WitnessPlain:
+	.string "DORA: Nobody's ever asked me\n"
+	.string "about that night. If somebody\l"
+	.string "came asking properly, with a\n"
+	.string "notebook, I'd tell them.$"
+
+OldRailBridge_EventScript_Advocate::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, FALSE, OldRailBridge_EventScript_AdvocateIntro
+	setvar VAR_0x8004, 14
+	special AshenInquiryTest
+	goto_if_eq VAR_RESULT, TRUE, OldRailBridge_EventScript_AdvocateDone
+	special AshenInquiryCount
+	goto_if_eq VAR_RESULT, 6, OldRailBridge_EventScript_AdvocateQuiz
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox OldRailBridge_Text_AdvocateCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, OldRailBridge_EventScript_AdvocateHint0
+	goto_if_eq VAR_0x8005, 1, OldRailBridge_EventScript_AdvocateHint1
+	goto_if_eq VAR_0x8005, 2, OldRailBridge_EventScript_AdvocateHint2
+	goto_if_eq VAR_0x8005, 3, OldRailBridge_EventScript_AdvocateHint3
+	goto_if_eq VAR_0x8005, 4, OldRailBridge_EventScript_AdvocateHint4
+	goto_if_eq VAR_0x8005, 5, OldRailBridge_EventScript_AdvocateHint5
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateHint0::
+	msgbox OldRailBridge_Text_AdvocateHint0, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateHint1::
+	msgbox OldRailBridge_Text_AdvocateHint1, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateHint2::
+	msgbox OldRailBridge_Text_AdvocateHint2, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateHint3::
+	msgbox OldRailBridge_Text_AdvocateHint3, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateHint4::
+	msgbox OldRailBridge_Text_AdvocateHint4, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateHint5::
+	msgbox OldRailBridge_Text_AdvocateHint5, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateIntro::
+	msgbox OldRailBridge_Text_AdvocateIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenInquirySet
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox OldRailBridge_Text_AdvocateGotBook, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox OldRailBridge_Text_AdvocateGo, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateQuiz::
+	msgbox OldRailBridge_Text_AdvocateQuizIntro, MSGBOX_DEFAULT
+	message OldRailBridge_Text_AdvocateQ0
+	waitmessage
+	dynmultichoice 0, 0, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, OldRailBridge_Text_AdvocateQ0A0, OldRailBridge_Text_AdvocateQ0A1, OldRailBridge_Text_AdvocateQ0A2
+	goto_if_ne VAR_RESULT, 1, OldRailBridge_EventScript_AdvocateWrong
+	message OldRailBridge_Text_AdvocateQ1
+	waitmessage
+	dynmultichoice 0, 0, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, OldRailBridge_Text_AdvocateQ1A0, OldRailBridge_Text_AdvocateQ1A1, OldRailBridge_Text_AdvocateQ1A2
+	goto_if_ne VAR_RESULT, 2, OldRailBridge_EventScript_AdvocateWrong
+	message OldRailBridge_Text_AdvocateQ2
+	waitmessage
+	dynmultichoice 0, 0, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, OldRailBridge_Text_AdvocateQ2A0, OldRailBridge_Text_AdvocateQ2A1, OldRailBridge_Text_AdvocateQ2A2
+	goto_if_ne VAR_RESULT, 1, OldRailBridge_EventScript_AdvocateWrong
+	msgbox OldRailBridge_Text_AdvocateRight, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 14
+	special AshenInquirySet
+	giveitem ITEM_BIG_NUGGET
+	giveitem ITEM_SHELL_BELL
+	giveitem ITEM_RARE_CANDY, 5
+	msgbox OldRailBridge_Text_AdvocateAfter, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateWrong::
+	msgbox OldRailBridge_Text_AdvocateWrong, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_AdvocateDone::
+	msgbox OldRailBridge_Text_AdvocateDone, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_Text_AdvocateIntro:
+	.string "SOLANGE: LANTERN PRESS, legal\n"
+	.string "desk. Such as it is.\p"
+	.string "HALCYON's report on 03:12 says\n"
+	.string "“an unforeseeable fire.” I'm\l"
+	.string "building the other report.\p"
+	.string "The people who were there are\n"
+	.string "still around, if you know where\l"
+	.string "to look. They'll talk to someone\n"
+	.string "with this.$"
+
+OldRailBridge_Text_AdvocateGotBook:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You got SOLANGE's notebook.$"
+
+OldRailBridge_Text_AdvocateGo:
+	.string "SOLANGE: Six witnesses. Write\n"
+	.string "down exactly what they say, then\l"
+	.string "come back to me.\p"
+	.string "I'll want to know you were\n"
+	.string "listening.$"
+
+OldRailBridge_Text_AdvocateCount:
+	.string "SOLANGE: {STR_VAR_1} of six\n"
+	.string "statements so far.$"
+
+OldRailBridge_Text_AdvocateHint0:
+	.string "SOLANGE: I still need SIGNALWOMAN\n"
+	.string "DORA. Try on the OLD RAIL BRIDGE,\l"
+	.string "by SIGNAL BOX 3.$"
+
+OldRailBridge_Text_AdvocateHint1:
+	.string "SOLANGE: I still need ENGINEER\n"
+	.string "HUGH. Try in the PURIFICATION\l"
+	.string "TOWER.$"
+
+OldRailBridge_Text_AdvocateHint2:
+	.string "SOLANGE: I still need FARMER\n"
+	.string "NELL. Try on HOLLOW ROAD.$"
+
+OldRailBridge_Text_AdvocateHint3:
+	.string "SOLANGE: I still need SEXTON\n"
+	.string "ABEL. Try down in the CATACOMBS.$"
+
+OldRailBridge_Text_AdvocateHint4:
+	.string "SOLANGE: I still need STOKER\n"
+	.string "RHYS. Try in the FURNACE TUNNELS.$"
+
+OldRailBridge_Text_AdvocateHint5:
+	.string "SOLANGE: I still need KEYCLERK\n"
+	.string "OONA. Try in the HALCYON SPIRE\l"
+	.string "district.$"
+
+OldRailBridge_Text_AdvocateQuizIntro:
+	.string "SOLANGE: All six. Let me check\n"
+	.string "you've got the details straight\l"
+	.string "before this goes in the file.$"
+
+OldRailBridge_Text_AdvocateQ0:
+	.string "SOLANGE: When did the coolant\n"
+	.string "pressure drop?$"
+
+OldRailBridge_Text_AdvocateQ0A0:
+	.string "02:30$"
+
+OldRailBridge_Text_AdvocateQ0A1:
+	.string "02:51$"
+
+OldRailBridge_Text_AdvocateQ0A2:
+	.string "03:12$"
+
+OldRailBridge_Text_AdvocateQ1:
+	.string "SOLANGE: What did the shuttle\n"
+	.string "board say all night?$"
+
+OldRailBridge_Text_AdvocateQ1A0:
+	.string "STOP$"
+
+OldRailBridge_Text_AdvocateQ1A1:
+	.string "DELAYED$"
+
+OldRailBridge_Text_AdvocateQ1A2:
+	.string "ALL CLEAR$"
+
+OldRailBridge_Text_AdvocateQ2:
+	.string "SOLANGE: When did the DIRECTOR'S\n"
+	.string "KEY come back?$"
+
+OldRailBridge_Text_AdvocateQ2A0:
+	.string "02:58$"
+
+OldRailBridge_Text_AdvocateQ2A1:
+	.string "03:20$"
+
+OldRailBridge_Text_AdvocateQ2A2:
+	.string "03:12$"
+
+OldRailBridge_Text_AdvocateWrong:
+	.string "SOLANGE: That's not what your\n"
+	.string "notes say. Read them again and\l"
+	.string "come back. Details are all we've\n"
+	.string "got.$"
+
+OldRailBridge_Text_AdvocateRight:
+	.string "SOLANGE: Coolant at 02:51. A\n"
+	.string "board that said all clear. And\l"
+	.string "the Director's key back in his\n"
+	.string "hand at 03:20, eight minutes\l"
+	.string "after.\p"
+	.string "He knew. He went down there, and\n"
+	.string "he came back, and nobody stopped\l"
+	.string "him.\p"
+	.string "It goes in the file. Here, for\n"
+	.string "your trouble.$"
+
+OldRailBridge_Text_AdvocateAfter:
+	.string "SOLANGE: Nobody may ever read\n"
+	.string "this. But it's written down now.\l"
+	.string "That counts for something.$"
+
+OldRailBridge_Text_AdvocateDone:
+	.string "SOLANGE: The file's with the\n"
+	.string "PRESS. Six signatures and one\l"
+	.string "notebook. Thank you.$"
+
+@ <<< inquiry

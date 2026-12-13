@@ -360,6 +360,32 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: POKEDEX ENTRIES (`gen_dex_entries.py`, re-runnable): 25 entries in Cinderhall's voice (the three starter lines,
   Arcanine, Eevee, Rotom, Magearna, Aegislash, Magnezone, Larvitar, Tyranitar, Genesect, the postgame legendaries); shared
   texts (Eevee, Genesect) are edited in shared_dex_text.h.
+- Done: ROUND 5 screens + sound. MAP POPUPS (`gen_map_popups.py`): the theme PNGs (80x24 plate + 30-tile outline in
+  DrawMapNamePopUpFrame's order, 16-colour palettes: a 256-colour PNG breaks the .gbapal array) redrawn as CINDER PLANK
+  (wood slot: burn-zone towns, Saltgate), HALCYON steel/teal glass (marble: Spire, bay, Relay, Meridian), SLAG with ember
+  cracks (stone: routes, Core, tunnels, Mirewood, Undertow), SOOT BRICK (brick: Kiln, Old Quarter, Old Cinderhall),
+  murky teal (underwater/stone2 + underwater.pal); our MAPSECs are mapped in `// >>> ashen popups` (map_name_popup.c).
+  VS SCREENS (`gen_mugshots.py`, re-run after trainer generators): band palettes ASH / VERDIGRIS / FROST / STORM / BRONZE
+  (the purple/green/pink/blue/yellow slots) + MUGSHOT_COLOR_EMBER / _TEAL (3-bit field: 7 is the last), player bands
+  charcoal / ember; `Mugshot:` lines for the leaders, Corin, Calloway, Maelis, Wren and the Elites/Aurel (rematches too).
+  EVOLUTION (`gen_evolution_screen.py`): bg_anim.pal runs black -> maroon -> ember -> pale gold, warm-ash intro, gold
+  sparkles. MUSIC round 5 (gen_music.py): fanfares reworked at their own tempo (sound.c times them in frames) and played
+  through `AshenFanfareSong` (sound.c; scripts still name the vanilla fanfares), on the source's player (level up / heal
+  are SE2 prio 2: register() copies each source's song_table player + priority); MUS_ASHEN_EVOLUTION, _HALL_OF_FAME,
+  _HOF_ROOM (Hall of Fame map), _CREDITS / _END (same tempo: the credit pages are timed to the song). 'mixo' in REWORKS =
+  only the leading tone flattened.
+- Done: CLINIC + SHOP LINES (`gen_shop_lines.py`): the nurse texts (data/text/pkmn_center_nurse.inc), the clerk's
+  greeting/goodbye (data/scripts/mart_clerk.inc) and the shop menu lines (src/strings.c) rewritten in Cinderhall's voice.
+- Done: THE INQUIRY, side quest (`gen_inquiry.py`, after gen_strays): ADVOCATE SOLANGE (Lantern Press legal desk) on the
+  Old Rail Bridge's south bank (14,92) gives her notebook; six witnesses give statements: DORA Old Rail Bridge (11,84),
+  HUGH Purification Tower 1F, NELL Hollow Road, ABEL Catacombs B1F, RHYS Furnace Tunnels, OONA Halcyon Spire. With all six
+  she asks three dynmultichoice questions (02:51 coolant / ALL CLEAR board / key back at 03:20; wrong = come back): Big
+  Nugget, Shell Bell, Rare Candy x5. VAR_ASHEN_INQUIRY 0x40FC (bits 0-5, 14 done, 15 started; AshenInquiry* specials).
+  gen_letters.place() takes ok_beh (cave floors are MB_CAVE). Headless: whole round incl. a wrong answer.
+- Done: PRESS JOB BOARD (`gen_jobs.py`): DISPATCHER JUNE outside the Lantern Press (Lanternrow 13,18) from story 17; one job a
+  day (AshenJobToday = RTC day count mod 8): bring BURN HEAL x2 / POTION x3 / REPEL x2 / ANTIDOTE x2 / POKe BALL x3, or show a
+  FIRE / WATER / FLYING POKeMON (AshenPartyHasType); pays 1000 + an item; FLAG_DAILY_ASHEN_JOB (0x923, a daily flag).
+- Done: POKEDEX ENTRIES round 2: gen_dex_entries.py now has 56 (leaders' and bosses' aces, common burn-zone species).
 - Done: HARBOR LIGHT / THE BREAKWATER (`tools/ashen/gen_postgame_breakwater.py`, re-runnable; then gen_seam_tiles /
   gen_border_subst / gen_edge_extend): HalcyonBreakwater 30x36 (General + Lilycove, MAPSEC_HALCYON_BAY, MAP_TYPE_OCEAN_ROUTE)
   joined to the Spire's top edge at offset 75 (Spire x 75-79 = map x 0-4, open sea east of the Undertow headland), reached by
@@ -845,7 +871,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x4AF; then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91D used (412 names, bounties, residence, breakwater, camp, last post), 0x91E-0x91F free, but 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB are taken now).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

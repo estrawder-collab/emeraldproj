@@ -271,7 +271,7 @@
 #define VAR_ASHEN_GAME_SPEED                             0x40F9 // Ashen Requiem: in-game speed-up (0 = 1x, 1 = 2x, 2 = 3x)
 #define VAR_ASHEN_LETTERS                                0x40FA // Ashen Requiem: THE LAST POST (bits = letters delivered)
 #define VAR_ASHEN_STRAYS                                 0x40FB // Ashen Requiem: THE STRAYS (found 0-5, paid 8-13, done 14, started 15)
-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
+#define VAR_ASHEN_INQUIRY                                0x40FC // Ashen Requiem: THE INQUIRY (witnesses 0-5, done 14, started 15)
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var

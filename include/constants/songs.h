@@ -527,82 +527,96 @@
 #define MUS_ASHEN_WORKSHOP          593 // Ashen Requiem (tools/ashen/gen_music.py)
 #define MUS_ASHEN_MERIDIAN          594 // Ashen Requiem (tools/ashen/gen_music.py)
 #define MUS_ASHEN_RAFT              595 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_MALE          596 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_FEMALE        597 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_GIRL          598 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_SUSPICIOUS    599 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_INTENSE       600 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_COOL          601 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_AQUA          602 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_MAGMA         603 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_SWIMMER       604 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_TWINS         605 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_ELITE_FOUR    606 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_HIKER         607 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_INTERVIEWER   608 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_ENC_RICH          609 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_TITLE             610 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_MEMORIAL          611 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_CORE              612 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_VS_HALCYON        613 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_REQUIEM           614 // Ashen Requiem (tools/ashen/gen_music.py)
-#define MUS_ASHEN_VS_AUREL          615 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_FF_LEVEL_UP       596 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_FF_OBTAIN_ITEM    597 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_FF_EVOLVED        598 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_FF_OBTAIN_TMHM    599 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_FF_HEAL           600 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_FF_OBTAIN_BADGE   601 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_FF_MOVE_DELETED   602 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_FF_OBTAIN_BERRY   603 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_FF_KEY_ITEM       604 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_EVOLUTION         605 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_HALL_OF_FAME      606 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_HOF_ROOM          607 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_CREDITS           608 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_END               609 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_MALE          610 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_FEMALE        611 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_GIRL          612 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_SUSPICIOUS    613 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_INTENSE       614 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_COOL          615 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_AQUA          616 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_MAGMA         617 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_SWIMMER       618 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_TWINS         619 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_ELITE_FOUR    620 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_HIKER         621 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_INTERVIEWER   622 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_ENC_RICH          623 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_TITLE             624 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_MEMORIAL          625 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_CORE              626 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_VS_HALCYON        627 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_REQUIEM           628 // Ashen Requiem (tools/ashen/gen_music.py)
+#define MUS_ASHEN_VS_AUREL          629 // Ashen Requiem (tools/ashen/gen_music.py)
 
-#define END_MUS                     615
+#define END_MUS                     629
 
 // These PH_* constants are phoneme sounds used by the "bard" NPC (see src/bard_music.c and src/mauville_old_man.c).
 // Each comes in a triplet of PH_*_BLEND, PH_*_HELD, and PH_*_SOLO, and the name of each triplet incorporates the English phonetic sound it represents.
-#define PH_TRAP_BLEND               616
-#define PH_TRAP_HELD                617
-#define PH_TRAP_SOLO                618
-#define PH_FACE_BLEND               619
-#define PH_FACE_HELD                620
-#define PH_FACE_SOLO                621
-#define PH_CLOTH_BLEND              622
-#define PH_CLOTH_HELD               623
-#define PH_CLOTH_SOLO               624
-#define PH_DRESS_BLEND              625
-#define PH_DRESS_HELD               626
-#define PH_DRESS_SOLO               627
-#define PH_FLEECE_BLEND             628
-#define PH_FLEECE_HELD              629
-#define PH_FLEECE_SOLO              630
-#define PH_KIT_BLEND                631
-#define PH_KIT_HELD                 632
-#define PH_KIT_SOLO                 633
-#define PH_PRICE_BLEND              634
-#define PH_PRICE_HELD               635
-#define PH_PRICE_SOLO               636
-#define PH_LOT_BLEND                637
-#define PH_LOT_HELD                 638
-#define PH_LOT_SOLO                 639
-#define PH_GOAT_BLEND               640
-#define PH_GOAT_HELD                641
-#define PH_GOAT_SOLO                642
-#define PH_THOUGHT_BLEND            643
-#define PH_THOUGHT_HELD             644
-#define PH_THOUGHT_SOLO             645
-#define PH_CHOICE_BLEND             646
-#define PH_CHOICE_HELD              647
-#define PH_CHOICE_SOLO              648
-#define PH_MOUTH_BLEND              649
-#define PH_MOUTH_HELD               650
-#define PH_MOUTH_SOLO               651
-#define PH_FOOT_BLEND               652
-#define PH_FOOT_HELD                653
-#define PH_FOOT_SOLO                654
-#define PH_GOOSE_BLEND              655
-#define PH_GOOSE_HELD               656
-#define PH_GOOSE_SOLO               657
-#define PH_STRUT_BLEND              658
-#define PH_STRUT_HELD               659
-#define PH_STRUT_SOLO               660
-#define PH_CURE_BLEND               661
-#define PH_CURE_HELD                662
-#define PH_CURE_SOLO                663
-#define PH_NURSE_BLEND              664
-#define PH_NURSE_HELD               665
-#define PH_NURSE_SOLO               666
+#define PH_TRAP_BLEND               630
+#define PH_TRAP_HELD                631
+#define PH_TRAP_SOLO                632
+#define PH_FACE_BLEND               633
+#define PH_FACE_HELD                634
+#define PH_FACE_SOLO                635
+#define PH_CLOTH_BLEND              636
+#define PH_CLOTH_HELD               637
+#define PH_CLOTH_SOLO               638
+#define PH_DRESS_BLEND              639
+#define PH_DRESS_HELD               640
+#define PH_DRESS_SOLO               641
+#define PH_FLEECE_BLEND             642
+#define PH_FLEECE_HELD              643
+#define PH_FLEECE_SOLO              644
+#define PH_KIT_BLEND                645
+#define PH_KIT_HELD                 646
+#define PH_KIT_SOLO                 647
+#define PH_PRICE_BLEND              648
+#define PH_PRICE_HELD               649
+#define PH_PRICE_SOLO               650
+#define PH_LOT_BLEND                651
+#define PH_LOT_HELD                 652
+#define PH_LOT_SOLO                 653
+#define PH_GOAT_BLEND               654
+#define PH_GOAT_HELD                655
+#define PH_GOAT_SOLO                656
+#define PH_THOUGHT_BLEND            657
+#define PH_THOUGHT_HELD             658
+#define PH_THOUGHT_SOLO             659
+#define PH_CHOICE_BLEND             660
+#define PH_CHOICE_HELD              661
+#define PH_CHOICE_SOLO              662
+#define PH_MOUTH_BLEND              663
+#define PH_MOUTH_HELD               664
+#define PH_MOUTH_SOLO               665
+#define PH_FOOT_BLEND               666
+#define PH_FOOT_HELD                667
+#define PH_FOOT_SOLO                668
+#define PH_GOOSE_BLEND              669
+#define PH_GOOSE_HELD               670
+#define PH_GOOSE_SOLO               671
+#define PH_STRUT_BLEND              672
+#define PH_STRUT_HELD               673
+#define PH_STRUT_SOLO               674
+#define PH_CURE_BLEND               675
+#define PH_CURE_HELD                676
+#define PH_CURE_SOLO                677
+#define PH_NURSE_BLEND              678
+#define PH_NURSE_HELD               679
+#define PH_NURSE_SOLO               680
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

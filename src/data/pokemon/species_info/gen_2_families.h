@@ -1106,10 +1106,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 16,
         .weight = 408,
         .description = COMPOUND_STRING(
-            "It unfailingly catches prey in darkness.\n"
-            "Noctowl owe their success to superior\n"
-            "vision that allows them to see in minimal\n"
-            "light, and to their supple and silent wings."),
+            "NOCTOWL nest in the burnt orchards.\n"
+            "Farmers say one hoots twice for a\n"
+            "safe night and once for a hot one,\n"
+            "and the GEIGER COUNTER agrees."),
         .pokemonScale = 278,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -3538,10 +3538,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 14,
         .weight = 750,
         .description = COMPOUND_STRING(
-            "A Quagsire hunts by leaving its mouth wide\n"
-            "open in water and waiting for its prey to\n"
-            "blunder in. Because it doesn't move, it\n"
-            "does not get very hungry."),
+            "QUAGSIRE wallow in the MIREWOOD's\n"
+            "black pools without a care. FERN's\n"
+            "aide tests their slime: it soaks up\n"
+            "more poison than any filter."),
         .pokemonScale = 256,
         .pokemonOffset = 4,
         .trainerScale = 256,
@@ -3755,10 +3755,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 5,
         .weight = 21,
         .description = COMPOUND_STRING(
-            "Murkrow were feared as the alleged\n"
-            "bearers of ill fortune. It shows strong\n"
-            "interest in anything that sparkles. It will\n"
-            "even try to steal rings from women."),
+            "MURKROW steal anything that shines\n"
+            "from the wreckage. Scavengers say if\n"
+            "you lost a ring the night of 03:12,\n"
+            "there is a nest that has it."),
         .pokemonScale = 401,
         .pokemonOffset = -8,
         .trainerScale = 256,
@@ -6220,10 +6220,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 7,
         .weight = 350,
         .description = COMPOUND_STRING(
-            "It is a species of Pokémon that lives in\n"
-            "volcanic areas. If its body cools, its skin\n"
-            "hardens and immobilizes it. To avoid that,\n"
-            "it sleeps near magma."),
+            "SLUGMA crawled out of the cooling\n"
+            "slag after 03:12 and never cooled\n"
+            "down. Children dare each other to\n"
+            "touch one. Nobody wins the dare."),
         .pokemonScale = 329,
         .pokemonOffset = 15,
         .trainerScale = 256,
@@ -7219,10 +7219,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 17,
         .weight = 505,
         .description = COMPOUND_STRING(
-            "A Pokémon that has a body and wings of\n"
-            "steel. People in the past used feathers\n"
-            "fallen from Skarmory to make swords and\n"
-            "knives."),
+            "SKARMORY roost on the toppled pylons\n"
+            "of PYLON WALK. Their steel feathers\n"
+            "keep the scavengers honest, and the\n"
+            "copper wire where it is."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 271,

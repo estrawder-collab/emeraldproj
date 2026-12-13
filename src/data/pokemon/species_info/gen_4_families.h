@@ -2707,10 +2707,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 11,
         .weight = 335,
         .description = COMPOUND_STRING(
-            "Its flotation sac developed as a result\n"
-            "of pursuing aquatic prey. It can double\n"
-            "as a rubber raft. It assists in the rescues\n"
-            "of drowning people."),
+            "DEX HARROW's FLOATZEL hauled ferry\n"
+            "lines in SALTGATE before the docks\n"
+            "closed. It still circles the harbor at\n"
+            "dawn, checking every mooring."),
         .pokemonScale = 320,
         .pokemonOffset = 7,
         .trainerScale = 256,
@@ -3350,10 +3350,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 12,
         .weight = 150,
         .description = COMPOUND_STRING(
-            "Even while under careful observation,\n"
-            "large flocks of Drifblim flying at dusk\n"
-            "will inexplicably disappear from view.\n"
-            "No one knows where they go."),
+            "DRIFBLIM drift over the SKYWAY\n"
+            "towers in the evening wind. Locals\n"
+            "tie messages to their strings for\n"
+            "those who left and didn't return."),
         .pokemonScale = 282,
         .pokemonOffset = 4,
         .trainerScale = 256,
