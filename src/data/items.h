@@ -16113,8 +16113,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_RustedSword,
-        .iconPalette = gItemIconPalette_RustedWeapons,
+        .iconPic = gItemIcon_AshenMachete,
+        .iconPalette = gItemIconPalette_AshenMachete,
     },
 
     [ITEM_SLEDGEHAMMER] =
@@ -16129,8 +16129,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_IronBall,
-        .iconPalette = gItemIconPalette_IronBall,
+        .iconPic = gItemIcon_AshenSledgehammer,
+        .iconPalette = gItemIconPalette_AshenSledgehammer,
     },
 
     [ITEM_HAUL_GLOVES] =
@@ -16145,8 +16145,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_PunchingGlove,
-        .iconPalette = gItemIconPalette_PunchingGlove,
+        .iconPic = gItemIcon_AshenHaulGloves,
+        .iconPalette = gItemIconPalette_AshenHaulGloves,
     },
 
     [ITEM_RAFT] =
@@ -16161,8 +16161,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_WoodMail,
-        .iconPalette = gItemIconPalette_WoodMail,
+        .iconPic = gItemIcon_AshenRaft,
+        .iconPalette = gItemIconPalette_AshenRaft,
     },
 
     [ITEM_MON_TOOLS] =
@@ -16177,8 +16177,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_MonTools,
-        .iconPic = gItemIcon_DevonScope,
-        .iconPalette = gItemIconPalette_DevonScope,
+        .iconPic = gItemIcon_AshenMonTools,
+        .iconPalette = gItemIconPalette_AshenMonTools,
     },
 
     [ITEM_GRAPPLE_WINCH] =
@@ -16193,8 +16193,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_EscapeRope,
-        .iconPalette = gItemIconPalette_EscapeRope,
+        .iconPic = gItemIcon_AshenGrappleWinch,
+        .iconPalette = gItemIconPalette_AshenGrappleWinch,
     },
 
     [ITEM_REBREATHER] =
@@ -16209,8 +16209,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_GoGoggles,
-        .iconPalette = gItemIconPalette_GoGoggles,
+        .iconPic = gItemIcon_AshenRebreather,
+        .iconPalette = gItemIconPalette_AshenRebreather,
     },
 
     [ITEM_STORM_LANTERN] =
@@ -16225,8 +16225,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_LightBall,
-        .iconPalette = gItemIconPalette_LightBall,
+        .iconPic = gItemIcon_AshenStormLantern,
+        .iconPalette = gItemIconPalette_AshenStormLantern,
     },
 
     [ITEM_DIM_CORE_SHARD] =
@@ -16244,8 +16244,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_Shard,
-        .iconPalette = gItemIconPalette_GreenShard,
+        .iconPic = gItemIcon_AshenDimCoreShard,
+        .iconPalette = gItemIconPalette_AshenDimCoreShard,
     },
 
     [ITEM_GLOWING_CORE_SHARD] =
@@ -16263,8 +16263,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_Shard,
-        .iconPalette = gItemIconPalette_YellowShard,
+        .iconPic = gItemIcon_AshenGlowingCoreShard,
+        .iconPalette = gItemIconPalette_AshenGlowingCoreShard,
     },
 
     [ITEM_MOLTEN_CORE_SHARD] =
@@ -16282,8 +16282,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_Shard,
-        .iconPalette = gItemIconPalette_RedShard,
+        .iconPic = gItemIcon_AshenMoltenCoreShard,
+        .iconPalette = gItemIconPalette_AshenMoltenCoreShard,
     },
 
     [ITEM_DIM_RAD_STIM] =
@@ -16301,8 +16301,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_BattleStatItem,
-        .iconPalette = gItemIconPalette_XAttack,
+        .iconPic = gItemIcon_AshenDimRadStim,
+        .iconPalette = gItemIconPalette_AshenDimRadStim,
     },
 
     [ITEM_GLOWING_RAD_STIM] =
@@ -16320,8 +16320,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_BattleStatItem,
-        .iconPalette = gItemIconPalette_XSpeed,
+        .iconPic = gItemIcon_AshenGlowingRadStim,
+        .iconPalette = gItemIconPalette_AshenGlowingRadStim,
     },
 
     [ITEM_MOLTEN_RAD_STIM] =
@@ -16339,8 +16339,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_BattleStatItem,
-        .iconPalette = gItemIconPalette_XSpecial,
+        .iconPic = gItemIcon_AshenMoltenRadStim,
+        .iconPalette = gItemIconPalette_AshenMoltenRadStim,
     },
 
     [ITEM_DIM_RAD_TONIC] =
@@ -16358,8 +16358,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_FreshWater,
-        .iconPalette = gItemIconPalette_FreshWater,
+        .iconPic = gItemIcon_AshenDimRadTonic,
+        .iconPalette = gItemIconPalette_AshenDimRadTonic,
     },
 
     [ITEM_GLOWING_RAD_TONIC] =
@@ -16377,8 +16377,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_SodaPop,
-        .iconPalette = gItemIconPalette_SodaPop,
+        .iconPic = gItemIcon_AshenGlowingRadTonic,
+        .iconPalette = gItemIconPalette_AshenGlowingRadTonic,
     },
 
     [ITEM_MOLTEN_RAD_TONIC] =
@@ -16396,8 +16396,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
-        .iconPic = gItemIcon_Lemonade,
-        .iconPalette = gItemIconPalette_Lemonade,
+        .iconPic = gItemIcon_AshenMoltenRadTonic,
+        .iconPalette = gItemIconPalette_AshenMoltenRadTonic,
     },
 
     [ITEM_DIM_ASH_CANDY] =
@@ -16415,8 +16415,8 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_RareCandy,
         .effect = gItemEffect_RareCandy,
         .flingPower = 30,
-        .iconPic = gItemIcon_ExpCandyM,
-        .iconPalette = gItemIconPalette_ExpCandies,
+        .iconPic = gItemIcon_AshenDimAshCandy,
+        .iconPalette = gItemIconPalette_AshenDimAshCandy,
     },
 
     [ITEM_GLOWING_ASH_CANDY] =
@@ -16434,8 +16434,8 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_RareCandy,
         .effect = gItemEffect_RareCandy,
         .flingPower = 30,
-        .iconPic = gItemIcon_ExpCandyL,
-        .iconPalette = gItemIconPalette_ExpCandies,
+        .iconPic = gItemIcon_AshenGlowingAshCandy,
+        .iconPalette = gItemIconPalette_AshenGlowingAshCandy,
     },
 
     [ITEM_MOLTEN_ASH_CANDY] =
@@ -16453,8 +16453,8 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_RareCandy,
         .effect = gItemEffect_RareCandy,
         .flingPower = 30,
-        .iconPic = gItemIcon_ExpCandyXL,
-        .iconPalette = gItemIconPalette_ExpCandies,
+        .iconPic = gItemIcon_AshenMoltenAshCandy,
+        .iconPalette = gItemIconPalette_AshenMoltenAshCandy,
     },
 };
 

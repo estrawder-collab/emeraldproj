@@ -7252,7 +7252,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCorin = {
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_1,
+    .paletteSlot = PALSLOT_NPC_3,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .compressed = FALSE,
@@ -7260,7 +7260,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCorin = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_Youngster,
+    .images = sPicTable_Camper,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenIlse = {
@@ -7270,7 +7270,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenIlse = {
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_4,
+    .paletteSlot = PALSLOT_NPC_3,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .compressed = FALSE,
@@ -7278,7 +7278,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenIlse = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_ExpertF,
+    .images = sPicTable_OldWoman,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenMara = {
@@ -7288,7 +7288,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenMara = {
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_4,
+    .paletteSlot = PALSLOT_NPC_1,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .compressed = FALSE,
@@ -7296,7 +7296,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenMara = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_Anabel,
+    .images = sPicTable_Woman4,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenMaelis = {
@@ -7306,7 +7306,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenMaelis = {
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_4,
+    .paletteSlot = PALSLOT_NPC_2,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .compressed = FALSE,
@@ -7314,7 +7314,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenMaelis = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_HexManiac,
+    .images = sPicTable_Woman5,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenAurel = {
@@ -7324,7 +7324,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenAurel = {
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_4,
+    .paletteSlot = PALSLOT_NPC_2,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .compressed = FALSE,
@@ -7332,6 +7332,6 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenAurel = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_Steven,
+    .images = sPicTable_DevonEmployee,
 };
 

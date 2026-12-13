@@ -26,31 +26,34 @@ CAST = {
                         (lambda h, s, v: 0.1 < h < 0.2 and s < 0.5, lambda h, s, v: (0.6, 0.15, v * 0.55))],
                  ow_map={8: (242, 152, 84), 9: (196, 94, 44), 10: (92, 36, 18), 11: (170, 80, 44), 12: (112, 44, 26), 13: (58, 20, 12),
                          5: (176, 140, 104), 6: (130, 96, 68), 7: (74, 50, 36)}),
-    'CORIN': dict(pic='youngster', base_pic='YOUNGSTER', ow='youngster', owsym='Youngster', owpal='npc_1', base_gfx='YOUNGSTER',
+    'CORIN': dict(pic='youngster', base_pic='YOUNGSTER', ow='camper', owsym='Camper', owpal='npc_3', base_gfx='YOUNGSTER',
                   rules=[(lambda h, s, v: 0.5 < h < 0.72, lambda h, s, v: (0.6, s * 0.12, v * 0.8)),
                          (lambda h, s, v: 0.11 < h < 0.2 and s > 0.4, lambda h, s, v: (0.995, 0.72, v * 0.82)),
                          (lambda h, s, v: 0.11 < h < 0.2, lambda h, s, v: (0.0, 0.5, v * 0.7))],
-                  ow_map={8: (206, 206, 210), 9: (142, 142, 152), 10: (62, 62, 72), 14: (220, 72, 56)}),
-    'ILSE': dict(pic='expert_f', base_pic='EXPERT_F', ow='expert_f', owsym='ExpertF', owpal='npc_4', base_gfx='EXPERT_F',
+                  ow_map={8: (204, 204, 210), 9: (142, 142, 154), 10: (64, 64, 78), 5: (112, 112, 124), 6: (80, 80, 92), 7: (48, 48, 58)}),
+    'ILSE': dict(pic='expert_f', base_pic='EXPERT_F', ow='old_woman', owsym='OldWoman', owpal='npc_3', base_gfx='EXPERT_F',
                  rules=[(lambda h, s, v: s < 0.12 and v > 0.55, lambda h, s, v: (0.62, 0.38, 0.22 + v * 0.5)),
                         (lambda h, s, v: (h > 0.93 or h < 0.03) and s > 0.4, lambda h, s, v: (0.12, 0.7, min(1, v * 1.05))),
                         (lambda h, s, v: 0.5 < h < 0.72, lambda h, s, v: (0.08, s * 0.5, v * 0.55))],
-                 ow_map={8: (96, 116, 168), 9: (56, 70, 116), 10: (28, 34, 62)}),
-    'MARA': dict(pic='salon_maiden_anabel', base_pic='SALON_MAIDEN_ANABEL', ow='frontier_brains/anabel', owsym='Anabel', owpal='npc_4',
+                 ow_map={5: (222, 222, 230), 6: (170, 170, 182), 7: (110, 110, 124), 8: (98, 118, 170), 9: (58, 72, 120), 10: (30, 38, 72),
+                         11: (236, 232, 220), 12: (196, 190, 178)}),
+    'MARA': dict(pic='salon_maiden_anabel', base_pic='SALON_MAIDEN_ANABEL', ow='woman_4', owsym='Woman4', owpal='npc_1',
                  base_gfx='ANABEL',
                  rules=[(lambda h, s, v: 0.7 < h < 0.92 and v > 0.7, lambda h, s, v: (0.5, s * 0.35, min(1, v * 1.05))),
                         (lambda h, s, v: 0.7 < h < 0.92, lambda h, s, v: (0.49, s * 0.9, v * 0.85))],
-                 ow_map={8: (206, 238, 234), 9: (98, 182, 178), 10: (40, 98, 102)}),
-    'MAELIS': dict(pic='channeler_frlg', base_pic='CHANNELER_FRLG', ow='hex_maniac', owsym='HexManiac', owpal='npc_4', base_gfx='HEX_MANIAC',
+                 ow_map={11: (236, 232, 214), 12: (200, 192, 162), 13: (124, 118, 96), 5: (244, 250, 248), 6: (112, 200, 194), 7: (40, 104, 106)}),
+    'MAELIS': dict(pic='channeler_frlg', base_pic='CHANNELER_FRLG', ow='woman_5', owsym='Woman5', owpal='npc_2', base_gfx='HEX_MANIAC',
                    rules=[(lambda h, s, v: 0.25 < h < 0.55, lambda h, s, v: (0.7, s * 0.25, v * 0.42)),
                           (lambda h, s, v: 0.7 < h < 0.95, lambda h, s, v: (0.0, s * 0.15 + 0.05, v * 0.75)),
                           (lambda h, s, v: s < 0.12 and v > 0.6, lambda h, s, v: (0.08, 0.06, v * 0.82))],
-                   ow_map={6: (40, 36, 40), 7: (16, 12, 16), 9: (150, 38, 32), 10: (90, 24, 22), 12: (170, 164, 160), 13: (110, 104, 104)}),
-    'AUREL': dict(pic='steven', base_pic='STEVEN', ow='steven', owsym='Steven', owpal='npc_4', base_gfx='STEVEN',
+                   ow_map={11: (72, 66, 76), 12: (40, 36, 44), 13: (16, 12, 18), 8: (216, 208, 204), 9: (160, 152, 148), 10: (150, 52, 30),
+                           5: (242, 142, 62), 6: (192, 92, 42), 7: (110, 50, 24)}),
+    'AUREL': dict(pic='steven', base_pic='STEVEN', ow='devon_employee', owsym='DevonEmployee', owpal='npc_2', base_gfx='STEVEN',
                   rules=[(lambda h, s, v: 0.7 < h < 0.92, lambda h, s, v: (0.12, 0.68, min(1, v * 1.1))),
                          (lambda h, s, v: (h > 0.93 or h < 0.03) and s > 0.4, lambda h, s, v: (0.5, 0.6, v * 0.85)),
                          (lambda h, s, v: 0.5 < h < 0.7 and s < 0.35 and v > 0.5, lambda h, s, v: (0.1, 0.08, min(1, v * 1.05)))],
-                  ow_map={9: (204, 164, 64), 10: (122, 92, 32)}),
+                  ow_map={11: (228, 228, 234), 12: (176, 176, 190), 13: (90, 90, 104), 8: (112, 112, 124), 9: (76, 76, 88), 10: (36, 36, 46),
+                          5: (92, 202, 192), 6: (40, 150, 146), 7: (20, 80, 80)}),
 }
 SKIN = {1, 2, 3, 4}
 # objects whose local id doesn't carry the name (the League's re-cast vanilla scenes)
@@ -153,6 +156,16 @@ def wire_code():
             add += 'const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ashen%s = {\n%s\n};\n\n' % (camel(n), body)
         s = s.rstrip('\n') + '\n' + add
         open(p, 'w').write(s)
+    # keep every cast struct in step with its base sprite (bases can change between runs)
+    s = open(p).read()
+    for n in names:
+        d = CAST[n]
+        m = re.search(r'const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_%s = \{\n(.*?)\n\};' % d['owsym'], s, re.S)
+        body = re.sub(r'\.paletteTag = \w+,', '.paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_%s,' % n, m.group(1))
+        body = re.sub(r'\.reflectionPaletteTag = \w+,', '.reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,', body)
+        s = re.sub(r'(const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ashen%s = \{\n).*?(\n\};)' % camel(n),
+                   lambda mm: mm.group(1) + body + mm.group(2), s, count=1, flags=re.S)
+    open(p, 'w').write(s)
     p = 'src/data/object_events/object_event_graphics_info_pointers.h'; s = open(p).read()
     if 'OBJ_EVENT_GFX_ASHEN_WREN' not in s:
         decl = ''.join('extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ashen%s;\n' % camel(n) for n in names)

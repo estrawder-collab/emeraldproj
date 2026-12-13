@@ -263,6 +263,57 @@ const u32 gTrainerFrontPic_AshenMaelis[] = INCGFX_U32("graphics/trainers/front_p
 const u16 gTrainerPalette_AshenMaelis[] = INCGFX_U16("graphics/trainers/front_pics/ashen_maelis.png", ".gbapal");
 const u32 gTrainerFrontPic_AshenAurel[] = INCGFX_U32("graphics/trainers/front_pics/ashen_aurel.png", ".4bpp.smol");
 const u16 gTrainerPalette_AshenAurel[] = INCGFX_U16("graphics/trainers/front_pics/ashen_aurel.png", ".gbapal");
+// Ashen Requiem: leaders, Elites, bosses (tools/ashen/gen_npc_portraits.py)
+const u32 gTrainerFrontPic_AshenDex[] = INCGFX_U32("graphics/trainers/front_pics/ashen_dex.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenDex[] = INCGFX_U16("graphics/trainers/front_pics/ashen_dex.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenNadia[] = INCGFX_U32("graphics/trainers/front_pics/ashen_nadia.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenNadia[] = INCGFX_U16("graphics/trainers/front_pics/ashen_nadia.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenFern[] = INCGFX_U32("graphics/trainers/front_pics/ashen_fern.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenFern[] = INCGFX_U16("graphics/trainers/front_pics/ashen_fern.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenBram[] = INCGFX_U32("graphics/trainers/front_pics/ashen_bram.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenBram[] = INCGFX_U16("graphics/trainers/front_pics/ashen_bram.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenVesper[] = INCGFX_U32("graphics/trainers/front_pics/ashen_vesper.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenVesper[] = INCGFX_U16("graphics/trainers/front_pics/ashen_vesper.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenTwins[] = INCGFX_U32("graphics/trainers/front_pics/ashen_twins.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenTwins[] = INCGFX_U16("graphics/trainers/front_pics/ashen_twins.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenOsric[] = INCGFX_U32("graphics/trainers/front_pics/ashen_osric.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenOsric[] = INCGFX_U16("graphics/trainers/front_pics/ashen_osric.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenSkye[] = INCGFX_U32("graphics/trainers/front_pics/ashen_skye.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenSkye[] = INCGFX_U16("graphics/trainers/front_pics/ashen_skye.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenSable[] = INCGFX_U32("graphics/trainers/front_pics/ashen_sable.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenSable[] = INCGFX_U16("graphics/trainers/front_pics/ashen_sable.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenMoira[] = INCGFX_U32("graphics/trainers/front_pics/ashen_moira.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenMoira[] = INCGFX_U16("graphics/trainers/front_pics/ashen_moira.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenVera[] = INCGFX_U32("graphics/trainers/front_pics/ashen_vera.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenVera[] = INCGFX_U16("graphics/trainers/front_pics/ashen_vera.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenVarrick[] = INCGFX_U32("graphics/trainers/front_pics/ashen_varrick.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenVarrick[] = INCGFX_U16("graphics/trainers/front_pics/ashen_varrick.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenCalloway[] = INCGFX_U32("graphics/trainers/front_pics/ashen_calloway.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenCalloway[] = INCGFX_U16("graphics/trainers/front_pics/ashen_calloway.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenHerald[] = INCGFX_U32("graphics/trainers/front_pics/ashen_herald.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenHerald[] = INCGFX_U16("graphics/trainers/front_pics/ashen_herald.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenHollis[] = INCGFX_U32("graphics/trainers/front_pics/ashen_hollis.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenHollis[] = INCGFX_U16("graphics/trainers/front_pics/ashen_hollis.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenHask[] = INCGFX_U32("graphics/trainers/front_pics/ashen_hask.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenHask[] = INCGFX_U16("graphics/trainers/front_pics/ashen_hask.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenOdo[] = INCGFX_U32("graphics/trainers/front_pics/ashen_odo.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenOdo[] = INCGFX_U16("graphics/trainers/front_pics/ashen_odo.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenVarn[] = INCGFX_U32("graphics/trainers/front_pics/ashen_varn.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenVarn[] = INCGFX_U16("graphics/trainers/front_pics/ashen_varn.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenQuent[] = INCGFX_U32("graphics/trainers/front_pics/ashen_quent.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenQuent[] = INCGFX_U16("graphics/trainers/front_pics/ashen_quent.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenPell[] = INCGFX_U32("graphics/trainers/front_pics/ashen_pell.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenPell[] = INCGFX_U16("graphics/trainers/front_pics/ashen_pell.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenVoss[] = INCGFX_U32("graphics/trainers/front_pics/ashen_voss.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenVoss[] = INCGFX_U16("graphics/trainers/front_pics/ashen_voss.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenKindle[] = INCGFX_U32("graphics/trainers/front_pics/ashen_kindle.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenKindle[] = INCGFX_U16("graphics/trainers/front_pics/ashen_kindle.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenEmbry[] = INCGFX_U32("graphics/trainers/front_pics/ashen_embry.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenEmbry[] = INCGFX_U16("graphics/trainers/front_pics/ashen_embry.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenRein[] = INCGFX_U32("graphics/trainers/front_pics/ashen_rein.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenRein[] = INCGFX_U16("graphics/trainers/front_pics/ashen_rein.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenLiora[] = INCGFX_U32("graphics/trainers/front_pics/ashen_liora.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenLiora[] = INCGFX_U16("graphics/trainers/front_pics/ashen_liora.png", ".gbapal");
 const u32 gTrainerFrontPic_SalonMaidenAnabel[] = INCGFX_U32("graphics/trainers/front_pics/salon_maiden_anabel.png", ".4bpp.smol");
 const u16 gTrainerPalette_SalonMaidenAnabel[] = INCGFX_U16("graphics/trainers/front_pics/salon_maiden_anabel.png", ".gbapal");
 
@@ -986,6 +1037,106 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ASHEN_AUREL] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenAurel, gTrainerPalette_AshenAurel),
+    },
+    [TRAINER_PIC_ASHEN_DEX] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenDex, gTrainerPalette_AshenDex),
+    },
+    [TRAINER_PIC_ASHEN_NADIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenNadia, gTrainerPalette_AshenNadia),
+    },
+    [TRAINER_PIC_ASHEN_FERN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenFern, gTrainerPalette_AshenFern),
+    },
+    [TRAINER_PIC_ASHEN_BRAM] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenBram, gTrainerPalette_AshenBram),
+    },
+    [TRAINER_PIC_ASHEN_VESPER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenVesper, gTrainerPalette_AshenVesper),
+    },
+    [TRAINER_PIC_ASHEN_TWINS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenTwins, gTrainerPalette_AshenTwins),
+    },
+    [TRAINER_PIC_ASHEN_OSRIC] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenOsric, gTrainerPalette_AshenOsric),
+    },
+    [TRAINER_PIC_ASHEN_SKYE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenSkye, gTrainerPalette_AshenSkye),
+    },
+    [TRAINER_PIC_ASHEN_SABLE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenSable, gTrainerPalette_AshenSable),
+    },
+    [TRAINER_PIC_ASHEN_MOIRA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenMoira, gTrainerPalette_AshenMoira),
+    },
+    [TRAINER_PIC_ASHEN_VERA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenVera, gTrainerPalette_AshenVera),
+    },
+    [TRAINER_PIC_ASHEN_VARRICK] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenVarrick, gTrainerPalette_AshenVarrick),
+    },
+    [TRAINER_PIC_ASHEN_CALLOWAY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenCalloway, gTrainerPalette_AshenCalloway),
+    },
+    [TRAINER_PIC_ASHEN_HERALD] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenHerald, gTrainerPalette_AshenHerald),
+    },
+    [TRAINER_PIC_ASHEN_HOLLIS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenHollis, gTrainerPalette_AshenHollis),
+    },
+    [TRAINER_PIC_ASHEN_HASK] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenHask, gTrainerPalette_AshenHask),
+    },
+    [TRAINER_PIC_ASHEN_ODO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenOdo, gTrainerPalette_AshenOdo),
+    },
+    [TRAINER_PIC_ASHEN_VARN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenVarn, gTrainerPalette_AshenVarn),
+    },
+    [TRAINER_PIC_ASHEN_QUENT] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenQuent, gTrainerPalette_AshenQuent),
+    },
+    [TRAINER_PIC_ASHEN_PELL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenPell, gTrainerPalette_AshenPell),
+    },
+    [TRAINER_PIC_ASHEN_VOSS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenVoss, gTrainerPalette_AshenVoss),
+    },
+    [TRAINER_PIC_ASHEN_KINDLE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenKindle, gTrainerPalette_AshenKindle),
+    },
+    [TRAINER_PIC_ASHEN_EMBRY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenEmbry, gTrainerPalette_AshenEmbry),
+    },
+    [TRAINER_PIC_ASHEN_REIN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenRein, gTrainerPalette_AshenRein),
+    },
+    [TRAINER_PIC_ASHEN_LIORA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenLiora, gTrainerPalette_AshenLiora),
     },
     [TRAINER_PIC_SALON_MAIDEN_ANABEL] =
     {

@@ -336,7 +336,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_DECLAN ===
 Name: HERALD
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Herald
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -673,7 +673,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_MATT ===
 Name: CALLOWAY
 Class: Team Rocket Frlg
-Pic: Rich Boy
+Pic: Ashen Calloway
 Gender: Male
 Music: Rich
 Double Battle: No
@@ -841,7 +841,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ARCHIE ===
 Name: OSRIC
 Class: Leader
-Pic: Gentleman
+Pic: Ashen Osric
 Gender: Male
 Music: Male
 Double Battle: No
@@ -1137,7 +1137,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_FOSTER ===
 Name: HOLLIS
 Class: Gentleman
-Pic: Gentleman
+Pic: Ashen Hollis
 Gender: Male
 Music: Rich
 Double Battle: No
@@ -2321,7 +2321,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_KINDRA ===
 Name: HASK
 Class: Scientist Frlg
-Pic: Scientist Frlg
+Pic: Ashen Hask
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -3271,7 +3271,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_MATTHEW ===
 Name: ODO
 Class: Kindler
-Pic: Kindler
+Pic: Ashen Odo
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -3341,7 +3341,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_DAVID ===
 Name: QUENT
 Class: Team Rocket Frlg
-Pic: Sailor
+Pic: Ashen Quent
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -3561,7 +3561,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GILBERT ===
 Name: SABLE
 Class: Elite Four
-Pic: Elite Four Sidney
+Pic: Ashen Sable
 Gender: Male
 Music: Elite Four
 Double Battle: No
@@ -3805,7 +3805,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_KIYO ===
 Name: VARRICK
 Class: Elite Four
-Pic: Elite Four Drake
+Pic: Ashen Varrick
 Gender: Male
 Music: Elite Four
 Double Battle: No
@@ -5319,7 +5319,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 === TRAINER_SIDNEY ===
 Name: SABLE
 Class: Elite Four
-Pic: Elite Four Sidney
+Pic: Ashen Sable
 Gender: Male
 Music: Elite Four
 Double Battle: No
@@ -5381,7 +5381,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 === TRAINER_PHOEBE ===
 Name: MOIRA
 Class: Elite Four
-Pic: Elite Four Phoebe
+Pic: Ashen Moira
 Gender: Female
 Music: Elite Four
 Double Battle: No
@@ -5443,7 +5443,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 === TRAINER_GLACIA ===
 Name: VERA
 Class: Elite Four
-Pic: Elite Four Glacia
+Pic: Ashen Vera
 Gender: Female
 Music: Elite Four
 Double Battle: No
@@ -5505,7 +5505,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 === TRAINER_DRAKE ===
 Name: VARRICK
 Class: Elite Four
-Pic: Elite Four Drake
+Pic: Ashen Varrick
 Gender: Male
 Music: Elite Four
 Double Battle: No
@@ -7378,7 +7378,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 === TRAINER_RONALD ===
 Name: VERA
 Class: Elite Four
-Pic: Elite Four Glacia
+Pic: Ashen Vera
 Gender: Female
 Music: Elite Four
 Double Battle: No
@@ -8259,7 +8259,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_HUMBERTO ===
 Name: FERN
 Class: Leader
-Pic: Leader Erika Frlg
+Pic: Ashen Fern
 Gender: Female
 Music: Female
 Double Battle: No
@@ -9305,7 +9305,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_DANA ===
 Name: MOIRA
 Class: Elite Four
-Pic: Elite Four Phoebe
+Pic: Ashen Moira
 Gender: Female
 Music: Elite Four
 Double Battle: No
@@ -9850,7 +9850,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GINA_AND_MIA_2 ===
 Name: PELL
 Class: Team Rocket Frlg
-Pic: Scientist Frlg
+Pic: Ashen Pell
 Gender: Male
 Music: Rich
 Double Battle: No
@@ -10281,7 +10281,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_KAYLEY ===
 Name: KINDLE
 Class: Channeler Frlg
-Pic: Channeler Frlg
+Pic: Ashen Kindle
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -11121,7 +11121,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 === TRAINER_MAY_ROUTE_103_MUDKIP ===
 Name: DEX
 Class: Leader
-Pic: Sailor
+Pic: Ashen Dex
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11197,7 +11197,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 === TRAINER_MAY_ROUTE_110_MUDKIP ===
 Name: BRAM
 Class: Leader
-Pic: Elite Four Bruno Frlg
+Pic: Ashen Bram
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11273,7 +11273,7 @@ EVs: 252 SpA / 252 Spe / 6 HP
 === TRAINER_MAY_ROUTE_119_MUDKIP ===
 Name: OSRIC
 Class: Leader
-Pic: Gentleman
+Pic: Ashen Osric
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11345,7 +11345,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 === TRAINER_MAY_ROUTE_103_TREECKO ===
 Name: NADIA
 Class: Leader
-Pic: Leader Roxanne
+Pic: Ashen Nadia
 Gender: Female
 Music: Female
 Double Battle: No
@@ -11422,7 +11422,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 === TRAINER_MAY_ROUTE_110_TREECKO ===
 Name: VESPER
 Class: Leader
-Pic: Leader Sabrina Frlg
+Pic: Ashen Vesper
 Gender: Female
 Music: Female
 Double Battle: No
@@ -11499,7 +11499,7 @@ EVs: 252 SpA / 252 Spe / 6 HP
 === TRAINER_MAY_ROUTE_119_TREECKO ===
 Name: SKYE
 Class: Leader
-Pic: Leader Winona
+Pic: Ashen Skye
 Gender: Female
 Music: Female
 Double Battle: No
@@ -11571,7 +11571,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_MAY_ROUTE_103_TORCHIC ===
 Name: FERN
 Class: Leader
-Pic: Leader Erika Frlg
+Pic: Ashen Fern
 Gender: Female
 Music: Female
 Double Battle: No
@@ -11648,7 +11648,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 === TRAINER_MAY_ROUTE_110_TORCHIC ===
 Name: JUNO & TAL
 Class: Leader
-Pic: Leader Tate And Liza
+Pic: Ashen Twins
 Gender: Female
 Music: Female
 Double Battle: Yes
@@ -12467,7 +12467,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_GRUNT_UNUSED ===
 Name: EMBRY
 Class: Channeler Frlg
-Pic: Channeler Frlg
+Pic: Ashen Embry
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -13061,7 +13061,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_TABITHA_MT_CHIMNEY ===
 Name: VOSS
 Class: Scientist Frlg
-Pic: Scientist Frlg
+Pic: Ashen Voss
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -13147,7 +13147,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_MAXIE_MAGMA_HIDEOUT ===
 Name: VESPER
 Class: Leader
-Pic: Leader Sabrina Frlg
+Pic: Ashen Vesper
 Gender: Female
 Music: Female
 Double Battle: No
@@ -13219,7 +13219,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_MAXIE_MT_CHIMNEY ===
 Name: BRAM
 Class: Leader
-Pic: Elite Four Bruno Frlg
+Pic: Ashen Bram
 Gender: Male
 Music: Male
 Double Battle: No
@@ -13744,7 +13744,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_LENNY ===
 Name: CALLOWAY
 Class: Team Rocket Frlg
-Pic: Rich Boy
+Pic: Ashen Calloway
 Gender: Male
 Music: Rich
 Double Battle: No
@@ -15513,7 +15513,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_ALYSSA ===
 Name: VOSS
 Class: Scientist Frlg
-Pic: Scientist Frlg
+Pic: Ashen Voss
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -15969,7 +15969,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_TABITHA_MAGMA_HIDEOUT ===
 Name: SKYE
 Class: Leader
-Pic: Leader Winona
+Pic: Ashen Skye
 Gender: Female
 Music: Female
 Double Battle: No
@@ -16059,7 +16059,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_MAXIE_MOSSDEEP ===
 Name: JUNO & TAL
 Class: Leader
-Pic: Leader Tate And Liza
+Pic: Ashen Twins
 Gender: Female
 Music: Female
 Double Battle: Yes
@@ -16382,7 +16382,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_JAIDEN ===
 Name: CALLOWAY
 Class: Team Rocket Frlg
-Pic: Rich Boy
+Pic: Ashen Calloway
 Gender: Male
 Music: Rich
 Double Battle: No
@@ -16628,7 +16628,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_FABIAN ===
 Name: VOSS
 Class: Scientist Frlg
-Pic: Scientist Frlg
+Pic: Ashen Voss
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -18532,7 +18532,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ANGELO ===
 Name: NADIA
 Class: Leader
-Pic: Leader Roxanne
+Pic: Ashen Nadia
 Gender: Female
 Music: Female
 Double Battle: No
@@ -18661,7 +18661,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ANABEL ===
 Name: REIN
 Class: Team Rocket Frlg
-Pic: Expert F
+Pic: Ashen Rein
 Gender: Female
 Music: Rich
 Double Battle: No
@@ -18731,7 +18731,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_TUCKER ===
 Name: LIORA
 Class: Cooltrainer
-Pic: Cooltrainer F
+Pic: Ashen Liora
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -18967,7 +18967,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRANDON ===
 Name: VARN
 Class: Kindler
-Pic: Kindler
+Pic: Ashen Varn
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -19960,7 +19960,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_DEX_HARROW_1 ===
 Name: DEX
 Class: Leader
-Pic: Sailor
+Pic: Ashen Dex
 Gender: Male
 Music: Male
 Double Battle: No
