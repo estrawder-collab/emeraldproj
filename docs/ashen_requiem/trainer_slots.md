@@ -219,3 +219,9 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_VIOLET | TRAINER_RESIDENCE_ELLIS | Thane Residence (SEAL: Halcyon appraiser) |
 | TRAINER_CHIP | TRAINER_RESIDENCE_MORROW | Thane Residence (SEAL: Halcyon records clerk) |
 | TRAINER_FOSTER | TRAINER_RESIDENCE_HOLLIS | Thane Residence desk (SEAL: Steward Hollis) |
+| TRAINER_DOMINIK | TRAINER_BREAKWATER_FINCH | Breakwater (BURN: Covenant deckhand) |
+| TRAINER_DOUGLAS | TRAINER_BREAKWATER_WICK | Breakwater (BURN: Covenant wick-trimmer) |
+| TRAINER_DARRIN | TRAINER_BREAKWATER_SOREN | Breakwater (SEAL: Halcyon harbor patrol) |
+| TRAINER_JEROME | TRAINER_BREAKWATER_NELL | Breakwater (SEAL: Halcyon dock inspector) |
+| TRAINER_MATTHEW | TRAINER_BREAKWATER_ODO | Harbor Light (BURN: Lamplighter Odo) |
+| TRAINER_DAVID | TRAINER_BREAKWATER_QUENT | Harbor Light (SEAL: Harbormaster Quent) |

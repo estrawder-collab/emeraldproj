@@ -16,7 +16,8 @@ W, H = L.W, L.H
 occ = {(o['x'], o['y']) for o in j['object_events'] if not any(p in o['graphics_id'] for p in ('ITEM_BALL', 'BERRY_TREE', 'CUTTABLE_TREE'))}
 opened = set()     # cells a script has opened (barriers, setmetatile): walkable at the walker's level
 for s in args[5:]:
-    if s.startswith('!'): opened.add(tuple(map(int, s[1:].split(','))))
+    if s.startswith('!'):
+        c = tuple(map(int, s[1:].split(','))); opened.add(c); occ.discard(c)   # also: an object that isn't there
     else: x, y = map(int, s.split(',')); occ.add((x, y))
 occ.discard((tx, ty)) if not adj else None
 warps = {(w['x'], w['y']) for w in j.get('warp_events') or []}

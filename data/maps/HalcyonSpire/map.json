@@ -28,6 +28,11 @@
       "map": "MAP_OLD_CINDERHALL",
       "offset": -1,
       "direction": "up"
+    },
+    {
+      "map": "MAP_HALCYON_BREAKWATER",
+      "offset": 75,
+      "direction": "up"
     }
   ],
   "object_events": [

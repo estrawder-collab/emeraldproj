@@ -787,27 +787,22 @@ void ProcessSpriteCopyRequests(void)
     }
 }
 
-void RequestSpriteFrameImageCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images)
+// Ashen Requiem: GAME SPEED runs the main callbacks up to three times before a VBlank, so a frame can queue a copy to the
+// same VRAM spot more than once. The newest request for a destination replaces the older one (the old code appended, and
+// the speed-up used to clear the queue between passes, which lost a sprite's first frame: a legendary showed only its
+// shadow at 3x). The queue can no longer fill up with stale copies either.
+static void AddSpriteCopyRequest(const u8 *src, u8 *dest, u16 size)
 {
-    if (sSpriteCopyRequestCount < MAX_SPRITE_COPY_REQUESTS)
+    u32 i;
+    for (i = 0; i < sSpriteCopyRequestCount; i++)
     {
-        if (!images[0].relativeFrames)
+        if (sSpriteCopyRequests[i].dest == dest)
         {
-            sSpriteCopyRequests[sSpriteCopyRequestCount].src = images[index].data;
-            sSpriteCopyRequests[sSpriteCopyRequestCount].size = images[index].size;
+            sSpriteCopyRequests[i].src = src;
+            sSpriteCopyRequests[i].size = size;
+            return;
         }
-        else
-        {
-            sSpriteCopyRequests[sSpriteCopyRequestCount].src = images[0].data + images[0].size * index;
-            sSpriteCopyRequests[sSpriteCopyRequestCount].size = images[0].size;
-        }
-        sSpriteCopyRequests[sSpriteCopyRequestCount].dest = (u8 *)OBJ_VRAM0 + TILE_SIZE_4BPP * tileNum;
-        sSpriteCopyRequestCount++;
     }
-}
-
-void RequestSpriteCopy(const u8 *src, u8 *dest, u16 size)
-{
     if (sSpriteCopyRequestCount < MAX_SPRITE_COPY_REQUESTS)
     {
         sSpriteCopyRequests[sSpriteCopyRequestCount].src = src;
@@ -815,6 +810,20 @@ void RequestSpriteCopy(const u8 *src, u8 *dest, u16 size)
         sSpriteCopyRequests[sSpriteCopyRequestCount].size = size;
         sSpriteCopyRequestCount++;
     }
+}
+
+void RequestSpriteFrameImageCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images)
+{
+    u8 *dest = (u8 *)OBJ_VRAM0 + TILE_SIZE_4BPP * tileNum;
+    if (!images[0].relativeFrames)
+        AddSpriteCopyRequest(images[index].data, dest, images[index].size);
+    else
+        AddSpriteCopyRequest((const u8 *)images[0].data + images[0].size * index, dest, images[0].size);
+}
+
+void RequestSpriteCopy(const u8 *src, u8 *dest, u16 size)
+{
+    AddSpriteCopyRequest(src, dest, size);
 }
 
 void CopyFromSprites(u8 *dest)

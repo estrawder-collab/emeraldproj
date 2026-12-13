@@ -181,8 +181,7 @@ void AgbMainLoop(void)
             {
                 gMain.newKeys = 0;
                 gMain.newAndRepeatedKeys = 0;
-                ClearSpriteCopyRequests();
-                UpdateLinkAndCallCallbacks();
+                UpdateLinkAndCallCallbacks();   // sprite copies from every pass are kept (newest per VRAM spot, sprite.c)
             }
         }
 

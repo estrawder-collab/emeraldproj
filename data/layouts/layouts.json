@@ -10247,6 +10247,17 @@
       "border_filepath": "data/layouts/ThaneResidence/border.bin",
       "blockdata_filepath": "data/layouts/ThaneResidence/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_BREAKWATER",
+      "name": "HalcyonBreakwater_Layout",
+      "width": 30,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lilycove",
+      "border_filepath": "data/layouts/HalcyonBreakwater/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonBreakwater/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

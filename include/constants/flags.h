@@ -1549,16 +1549,16 @@
 #define FLAG_ASHEN_LUGIA_CAUGHT (SYSTEM_FLAGS + 0xAB) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
 #define FLAG_ITEM_RESIDENCE_1 (SYSTEM_FLAGS + 0xAC) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
 #define FLAG_ASHEN_RESIDENCE_LETTER (SYSTEM_FLAGS + 0xAD) // Ashen Requiem: Thane Residence (gen_postgame_residence.py)
-#define FLAG_UNUSED_0x90E                           (SYSTEM_FLAGS + 0xAE) // Unused Flag
-#define FLAG_UNUSED_0x90F                           (SYSTEM_FLAGS + 0xAF) // Unused Flag
-#define FLAG_UNUSED_0x910                           (SYSTEM_FLAGS + 0xB0) // Unused Flag
-#define FLAG_UNUSED_0x911                           (SYSTEM_FLAGS + 0xB1) // Unused Flag
-#define FLAG_UNUSED_0x912                           (SYSTEM_FLAGS + 0xB2) // Unused Flag
-#define FLAG_UNUSED_0x913                           (SYSTEM_FLAGS + 0xB3) // Unused Flag
-#define FLAG_UNUSED_0x914                           (SYSTEM_FLAGS + 0xB4) // Unused Flag
-#define FLAG_UNUSED_0x915                           (SYSTEM_FLAGS + 0xB5) // Unused Flag
-#define FLAG_UNUSED_0x916                           (SYSTEM_FLAGS + 0xB6) // Unused Flag
-#define FLAG_UNUSED_0x917                           (SYSTEM_FLAGS + 0xB7) // Unused Flag
+#define FLAG_HIDE_BREAKWATER_BURN (SYSTEM_FLAGS + 0xAE) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
+#define FLAG_HIDE_BREAKWATER_SEAL (SYSTEM_FLAGS + 0xAF) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
+#define FLAG_HIDE_BREAKWATER_ODO (SYSTEM_FLAGS + 0xB0) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
+#define FLAG_HIDE_BREAKWATER_QUENT (SYSTEM_FLAGS + 0xB1) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
+#define FLAG_HIDE_BREAKWATER_LATIOS (SYSTEM_FLAGS + 0xB2) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
+#define FLAG_HIDE_BREAKWATER_LATIAS (SYSTEM_FLAGS + 0xB3) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
+#define FLAG_ASHEN_BREAKWATER_BOSS_BEATEN (SYSTEM_FLAGS + 0xB4) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
+#define FLAG_ASHEN_LATIOS_CAUGHT (SYSTEM_FLAGS + 0xB5) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
+#define FLAG_ASHEN_LATIAS_CAUGHT (SYSTEM_FLAGS + 0xB6) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
+#define FLAG_ITEM_BREAKWATER_1 (SYSTEM_FLAGS + 0xB7) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
 #define FLAG_UNUSED_0x918                           (SYSTEM_FLAGS + 0xB8) // Unused Flag
 #define FLAG_UNUSED_0x919                           (SYSTEM_FLAGS + 0xB9) // Unused Flag
 #define FLAG_UNUSED_0x91A                           (SYSTEM_FLAGS + 0xBA) // Unused Flag

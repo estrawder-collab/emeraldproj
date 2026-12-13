@@ -502,6 +502,7 @@ gStdScripts_End::
 	.include "data/maps/HalcyonSpire_Circuit/scripts.inc"
 	.include "data/maps/OldCinderhall/scripts.inc"
 	.include "data/maps/ThaneResidence/scripts.inc"
+	.include "data/maps/HalcyonBreakwater/scripts.inc"
 	.include "data/maps/NorthReach/scripts.inc"
 	.include "data/maps/Mirewood/scripts.inc"
 	.include "data/maps/Mirewood_PumpHouse/scripts.inc"

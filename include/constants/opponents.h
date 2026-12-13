@@ -1078,6 +1078,12 @@
 #define TRAINER_RESIDENCE_ELLIS            TRAINER_VIOLET
 #define TRAINER_RESIDENCE_MORROW           TRAINER_CHIP
 #define TRAINER_RESIDENCE_HOLLIS           TRAINER_FOSTER
+#define TRAINER_BREAKWATER_FINCH           TRAINER_DOMINIK
+#define TRAINER_BREAKWATER_WICK            TRAINER_DOUGLAS
+#define TRAINER_BREAKWATER_SOREN           TRAINER_DARRIN
+#define TRAINER_BREAKWATER_NELL            TRAINER_JEROME
+#define TRAINER_BREAKWATER_ODO             TRAINER_MATTHEW
+#define TRAINER_BREAKWATER_QUENT           TRAINER_DAVID
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
