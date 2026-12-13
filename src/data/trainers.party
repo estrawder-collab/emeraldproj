@@ -9643,39 +9643,49 @@ Swablu
 Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Ashen Requiem: recycled as TRAINER_CAMP_PYRE */
 === TRAINER_CEDRIC ===
-Name: CEDRIC
-Class: Psychic
-Pic: Psychic M
+Name: PYRE
+Class: Kindler
+Pic: Kindler
 Gender: Male
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 
-Wobbuffet
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Destiny Bond
-- Safeguard
-- Counter
-- Mirror Coat
+Houndoom @ Glowing Core Shard
+Level: 82
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
+Rapidash
+Level: 82
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Typhlosion
+Level: 83
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+/* Ashen Requiem: recycled as TRAINER_CAMP_HUSH */
 === TRAINER_IRENE ===
-Name: IRENE
-Class: Picnicker
-Pic: Picnicker
+Name: HUSH
+Class: Hex Maniac
+Pic: Hex Maniac
 Gender: Female
-Music: Girl
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 
-Shroomish
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Banette
+Level: 82
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
-Marill
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Hypno @ Glowing Rad Stim
+Level: 82
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Mismagius
+Level: 83
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_DIANA_2 ===
 Name: DIANA
@@ -9983,35 +9993,49 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Charm
 - Helping Hand
 
+/* Ashen Requiem: recycled as TRAINER_CAMP_DUNMORE */
 === TRAINER_HUEY ===
-Name: HUEY
-Class: Sailor
-Pic: Sailor
+Name: DUNMORE
+Class: Team Rocket Frlg
+Pic: Scientist Frlg
 Gender: Male
-Music: Male
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 
-Wingull
-Level: 12
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Porygon2 @ Eviolite
+Level: 82
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
-Machop
-Level: 12
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Klinklang
+Level: 82
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
+Magnezone
+Level: 83
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+/* Ashen Requiem: recycled as TRAINER_CAMP_PRUE */
 === TRAINER_EDMOND ===
-Name: EDMOND
-Class: Sailor
-Pic: Sailor
-Gender: Male
-Music: Male
+Name: PRUE
+Class: Team Rocket Frlg
+Pic: Beauty Frlg
+Gender: Female
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 
-Wingull
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Blissey
+Level: 82
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Gallade @ Leftovers
+Level: 82
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Alakazam
+Level: 83
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_ERNEST_1 ===
 Name: ERNEST
@@ -10068,26 +10092,75 @@ Machoke
 Level: 44
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Ashen Requiem: recycled as TRAINER_CAMP_SELWYN */
 === TRAINER_LEONARD ===
-Name: LEONARD
-Class: Sailor
-Pic: Sailor
+Name: SELWYN
+Class: Psychic
+Pic: Ashen Selwyn
 Gender: Male
-Music: Male
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 
-Machop
-Level: 43
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bronzong @ Leftovers
+Level: 84
+Ability: Levitate
+Nature: Relaxed
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Earthquake
+- Stealth Rock
+- Hypnosis
 
-Pelipper
-Level: 43
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Malamar @ Sitrus Berry
+Level: 84
+Ability: Contrary
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Superpower
+- Knock Off
+- Psycho Cut
+- Rest
 
-Machoke
-Level: 43
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Mismagius @ Life Orb
+Level: 85
+Ability: Levitate
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Nasty Plot
+- Mystical Fire
+
+Hydreigon @ Choice Specs
+Level: 85
+Ability: Levitate
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Dark Pulse
+- Flamethrower
+- Earth Power
+
+Slowking @ Colbur Berry
+Level: 85
+Ability: Regenerator
+Nature: Calm
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Scald
+- Fire Blast
+- Slack Off
+
+Houndoom @ Molten Core Shard
+Level: 86
+Ability: Flash Fire
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fire Blast
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
 
 === TRAINER_DUNCAN ===
 Name: DUNCAN
@@ -12676,28 +12749,75 @@ Carvanha
 Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
+/* Ashen Requiem: recycled as TRAINER_CAMP_VALE */
 === TRAINER_ATHENA ===
-Name: ATHENA
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Cool
-Items: Hyper Potion
+Name: VALE
+Class: Team Rocket Frlg
+Pic: Ashen Vale
+Gender: Male
+Music: Suspicious
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer
 
-Manectric
-Level: 32
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Thunder
+Porygon-Z @ Choice Scarf
+Level: 84
+Ability: Adaptability
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Shadow Ball
+- Thunderbolt
+- Ice Beam
+
+Corviknight @ Leftovers
+Level: 84
+Ability: Pressure
+Nature: Impish
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Body Press
+- Roost
+- Bulk Up
+
+Kingambit @ Black Glasses
+Level: 85
+Ability: Supreme Overlord
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Alakazam @ Focus Sash
+Level: 85
+Ability: Magic Guard
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Energy Ball
+
+Blissey @ Sitrus Berry
+Level: 85
+Ability: Natural Cure
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Seismic Toss
+- Soft-Boiled
+- Toxic
 - Thunder Wave
-- Quick Attack
 
-Linoone
-Level: 32
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Surf
-- Thief
+Metagross @ Life Orb
+Level: 86
+Ability: Clear Body
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
 
 === TRAINER_HARRISON ===
 Name: HARRISON

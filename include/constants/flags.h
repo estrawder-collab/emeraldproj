@@ -1559,10 +1559,10 @@
 #define FLAG_ASHEN_LATIOS_CAUGHT (SYSTEM_FLAGS + 0xB5) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
 #define FLAG_ASHEN_LATIAS_CAUGHT (SYSTEM_FLAGS + 0xB6) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
 #define FLAG_ITEM_BREAKWATER_1 (SYSTEM_FLAGS + 0xB7) // Ashen Requiem: Harbor Light / the Breakwater (gen_postgame_breakwater.py)
-#define FLAG_UNUSED_0x918                           (SYSTEM_FLAGS + 0xB8) // Unused Flag
-#define FLAG_UNUSED_0x919                           (SYSTEM_FLAGS + 0xB9) // Unused Flag
-#define FLAG_UNUSED_0x91A                           (SYSTEM_FLAGS + 0xBA) // Unused Flag
-#define FLAG_UNUSED_0x91B                           (SYSTEM_FLAGS + 0xBB) // Unused Flag
+#define FLAG_ASHEN_CAMP_BOSS_BEATEN (SYSTEM_FLAGS + 0xB8) // Ashen Requiem: the Holding Camp (gen_postgame_camp.py)
+#define FLAG_ASHEN_DARKRAI_CAUGHT (SYSTEM_FLAGS + 0xB9) // Ashen Requiem: the Holding Camp (gen_postgame_camp.py)
+#define FLAG_ASHEN_JIRACHI_CAUGHT (SYSTEM_FLAGS + 0xBA) // Ashen Requiem: the Holding Camp (gen_postgame_camp.py)
+#define FLAG_ITEM_NORTH_STRAND_1 (SYSTEM_FLAGS + 0xBB) // Ashen Requiem: the Holding Camp (gen_postgame_camp.py)
 #define FLAG_UNUSED_0x91C                           (SYSTEM_FLAGS + 0xBC) // Unused Flag
 #define FLAG_UNUSED_0x91D                           (SYSTEM_FLAGS + 0xBD) // Unused Flag
 #define FLAG_UNUSED_0x91E                           (SYSTEM_FLAGS + 0xBE) // Unused Flag

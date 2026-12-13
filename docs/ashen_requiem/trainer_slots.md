@@ -225,3 +225,9 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_JEROME | TRAINER_BREAKWATER_NELL | Breakwater (SEAL: Halcyon dock inspector) |
 | TRAINER_MATTHEW | TRAINER_BREAKWATER_ODO | Harbor Light (BURN: Lamplighter Odo) |
 | TRAINER_DAVID | TRAINER_BREAKWATER_QUENT | Harbor Light (SEAL: Harbormaster Quent) |
+| TRAINER_CEDRIC | TRAINER_CAMP_PYRE | Holding Camp (BURN: Covenant torchbearer) |
+| TRAINER_IRENE | TRAINER_CAMP_HUSH | Holding Camp (BURN: Covenant mourner) |
+| TRAINER_HUEY | TRAINER_CAMP_DUNMORE | Holding Camp (SEAL: Halcyon records clerk) |
+| TRAINER_EDMOND | TRAINER_CAMP_PRUE | Holding Camp (SEAL: Halcyon orderly) |
+| TRAINER_LEONARD | TRAINER_CAMP_SELWYN | Holding Camp (BURN: Cantor Selwyn) |
+| TRAINER_ATHENA | TRAINER_CAMP_VALE | Holding Camp (SEAL: Registrar Vale) |

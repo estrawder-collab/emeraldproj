@@ -10258,6 +10258,17 @@
       "border_filepath": "data/layouts/HalcyonBreakwater/border.bin",
       "blockdata_filepath": "data/layouts/HalcyonBreakwater/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_NORTH_STRAND",
+      "name": "HalcyonNorthStrand_Layout",
+      "width": 44,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lilycove",
+      "border_filepath": "data/layouts/HalcyonNorthStrand/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonNorthStrand/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

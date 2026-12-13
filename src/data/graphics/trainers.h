@@ -314,6 +314,11 @@ const u32 gTrainerFrontPic_AshenRein[] = INCGFX_U32("graphics/trainers/front_pic
 const u16 gTrainerPalette_AshenRein[] = INCGFX_U16("graphics/trainers/front_pics/ashen_rein.png", ".gbapal");
 const u32 gTrainerFrontPic_AshenLiora[] = INCGFX_U32("graphics/trainers/front_pics/ashen_liora.png", ".4bpp.smol");
 const u16 gTrainerPalette_AshenLiora[] = INCGFX_U16("graphics/trainers/front_pics/ashen_liora.png", ".gbapal");
+// Ashen Requiem: leaders, Elites, bosses (tools/ashen/gen_npc_portraits.py)
+const u32 gTrainerFrontPic_AshenSelwyn[] = INCGFX_U32("graphics/trainers/front_pics/ashen_selwyn.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenSelwyn[] = INCGFX_U16("graphics/trainers/front_pics/ashen_selwyn.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenVale[] = INCGFX_U32("graphics/trainers/front_pics/ashen_vale.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenVale[] = INCGFX_U16("graphics/trainers/front_pics/ashen_vale.png", ".gbapal");
 const u32 gTrainerFrontPic_SalonMaidenAnabel[] = INCGFX_U32("graphics/trainers/front_pics/salon_maiden_anabel.png", ".4bpp.smol");
 const u16 gTrainerPalette_SalonMaidenAnabel[] = INCGFX_U16("graphics/trainers/front_pics/salon_maiden_anabel.png", ".gbapal");
 
@@ -1137,6 +1142,14 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ASHEN_LIORA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenLiora, gTrainerPalette_AshenLiora),
+    },
+    [TRAINER_PIC_ASHEN_SELWYN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenSelwyn, gTrainerPalette_AshenSelwyn),
+    },
+    [TRAINER_PIC_ASHEN_VALE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenVale, gTrainerPalette_AshenVale),
     },
     [TRAINER_PIC_SALON_MAIDEN_ANABEL] =
     {

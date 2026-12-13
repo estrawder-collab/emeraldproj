@@ -1084,6 +1084,12 @@
 #define TRAINER_BREAKWATER_NELL            TRAINER_JEROME
 #define TRAINER_BREAKWATER_ODO             TRAINER_MATTHEW
 #define TRAINER_BREAKWATER_QUENT           TRAINER_DAVID
+#define TRAINER_CAMP_PYRE                  TRAINER_CEDRIC
+#define TRAINER_CAMP_HUSH                  TRAINER_IRENE
+#define TRAINER_CAMP_DUNMORE               TRAINER_HUEY
+#define TRAINER_CAMP_PRUE                  TRAINER_EDMOND
+#define TRAINER_CAMP_SELWYN                TRAINER_LEONARD
+#define TRAINER_CAMP_VALE                  TRAINER_ATHENA
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

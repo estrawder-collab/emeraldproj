@@ -33,6 +33,11 @@
       "map": "MAP_HALCYON_BREAKWATER",
       "offset": 75,
       "direction": "up"
+    },
+    {
+      "map": "MAP_HALCYON_NORTH_STRAND",
+      "offset": 31,
+      "direction": "up"
     }
   ],
   "object_events": [
