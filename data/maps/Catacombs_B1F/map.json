@@ -2,7 +2,7 @@
   "id": "MAP_CATACOMBS_B1F",
   "name": "Catacombs_B1F",
   "layout": "LAYOUT_CATACOMBS_B1F",
-  "music": "MUS_MT_PYRE",
+  "music": "MUS_ASHEN_MEMORIAL",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_OLD_QUARTER",
   "requires_flash": true,

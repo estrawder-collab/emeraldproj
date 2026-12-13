@@ -2,7 +2,7 @@
   "id": "MAP_NORTH_REACH",
   "name": "NorthReach",
   "layout": "LAYOUT_NORTH_REACH",
-  "music": "MUS_ROUTE120",
+  "music": "MUS_ASHEN_FOREST_ROAD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_NORTH_REACH",
   "requires_flash": false,

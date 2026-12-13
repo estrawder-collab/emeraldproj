@@ -25,6 +25,8 @@
 #include "trainer_hill.h"
 #include "test_runner.h"
 #include "constants/rgb.h"
+#include "event_data.h"
+#include "sprite.h"
 
 static void VBlankIntr(void);
 static void HBlankIntr(void);
@@ -77,6 +79,7 @@ static EWRAM_DATA u16 sTrainerId = 0;
 //EWRAM_DATA void (**gFlashTimerIntrFunc)(void) = NULL;
 
 static void UpdateLinkAndCallCallbacks(void);
+static u32 AshenGameSpeedExtraPasses(void);
 static void InitMainCallbacks(void);
 static void CallCallbacks(void);
 #ifdef BUGFIX
@@ -167,10 +170,44 @@ void AgbMainLoop(void)
             }
         }
 
+        // Ashen Requiem: in-game speed-up. The game logic runs again (2x / 3x) inside the same frame, the
+        // way vanilla already runs the callbacks twice for link play, but the music keeps its tempo: the
+        // sound engine (m4aSoundMain) is driven by VBlank, once per real frame. Only in the overworld and in
+        // battle, never in link play; key presses count once.
+        if (!gLinkTransferringData && !gWirelessCommType)
+        {
+            u32 extra = AshenGameSpeedExtraPasses();
+            while (extra--)
+            {
+                gMain.newKeys = 0;
+                gMain.newAndRepeatedKeys = 0;
+                ClearSpriteCopyRequests();
+                UpdateLinkAndCallCallbacks();
+            }
+        }
+
         PlayTimeCounter_Update();
         MapMusicMain();
         WaitForVBlank();
     }
+}
+
+// Ashen Requiem: how many extra logic passes this frame (VAR_ASHEN_GAME_SPEED, set in the OPTION menu).
+static u32 AshenGameSpeedExtraPasses(void)
+{
+    u32 speed = VarGet(VAR_ASHEN_GAME_SPEED);
+    if (speed == 0 || speed > 2 || gSaveBlock2Ptr == NULL)
+        return 0;
+    if (gMain.inBattle && (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED)))
+        return 0;
+    if (!gMain.inBattle && gMain.callback2 != CB2_Overworld)
+        return 0;
+    // Every frame must run an ODD number of passes: some effects flip a buffer once per pass and expect the
+    // VBlank between passes to see each side (Night Shade's background froze at an even count). So 2x runs
+    // 1 and 3 passes on alternate frames, and 3x runs 3 every frame.
+    if (speed == 1)
+        return (gMain.vblankCounter1 & 1) ? 2 : 0;
+    return 2;
 }
 
 static void UpdateLinkAndCallCallbacks(void)

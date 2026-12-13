@@ -2,7 +2,7 @@
   "id": "MAP_SKYWAY_GYM",
   "name": "Skyway_Gym",
   "layout": "LAYOUT_SKYWAY_GYM",
-  "music": "MUS_GYM",
+  "music": "MUS_ASHEN_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SKYWAY",
   "requires_flash": false,

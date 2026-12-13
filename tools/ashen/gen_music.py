@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""Ashen Requiem: music (re-runnable; run from the repo root, needs `pip install mido`).
+
+New songs are appended to the song table after MUS_RG_TEACHY_TV_MENU (the PH_* bard phonemes after them are renumbered,
+they're only used by name). Two kinds:
+  REWORK:   darker copies of vanilla tracks (slower, and major keys turned into their parallel natural minor by
+            flattening scale degrees 3, 6 and 7 on every pitched track; the key is found with Krumhansl profiles).
+  ORIGINAL: themes written for the hack (notes below), played on voicegroup `ashen` (our own GM-style set built from
+            the game's existing samples: piano, strings, choir, organ, oboe, horn, brass, bells, synth bass, drums).
+Then the maps, the title screen and Halcyon battles are pointed at them (MAP_MUSIC / title_screen.c / pokemon.c).
+Previews: tools/ashen/hl.c `bgm SONG` + `rec FILE.wav`.
+"""
+import json, os, re, sys
+import mido
+
+MID = 'sound/songs/midi'
+TPB = 24
+
+# ---------------------------------------------------------------- song registry
+REWORKS = [
+    # constant, file stem, source stem, tempo factor (<1 = slower), semitones, minor
+    ('MUS_ASHEN_BURNT_TOWN', 'mus_ashen_burnt_town', 'mus_fallarbor', 0.86, 0, True),
+    ('MUS_ASHEN_RAILYARD', 'mus_ashen_railyard', 'mus_rustboro', 0.88, -1, True),
+    ('MUS_ASHEN_ASH_ROAD', 'mus_ashen_ash_road', 'mus_route119', 0.88, 0, True),
+    ('MUS_ASHEN_HIGHWAY', 'mus_ashen_highway', 'mus_route113', 0.9, 0, True),
+    ('MUS_ASHEN_SKYWAY', 'mus_ashen_skyway', 'mus_fortree', 0.9, 0, True),
+    ('MUS_ASHEN_FOREST_ROAD', 'mus_ashen_forest_road', 'mus_route120', 0.9, 0, True),
+    ('MUS_ASHEN_GYM', 'mus_ashen_gym', 'mus_gym', 0.92, 0, True),
+]
+ORIGINALS = [
+    ('MUS_ASHEN_TITLE', 'mus_ashen_title'),
+    ('MUS_ASHEN_MEMORIAL', 'mus_ashen_memorial'),
+    ('MUS_ASHEN_CORE', 'mus_ashen_core'),
+    ('MUS_ASHEN_VS_HALCYON', 'mus_ashen_vs_halcyon'),
+    ('MUS_ASHEN_REQUIEM', 'mus_ashen_requiem'),
+]
+MAP_MUSIC = {
+    'MUS_ASHEN_BURNT_TOWN': ['Lanternrow', 'Lanternrow_Press', 'Lanternrow_Tutor', 'Gardenshade'],
+    'MUS_ASHEN_RAILYARD': ['Rustline', 'Brineworks'],
+    'MUS_ASHEN_ASH_ROAD': ['WitheredWalk', 'PylonWalk', 'HollowRoad', 'Mirewood', 'Mirewood_PumpHouse'],
+    'MUS_ASHEN_HIGHWAY': ['Glassfields', 'OldHighway', 'OldRailBridge'],
+    'MUS_ASHEN_SKYWAY': ['Skyway', 'Skyway_Hangar', 'Skyway_House'],
+    'MUS_ASHEN_FOREST_ROAD': ['FloodgateRoad', 'SpireRoad', 'NorthReach', 'Spillway'],
+    'MUS_ASHEN_GYM': ['Brineworks_Gym', 'Gardenshade_Gym', 'Lanternrow_Gym', 'OldQuarter_Gym', 'Rustline_Gym',
+                      'SaltgateDocks_Gym', 'Skyway_Gym', 'TheKiln_Gym_1F', 'TheKiln_Gym_B1F'],
+    'MUS_ASHEN_MEMORIAL': ['OldCinderhall', 'OldCinderhall_FamilyHome', 'Catacombs_B1F', 'Catacombs_B2F'],
+    'MUS_ASHEN_CORE': ['TheCore', 'FurnaceTunnels'],
+}
+
+
+def rd(p): return open(p).read()
+
+
+def register():
+    """Append the new songs to songs.h / song_table.inc (idempotent) and give each a midi.cfg line."""
+    songs = [(c, f) for c, f, *_ in REWORKS] + ORIGINALS
+    h = rd('include/constants/songs.h')
+    h = re.sub(r'#define MUS_ASHEN_\w+ +\d+.*\n', '', h)
+    m = re.search(r'#define END_MUS +(\d+)', h)
+    last = int(re.search(r'#define MUS_RG_TEACHY_TV_MENU +(\d+)', h).group(1))
+    n = len(songs)
+    block = ''.join('#define %-27s %d // Ashen Requiem (tools/ashen/gen_music.py)\n' % (c, last + 1 + i) for i, (c, f) in enumerate(songs))
+    h = re.sub(r'(#define MUS_RG_TEACHY_TV_MENU +\d+.*\n)', lambda mm: mm.group(1) + block, h, count=1)
+    h = re.sub(r'#define END_MUS +\d+', '#define END_MUS                     %d' % (last + n), h)
+    # renumber the PH_* phonemes that follow
+    nextph = [last + n + 1]
+    lines = h.split('\n')
+    for i, l in enumerate(lines):
+        mm = re.match(r'(#define PH_\w+ +)(\d+)(.*)', l)
+        if mm:
+            lines[i] = mm.group(1) + str(nextph[0]) + mm.group(3)
+            nextph[0] += 1
+    open('include/constants/songs.h', 'w').write('\n'.join(lines))
+    t = rd('sound/song_table.inc')
+    t = re.sub(r'\tsong mus_ashen_\w+, MUSIC_PLAYER_BGM, 0\n', '', t)
+    a = '\tsong mus_rg_teachy_tv_menu, MUSIC_PLAYER_BGM, 0\n'
+    assert t.count(a) == 1
+    t = t.replace(a, a + ''.join('\tsong %s, MUSIC_PLAYER_BGM, 0\n' % f for c, f in songs))
+    open('sound/song_table.inc', 'w').write(t)
+    cfg = [l for l in rd(MID + '/midi.cfg').split('\n') if l and not l.startswith('mus_ashen_')]
+    src = {l.split(':')[0]: l.split(':', 1)[1].strip() for l in cfg}
+    for c, f, s, *_ in REWORKS:
+        cfg.append('%-31s %s' % (f + '.mid:', src[s + '.mid']))
+    vol = {'mus_ashen_vs_halcyon': 127, 'mus_ashen_core': 120}
+    for c, f in ORIGINALS:
+        cfg.append('%-31s -E -R50 -G_ashen -V%03d' % (f + '.mid:', vol.get(f, 110)))
+    open(MID + '/midi.cfg', 'w').write('\n'.join(cfg) + '\n')
+
+
+# ---------------------------------------------------------------- reworks
+MAJOR = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88]
+MINOR = [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17]
+
+
+def drum_tracks(mf):
+    out = set()
+    for i, tr in enumerate(mf.tracks):
+        p = [m.program for m in tr if m.type == 'program_change']
+        if p and p[0] == 0:
+            out.add(i)
+    return out
+
+
+def find_key(mf, drums):
+    hist = [0.0] * 12
+    for i, tr in enumerate(mf.tracks):
+        if i in drums: continue
+        t = 0; on = {}
+        for m in tr:
+            t += m.time
+            if m.type == 'note_on' and m.velocity:
+                on[(m.channel, m.note)] = t
+            elif m.type in ('note_off', 'note_on') and (m.channel, getattr(m, 'note', -1)) in on:
+                s = on.pop((m.channel, m.note)); hist[m.note % 12] += t - s
+    best = None
+    for k in range(12):
+        for mode, prof in (('major', MAJOR), ('minor', MINOR)):
+            r = sum(hist[(k + i) % 12] * prof[i] for i in range(12))
+            if best is None or r > best[0]: best = (r, k, mode)
+    return best[1], best[2]
+
+
+def rework(src, dst, factor, semis, minor):
+    mf = mido.MidiFile(MID + '/' + src + '.mid')
+    drums = drum_tracks(mf)
+    key, mode = find_key(mf, drums)
+    shift = {}
+    if mode == 'minor':
+        # Hoenn's town and route themes are all in major keys: a 'minor' reading is the relative minor of
+        # the real key (the profiles confuse the two), so use the relative major.
+        key, mode = (key + 3) % 12, 'major'
+    if minor and mode == 'major':
+        shift = {(key + 4) % 12: -1, (key + 9) % 12: -1, (key + 11) % 12: -1}
+    for i, tr in enumerate(mf.tracks):
+        for m in tr:
+            if m.type == 'set_tempo':
+                m.tempo = int(m.tempo / factor)
+            if i in drums: continue
+            if m.type in ('note_on', 'note_off'):
+                m.note = max(0, min(127, m.note + semis + shift.get(m.note % 12, 0)))
+    mf.save(MID + '/' + dst + '.mid')
+    return key, mode
+
+
+# ---------------------------------------------------------------- composing
+NOTE = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
+
+
+def pitch(s):
+    m = re.match(r'([A-G])([#b]?)(-?\d)', s)
+    return 12 * (int(m.group(3)) + 1) + NOTE[m.group(1)] + {'#': 1, 'b': -1, '': 0}[m.group(2)]
+
+
+def seq(text, start=0.0):
+    """'D5:1.5 F5:.5 r:1 [D4,F4,A4]:2' -> [(beat, beats, [pitches])]"""
+    out, t = [], start
+    for tok in text.split():
+        n, d = tok.rsplit(':', 1)
+        d = float(d)
+        if n != 'r':
+            ps = [pitch(x) for x in n.strip('[]').split(',')]
+            out.append((t, d, ps))
+        t += d
+    return out, t
+
+
+CHORD = {'': [0, 4, 7], 'm': [0, 3, 7], '7': [0, 4, 7, 10], 'm7': [0, 3, 7, 10], 'sus4': [0, 5, 7], 'dim': [0, 3, 6]}
+
+
+def chord(name, octave=3):
+    m = re.match(r'([A-G][#b]?)(.*)', name)
+    root = 12 * (octave + 1) + NOTE[m.group(1)[0]] + {'#': 1, 'b': -1}.get(m.group(1)[1:], 0)
+    return [root + i for i in CHORD[m.group(2)]]
+
+
+class Song:
+    def __init__(self, bpm, beats_per_bar=4):
+        self.bpm, self.bpb, self.tracks, self.loop = bpm, beats_per_bar, [], None
+
+    def track(self, program, vol=100, pan=64):
+        tr = {'program': program, 'vol': vol, 'pan': pan, 'notes': []}
+        self.tracks.append(tr)
+        return tr
+
+    def add(self, tr, notes, vel=90, gate=1.0):
+        for (t, d, ps) in notes:
+            for p in ps:
+                tr['notes'].append((t, d * gate, p, vel))
+
+    def save(self, path):
+        mf = mido.MidiFile(type=1, ticks_per_beat=TPB)
+        t0 = mido.MidiTrack(); mf.tracks.append(t0)
+        ev = [(0, mido.MetaMessage('time_signature', numerator=self.bpb, denominator=4)),
+              (0, mido.MetaMessage('set_tempo', tempo=int(60000000 / self.bpm)))]
+        end = max(t + d for tr in self.tracks for (t, d, p, v) in tr['notes'])
+        if self.loop:
+            ev += [(int(self.loop[0] * TPB), mido.MetaMessage('marker', text='[')),
+                   (int(self.loop[1] * TPB), mido.MetaMessage('marker', text=']'))]
+            end = self.loop[1]
+        last = 0
+        for tick, msg in sorted(ev, key=lambda e: e[0]):
+            msg.time = tick - last; last = tick; t0.append(msg)
+        t0.append(mido.MetaMessage('end_of_track', time=int(end * TPB) - last))
+        for ch, tr in enumerate(self.tracks):
+            mt = mido.MidiTrack(); mf.tracks.append(mt)
+            c = ch if ch < 9 else ch + 1
+            evs = [(0, 0, mido.Message('program_change', channel=c, program=tr['program'])),
+                   (0, 0, mido.Message('control_change', channel=c, control=7, value=tr['vol'])),
+                   (0, 0, mido.Message('control_change', channel=c, control=10, value=tr['pan']))]
+            for (t, d, p, v) in tr['notes']:
+                a = int(round(t * TPB)); b = max(a + 1, int(round((t + d) * TPB)))
+                if self.loop and a >= int(self.loop[1] * TPB): continue
+                if self.loop: b = min(b, int(self.loop[1] * TPB))
+                evs.append((a, 2, mido.Message('note_on', channel=c, note=p, velocity=v)))
+                evs.append((b, 1, mido.Message('note_off', channel=c, note=p, velocity=0)))
+            last = 0
+            for tick, _, msg in sorted(evs, key=lambda e: (e[0], e[1])):
+                msg.time = tick - last; last = tick; mt.append(msg)
+            mt.append(mido.MetaMessage('end_of_track', time=max(0, int(end * TPB) - last)))
+        mf.save(path)
+
+
+# voicegroup `ashen` program numbers
+DRUMS, PIANO, BELL, ORGAN, GUITAR, FBASS, SBASS, PIZZ, HARP, TIMP, STRINGS, CHOIR = 0, 1, 14, 19, 24, 33, 38, 45, 46, 47, 48, 52
+TRUMPET, TUBA, HORN, OBOE, FLUTE, LEAD, LEAD2, WAVE, GLOCK = 56, 58, 60, 68, 73, 80, 81, 82, 9
+KICK, SNARE, CLAP, HAT, OHAT, TOM, CRASH, TAMB = 36, 38, 39, 42, 46, 45, 57, 54
+
+
+def pad(song, tr, chords, bars, octave=3, vel=70, start=0.0):
+    t = start
+    for c in chords:
+        song.add(tr, [(t, bars * song.bpb, chord(c, octave))], vel, 0.98)
+        t += bars * song.bpb
+
+
+def arp(song, tr, chords, bars, octave=3, vel=70, start=0.0, step=0.5, pattern=(0, 1, 2, 3, 2, 1, 0, 1)):
+    t = start
+    for c in chords:
+        ps = chord(c, octave); ps = ps + [ps[0] + 12]
+        n = int(bars * song.bpb / step)
+        for i in range(n):
+            song.add(tr, [(t + i * step, step, [ps[pattern[i % len(pattern)] % len(ps)]])], vel, 0.9)
+        t += bars * song.bpb
+
+
+def bass(song, tr, chords, bars, octave=2, vel=90, start=0.0, rhythm=((0, 2), (2, 2))):
+    t = start
+    for c in chords:
+        r = chord(c, octave)[0]
+        for bar in range(bars):
+            for (o, d) in rhythm:
+                song.add(tr, [(t + bar * song.bpb + o, d, [r])], vel, 0.92)
+        t += bars * song.bpb
+
+
+def title():
+    s = Song(76)
+    ch = ['Dm', 'Bb', 'F', 'C', 'Dm', 'Gm', 'Bb', 'A']        # two bars each, 16-bar loop after a 4-bar intro
+    intro = 16
+    strings, piano, horn, choir, low, timp, bell = (s.track(STRINGS, 80, 50), s.track(PIANO, 78, 74), s.track(HORN, 100, 64),
+        s.track(CHOIR, 70, 64), s.track(TUBA, 82, 60), s.track(TIMP, 90, 64), s.track(BELL, 80, 80))
+    pad(s, strings, ['Dm', 'Bb'], 2, 3, 60)
+    for b in (0, 8): s.add(bell, [(b, 6, [pitch('D5')])], 90)
+    s.add(timp, [(12, 0.25, [pitch('D2')]), (12.5, 0.25, [pitch('D2')]), (13, 0.25, [pitch('D2')]), (13.5, 0.25, [pitch('A2')]),
+                 (14, 2, [pitch('D2')])], 95)
+    pad(s, strings, ch, 2, 3, 70, intro)
+    arp(s, piano, ch, 2, 3, 70, intro)
+    bass(s, low, ch, 2, 2, 85, intro, ((0, 3.5), (4, 3.5)))
+    mel, _ = seq('A4:1.5 D5:.5 F5:1 E5:1 D5:3 r:1 D5:1.5 F5:.5 Bb5:1 A5:1 F5:3 r:1 C5:1.5 F5:.5 A5:1 G5:1 F5:2 E5:1 F5:1 '
+                 'G5:1.5 E5:.5 C5:1 D5:1 E5:3 r:1 A5:1.5 F5:.5 D5:1 F5:1 A5:2 G5:1 F5:1 G5:1.5 Bb5:.5 D6:1 C6:1 Bb5:2 A5:1 G5:1 '
+                 'F5:1 G5:1 A5:1 Bb5:1 A5:2 G5:1 F5:1 E5:1.5 F5:.5 G5:1 C#5:1 E5:3 r:1', intro)
+    s.add(horn, mel, 100, 0.95)
+    pad(s, choir, ch[4:], 2, 4, 62, intro + 32)
+    for b in range(0, 64, 8): s.add(timp, [(intro + b, 1, [chord(ch[b // 8], 2)[0]])], 80)
+    for b in (0, 32): s.add(bell, [(intro + b, 6, [pitch('D5')])], 70)
+    s.loop = (intro, intro + 64)
+    return s
+
+
+def memorial():
+    s = Song(66, 3)
+    ch = ['Am', 'Am', 'F', 'F', 'C', 'C', 'G', 'E', 'Am', 'Am', 'Dm', 'Dm', 'F', 'E', 'Am', 'Am']
+    harp, strings, oboe, glock, low = s.track(HARP, 84, 70), s.track(STRINGS, 66, 56), s.track(OBOE, 100, 64), s.track(GLOCK, 52, 84), s.track(PIZZ, 80, 50)
+    arp(s, harp, ch, 1, 3, 72, 0, 0.5, (0, 2, 3, 2, 1, 2))
+    pad(s, strings, ch, 1, 3, 58)
+    bass(s, low, ch, 1, 2, 82, 0, ((0, 1),))
+    mel, _ = seq('E5:2 A5:1 G5:1 E5:1 C5:1 D5:2 F5:1 E5:3 C5:2 E5:1 G5:1.5 F5:.5 E5:1 D5:2 B4:1 G#4:3 '
+                 'E5:2 A5:1 B5:1 C6:1 A5:1 F5:2 D5:1 A5:1.5 G5:.5 F5:1 E5:2 C5:1 B4:2 G#4:1 A4:3 r:3')
+    s.add(oboe, mel, 96, 0.96)
+    # second pass: the music box answers an octave up
+    s.add(glock, [(t + 48, d, [p + 12 for p in ps]) for (t, d, ps) in mel], 60, 0.5)
+    arp(s, harp, ch, 1, 3, 66, 48, 0.5, (0, 2, 3, 2, 1, 2))
+    pad(s, strings, ch, 1, 4, 54, 48)
+    bass(s, low, ch, 1, 2, 78, 48, ((0, 1),))
+    s.add(oboe, [(t + 48, d, [p - 12]) for (t, d, ps) in mel for p in ps[:1]], 70, 0.9)
+    s.loop = (0, 96)
+    return s
+
+
+def core():
+    s = Song(84)
+    ch = ['Em', 'Em', 'F', 'F', 'Em', 'Em', 'Dm', 'B', 'Em', 'Em', 'F', 'F', 'C', 'C', 'B', 'B']
+    lowstr, organ, choir, timp, bell, horn, drums = (s.track(STRINGS, 92, 50), s.track(ORGAN, 62, 74), s.track(CHOIR, 72, 64),
+        s.track(TIMP, 96, 64), s.track(BELL, 70, 84), s.track(HORN, 96, 60), s.track(DRUMS, 70, 64))
+    ost = [pitch(x) for x in 'E2 E2 F2 E2 G2 E2 F2 E2'.split()]
+    for bar, c in enumerate(ch):
+        root = chord(c, 2)[0]
+        for i, p in enumerate(ost):
+            s.add(lowstr, [(bar * 4 + i * 0.5, 0.5, [p + (root - pitch('E2')) if c in ('C', 'Dm', 'B') else p])], 84 if i % 2 == 0 else 70, 0.8)
+        s.add(timp, [(bar * 4, 1, [root]), (bar * 4 + 2, 1, [root])], 92 if bar % 2 == 0 else 76)
+    pad(s, organ, ch, 1, 3, 56)
+    pad(s, choir, ch[8:], 1, 4, 64, 32)
+    for b in (0, 16, 32, 48): s.add(bell, [(b, 3, [pitch('E4')])], 84)
+    mel, _ = seq('B4:2 C5:2 B4:1 A4:1 G4:2 F4:2 E4:2 B4:4 r:4 B4:2 C5:2 D5:1 C5:1 B4:2 A4:2 G4:1 F4:1 E4:2 D#4:4 r:4', 32)
+    s.add(horn, mel, 100, 0.95)
+    for bar in range(16):
+        b = bar * 4
+        s.add(drums, [(b, 0.5, [TOM]), (b + 1.5, 0.5, [TOM]), (b + 3, 0.5, [TOM]), (b + 3.5, 0.5, [TOM])], 70)
+    s.loop = (0, 64)
+    return s
+
+
+def vs_halcyon():
+    s = Song(152)
+    intro = 8
+    ch = ['Cm', 'Cm', 'Ab', 'Ab', 'Bb', 'Bb', 'G', 'G', 'Cm', 'Cm', 'Fm', 'Fm', 'Ab', 'Bb', 'G', 'G']
+    sb, drums, lead, brass, strings, lead2 = (s.track(SBASS, 100, 60), s.track(DRUMS, 92, 64), s.track(LEAD, 82, 70),
+        s.track(TRUMPET, 92, 54), s.track(STRINGS, 62, 64), s.track(LEAD2, 60, 40))
+    # intro: brass hits + drum fill
+    for b, c in ((0, 'Cm'), (2.5, 'Cm'), (4, 'Ab'), (6, 'G')):
+        s.add(brass, [(b, 1, chord(c, 4))], 100, 0.7)
+        s.add(sb, [(b, 1, [chord(c, 2)[0]])], 100, 0.8)
+    s.add(drums, [(i * 0.5, 0.5, [SNARE]) for i in range(8, 16)] + [(0, 1, [CRASH]), (4, 1, [CRASH])], 90)
+    for bar, c in enumerate(ch):
+        b = intro + bar * 4
+        r = chord(c, 2)[0]
+        for i in range(8):
+            s.add(sb, [(b + i * 0.5, 0.5, [r + (12 if i in (3, 7) else 0)])], 100, 0.85)
+        s.add(drums, [(b, .5, [KICK]), (b + 1, .5, [SNARE]), (b + 1.5, .5, [KICK]), (b + 2, .5, [KICK]), (b + 3, .5, [SNARE])], 96)
+        s.add(drums, [(b + i * 0.5, 0.5, [HAT]) for i in range(8)], 60)
+        if bar % 4 == 0: s.add(drums, [(b, 1, [CRASH])], 80)
+        if bar % 2 == 0: s.add(brass, [(b, 0.5, chord(c, 4)), (b + 1.5, 0.5, chord(c, 4))], 92, 0.8)
+    pad(s, strings, [c for c in ch[::2]], 2, 4, 56, intro)
+    mel, _ = seq('G4:.5 C5:.5 Eb5:.5 G5:1 F5:.5 Eb5:.5 D5:.5 Eb5:1.5 C5:.5 D5:1 Bb4:1 '
+                 'C5:.5 Eb5:.5 Ab5:1 G5:.5 F5:.5 Eb5:1 C5:1.5 Eb5:.5 F5:1 G5:1 '
+                 'F5:.5 D5:.5 Bb4:.5 D5:.5 F5:1 Bb5:1 A5:1.5 F5:.5 D5:1 F5:1 '
+                 'G5:1.5 F5:.5 Eb5:1 D5:1 B4:3 r:1 '
+                 'C6:1.5 Bb5:.5 G5:1 Eb5:1 C5:2 r:.5 D5:.5 Eb5:1 '
+                 'F5:1.5 Ab5:.5 C6:1 Ab5:1 G5:1.5 F5:.5 Eb5:1 C5:1 '
+                 'Eb5:1 Ab5:1 G5:1 F5:1 F5:1 Bb5:1 Ab5:1 G5:1 '
+                 'G5:1.5 Ab5:.5 G5:1 F5:1 D5:2 B4:2', intro)
+    s.add(lead, mel, 96, 0.88)
+    s.add(lead2, [(t + 0.25, d, [p - 12]) for (t, d, ps) in mel for p in ps], 70, 0.7)
+    s.loop = (intro, intro + 64)
+    return s
+
+
+def requiem():
+    s = Song(60)
+    ch = ['F', 'C', 'Dm', 'Bb', 'F', 'C', 'Bb', 'C', 'Dm', 'Bb', 'F', 'C', 'Bb', 'C', 'F', 'F']
+    choir, strings, piano, flute, low, bell = (s.track(CHOIR, 84, 64), s.track(STRINGS, 72, 50), s.track(PIANO, 70, 76),
+        s.track(FLUTE, 88, 64), s.track(STRINGS, 74, 40), s.track(BELL, 60, 80))
+    pad(s, strings, ch, 1, 3, 62)
+    arp(s, piano, ch, 1, 3, 60, 0, 1.0, (0, 1, 2, 1))
+    bass(s, low, ch, 1, 2, 72, 0, ((0, 4),))
+    pad(s, choir, ch[8:], 1, 4, 66, 32)
+    mel, _ = seq('C5:3 A4:1 G4:4 F4:2 A4:2 D5:4 C5:3 A4:1 G4:4 F4:2 G4:1 A4:1 G4:4 '
+                 'A4:2 D5:2 F5:4 C5:3 A4:1 C5:4 D5:2 C5:1 Bb4:1 A4:2 G4:2 F4:8')
+    s.add(flute, mel, 92, 0.97)
+    s.add(bell, [(0, 4, [pitch('F5')]), (60, 4, [pitch('F5')])], 64)
+    s.loop = (0, 64)
+    return s
+
+
+COMPOSE = {'mus_ashen_title': title, 'mus_ashen_memorial': memorial, 'mus_ashen_core': core,
+           'mus_ashen_vs_halcyon': vs_halcyon, 'mus_ashen_requiem': requiem}
+
+VOICES = {DRUMS: '\tvoice_keysplit_all voicegroup_rs_drumset',
+          PIANO: '\tvoice_keysplit voicegroup_piano_keysplit, keysplit_piano',
+          GLOCK: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_glockenspiel, 255, 165, 51, 242',
+          BELL: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_tubular_bell, 255, 165, 90, 216',
+          ORGAN: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_organ2, 255, 0, 255, 127',
+          GUITAR: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_nylon_str_guitar, 255, 249, 25, 76',
+          FBASS: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_fingered_bass, 255, 253, 0, 149',
+          SBASS: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_synth_bass, 255, 252, 0, 115',
+          PIZZ: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 255, 226, 0, 38',
+          HARP: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 242, 51, 242',
+          TIMP: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 0, 180, 239',
+          STRINGS: '\tvoice_keysplit voicegroup_strings_keysplit, keysplit_strings',
+          CHOIR: '\tvoice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 0',
+          TRUMPET: '\tvoice_keysplit voicegroup_trumpet_keysplit, keysplit_trumpet',
+          TUBA: '\tvoice_keysplit voicegroup_tuba_keysplit, keysplit_tuba',
+          HORN: '\tvoice_keysplit voicegroup_french_horn_keysplit, keysplit_french_horn',
+          OBOE: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_oboe, 255, 0, 255, 165',
+          FLUTE: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_flute, 255, 0, 255, 165',
+          LEAD: '\tvoice_square_1_alt 60, 0, 0, 2, 0, 1, 6, 2',
+          LEAD2: '\tvoice_square_2_alt 60, 0, 2, 0, 1, 6, 0',
+          WAVE: '\tvoice_programmable_wave_alt 60, 0, ProgrammableWaveData_2, 0, 7, 15, 0'}
+
+
+def voicegroup():
+    filler = '\tvoice_square_1 60, 0, 0, 2, 0, 0, 15, 0'
+    lines = ['voice_group ashen'] + [VOICES.get(i, filler) for i in range(128)]
+    open('sound/voicegroups/ashen.inc', 'w').write('\n'.join(lines) + '\n')
+    v = rd('sound/voice_groups.inc')
+    if 'voicegroups/ashen.inc' not in v:
+        a = '.include "sound/voicegroups/title.inc"\n'
+        assert a in v
+        v = v.replace(a, a + '.include "sound/voicegroups/ashen.inc"\n')
+        open('sound/voice_groups.inc', 'w').write(v)
+
+
+def wire():
+    for song, maps in MAP_MUSIC.items():
+        for m in maps:
+            p = 'data/maps/%s/map.json' % m
+            j = json.load(open(p))
+            j['music'] = song
+            open(p, 'w').write(json.dumps(j, indent=2) + '\n')
+    # the Requiem: Maelis's choice at the Core and the Last Edition's ending card
+    p = 'data/maps/TheCore/scripts.inc'; s = rd(p)
+    if 'MUS_ASHEN_REQUIEM' not in s:
+        s = s.replace('TheCore_EventScript_Requiem::\n\tmsgbox TheCore_Text_RequiemIntro, MSGBOX_DEFAULT\n',
+                      'TheCore_EventScript_Requiem::\n\tplaybgm MUS_ASHEN_REQUIEM, FALSE\n\tmsgbox TheCore_Text_RequiemIntro, MSGBOX_DEFAULT\n', 1)
+        s = s.replace('\tmsgbox TheCore_Text_TakeYourTime, MSGBOX_DEFAULT\n\trelease\n',
+                      '\tmsgbox TheCore_Text_TakeYourTime, MSGBOX_DEFAULT\n\tfadedefaultbgm\n\trelease\n', 1)
+        s = s.replace('\twaitfanfare\n\twaitbuttonpress\n\trelease\n', '\twaitfanfare\n\twaitbuttonpress\n\tfadedefaultbgm\n\trelease\n', 1)
+        assert s.count('MUS_ASHEN_REQUIEM') == 1 and s.count('fadedefaultbgm') >= 2
+        open(p, 'w').write(s)
+    for p, P in (('data/maps/Lanternrow_Press/scripts.inc', 'Lanternrow_Press'), ('tools/ashen/gen_postgame_finale.py', '%(P)s')):
+        s = rd(p)
+        if 'MUS_ASHEN_REQUIEM' not in s:
+            a = '\tplayfanfare MUS_OBTAIN_TMHM\n\twaitfanfare\n'
+            assert s.count(a) == 1, p
+            s = s.replace(a, a + '\tplaybgm MUS_ASHEN_REQUIEM, FALSE\n')
+            a = '\tfadescreen FADE_FROM_BLACK\n\treleaseall\n\tend\n\n%s_EventScript_FinaleBurn1::' % P
+            assert s.count(a) == 1, p
+            s = s.replace(a, '\tfadescreen FADE_FROM_BLACK\n\tfadedefaultbgm\n\treleaseall\n\tend\n\n%s_EventScript_FinaleBurn1::' % P)
+            open(p, 'w').write(s)
+    p = 'src/title_screen.c'; s = rd(p)
+    s = s.replace('m4aSongNumStart(MUS_TITLE);', 'm4aSongNumStart(MUS_ASHEN_TITLE); // Ashen Requiem: own title theme', 1)
+    open(p, 'w').write(s)
+    p = 'src/pokemon.c'; s = rd(p)
+    if 'MUS_ASHEN_VS_HALCYON' not in s:
+        a = '        case TRAINER_CLASS_TEAM_AQUA:\n'
+        assert s.count(a) == 1
+        s = s.replace(a, '        case TRAINER_CLASS_TEAM_ROCKET_FRLG: // Ashen Requiem: HALCYON\n            return MUS_ASHEN_VS_HALCYON;\n' + a)
+        open(p, 'w').write(s)
+
+
+if __name__ == '__main__':
+    register()
+    for c, f, src, fac, semis, minor in REWORKS:
+        k, mode = rework(src, f, fac, semis, minor)
+        print('%-24s from %-16s key %s %s' % (f, src, 'C C# D Eb E F F# G Ab A Bb B'.split()[k], mode))
+    for c, f in ORIGINALS:
+        COMPOSE[f]().save(MID + '/' + f + '.mid')
+        print('composed', f)
+    voicegroup()
+    wire()
+    print('ok')

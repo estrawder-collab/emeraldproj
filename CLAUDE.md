@@ -219,6 +219,27 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Tester kit: `tools/ashen/make_bps.py CLEAN_EMERALD.gba pokeemerald.gba AshenRequiem.bps` (numpy-only BPS encoder +
   `--apply` checker; refuses a base that isn't the clean US Emerald, SHA-1 f3ae088181bf583e55daf962a92bb46f4f1d07b7).
   Tester guide (Docs): https://claude.ai/artifact/2dX6fGdkrq6jpxQpaAyosu (patching, emulator settings, how to report).
+- Done: GAME SPEED (in-game speed-up that keeps the music's tempo). OPTION menu's last row (CANCEL is gone; B or START
+  saves and leaves) = GAME SPEED 1x/2x/3x in VAR_ASHEN_GAME_SPEED (0x40F9). AgbMainLoop (src/main.c) runs the main callbacks
+  again inside the same frame (newKeys / newAndRepeatedKeys cleared, sprite copy requests cleared, the way vanilla does it for
+  link play) only in the overworld (CB2_Overworld) and non-link battles; m4aSoundMain runs in VBlank, once per real frame, so
+  songs keep their tempo. Every frame must run an ODD number of passes: at 2 passes per frame Night Shade's background froze
+  (something flips once per pass and expects the VBlank in between), so 2x alternates 1 and 3 passes, 3x runs 3. Headless:
+  walking 4 / 8 / ~10 tiles in 64 frames, wild battles at every speed, connection crossings clean, beat period of a recorded
+  song identical at 1x and 3x.
+- Done: MUSIC (`tools/ashen/gen_music.py`, re-runnable; needs `pip install mido`). Twelve songs appended to the song table
+  after MUS_RG_TEACHY_TV_MENU (559-570; END_MUS 570, the PH_* phonemes renumbered after them). REWORKS of vanilla tracks
+  (slower, major key turned into its parallel natural minor by flattening degrees 3/6/7 on pitched tracks; Krumhansl key
+  finding, a minor reading is taken as the relative major's): MUS_ASHEN_BURNT_TOWN (Fallarbor: Lanternrow, Gardenshade),
+  _RAILYARD (Rustboro: Rustline, Brineworks), _ASH_ROAD (Route 119: Withered Walk, Pylon Walk, Hollow Road, Mirewood),
+  _HIGHWAY (Route 113: Glassfields, Old Highway, Old Rail Bridge), _SKYWAY (Fortree), _FOREST_ROAD (Route 120: Floodgate
+  Road, Spire Road, North Reach, Spillway), _GYM (every gym). ORIGINALS written in the generator (Song class: tracks of notes,
+  loop markers `[`/`]`, 24 ticks per beat) on our voicegroup `ashen` (sound/voicegroups/ashen.inc, GM-style numbers built
+  from the game's samples: piano, strings, choir, organ, oboe, horn, brass, bells, synth bass, rs drumset): MUS_ASHEN_TITLE
+  (title_screen.c), _MEMORIAL (Old Cinderhall, the family home, the Catacombs), _CORE (The Core, Furnace Tunnels),
+  _VS_HALCYON (battles with class HALCYON = TEAM_ROCKET_FRLG, pokemon.c GetBattleBGM), _REQUIEM (Maelis's choice at the Core,
+  playbgm/fadedefaultbgm, and the Last Edition's ending card). Previews: hl.c `bgm SONG` (mailbox 9, ASHEN_HARNESS_PLAYBGM)
+  + `rec FILE.wav` / `recstop` (32768 Hz stereo); `mem 0x03005608` (gMPlayInfo_BGM's song header) tells which song plays.
 - Done: playtest art fixes (`tools/ashen/gen_art_fixes.py`, re-runnable, then gen_edge_extend): Saltgate's gate awning got its
   legs (paving + post-top metatiles in gTileset_Slateport at 26,9 / 30,9); the mart's corner plant got its pot (gen_clinic_mart
   m[3][12]); INVISIBLE WALLS where walkable ground ran off an edge with no connection: Saltgate's west quay (sea column x 0-1
@@ -754,7 +775,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `save name`, `load name`, `fast on`, ... full list at the top of the file). Write to a temp file then rename, or a
   half-written file runs. Results: `log.txt`, `status.txt` (`done N`), `shots/`, `states/`. Debug builds carry a mailbox
   (`gAshenHarness`, `src/ashen_harness.c`, polled in CB1_Overworld while DEBUG_OVERWORLD_MENU is on) for `warp G N X Y`,
-  `give SPECIES LV`, `heal`, `credits` (hl.c has `credits` too); `walk U3,L2 FU` steps tile by tile and stops on a script or a block; `adv`/`advw` tap A until
+  `give SPECIES LV`, `heal`, `credits` (hl.c has `credits`, `bgm SONG`, `rec FILE.wav`/`recstop` too); `walk U3,L2 FU` steps tile by tile and stops on a script or a block; `adv`/`advw` tap A until
   the player is free (advw also weakens foes and keeps the lead alive). After a build run `tools/ashen/harness_addrs.py`
   to refresh its RAM/ROM addresses from `pokeemerald.map` and its map-name table from map_groups.json. Savestates don't survive a rebuild (code pointers move):
   save in-game, flush Save RAM, copy `GBA/SaveRAM/<old rom>.SaveRAM` to the new ROM's name, then open the new ROM.

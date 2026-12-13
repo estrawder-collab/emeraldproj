@@ -2,7 +2,7 @@
   "id": "MAP_LANTERNROW",
   "name": "Lanternrow",
   "layout": "LAYOUT_LANTERNROW",
-  "music": "MUS_FALLARBOR",
+  "music": "MUS_ASHEN_BURNT_TOWN",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LANTERNROW",
   "requires_flash": false,

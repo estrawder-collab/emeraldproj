@@ -64,6 +64,7 @@ TheCore_EventScript_Maelis::
 	end
 
 TheCore_EventScript_Requiem::
+	playbgm MUS_ASHEN_REQUIEM, FALSE
 	msgbox TheCore_Text_RequiemIntro, MSGBOX_DEFAULT
 	goto TheCore_EventScript_RequiemAsk
 	end
@@ -74,6 +75,7 @@ TheCore_EventScript_RequiemAsk::
 	msgbox TheCore_Text_AskSeal, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, TheCore_EventScript_ConfirmSeal
 	msgbox TheCore_Text_TakeYourTime, MSGBOX_DEFAULT
+	fadedefaultbgm
 	release
 	end
 
@@ -120,6 +122,7 @@ TheCore_EventScript_TheEnd::
 	waitmessage
 	waitfanfare
 	waitbuttonpress
+	fadedefaultbgm
 	release
 	end
 

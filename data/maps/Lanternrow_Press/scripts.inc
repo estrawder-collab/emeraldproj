@@ -134,6 +134,7 @@ Lanternrow_Press_EventScript_Finale::
 	closemessage
 	playfanfare MUS_OBTAIN_TMHM
 	waitfanfare
+	playbgm MUS_ASHEN_REQUIEM, FALSE
 	call_if_set FLAG_REQUIEM_BURN, Lanternrow_Press_EventScript_FinaleBurnHeadline
 	call_if_set FLAG_REQUIEM_SEAL, Lanternrow_Press_EventScript_FinaleSealHeadline
 	special BufferPlayerSurname
@@ -155,6 +156,7 @@ Lanternrow_Press_EventScript_FinaleCard::
 	msgbox Lanternrow_Press_Text_FinaleCard, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_FROM_BLACK
+	fadedefaultbgm
 	releaseall
 	end
 

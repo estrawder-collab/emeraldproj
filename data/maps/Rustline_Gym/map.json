@@ -2,7 +2,7 @@
   "id": "MAP_RUSTLINE_GYM",
   "name": "Rustline_Gym",
   "layout": "LAYOUT_RUSTLINE_GYM",
-  "music": "MUS_GYM",
+  "music": "MUS_ASHEN_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_RUSTLINE",
   "requires_flash": false,

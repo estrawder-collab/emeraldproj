@@ -2,7 +2,7 @@
   "id": "MAP_OLD_CINDERHALL",
   "name": "OldCinderhall",
   "layout": "LAYOUT_OLD_CINDERHALL",
-  "music": "MUS_ROUTE113",
+  "music": "MUS_ASHEN_MEMORIAL",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_OLD_CINDERHALL",
   "requires_flash": false,

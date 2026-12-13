@@ -5,11 +5,12 @@
 //   | press KEY FRAMES | face KEY (checked) | talk KEY (face + A, checked) | follow 0/1 | wait N | shot NAME | pos | walk U3,L2 | adv [N] | advw [N] (weakens foes, the lead
 //   can't faint and uses NIGHT SHADE) | lead N | untilfree [N] | heal | save | give SPECIES LV | item ID [QTY] | wild SPECIES LV [1 = shiny]
 //   | peek NAME N (screenshot + A, N times) | type TEXT (naming screen: starts on upper case, flips to lower after
-//   the first letter, like the game; then OK) | partyhp SLOT [HP]
+//   the first letter, like the game; then OK) | partyhp SLOT [HP] | rec FILE.wav | recstop | frames | bgm SONG
 // KEY: A B SELECT START RIGHT LEFT UP DOWN (or U D), RR = R button, LL = L button.
 #include <mgba/core/core.h>
 #include <mgba/core/serialize.h>
 #include <mgba-util/vfs.h>
+#include <mgba/core/blip_buf.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -47,7 +48,29 @@ static void mapobj(const char *obj)
     fclose(f);
 }
 static struct mCore *core; static color_t fb[W * H]; static unsigned keys; static unsigned frame;
-static void run(int n) { while (n-- > 0) { core->setKeys(core, keys); core->runFrame(core); frame++; } }
+// Audio recording (rec FILE.wav / recstop): 32768 Hz stereo 16-bit, drained from the core every frame.
+static FILE *recf; static unsigned recn;
+static void recdrain(void)
+{
+    blip_t *l = core->getAudioChannel(core, 0), *r = core->getAudioChannel(core, 1);
+    short buf[2048 * 2];
+    int n;
+    while ((n = blip_samples_avail(l)) > 0)
+    {
+        if (n > 2048) n = 2048;
+        blip_read_samples(l, buf, n, 1);
+        blip_read_samples(r, buf + 1, n, 1);
+        if (recf) { fwrite(buf, 4, n, recf); recn += n; }
+    }
+}
+static void wavhdr(FILE *f, unsigned n)
+{
+    unsigned rate = 32768, bytes = n * 4; unsigned short s16;
+    fseek(f, 0, SEEK_SET); fwrite("RIFF", 1, 4, f); unsigned v = 36 + bytes; fwrite(&v, 4, 1, f); fwrite("WAVEfmt ", 1, 8, f);
+    v = 16; fwrite(&v, 4, 1, f); s16 = 1; fwrite(&s16, 2, 1, f); s16 = 2; fwrite(&s16, 2, 1, f); fwrite(&rate, 4, 1, f);
+    v = rate * 4; fwrite(&v, 4, 1, f); s16 = 4; fwrite(&s16, 2, 1, f); s16 = 16; fwrite(&s16, 2, 1, f); fwrite("data", 1, 4, f); fwrite(&bytes, 4, 1, f);
+}
+static void run(int n) { while (n-- > 0) { core->setKeys(core, keys); core->runFrame(core); frame++; recdrain(); } }
 static void tap(unsigned k, int hold, int after) { keys = k; run(hold); keys = 0; run(after); }
 static uint32_t r32(uint32_t a) { return core->busRead32(core, a); }
 static unsigned r16(uint32_t a) { return core->busRead16(core, a); }
@@ -158,6 +181,9 @@ int main(int argc, char **argv)
     core = mCoreFind(argv[1]); core->init(core); mCoreInitConfig(core, NULL);
     core->setVideoBuffer(core, fb, W); mCoreLoadFile(core, argv[1]);
     core->loadSave(core, VFileOpen(argv[2], O_RDWR)); core->reset(core);
+    core->setAudioBufferSize(core, 2048);
+    blip_set_rates(core->getAudioChannel(core, 0), core->frequency(core), 32768);
+    blip_set_rates(core->getAudioChannel(core, 1), core->frequency(core), 32768);
     FILE *sf = fopen(argv[3], "r"); char line[512];
     while (fgets(line, sizeof line, sf))
     {
@@ -227,6 +253,7 @@ int main(int argc, char **argv)
         else if (!strcmp(op, "partyhp")) { int i = atoi(a); uint32_t ad = PARTIES + i * 100 + 86; if (b[0]) w16(ad, atoi(b)); printf("party %d hp %u/%u\n", i, r16(ad), r16(ad + 2)); }
         else if (!strcmp(op, "credits")) { mailbox(4); printf("credits\n"); }
         else if (!strcmp(op, "heal")) { mailbox(3); printf("heal\n"); }
+        else if (!strcmp(op, "bgm")) { w16(HARN + 12, atoi(a)); mailbox(9); printf("bgm %s\n", a); }
         else if (!strcmp(op, "count")) { w16(HARN + 14, atoi(a)); mailbox(8); printf("count %s = %d\n", a, r8(HARN + 18)); }
         else if (!strcmp(op, "save")) { mailbox(7); run(60); printf("save %d\n", r8(HARN + 18)); }
         else if (!strcmp(op, "give")) { w16(HARN + 12, atoi(a)); w8(HARN + 7, atoi(b)); w16(HARN + 14, 0); mailbox(2); printf("give %s %s\n", a, b); }
@@ -238,6 +265,9 @@ int main(int argc, char **argv)
         else if (!strcmp(op, "setvar")) { w16(r32(SB1PTR) + OFF_VARS + (strtol(a, NULL, 0) - 0x4000) * 2, strtol(b, NULL, 0)); printf("setvar %s %s\n", a, b); }
         else if (!strcmp(op, "getvar")) printf("var %s = %u\n", a, r16(r32(SB1PTR) + OFF_VARS + (strtol(a, NULL, 0) - 0x4000) * 2));
         else if (!strcmp(op, "tap")) { int n = b[0] ? atoi(b) : 1; for (int i = 0; i < n; i++) tap(key(a), 6, 10); }
+        else if (!strcmp(op, "rec")) { recdrain(); recf = fopen(a, "wb"); recn = 0; wavhdr(recf, 0); printf("rec %s\n", a); }
+        else if (!strcmp(op, "recstop")) { if (recf) { wavhdr(recf, recn); fclose(recf); recf = NULL; printf("recstop %u samples\n", recn); } }
+        else if (!strcmp(op, "frames")) { printf("frame %u\n", frame); }
         else if (!strcmp(op, "press")) { keys = key(a); run(atoi(b)); keys = 0; run(1); }
         else if (!strcmp(op, "face")) { int ok = face(key(a)); printf("face %s %s\n", a, ok ? "ok" : "FAILED"); }
         else if (!strcmp(op, "talk"))   // talk DIR: face DIR, press A, check a script started (retries; reports)

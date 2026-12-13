@@ -2,7 +2,7 @@
   "id": "MAP_WITHERED_WALK",
   "name": "WitheredWalk",
   "layout": "LAYOUT_WITHERED_WALK",
-  "music": "MUS_ROUTE119",
+  "music": "MUS_ASHEN_ASH_ROAD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_WITHERED_WALK",
   "requires_flash": false,

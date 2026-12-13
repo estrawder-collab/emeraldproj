@@ -101,6 +101,7 @@ A('''%(P)s_EventScript_Finale::
 	closemessage
 	playfanfare MUS_OBTAIN_TMHM
 	waitfanfare
+	playbgm MUS_ASHEN_REQUIEM, FALSE
 	call_if_set FLAG_REQUIEM_BURN, %(P)s_EventScript_FinaleBurnHeadline
 	call_if_set FLAG_REQUIEM_SEAL, %(P)s_EventScript_FinaleSealHeadline
 	special BufferPlayerSurname
@@ -122,6 +123,7 @@ A('''%(P)s_EventScript_Finale::
 	msgbox %(P)s_Text_FinaleCard, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_FROM_BLACK
+	fadedefaultbgm
 	releaseall
 	end
 

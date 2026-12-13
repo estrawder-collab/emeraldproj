@@ -2,7 +2,7 @@
   "id": "MAP_THE_CORE",
   "name": "TheCore",
   "layout": "LAYOUT_THE_CORE",
-  "music": "MUS_MT_CHIMNEY",
+  "music": "MUS_ASHEN_CORE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_THE_CORE",
   "requires_flash": false,

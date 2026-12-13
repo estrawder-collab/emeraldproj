@@ -2,7 +2,7 @@
   "id": "MAP_RUSTLINE",
   "name": "Rustline",
   "layout": "LAYOUT_RUSTLINE",
-  "music": "MUS_RUSTBORO",
+  "music": "MUS_ASHEN_RAILYARD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_RUSTLINE",
   "requires_flash": false,

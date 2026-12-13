@@ -2,7 +2,7 @@
   "id": "MAP_LANTERNROW_GYM",
   "name": "Lanternrow_Gym",
   "layout": "LAYOUT_LANTERNROW_GYM",
-  "music": "MUS_GYM",
+  "music": "MUS_ASHEN_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LANTERNROW",
   "requires_flash": false,

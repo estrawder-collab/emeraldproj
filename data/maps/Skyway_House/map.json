@@ -2,7 +2,7 @@
   "id": "MAP_SKYWAY_HOUSE",
   "name": "Skyway_House",
   "layout": "LAYOUT_SKYWAY_HOUSE",
-  "music": "MUS_FORTREE",
+  "music": "MUS_ASHEN_SKYWAY",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SKYWAY",
   "requires_flash": false,

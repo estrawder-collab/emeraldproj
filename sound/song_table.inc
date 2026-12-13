@@ -565,6 +565,18 @@ gSongTable::
 	song mus_rg_trainer_tower, MUSIC_PLAYER_BGM, 0
 	song mus_rg_slow_pallet, MUSIC_PLAYER_BGM, 0
 	song mus_rg_teachy_tv_menu, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_burnt_town, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_railyard, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_ash_road, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_highway, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_skyway, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_forest_road, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_gym, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_title, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_memorial, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_core, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_vs_halcyon, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_requiem, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2

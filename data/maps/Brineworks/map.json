@@ -2,7 +2,7 @@
   "id": "MAP_BRINEWORKS",
   "name": "Brineworks",
   "layout": "LAYOUT_BRINEWORKS",
-  "music": "MUS_RUSTBORO",
+  "music": "MUS_ASHEN_RAILYARD",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_BRINEWORKS",
   "requires_flash": false,

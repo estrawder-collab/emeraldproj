@@ -2,7 +2,7 @@
   "id": "MAP_BRINEWORKS_GYM",
   "name": "Brineworks_Gym",
   "layout": "LAYOUT_BRINEWORKS_GYM",
-  "music": "MUS_GYM",
+  "music": "MUS_ASHEN_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_BRINEWORKS",
   "requires_flash": false,

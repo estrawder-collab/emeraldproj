@@ -2,7 +2,7 @@
   "id": "MAP_SALTGATE_DOCKS_GYM",
   "name": "SaltgateDocks_Gym",
   "layout": "LAYOUT_SALTGATE_GYM",
-  "music": "MUS_GYM",
+  "music": "MUS_ASHEN_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SALTGATE_DOCKS",
   "requires_flash": false,

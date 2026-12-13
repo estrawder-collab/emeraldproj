@@ -15,6 +15,7 @@
 #include "pokemon.h"
 #include "wild_encounter.h"
 #include "save.h"
+#include "sound.h"
 
 #if DEBUG_OVERWORLD_MENU == TRUE
 EWRAM_DATA struct AshenHarness gAshenHarness = {0};
@@ -63,6 +64,9 @@ void AshenHarness_Poll(void)
         h->result = n > 255 ? 255 : n;
         break;
     }
+    case ASHEN_HARNESS_PLAYBGM:
+        PlayNewMapMusic(h->species);
+        break;
     case ASHEN_HARNESS_CREDITS:
         SetMainCallback2(CB2_StartCreditsSequence);
         break;
