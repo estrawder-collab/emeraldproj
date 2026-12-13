@@ -929,14 +929,17 @@ enum BattleTransition GetTrainerBattleTransition(void)
     if (DoesTrainerHaveMugshot(trainerId))
         return B_TRANSITION_MUGSHOT;
 
+    // Ashen Requiem: the Magma logo is the COVENANT sigil, the Aqua logo HALCYON's mark (tools/ashen/gen_transitions.py)
     if (trainerClass == TRAINER_CLASS_TEAM_MAGMA
         || trainerClass == TRAINER_CLASS_MAGMA_LEADER
-        || trainerClass == TRAINER_CLASS_MAGMA_ADMIN)
+        || trainerClass == TRAINER_CLASS_MAGMA_ADMIN
+        || trainerClass == TRAINER_CLASS_TEAM_AQUA
+        || trainerClass == TRAINER_CLASS_AQUA_LEADER
+        || trainerClass == TRAINER_CLASS_AQUA_ADMIN
+        || trainerClass == TRAINER_CLASS_CHANNELER_FRLG) // SISTER
         return B_TRANSITION_MAGMA;
 
-    if (trainerClass == TRAINER_CLASS_TEAM_AQUA
-        || trainerClass == TRAINER_CLASS_AQUA_LEADER
-        || trainerClass == TRAINER_CLASS_AQUA_ADMIN)
+    if (trainerClass == TRAINER_CLASS_TEAM_ROCKET_FRLG) // HALCYON
         return B_TRANSITION_AQUA;
 
     switch (GetTrainerBattleType(trainerId))

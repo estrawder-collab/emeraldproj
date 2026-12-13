@@ -3212,10 +3212,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .height = 17,
         .weight = 530,
         .description = COMPOUND_STRING(
-            "In this defensive stance,\n"
-            "Aegislash uses its steel body and a force\n"
-            "field of spectral power to reduce the\n"
-            "damage of any attack."),
+            "ILSE's AEGISLASH stood at the CORE's\n"
+            "control housing the night of 03:12. It\n"
+            "raises its shield to any HALCYON coat\n"
+            "and lowers it for no one else."),
         .pokemonScale = 259,
         .pokemonOffset = 0,
         .trainerScale = 290,
@@ -3290,10 +3290,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .height = 17,
         .weight = 530,
         .description = COMPOUND_STRING(
-            "Once upon a time, a king with an\n"
-            "Aegislash reigned over the land. His\n"
-            "Pokémon eventually drained him of\n"
-            "life, and his kingdom fell with him."),
+            "ILSE's AEGISLASH stood at the CORE's\n"
+            "control housing the night of 03:12. It\n"
+            "raises its shield to any HALCYON coat\n"
+            "and lowers it for no one else."),
         .pokemonScale = 259,
         .pokemonOffset = 0,
         .trainerScale = 290,

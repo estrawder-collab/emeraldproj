@@ -2,6 +2,7 @@
 @ east gate up to the Skyway. Halcyon sentries and bird keepers.
 
 PylonWalk_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PylonWalk_OnTransitionStray
 	.byte 0
 
 PylonWalk_EventScript_Phil::
@@ -181,3 +182,64 @@ PylonWalk_Text_BountyEarly:
 	.string "wires.$"
 
 @ <<< bounty
+
+@ >>> strays (tools/ashen/gen_strays.py)
+PylonWalk_OnTransitionStray::
+	setvar VAR_0x8004, 4
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, PylonWalk_OnTransitionStrayEnd
+	setflag FLAG_TEMP_1E
+PylonWalk_OnTransitionStrayEnd::
+	return
+
+PylonWalk_EventScript_Stray::
+	lock
+	faceplayer
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+	msgbox PylonWalk_Text_StraySight, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox PylonWalk_Text_StrayTag, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, PylonWalk_EventScript_StrayNoTags
+	msgbox PylonWalk_Text_StrayClip, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 4
+	special AshenStraySet
+	setflag FLAG_TEMP_1E
+	removeobject LOCALID_STRAY_PYLON_WALK
+	msgbox PylonWalk_Text_StrayGone, MSGBOX_DEFAULT
+	release
+	end
+
+PylonWalk_EventScript_StrayNoTags::
+	msgbox PylonWalk_Text_StrayNoTags, MSGBOX_DEFAULT
+	release
+	end
+
+PylonWalk_Text_StraySight:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A PIKACHU gnawing on a loose\n"
+	.string "cable end. Sparks. It looks\l"
+	.string "pleased with itself.$"
+
+PylonWalk_Text_StrayTag:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a tag on its collar:\n"
+	.string "“VOLT. Do NOT let him chew\l"
+	.string "cables. The DRAYTON family, Pylon\n"
+	.string "Cottages.”$"
+
+PylonWalk_Text_StrayClip:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You clip one of BRIGID's shelter\n"
+	.string "tags beside the old one. SALTGATE\l"
+	.string "DOCKS, KENNEL YARD.$"
+
+PylonWalk_Text_StrayGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}VOLT sniffs the tag, looks at\n"
+	.string "you, and sets off down the road\l"
+	.string "toward SALTGATE.$"
+
+PylonWalk_Text_StrayNoTags:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It backs away when you reach for\n"
+	.string "it. Whoever finds it a home will\l"
+	.string "need a way to get it there.$"
+
+@ <<< strays

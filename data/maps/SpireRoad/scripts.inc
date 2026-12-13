@@ -2,6 +2,7 @@
 @ Spire district (right edge, rows 52-61). Halcyon patrols think the player died on the Skyway.
 
 SpireRoad_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SpireRoad_OnTransitionStray
 	.byte 0
 
 SpireRoad_EventScript_Kira::
@@ -219,3 +220,63 @@ SpireRoad_Text_BountyEarly:
 	.string "is Halcyon property.$"
 
 @ <<< bounty
+
+@ >>> strays (tools/ashen/gen_strays.py)
+SpireRoad_OnTransitionStray::
+	setvar VAR_0x8004, 5
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, SpireRoad_OnTransitionStrayEnd
+	setflag FLAG_TEMP_1E
+SpireRoad_OnTransitionStrayEnd::
+	return
+
+SpireRoad_EventScript_Stray::
+	lock
+	faceplayer
+	playmoncry SPECIES_MEOWTH, CRY_MODE_NORMAL
+	msgbox SpireRoad_Text_StraySight, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox SpireRoad_Text_StrayTag, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, SpireRoad_EventScript_StrayNoTags
+	msgbox SpireRoad_Text_StrayClip, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenStraySet
+	setflag FLAG_TEMP_1E
+	removeobject LOCALID_STRAY_SPIRE_ROAD
+	msgbox SpireRoad_Text_StrayGone, MSGBOX_DEFAULT
+	release
+	end
+
+SpireRoad_EventScript_StrayNoTags::
+	msgbox SpireRoad_Text_StrayNoTags, MSGBOX_DEFAULT
+	release
+	end
+
+SpireRoad_Text_StraySight:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A MEOWTH with a jewelled collar,\n"
+	.string "gone scruffy. It acts like the\l"
+	.string "forest owes it rent.$"
+
+SpireRoad_Text_StrayTag:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a tag on its collar:\n"
+	.string "“DUCHESS. Reward offered. Return\l"
+	.string "to M. THANE, the HALCYON SPIRE.”$"
+
+SpireRoad_Text_StrayClip:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You clip one of BRIGID's shelter\n"
+	.string "tags beside the old one. SALTGATE\l"
+	.string "DOCKS, KENNEL YARD.$"
+
+SpireRoad_Text_StrayGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}DUCHESS sniffs the tag, looks at\n"
+	.string "you, and sets off down the road\l"
+	.string "toward SALTGATE.$"
+
+SpireRoad_Text_StrayNoTags:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It backs away when you reach for\n"
+	.string "it. Whoever finds it a home will\l"
+	.string "need a way to get it there.$"
+
+@ <<< strays

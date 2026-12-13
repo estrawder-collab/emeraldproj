@@ -1,6 +1,7 @@
 @ Ashen Requiem: Withered Walk (Route 117 layout). The flower road between Rustline and Gardenshade.
 
 WitheredWalk_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, WitheredWalk_OnTransitionStray
 	.byte 0
 
 @ ---------------- trainers ----------------
@@ -224,3 +225,64 @@ WitheredWalk_Text_BountyEarly:
 	.string "behind the line, please.$"
 
 @ <<< bounty
+
+@ >>> strays (tools/ashen/gen_strays.py)
+WitheredWalk_OnTransitionStray::
+	setvar VAR_0x8004, 0
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_OnTransitionStrayEnd
+	setflag FLAG_TEMP_1E
+WitheredWalk_OnTransitionStrayEnd::
+	return
+
+WitheredWalk_EventScript_Stray::
+	lock
+	faceplayer
+	playmoncry SPECIES_LILLIPUP, CRY_MODE_NORMAL
+	msgbox WitheredWalk_Text_StraySight, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox WitheredWalk_Text_StrayTag, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_EventScript_StrayNoTags
+	msgbox WitheredWalk_Text_StrayClip, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	special AshenStraySet
+	setflag FLAG_TEMP_1E
+	removeobject LOCALID_STRAY_WITHERED_WALK
+	msgbox WitheredWalk_Text_StrayGone, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_StrayNoTags::
+	msgbox WitheredWalk_Text_StrayNoTags, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_Text_StraySight:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A LILLIPUP with a frayed red\n"
+	.string "collar. It wags once, then\l"
+	.string "remembers to be wary.$"
+
+WitheredWalk_Text_StrayTag:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a tag on its collar:\n"
+	.string "“BISCUIT. If found, the HALE\l"
+	.string "family, 12 Orchard Lane,\n"
+	.string "GARDENSHADE.”$"
+
+WitheredWalk_Text_StrayClip:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You clip one of BRIGID's shelter\n"
+	.string "tags beside the old one. SALTGATE\l"
+	.string "DOCKS, KENNEL YARD.$"
+
+WitheredWalk_Text_StrayGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}BISCUIT sniffs the tag, looks at\n"
+	.string "you, and sets off down the road\l"
+	.string "toward SALTGATE.$"
+
+WitheredWalk_Text_StrayNoTags:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It backs away when you reach for\n"
+	.string "it. Whoever finds it a home will\l"
+	.string "need a way to get it there.$"
+
+@ <<< strays

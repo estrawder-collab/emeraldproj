@@ -2832,10 +2832,10 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 2,
         .weight = 7,
         .description = COMPOUND_STRING(
-            "To keep enemies away from its\n"
-            "territory, it paints markings around its\n"
-            "nest using a poisonous liquid that\n"
-            "has an acrid odor."),
+            "After the burn, SHROODLE moved into the\n"
+            "ruins of RUSTLINE. They paint marks on\n"
+            "doors that still read hot on a GEIGER\n"
+            "COUNTER, so the lost know to keep out."),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -2897,10 +2897,10 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 7,
         .weight = 272,
         .description = COMPOUND_STRING(
-            "Each Grafaiai paints its own\n"
-            "individual pattern, and it will paint that\n"
-            "same pattern over and over again\n"
-            "throughout its life."),
+            "The scrap gangs of the BRINEWORKS keep\n"
+            "GRAFAIAI as lookouts. Its paint marks the\n"
+            "safe ways between collapsed pipes. WREN\n"
+            "copied her signature from one."),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -3742,10 +3742,10 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 4,
         .weight = 89,
         .description = COMPOUND_STRING(
-            "This Pokémon pounds iron scraps\n"
-            "together to make a hammer. It will\n"
-            "remake the hammer again and again until\n"
-            "it's satisfied with the result."),
+            "Children in RUSTLINE trade TINKATINK as\n"
+            "hammer-mates. It knocks on old pipes to\n"
+            "find leaks. Its tapping is how the yard\n"
+            "knows the night shift is over."),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -3807,10 +3807,10 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 7,
         .weight = 591,
         .description = COMPOUND_STRING(
-            "These Pokémon make their homes in\n"
-            "piles of scrap metal. They test the\n"
-            "strength of each other's hammers by\n"
-            "smashing them together."),
+            "TINKATUFF strip the dead cars of the CORE\n"
+            "SHUTTLE line for steel. Each hammer is\n"
+            "beaten from a different wreck. Nobody\n"
+            "has asked them to stop."),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -3871,10 +3871,10 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 7,
         .weight = 1128,
         .description = COMPOUND_STRING(
-            "The hammer tops 220 pounds, yet it\n"
-            "gets swung around easily by\n"
-            "Tinkaton as it steals whatever it pleases\n"
-            "and carries its plunder back home."),
+            "NADIA's crew swear a TINKATON once\n"
+            "flattened a HALCYON assessor's car with\n"
+            "one swing. His report blamed hail. No\n"
+            "one in RUSTLINE corrected him."),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -8573,10 +8573,10 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 3,
         .weight = 3,
         .description = COMPOUND_STRING(
-            "It feeds others toxic mochi that\n"
-            "draw out desires and capabilities.\n"
-            "Those who eat the mochi fall under\n"
-            "Pecharunt's control, chained to its will."),
+            "PECHARUNT surfaced in the MIREWOOD after\n"
+            "the coolant was dumped. Its shell glows\n"
+            "faintly. FERN keeps samples, and keeps\n"
+            "them well away from the clinic."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 365,

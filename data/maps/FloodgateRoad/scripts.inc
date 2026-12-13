@@ -1,6 +1,7 @@
 @ Ashen Requiem: Floodgate Road (Route 121 layout). Rainy canal road from Lanternrow west to the Brineworks.
 
 FloodgateRoad_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FloodgateRoad_OnTransitionStray
 	.byte 0
 
 @ ---------------- trainers ----------------
@@ -248,3 +249,64 @@ FloodgateRoad_Text_BountyEarly:
 	.string "see.$"
 
 @ <<< bounty
+
+@ >>> strays (tools/ashen/gen_strays.py)
+FloodgateRoad_OnTransitionStray::
+	setvar VAR_0x8004, 2
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_OnTransitionStrayEnd
+	setflag FLAG_TEMP_1E
+FloodgateRoad_OnTransitionStrayEnd::
+	return
+
+FloodgateRoad_EventScript_Stray::
+	lock
+	faceplayer
+	playmoncry SPECIES_PSYDUCK, CRY_MODE_NORMAL
+	msgbox FloodgateRoad_Text_StraySight, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox FloodgateRoad_Text_StrayTag, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_EventScript_StrayNoTags
+	msgbox FloodgateRoad_Text_StrayClip, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 2
+	special AshenStraySet
+	setflag FLAG_TEMP_1E
+	removeobject LOCALID_STRAY_FLOODGATE_ROAD
+	msgbox FloodgateRoad_Text_StrayGone, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_StrayNoTags::
+	msgbox FloodgateRoad_Text_StrayNoTags, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_Text_StraySight:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A PSYDUCK holding its head and\n"
+	.string "staring at the canal. Its collar\l"
+	.string "has a little bell.$"
+
+FloodgateRoad_Text_StrayTag:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a tag on its collar:\n"
+	.string "“DUCKY. Gets headaches in storms.\l"
+	.string "The ORTIZ family, Sluice\n"
+	.string "Cottages.”$"
+
+FloodgateRoad_Text_StrayClip:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You clip one of BRIGID's shelter\n"
+	.string "tags beside the old one. SALTGATE\l"
+	.string "DOCKS, KENNEL YARD.$"
+
+FloodgateRoad_Text_StrayGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}DUCKY sniffs the tag, looks at\n"
+	.string "you, and sets off down the road\l"
+	.string "toward SALTGATE.$"
+
+FloodgateRoad_Text_StrayNoTags:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It backs away when you reach for\n"
+	.string "it. Whoever finds it a home will\l"
+	.string "need a way to get it there.$"
+
+@ <<< strays

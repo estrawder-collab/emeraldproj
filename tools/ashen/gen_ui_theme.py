@@ -6,7 +6,8 @@ readable: pale and muted blues/greens/purples become warm ash greys, saturated o
 ember orange, reds/oranges/yellows lean to ember, whites and near-blacks stay. Text palettes are left alone.
 Covered: the 20 text window frames (Options > FRAME), the field message box, sign and name boxes, the start/standard menu
 background colours, the bag screen, party menu, summary screen, battle text box + action menu, and the main menu
-(Continue / New Game) background.
+(Continue / New Game) background, the naming keyboard (not its text colours) and the shop menu.
+The OPTION menu's backdrop colour is in src/option_menu.c (sOptionMenuBg_Pal).
 """
 import colorsys, io, subprocess
 from PIL import Image
@@ -14,10 +15,18 @@ from PIL import Image
 REV = '873f76d2'
 PNGS = ['graphics/text_window/%d.png' % i for i in range(1, 21)] + [
     'graphics/text_window/message_box.png', 'graphics/text_window/signpost.png', 'graphics/text_window/name_box.png',
-    'graphics/party_menu/bg.png', 'graphics/summary_screen/tiles.png']
+    'graphics/party_menu/bg.png', 'graphics/summary_screen/tiles.png', 'graphics/shop/menu.png']
 PALS = ['graphics/bag/menu_male.pal', 'graphics/bag/menu_female.pal', 'graphics/battle_interface/textbox_0.pal',
-        'graphics/battle_interface/textbox_1.pal', 'graphics/interface/main_menu_bg.pal']
+        'graphics/battle_interface/textbox_1.pal', 'graphics/interface/main_menu_bg.pal',
+        'graphics/naming_screen/menu.pal', 'graphics/naming_screen/buttons.pal', 'graphics/naming_screen/cursor.pal',
+        'graphics/naming_screen/page_swap_upper.pal', 'graphics/naming_screen/page_swap_lower.pal',
+        'graphics/naming_screen/page_swap_others.pal']
 ASH_H, EMBER_H = 0.075, 0.055
+# hand-set entries in palettes that also hold text colours (so they can't go through remap):
+# the naming keyboard's three page colours (upper / lower / others) and the naming screen's top bar (text palette 2)
+OVERRIDES = {'graphics/naming_screen/keyboard.pal': {13: (182, 170, 156), 14: (214, 150, 108), 15: (152, 152, 114)},
+             'graphics/text_window/text_pal2.pal': {11: (255, 176, 96), 12: (232, 128, 56), 13: (64, 36, 28),
+                                                    14: (118, 58, 34), 15: (150, 72, 40)}}
 
 
 def remap(c):
@@ -56,7 +65,12 @@ def run():
         n = int(lines[2])
         cols = [remap(tuple(int(x) for x in lines[3 + i].split())) for i in range(n)]
         open(p, 'w', newline='\r\n').write('JASC-PAL\n0100\n%d\n' % n + ''.join('%d %d %d\n' % c for c in cols))
-    print('ui theme: %d pngs, %d palettes' % (len(PNGS), len(PALS)))
+    for p, table in OVERRIDES.items():
+        lines = git_bytes(p).decode().replace('\r', '').split('\n')
+        n = int(lines[2])
+        cols = [table.get(i, tuple(int(x) for x in lines[3 + i].split())) for i in range(n)]
+        open(p, 'w', newline='\r\n').write('JASC-PAL\n0100\n%d\n' % n + ''.join('%d %d %d\n' % c for c in cols))
+    print('ui theme: %d pngs, %d palettes' % (len(PNGS), len(PALS) + len(OVERRIDES)))
 
 
 if __name__ == '__main__':

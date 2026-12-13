@@ -10064,10 +10064,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 3,
         .weight = 31,
         .description = COMPOUND_STRING(
-            "While Litwick shines a light and pretends\n"
-            "to be a guide, it absorbs the life force of\n"
-            "any who follow it, which becomes the fuel\n"
-            "that it burns."),
+            "LITWICK drifted into CINDERHALL after\n"
+            "03:12 and never left. Mourners say each\n"
+            "flame is for someone the buses did not\n"
+            "wait for. The LANTERN PRESS reads by them."),
         .pokemonScale = 530,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -10138,10 +10138,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 6,
         .weight = 130,
         .description = COMPOUND_STRING(
-            "This ominous Pokémon is feared.\n"
-            "Through cities it wanders, searching\n"
-            "for the spirits of the fallen. The spirits\n"
-            "it absorbs fuel its baleful fire."),
+            "LAMPENT haunt the CATACOMBS under the OLD\n"
+            "QUARTER, circling the walls of names.\n"
+            "Pilgrims claim it burns brighter when\n"
+            "someone reads one of the names aloud."),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -10212,10 +10212,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 10,
         .weight = 343,
         .description = COMPOUND_STRING(
-            "Being consumed in Chandelure's flame burns\n"
-            "up the spirit, leaving the body behind.\n"
-            "By waving the flames on its arms, it puts\n"
-            "its foes into a hypnotic trance."),
+            "Its flames do not burn the living. Over\n"
+            "the CORE they burn green. The COVENANT\n"
+            "reads that as a sign. The coroner reads\n"
+            "it as contamination."),
         .pokemonScale = 305,
         .pokemonOffset = 7,
         .trainerScale = 257,

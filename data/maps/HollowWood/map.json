@@ -154,6 +154,20 @@
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_PETALBURG_WOODS_PARALYZE_HEAL",
       "local_id": "LOCALID_HOLLOW_WOOD_ITEM_BALL_11"
+    },
+    {
+      "local_id": "LOCALID_STRAY_HOLLOW_WOOD",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(EEVEE)",
+      "x": 29,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HollowWood_EventScript_Stray",
+      "flag": "FLAG_TEMP_1E"
     }
   ],
   "warp_events": [

@@ -338,6 +338,28 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   vents, alarm panel "down for maintenance", shredded inspections, the 02:30 shuttle suspension); an item each; the
   seventh opens the last letter, to the player's family (the parent's note), Leftovers + Rare Candy x5. Gale counts and
   hints. giveitem clobbers VAR_0x8006/7, so the count is kept in VAR_0x8009. Headless: the whole round.
+- Done: SCREENS round 4. PC BOXES (`gen_box_wallpapers.py`, from git REV): the 16 wallpapers keep their drawings, get a
+  place's palette and name (HOLLOW, HALCYON, GLASSFIELD, WITHERED / THE KILN, THE CORE, ASHFALL, CATACOMBS / SALTGATE,
+  UNDERTOW, FLOODGATE, SKYWAY / EMBERS, CLINIC, RELAY, ASH; sets ROADS / BURN ZONE / COAST / OTHER, names in
+  pokemon_storage_system.c) and the storage screen's own palettes get the ash remap. HP BOXES (`gen_battle_hud.py`):
+  ball_status_bar.png's palette (healthboxes, EXP bar, ball tray: parchment, charcoal-brown frame, ember EXP) and
+  ball_display.png's (HP bar frame) are the only ones the game loads; every picture on those palettes is rewritten.
+  TRANSITIONS (`gen_transitions.py`): the rolling Poke Ball and the big Poke Ball weave are a glowing CINDER; the Magma logo
+  = COVENANT SIGIL (Magma/Aqua classes + SISTER), the Aqua logo = HALCYON's mark (sun over waves, TEAM_ROCKET_FRLG), chosen
+  in GetTrainerBattleTransition (battle_setup.c). NAMING / OPTION / SHOP: gen_ui_theme.py also remaps the naming screen's
+  BG palettes and the shop menu, and sets the keyboard page colours (keyboard.pal 13-15) and the top bar (text_pal2.pal
+  11-15) by hand (those palettes hold text colours too); OPTION backdrop = sOptionMenuBg_Pal (option_menu.c). The field
+  message box palette (message_box.png) is text palette 0, so narration "BLUE" has shown ember since the UI theme.
+- Done: THE STRAYS, mid-game side quest (`gen_strays.py`, re-runnable; after gen_static / gen_letters). KENNEL KEEPER BRIGID in
+  Saltgate (16,19) gives shelter tags; six pets with collar tags: BISCUIT Lillipup Withered Walk, MOTH Skitty Glassfields,
+  DUCKY Psyduck Floodgate Road, PIP Eevee Hollow Wood, VOLT Pikachu Pylon Walk, DUCHESS Meowth Spire Road (M. THANE's).
+  Talking to one tags it and it turns up in Brigid's yard (Saltgate). She pays per stray (Rare Candy x2, Ability Capsule,
+  PP Up x2, Bottle Cap, EXP. CHARM, Gold Bottle Cap) and with all six gives PIP (Eevee lv 30, Soothe Bell). All state in
+  VAR_ASHEN_STRAYS 0x40FB (found 0-5, paid 8-13, done 14, started 15; specials AshenStray* in src/ashen_letters.c); route
+  strays hide with FLAG_TEMP_1E, yard strays FLAG_TEMP_18-1D, set in each map's ON_TRANSITION. Headless: the whole round.
+- Done: POKEDEX ENTRIES (`gen_dex_entries.py`, re-runnable): 25 entries in Cinderhall's voice (the three starter lines,
+  Arcanine, Eevee, Rotom, Magearna, Aegislash, Magnezone, Larvitar, Tyranitar, Genesect, the postgame legendaries); shared
+  texts (Eevee, Genesect) are edited in shared_dex_text.h.
 - Done: HARBOR LIGHT / THE BREAKWATER (`tools/ashen/gen_postgame_breakwater.py`, re-runnable; then gen_seam_tiles /
   gen_border_subst / gen_edge_extend): HalcyonBreakwater 30x36 (General + Lilycove, MAPSEC_HALCYON_BAY, MAP_TYPE_OCEAN_ROUTE)
   joined to the Spire's top edge at offset 75 (Spire x 75-79 = map x 0-4, open sea east of the Undertow headland), reached by
@@ -823,7 +845,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x4AF; then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91D used (412 names, bounties, residence, breakwater, camp, last post), 0x91E-0x91F free, but 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA are taken now).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Ashen Requiem: Pokedex entries in CINDERHALL's voice for the starters and the story's signature POKeMON
+(re-runnable: it replaces the first `.description = COMPOUND_STRING(...)` after each species' entry in
+src/data/pokemon/species_info/*.h). Four lines each, 42 characters at most (the dex page's width).
+"""
+import glob, re
+
+DEX = {
+    'SHROODLE': ['After the burn, SHROODLE moved into the',
+                 'ruins of RUSTLINE. They paint marks on',
+                 'doors that still read hot on a GEIGER',
+                 'COUNTER, so the lost know to keep out.'],
+    'GRAFAIAI': ['The scrap gangs of the BRINEWORKS keep',
+                 'GRAFAIAI as lookouts. Its paint marks the',
+                 'safe ways between collapsed pipes. WREN',
+                 'copied her signature from one.'],
+    'LITWICK': ['LITWICK drifted into CINDERHALL after',
+                '03:12 and never left. Mourners say each',
+                'flame is for someone the buses did not',
+                'wait for. The LANTERN PRESS reads by them.'],
+    'LAMPENT': ['LAMPENT haunt the CATACOMBS under the OLD',
+                'QUARTER, circling the walls of names.',
+                'Pilgrims claim it burns brighter when',
+                'someone reads one of the names aloud.'],
+    'CHANDELURE': ['Its flames do not burn the living. Over',
+                   'the CORE they burn green. The COVENANT',
+                   'reads that as a sign. The coroner reads',
+                   'it as contamination.'],
+    'TINKATINK': ['Children in RUSTLINE trade TINKATINK as',
+                  'hammer-mates. It knocks on old pipes to',
+                  'find leaks. Its tapping is how the yard',
+                  'knows the night shift is over.'],
+    'TINKATUFF': ['TINKATUFF strip the dead cars of the CORE',
+                  'SHUTTLE line for steel. Each hammer is',
+                  'beaten from a different wreck. Nobody',
+                  'has asked them to stop.'],
+    'TINKATON': ['NADIA\'s crew swear a TINKATON once',
+                 'flattened a HALCYON assessor\'s car with',
+                 'one swing. His report blamed hail. No',
+                 'one in RUSTLINE corrected him.'],
+    'ARCANINE': ['Families in OLD CINDERHALL kept ARCANINE',
+                 'as house guards. Some are said to still',
+                 'sit at doors that have not opened in',
+                 'eight years.'],
+    'EEVEE': ['Abandoned EEVEE adapt to whatever the',
+              'burn zone gives them. The SALTGATE kennel',
+              'says an EEVEE that has waited long',
+              'enough will choose its own family.'],
+    'ROTOM': ['HALCYON NET ran on ROTOM wired into the',
+              'city\'s terminals. When the RELAY went',
+              'dark, they stayed in the machines. Some',
+              'still answer to the old passwords.'],
+    'MAGEARNA': ['A unit stamped PROPERTY OF A. THANE was',
+                 'found in the RELAY vault. It holds a',
+                 'recording it plays for no one. Its',
+                 'heart is older than the CORE.'],
+    'AEGISLASH_SHIELD': ['ILSE\'s AEGISLASH stood at the CORE\'s',
+                  'control housing the night of 03:12. It',
+                  'raises its shield to any HALCYON coat',
+                  'and lowers it for no one else.'],
+    'MAGNEZONE': ['HALCYON fitted MAGNEZONE to its pylons',
+                  'to steady the grid. Survivors say they',
+                  'hummed a warning at 03:10. The tone was',
+                  'logged as interference.'],
+    'LARVITAR': ['LARVITAR eat the glassy sand of the',
+                 'GLASSFIELDS and grow fast on it. The lab',
+                 'in GARDENSHADE would like to know why,',
+                 'and would rather not find out.'],
+    'TYRANITAR': ['A TYRANITAR held the road at the CORE',
+                  'rim while the cement trucks waited.',
+                  'CORIN raised his from a LARVITAR he dug',
+                  'out of the GLASSFIELDS ash.'],
+    'GENESECT': ['Rebuilt in a HALCYON lab from a fossil',
+                 'and a security budget. Its cannon runs',
+                 'on the same coolant that was drained',
+                 'into the MIREWOOD.'],
+    'HO_OH': ['The COVENANT preaches that HO-OH rose',
+              'from the CORE\'s fire at 03:12 and will',
+              'return when the city has burned clean.',
+              'Some who saw it stopped arguing.'],
+    'CELEBI': ['Where the soil was sealed and cleaned,',
+               'the first CELEBI sightings followed. The',
+               'LANTERN PRESS printed a photo: blurry,',
+               'green, unmistakable.'],
+    'SUICUNE': ['SUICUNE was seen on the SPILLWAY before',
+                'the disaster, filtering the runoff. Some',
+                'think it stayed to keep the bay alive.',
+                'The bay is still alive.'],
+    'PECHARUNT': ['PECHARUNT surfaced in the MIREWOOD after',
+                  'the coolant was dumped. Its shell glows',
+                  'faintly. FERN keeps samples, and keeps',
+                  'them well away from the clinic.'],
+    'DARKRAI': ['Detainees at the HOLDING CAMP woke from',
+                'the same dream on the fortieth night.',
+                'The cantor says it was DARKRAI. The camp',
+                'logs say nothing at all.'],
+    'HEATRAN': ['HEATRAN nests where the old town\'s gas',
+                'mains melted. The ash around OLD',
+                'CINDERHALL stays warm all winter, and',
+                'nothing grows in it.'],
+    'LUGIA': ['Harbor crews say LUGIA circled the bay',
+              'the week before 03:12 and would not come',
+              'near the Spire. The harbormaster wrote',
+              'it down. Nobody read the log.'],
+}
+
+
+def main():
+    DEX['AEGISLASH_BLADE'] = DEX['AEGISLASH_SHIELD']
+    files = sorted(glob.glob('src/data/pokemon/species_info/*.h'))
+    srcs = {f: open(f).read() for f in files if not f.endswith('shared_dex_text.h')}
+    for sp, lines in DEX.items():
+        assert len(lines) == 4 and all(len(l) <= 42 for l in lines), (sp, [len(l) for l in lines])
+        body = '\n'.join('            "%s%s"' % (l.replace('"', '\\"'), '\\n' if k < 3 else '') for k, l in enumerate(lines))
+        done = False
+        for f, s in srcs.items():
+            m = re.search(r'\[SPECIES_%s\]\s*=' % sp, s)
+            if not m: continue
+            nxt = re.compile(r'\[SPECIES_\w+\]\s*=').search(s, m.end())
+            end = nxt.start() if nxt else len(s)
+            d = re.compile(r'\.description = COMPOUND_STRING\(\n.*?\),', re.S).search(s, m.end(), end)
+            if d:
+                srcs[f] = s[:d.start()] + '.description = COMPOUND_STRING(\n' + body + '),' + s[d.end():]
+            else:  # a shared text (e.g. Genesect's macro): edit its definition
+                g = re.search(r'g\w+PokedexText', s[m.end():end]) or re.search(r'%s_SPECIES_INFO' % sp, s[m.end():end])
+                name = 'g%sPokedexText' % sp.title().replace('_', '')
+                sh = 'src/data/pokemon/species_info/shared_dex_text.h'
+                t = srcs.get(sh) or open(sh).read()
+                dd = re.search(r'const u8 %s\[\] = _\(\n.*?\);' % name, t, re.S)
+                assert dd, sp
+                srcs[sh] = t[:dd.start()] + 'const u8 %s[] = _(\n' % name + body.replace('            ', '    ') + ');' + t[dd.end():]
+            done = True
+            break
+        assert done, sp
+    for f, s in srcs.items(): open(f, 'w').write(s)
+    print('%d dex entries written' % len(DEX))
+
+
+if __name__ == '__main__':
+    main()

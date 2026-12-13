@@ -8184,10 +8184,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 19,
         .weight = 1550,
         .description = COMPOUND_STRING(
-            "This fleet-footed Pokémon is said to run\n"
-            "over 6,200 miles in a single day and night.\n"
-            "The fire that blazes wildly within its body\n"
-            "is its source of power."),
+            "Families in OLD CINDERHALL kept ARCANINE\n"
+            "as house guards. Some are said to still\n"
+            "sit at doors that have not opened in\n"
+            "eight years."),
         .pokemonScale = 256,
         .pokemonOffset = 1,
         .trainerScale = 312,
@@ -11189,10 +11189,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 12,
         .weight = 1800,
         .description = COMPOUND_STRING(
-            "As it zooms through the sky, this\n"
-            "Pokémon seems to be receiving signals\n"
-            "of unknown origin, while transmitting its\n"
-            "own signals of unknown purpose."),
+            "HALCYON fitted MAGNEZONE to its pylons\n"
+            "to steady the grid. Survivors say they\n"
+            "hummed a warning at 03:10. The tone was\n"
+            "logged as interference."),
         .pokemonScale = 282,
         .pokemonOffset = 4,
         .trainerScale = 256,

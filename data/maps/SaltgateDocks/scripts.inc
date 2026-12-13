@@ -1,6 +1,7 @@
 @ Ashen Requiem: Saltgate Docks, the drowned harbor where the player washes up.
 
 SaltgateDocks_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SaltgateDocks_OnTransitionStrays
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SaltgateDocks_OnFrame
 	.byte 0
 
@@ -573,3 +574,409 @@ SaltgateDocks_EventScript_ShuttleStop::
 	setvar VAR_0x8008, 0
 	goto EventScript_AshenShuttleStop
 @ <<< shuttle
+
+@ >>> strays (tools/ashen/gen_strays.py)
+SaltgateDocks_OnTransitionStrays::
+	setvar VAR_0x8004, 0
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionStrayHide0
+	goto SaltgateDocks_OnTransitionStrayNext0
+SaltgateDocks_OnTransitionStrayHide0:
+	setflag FLAG_TEMP_18
+SaltgateDocks_OnTransitionStrayNext0:
+	setvar VAR_0x8004, 1
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionStrayHide1
+	goto SaltgateDocks_OnTransitionStrayNext1
+SaltgateDocks_OnTransitionStrayHide1:
+	setflag FLAG_TEMP_19
+SaltgateDocks_OnTransitionStrayNext1:
+	setvar VAR_0x8004, 2
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionStrayHide2
+	goto SaltgateDocks_OnTransitionStrayNext2
+SaltgateDocks_OnTransitionStrayHide2:
+	setflag FLAG_TEMP_1A
+SaltgateDocks_OnTransitionStrayNext2:
+	setvar VAR_0x8004, 3
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionStrayHide3
+	setvar VAR_0x8004, 14
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, TRUE, SaltgateDocks_OnTransitionStrayHide3
+	goto SaltgateDocks_OnTransitionStrayNext3
+SaltgateDocks_OnTransitionStrayHide3:
+	setflag FLAG_TEMP_1B
+SaltgateDocks_OnTransitionStrayNext3:
+	setvar VAR_0x8004, 4
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionStrayHide4
+	goto SaltgateDocks_OnTransitionStrayNext4
+SaltgateDocks_OnTransitionStrayHide4:
+	setflag FLAG_TEMP_1C
+SaltgateDocks_OnTransitionStrayNext4:
+	setvar VAR_0x8004, 5
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionStrayHide5
+	goto SaltgateDocks_OnTransitionStrayNext5
+SaltgateDocks_OnTransitionStrayHide5:
+	setflag FLAG_TEMP_1D
+SaltgateDocks_OnTransitionStrayNext5:
+	return
+
+SaltgateDocks_EventScript_StrayHome0::
+	lock
+	playmoncry SPECIES_LILLIPUP, CRY_MODE_NORMAL
+	msgbox SaltgateDocks_Text_StrayHome0, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+SaltgateDocks_Text_StrayHome0:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}BISCUIT is asleep on BRIGID's\n"
+	.string "boot.$"
+
+SaltgateDocks_EventScript_StrayHome1::
+	lock
+	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
+	msgbox SaltgateDocks_Text_StrayHome1, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+SaltgateDocks_Text_StrayHome1:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}MOTH has claimed the warmest\n"
+	.string "stone in the yard and will not\l"
+	.string "discuss it.$"
+
+SaltgateDocks_EventScript_StrayHome2::
+	lock
+	playmoncry SPECIES_PSYDUCK, CRY_MODE_NORMAL
+	msgbox SaltgateDocks_Text_StrayHome2, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+SaltgateDocks_Text_StrayHome2:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}DUCKY is staring at the sea now\n"
+	.string "instead of the canal. It seems\l"
+	.string "happier.$"
+
+SaltgateDocks_EventScript_StrayHome3::
+	lock
+	playmoncry SPECIES_EEVEE, CRY_MODE_NORMAL
+	msgbox SaltgateDocks_Text_StrayHome3, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+SaltgateDocks_Text_StrayHome3:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}PIP watches the gate. Every time\n"
+	.string "it opens, PIP stands up.$"
+
+SaltgateDocks_EventScript_StrayHome4::
+	lock
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+	msgbox SaltgateDocks_Text_StrayHome4, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+SaltgateDocks_Text_StrayHome4:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}VOLT has found the yard's one\n"
+	.string "light bulb. BRIGID has given up.$"
+
+SaltgateDocks_EventScript_StrayHome5::
+	lock
+	playmoncry SPECIES_MEOWTH, CRY_MODE_NORMAL
+	msgbox SaltgateDocks_Text_StrayHome5, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+SaltgateDocks_Text_StrayHome5:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}DUCHESS sits apart from the\n"
+	.string "others. She was somebody's, once,\l"
+	.string "up in the Spire.$"
+
+SaltgateDocks_EventScript_Brigid::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_BrigidIntro
+	setvar VAR_0x8004, 14
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_BrigidDone
+SaltgateDocks_EventScript_BrigidLoop::
+	special AshenStrayNextReward
+	goto_if_eq VAR_RESULT, 6, SaltgateDocks_EventScript_BrigidCount
+	copyvar VAR_0x8009, VAR_0x8005   @ giveitem uses 0x8006 and 0x8007
+	goto_if_eq VAR_RESULT, 0, SaltgateDocks_EventScript_BrigidThank0
+	goto_if_eq VAR_RESULT, 1, SaltgateDocks_EventScript_BrigidThank1
+	goto_if_eq VAR_RESULT, 2, SaltgateDocks_EventScript_BrigidThank2
+	goto_if_eq VAR_RESULT, 3, SaltgateDocks_EventScript_BrigidThank3
+	goto_if_eq VAR_RESULT, 4, SaltgateDocks_EventScript_BrigidThank4
+	goto_if_eq VAR_RESULT, 5, SaltgateDocks_EventScript_BrigidThank5
+	end
+
+SaltgateDocks_EventScript_BrigidThank0::
+	msgbox SaltgateDocks_Text_BrigidThank0, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_BrigidPay
+
+SaltgateDocks_EventScript_BrigidThank1::
+	msgbox SaltgateDocks_Text_BrigidThank1, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_BrigidPay
+
+SaltgateDocks_EventScript_BrigidThank2::
+	msgbox SaltgateDocks_Text_BrigidThank2, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_BrigidPay
+
+SaltgateDocks_EventScript_BrigidThank3::
+	msgbox SaltgateDocks_Text_BrigidThank3, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_BrigidPay
+
+SaltgateDocks_EventScript_BrigidThank4::
+	msgbox SaltgateDocks_Text_BrigidThank4, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_BrigidPay
+
+SaltgateDocks_EventScript_BrigidThank5::
+	msgbox SaltgateDocks_Text_BrigidThank5, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_BrigidPay
+
+SaltgateDocks_EventScript_BrigidPay::
+	goto_if_eq VAR_0x8009, 1, SaltgateDocks_EventScript_BrigidPay1
+	goto_if_eq VAR_0x8009, 2, SaltgateDocks_EventScript_BrigidPay2
+	goto_if_eq VAR_0x8009, 3, SaltgateDocks_EventScript_BrigidPay3
+	goto_if_eq VAR_0x8009, 4, SaltgateDocks_EventScript_BrigidPay4
+	goto_if_eq VAR_0x8009, 5, SaltgateDocks_EventScript_BrigidPay5
+	goto_if_eq VAR_0x8009, 6, SaltgateDocks_EventScript_BrigidPay6
+	end
+
+SaltgateDocks_EventScript_BrigidPay1::
+	giveitem ITEM_RARE_CANDY, 2
+	goto SaltgateDocks_EventScript_BrigidLoop
+
+SaltgateDocks_EventScript_BrigidPay2::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto SaltgateDocks_EventScript_BrigidLoop
+
+SaltgateDocks_EventScript_BrigidPay3::
+	giveitem ITEM_PP_UP, 2
+	goto SaltgateDocks_EventScript_BrigidLoop
+
+SaltgateDocks_EventScript_BrigidPay4::
+	giveitem ITEM_BOTTLE_CAP
+	goto SaltgateDocks_EventScript_BrigidLoop
+
+SaltgateDocks_EventScript_BrigidPay5::
+	giveitem ITEM_EXP_CHARM
+	goto SaltgateDocks_EventScript_BrigidLoop
+
+SaltgateDocks_EventScript_BrigidPay6::
+	giveitem ITEM_GOLD_BOTTLE_CAP
+	goto SaltgateDocks_EventScript_BrigidFinal
+
+SaltgateDocks_EventScript_BrigidFinal::
+	msgbox SaltgateDocks_Text_BrigidFinal, MSGBOX_DEFAULT
+	givemon SPECIES_EEVEE, 30, ITEM_SOOTHE_BELL
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, SaltgateDocks_EventScript_BrigidNoRoom
+	setvar VAR_0x8004, 14
+	special AshenStraySet
+	playfanfare MUS_OBTAIN_ITEM
+	message SaltgateDocks_Text_BrigidGotPip
+	waitmessage
+	waitfanfare
+	removeobject LOCALID_STRAY_HOME_3
+	setflag FLAG_TEMP_1B
+	msgbox SaltgateDocks_Text_BrigidPipBye, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidNoRoom::
+	msgbox SaltgateDocks_Text_BrigidNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidIntro::
+	msgbox SaltgateDocks_Text_BrigidIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenStraySet
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox SaltgateDocks_Text_BrigidGotTags, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox SaltgateDocks_Text_BrigidGo, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidCount::
+	goto_if_eq VAR_0x8005, 6, SaltgateDocks_EventScript_BrigidFinal
+	special AshenStrayFound
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox SaltgateDocks_Text_BrigidCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, SaltgateDocks_EventScript_BrigidHint0
+	goto_if_eq VAR_0x8005, 1, SaltgateDocks_EventScript_BrigidHint1
+	goto_if_eq VAR_0x8005, 2, SaltgateDocks_EventScript_BrigidHint2
+	goto_if_eq VAR_0x8005, 3, SaltgateDocks_EventScript_BrigidHint3
+	goto_if_eq VAR_0x8005, 4, SaltgateDocks_EventScript_BrigidHint4
+	goto_if_eq VAR_0x8005, 5, SaltgateDocks_EventScript_BrigidHint5
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidHint0::
+	msgbox SaltgateDocks_Text_BrigidHint0, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidHint1::
+	msgbox SaltgateDocks_Text_BrigidHint1, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidHint2::
+	msgbox SaltgateDocks_Text_BrigidHint2, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidHint3::
+	msgbox SaltgateDocks_Text_BrigidHint3, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidHint4::
+	msgbox SaltgateDocks_Text_BrigidHint4, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidHint5::
+	msgbox SaltgateDocks_Text_BrigidHint5, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BrigidDone::
+	msgbox SaltgateDocks_Text_BrigidDone, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_BrigidIntro:
+	.string "BRIGID: The night of 03:12 the\n"
+	.string "buses came for the people. Not\l"
+	.string "the animals. “No room,” they\n"
+	.string "said.\p"
+	.string "Families tied their POKéMON to\n"
+	.string "the fences with notes. Address,\l"
+	.string "name, “back soon.”\p"
+	.string "Nobody came back soon. Eight\n"
+	.string "years I've been taking in whoever\l"
+	.string "walks into SALTGATE.\p"
+	.string "Six of them are still out there.\n"
+	.string "I know their names from the\l"
+	.string "posters. My legs won't do the\n"
+	.string "roads any more.\p"
+	.string "You're heading into the burn zone\n"
+	.string "anyway. Take some of my tags.$"
+
+SaltgateDocks_Text_BrigidGotTags:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You got a roll of shelter tags.$"
+
+SaltgateDocks_Text_BrigidGo:
+	.string "BRIGID: Clip a tag on, and\n"
+	.string "they'll find their way here.\l"
+	.string "Animals know the sea smell.\p"
+	.string "Come and see me when one turns\n"
+	.string "up. I've got things put by to say\l"
+	.string "thank you.$"
+
+SaltgateDocks_Text_BrigidThank0:
+	.string "BRIGID: BISCUIT! The HALE girl\n"
+	.string "drew pictures of him on every\l"
+	.string "poster. He walked in this\n"
+	.string "morning, bold as brass.$"
+
+SaltgateDocks_Text_BrigidThank1:
+	.string "BRIGID: MOTH came in with glass\n"
+	.string "in her paws. Indoor cat, the tag\l"
+	.string "says. Not any more, love.$"
+
+SaltgateDocks_Text_BrigidThank2:
+	.string "BRIGID: DUCKY! Hasn't stopped\n"
+	.string "holding his head since he got\l"
+	.string "here, but he ate two bowls.$"
+
+SaltgateDocks_Text_BrigidThank3:
+	.string "BRIGID: PIP came in. KESTREL...\n"
+	.string "OLD CINDERHALL. I checked the\l"
+	.string "lists. There's nobody left at\n"
+	.string "that address.$"
+
+SaltgateDocks_Text_BrigidThank4:
+	.string "BRIGID: VOLT walked in sparking\n"
+	.string "and chewed through my kettle\l"
+	.string "lead. He's perfect.$"
+
+SaltgateDocks_Text_BrigidThank5:
+	.string "BRIGID: DUCHESS. M. THANE, the\n"
+	.string "Spire. THE Thane. Well. A cat's a\l"
+	.string "cat, whoever fed it.$"
+
+SaltgateDocks_Text_BrigidCount:
+	.string "BRIGID: {STR_VAR_1} of the six\n"
+	.string "are home in the yard.$"
+
+SaltgateDocks_Text_BrigidHint0:
+	.string "BRIGID: Still missing: BISCUIT,\n"
+	.string "the LILLIPUP, last seen on the\l"
+	.string "WITHERED WALK.$"
+
+SaltgateDocks_Text_BrigidHint1:
+	.string "BRIGID: Still missing: MOTH, the\n"
+	.string "SKITTY, last seen out in the\l"
+	.string "GLASSFIELDS.$"
+
+SaltgateDocks_Text_BrigidHint2:
+	.string "BRIGID: Still missing: DUCKY, the\n"
+	.string "PSYDUCK, last seen along\l"
+	.string "FLOODGATE ROAD.$"
+
+SaltgateDocks_Text_BrigidHint3:
+	.string "BRIGID: Still missing: PIP, the\n"
+	.string "EEVEE, last seen in HOLLOW WOOD.$"
+
+SaltgateDocks_Text_BrigidHint4:
+	.string "BRIGID: Still missing: VOLT, the\n"
+	.string "PIKACHU, last seen on PYLON WALK.$"
+
+SaltgateDocks_Text_BrigidHint5:
+	.string "BRIGID: Still missing: DUCHESS,\n"
+	.string "the MEOWTH, last seen on SPIRE\l"
+	.string "ROAD.$"
+
+SaltgateDocks_Text_BrigidFinal:
+	.string "BRIGID: That's all six. All of\n"
+	.string "them home, or as near home as\l"
+	.string "there is.\p"
+	.string "PIP won't settle. Sits by the\n"
+	.string "gate and waits. There's nobody\l"
+	.string "coming for that one.\p"
+	.string "But PIP keeps looking at you. I\n"
+	.string "think PIP has decided.$"
+
+SaltgateDocks_Text_BrigidGotPip:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}PIP the EEVEE joined you!$"
+
+SaltgateDocks_Text_BrigidPipBye:
+	.string "BRIGID: Look after each other.\n"
+	.string "That's all any of us can do now.$"
+
+SaltgateDocks_Text_BrigidNoRoom:
+	.string "BRIGID: You haven't got room for\n"
+	.string "PIP. Make some, and come back.\l"
+	.string "PIP will wait. PIP's good at\n"
+	.string "waiting.$"
+
+SaltgateDocks_Text_BrigidDone:
+	.string "BRIGID: Five in the yard and one\n"
+	.string "on the road with you. Not bad for\l"
+	.string "an old woman and a roll of tags.$"
+
+@ <<< strays

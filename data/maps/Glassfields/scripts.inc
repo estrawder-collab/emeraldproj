@@ -2,6 +2,7 @@
 @ The vanilla desert-sandstorm triggers are not copied, so the dunes are open.
 
 Glassfields_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Glassfields_OnTransitionStray
 	.byte 0
 
 @ ---------------- trainers ----------------
@@ -372,3 +373,62 @@ Glassfields_Text_BountyEarly:
 	.string "is unsound. Keep walking.$"
 
 @ <<< bounty
+
+@ >>> strays (tools/ashen/gen_strays.py)
+Glassfields_OnTransitionStray::
+	setvar VAR_0x8004, 1
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_OnTransitionStrayEnd
+	setflag FLAG_TEMP_1E
+Glassfields_OnTransitionStrayEnd::
+	return
+
+Glassfields_EventScript_Stray::
+	lock
+	faceplayer
+	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
+	msgbox Glassfields_Text_StraySight, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox Glassfields_Text_StrayTag, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenStrayTest
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_EventScript_StrayNoTags
+	msgbox Glassfields_Text_StrayClip, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 1
+	special AshenStraySet
+	setflag FLAG_TEMP_1E
+	removeobject LOCALID_STRAY_GLASSFIELDS
+	msgbox Glassfields_Text_StrayGone, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_EventScript_StrayNoTags::
+	msgbox Glassfields_Text_StrayNoTags, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_Text_StraySight:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A SKITTY, grey with dust, licking\n"
+	.string "glass grit out of its paws.$"
+
+Glassfields_Text_StrayTag:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a tag on its collar:\n"
+	.string "“MOTH. Indoor cat! If found, the\l"
+	.string "VANCE family, Kiln Row 3.”$"
+
+Glassfields_Text_StrayClip:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You clip one of BRIGID's shelter\n"
+	.string "tags beside the old one. SALTGATE\l"
+	.string "DOCKS, KENNEL YARD.$"
+
+Glassfields_Text_StrayGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}MOTH sniffs the tag, looks at\n"
+	.string "you, and sets off down the road\l"
+	.string "toward SALTGATE.$"
+
+Glassfields_Text_StrayNoTags:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It backs away when you reach for\n"
+	.string "it. Whoever finds it a home will\l"
+	.string "need a way to get it there.$"
+
+@ <<< strays

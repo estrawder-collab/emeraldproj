@@ -5885,10 +5885,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 3,
         .weight = 3,
         .description = COMPOUND_STRING(
-            "Its body is composed of plasma and loves\n"
-            "to surprise others. One boy's invention led\n"
-            "to the development of many machines that\n"
-            "can use of Rotom's unique capabilities."),
+            "HALCYON NET ran on ROTOM wired into the\n"
+            "city's terminals. When the RELAY went\n"
+            "dark, they stayed in the machines. Some\n"
+            "still answer to the old passwords."),
         .pokemonScale = 530,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -6911,10 +6911,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 17,
         .weight = 4300,
         .description = COMPOUND_STRING(
-            "Boiling blood, like magma, circulates\n"
-            "through its body. It dwells in volcanic\n"
-            "caves, using its cross-shaped feet\n"
-            "to crawl on ceilings and walls."),
+            "HEATRAN nests where the old town's gas\n"
+            "mains melted. The ash around OLD\n"
+            "CINDERHALL stays warm all winter, and\n"
+            "nothing grows in it."),
         .pokemonScale = 259,
         .pokemonOffset = 1,
         .trainerScale = 290,
@@ -7532,10 +7532,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 15,
         .weight = 505,
         .description = COMPOUND_STRING(
-            "It chases people and Pokémon from its\n"
-            "territory by causing them to experience\n"
-            "deep, nightmarish slumbers. However,\n"
-            "it means no harm."),
+            "Detainees at the HOLDING CAMP woke from\n"
+            "the same dream on the fortieth night.\n"
+            "The cantor says it was DARKRAI. The camp\n"
+            "logs say nothing at all."),
         .pokemonScale = 268,
         .pokemonOffset = 2,
         .trainerScale = 271,

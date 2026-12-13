@@ -181,6 +181,10 @@ gSpecials::
 	def_special AshenLetterTest
 	def_special AshenLetterMark
 	def_special AshenLetterCount
+	def_special AshenStrayTest
+	def_special AshenStraySet
+	def_special AshenStrayFound
+	def_special AshenStrayNextReward
 	def_special AshenShowBadgePopup
 	def_special AshenHideBadgePopup
 	def_special AshenMT_PushNames

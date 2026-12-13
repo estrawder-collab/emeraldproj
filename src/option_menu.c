@@ -157,7 +157,7 @@ static const struct BgTemplate sOptionMenuBgTemplates[] =
     }
 };
 
-static const u16 sOptionMenuBg_Pal[] = {RGB(17, 18, 31)};
+static const u16 sOptionMenuBg_Pal[] = {RGB(14, 12, 10)}; // Ashen Requiem: warm ash (was light blue)
 
 static void MainCB2(void)
 {

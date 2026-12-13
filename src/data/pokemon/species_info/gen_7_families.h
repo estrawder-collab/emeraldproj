@@ -7325,10 +7325,10 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 10,
         .weight = 805,
         .description = COMPOUND_STRING(
-            "This artificial Pokémon, constructed more\n"
-            "than 500 years ago, can understand human\n"
-            "speech but cannot itself speak. Its true\n"
-            "self is its Soul-Heart, an artificial soul."),
+            "A unit stamped PROPERTY OF A. THANE was\n"
+            "found in the RELAY vault. It holds a\n"
+            "recording it plays for no one. Its\n"
+            "heart is older than the CORE."),
         .pokemonScale = 305,
         .pokemonOffset = 7,
         .trainerScale = 257,

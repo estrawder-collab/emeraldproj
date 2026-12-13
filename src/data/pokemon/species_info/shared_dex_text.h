@@ -31,10 +31,10 @@ const u8 gMarowakAlolaPokedexText[] = _(
     "pain that will never fade.");
 
 const u8 gEeveePokedexText[] = _(
-    "An Eevee has an unstable genetic makeup\n"
-    "that suddenly mutates due to its\n"
-    "environment. Radiation from various\n"
-    "Stones causes this Pokémon to evolve.");
+    "Abandoned EEVEE adapt to whatever the\n"
+    "burn zone gives them. The SALTGATE kennel\n"
+    "says an EEVEE that has waited long\n"
+    "enough will choose its own family.");
 
 // Gen 2 families
 const u8 gUnownPokedexText[] = _(
@@ -58,10 +58,10 @@ const u8 gArceusPokedexText[] = _(
 
 // Gen 5 families
 const u8 gGenesectPokedexText[] = _(
-    "Over 300 million years ago, it was\n"
-    "feared as the strongest of hunters.\n"
-    "Team Plasma altered it and attached\n"
-    "a cannon to its back.");
+    "Rebuilt in a HALCYON lab from a fossil\n"
+    "and a security budget. Its cannon runs\n"
+    "on the same coolant that was drained\n"
+    "into the MIREWOOD.");
 
 // Gen 6 families
 const u8 gGreninjaPokedexText[] = _(

@@ -37,3 +37,56 @@ void AshenLetterCount(void)
         ;
     gSpecialVar_0x8005 = i;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE STRAYS (tools/ashen/gen_strays.py). VAR_ASHEN_STRAYS: bits 0-5 strays found, 8-13 paid for,
+// 14 quest done (PIP given), 15 started (BRIGID's tags).
+#define ASHEN_STRAY_COUNT 6
+
+static u32 CountStrays(u32 v, u32 shift)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ASHEN_STRAY_COUNT; i++)
+        n += (v >> (i + shift)) & 1;
+    return n;
+}
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenStrayTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_STRAYS) >> gSpecialVar_0x8004) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenStraySet(void)
+{
+    VarSet(VAR_ASHEN_STRAYS, VarGet(VAR_ASHEN_STRAYS) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = strays found, VAR_0x8005 = the first one still out (ASHEN_STRAY_COUNT if none)
+void AshenStrayFound(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_STRAYS);
+    gSpecialVar_Result = CountStrays(v, 0);
+    for (i = 0; i < ASHEN_STRAY_COUNT && ((v >> i) & 1); i++)
+        ;
+    gSpecialVar_0x8005 = i;
+}
+
+// VAR_RESULT = the first stray found but not paid for (marked paid now), ASHEN_STRAY_COUNT if none;
+// VAR_0x8005 = how many are paid for after this
+void AshenStrayNextReward(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_STRAYS);
+    for (i = 0; i < ASHEN_STRAY_COUNT; i++)
+    {
+        if (((v >> i) & 1) && !((v >> (i + 8)) & 1))
+        {
+            v |= 1 << (i + 8);
+            VarSet(VAR_ASHEN_STRAYS, v);
+            break;
+        }
+    }
+    gSpecialVar_Result = i;
+    gSpecialVar_0x8005 = CountStrays(v, 8);
+}

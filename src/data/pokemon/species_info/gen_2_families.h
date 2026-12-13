@@ -8198,10 +8198,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 20,
         .weight = 1870,
         .description = COMPOUND_STRING(
-            "Suicune embodies the compassion of\n"
-            "a pure spring of water. It runs across\n"
-            "the land with gliding elegance. It has the\n"
-            "power to purify dirty water."),
+            "SUICUNE was seen on the SPILLWAY before\n"
+            "the disaster, filtering the runoff. Some\n"
+            "think it stayed to keep the bay alive.\n"
+            "The bay is still alive."),
         .pokemonScale = 269,
         .pokemonOffset = 0,
         .trainerScale = 345,
@@ -8268,10 +8268,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 6,
         .weight = 720,
         .description = COMPOUND_STRING(
-            "A Larvitar is born deep under the ground.\n"
-            "It must eat its way through the soil above\n"
-            "and reach the surface for it to see its\n"
-            "parents' faces."),
+            "LARVITAR eat the glassy sand of the\n"
+            "GLASSFIELDS and grow fast on it. The lab\n"
+            "in GARDENSHADE would like to know why,\n"
+            "and would rather not find out."),
         .pokemonScale = 472,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -8411,10 +8411,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 20,
         .weight = 2020,
         .description = COMPOUND_STRING(
-            "A Tyranitar is so overwhelmingly powerful,\n"
-            "it can bring down a whole mountain to make\n"
-            "its nest. It roams in mountains seeking\n"
-            "new opponents to fight."),
+            "A TYRANITAR held the road at the CORE\n"
+            "rim while the cement trucks waited.\n"
+            "CORIN raised his from a LARVITAR he dug\n"
+            "out of the GLASSFIELDS ash."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 345,
@@ -8563,10 +8563,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 52,
         .weight = 2160,
         .description = COMPOUND_STRING(
-            "Lugia is so powerful even a light\n"
-            "fluttering of its wings can blow apart\n"
-            "houses. As a result, it chooses to live out\n"
-            "of sight deep under the sea."),
+            "Harbor crews say LUGIA circled the bay\n"
+            "the week before 03:12 and would not come\n"
+            "near the Spire. The harbormaster wrote\n"
+            "it down. Nobody read the log."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 721,
@@ -8654,10 +8654,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 38,
         .weight = 1990,
         .description = COMPOUND_STRING(
-            "Its feathers--which glow in seven colors\n"
-            "depending on the angle at which they are\n"
-            "struck by light--are thought to bring joy.\n"
-            "It is said to live at the foot of a rainbow."),
+            "The COVENANT preaches that HO-OH rose\n"
+            "from the CORE's fire at 03:12 and will\n"
+            "return when the city has burned clean.\n"
+            "Some who saw it stopped arguing."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 610,
@@ -8734,10 +8734,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 6,
         .weight = 50,
         .description = COMPOUND_STRING(
-            "This Pokémon came from the future by\n"
-            "crossing over time. It is thought that so\n"
-            "long as Celebi appears, a bright and\n"
-            "shining future awaits us."),
+            "Where the soil was sealed and cleaned,\n"
+            "the first CELEBI sightings followed. The\n"
+            "LANTERN PRESS printed a photo: blurry,\n"
+            "green, unmistakable."),
         .pokemonScale = 393,
         .pokemonOffset = -10,
         .trainerScale = 256,
