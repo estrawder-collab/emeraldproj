@@ -19,7 +19,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_MERIDIAN_AUREL",
-      "graphics_id": "OBJ_EVENT_GFX_STEVEN",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_AUREL",
       "x": 12,
       "y": 6,
       "elevation": 3,
@@ -33,7 +33,7 @@
     },
     {
       "local_id": "LOCALID_MERIDIAN_MARA",
-      "graphics_id": "OBJ_EVENT_GFX_ANABEL",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_MARA",
       "x": 10,
       "y": 6,
       "elevation": 3,

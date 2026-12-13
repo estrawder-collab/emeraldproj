@@ -499,6 +499,12 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
+    {gObjectEventPal_AshenWren, OBJ_EVENT_PAL_TAG_ASHEN_WREN},
+    {gObjectEventPal_AshenCorin, OBJ_EVENT_PAL_TAG_ASHEN_CORIN},
+    {gObjectEventPal_AshenIlse, OBJ_EVENT_PAL_TAG_ASHEN_ILSE},
+    {gObjectEventPal_AshenMara, OBJ_EVENT_PAL_TAG_ASHEN_MARA},
+    {gObjectEventPal_AshenMaelis, OBJ_EVENT_PAL_TAG_ASHEN_MAELIS},
+    {gObjectEventPal_AshenAurel, OBJ_EVENT_PAL_TAG_ASHEN_AUREL},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
     {gObjectEventPal_Npc4,                  OBJ_EVENT_PAL_TAG_NPC_4},

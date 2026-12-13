@@ -401,6 +401,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenWren;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCorin;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenIlse;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenMara;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenMaelis;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenAurel;
+
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
@@ -411,6 +418,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_TWIN] =                     &gObjectEventGraphicsInfo_Twin,
     [OBJ_EVENT_GFX_BOY_1] =                    &gObjectEventGraphicsInfo_Boy1,
     [OBJ_EVENT_GFX_GIRL_1] =                   &gObjectEventGraphicsInfo_Girl1,
+    [OBJ_EVENT_GFX_ASHEN_WREN] = &gObjectEventGraphicsInfo_AshenWren,
+    [OBJ_EVENT_GFX_ASHEN_CORIN] = &gObjectEventGraphicsInfo_AshenCorin,
+    [OBJ_EVENT_GFX_ASHEN_ILSE] = &gObjectEventGraphicsInfo_AshenIlse,
+    [OBJ_EVENT_GFX_ASHEN_MARA] = &gObjectEventGraphicsInfo_AshenMara,
+    [OBJ_EVENT_GFX_ASHEN_MAELIS] = &gObjectEventGraphicsInfo_AshenMaelis,
+    [OBJ_EVENT_GFX_ASHEN_AUREL] = &gObjectEventGraphicsInfo_AshenAurel,
     [OBJ_EVENT_GFX_BOY_2] =                    &gObjectEventGraphicsInfo_Boy2,
     [OBJ_EVENT_GFX_GIRL_2] =                   &gObjectEventGraphicsInfo_Girl2,
     [OBJ_EVENT_GFX_LITTLE_BOY] =               &gObjectEventGraphicsInfo_LittleBoy,

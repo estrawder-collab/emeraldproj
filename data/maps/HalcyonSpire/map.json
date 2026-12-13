@@ -33,7 +33,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_SPIRE_WREN",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_WREN",
       "x": 4,
       "y": 16,
       "elevation": 3,
@@ -257,7 +257,7 @@
     },
     {
       "local_id": "LOCALID_SPIRE_EPILOGUE_WREN",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_WREN",
       "x": 5,
       "y": 23,
       "elevation": 3,
@@ -271,7 +271,7 @@
     },
     {
       "local_id": "LOCALID_SPIRE_BEACH_ILSE",
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ILSE",
       "x": 66,
       "y": 30,
       "elevation": 3,

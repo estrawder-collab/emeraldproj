@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_TOWER_CORIN",
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CORIN",
       "x": 12,
       "y": 4,
       "elevation": 3,
@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_TOWER_MAELIS",
-      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_MAELIS",
       "x": 2,
       "y": 2,
       "elevation": 3,

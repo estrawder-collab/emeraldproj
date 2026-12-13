@@ -23,7 +23,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_DOCKS_ILSE",
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ILSE",
       "x": 39,
       "y": 49,
       "elevation": 3,
@@ -37,7 +37,7 @@
     },
     {
       "local_id": "LOCALID_DOCKS_CORIN",
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CORIN",
       "x": 32,
       "y": 49,
       "elevation": 3,

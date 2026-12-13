@@ -28,7 +28,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_LANTERN_CORIN",
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CORIN",
       "x": 34,
       "y": 9,
       "elevation": 3,
@@ -56,7 +56,7 @@
     },
     {
       "local_id": "LOCALID_LANTERN_WREN",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_WREN",
       "x": 20,
       "y": 11,
       "elevation": 3,

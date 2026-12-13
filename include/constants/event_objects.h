@@ -413,6 +413,12 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    OBJ_EVENT_GFX_ASHEN_WREN,
+    OBJ_EVENT_GFX_ASHEN_CORIN,
+    OBJ_EVENT_GFX_ASHEN_ILSE,
+    OBJ_EVENT_GFX_ASHEN_MARA,
+    OBJ_EVENT_GFX_ASHEN_MAELIS,
+    OBJ_EVENT_GFX_ASHEN_AUREL,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -604,6 +610,12 @@ enum
 // Gen VIII
 #define OBJ_EVENT_PAL_TAG_BALL_STRANGE            0x116A
 #endif //OW_FOLLOWERS_POKEBALLS
+#define OBJ_EVENT_PAL_TAG_ASHEN_WREN     0x1170 // Ashen Requiem (gen_cast_sprites.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_CORIN    0x1171 // Ashen Requiem (gen_cast_sprites.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_ILSE     0x1172 // Ashen Requiem (gen_cast_sprites.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_MARA     0x1173 // Ashen Requiem (gen_cast_sprites.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_MAELIS   0x1174 // Ashen Requiem (gen_cast_sprites.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_AUREL    0x1175 // Ashen Requiem (gen_cast_sprites.py)
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001

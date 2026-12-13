@@ -61,7 +61,7 @@
     },
     {
       "local_id": "LOCALID_RUSTLINE_WREN",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_WREN",
       "x": 16,
       "y": 16,
       "elevation": 3,
@@ -201,7 +201,7 @@
     },
     {
       "local_id": "LOCALID_RUSTLINE_WREN_WEST",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_WREN",
       "x": 7,
       "y": 8,
       "elevation": 3,

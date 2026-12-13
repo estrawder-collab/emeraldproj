@@ -769,7 +769,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_SHELLY_SEAFLOOR_CAVERN ===
 Name: ILSE
 Class: Leader
-Pic: Expert F
+Pic: Ashen Ilse
 Gender: Female
 Music: Intense
 Double Battle: No
@@ -6900,7 +6900,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_WALLACE ===
 Name: AUREL
 Class: Champion
-Pic: Steven
+Pic: Ashen Aurel
 Gender: Male
 Music: Male
 Double Battle: No
@@ -8015,7 +8015,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_HUGH ===
 Name: MAELIS
 Class: Channeler Frlg
-Pic: Channeler Frlg
+Pic: Ashen Maelis
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -10355,7 +10355,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_TABITHA_MOSSDEEP ===
 Name: MARA
 Class: Leader
-Pic: Salon Maiden Anabel
+Pic: Ashen Mara
 Gender: Female
 Music: Female
 Double Battle: No
@@ -10545,7 +10545,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_BRENDAN_ROUTE_103_MUDKIP ===
 Name: ILSE
 Class: Leader
-Pic: Expert F
+Pic: Ashen Ilse
 Gender: Female
 Music: Intense
 Double Battle: No
@@ -10617,7 +10617,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: No
@@ -10659,7 +10659,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 === TRAINER_BRENDAN_ROUTE_119_MUDKIP ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -10710,7 +10710,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 === TRAINER_BRENDAN_ROUTE_103_TREECKO ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: No
@@ -10781,7 +10781,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRENDAN_ROUTE_110_TREECKO ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: No
@@ -10823,7 +10823,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 === TRAINER_BRENDAN_ROUTE_119_TREECKO ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -10874,7 +10874,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 === TRAINER_BRENDAN_ROUTE_103_TORCHIC ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11587,7 +11587,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_MAY_ROUTE_119_TORCHIC ===
 Name: MARA
 Class: Leader
-Pic: Salon Maiden Anabel
+Pic: Ashen Mara
 Gender: Female
 Music: Female
 Double Battle: No
@@ -12817,7 +12817,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_PAXTON ===
 Name: AUREL
 Class: Champion
-Pic: Steven
+Pic: Ashen Aurel
 Gender: Male
 Music: Male
 Double Battle: No
@@ -14429,7 +14429,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_BRENDAN_LILYCOVE_MUDKIP ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: No
@@ -14500,7 +14500,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BRENDAN_LILYCOVE_TREECKO ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: No
@@ -14596,7 +14596,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_MAY_LILYCOVE_MUDKIP ===
 Name: WREN
 Class: Leader
-Pic: School Kid M
+Pic: Ashen Wren
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -19778,7 +19778,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_CORIN_PIER_LITWICK ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: No
@@ -19793,7 +19793,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_CORIN_PIER_SHROODLE ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: No
@@ -19809,7 +19809,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_CORIN_PIER_TINKATINK ===
 Name: CORIN
 Class: Rival
-Pic: Youngster
+Pic: Ashen Corin
 Gender: Male
 Music: Male
 Double Battle: No

@@ -250,6 +250,19 @@ const u16 gTrainerPalette_SisAndBro[] = INCGFX_U16("graphics/trainers/front_pics
 const u32 gTrainerFrontPic_Steven[] = INCGFX_U32("graphics/trainers/front_pics/steven.png", ".4bpp.smol");
 const u16 gTrainerPalette_Steven[] = INCGFX_U16("graphics/trainers/front_pics/steven.png", ".gbapal");
 
+// Ashen Requiem: the cast (tools/ashen/gen_cast_sprites.py)
+const u32 gTrainerFrontPic_AshenWren[] = INCGFX_U32("graphics/trainers/front_pics/ashen_wren.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenWren[] = INCGFX_U16("graphics/trainers/front_pics/ashen_wren.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenCorin[] = INCGFX_U32("graphics/trainers/front_pics/ashen_corin.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenCorin[] = INCGFX_U16("graphics/trainers/front_pics/ashen_corin.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenIlse[] = INCGFX_U32("graphics/trainers/front_pics/ashen_ilse.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenIlse[] = INCGFX_U16("graphics/trainers/front_pics/ashen_ilse.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenMara[] = INCGFX_U32("graphics/trainers/front_pics/ashen_mara.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenMara[] = INCGFX_U16("graphics/trainers/front_pics/ashen_mara.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenMaelis[] = INCGFX_U32("graphics/trainers/front_pics/ashen_maelis.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenMaelis[] = INCGFX_U16("graphics/trainers/front_pics/ashen_maelis.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenAurel[] = INCGFX_U32("graphics/trainers/front_pics/ashen_aurel.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenAurel[] = INCGFX_U16("graphics/trainers/front_pics/ashen_aurel.png", ".gbapal");
 const u32 gTrainerFrontPic_SalonMaidenAnabel[] = INCGFX_U32("graphics/trainers/front_pics/salon_maiden_anabel.png", ".4bpp.smol");
 const u16 gTrainerPalette_SalonMaidenAnabel[] = INCGFX_U16("graphics/trainers/front_pics/salon_maiden_anabel.png", ".gbapal");
 
@@ -949,6 +962,30 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SIS_AND_BRO] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SisAndBro, gTrainerPalette_SisAndBro),
+    },
+    [TRAINER_PIC_ASHEN_WREN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenWren, gTrainerPalette_AshenWren),
+    },
+    [TRAINER_PIC_ASHEN_CORIN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenCorin, gTrainerPalette_AshenCorin),
+    },
+    [TRAINER_PIC_ASHEN_ILSE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenIlse, gTrainerPalette_AshenIlse),
+    },
+    [TRAINER_PIC_ASHEN_MARA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenMara, gTrainerPalette_AshenMara),
+    },
+    [TRAINER_PIC_ASHEN_MAELIS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenMaelis, gTrainerPalette_AshenMaelis),
+    },
+    [TRAINER_PIC_ASHEN_AUREL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenAurel, gTrainerPalette_AshenAurel),
     },
     [TRAINER_PIC_SALON_MAIDEN_ANABEL] =
     {

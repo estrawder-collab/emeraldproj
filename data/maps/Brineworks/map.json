@@ -89,7 +89,7 @@
     },
     {
       "local_id": "LOCALID_BRINE_WREN",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_WREN",
       "x": 35,
       "y": 11,
       "elevation": 3,
@@ -257,7 +257,7 @@
     },
     {
       "local_id": "LOCALID_BRINE_POST_CORIN",
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CORIN",
       "x": 9,
       "y": 11,
       "elevation": 3,
