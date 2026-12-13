@@ -7234,7 +7234,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenWren = {
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_1,
+    .paletteSlot = PALSLOT_NPC_3,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .compressed = FALSE,
@@ -7242,7 +7242,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenWren = {
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_Boy2,
+    .images = sPicTable_Picnicker,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCorin = {

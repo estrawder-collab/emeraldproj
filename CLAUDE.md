@@ -272,10 +272,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: TOWNSFOLK (`tools/ashen/gen_townsfolk.py`): npc_1..4_ash.pal; `AshenObjectPalette` (event_object_movement.c) hands
   them out for the NPC_1-4 tags while `AshenIsBurnZoneMap()` (fieldmap.c: withered/ash tint at 160+ strength, so not after the
   SEAL and not on the edge towns). Every object palette load goes through it.
-- Done: CAST PORTRAITS drawn from scratch (`tools/ashen/gen_cast_portraits.py`, run by gen_cast_sprites.py): each 64x64 battle
-  picture is built from material shapes (skin/hair/cloth/cloth2/accent/white), auto-shaded (light up-left, dark down-right),
-  outlined, with ink strokes for overlapping limbs and a hand-placed face. Wren (wrench, goggles), Corin (throwing a ball),
-  Ilse (storm lantern), Mara (arms folded), Maelis (hooded, ember charm), Aurel (adjusting his cuff). `--preview out.png`.
+- Done: CAST PORTRAITS in Gen 3 style (`tools/ashen/gen_cast_portraits.py`, run by gen_cast_sprites.py): each 64x64 battle
+  picture is a different vanilla trainer picture than the one the character used to borrow, recoloured by palette index,
+  plus hand-placed pixel edits: Wren = Picnicker (rust jacket/cap, welding goggles), Corin = Pokemon Ranger M (ash grey,
+  red shirt), Ilse = Agatha FRLG (navy dress, storm lantern on her stick), Mara = Cooltrainer F (platinum, Halcyon white
+  and teal), Maelis = Channeler (ash robe, ember sash/eyes), Aurel = Rich Boy (charcoal suit, silver hair, teal tie).
+  `--preview out.png`. Wren is a woman: her overworld sprite is the Picnicker's frames (palette tag 0x1170, from npc_3).
 - Done: HARBOR LIGHT / THE BREAKWATER (`tools/ashen/gen_postgame_breakwater.py`, re-runnable; then gen_seam_tiles /
   gen_border_subst / gen_edge_extend): HalcyonBreakwater 30x36 (General + Lilycove, MAPSEC_HALCYON_BAY, MAP_TYPE_OCEAN_ROUTE)
   joined to the Spire's top edge at offset 75 (Spire x 75-79 = map x 0-4, open sea east of the Undertow headland), reached by

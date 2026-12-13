@@ -8,7 +8,7 @@ WREN, CORIN, ILSE, MARA, MAELIS and AUREL used vanilla characters as they were. 
     OBJ_EVENT_PAL_TAG_ASHEN_<NAME> (graphics/object_events/palettes/ashen_<name>.pal = the shared NPC palette with the
     character's clothes and hair entries replaced).
 Then every map object, trainer and Circuit entry of the character is pointed at the new graphics.
-  WREN   rust-orange work shirt, auburn hair, charcoal trousers (base: School Kid M / Boy 2)
+  WREN   rust-orange work jacket and cap, auburn hair, brown work trousers (OW base: Picnicker)
   CORIN  ash-grey cap, ember-red shirt (Youngster)
   ILSE   Lantern Press ink-navy robe, lantern-gold headband (Expert F)
   MARA   Halcyon white and teal (Anabel)
@@ -20,11 +20,12 @@ from PIL import Image
 
 G = 'graphics/'
 CAST = {
-    'WREN': dict(pic='school_kid_m', base_pic='SCHOOL_KID_M', ow='boy_2', owsym='Boy2', owpal='npc_1', base_gfx='BOY_2',
+    'WREN': dict(pic='school_kid_m', base_pic='SCHOOL_KID_M', ow='picnicker', owsym='Picnicker', owpal='npc_3', base_gfx='BOY_2',
                  rules=[(lambda h, s, v: 0.5 < h < 0.72 and v > 0.45, lambda h, s, v: (0.055, min(1, s * 1.1 + 0.1), v * 0.95)),
                         (lambda h, s, v: 0.5 < h < 0.72, lambda h, s, v: (0.03, 0.55, v * 1.1 + 0.08)),
                         (lambda h, s, v: 0.1 < h < 0.2 and s < 0.5, lambda h, s, v: (0.6, 0.15, v * 0.55))],
-                 ow_map={5: (250, 172, 112), 6: (214, 112, 54), 7: (140, 62, 30), 11: (196, 124, 72), 12: (150, 82, 46), 13: (52, 50, 58)}),
+                 ow_map={8: (242, 152, 84), 9: (196, 94, 44), 10: (92, 36, 18), 11: (170, 80, 44), 12: (112, 44, 26), 13: (58, 20, 12),
+                         5: (176, 140, 104), 6: (130, 96, 68), 7: (74, 50, 36)}),
     'CORIN': dict(pic='youngster', base_pic='YOUNGSTER', ow='youngster', owsym='Youngster', owpal='npc_1', base_gfx='YOUNGSTER',
                   rules=[(lambda h, s, v: 0.5 < h < 0.72, lambda h, s, v: (0.6, s * 0.12, v * 0.8)),
                          (lambda h, s, v: 0.11 < h < 0.2 and s > 0.4, lambda h, s, v: (0.995, 0.72, v * 0.82)),
