@@ -240,6 +240,34 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   _VS_HALCYON (battles with class HALCYON = TEAM_ROCKET_FRLG, pokemon.c GetBattleBGM), _REQUIEM (Maelis's choice at the Core,
   playbgm/fadedefaultbgm, and the Last Edition's ending card). Previews: hl.c `bgm SONG` (mailbox 9, ASHEN_HARNESS_PLAYBGM)
   + `rec FILE.wav` / `recstop` (32768 Hz stereo); `mem 0x03005608` (gMPlayInfo_BGM's song header) tells which song plays.
+  BATTLE THEMES (same generator): reworks with the key given by hand (tonic + degrees to flatten; only notes an eighth or
+  longer are flattened, so chromatic runs survive): MUS_ASHEN_VS_WILD / _VS_TRAINER / _VS_LEADER (C Phrygian), _VS_CORIN
+  (rival, natural minor), _VS_ELITE (Elite Four + Frontier Brain classes), _VS_COVENANT (Aqua/Magma classes and SISTER =
+  CHANNELER_FRLG: Maelis, Kindle, Embry); original _VS_AUREL (Champion class; the Requiem melody at half speed in its second
+  half). GetBattleBGM (pokemon.c) returns them; legendary battles keep vanilla's themes.
+- Done: CINDERHALL REGION MAP (`tools/ashen/gen_region_map.py`, re-runnable): one painting -> the Town Map / Fly map
+  (graphics/pokenav/region_map/map.*, affine 64x64 u8 tilemap) and the Pokedex AREA map (graphics/pokedex/region_map.*,
+  32x32 u16), 230 tiles after merging rare ones, palette entries 112-144. The road rings THE CORE (crater in the middle):
+  Saltgate (south coast) north to Glassfields, west along the top to Brineworks, down Hollow Road, east through the Skyway,
+  down Spire Road to the Spire; Halcyon Bay between the Spire and Saltgate. LAYOUT in the script = map-section grid
+  (region_map_layout.h) and x/y/size in region_map_sections.json. Fly: our nine clinic towns replace Hoenn's in
+  sFlyLocations / GetMapsecType / sMapHealLocations; "visited" reuses the nine Hoenn FLAG_VISITED_* flags (set by
+  AshenSetVisitedTownFlags in overworld.c on every map load, and for towns the story has passed). The LANDLADY gives the
+  TOWN MAP with the Pokedex (saves past that get it on the next talk). gText_Hoenn / gText_DexHoenn = "CINDERHALL".
+- Done: BATTLE BACKGROUNDS (`tools/ashen/gen_battle_bgs.py`): Emerald's scenes are flat (sky stripes + ground ellipses),
+  so their palettes were remapped (hazy amber sky, straw grass, murky teal water, ash-glass sand, darker rock/cave); the
+  gym/leader and League (stadium) palettes are vanilla. battle_bg.c puts the map's tint on BG palettes 2-4
+  (AshenTintBgPalettes), so a burn-zone battle matches the map it started on.
+- Done: CAST SPRITES (`tools/ashen/gen_cast_sprites.py`, run after the map generators: they write vanilla gfx ids back):
+  WREN, CORIN, ILSE, MARA, MAELIS, AUREL have TRAINER_PIC_ASHEN_<NAME> (recoloured base pics, ashen_<name>.png) and
+  OBJ_EVENT_GFX_ASHEN_<NAME> (base frames on palette OBJ_EVENT_PAL_TAG_ASHEN_<NAME> 0x1170-0x1175, ashen_<name>.pal).
+  The script points map objects whose local id names the character (plus the Champion room / Hall of Fame objects),
+  trainers named after them and the Circuit table at the new graphics.
+- 3x PLAYTHROUGH (Dec 2026, ROM 911fd992): NEW GAME to the Requiem at GAME SPEED 3x (VAR 0x40F9 = 2) headless, every
+  chapter's scenes and leaders, the whole League on foot, Hall of Fame, credits, epilogue, Requiem: no game bug. Harness
+  lessons: frame-timed `press DIR N` / `wait` scripts drift at 2x/3x (use `walk` / `talk` / hl_drive.goto); hl's `boot` can
+  leave an extra A press that talks to whoever you face (clear text after boot); a save made with text open isn't written
+  (`save 0`); hl segfaults without a `shots/` folder or with a missing save file (blank save = 131072 x 0xFF + 16 zero bytes).
 - Done: playtest art fixes (`tools/ashen/gen_art_fixes.py`, re-runnable, then gen_edge_extend): Saltgate's gate awning got its
   legs (paving + post-top metatiles in gTileset_Slateport at 26,9 / 30,9); the mart's corner plant got its pot (gen_clinic_mart
   m[3][12]); INVISIBLE WALLS where walkable ground ran off an edge with no connection: Saltgate's west quay (sea column x 0-1
