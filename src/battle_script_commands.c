@@ -8069,6 +8069,21 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
     return odds;
 }
 
+// Ashen Requiem: catch odds on the HUD (ashen_stat_stages.c). Percent chance (0-100) that BALL catches the wild
+// POKeMON in BATTLER now (critical captures aside: the Gen 3 shake test works out to about odds / 255).
+u32 AshenCatchChance(u32 battler, u32 ball)
+{
+    u32 saved = gLastUsedItem, odds;
+    gLastUsedItem = ball;
+    odds = ComputeCaptureOdds(battler, GetBattlerAtPosition(B_POSITION_PLAYER_LEFT));
+    gLastUsedItem = saved;
+    if (odds == (u32)CAPTURE_GUARANTEED || odds >= 255)
+        return 100;
+    if (odds == 0)
+        return 0;
+    return odds * 100 / 255 == 0 ? 1 : odds * 100 / 255;
+}
+
 static bool32 CriticalCapture(u32 odds)
 {
     u32 numCaught;

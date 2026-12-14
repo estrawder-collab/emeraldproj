@@ -11,6 +11,8 @@
 #include "constants/battle.h"
 #include "constants/pokemon.h"
 #include "constants/rgb.h"
+#include "constants/items.h"
+#include "item.h"
 
 #define TAG_STAT_STAGE_TILES 0xD7A0 // + battler
 #define TAG_STAT_STAGE_PAL   0xD7AF
@@ -20,7 +22,7 @@
 enum { C_CLEAR, C_BOX, C_UP, C_DOWN, C_EDGE };
 
 static const u16 sStatStagePal[16] = {
-    RGB(0, 0, 0), RGB(6, 4, 4), RGB(14, 28, 13), RGB(31, 14, 11), RGB(13, 10, 9),
+    RGB(0, 0, 0), RGB(6, 4, 4), RGB(14, 28, 13), RGB(31, 14, 11), RGB(13, 10, 9), RGB(31, 25, 10),
 };
 
 // 3x5 glyphs, rows top to bottom, bit 2 = left column
@@ -30,6 +32,7 @@ static const u8 sGlyphs[][5] = {
     ['D' - 'A'] = {6, 5, 5, 5, 6},
     ['E' - 'A'] = {7, 4, 6, 4, 7},
     ['F' - 'A'] = {7, 4, 6, 4, 4},
+    ['H' - 'A'] = {5, 5, 7, 5, 5},
     ['K' - 'A'] = {5, 5, 6, 5, 5},
     ['P' - 'A'] = {6, 5, 6, 4, 4},
     ['S' - 'A'] = {3, 4, 2, 1, 6},
@@ -40,6 +43,12 @@ static const u8 sDigits[7][5] = {
     {0}, {2, 6, 2, 2, 7}, {6, 1, 2, 4, 7}, {6, 1, 2, 1, 6}, {5, 5, 7, 1, 1}, {7, 4, 6, 1, 6}, {3, 4, 6, 5, 2},
 };
 static const u8 sUp[5] = {2, 7, 7, 2, 2}, sDown[5] = {2, 2, 7, 7, 2};
+static const u8 sNum[10][5] = {
+    {7, 5, 5, 5, 7}, {2, 6, 2, 2, 7}, {6, 1, 2, 4, 7}, {6, 1, 2, 1, 6}, {5, 5, 7, 1, 1},
+    {7, 4, 6, 1, 6}, {3, 4, 6, 5, 2}, {7, 1, 2, 2, 2}, {2, 5, 2, 5, 2}, {2, 5, 3, 1, 6},
+};
+static const u8 sPercent[5] = {5, 1, 2, 4, 5};
+static const u8 sGlyphH[5] = {5, 5, 7, 5, 5};
 
 // STAT_ATK .. STAT_EVASION
 static const u8 sLabels[NUM_BATTLE_STATS][2] = {
@@ -123,6 +132,8 @@ static void SpriteCB_StatStagePartner(struct Sprite *sprite)
 {
 }
 
+static void CreateCatchSprites(u32 battler, u8 healthboxSpriteId);
+
 static void SpriteCB_StatStages(struct Sprite *sprite)
 {
     struct Sprite *hb = &gSprites[sprite->sHealthbox];
@@ -200,6 +211,110 @@ void AshenCreateStatStageSprites(u32 battler, u8 healthboxSpriteId)
     gSprites[a].sPartner = b;
     gSprites[a].sSig = -1;
     gSprites[a].sSig2 = -1;
+    gSprites[a].invisible = TRUE;
+    gSprites[b].invisible = TRUE;
+    if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_SAFARI))
+        && GetBattlerPosition(battler) == B_POSITION_OPPONENT_LEFT)
+        CreateCatchSprites(battler, healthboxSpriteId);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// CATCH ODDS: in a wild battle, a strip under the first foe's box (below its stat tags) reads "CATCH 34%": the chance
+// that the ball on the R tab (the last one thrown) catches it right now.
+#define TAG_CATCH_TILES 0xD7A8
+u32 AshenCatchChance(u32 battler, u32 ball);
+extern u16 gBallToDisplay;
+
+#define sCatchPct data[3]
+#define sCatchTimer data[4]
+
+static void DrawCatch(struct Sprite *sprite, u32 pct)
+{
+    u8 pix[8 * STRIP_W];
+    u8 tiles[8 * 32] ALIGNED(4);
+    u32 i, j, x, w;
+    u8 col = pct >= 50 ? C_UP : (pct >= 15 ? C_EDGE + 1 : C_DOWN);
+    memset(pix, C_CLEAR, sizeof(pix));
+    w = 4 * 5 + 3 + (pct >= 100 ? 3 : pct >= 10 ? 2 : 1) * 4 + 4 + 3;
+    for (j = 0; j < 8; j++)
+        for (i = 0; i < w; i++)
+            if (!((j == 0 || j == 7) && (i == 0 || i == w - 1)))
+                pix[j * STRIP_W + i] = (j == 0 || j == 7 || i == 0 || i == w - 1) ? C_EDGE : C_BOX;
+    x = 2;
+    PutGlyph(pix, x, sGlyphs['C' - 'A'], col); x += 4;
+    PutGlyph(pix, x, sGlyphs['A' - 'A'], col); x += 4;
+    PutGlyph(pix, x, sGlyphs['T' - 'A'], col); x += 4;
+    PutGlyph(pix, x, sGlyphs['C' - 'A'], col); x += 4;
+    PutGlyph(pix, x, sGlyphH, col); x += 7;
+    if (pct >= 100) { PutGlyph(pix, x, sNum[1], col); x += 4; }
+    if (pct >= 10) { PutGlyph(pix, x, sNum[(pct / 10) % 10], col); x += 4; }
+    PutGlyph(pix, x, sNum[pct % 10], col); x += 4;
+    PutGlyph(pix, x, sPercent, col);
+    for (i = 0; i < 8; i++)
+        for (j = 0; j < 8; j++)
+            for (x = 0; x < 4; x++)
+                tiles[i * 32 + j * 4 + x] = pix[j * STRIP_W + i * 8 + x * 2] | (pix[j * STRIP_W + i * 8 + x * 2 + 1] << 4);
+    CpuCopy16(tiles, (void *)(OBJ_VRAM0 + sprite->sheetTileStart * TILE_SIZE_4BPP), sizeof(tiles));
+}
+
+static void SpriteCB_Catch(struct Sprite *sprite)
+{
+    struct Sprite *hb = &gSprites[sprite->sHealthbox];
+    struct Sprite *partner = &gSprites[sprite->sPartner];
+    u32 battler = sprite->sBattler;
+    bool32 show = IsBattlerAlive(battler) && gBallToDisplay != ITEM_NONE && CheckBagHasItem(gBallToDisplay, 1);
+
+    if (show && (sprite->sCatchTimer++ & 7) == 0)
+    {
+        u32 pct = AshenCatchChance(battler, gBallToDisplay);
+        if (pct != (u16)sprite->sCatchPct)
+        {
+            sprite->sCatchPct = pct;
+            DrawCatch(sprite, pct);
+        }
+    }
+    sprite->x = hb->x - 32 + 16 + 24;   // clear of the R ball tab, under the stat tags
+    sprite->y = hb->y + 16 + 5 + 9;
+    sprite->x2 = hb->x2;
+    sprite->y2 = hb->y2;
+    sprite->invisible = hb->invisible || !show || (u16)sprite->sCatchPct > 100;
+    partner->x = sprite->x + 32;
+    partner->y = sprite->y;
+    partner->x2 = sprite->x2;
+    partner->y2 = sprite->y2;
+    partner->invisible = sprite->invisible;
+}
+
+static void CreateCatchSprites(u32 battler, u8 healthboxSpriteId)
+{
+    struct SpriteSheet sheet = {sBlankTiles, sizeof(sBlankTiles), TAG_CATCH_TILES};
+    struct SpriteTemplate tmpl = {
+        .tileTag = TAG_CATCH_TILES,
+        .paletteTag = TAG_STAT_STAGE_PAL,
+        .oam = &sOam_StatStages,
+        .anims = gDummySpriteAnimTable,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCB_Catch,
+    };
+    u8 a, b;
+    if (GetSpriteTileStartByTag(TAG_CATCH_TILES) == 0xFFFF)
+        LoadSpriteSheet(&sheet);
+    a = CreateSprite(&tmpl, 0, 0, 0);
+    if (a == MAX_SPRITES)
+        return;
+    tmpl.callback = SpriteCB_StatStagePartner;
+    b = CreateSprite(&tmpl, 0, 0, 0);
+    if (b == MAX_SPRITES)
+    {
+        DestroySprite(&gSprites[a]);
+        return;
+    }
+    gSprites[b].oam.tileNum += 4;
+    gSprites[a].sBattler = battler;
+    gSprites[a].sHealthbox = healthboxSpriteId;
+    gSprites[a].sPartner = b;
+    gSprites[a].sCatchPct = 0xFFFF;
     gSprites[a].invisible = TRUE;
     gSprites[b].invisible = TRUE;
 }
