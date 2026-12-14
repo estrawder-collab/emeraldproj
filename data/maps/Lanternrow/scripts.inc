@@ -700,6 +700,7 @@ Lanternrow_Text_DispatcherDoneToday:
 Lanternrow_EventScript_Ines::
 	lock
 	faceplayer
+	call Lanternrow_EventScript_InesSafari
 	setvar VAR_0x8004, 14
 	special AshenPhotoTest
 	goto_if_eq VAR_RESULT, TRUE, Lanternrow_EventScript_InesDone
@@ -1903,3 +1904,121 @@ Lanternrow_Text_GhostGone:
 	.string "oil stays. ({STR_VAR_1} of 5)$"
 
 @ <<< ghost
+
+@ >>> safari (tools/ashen/gen_strays.py)
+Lanternrow_EventScript_InesSafari::
+	goto_if_lt VAR_ASHEN_STORY, 17, Lanternrow_EventScript_InesSafariRet
+	setvar VAR_0x8005, VAR_ASHEN_SAFARI
+	setvar VAR_0x8004, 12
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_InesSafariGive
+	setvar VAR_0x8005, VAR_ASHEN_SAFARI
+	setvar VAR_0x8004, 13
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Lanternrow_EventScript_InesSafariRet
+	setvar VAR_0x800A, 0
+Lanternrow_EventScript_InesSafariLoop::
+	special AshenSafariNextUnpaid
+	goto_if_eq VAR_RESULT, 0xFF, Lanternrow_EventScript_InesSafariCount
+	addvar VAR_0x800A, 1
+	copyvar VAR_0x8009, VAR_RESULT
+	msgbox Lanternrow_Text_InesSafariPaid, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8009, 0, Lanternrow_EventScript_InesSafariPay0
+	goto_if_eq VAR_0x8009, 1, Lanternrow_EventScript_InesSafariPay1
+	goto_if_eq VAR_0x8009, 2, Lanternrow_EventScript_InesSafariPay2
+	goto_if_eq VAR_0x8009, 3, Lanternrow_EventScript_InesSafariPay0
+	goto_if_eq VAR_0x8009, 4, Lanternrow_EventScript_InesSafariPay1
+	goto_if_eq VAR_0x8009, 5, Lanternrow_EventScript_InesSafariPay2
+	goto_if_eq VAR_0x8009, 6, Lanternrow_EventScript_InesSafariPay0
+	goto_if_eq VAR_0x8009, 7, Lanternrow_EventScript_InesSafariPay1
+	goto_if_eq VAR_0x8009, 8, Lanternrow_EventScript_InesSafariPay2
+	goto_if_eq VAR_0x8009, 9, Lanternrow_EventScript_InesSafariPay0
+	goto_if_eq VAR_0x8009, 10, Lanternrow_EventScript_InesSafariPay1
+	goto_if_eq VAR_0x8009, 11, Lanternrow_EventScript_InesSafariPay2
+	goto Lanternrow_EventScript_InesSafariLoop
+
+Lanternrow_EventScript_InesSafariPay0::
+	giveitem ITEM_RARE_CANDY
+	goto Lanternrow_EventScript_InesSafariLoop
+
+Lanternrow_EventScript_InesSafariPay1::
+	giveitem ITEM_PP_UP
+	goto Lanternrow_EventScript_InesSafariLoop
+
+Lanternrow_EventScript_InesSafariPay2::
+	giveitem ITEM_ULTRA_BALL, 3
+	goto Lanternrow_EventScript_InesSafariLoop
+
+Lanternrow_EventScript_InesSafariCount::
+	goto_if_eq VAR_0x800A, 0, Lanternrow_EventScript_InesSafariRet
+	special AshenSafariCount
+	goto_if_eq VAR_RESULT, 12, Lanternrow_EventScript_InesSafariAll
+	buffernumberstring STR_VAR_3, VAR_RESULT
+	msgbox Lanternrow_Text_InesSafariCount, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesSafariRet::
+	return
+
+Lanternrow_EventScript_InesSafariAll::
+	msgbox Lanternrow_Text_InesSafariAll, MSGBOX_DEFAULT
+	giveitem ITEM_WIDE_LENS
+	giveitem ITEM_SCOPE_LENS
+	giveitem ITEM_ABILITY_PATCH
+	setvar VAR_0x8005, VAR_ASHEN_SAFARI
+	setvar VAR_0x8004, 13
+	special AshenBitSet
+	msgbox Lanternrow_Text_InesSafariAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesSafariGive::
+	msgbox Lanternrow_Text_InesSafariIntro, MSGBOX_DEFAULT
+	giveitem ITEM_PRESS_CAMERA
+	setvar VAR_0x8005, VAR_ASHEN_SAFARI
+	setvar VAR_0x8004, 12
+	special AshenBitSet
+	special AshenSafariCount
+	msgbox Lanternrow_Text_InesSafariHow, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_InesSafariIntro:
+	.string "INES: Before you go: the PRESS\n"
+	.string "wants pictures of the POKeMON\l"
+	.string "coming back to the roads. Proof\n"
+	.string "the city's alive.\p"
+	.string "I can't be everywhere. Take my\n"
+	.string "spare camera.$"
+
+Lanternrow_Text_InesSafariHow:
+	.string "INES: Twelve on my list, one or\n"
+	.string "two for every stretch of road.\l"
+	.string "Face a wild POKeMON and use the\n"
+	.string "camera, from the BAG or SELECT.\p"
+	.string "Start with {STR_VAR_1}, on\n"
+	.string "{STR_VAR_2}. I pay for every new\l"
+	.string "one.$"
+
+Lanternrow_Text_InesSafariPaid:
+	.string "INES: A {STR_VAR_1}! Sharp, too.\n"
+	.string "Here, for the PRESS archive.$"
+
+Lanternrow_Text_InesSafariCount:
+	.string "INES: {STR_VAR_3} of twelve on\n"
+	.string "the wall. Still missing:\l"
+	.string "{STR_VAR_1}, out on {STR_VAR_2}.$"
+
+Lanternrow_Text_InesSafariAll:
+	.string "INES: All twelve! The whole road,\n"
+	.string "alive again, on one wall. This is\l"
+	.string "going on the front page.\p"
+	.string "The PRESS can spare these. Keep\n"
+	.string "the camera.$"
+
+Lanternrow_Text_InesSafariAfter:
+	.string "INES: Keep shooting. Somebody has\n"
+	.string "to remember this part too.$"
+
+@ <<< safari

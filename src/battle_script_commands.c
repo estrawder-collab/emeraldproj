@@ -8520,8 +8520,8 @@ void HandleBattleWindow(u8 xStart, u8 yStart, u8 xEnd, u8 yEnd, u8 flags)
 void BattleCreateYesNoCursorAt(u8 cursorPosition)
 {
     u16 src[2];
-    src[0] = 1;
-    src[1] = 2;
+    src[0] = 1 | 0x5000;   // Ashen Requiem: the cursor tiles are drawn in the text palette (5), on the window's own fill
+    src[1] = 2 | 0x5000;
 
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 0x19, 9 + (2 * cursorPosition), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);
@@ -12234,8 +12234,8 @@ void BS_HandleFailedVictoryCatch(void)
 static void BattleCreateCatchOrNotCursorAt(u32 cursorPosition)
 {
     u16 src[2];
-    src[0] = 1;
-    src[1] = 2;
+    src[0] = 1 | 0x5000;   // Ashen Requiem: the cursor tiles are drawn in the text palette (5), on the window's own fill
+    src[1] = 2 | 0x5000;
 
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 0x14, 9 + (2 * cursorPosition), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);

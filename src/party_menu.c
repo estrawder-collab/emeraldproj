@@ -4997,6 +4997,9 @@ void ItemUseCB_BattleChooseMove(u8 taskId, TaskFunc task)
     gTasks[taskId].func = Task_HandleWhichMoveInput;
 }
 
+extern u16 gAshenUseCount; // item_menu.c
+bool32 AshenItemIsMultiUse(u16 item);
+
 void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
 {
     u16 hp = 0;
@@ -5043,6 +5046,18 @@ void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
         {
             PlaySE(SE_USE_ITEM);
             RemoveBagItem(item, 1);
+            // Ashen Requiem: USE SEVERAL AT ONCE (vitamins, feathers): the rest of the stack, until one does nothing
+            if (gAshenUseCount > 1 && AshenItemIsMultiUse(item) && canHeal != TRUE)
+            {
+                u32 extra;
+                for (extra = 1; extra < gAshenUseCount && CheckBagHasItem(item, 1); extra++)
+                {
+                    if (ExecuteTableBasedItemEffect(mon, item, gPartyMenu.slotId, 0))
+                        break;
+                    RemoveBagItem(item, 1);
+                }
+            }
+            gAshenUseCount = 1;
         }
         else
         {
@@ -5978,6 +5993,9 @@ static void AshenAppendScarText(struct Pokemon *mon)
     StringAppend(gStringVar4, line);
 }
 
+extern u16 gAshenUseCount; // item_menu.c
+static u8 sAshenCandiesUsed;
+
 void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
@@ -5988,11 +6006,31 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
     u8 holdEffectParam = GetItemHoldEffectParam(*itemPtr);
 
     sInitialLevel = GetMonData(mon, MON_DATA_LEVEL);
+    sAshenCandiesUsed = 0;
     if (!(B_RARE_CANDY_CAP && sInitialLevel >= GetCurrentLevelCap()))
     {
+        u32 n = gAshenUseCount > 1 ? gAshenUseCount : 1;
         BufferMonStatsToTaskData(mon, arrayPtr);
         cannotUseEffect = ExecuteTableBasedItemEffect(mon, *itemPtr, gPartyMenu.slotId, 0);
         sAshenScarStat = cannotUseEffect ? 0 : AshenApplyAshCandyScar(mon, *itemPtr);
+        // Ashen Requiem: USE SEVERAL AT ONCE (item_menu.c): the rest of the stack, until the cap or the bag runs out
+        if (!cannotUseEffect)
+        {
+            sAshenCandiesUsed = 1;
+            while (sAshenCandiesUsed < n && CheckBagHasItem(*itemPtr, sAshenCandiesUsed + 1)
+                && !(B_RARE_CANDY_CAP && GetMonData(mon, MON_DATA_LEVEL) >= GetCurrentLevelCap())
+                && GetMonData(mon, MON_DATA_LEVEL) < MAX_LEVEL
+                && !ExecuteTableBasedItemEffect(mon, *itemPtr, gPartyMenu.slotId, 0))
+            {
+                u32 scar = AshenApplyAshCandyScar(mon, *itemPtr);
+                if (scar)
+                    sAshenScarStat = scar;
+                sAshenCandiesUsed++;
+            }
+            if (sAshenCandiesUsed > 1)
+                RemoveBagItem(*itemPtr, sAshenCandiesUsed - 1);
+        }
+        gAshenUseCount = 1;
         BufferMonStatsToTaskData(mon, &ptr->data[NUM_STATS]);
     }
     else
@@ -6051,7 +6089,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
             }
             else // Exp Candies
             {
-                ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1], STR_CONV_MODE_LEFT_ALIGN, 6);
+                ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1] * (sAshenCandiesUsed > 1 ? sAshenCandiesUsed : 1), STR_CONV_MODE_LEFT_ALIGN, 7);
                 ConvertIntToDecimalStringN(gStringVar3, sFinalLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
                 StringExpandPlaceholders(gStringVar4, gText_PkmnGainedExpAndElevatedToLvVar3);
                 AshenAppendScarText(mon);
@@ -6064,7 +6102,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
         else
         {
             PlaySE(SE_USE_ITEM);
-            ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1], STR_CONV_MODE_LEFT_ALIGN, 6);
+            ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1] * (sAshenCandiesUsed > 1 ? sAshenCandiesUsed : 1), STR_CONV_MODE_LEFT_ALIGN, 7);
             StringExpandPlaceholders(gStringVar4, gText_PkmnGainedExp);
             AshenAppendScarText(mon);
             DisplayPartyMenuMessage(gStringVar4, FALSE);

@@ -758,7 +758,7 @@ void AshenDustStormNow(void)
 // sprites go first. Called from OverworldBasic before the spawners.
 static bool32 IsDecorTag(u16 tag)
 {
-    return tag >= 0x117B && tag <= 0x1184 && tag != 0x117F; // 0x117F = the Geiger marks, which mean something
+    return tag >= 0x117B && tag <= 0x1185 && tag != 0x117F; // 0x117F = the Geiger marks, which mean something
 }
 
 void AshenDecorSpriteBudget(void)
@@ -774,6 +774,18 @@ void AshenDecorSpriteBudget(void)
             DestroySprite(sp);
             used--;
         }
+    }
+}
+
+// Every decor sprite goes (CreateSprite calls this when the slots have run out).
+void AshenFreeDecorSprites(void)
+{
+    u32 i;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        struct Sprite *sp = &gSprites[i];
+        if (sp->inUse && sp->template != NULL && IsDecorTag(sp->template->tileTag))
+            DestroySprite(sp);
     }
 }
 
@@ -1040,4 +1052,118 @@ void AshenIsNightNow(void)
 {
     u32 tod = GetTimeOfDay();
     gSpecialVar_Result = tod == TIME_EVENING || tod == TIME_NIGHT;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: SPIRE NEON. HALCYON's mark on every clinic and mart roof glows teal in the evening and at night and
+// stutters now and then; on the SPIRE tower a sprite of the mark covers the old store's POKe BALL all day (steel) and
+// lights up after dark (src/data/ashen_neon.h, tools/ashen/gen_neon.py). Called from OverworldBasic.
+#include "data/ashen_neon.h"
+#define TAG_ASHEN_NEON 0x1185
+static const u16 sNeonPal[16] = {RGB(0, 0, 0), L(RGB(6, 31, 27)), L(RGB(22, 31, 31)), L(RGB(31, 30, 21)), RGB(3, 11, 11),
+                                 RGB(3, 5, 9), RGB(12, 15, 18), RGB(20, 23, 26), RGB(26, 25, 20)};
+static const struct SpriteSheet sNeonSheet = {sNeonGfx, sizeof(sNeonGfx), TAG_ASHEN_NEON};
+static const struct SpritePalette sNeonPalette = {sNeonPal, TAG_ASHEN_NEON};
+static const struct OamData sNeonOam = {
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 1,
+};
+static void SpriteCB_Neon(struct Sprite *sprite);
+static const struct SpriteTemplate sNeonTemplate = {
+    .tileTag = TAG_ASHEN_NEON,
+    .paletteTag = TAG_ASHEN_NEON,
+    .oam = &sNeonOam,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Neon,
+};
+#define nSpot    data[0]
+#define nFlicker data[1]
+#define nMapNum  data[2]
+
+static bool32 NeonNight(void)
+{
+    u32 tod = GetTimeOfDay();
+    return tod == TIME_EVENING || tod == TIME_NIGHT;
+}
+
+static bool32 NeonSpotInView(const struct AshenNeonSpot *s)
+{
+    s16 px = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.x - MAP_OFFSET;
+    s16 py = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y - MAP_OFFSET;
+    s16 x = s->px / 16, y = s->py / 16;
+    return x >= px - 9 && x <= px + 9 && y >= py - 7 && y <= py + 7;
+}
+
+static void SpriteCB_Neon(struct Sprite *sprite)
+{
+    const struct AshenNeonSpot *s = &sAshenNeonSpots[sprite->nSpot];
+    bool32 night = NeonNight();
+    u32 frame;
+    if (sprite->nMapNum != gSaveBlock1Ptr->location.mapNum || !NeonSpotInView(s) || (s->kind == 0 && !night))
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    // a stutter: a few on/off frames now and then
+    if (sprite->nFlicker > 0)
+        sprite->nFlicker--;
+    else if ((Random() % 420) == 0)
+        sprite->nFlicker = 14;
+    if (s->kind == 0)
+        frame = (sprite->nFlicker > 0 && (sprite->nFlicker & 4)) ? 1 : 0;
+    else if (!night)
+        frame = 2;
+    else
+        frame = (sprite->nFlicker > 0 && (sprite->nFlicker & 4)) ? 4 : 3;
+    sprite->oam.tileNum = sprite->sheetTileStart + frame * 4;
+}
+
+static u8 sNeonTimer;
+
+void AshenNeonUpdate(void)
+{
+    u32 i, k;
+    bool32 night;
+    if (++sNeonTimer < 8)
+        return;
+    sNeonTimer = 0;
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS) || !MapHasNaturalLight(gMapHeader.mapType))
+        return;
+    night = NeonNight();
+    for (k = 0; k < ARRAY_COUNT(sAshenNeonSpots); k++)
+    {
+        const struct AshenNeonSpot *s = &sAshenNeonSpots[k];
+        s16 x, y;
+        u8 spriteId;
+        if (s->mapNum != gSaveBlock1Ptr->location.mapNum || (s->kind == 0 && !night) || !NeonSpotInView(s))
+            continue;
+        for (i = 0; i < MAX_SPRITES; i++)
+            if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Neon && gSprites[i].nSpot == (s16)k)
+                break;
+        if (i < MAX_SPRITES)
+            continue;
+        if (GetSpriteTileStartByTag(TAG_ASHEN_NEON) == 0xFFFF && LoadSpriteSheet(&sNeonSheet) == 0)
+            return;
+        if (IndexOfSpritePaletteTag(TAG_ASHEN_NEON) == 0xFF)
+        {
+            if (LoadSpritePalette(&sNeonPalette) == 0xFF)
+                return;
+            UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_NEON));
+        }
+        if (!AshenDecorHasRoom())
+            return;
+        x = s->px / 16 + MAP_OFFSET;
+        y = s->py / 16 + MAP_OFFSET;
+        SetSpritePosToOffsetMapCoords(&x, &y, 8 + s->px % 16, 8 + s->py % 16);
+        spriteId = CreateSpriteUnchecked(&sNeonTemplate, x, y, 3);
+        if (spriteId == MAX_SPRITES)
+            return;
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        gSprites[spriteId].nSpot = k;
+        gSprites[spriteId].nMapNum = gSaveBlock1Ptr->location.mapNum;
+        SpriteCB_Neon(&gSprites[spriteId]);
+    }
 }

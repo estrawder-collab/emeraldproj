@@ -9,6 +9,7 @@ OldCinderhall_MapScripts::
 	.byte 0
 
 OldCinderhall_OnTransition:
+	call OldCinderhall_OnTransitionRebuild
 	call OldCinderhall_OnTransitionWanted
 	setflag FLAG_HIDE_CINDER_BURN
 	setflag FLAG_HIDE_CINDER_SEAL
@@ -451,6 +452,7 @@ OldCinderhall_Text_CresseliaStays:
 
 @ >>> family home (tools/ashen/gen_family_home.py)
 OldCinderhall_OnLoad:
+	call OldCinderhall_OnLoadRebuild
 	goto_if_unset FLAG_ASHEN_HOME_OPEN, OldCinderhall_OnLoadEnd
 	setmetatile 4, 8, 0x2A5, TRUE
 OldCinderhall_OnLoadEnd:
@@ -549,3 +551,601 @@ OldCinderhall_Text_WantedAfter:
 	.string "big they were.$"
 
 @ <<< wanted
+
+@ >>> rebuild (tools/ashen/gen_strays.py)
+OldCinderhall_OnLoadRebuild::
+	goto_if_lt VAR_ASHEN_STORY, 39, OldCinderhall_OnLoadRebuildEnd
+	special AshenRebuildStage
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_OnLoadRebuildBurn
+	goto_if_lt VAR_RESULT, 1, OldCinderhall_OnLoadRebuildEnd
+	call OldCinderhall_OnLoadRebuildClear
+	goto_if_lt VAR_RESULT, 2, OldCinderhall_OnLoadRebuildEnd
+	setmetatile 8, 5, 0x001, FALSE
+	setmetatile 9, 5, 0x001, FALSE
+	setmetatile 10, 5, 0x004, FALSE
+	setmetatile 11, 5, 0x001, FALSE
+	setmetatile 12, 5, 0x001, FALSE
+	setmetatile 19, 5, 0x001, FALSE
+	setmetatile 20, 5, 0x004, FALSE
+	setmetatile 21, 5, 0x001, FALSE
+	setmetatile 22, 5, 0x001, FALSE
+	setmetatile 23, 5, 0x001, FALSE
+	setmetatile 8, 6, 0x001, FALSE
+	setmetatile 9, 6, 0x001, FALSE
+	setmetatile 10, 6, 0x001, FALSE
+	setmetatile 11, 6, 0x004, FALSE
+	setmetatile 12, 6, 0x001, FALSE
+	setmetatile 19, 6, 0x001, FALSE
+	setmetatile 20, 6, 0x001, FALSE
+	setmetatile 21, 6, 0x004, FALSE
+	setmetatile 22, 6, 0x001, FALSE
+	setmetatile 23, 6, 0x001, FALSE
+	setmetatile 8, 7, 0x001, FALSE
+	setmetatile 9, 7, 0x001, FALSE
+	setmetatile 10, 7, 0x001, FALSE
+	setmetatile 11, 7, 0x001, FALSE
+	setmetatile 12, 7, 0x004, FALSE
+	setmetatile 19, 7, 0x001, FALSE
+	setmetatile 20, 7, 0x001, FALSE
+	setmetatile 21, 7, 0x001, FALSE
+	setmetatile 22, 7, 0x004, FALSE
+	setmetatile 23, 7, 0x001, FALSE
+	setmetatile 8, 8, 0x004, FALSE
+	setmetatile 9, 8, 0x001, FALSE
+	setmetatile 10, 8, 0x001, FALSE
+	setmetatile 21, 8, 0x001, FALSE
+	setmetatile 22, 8, 0x001, FALSE
+	setmetatile 23, 8, 0x004, FALSE
+	setmetatile 8, 9, 0x001, FALSE
+	setmetatile 9, 9, 0x004, FALSE
+	setmetatile 10, 9, 0x001, FALSE
+	setmetatile 21, 9, 0x001, FALSE
+	setmetatile 22, 9, 0x001, FALSE
+	setmetatile 23, 9, 0x001, FALSE
+	setmetatile 8, 10, 0x001, FALSE
+	setmetatile 9, 10, 0x001, FALSE
+	setmetatile 10, 10, 0x004, FALSE
+	setmetatile 21, 10, 0x001, FALSE
+	setmetatile 22, 10, 0x001, FALSE
+	setmetatile 23, 10, 0x001, FALSE
+	setmetatile 8, 16, 0x001, FALSE
+	setmetatile 9, 16, 0x001, FALSE
+	setmetatile 10, 16, 0x001, FALSE
+	setmetatile 21, 16, 0x004, FALSE
+	setmetatile 22, 16, 0x001, FALSE
+	setmetatile 8, 17, 0x001, FALSE
+	setmetatile 9, 17, 0x001, FALSE
+	setmetatile 10, 17, 0x001, FALSE
+	setmetatile 11, 17, 0x001, FALSE
+	setmetatile 12, 17, 0x004, FALSE
+	setmetatile 19, 17, 0x001, FALSE
+	setmetatile 20, 17, 0x001, FALSE
+	setmetatile 21, 17, 0x001, FALSE
+	setmetatile 22, 17, 0x004, FALSE
+	setmetatile 8, 18, 0x004, FALSE
+	setmetatile 9, 18, 0x001, FALSE
+	setmetatile 10, 18, 0x001, FALSE
+	setmetatile 11, 18, 0x001, FALSE
+	setmetatile 12, 18, 0x001, FALSE
+	setmetatile 19, 18, 0x001, FALSE
+	setmetatile 20, 18, 0x001, FALSE
+	setmetatile 21, 18, 0x001, FALSE
+	setmetatile 22, 18, 0x001, FALSE
+	setmetatile 8, 19, 0x001, FALSE
+	setmetatile 9, 19, 0x004, FALSE
+	setmetatile 10, 19, 0x001, FALSE
+	setmetatile 11, 19, 0x001, FALSE
+	setmetatile 12, 19, 0x001, FALSE
+	setmetatile 19, 19, 0x004, FALSE
+	setmetatile 20, 19, 0x001, FALSE
+	setmetatile 21, 19, 0x001, FALSE
+	setmetatile 22, 19, 0x001, FALSE
+	setmetatile 2, 24, 0x001, FALSE
+	setmetatile 3, 24, 0x001, FALSE
+	setmetatile 4, 24, 0x004, FALSE
+	setmetatile 5, 24, 0x001, FALSE
+	setmetatile 2, 25, 0x001, FALSE
+	setmetatile 3, 25, 0x001, FALSE
+	setmetatile 4, 25, 0x001, FALSE
+	setmetatile 5, 25, 0x004, FALSE
+	setmetatile 11, 25, 0x001, FALSE
+	setmetatile 12, 25, 0x001, FALSE
+	setmetatile 13, 25, 0x001, FALSE
+	setmetatile 2, 26, 0x001, FALSE
+	setmetatile 3, 26, 0x001, FALSE
+	setmetatile 4, 26, 0x001, FALSE
+	setmetatile 5, 26, 0x001, FALSE
+	setmetatile 11, 26, 0x004, FALSE
+	setmetatile 12, 26, 0x001, FALSE
+	setmetatile 13, 26, 0x001, FALSE
+	setmetatile 2, 27, 0x004, FALSE
+	setmetatile 3, 27, 0x001, FALSE
+	setmetatile 4, 27, 0x001, FALSE
+	setmetatile 5, 27, 0x001, FALSE
+	setmetatile 11, 27, 0x001, FALSE
+	setmetatile 12, 27, 0x004, FALSE
+	setmetatile 13, 27, 0x001, FALSE
+	goto OldCinderhall_OnLoadRebuildEnd
+OldCinderhall_OnLoadRebuildBurn::
+	goto_if_lt VAR_RESULT, 2, OldCinderhall_OnLoadRebuildEnd
+	call OldCinderhall_OnLoadRebuildClear
+OldCinderhall_OnLoadRebuildEnd::
+	return
+
+OldCinderhall_OnLoadRebuildClear::
+	setmetatile 5, 13, 0x223, FALSE
+	setmetatile 6, 13, 0x223, FALSE
+	setmetatile 27, 13, 0x223, FALSE
+	setmetatile 28, 13, 0x223, FALSE
+	setmetatile 15, 19, 0x223, FALSE
+	setmetatile 16, 19, 0x223, FALSE
+	setmetatile 22, 22, 0x223, FALSE
+	setmetatile 23, 22, 0x223, FALSE
+	setmetatile 25, 10, 0x218, FALSE
+	setmetatile 26, 10, 0x218, FALSE
+	setmetatile 25, 11, 0x218, FALSE
+	setmetatile 26, 11, 0x218, FALSE
+	setmetatile 9, 20, 0x218, FALSE
+	setmetatile 10, 20, 0x218, FALSE
+	setmetatile 9, 21, 0x223, FALSE
+	setmetatile 10, 21, 0x223, FALSE
+	return
+
+OldCinderhall_OnTransitionRebuild::
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	setflag FLAG_TEMP_14
+	setflag FLAG_TEMP_15
+	goto_if_lt VAR_ASHEN_STORY, 39, OldCinderhall_OnTransitionRebuildEnd
+	special AshenRebuildStage
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_OnTransitionRebuildBurn
+	goto_if_lt VAR_RESULT, 3, OldCinderhall_OnTransitionRebuildEnd
+	clearflag FLAG_TEMP_12
+	goto_if_lt VAR_RESULT, 4, OldCinderhall_OnTransitionRebuildEnd
+	clearflag FLAG_TEMP_14
+	goto OldCinderhall_OnTransitionRebuildEnd
+OldCinderhall_OnTransitionRebuildBurn::
+	goto_if_lt VAR_RESULT, 1, OldCinderhall_OnTransitionRebuildEnd
+	clearflag FLAG_TEMP_11
+	goto_if_lt VAR_RESULT, 3, OldCinderhall_OnTransitionRebuildEnd
+	clearflag FLAG_TEMP_13
+	goto_if_lt VAR_RESULT, 4, OldCinderhall_OnTransitionRebuildEnd
+	clearflag FLAG_TEMP_15
+OldCinderhall_OnTransitionRebuildEnd::
+	return
+
+OldCinderhall_EventScript_Rebuild::
+	lock
+	faceplayer
+	call OldCinderhall_EventScript_RebuildRewards
+	special AshenRebuildStage
+	goto_if_eq VAR_RESULT, 4, OldCinderhall_EventScript_RebuildDone
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildIntroBurn
+	msgbox OldCinderhall_Text_RebuildIntroSeal, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildStatus
+OldCinderhall_EventScript_RebuildIntroBurn::
+	msgbox OldCinderhall_Text_RebuildIntroBurn, MSGBOX_DEFAULT
+OldCinderhall_EventScript_RebuildStatus::
+	special AshenRebuildStage
+	goto_if_eq VAR_0x8006, 1, OldCinderhall_EventScript_RebuildNameSeal0
+	goto_if_eq VAR_0x8006, 2, OldCinderhall_EventScript_RebuildNameSeal1
+	goto_if_eq VAR_0x8006, 3, OldCinderhall_EventScript_RebuildNameSeal2
+	goto_if_eq VAR_0x8006, 4, OldCinderhall_EventScript_RebuildNameSeal3
+	goto OldCinderhall_EventScript_RebuildMenu
+OldCinderhall_EventScript_RebuildNameSeal0::
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildNameBurn0
+	bufferstring STR_VAR_2, OldCinderhall_Text_RebuildStageSeal0
+	goto OldCinderhall_EventScript_RebuildMenu
+OldCinderhall_EventScript_RebuildNameBurn0::
+	bufferstring STR_VAR_2, OldCinderhall_Text_RebuildStageBurn0
+	goto OldCinderhall_EventScript_RebuildMenu
+OldCinderhall_EventScript_RebuildNameSeal1::
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildNameBurn1
+	bufferstring STR_VAR_2, OldCinderhall_Text_RebuildStageSeal1
+	goto OldCinderhall_EventScript_RebuildMenu
+OldCinderhall_EventScript_RebuildNameBurn1::
+	bufferstring STR_VAR_2, OldCinderhall_Text_RebuildStageBurn1
+	goto OldCinderhall_EventScript_RebuildMenu
+OldCinderhall_EventScript_RebuildNameSeal2::
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildNameBurn2
+	bufferstring STR_VAR_2, OldCinderhall_Text_RebuildStageSeal2
+	goto OldCinderhall_EventScript_RebuildMenu
+OldCinderhall_EventScript_RebuildNameBurn2::
+	bufferstring STR_VAR_2, OldCinderhall_Text_RebuildStageBurn2
+	goto OldCinderhall_EventScript_RebuildMenu
+OldCinderhall_EventScript_RebuildNameSeal3::
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildNameBurn3
+	bufferstring STR_VAR_2, OldCinderhall_Text_RebuildStageSeal3
+	goto OldCinderhall_EventScript_RebuildMenu
+OldCinderhall_EventScript_RebuildNameBurn3::
+	bufferstring STR_VAR_2, OldCinderhall_Text_RebuildStageBurn3
+	goto OldCinderhall_EventScript_RebuildMenu
+OldCinderhall_EventScript_RebuildMenu::
+	showmoneybox 19, 0
+	message OldCinderhall_Text_RebuildNeed
+	waitmessage
+	dynmultipush OldCinderhall_Text_RebuildGive0, 1
+	dynmultipush OldCinderhall_Text_RebuildGive1, 2
+	dynmultipush OldCinderhall_Text_RebuildGive2, 3
+	dynmultipush OldCinderhall_Text_RebuildGive3, 4
+	dynmultipush OldCinderhall_Text_RebuildGiveValuables, 5
+	dynmultipush OldCinderhall_Text_RebuildGiveNone, 0
+	dynmultistack 0, 0, FALSE, 6, FALSE, 1, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 1, OldCinderhall_EventScript_RebuildMoney0
+	goto_if_eq VAR_RESULT, 2, OldCinderhall_EventScript_RebuildMoney1
+	goto_if_eq VAR_RESULT, 3, OldCinderhall_EventScript_RebuildMoney2
+	goto_if_eq VAR_RESULT, 4, OldCinderhall_EventScript_RebuildMoney3
+	goto_if_eq VAR_RESULT, 5, OldCinderhall_EventScript_RebuildValuables
+	hidemoneybox
+	msgbox OldCinderhall_Text_RebuildBye, MSGBOX_DEFAULT
+	release
+	end
+
+OldCinderhall_EventScript_RebuildMoney0::
+	checkmoney 1000
+	goto_if_eq VAR_RESULT, FALSE, OldCinderhall_EventScript_RebuildPoor
+	removemoney 1000
+	updatemoneybox
+	playse SE_SHOP
+	setvar VAR_0x8004, 10
+	special AshenRebuildAdd
+	msgbox OldCinderhall_Text_RebuildThanks, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildAfterGift
+
+OldCinderhall_Text_RebuildGive0:
+	.string "¥1,000$"
+
+OldCinderhall_EventScript_RebuildMoney1::
+	checkmoney 5000
+	goto_if_eq VAR_RESULT, FALSE, OldCinderhall_EventScript_RebuildPoor
+	removemoney 5000
+	updatemoneybox
+	playse SE_SHOP
+	setvar VAR_0x8004, 50
+	special AshenRebuildAdd
+	msgbox OldCinderhall_Text_RebuildThanks, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildAfterGift
+
+OldCinderhall_Text_RebuildGive1:
+	.string "¥5,000$"
+
+OldCinderhall_EventScript_RebuildMoney2::
+	checkmoney 10000
+	goto_if_eq VAR_RESULT, FALSE, OldCinderhall_EventScript_RebuildPoor
+	removemoney 10000
+	updatemoneybox
+	playse SE_SHOP
+	setvar VAR_0x8004, 100
+	special AshenRebuildAdd
+	msgbox OldCinderhall_Text_RebuildThanks, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildAfterGift
+
+OldCinderhall_Text_RebuildGive2:
+	.string "¥10,000$"
+
+OldCinderhall_EventScript_RebuildMoney3::
+	checkmoney 50000
+	goto_if_eq VAR_RESULT, FALSE, OldCinderhall_EventScript_RebuildPoor
+	removemoney 50000
+	updatemoneybox
+	playse SE_SHOP
+	setvar VAR_0x8004, 500
+	special AshenRebuildAdd
+	msgbox OldCinderhall_Text_RebuildThanks, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildAfterGift
+
+OldCinderhall_Text_RebuildGive3:
+	.string "¥50,000$"
+
+OldCinderhall_Text_RebuildGiveValuables:
+	.string "VALUABLES$"
+
+OldCinderhall_Text_RebuildGiveNone:
+	.string "NOTHING$"
+
+OldCinderhall_EventScript_RebuildPoor::
+	msgbox OldCinderhall_Text_RebuildPoor, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildStatus
+
+OldCinderhall_EventScript_RebuildValuables::
+	special AshenRebuildValuables
+	goto_if_eq VAR_RESULT, 0, OldCinderhall_EventScript_RebuildNoValuables
+	msgbox OldCinderhall_Text_RebuildValuablesAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldCinderhall_EventScript_RebuildStatus
+	special AshenRebuildDonateValuables
+	playse SE_SHOP
+	msgbox OldCinderhall_Text_RebuildThanks, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildAfterGift
+
+OldCinderhall_EventScript_RebuildNoValuables::
+	msgbox OldCinderhall_Text_RebuildNoValuables, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildStatus
+
+OldCinderhall_EventScript_RebuildAfterGift::
+	special AshenRebuildStage
+	goto_if_le VAR_RESULT, VAR_0x8005, OldCinderhall_EventScript_RebuildStatus
+	hidemoneybox
+	call OldCinderhall_EventScript_RebuildRewards
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special AshenMT_RefreshMapInPlace
+	waitstate
+	release
+	end
+
+OldCinderhall_EventScript_RebuildRewards::
+	special AshenRebuildStage
+	goto_if_le VAR_RESULT, VAR_0x8005, OldCinderhall_EventScript_RebuildRewardsEnd
+	goto_if_eq VAR_0x8005, 0, OldCinderhall_EventScript_RebuildStage0
+	goto_if_eq VAR_0x8005, 1, OldCinderhall_EventScript_RebuildStage1
+	goto_if_eq VAR_0x8005, 2, OldCinderhall_EventScript_RebuildStage2
+	goto_if_eq VAR_0x8005, 3, OldCinderhall_EventScript_RebuildStage3
+OldCinderhall_EventScript_RebuildRewardsEnd::
+	return
+
+OldCinderhall_EventScript_RebuildStage0::
+	playfanfare MUS_OBTAIN_BADGE
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildStage0Burn
+	msgbox OldCinderhall_Text_RebuildDoneSeal0, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildStage0Give
+OldCinderhall_EventScript_RebuildStage0Burn::
+	msgbox OldCinderhall_Text_RebuildDoneBurn0, MSGBOX_DEFAULT
+OldCinderhall_EventScript_RebuildStage0Give::
+	waitfanfare
+	giveitem ITEM_RARE_CANDY, 3
+	special AshenRebuildMarkRewarded
+	goto OldCinderhall_EventScript_RebuildRewards
+
+OldCinderhall_Text_RebuildDoneSeal0:
+	.string "ROSALIND: The tow trucks came at\n"
+	.string "dawn. Every wreck, every burnt\l"
+	.string "thicket, gone. You can see the\n"
+	.string "street now!$"
+
+OldCinderhall_Text_RebuildDoneBurn0:
+	.string "ASHFORD: Four braziers on the\n"
+	.string "avenue, lit and fed. The fire\l"
+	.string "walks the road again.$"
+
+OldCinderhall_Text_RebuildStageSeal0:
+	.string "CLEAR THE STREETS$"
+
+OldCinderhall_Text_RebuildStageBurn0:
+	.string "LIGHT THE BRAZIERS$"
+
+OldCinderhall_EventScript_RebuildStage1::
+	playfanfare MUS_OBTAIN_BADGE
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildStage1Burn
+	msgbox OldCinderhall_Text_RebuildDoneSeal1, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildStage1Give
+OldCinderhall_EventScript_RebuildStage1Burn::
+	msgbox OldCinderhall_Text_RebuildDoneBurn1, MSGBOX_DEFAULT
+OldCinderhall_EventScript_RebuildStage1Give::
+	waitfanfare
+	giveitem ITEM_PP_MAX, 2
+	special AshenRebuildMarkRewarded
+	goto OldCinderhall_EventScript_RebuildRewards
+
+OldCinderhall_Text_RebuildDoneSeal1:
+	.string "ROSALIND: Grass seed in every\n"
+	.string "yard, and the first flowers\l"
+	.string "already. GARDENSHADE sent the\n"
+	.string "seed. FERN says hello.$"
+
+OldCinderhall_Text_RebuildDoneBurn1:
+	.string "ASHFORD: The pilgrim road is\n"
+	.string "clear. No more wrecks between the\l"
+	.string "faithful and the stone.$"
+
+OldCinderhall_Text_RebuildStageSeal1:
+	.string "GREEN THE YARDS$"
+
+OldCinderhall_Text_RebuildStageBurn1:
+	.string "CLEAR THE PILGRIM ROAD$"
+
+OldCinderhall_EventScript_RebuildStage2::
+	playfanfare MUS_OBTAIN_BADGE
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildStage2Burn
+	msgbox OldCinderhall_Text_RebuildDoneSeal2, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildStage2Give
+OldCinderhall_EventScript_RebuildStage2Burn::
+	msgbox OldCinderhall_Text_RebuildDoneBurn2, MSGBOX_DEFAULT
+OldCinderhall_EventScript_RebuildStage2Give::
+	waitfanfare
+	giveitem ITEM_ABILITY_PATCH
+	special AshenRebuildMarkRewarded
+	goto OldCinderhall_EventScript_RebuildRewards
+
+OldCinderhall_Text_RebuildDoneSeal2:
+	.string "ROSALIND: Three families have\n"
+	.string "their keys back. Three! We had a\l"
+	.string "party in the street last night.$"
+
+OldCinderhall_Text_RebuildDoneBurn2:
+	.string "ASHFORD: They come now. Every day\n"
+	.string "a few more, carrying their lamps.\l"
+	.string "The faithful gather.$"
+
+OldCinderhall_Text_RebuildStageSeal2:
+	.string "OPEN THE HOUSES$"
+
+OldCinderhall_Text_RebuildStageBurn2:
+	.string "GATHER THE FAITHFUL$"
+
+OldCinderhall_EventScript_RebuildStage3::
+	playfanfare MUS_OBTAIN_BADGE
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildStage3Burn
+	msgbox OldCinderhall_Text_RebuildDoneSeal3, MSGBOX_DEFAULT
+	goto OldCinderhall_EventScript_RebuildStage3Give
+OldCinderhall_EventScript_RebuildStage3Burn::
+	msgbox OldCinderhall_Text_RebuildDoneBurn3, MSGBOX_DEFAULT
+OldCinderhall_EventScript_RebuildStage3Give::
+	waitfanfare
+	giveitem ITEM_GOLD_BOTTLE_CAP, 2
+	special AshenRebuildMarkRewarded
+	goto OldCinderhall_EventScript_RebuildRewards
+
+OldCinderhall_Text_RebuildDoneSeal3:
+	.string "ROSALIND: That's it. That's the\n"
+	.string "last of it. OLD CINDERHALL is a\l"
+	.string "town again. Not what it was.\n"
+	.string "Something new. Ours.$"
+
+OldCinderhall_Text_RebuildDoneBurn3:
+	.string "ASHFORD: The shrine is raised.\n"
+	.string "The memorial burns with candles\l"
+	.string "that will never go out. The ash\n"
+	.string "is honoured.$"
+
+OldCinderhall_Text_RebuildStageSeal3:
+	.string "HOME AGAIN$"
+
+OldCinderhall_Text_RebuildStageBurn3:
+	.string "RAISE THE SHRINE$"
+
+OldCinderhall_EventScript_RebuildDone::
+	goto_if_set FLAG_REQUIEM_BURN, OldCinderhall_EventScript_RebuildDoneBurn
+	msgbox OldCinderhall_Text_RebuildAllSeal, MSGBOX_DEFAULT
+	release
+	end
+OldCinderhall_EventScript_RebuildDoneBurn::
+	msgbox OldCinderhall_Text_RebuildAllBurn, MSGBOX_DEFAULT
+	release
+	end
+
+OldCinderhall_Text_RebuildIntroSeal:
+	.string "ROSALIND: LANTERN PRESS\n"
+	.string "rebuilding committee. We're\l"
+	.string "bringing OLD CINDERHALL back, one\n"
+	.string "street at a time.\p"
+	.string "Money helps. So do valuables:\n"
+	.string "nuggets, pearls, relics. We sell\l"
+	.string "them on for timber and glass.$"
+
+OldCinderhall_Text_RebuildIntroBurn:
+	.string "ASHFORD: The Covenant raises a\n"
+	.string "shrine here, where the fire first\l"
+	.string "answered. Every gift feeds the\n"
+	.string "flame.\p"
+	.string "Coin, or treasures: nuggets,\n"
+	.string "pearls, old relics. The faithful\l"
+	.string "turn them into fire.$"
+
+OldCinderhall_Text_RebuildNeed:
+	.string "Next: {STR_VAR_2}. It needs\n"
+	.string "¥{STR_VAR_3} more. Will you give?$"
+
+OldCinderhall_Text_RebuildThanks:
+	.string "Thank you. Every bit goes into\n"
+	.string "the town.$"
+
+OldCinderhall_Text_RebuildPoor:
+	.string "You don't have that much on you.$"
+
+OldCinderhall_Text_RebuildNoValuables:
+	.string "You're not carrying anything of\n"
+	.string "value. Nuggets, pearls, stardust,\l"
+	.string "relics: those all help.$"
+
+OldCinderhall_Text_RebuildValuablesAsk:
+	.string "Give every valuable in your BAG?\n"
+	.string "They're worth ¥{STR_VAR_2} to us.$"
+
+OldCinderhall_Text_RebuildBye:
+	.string "Come back any time. The town will\n"
+	.string "still be here. That's the point.$"
+
+OldCinderhall_Text_RebuildAllSeal:
+	.string "ROSALIND: OLD CINDERHALL is home\n"
+	.string "again. Go and walk it. That's all\l"
+	.string "the thanks we need.$"
+
+OldCinderhall_Text_RebuildAllBurn:
+	.string "ASHFORD: The shrine burns. Go to\n"
+	.string "the stone and see. The ash is\l"
+	.string "remembered.$"
+
+OldCinderhall_EventScript_RebuildCarpenter::
+	msgbox OldCinderhall_EventScript_RebuildCarpenterText, MSGBOX_NPC
+	end
+
+OldCinderhall_EventScript_RebuildCarpenterText:
+	.string "CARPENTER: New roof beams on the\n"
+	.string "old bakery. Smell that? Sawdust\l"
+	.string "instead of ash.$"
+
+OldCinderhall_EventScript_RebuildSweeper::
+	msgbox OldCinderhall_EventScript_RebuildSweeperText, MSGBOX_NPC
+	end
+
+OldCinderhall_EventScript_RebuildSweeperText:
+	.string "NEIGHBOUR: I swept this step\n"
+	.string "every morning for twenty years.\l"
+	.string "Eight years off. My arm\n"
+	.string "remembers.$"
+
+OldCinderhall_EventScript_RebuildKid::
+	msgbox OldCinderhall_EventScript_RebuildKidText, MSGBOX_NPC
+	end
+
+OldCinderhall_EventScript_RebuildKidText:
+	.string "BOY: My gran says this was her\n"
+	.string "street. Now it's mine too!$"
+
+OldCinderhall_EventScript_RebuildMother::
+	msgbox OldCinderhall_EventScript_RebuildMotherText, MSGBOX_NPC
+	end
+
+OldCinderhall_EventScript_RebuildMotherText:
+	.string "MOTHER: We were in the camp the\n"
+	.string "whole forty days. Now we're home.\l"
+	.string "Really home.$"
+
+OldCinderhall_EventScript_RebuildElder::
+	msgbox OldCinderhall_EventScript_RebuildElderText, MSGBOX_NPC
+	end
+
+OldCinderhall_EventScript_RebuildElderText:
+	.string "ELDER: Four hundred and twelve\n"
+	.string "names on that stone. Tonight\l"
+	.string "there are lights in the windows\n"
+	.string "again. Both are true.$"
+
+OldCinderhall_EventScript_RebuildFiddler::
+	msgbox OldCinderhall_EventScript_RebuildFiddlerText, MSGBOX_NPC
+	end
+
+OldCinderhall_EventScript_RebuildFiddlerText:
+	.string "FIDDLER: First tune on the square\n"
+	.string "since 03:12. Requests? Anything\l"
+	.string "but the Requiem.$"
+
+OldCinderhall_EventScript_RebuildPilgrim1::
+	msgbox OldCinderhall_EventScript_RebuildPilgrim1Text, MSGBOX_NPC
+	end
+
+OldCinderhall_EventScript_RebuildPilgrim1Text:
+	.string "PILGRIM: We walked from the Spire\n"
+	.string "with our lamps lit. The fire\l"
+	.string "remembers this road.$"
+
+OldCinderhall_EventScript_RebuildPilgrim2::
+	msgbox OldCinderhall_EventScript_RebuildPilgrim2Text, MSGBOX_NPC
+	end
+
+OldCinderhall_EventScript_RebuildPilgrim2Text:
+	.string "PILGRIM: My daughter's name is on\n"
+	.string "the stone. I bring her an ember\l"
+	.string "every year.$"
+
+OldCinderhall_EventScript_RebuildAttendant::
+	msgbox OldCinderhall_EventScript_RebuildAttendantText, MSGBOX_NPC
+	end
+
+OldCinderhall_EventScript_RebuildAttendantText:
+	.string "ATTENDANT: The shrine stays lit.\n"
+	.string "Night and day. Someone must\l"
+	.string "always be awake for them.$"
+
+@ <<< rebuild

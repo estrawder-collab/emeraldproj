@@ -584,3 +584,53 @@ HollowRoad_OnTransitionRoamerEnd::
 	return
 
 @ <<< roamer
+
+@ >>> treasure (tools/ashen/gen_strays.py)
+HollowRoad_EventScript_Treasure::
+	lockall
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, HollowRoad_EventScript_TreasureNothing
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 10
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, HollowRoad_EventScript_TreasureDug
+	msgbox HollowRoad_Text_TreasureDig, MSGBOX_DEFAULT
+	playse SE_M_DIG
+	waitse
+	delay 20
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 10
+	special AshenBitSet
+	msgbox HollowRoad_Text_TreasureFound, MSGBOX_DEFAULT
+	giveitem ITEM_PP_MAX, 3
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	call EventScript_AshenTreasureCheckAll
+	releaseall
+	end
+
+HollowRoad_EventScript_TreasureDug::
+	msgbox HollowRoad_Text_TreasureFilled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HollowRoad_EventScript_TreasureNothing::
+	releaseall
+	end
+
+HollowRoad_Text_TreasureDig:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The ground here matches the X on\n"
+	.string "the map scrap. {PLAYER} digs into\l"
+	.string "the ash...$"
+
+HollowRoad_Text_TreasureFound:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A rusted tin box, sealed with\n"
+	.string "wax. Inside, wrapped in\l"
+	.string "oilcloth...$"
+
+HollowRoad_Text_TreasureFilled:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hole where the cache was,\n"
+	.string "filled back in.$"
+
+@ <<< treasure

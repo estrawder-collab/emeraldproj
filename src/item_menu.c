@@ -1915,11 +1915,78 @@ static void RemoveContextWindow(void)
         BagMenu_RemoveWindow(ITEMWIN_2x3);
 }
 
+// Ashen Requiem: USE SEVERAL AT ONCE. Rare Candies, EXP. and ASH CANDIES, vitamins and feathers ask "Use how many?"
+// first when you have more than one; the party menu then applies that many to the POKeMON you pick (party_menu.c,
+// gAshenUseCount; it stops early at the level cap or when one more would do nothing).
+u16 gAshenUseCount;
+static const u8 sText_AshenUseHowMany[] = _("Use how many\n{STR_VAR_1}?");
+
+bool32 AshenItemIsMultiUse(u16 item)
+{
+    return item == ITEM_RARE_CANDY
+        || (item >= ITEM_EXP_CANDY_XS && item <= ITEM_EXP_CANDY_XL)
+        || (item >= ITEM_DIM_ASH_CANDY && item <= ITEM_MOLTEN_ASH_CANDY)
+        || (item >= ITEM_HP_UP && item <= ITEM_CARBOS)
+        || (item >= ITEM_HEALTH_FEATHER && item <= ITEM_SWIFT_FEATHER);
+}
+
+static void ItemMenu_DoUseOutOfBattle(u8 taskId);
+
+static void Task_AshenChooseHowManyToUse(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (AdjustQuantityAccordingToDPadInput(&tItemCount, tQuantity) == TRUE)
+    {
+        PrintItemQuantity(gBagMenu->windowIds[ITEMWIN_QUANTITY], tItemCount);
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        BagMenu_RemoveWindow(ITEMWIN_QUANTITY);
+        gAshenUseCount = tItemCount;
+        ItemMenu_DoUseOutOfBattle(taskId);
+    }
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        BagMenu_RemoveWindow(ITEMWIN_QUANTITY);
+        gAshenUseCount = 1;
+        PrintItemDescription(tListPosition);
+        BagMenu_PrintCursor(tListTaskId, COLORID_NORMAL);
+        ReturnToItemList(taskId);
+    }
+}
+
 static void ItemMenu_UseOutOfBattle(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    gAshenUseCount = 1;
+    if (GetItemFieldFunc(gSpecialVar_ItemId) && AshenItemIsMultiUse(gSpecialVar_ItemId) && tQuantity > 1
+     && CalculatePlayerPartyCount() != 0)
+    {
+        u8 *end;
+        RemoveContextWindow();
+        tItemCount = 1;
+        end = CopyItemNameHandlePlural(gSpecialVar_ItemId, gStringVar1, 2);
+        WrapFontIdToFit(gStringVar1, end, FONT_NORMAL, WindowWidthPx(WIN_DESCRIPTION) - 10 - 6);
+        StringExpandPlaceholders(gStringVar4, sText_AshenUseHowMany);
+        FillWindowPixelBuffer(WIN_DESCRIPTION, PIXEL_FILL(0));
+        BagMenu_Print(WIN_DESCRIPTION, FONT_NORMAL, gStringVar4, 3, 1, 0, 0, 0, COLORID_NORMAL);
+        AddItemQuantityWindow(ITEMWIN_QUANTITY);
+        gTasks[taskId].func = Task_AshenChooseHowManyToUse;
+        return;
+    }
+    ItemMenu_DoUseOutOfBattle(taskId);
+}
+
+static void ItemMenu_DoUseOutOfBattle(u8 taskId)
 {
     if (GetItemFieldFunc(gSpecialVar_ItemId))
     {
-        RemoveContextWindow();
+        if (gTasks[taskId].func != Task_AshenChooseHowManyToUse)
+            RemoveContextWindow();
         if (CalculatePlayerPartyCount() == 0 && GetItemType(gSpecialVar_ItemId) == ITEM_USE_PARTY_MENU)
         {
             PrintThereIsNoPokemon(taskId);

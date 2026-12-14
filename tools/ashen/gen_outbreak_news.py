@@ -15,8 +15,11 @@ def main():
         gl.place(m, 'LOCALID_NEWSBOY_' + gl.re.sub(r'(?<!^)([A-Z])', r'_\1', m).upper(), 'OBJ_EVENT_GFX_BOY_2', t, 'EventScript_AshenNewsboy')
     s = '@ Ashen Requiem: PRESS NEWSBOYS (tools/ashen/gen_outbreak_news.py).\n\n'
     s += 'EventScript_AshenNewsboy::\n\tlock\n\tfaceplayer\n\tspecial AshenOutbreakBuffer\n'
-    s += '\tgoto_if_eq VAR_RESULT, FALSE, AshenNews_Quiet\n\tmsgbox AshenNews_Text_Swarm, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
-    s += 'AshenNews_Quiet::\n\tmsgbox AshenNews_Text_Quiet, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
+    s += '\tgoto_if_eq VAR_RESULT, FALSE, AshenNews_Quiet\n\tmsgbox AshenNews_Text_Swarm, MSGBOX_DEFAULT\n\tgoto AshenNews_Code\n\n'
+    s += 'AshenNews_Quiet::\n\tmsgbox AshenNews_Text_Quiet, MSGBOX_DEFAULT\n'
+    # round 22: page four's HALCYON NET code (src/ashen_daily_code.c)
+    s += 'AshenNews_Code::\n\tspecial AshenDailyCodeBuffer\n\tmsgbox AshenNews_Text_Code, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
+    s += text('AshenNews_Text_Code', ['And page four\'s HALCYON NET code today is {STR_VAR_3}! Type it at any PC under PASSWORDS. Folk say it opens a supply locker: {STR_VAR_2}!'])
     s += text('AshenNews_Text_Swarm', ['EXTRA, EXTRA! The LANTERN PRESS wildlife desk reports a swarm of {STR_VAR_1} on {STR_VAR_2}!',
                                        'Get out there before it moves on! Swarms only last the day.'])
     s += text('AshenNews_Text_Quiet', ['Quiet day at the PRESS. No swarms reported. Come back tomorrow, there\'s always tomorrow!'])

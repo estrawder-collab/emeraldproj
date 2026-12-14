@@ -1142,6 +1142,12 @@ static u8 SaveConfirmSaveCallback(void)
     {
         ShowSaveMessage(gText_BattlePyramidConfirmRest, SaveYesNoCallback);
     }
+    else if (!gDifferentSaveFile)
+    {
+        // Ashen Requiem: QUICK SAVE. One press saves; the confirm and overwrite questions only come up when the cartridge
+        // holds a different adventure (a new game started over an old save).
+        sSaveDialogCallback = SaveSavingMessageCallback;
+    }
     else
     {
         ShowSaveMessage(gText_ConfirmSave, SaveYesNoCallback);

@@ -953,3 +953,53 @@ Glassfields_OnTransitionDustEnd::
 	return
 
 @ <<< dust
+
+@ >>> treasure (tools/ashen/gen_strays.py)
+Glassfields_EventScript_Treasure::
+	lockall
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 1
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_EventScript_TreasureNothing
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 9
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Glassfields_EventScript_TreasureDug
+	msgbox Glassfields_Text_TreasureDig, MSGBOX_DEFAULT
+	playse SE_M_DIG
+	waitse
+	delay 20
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 9
+	special AshenBitSet
+	msgbox Glassfields_Text_TreasureFound, MSGBOX_DEFAULT
+	giveitem ITEM_GOLD_BOTTLE_CAP
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	call EventScript_AshenTreasureCheckAll
+	releaseall
+	end
+
+Glassfields_EventScript_TreasureDug::
+	msgbox Glassfields_Text_TreasureFilled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Glassfields_EventScript_TreasureNothing::
+	releaseall
+	end
+
+Glassfields_Text_TreasureDig:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The ground here matches the X on\n"
+	.string "the map scrap. {PLAYER} digs into\l"
+	.string "the ash...$"
+
+Glassfields_Text_TreasureFound:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A rusted tin box, sealed with\n"
+	.string "wax. Inside, wrapped in\l"
+	.string "oilcloth...$"
+
+Glassfields_Text_TreasureFilled:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hole where the cache was,\n"
+	.string "filled back in.$"
+
+@ <<< treasure

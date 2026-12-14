@@ -1666,6 +1666,30 @@ static void ItemUseOnFieldCB_PirateRadio(u8 taskId)
     DestroyTask(taskId);
 }
 
+// Ashen Requiem: the PRESS CAMERA (photo safari, src/ashen_photos.c + tools/ashen/gen_safari.py)
+extern const u8 EventScript_AshenCamera[];
+static void ItemUseOnFieldCB_PressCamera(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_AshenCamera);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_PressCamera(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_PressCamera;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gTasks[taskId].func = ItemUseOnFieldCB_PressCamera;
+    }
+}
+
 void ItemUseOutOfBattle_PirateRadio(u8 taskId)
 {
     if (!gTasks[taskId].tUsingRegisteredKeyItem)

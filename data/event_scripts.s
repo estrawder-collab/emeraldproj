@@ -1854,5 +1854,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/ashen_cafe.inc"
 	.include "data/scripts/ashen_news.inc"
 	.include "data/scripts/ashen_shuttle.inc"
+	.include "data/scripts/ashen_treasure.inc"
+	.include "data/scripts/ashen_safari.inc"
 	.include "data/scripts/ashen_ghost.inc"
 	.include "data/scripts/ashen_bugcontest.inc"

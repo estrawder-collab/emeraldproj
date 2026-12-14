@@ -392,8 +392,11 @@ void AshenBattleTimeOfDay(void)
         return;
     switch (GetTimeOfDay())
     {
+    case TIME_MORNING:
+        rm = 248, gm = 210, bm = 200;   // pink-gold dawn
+        break;
     case TIME_EVENING:
-        rm = 256, gm = 212, bm = 176;
+        rm = 256, gm = 180, bm = 132;   // ember dusk
         break;
     case TIME_NIGHT:
         rm = 132, gm = 146, bm = 196;

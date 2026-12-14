@@ -553,3 +553,53 @@ SpireRoad_Text_Exhibit4Taken:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You pack it carefully away.$"
 
 @ <<< exhibits
+
+@ >>> treasure (tools/ashen/gen_strays.py)
+SpireRoad_EventScript_Treasure::
+	lockall
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 3
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, SpireRoad_EventScript_TreasureNothing
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 11
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, SpireRoad_EventScript_TreasureDug
+	msgbox SpireRoad_Text_TreasureDig, MSGBOX_DEFAULT
+	playse SE_M_DIG
+	waitse
+	delay 20
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 11
+	special AshenBitSet
+	msgbox SpireRoad_Text_TreasureFound, MSGBOX_DEFAULT
+	giveitem ITEM_BIG_NUGGET
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	call EventScript_AshenTreasureCheckAll
+	releaseall
+	end
+
+SpireRoad_EventScript_TreasureDug::
+	msgbox SpireRoad_Text_TreasureFilled, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SpireRoad_EventScript_TreasureNothing::
+	releaseall
+	end
+
+SpireRoad_Text_TreasureDig:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The ground here matches the X on\n"
+	.string "the map scrap. {PLAYER} digs into\l"
+	.string "the ash...$"
+
+SpireRoad_Text_TreasureFound:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A rusted tin box, sealed with\n"
+	.string "wax. Inside, wrapped in\l"
+	.string "oilcloth...$"
+
+SpireRoad_Text_TreasureFilled:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hole where the cache was,\n"
+	.string "filled back in.$"
+
+@ <<< treasure

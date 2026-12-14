@@ -431,10 +431,22 @@ static void SortSprites(u32 *spritePriorities, s32 n)
     InsertionSort(spritePriorities, n);
 }
 
+void AshenFreeDecorSprites(void);
+
+// Ashen Requiem: a crowded map (Old Cinderhall rebuilt in the BURN ending: people, shadows and 20 ash flakes) could run
+// out of slots while the weather made its sprites, and the assert stopped the game. Now the decor sprites (embers, smoke,
+// leaves...) make way first, and if there is still no room the dummy slot (gSprites[MAX_SPRITES], never drawn or
+// updated) is handed back instead of stopping: one missing flake is better than a crash.
 u32 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u32 subpriority)
 {
     u32 spriteId = CreateSpriteUnchecked(template, x, y, subpriority);
-    fatal_assertf(spriteId < MAX_SPRITES, "Out of sprite slots");
+    if (spriteId >= MAX_SPRITES)
+    {
+        AshenFreeDecorSprites();
+        spriteId = CreateSpriteUnchecked(template, x, y, subpriority);
+    }
+    if (spriteId >= MAX_SPRITES)
+        spriteId = MAX_SPRITES;
     return spriteId;
 }
 

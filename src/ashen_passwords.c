@@ -383,6 +383,8 @@ static u32 ApplyDemon(void)
 }
 
 // VAR_RESULT = ASHEN_PW_RESULT_*
+bool32 AshenDailyCodeTry(const u8 *word);
+
 void AshenPW_Apply(void)
 {
     u8 word[sizeof(sInput)];
@@ -486,6 +488,8 @@ void AshenPW_Apply(void)
             return;
         }
     }
+    if (AshenDailyCodeTry(word)) // Ashen Requiem: the LANTERN PRESS's daily code (ashen_daily_code.c)
+        return;
     StringCopy(gStringVar4, COMPOUND_STRING("ACCESS DENIED.\nThat password isn't recognized."));
 }
 

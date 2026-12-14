@@ -1558,11 +1558,45 @@ void Ash_InitAll(void)
         Ash_Main();
 }
 
+// Ashen Requiem: WIND-BLOWN ASH. On the open ground of the Glassfields and the Old Highway the ash drifts west on a light
+// wind, and every few seconds a gust drives it sideways hard for a couple of seconds. The ash sprites are a 64-px lattice
+// of the same picture, so shifting them by the wind modulo 64 keeps the sheet seamless.
+static u16 sAshWindPhase;
+static u32 sAshWindPos;   // 1/16 px
+
+static bool32 AshenWindyMap(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_GLASSFIELDS)
+        && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_GLASSFIELDS)
+         || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_OLD_HIGHWAY));
+}
+
+static u32 AshenAshWindOffset(void)
+{
+    u32 speed, t;
+    if (!AshenWindyMap())
+        return 0;
+    t = ++sAshWindPhase % 480;          // a gust every 8 s, lasting 3 s
+    speed = 5;                          // 0.3 px a frame
+    if (t < 180)
+        speed += (Sin(t * 128 / 180, 40) > 0 ? Sin(t * 128 / 180, 40) : 0);   // up to ~2.8 px a frame
+    sAshWindPos += speed;
+    return (sAshWindPos >> 4) % 64;
+}
+
 void Ash_Main(void)
 {
+    u32 wind = AshenAshWindOffset();
     gWeatherPtr->ashBaseSpritesX = gSpriteCoordOffsetX & 0x1FF;
     while (gWeatherPtr->ashBaseSpritesX >= DISPLAY_WIDTH)
         gWeatherPtr->ashBaseSpritesX -= DISPLAY_WIDTH;
+    if (wind != 0)
+    {
+        if (gWeatherPtr->ashBaseSpritesX >= wind)
+            gWeatherPtr->ashBaseSpritesX -= wind;
+        else
+            gWeatherPtr->ashBaseSpritesX += 64 - wind;
+    }
 
     switch (gWeatherPtr->initStep)
     {

@@ -228,6 +228,15 @@ gSpecials::
 	def_special AshenBugContestStart
 	def_special AshenBugContestStepsLeft
 	def_special AshenBugContestJudge
+	def_special AshenDailyCodeBuffer
+	def_special AshenCameraSnap
+	def_special AshenSafariNextUnpaid
+	def_special AshenSafariCount
+	def_special AshenRebuildStage
+	def_special AshenRebuildAdd
+	def_special AshenRebuildMarkRewarded
+	def_special AshenRebuildValuables
+	def_special AshenRebuildDonateValuables
 	def_special AshenOutbreakBuffer
 	def_special AshenMealEat
 	def_special AshenMealStatus

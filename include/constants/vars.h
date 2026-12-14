@@ -125,15 +125,19 @@
 #define VAR_ASHEN_GREENHOUSE                             0x4067 // Ashen Requiem: the greenhouse (restored 0, seeds 8-15)
 #define VAR_ASHEN_EXHIBITS                               0x4068 // Ashen Requiem: THE LOST EXHIBITS (found 0-5, paid 8-13, done 14)
 #define VAR_ROUTE110_STATE                               0x4069
+#define VAR_ASHEN_TREASURE                               0x4069 // Ashen Requiem: treasure maps (scraps 0-3, dug 8-11, done 14; vanilla Route 110 only)
 #define VAR_ASHEN_BAND                                   0x406A // Ashen Requiem: THE BRASS BAND (found 0-5, paid 8-13, done 14, started 15)
 #define VAR_ASHEN_FOSSILS                                0x406B // Ashen Requiem: fossil kinds revived (bits 0-10)
 #define VAR_ASHEN_DECOR                                  0x406C // Ashen Requiem: flat decor (2 bits per spot)
 #define VAR_ASHEN_DECOR_OWNED                            0x406D // Ashen Requiem: flat decor bought (3 bits per spot)
 #define VAR_ASHEN_TOGGLES                                0x406E // Ashen Requiem: bit 0 = Geiger counter on
 #define VAR_ROUTE116_STATE                               0x406F
+#define VAR_ASHEN_REBUILD                                0x406F // Ashen Requiem: Old Cinderhall rebuilt (points 0-12 in ¥100, stage paid 13-15; vanilla Route 116 only)
 #define VAR_ASHEN_RAID_WEEK                              0x4070 // Ashen Requiem: the Core titan, week of the last clear + 1
 #define VAR_ROUTE118_STATE                               0x4071
+#define VAR_ASHEN_SAFARI                                 0x4071 // Ashen Requiem: photo safari (photos 0-11, camera 12, done 13; vanilla Route 118 only)
 #define VAR_ROUTE119_STATE                               0x4072
+#define VAR_ASHEN_SAFARI_PAID                            0x4072 // Ashen Requiem: photo safari, photos paid (bits 0-11; vanilla Route 119 only)
 #define VAR_ASHEN_RAID_WINS                              0x4073 // Ashen Requiem: the Core titan, clears
 #define VAR_ROUTE121_STATE                               0x4074
 #define VAR_ASHEN_REG_3                                  0x4074 // Ashen Requiem: fourth registered key item (vanilla Route 121 only)

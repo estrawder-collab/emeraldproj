@@ -859,6 +859,7 @@ Rustline_Text_OdalysDone:
 
 @ >>> toys (tools/ashen/gen_strays.py)
 Rustline_OnTransitionToy::
+	call Rustline_OnTransitionTreasure
 	call Rustline_OnTransitionBand
 	call Rustline_OnTransitionGlass
 	call Rustline_OnTransitionSiren
@@ -1332,3 +1333,38 @@ Rustline_Text_ClockGoing:
 	.string "away. It reads {STR_VAR_1}.$"
 
 @ <<< clocks
+
+@ >>> treasure (tools/ashen/gen_strays.py)
+Rustline_OnTransitionTreasure::
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 0
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Rustline_OnTransitionTreasureHide
+	clearflag FLAG_TEMP_16
+	return
+Rustline_OnTransitionTreasureHide::
+	setflag FLAG_TEMP_16
+	return
+
+Rustline_EventScript_TreasureScrap::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 0
+	special AshenBitSet
+	removeobject LOCALID_TREASURE_RUSTLINE
+	setflag FLAG_TEMP_16
+	msgbox Rustline_Text_TreasureScrap, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Text_TreasureScrap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel: a torn scrap\n"
+	.string "of a hand-drawn map, smudged with\l"
+	.string "soot.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It shows the OLD RAIL BRIDGE and\n"
+	.string "an X: the OLD RAIL BRIDGE, 5\l"
+	.string "paces south-east of the SIGNAL\n"
+	.string "BOX on its island.$"
+
+@ <<< treasure

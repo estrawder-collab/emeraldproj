@@ -1726,9 +1726,10 @@ void CB1_Overworld(void)
 
 const struct BlendSettings gTimeOfDayBlend[] =
 {
-    [TIME_MORNING] = {.coeff = 4,  .blendColor = 0xA8B0E0,   .isTint = TRUE},
+    // Ashen Requiem: dawn is a soft pink-gold, dusk a deeper ember orange (tints are 0xBBGGRR, 256 = unchanged)
+    [TIME_MORNING] = {.coeff = 4,  .blendColor = 0xC8D0F8,   .isTint = TRUE},
     [TIME_DAY]     = {.coeff = 0,  .blendColor = 0,          .isTint = FALSE},
-    [TIME_EVENING] = {.coeff = 4,  .blendColor = 0xA8B0E0,   .isTint = TRUE},
+    [TIME_EVENING] = {.coeff = 4,  .blendColor = 0x84B0FF,   .isTint = TRUE},
     [TIME_NIGHT]   = {.coeff = 10, .blendColor = TINT_NIGHT, .isTint = TRUE},
 };
 
@@ -1897,6 +1898,7 @@ void AshenShinyGlintUpdate(void);
 void AshenGeigerUpdate(void);
 void AshenLeavesUpdate(void);
 void AshenHeatShimmerUpdate(void);
+void AshenNeonUpdate(void);
 
 static void OverworldBasic(void)
 {
@@ -1913,6 +1915,7 @@ static void OverworldBasic(void)
     AshenGeigerUpdate();
     AshenLeavesUpdate();
     AshenHeatShimmerUpdate();
+    AshenNeonUpdate();
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();
@@ -2253,6 +2256,14 @@ static void FieldClearVBlankHBlankCallbacks(void)
 static void SetFieldVBlankCallback(void)
 {
     SetVBlankCallback(VBlankCB_Field);
+}
+
+// Ashen Requiem: GAME SPEED runs extra logic passes only while the field's own VBlank callback is installed. Field
+// effects that swap in their own (the field-move cut-in banner) write their registers from it, and two passes in
+// one frame skipped the VBlank that restores the window registers: the message box then showed as a single line.
+bool32 AshenFieldVBlankActive(void)
+{
+    return gMain.vblankCallback == VBlankCB_Field;
 }
 
 static void VBlankCB_Field(void)

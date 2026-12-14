@@ -349,6 +349,7 @@ Skyway_Text_LetterPlain:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 Skyway_OnTransitionPhoto::
+	call Skyway_OnTransitionTreasure
 	call Skyway_OnTransitionBand
 	call Skyway_OnTransitionExhibit3
 	setvar VAR_0x8004, 5
@@ -988,3 +989,37 @@ Skyway_Text_ClockGoing:
 	.string "ticks away. It reads {STR_VAR_1}.$"
 
 @ <<< clocks
+
+@ >>> treasure (tools/ashen/gen_strays.py)
+Skyway_OnTransitionTreasure::
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 3
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Skyway_OnTransitionTreasureHide
+	clearflag FLAG_TEMP_16
+	return
+Skyway_OnTransitionTreasureHide::
+	setflag FLAG_TEMP_16
+	return
+
+Skyway_EventScript_TreasureScrap::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 3
+	special AshenBitSet
+	removeobject LOCALID_TREASURE_SKYWAY
+	setflag FLAG_TEMP_16
+	msgbox Skyway_Text_TreasureScrap, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_Text_TreasureScrap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel: a torn scrap\n"
+	.string "of a hand-drawn map, smudged with\l"
+	.string "soot.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It shows SPIRE ROAD and an X:\n"
+	.string "SPIRE ROAD, 9 paces south-east of\l"
+	.string "the sealed tomb.$"
+
+@ <<< treasure

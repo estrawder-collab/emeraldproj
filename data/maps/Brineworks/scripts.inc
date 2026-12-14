@@ -20,6 +20,7 @@ Brineworks_EventScript_OnLoadEnd:
 
 @ Postgame (story 39): the twins at the Purification Tower, CORIN at the pipes, WREN moves into the gym.
 Brineworks_OnTransition:
+	call Brineworks_OnTransitionTreasure
 	call Brineworks_OnTransitionGhost
 	call Brineworks_OnTransitionStorm
 	call Brineworks_OnTransitionPhoto
@@ -1406,3 +1407,37 @@ Brineworks_Text_GhostGone:
 	.string "oil stays. ({STR_VAR_1} of 5)$"
 
 @ <<< ghost
+
+@ >>> treasure (tools/ashen/gen_strays.py)
+Brineworks_OnTransitionTreasure::
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_OnTransitionTreasureHide
+	clearflag FLAG_TEMP_16
+	return
+Brineworks_OnTransitionTreasureHide::
+	setflag FLAG_TEMP_16
+	return
+
+Brineworks_EventScript_TreasureScrap::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 2
+	special AshenBitSet
+	removeobject LOCALID_TREASURE_BRINEWORKS
+	setflag FLAG_TEMP_16
+	msgbox Brineworks_Text_TreasureScrap, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_TreasureScrap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel: a torn scrap\n"
+	.string "of a hand-drawn map, smudged with\l"
+	.string "soot.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It shows HOLLOW ROAD and an X:\n"
+	.string "HOLLOW ROAD, 6 paces south-east\l"
+	.string "of the boarded house by the sea.$"
+
+@ <<< treasure

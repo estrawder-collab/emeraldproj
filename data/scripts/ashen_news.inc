@@ -6,13 +6,22 @@ EventScript_AshenNewsboy::
 	special AshenOutbreakBuffer
 	goto_if_eq VAR_RESULT, FALSE, AshenNews_Quiet
 	msgbox AshenNews_Text_Swarm, MSGBOX_DEFAULT
-	release
-	end
+	goto AshenNews_Code
 
 AshenNews_Quiet::
 	msgbox AshenNews_Text_Quiet, MSGBOX_DEFAULT
+AshenNews_Code::
+	special AshenDailyCodeBuffer
+	msgbox AshenNews_Text_Code, MSGBOX_DEFAULT
 	release
 	end
+
+AshenNews_Text_Code:
+	.string "And page four's HALCYON NET code\n"
+	.string "today is {STR_VAR_3}! Type it at\l"
+	.string "any PC under PASSWORDS. Folk say\n"
+	.string "it opens a supply locker:\l"
+	.string "{STR_VAR_2}!$"
 
 AshenNews_Text_Swarm:
 	.string "EXTRA, EXTRA! The LANTERN PRESS\n"

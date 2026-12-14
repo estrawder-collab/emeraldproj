@@ -16458,6 +16458,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_AshenPirateRadio,
         .iconPalette = gItemIconPalette_AshenPirateRadio,
     },
+
+    [ITEM_PRESS_CAMERA] =
+    {
+        .name = ITEM_NAME("Press Camera"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "INES's spare camera.\n"
+            "Snaps the nearest\n"
+            "wild POKéMON."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_PressCamera,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
 };
 
 #undef ITEM_NAME

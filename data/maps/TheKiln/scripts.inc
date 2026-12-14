@@ -300,6 +300,7 @@ TheKiln_Text_LetterPlain:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 TheKiln_OnTransitionPhoto::
+	call TheKiln_OnTransitionTreasure
 	call TheKiln_OnTransitionBand
 	call TheKiln_OnTransitionSiren
 	setvar VAR_0x8004, 2
@@ -814,3 +815,37 @@ TheKiln_Text_ClockGoing:
 	.string "ticks away. It reads {STR_VAR_1}.$"
 
 @ <<< clocks
+
+@ >>> treasure (tools/ashen/gen_strays.py)
+TheKiln_OnTransitionTreasure::
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 1
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, TheKiln_OnTransitionTreasureHide
+	clearflag FLAG_TEMP_16
+	return
+TheKiln_OnTransitionTreasureHide::
+	setflag FLAG_TEMP_16
+	return
+
+TheKiln_EventScript_TreasureScrap::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_TREASURE
+	setvar VAR_0x8004, 1
+	special AshenBitSet
+	removeobject LOCALID_TREASURE_THE_KILN
+	setflag FLAG_TEMP_16
+	msgbox TheKiln_Text_TreasureScrap, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_Text_TreasureScrap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel: a torn scrap\n"
+	.string "of a hand-drawn map, smudged with\l"
+	.string "soot.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It shows the GLASSFIELDS and an\n"
+	.string "X: the GLASSFIELDS, 6 paces west\l"
+	.string "of the oasis pool.$"
+
+@ <<< treasure

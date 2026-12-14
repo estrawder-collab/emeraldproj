@@ -81,6 +81,7 @@ static EWRAM_DATA u16 sTrainerId = 0;
 
 static void UpdateLinkAndCallCallbacks(void);
 static u32 AshenGameSpeedExtraPasses(void);
+bool32 AshenFieldVBlankActive(void);
 static void InitMainCallbacks(void);
 static void CallCallbacks(void);
 #ifdef BUGFIX
@@ -204,6 +205,8 @@ static u32 AshenGameSpeedExtraPasses(void)
     // move-learning screens run after a battle, and the evolution's fade back from white needs a VBlank between
     // passes (at 2x / 3x the new POKeMON stayed a white silhouette).
     if (gMain.callback2 != CB2_Overworld && gMain.callback2 != BattleMainCB2)
+        return 0;
+    if (gMain.callback2 == CB2_Overworld && !AshenFieldVBlankActive())
         return 0;
     // Every frame must run an ODD number of passes: some effects flip a buffer once per pass and expect the
     // VBlank between passes to see each side (Night Shade's background froze at an even count). So 2x runs

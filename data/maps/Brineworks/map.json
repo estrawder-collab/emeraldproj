@@ -382,6 +382,20 @@
       "flag": "FLAG_TEMP_1E"
     },
     {
+      "local_id": "LOCALID_GHOST_BRINEWORKS",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 12,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Brineworks_EventScript_Ghost",
+      "flag": "FLAG_TEMP_17"
+    },
+    {
       "local_id": "LOCALID_NEWSBOY_BRINEWORKS",
       "graphics_id": "OBJ_EVENT_GFX_BOY_2",
       "x": 22,
@@ -396,18 +410,18 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_GHOST_BRINEWORKS",
-      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
-      "x": 12,
-      "y": 33,
+      "local_id": "LOCALID_TREASURE_BRINEWORKS",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 17,
+      "y": 40,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Brineworks_EventScript_Ghost",
-      "flag": "FLAG_TEMP_17"
+      "script": "Brineworks_EventScript_TreasureScrap",
+      "flag": "FLAG_TEMP_16"
     }
   ],
   "warp_events": [
