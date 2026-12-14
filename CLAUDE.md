@@ -878,7 +878,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (MoveSelectionDisplayMoveType, battle_controller_player.c): the type box reads "Flying PW135" = power with STAB (x2 with
   Adaptability), "--" for status / variable power. FASTER BATTLE TEXT: holding B prints battle text at full speed (text.c, in
   battle) and skips waitmessage / pause (AshenBattleSkipHeld, battle_script_commands.c; not link/recorded). FONT FIX:
-  FONT_NARROWER's 'm' was 3 px and read as 'n' ("Hyper Bean"): redrawn 5 px wide, width 6 (latin_narrower.png, fonts.c).
+  FONT_NARROW's and FONT_NARROWER's 'm' read as 'n' ("Hyper Bean"): both redrawn 5 px wide, width 6 (latin_narrow.png,
+  latin_narrower.png, fonts.c).
   RELEARN in the field party menu (MENU_RELEARN, shown when HasMoveToRelearn level-up): opens the relearner
   (RELEARN_MODE_PSS_PAGE_BATTLE_MOVES) and comes back to the party menu (gAshenRelearnFromParty, move_relearner.c quit);
   actions[] is 10 now and field moves are capped so the menu stays <= 9 rows. EVOLUTION INFO (pokemon_summary_screen.c
