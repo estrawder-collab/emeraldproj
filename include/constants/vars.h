@@ -139,7 +139,7 @@
 #define VAR_ASHEN_WANTED                                 0x4075 // Ashen Requiem: MOST WANTED board (paid 0-6, all 8)
 #define VAR_ASHEN_CLOCKS                                 0x4076 // Ashen Requiem: THE STOPPED CLOCKS (wound 0-5, paid 8-13, done 14, started 15)
 #define VAR_ASHEN_LAST_BATTLE_ITEM                       0x4077 // Ashen Requiem: the last item used in battle (repeat button)
-#define VAR_ROUTE125_STATE                               0x4078 // Unused Var
+#define VAR_ASHEN_NURSERY                                0x4078 // Ashen Requiem: the farmhouse nursery (1 = surprise egg given)
 #define VAR_ROUTE126_STATE                               0x4079 // Unused Var
 #define VAR_ROUTE127_STATE                               0x407A // Unused Var
 #define VAR_ROUTE128_STATE                               0x407B

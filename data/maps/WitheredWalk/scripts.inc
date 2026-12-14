@@ -514,6 +514,9 @@ WitheredWalk_OnTransitionRoamerEnd::
 WitheredWalk_EventScript_NurseryGideon::
 	lock
 	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 10, WitheredWalk_EventScript_NurseryGideonEarly
+	goto_if_eq VAR_ASHEN_NURSERY, 0, WitheredWalk_EventScript_NurserySurprise
+	goto_if_lt VAR_ASHEN_STORY, 18, WitheredWalk_EventScript_NurseryGideonWait
 	special GetDaycareMonNicknames
 	specialvar VAR_RESULT, GetDaycareState
 	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, WitheredWalk_EventScript_NurseryEgg
@@ -564,9 +567,56 @@ WitheredWalk_EventScript_NurseryTwo::
 	release
 	end
 
+WitheredWalk_EventScript_NurseryGideonEarly::
+	msgbox WitheredWalk_Text_NurseryGideonEarly, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryGideonWait::
+	msgbox WitheredWalk_Text_NurseryGideonWait, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurserySurprise::
+	msgbox WitheredWalk_Text_NurserySurprise, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_eq VAR_RESULT, PARTY_SIZE, WitheredWalk_EventScript_NurserySurpriseFull
+	giveegg SPECIES_MAREEP
+	setvar VAR_ASHEN_NURSERY, 1
+	message WitheredWalk_Text_NurseryGotEgg
+	playfanfare MUS_LEVEL_UP
+	waitfanfare
+	waitbuttonpress
+	msgbox WitheredWalk_Text_NurserySurpriseAfter, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurserySurpriseFull::
+	msgbox WitheredWalk_Text_NurserySurpriseFull, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryFayEarly::
+	msgbox WitheredWalk_Text_NurseryFayEarly, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryFayMid::
+	goto_if_eq VAR_ASHEN_NURSERY, 0, WitheredWalk_EventScript_NurseryFayEggHint
+	msgbox WitheredWalk_Text_NurseryFayMid, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryFayEggHint::
+	msgbox WitheredWalk_Text_NurseryFayEggHint, MSGBOX_DEFAULT
+	release
+	end
+
 WitheredWalk_EventScript_NurseryFay::
 	lock
 	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 10, WitheredWalk_EventScript_NurseryFayEarly
+	goto_if_lt VAR_ASHEN_STORY, 18, WitheredWalk_EventScript_NurseryFayMid
 	specialvar VAR_RESULT, GetDaycareState
 	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, WitheredWalk_EventScript_NurseryFayEgg
 	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, WitheredWalk_EventScript_NurseryFayOne
@@ -726,6 +776,68 @@ WitheredWalk_Movement_NurseryFetch:
 	delay_16
 	face_down
 	step_end
+
+WitheredWalk_Text_NurseryFayEarly:
+	.string "FAY: This was the old nursery.\n"
+	.string "Twenty years we minded POKéMON\l"
+	.string "here, and there was always an EGG\n"
+	.string "in the straw.\p"
+	.string "Then the ash came, and they\n"
+	.string "just... stopped. Not one EGG\l"
+	.string "since. Not on the whole farm.$"
+
+WitheredWalk_Text_NurseryGideonEarly:
+	.string "GIDEON: I still turn the straw\n"
+	.string "every morning. Habit. The POKéMON\l"
+	.string "stopped breeding the year the ash\n"
+	.string "fell.\p"
+	.string "Nothing grows, nothing nests.\n"
+	.string "They know something we don't.$"
+
+WitheredWalk_Text_NurserySurprise:
+	.string "GIDEON: You! Come and look at\n"
+	.string "this. I was turning the straw\l"
+	.string "this morning and... there.\p"
+	.string "An EGG. The first one on this\n"
+	.string "farm in eight years. FERN says\l"
+	.string "the soil's on the mend. Maybe\n"
+	.string "they knew before we did.\p"
+	.string "FAY says it should go with\n"
+	.string "someone who's out there making\l"
+	.string "things better. That's you.$"
+
+WitheredWalk_Text_NurserySurpriseAfter:
+	.string "GIDEON: It's off the old flock's\n"
+	.string "line, I'd wager. Keep it warm and\l"
+	.string "keep walking.\p"
+	.string "Give us a little longer to mend\n"
+	.string "the pens, and we'll open the\l"
+	.string "nursery proper.$"
+
+WitheredWalk_Text_NurserySurpriseFull:
+	.string "GIDEON: Your arms are full! Make\n"
+	.string "some room in your party and come\l"
+	.string "back for it. It'll keep.$"
+
+WitheredWalk_Text_NurseryGideonWait:
+	.string "GIDEON: Did it hatch? Ha! I'm\n"
+	.string "still mending the pens. Another\l"
+	.string "few weeks and we'll take POKéMON\n"
+	.string "in again.$"
+
+WitheredWalk_Text_NurseryFayEggHint:
+	.string "FAY: GIDEON's been hollering for\n"
+	.string "you all morning. Something in the\l"
+	.string "straw! Go on, he's by the meadow\n"
+	.string "gate.$"
+
+WitheredWalk_Text_NurseryFayMid:
+	.string "FAY: That EGG was the best news\n"
+	.string "this farm's had in eight years.\l"
+	.string "We're fixing up the old pens.\p"
+	.string "Come back when things are a\n"
+	.string "little further along, and we'll\l"
+	.string "mind your POKéMON again.$"
 
 WitheredWalk_Text_NurserySeeFay:
 	.string "GIDEON: Our nursery's open again.\n"

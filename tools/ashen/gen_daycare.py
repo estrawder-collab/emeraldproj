@@ -4,7 +4,9 @@
 The Withered Walk farmhouse was the old day-care. GRANNY FAY never left it; she and OLD GIDEON keep POKeMON in the yard
 again. FAY (by the farmhouse) takes and returns POKeMON (the vanilla day-care: levels by steps, ¥100 + ¥100 a level);
 GIDEON (by the meadow gate) hands over EGGS. Egg steps, hatching, Everstone / Destiny Knot / Masuda are the engine's
-own (daycare.c ticks everywhere). Scripts between `@ >>> nursery` / `@ <<< nursery` in WitheredWalk/scripts.inc.
+own (daycare.c ticks everywhere). It opens in steps: before badge 3 (story < 10) FAY and GIDEON only say the POKeMON
+stopped breeding after the ash; from badge 3 GIDEON finds a SURPRISE EGG in the straw (MAREEP, the old flock's line; once,
+VAR_ASHEN_NURSERY 0x4078 = 1); from badge 5 (story 18) the nursery is fully open. Scripts between `@ >>> nursery` / `@ <<< nursery` in WitheredWalk/scripts.inc.
 """
 import sys
 sys.path.insert(0, 'tools/ashen')
@@ -17,6 +19,7 @@ gs.TAG = 'nursery'
 FAY, GIDEON = 'LOCALID_NURSERY_FAY', 'LOCALID_NURSERY_GIDEON'
 P = '%s_EventScript_Nursery' % M
 T = '%s_Text_Nursery' % M
+OPEN_EGG, OPEN_FULL = 10, 18   # badge 3, badge 5
 
 
 def main():
@@ -24,7 +27,11 @@ def main():
     gl.place(M, GIDEON, 'OBJ_EVENT_GFX_OLD_MAN', (47, 9), P + 'Gideon')
     b = ''
     # ---- GIDEON: eggs ----
-    b += P + 'Gideon::\n\tlock\n\tfaceplayer\n\tspecial GetDaycareMonNicknames\n\tspecialvar VAR_RESULT, GetDaycareState\n'
+    b += P + 'Gideon::\n\tlock\n\tfaceplayer\n'
+    b += '\tgoto_if_lt VAR_ASHEN_STORY, %d, %sGideonEarly\n' % (OPEN_EGG, P)
+    b += '\tgoto_if_eq VAR_ASHEN_NURSERY, 0, %sSurprise\n' % P
+    b += '\tgoto_if_lt VAR_ASHEN_STORY, %d, %sGideonWait\n' % (OPEN_FULL, P)
+    b += '\tspecial GetDaycareMonNicknames\n\tspecialvar VAR_RESULT, GetDaycareState\n'
     b += '\tgoto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, %sEgg\n' % P
     b += '\tgoto_if_eq VAR_RESULT, DAYCARE_ONE_MON, %sOne\n' % P
     b += '\tgoto_if_eq VAR_RESULT, DAYCARE_TWO_MONS, %sTwo\n' % P
@@ -39,8 +46,25 @@ def main():
     b += P + 'One::\n\tmsgbox %sOneFine, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
     b += P + 'Two::\n\tmsgbox %sTwoFine, MSGBOX_DEFAULT\n\tspecial SetDaycareCompatibilityString\n' % T
     b += '\tspecial ShowFieldMessageStringVar4\n\twaitmessage\n\twaitbuttonpress\n\trelease\n\tend\n\n'
+    # ---- before the nursery opens ----
+    b += P + 'GideonEarly::\n\tmsgbox %sGideonEarly, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
+    b += P + 'GideonWait::\n\tmsgbox %sGideonWait, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
+    b += P + 'Surprise::\n\tmsgbox %sSurprise, MSGBOX_DEFAULT\n' % T
+    b += '\tspecialvar VAR_RESULT, CalculatePlayerPartyCount\n'
+    b += '\tgoto_if_eq VAR_RESULT, PARTY_SIZE, %sSurpriseFull\n' % P
+    b += '\tgiveegg SPECIES_MAREEP\n\tsetvar VAR_ASHEN_NURSERY, 1\n'
+    b += '\tmessage %sGotEgg\n\tplayfanfare MUS_LEVEL_UP\n\twaitfanfare\n\twaitbuttonpress\n' % T
+    b += '\tmsgbox %sSurpriseAfter, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
+    b += P + 'SurpriseFull::\n\tmsgbox %sSurpriseFull, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
+    b += P + 'FayEarly::\n\tmsgbox %sFayEarly, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
+    b += P + 'FayMid::\n\tgoto_if_eq VAR_ASHEN_NURSERY, 0, %sFayEggHint\n' % P
+    b += '\tmsgbox %sFayMid, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
+    b += P + 'FayEggHint::\n\tmsgbox %sFayEggHint, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
     # ---- FAY: deposit / retrieve ----
-    b += P + 'Fay::\n\tlock\n\tfaceplayer\n\tspecialvar VAR_RESULT, GetDaycareState\n'
+    b += P + 'Fay::\n\tlock\n\tfaceplayer\n'
+    b += '\tgoto_if_lt VAR_ASHEN_STORY, %d, %sFayEarly\n' % (OPEN_EGG, P)
+    b += '\tgoto_if_lt VAR_ASHEN_STORY, %d, %sFayMid\n' % (OPEN_FULL, P)
+    b += '\tspecialvar VAR_RESULT, GetDaycareState\n'
     b += '\tgoto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, %sFayEgg\n' % P
     b += '\tgoto_if_eq VAR_RESULT, DAYCARE_ONE_MON, %sFayOne\n' % P
     b += '\tgoto_if_eq VAR_RESULT, DAYCARE_TWO_MONS, %sFayTwo\n' % P
@@ -89,6 +113,20 @@ def main():
     b += '%s_Movement_NurseryFetch:\n\tdelay_16\n\tface_left\n\tdelay_16\n\tdelay_16\n\tface_right\n\tdelay_16\n' % M
     b += '\tdelay_16\n\tface_down\n\tstep_end\n\n'
     TX = [
+        ('FayEarly', ['FAY: This was the old nursery. Twenty years we minded POKéMON here, and there was always an EGG in the straw.',
+                      'Then the ash came, and they just... stopped. Not one EGG since. Not on the whole farm.']),
+        ('GideonEarly', ['GIDEON: I still turn the straw every morning. Habit. The POKéMON stopped breeding the year the ash fell.',
+                         'Nothing grows, nothing nests. They know something we don\'t.']),
+        ('Surprise', ['GIDEON: You! Come and look at this. I was turning the straw this morning and... there.',
+                      'An EGG. The first one on this farm in eight years. FERN says the soil\'s on the mend. Maybe they knew before we did.',
+                      'FAY says it should go with someone who\'s out there making things better. That\'s you.']),
+        ('SurpriseAfter', ['GIDEON: It\'s off the old flock\'s line, I\'d wager. Keep it warm and keep walking.',
+                           'Give us a little longer to mend the pens, and we\'ll open the nursery proper.']),
+        ('SurpriseFull', ['GIDEON: Your arms are full! Make some room in your party and come back for it. It\'ll keep.']),
+        ('GideonWait', ['GIDEON: Did it hatch? Ha! I\'m still mending the pens. Another few weeks and we\'ll take POKéMON in again.']),
+        ('FayEggHint', ['FAY: GIDEON\'s been hollering for you all morning. Something in the straw! Go on, he\'s by the meadow gate.']),
+        ('FayMid', ['FAY: That EGG was the best news this farm\'s had in eight years. We\'re fixing up the old pens.',
+                    'Come back when things are a little further along, and we\'ll mind your POKéMON again.']),
         ('SeeFay', ['GIDEON: Our nursery\'s open again. The yard\'s half ash, but the POKéMON don\'t mind.',
                     'Talk to FAY by the farmhouse if you want us to mind one or two.']),
         ('WantEgg', ['GIDEON: Well, now. Look what turned up in the straw this morning. An EGG!',
