@@ -34,6 +34,7 @@ Rustline_Workshop_EventScript_WrenAfterBadge::
 	end
 
 Rustline_Workshop_EventScript_Uncle::
+	call_if_ge VAR_ASHEN_STORY, 7, Rustline_Workshop_EventScript_TryGiveBike   @ bike
 	goto_if_ge VAR_ASHEN_STORY, 39, EventScript_AshenShuttleUncle   @ shuttle
 	msgbox Rustline_Workshop_Text_Uncle, MSGBOX_NPC
 	end
@@ -80,3 +81,28 @@ Rustline_Workshop_Text_Uncle:
 	.string "she could hold a wrench.\p"
 	.string "Lost her folks in the blast.\n"
 	.string "Never lost her nerve.$"
+
+@ Ashen Requiem: the SCRAP BIKE (ITEM_MACH_BIKE renamed). After badge 2; older saves get it on the next talk.
+Rustline_Workshop_EventScript_TryGiveBike::
+	checkitem ITEM_MACH_BIKE
+	goto_if_eq VAR_RESULT, TRUE, Rustline_Workshop_EventScript_BikeDone
+	lock
+	faceplayer
+	msgbox Rustline_Workshop_Text_BikeIntro, MSGBOX_DEFAULT
+	giveitem ITEM_MACH_BIKE
+	msgbox Rustline_Workshop_Text_BikeExplain, MSGBOX_DEFAULT
+	release
+Rustline_Workshop_EventScript_BikeDone::
+	return
+
+Rustline_Workshop_Text_BikeIntro:
+	.string "UNCLE: Hold on. WREN says you walk\n"
+	.string "everywhere. In this ash? No.\p"
+	.string "I built this out of three wrecks\n"
+	.string "from the depot. It's ugly. It's fast.$"
+
+Rustline_Workshop_Text_BikeExplain:
+	.string "UNCLE: The SCRAP BIKE. Register it\n"
+	.string "to SELECT and you're off.\p"
+	.string "Not indoors. Not in the gym. And if\n"
+	.string "it squeaks, that's character.$"

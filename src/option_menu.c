@@ -16,6 +16,11 @@
 #include "gba/m4a_internal.h"
 #include "constants/rgb.h"
 #include "event_data.h"
+#include "list_menu.h"
+#include "string_util.h"
+#include "m4a.h"
+#include "sound.h"
+#include "constants/songs.h"
 
 #define tMenuSelection data[0]
 #define tTextSpeed data[1]
@@ -25,6 +30,10 @@
 #define tButtonMode data[5]
 #define tWindowFrameType data[6]
 #define tGameSpeed data[7]
+#define tBgmVolume data[8]
+#define tSfxVolume data[9]
+#define tScrollSpeed data[10] // shown order: 0 SLOW, 1 MID, 2 FAST
+#define tArrowTask data[12]
 
 enum
 {
@@ -32,8 +41,11 @@ enum
     MENUITEM_BATTLESCENE,
     MENUITEM_BATTLESTYLE,
     MENUITEM_SOUND,
+    MENUITEM_BGMVOLUME,   // Ashen Requiem
+    MENUITEM_SFXVOLUME,   // Ashen Requiem
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
+    MENUITEM_SCROLLSPEED, // Ashen Requiem
     MENUITEM_GAMESPEED, // Ashen Requiem: replaces CANCEL (B leaves the menu)
     MENUITEM_COUNT,
     MENUITEM_CANCEL = MENUITEM_COUNT - 1, // last entry: the cursor wraps here
@@ -45,13 +57,18 @@ enum
     WIN_OPTIONS
 };
 
-#define YPOS_TEXTSPEED    (MENUITEM_TEXTSPEED * 16)
-#define YPOS_BATTLESCENE  (MENUITEM_BATTLESCENE * 16)
-#define YPOS_BATTLESTYLE  (MENUITEM_BATTLESTYLE * 16)
-#define YPOS_SOUND        (MENUITEM_SOUND * 16)
-#define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * 16)
-#define YPOS_FRAMETYPE    (MENUITEM_FRAMETYPE * 16)
-#define YPOS_GAMESPEED    (MENUITEM_GAMESPEED * 16)
+// Ashen Requiem: the list scrolls (7 of the 10 rows fit), so rows are placed relative to sOptionScroll
+#define OPTION_ROWS_SHOWN 7
+#define ROW_Y(item)       (((item) - sOptionScroll) * 16)
+#define ROW_SHOWN(item)   ((item) >= sOptionScroll && (item) < sOptionScroll + OPTION_ROWS_SHOWN)
+#define YPOS_TEXTSPEED    ROW_Y(MENUITEM_TEXTSPEED)
+#define YPOS_BATTLESCENE  ROW_Y(MENUITEM_BATTLESCENE)
+#define YPOS_BATTLESTYLE  ROW_Y(MENUITEM_BATTLESTYLE)
+#define YPOS_SOUND        ROW_Y(MENUITEM_SOUND)
+#define YPOS_BUTTONMODE   ROW_Y(MENUITEM_BUTTONMODE)
+#define YPOS_FRAMETYPE    ROW_Y(MENUITEM_FRAMETYPE)
+#define YPOS_GAMESPEED    ROW_Y(MENUITEM_GAMESPEED)
+#define TAG_OPTION_SCROLL_ARROW 0x1EA0
 
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
@@ -72,11 +89,17 @@ static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection);
 static u8 GameSpeed_ProcessInput(u8 selection);
 static void GameSpeed_DrawChoices(u8 selection);
+static void Volume_DrawChoices(u8 item, u8 volume);
+static u8 Volume_ProcessInput(u8 volume, bool8 isBgm);
+static u8 ScrollSpeed_ProcessInput(u8 selection);
+static void ScrollSpeed_DrawChoices(u8 selection);
+static void DrawAllOptionChoices(u8 taskId);
 static void DrawHeaderText(void);
 static void DrawOptionMenuTexts(void);
 static void DrawBgWindowFrames(void);
 
 EWRAM_DATA static bool8 sArrowPressed = FALSE;
+EWRAM_DATA static u16 sOptionScroll = 0;
 
 static const u8 gText_Option[]             = _("OPTION");
 static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW");
@@ -107,8 +130,11 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_BATTLESCENE] = COMPOUND_STRING("BATTLE SCENE"),
     [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("BATTLE STYLE"),
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
+    [MENUITEM_BGMVOLUME]   = COMPOUND_STRING("MUSIC VOLUME"),
+    [MENUITEM_SFXVOLUME]   = COMPOUND_STRING("SFX VOLUME"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
+    [MENUITEM_SCROLLSPEED] = COMPOUND_STRING("SCROLL SPEED"),
     [MENUITEM_GAMESPEED]   = COMPOUND_STRING("GAME SPEED"),
 };
 
@@ -202,8 +228,8 @@ void CB2_InitOptionMenu(void)
         DeactivateAllTextPrinters();
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_DARKEN);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 4);
@@ -241,6 +267,7 @@ void CB2_InitOptionMenu(void)
         gMain.state++;
         break;
     case 8:
+        sOptionScroll = 0;
         PutWindowTilemap(WIN_OPTIONS);
         DrawOptionMenuTexts();
         gMain.state++;
@@ -260,14 +287,18 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
         gTasks[taskId].tGameSpeed = VarGet(VAR_ASHEN_GAME_SPEED) > 2 ? 0 : VarGet(VAR_ASHEN_GAME_SPEED);
+        gTasks[taskId].tBgmVolume = 100 - min(gSaveBlock2Ptr->ashenBgmQuiet, 100);
+        gTasks[taskId].tSfxVolume = 100 - min(gSaveBlock2Ptr->ashenSfxQuiet, 100);
+        switch (gSaveBlock2Ptr->ashenScrollSpeed)
+        {
+        case 1:  gTasks[taskId].tScrollSpeed = 0; break; // SLOW
+        case 2:  gTasks[taskId].tScrollSpeed = 2; break; // FAST
+        default: gTasks[taskId].tScrollSpeed = 1; break; // MID
+        }
+        gTasks[taskId].tArrowTask = AddScrollIndicatorArrowPairParameterized(SCROLL_ARROW_UP, DISPLAY_WIDTH / 2, 36, 156,
+                                        MENUITEM_COUNT - OPTION_ROWS_SHOWN, TAG_OPTION_SCROLL_ARROW, TAG_OPTION_SCROLL_ARROW, &sOptionScroll);
 
-        TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
-        BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
-        BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
-        Sound_DrawChoices(gTasks[taskId].tSound);
-        ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
-        FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
-        GameSpeed_DrawChoices(gTasks[taskId].tGameSpeed);
+        DrawAllOptionChoices(taskId);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
 
         CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
@@ -294,21 +325,37 @@ static void Task_OptionMenuProcessInput(u8 taskId)
     {
         gTasks[taskId].func = Task_OptionMenuSave;
     }
-    else if (JOY_NEW(DPAD_UP))
+    else if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
     {
-        if (gTasks[taskId].tMenuSelection > 0)
-            gTasks[taskId].tMenuSelection--;
+        // Ashen Requiem: holding repeats, a fresh press at either end wraps round
+        s16 sel = gTasks[taskId].tMenuSelection;
+        u16 oldScroll = sOptionScroll;
+
+        if (JOY_REPEAT(DPAD_UP))
+        {
+            if (sel > 0)
+                sel--;
+            else if (JOY_NEW(DPAD_UP))
+                sel = MENUITEM_CANCEL;
+        }
         else
-            gTasks[taskId].tMenuSelection = MENUITEM_CANCEL;
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
-    }
-    else if (JOY_NEW(DPAD_DOWN))
-    {
-        if (gTasks[taskId].tMenuSelection < MENUITEM_CANCEL)
-            gTasks[taskId].tMenuSelection++;
-        else
-            gTasks[taskId].tMenuSelection = 0;
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
+        {
+            if (sel < MENUITEM_CANCEL)
+                sel++;
+            else if (JOY_NEW(DPAD_DOWN))
+                sel = 0;
+        }
+        gTasks[taskId].tMenuSelection = sel;
+        if (sel < sOptionScroll)
+            sOptionScroll = sel;
+        else if (sel >= sOptionScroll + OPTION_ROWS_SHOWN)
+            sOptionScroll = sel - OPTION_ROWS_SHOWN + 1;
+        if (oldScroll != sOptionScroll)
+        {
+            DrawOptionMenuTexts();
+            DrawAllOptionChoices(taskId);
+        }
+        HighlightOptionMenuItem(sel);
     }
     else
     {
@@ -351,6 +398,27 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tButtonMode)
                 ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
             break;
+        case MENUITEM_BGMVOLUME:
+            previousOption = gTasks[taskId].tBgmVolume;
+            gTasks[taskId].tBgmVolume = Volume_ProcessInput(gTasks[taskId].tBgmVolume, TRUE);
+
+            if (previousOption != gTasks[taskId].tBgmVolume)
+                Volume_DrawChoices(MENUITEM_BGMVOLUME, gTasks[taskId].tBgmVolume);
+            break;
+        case MENUITEM_SFXVOLUME:
+            previousOption = gTasks[taskId].tSfxVolume;
+            gTasks[taskId].tSfxVolume = Volume_ProcessInput(gTasks[taskId].tSfxVolume, FALSE);
+
+            if (previousOption != gTasks[taskId].tSfxVolume)
+                Volume_DrawChoices(MENUITEM_SFXVOLUME, gTasks[taskId].tSfxVolume);
+            break;
+        case MENUITEM_SCROLLSPEED:
+            previousOption = gTasks[taskId].tScrollSpeed;
+            gTasks[taskId].tScrollSpeed = ScrollSpeed_ProcessInput(gTasks[taskId].tScrollSpeed);
+
+            if (previousOption != gTasks[taskId].tScrollSpeed)
+                ScrollSpeed_DrawChoices(gTasks[taskId].tScrollSpeed);
+            break;
         case MENUITEM_GAMESPEED:
             previousOption = gTasks[taskId].tGameSpeed;
             gTasks[taskId].tGameSpeed = GameSpeed_ProcessInput(gTasks[taskId].tGameSpeed);
@@ -386,6 +454,20 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
     VarSet(VAR_ASHEN_GAME_SPEED, gTasks[taskId].tGameSpeed);
+    gSaveBlock2Ptr->ashenBgmQuiet = 100 - gTasks[taskId].tBgmVolume;
+    gSaveBlock2Ptr->ashenSfxQuiet = 100 - gTasks[taskId].tSfxVolume;
+    switch (gTasks[taskId].tScrollSpeed)
+    {
+    case 0:  gSaveBlock2Ptr->ashenScrollSpeed = 1; break;
+    case 2:  gSaveBlock2Ptr->ashenScrollSpeed = 2; break;
+    default: gSaveBlock2Ptr->ashenScrollSpeed = 0; break;
+    }
+    AshenApplySoundVolume();
+    if (gTasks[taskId].tArrowTask != TASK_NONE)
+    {
+        RemoveScrollIndicatorArrowPair(gTasks[taskId].tArrowTask);
+        gTasks[taskId].tArrowTask = TASK_NONE;
+    }
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -404,13 +486,18 @@ static void Task_OptionMenuFadeOut(u8 taskId)
 static void HighlightOptionMenuItem(u8 index)
 {
     SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(16, DISPLAY_WIDTH - 16));
+    index -= sOptionScroll;
     SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * 16 + 40, index * 16 + 56));
 }
 
-static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
+static void DrawOptionMenuChoice(const u8 *text, u8 x, s16 y, u8 style)
 {
     u8 dst[16];
     u16 i;
+
+    // Ashen Requiem: rows scrolled out of view aren't drawn
+    if (y < 0 || y >= OPTION_ROWS_SHOWN * 16)
+        return;
 
     for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
         dst[i] = *(text++);
@@ -683,8 +770,106 @@ static void DrawOptionMenuTexts(void)
 
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
     for (i = 0; i < MENUITEM_COUNT; i++)
-        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, (i * 16) + 1, TEXT_SKIP_DRAW, NULL);
+    {
+        if (ROW_SHOWN(i))
+            AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, ROW_Y(i) + 1, TEXT_SKIP_DRAW, NULL);
+    }
     CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
+}
+
+static void DrawAllOptionChoices(u8 taskId)
+{
+    TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
+    BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
+    BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
+    Sound_DrawChoices(gTasks[taskId].tSound);
+    Volume_DrawChoices(MENUITEM_BGMVOLUME, gTasks[taskId].tBgmVolume);
+    Volume_DrawChoices(MENUITEM_SFXVOLUME, gTasks[taskId].tSfxVolume);
+    ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
+    FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
+    ScrollSpeed_DrawChoices(gTasks[taskId].tScrollSpeed);
+    GameSpeed_DrawChoices(gTasks[taskId].tGameSpeed);
+    CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
+}
+
+// Ashen Requiem: MUSIC / SFX VOLUME (0-100 in steps of 5; hold to slide). Music changes as you slide.
+static u8 Volume_ProcessInput(u8 volume, bool8 isBgm)
+{
+    u8 old = volume;
+
+    if (JOY_REPEAT(DPAD_RIGHT) && volume < 100)
+        volume = min(volume + 5, 100);
+    else if (JOY_REPEAT(DPAD_LEFT) && volume > 0)
+        volume = volume >= 5 ? volume - 5 : 0;
+
+    if (volume != old)
+    {
+        if (isBgm)
+            gSaveBlock2Ptr->ashenBgmQuiet = 100 - volume;
+        else
+            gSaveBlock2Ptr->ashenSfxQuiet = 100 - volume;
+        AshenApplySoundVolume();
+        if (!isBgm)
+            PlaySE(SE_SELECT);
+        sArrowPressed = TRUE;
+    }
+    return volume;
+}
+
+#define VOLUME_BAR_X 104
+#define VOLUME_BAR_W 60
+
+static void Volume_DrawChoices(u8 item, u8 volume)
+{
+    static const u8 sPercent[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}");
+    u8 text[16];
+    u8 *end;
+    s16 y = ROW_Y(item);
+    u32 filled = (VOLUME_BAR_W * volume) / 100;
+
+    if (!ROW_SHOWN(item))
+        return;
+    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), VOLUME_BAR_X, y, 208 - VOLUME_BAR_X, 16);
+    // bar: dark outline, red fill, light grey empty
+    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(6), VOLUME_BAR_X, y + 5, VOLUME_BAR_W + 2, 7);
+    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(7), VOLUME_BAR_X + 1, y + 6, VOLUME_BAR_W, 5);
+    if (filled != 0)
+        FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(4), VOLUME_BAR_X + 1, y + 6, filled, 5);
+    end = StringCopy(text, sPercent);
+    ConvertIntToDecimalStringN(end, volume, STR_CONV_MODE_LEFT_ALIGN, 3);
+    DrawOptionMenuChoice(text, GetStringRightAlignXOffset(FONT_NORMAL, text, 198), y, 1);
+}
+
+// Ashen Requiem: SCROLL SPEED (how fast held directions repeat in menus)
+static u8 ScrollSpeed_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        selection = selection < 2 ? selection + 1 : 0;
+        sArrowPressed = TRUE;
+    }
+    if (JOY_NEW(DPAD_LEFT))
+    {
+        selection = selection > 0 ? selection - 1 : 2;
+        sArrowPressed = TRUE;
+    }
+    return selection;
+}
+
+static void ScrollSpeed_DrawChoices(u8 selection)
+{
+    u8 styles[3] = {0, 0, 0};
+    s32 widthSlow, widthMid, widthFast, xMid;
+    s16 y = ROW_Y(MENUITEM_SCROLLSPEED);
+
+    styles[selection] = 1;
+    DrawOptionMenuChoice(gText_TextSpeedSlow, 104, y, styles[0]);
+    widthSlow = GetStringWidth(FONT_NORMAL, gText_TextSpeedSlow, 0);
+    widthMid = GetStringWidth(FONT_NORMAL, gText_TextSpeedMid, 0) - 94;
+    widthFast = GetStringWidth(FONT_NORMAL, gText_TextSpeedFast, 0);
+    xMid = (widthSlow - widthMid - widthFast) / 2 + 104;
+    DrawOptionMenuChoice(gText_TextSpeedMid, xMid, y, styles[1]);
+    DrawOptionMenuChoice(gText_TextSpeedFast, GetStringRightAlignXOffset(FONT_NORMAL, gText_TextSpeedFast, 198), y, styles[2]);
 }
 
 #define TILE_TOP_CORNER_L 0x1A2

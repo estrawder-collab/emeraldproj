@@ -184,6 +184,8 @@ def main():
     DEX['AEGISLASH_BLADE'] = DEX['AEGISLASH_SHIELD']
     for sp, lines in wild_entries().items(): DEX[sp] = lines
     from dex_more_notes import MORE     # round 7: gifts, trade evolutions, legendaries, Wonder Trade favourites
+    from dex_evo_notes import EVO       # round 10: the evolved forms of the wild POKeMON
+    MORE = dict(MORE, **{k: v for k, v in EVO.items() if k not in MORE})
     for sp, note in MORE.items():
         if sp in DEX: continue
         lines = wrap(note)

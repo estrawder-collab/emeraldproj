@@ -207,6 +207,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OldQuarter_EventScript_Tf2Novice",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_BARTER_VANCE",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 20,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OldQuarter_EventScript_BarterVance",
+      "flag": "0"
     }
   ],
   "warp_events": [

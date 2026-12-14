@@ -2557,6 +2557,19 @@ static u16 TryDoPokedexScroll(u16 selectedMon, u16 ignored)
         sPokedexView->justScrolled = TRUE;
         PlaySE(SE_DEX_SCROLL);
     }
+    else if (sPokedexView->pokemonListCount > 1
+          && ((JOY_NEW(DPAD_UP) && selectedMon == 0)
+           || (JOY_NEW(DPAD_DOWN) && selectedMon == sPokedexView->pokemonListCount - 1)))
+    {
+        // Ashen Requiem: wrap round the list on a fresh press at either end
+        startingPos = selectedMon;
+        selectedMon = (selectedMon == 0) ? sPokedexView->pokemonListCount - 1 : 0;
+        sPokedexView->pokeBallRotation += 16 * (selectedMon - startingPos);
+        ClearMonSprites();
+        CreateMonSpritesAtPos(selectedMon, 0xE);
+        sPokedexView->justScrolled = TRUE;
+        PlaySE(SE_DEX_PAGE);
+    }
     else if (JOY_NEW(DPAD_LEFT) && (selectedMon > 0))
     {
         startingPos = selectedMon;

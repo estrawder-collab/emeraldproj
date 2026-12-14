@@ -302,9 +302,26 @@ void InitKeys(void)
     gMain.newKeysRaw = 0;
 }
 
+// Ashen Requiem: SCROLL SPEED option. Only the default repeat timing (40/5) is replaced, so screens
+// that set their own timing keep it.
+static const u8 sAshenRepeatDelays[][2] = {
+    [0] = {20, 4}, // MID
+    [1] = {40, 6}, // SLOW
+    [2] = {12, 2}, // FAST
+};
+
 static void ReadKeys(void)
 {
     u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;
+    u16 startDelay = gKeyRepeatStartDelay, continueDelay = gKeyRepeatContinueDelay;
+    if (startDelay == 40 && continueDelay == 5 && gSaveBlock2Ptr != NULL)
+    {
+        u32 speed = gSaveBlock2Ptr->ashenScrollSpeed;
+        if (speed >= ARRAY_COUNT(sAshenRepeatDelays))
+            speed = 0;
+        startDelay = sAshenRepeatDelays[speed][0];
+        continueDelay = sAshenRepeatDelays[speed][1];
+    }
     gMain.newKeysRaw = keyInput & ~gMain.heldKeysRaw;
     gMain.newKeys = gMain.newKeysRaw;
     gMain.newAndRepeatedKeys = gMain.newKeysRaw;
@@ -320,13 +337,13 @@ static void ReadKeys(void)
         if (gMain.keyRepeatCounter == 0)
         {
             gMain.newAndRepeatedKeys = keyInput;
-            gMain.keyRepeatCounter = gKeyRepeatContinueDelay;
+            gMain.keyRepeatCounter = continueDelay;
         }
     }
     else
     {
         // If there is no input or the input has changed, reset the counter.
-        gMain.keyRepeatCounter = gKeyRepeatStartDelay;
+        gMain.keyRepeatCounter = startDelay;
     }
 
     gMain.heldKeysRaw = keyInput;

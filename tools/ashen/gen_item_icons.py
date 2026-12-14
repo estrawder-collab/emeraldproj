@@ -223,11 +223,22 @@ def signal_flare():
     return i
 
 
+def scrap_bike():
+    i = Icon(); i.material(1, *DARK); i.material(2, *RUST); i.material(3, *STEEL)
+    i.ellipse(1, 11, 10, 20, 1); i.ellipse(3, 13, 8, 18, 0)             # back wheel (tyre)
+    i.ellipse(13, 11, 22, 20, 1); i.ellipse(15, 13, 20, 18, 0)          # front wheel
+    i.line([(5, 15), (11, 9), (17, 15), (11, 15), (5, 15)], 2, 2)     # rusty frame
+    i.line([(11, 9), (9, 6)], 2, 2); i.rect(7, 5, 11, 6, 1)            # seat post + seat
+    i.line([(17, 15), (16, 6)], 3, 1); i.line([(14, 5), (19, 5)], 3, 2)  # fork + handlebar
+    return i
+
+
 ITEMS = {  # item constant -> (icon key, builder)
     'MACHETE': ('machete', machete), 'SLEDGEHAMMER': ('sledgehammer', sledgehammer), 'HAUL_GLOVES': ('haul_gloves', haul_gloves),
     'RAFT': ('raft', raft), 'MON_TOOLS': ('mon_tools', mon_tools), 'GRAPPLE_WINCH': ('grapple_winch', grapple_winch),
     'REBREATHER': ('rebreather', rebreather), 'STORM_LANTERN': ('storm_lantern', storm_lantern),
     'FIELD_JOURNAL': ('field_journal', field_journal), 'SIGNAL_FLARE': ('signal_flare', signal_flare),
+    'MACH_BIKE': ('scrap_bike', scrap_bike),
 }
 for t in ('dim', 'glowing', 'molten'):
     T = t.upper()

@@ -402,3 +402,76 @@ TheKiln_Text_Tf2FoundryKidSeal:
 	.string "weird.$"
 
 @ <<< townsfolk2
+
+@ >>> barter (tools/ashen/gen_strays.py)
+TheKiln_EventScript_BarterTeg::
+	lock
+	faceplayer
+	goto_if_gt VAR_ASHEN_BARTER, 2, TheKiln_EventScript_BarterTegDone
+	goto_if_lt VAR_ASHEN_BARTER, 2, TheKiln_EventScript_BarterTegWaiting
+	checkitem ITEM_METAL_COAT
+	goto_if_eq VAR_RESULT, FALSE, TheKiln_EventScript_BarterTegWant
+	msgbox TheKiln_Text_BarterTegPitch, MSGBOX_DEFAULT
+	removeitem ITEM_METAL_COAT
+	giveitem ITEM_CHARCOAL
+	goto_if_eq VAR_RESULT, FALSE, TheKiln_EventScript_BarterTegFull
+	setvar VAR_ASHEN_BARTER, 3
+	msgbox TheKiln_Text_BarterTegThanks, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_BarterTegDone::
+	msgbox TheKiln_Text_BarterTegDone, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_BarterTegWaiting::
+	msgbox TheKiln_Text_BarterTegWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_BarterTegWant::
+	msgbox TheKiln_Text_BarterTegWant, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_BarterTegFull::
+	setvar VAR_ASHEN_BARTER, 2
+	msgbox TheKiln_Text_BarterTegFull, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_Text_BarterTegPitch:
+	.string "TEG: BRAM won't let me work the\n"
+	.string "anvil till I make my own tongs. I\l"
+	.string "need good plate. There's none.\p"
+	.string "A METAL COAT! That'll make three\n"
+	.string "pairs. Here, CHARCOAL from the\l"
+	.string "night furnace. Burns hotter than\n"
+	.string "anything.$"
+
+TheKiln_Text_BarterTegThanks:
+	.string "TEG: BRAM's going to pretend he's\n"
+	.string "not impressed. I can tell\l"
+	.string "already.$"
+
+TheKiln_Text_BarterTegDone:
+	.string "TEG: First tongs: bent. Second:\n"
+	.string "bent. Third: BRAM used them\l"
+	.string "himself. That counts.$"
+
+TheKiln_Text_BarterTegWaiting:
+	.string "TEG: Trade? I don't need much.\n"
+	.string "But what I need, nobody in THE\l"
+	.string "KILN has had since 03:12.$"
+
+TheKiln_Text_BarterTegWant:
+	.string "TEG: What I need is a METAL COAT.\n"
+	.string "Bring me one and I'll make it\l"
+	.string "worth your while.$"
+
+TheKiln_Text_BarterTegFull:
+	.string "TEG: Your bag's full. Make room\n"
+	.string "and come back.$"
+
+@ <<< barter

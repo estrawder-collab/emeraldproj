@@ -705,3 +705,76 @@ Brineworks_Text_PhotoTaken:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
 
 @ <<< photos
+
+@ >>> barter (tools/ashen/gen_strays.py)
+Brineworks_EventScript_BarterIda::
+	lock
+	faceplayer
+	goto_if_gt VAR_ASHEN_BARTER, 4, Brineworks_EventScript_BarterIdaDone
+	goto_if_lt VAR_ASHEN_BARTER, 4, Brineworks_EventScript_BarterIdaWaiting
+	checkitem ITEM_SILK_SCARF
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_EventScript_BarterIdaWant
+	msgbox Brineworks_Text_BarterIdaPitch, MSGBOX_DEFAULT
+	removeitem ITEM_SILK_SCARF
+	giveitem ITEM_MYSTIC_WATER
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_EventScript_BarterIdaFull
+	setvar VAR_ASHEN_BARTER, 5
+	msgbox Brineworks_Text_BarterIdaThanks, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_BarterIdaDone::
+	msgbox Brineworks_Text_BarterIdaDone, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_BarterIdaWaiting::
+	msgbox Brineworks_Text_BarterIdaWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_BarterIdaWant::
+	msgbox Brineworks_Text_BarterIdaWant, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_BarterIdaFull::
+	setvar VAR_ASHEN_BARTER, 4
+	msgbox Brineworks_Text_BarterIdaFull, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_BarterIdaPitch:
+	.string "IDA: Nets rot in this water.\n"
+	.string "Twine rots. I need something that\l"
+	.string "won't, to mend the fine mesh.\p"
+	.string "Silk! Real silk. That'll mend the\n"
+	.string "whole harbour. Here, MYSTIC\l"
+	.string "WATER. From the one spring the\n"
+	.string "pipes never reached.$"
+
+Brineworks_Text_BarterIdaThanks:
+	.string "IDA: Tell nobody where the spring\n"
+	.string "is. Not even WREN. Especially not\l"
+	.string "WREN.$"
+
+Brineworks_Text_BarterIdaDone:
+	.string "IDA: The fine nets are catching\n"
+	.string "again. Small fish. Clean ones.\l"
+	.string "The children count them.$"
+
+Brineworks_Text_BarterIdaWaiting:
+	.string "IDA: Trade? I don't need much.\n"
+	.string "But what I need, nobody in the\l"
+	.string "BRINEWORKS has had since 03:12.$"
+
+Brineworks_Text_BarterIdaWant:
+	.string "IDA: What I need is a SILK SCARF.\n"
+	.string "Bring me one and I'll make it\l"
+	.string "worth your while.$"
+
+Brineworks_Text_BarterIdaFull:
+	.string "IDA: Your bag's full. Make room\n"
+	.string "and come back.$"
+
+@ <<< barter

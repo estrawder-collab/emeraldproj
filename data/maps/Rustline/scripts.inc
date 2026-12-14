@@ -891,3 +891,76 @@ Rustline_Text_ToyTaken:
 	.string "your bag.$"
 
 @ <<< toys
+
+@ >>> barter (tools/ashen/gen_strays.py)
+Rustline_EventScript_BarterNix::
+	lock
+	faceplayer
+	goto_if_gt VAR_ASHEN_BARTER, 1, Rustline_EventScript_BarterNixDone
+	goto_if_lt VAR_ASHEN_BARTER, 1, Rustline_EventScript_BarterNixWaiting
+	checkitem ITEM_PEARL
+	goto_if_eq VAR_RESULT, FALSE, Rustline_EventScript_BarterNixWant
+	msgbox Rustline_Text_BarterNixPitch, MSGBOX_DEFAULT
+	removeitem ITEM_PEARL
+	giveitem ITEM_METAL_COAT
+	goto_if_eq VAR_RESULT, FALSE, Rustline_EventScript_BarterNixFull
+	setvar VAR_ASHEN_BARTER, 2
+	msgbox Rustline_Text_BarterNixThanks, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_BarterNixDone::
+	msgbox Rustline_Text_BarterNixDone, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_BarterNixWaiting::
+	msgbox Rustline_Text_BarterNixWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_BarterNixWant::
+	msgbox Rustline_Text_BarterNixWant, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_BarterNixFull::
+	setvar VAR_ASHEN_BARTER, 1
+	msgbox Rustline_Text_BarterNixFull, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Text_BarterNixPitch:
+	.string "NIX: Everything in this yard is\n"
+	.string "rust. I'd trade a whole car for\l"
+	.string "one thing that shines.\p"
+	.string "A PEARL? You're joking. For my\n"
+	.string "girl's birthday? Take this METAL\l"
+	.string "COAT. I cut it off a depot car,\n"
+	.string "it's the best plate left.$"
+
+Rustline_Text_BarterNixThanks:
+	.string "NIX: Look at that. Eight years\n"
+	.string "and the sea still makes something\l"
+	.string "pretty.$"
+
+Rustline_Text_BarterNixDone:
+	.string "NIX: She wears it on a string.\n"
+	.string "Says it's the only clean thing in\l"
+	.string "RUSTLINE. She's right.$"
+
+Rustline_Text_BarterNixWaiting:
+	.string "NIX: Trade? I don't need much.\n"
+	.string "But what I need, nobody in\l"
+	.string "RUSTLINE has had since 03:12.$"
+
+Rustline_Text_BarterNixWant:
+	.string "NIX: What I need is a PEARL.\n"
+	.string "Bring me one and I'll make it\l"
+	.string "worth your while.$"
+
+Rustline_Text_BarterNixFull:
+	.string "NIX: Your bag's full. Make room\n"
+	.string "and come back.$"
+
+@ <<< barter

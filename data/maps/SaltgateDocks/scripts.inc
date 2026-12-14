@@ -980,3 +980,57 @@ SaltgateDocks_Text_BrigidDone:
 	.string "an old woman and a roll of tags.$"
 
 @ <<< strays
+
+@ >>> barter (tools/ashen/gen_strays.py)
+SaltgateDocks_EventScript_BarterCull::
+	lock
+	faceplayer
+	goto_if_gt VAR_ASHEN_BARTER, 0, SaltgateDocks_EventScript_BarterCullDone
+	goto_if_lt VAR_ASHEN_BARTER, 0, SaltgateDocks_EventScript_BarterCullWaiting
+	msgbox SaltgateDocks_Text_BarterCullPitch, MSGBOX_DEFAULT
+	giveitem ITEM_PEARL
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_BarterCullFull
+	setvar VAR_ASHEN_BARTER, 1
+	release
+	end
+
+SaltgateDocks_EventScript_BarterCullDone::
+	msgbox SaltgateDocks_Text_BarterCullDone, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BarterCullWaiting::
+	msgbox SaltgateDocks_Text_BarterCullWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_BarterCullFull::
+	setvar VAR_ASHEN_BARTER, 0
+	msgbox SaltgateDocks_Text_BarterCullFull, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_BarterCullPitch:
+	.string "CULL: One oyster bed survived the\n"
+	.string "ash, out past the breakwater.\l"
+	.string "One.\p"
+	.string "This PEARL came out of it this\n"
+	.string "morning. I can't eat a pearl. You\l"
+	.string "take it. Somebody up the line\n"
+	.string "will want it.$"
+
+SaltgateDocks_Text_BarterCullDone:
+	.string "CULL: Still one bed. Still one\n"
+	.string "pearl a week. It's enough to keep\l"
+	.string "going out.$"
+
+SaltgateDocks_Text_BarterCullWaiting:
+	.string "CULL: Trade? I don't need much.\n"
+	.string "But what I need, nobody in\l"
+	.string "SALTGATE has had since 03:12.$"
+
+SaltgateDocks_Text_BarterCullFull:
+	.string "CULL: Your bag's full. Make room\n"
+	.string "and come back.$"
+
+@ <<< barter

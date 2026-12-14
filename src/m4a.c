@@ -718,6 +718,16 @@ void TrkVolPitSet(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *tr
 
         x = (u32)(track->vol * track->volX) >> 5;
 
+        // Ashen Requiem: BGM / SFX VOLUME options
+        if (gSaveBlock2Ptr != NULL)
+        {
+            u32 quiet = (mplayInfo == &gMPlayInfo_BGM) ? gSaveBlock2Ptr->ashenBgmQuiet : gSaveBlock2Ptr->ashenSfxQuiet;
+            if (quiet > 100)
+                quiet = 100;
+            if (quiet != 0)
+                x = (u32)(x * (100 - quiet)) / 100;
+        }
+
         if (track->modT == 1)
             x = (u32)(x * (track->modM + 128)) >> 7;
 
@@ -1653,4 +1663,33 @@ void SetPokemonCryStereo(u32 val)
 void SetPokemonCryPriority(u8 val)
 {
     gPokemonCrySong.priority = val;
+}
+
+// Ashen Requiem: re-apply track volumes after the volume options change
+static void AshenTouchPlayerVolume(struct MusicPlayerInfo *mplayInfo)
+{
+    s32 i;
+    struct MusicPlayerTrack *track = mplayInfo->tracks;
+
+    if (track == NULL || mplayInfo->ident != ID_NUMBER)
+        return;
+    mplayInfo->ident++;
+    for (i = 0; i < mplayInfo->trackCount; i++, track++)
+    {
+        if (track->flags & MPT_FLG_EXIST)
+            track->flags |= MPT_FLG_VOLCHG;
+    }
+    mplayInfo->ident = ID_NUMBER;
+}
+
+void AshenApplySoundVolume(void)
+{
+    s32 i;
+
+    AshenTouchPlayerVolume(&gMPlayInfo_BGM);
+    AshenTouchPlayerVolume(&gMPlayInfo_SE1);
+    AshenTouchPlayerVolume(&gMPlayInfo_SE2);
+    AshenTouchPlayerVolume(&gMPlayInfo_SE3);
+    for (i = 0; i < MAX_POKEMON_CRIES; i++)
+        AshenTouchPlayerVolume(&gPokemonCryMusicPlayers[i]);
 }

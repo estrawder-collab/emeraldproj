@@ -1007,3 +1007,77 @@ Lanternrow_Text_ToyTaken:
 	.string "your bag.$"
 
 @ <<< toys
+
+@ >>> barter (tools/ashen/gen_strays.py)
+Lanternrow_EventScript_BarterSorel::
+	lock
+	faceplayer
+	goto_if_gt VAR_ASHEN_BARTER, 3, Lanternrow_EventScript_BarterSorelDone
+	goto_if_lt VAR_ASHEN_BARTER, 3, Lanternrow_EventScript_BarterSorelWaiting
+	checkitem ITEM_CHARCOAL
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_BarterSorelWant
+	msgbox Lanternrow_Text_BarterSorelPitch, MSGBOX_DEFAULT
+	removeitem ITEM_CHARCOAL
+	giveitem ITEM_SILK_SCARF
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_BarterSorelFull
+	setvar VAR_ASHEN_BARTER, 4
+	msgbox Lanternrow_Text_BarterSorelThanks, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_BarterSorelDone::
+	msgbox Lanternrow_Text_BarterSorelDone, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_BarterSorelWaiting::
+	msgbox Lanternrow_Text_BarterSorelWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_BarterSorelWant::
+	msgbox Lanternrow_Text_BarterSorelWant, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_BarterSorelFull::
+	setvar VAR_ASHEN_BARTER, 3
+	msgbox Lanternrow_Text_BarterSorelFull, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_BarterSorelPitch:
+	.string "SOREL: The PRESS runs on my ink\n"
+	.string "and my ink runs on soot. Good\l"
+	.string "soot. Not ash. Ash makes grey\n"
+	.string "ink.\p"
+	.string "CHARCOAL? From the KILN? That's\n"
+	.string "black for a month of editions.\l"
+	.string "Take this SILK SCARF, it's the\n"
+	.string "old typesetting cloth.$"
+
+Lanternrow_Text_BarterSorelThanks:
+	.string "SOREL: Tomorrow's front page will\n"
+	.string "be the blackest thing in\l"
+	.string "CINDERHALL.$"
+
+Lanternrow_Text_BarterSorelDone:
+	.string "SOREL: Read the PRESS lately? You\n"
+	.string "can read it from across the\l"
+	.string "street now. My ink.$"
+
+Lanternrow_Text_BarterSorelWaiting:
+	.string "SOREL: Trade? I don't need much.\n"
+	.string "But what I need, nobody in\l"
+	.string "LANTERNROW has had since 03:12.$"
+
+Lanternrow_Text_BarterSorelWant:
+	.string "SOREL: What I need is CHARCOAL.\n"
+	.string "Bring me one and I'll make it\l"
+	.string "worth your while.$"
+
+Lanternrow_Text_BarterSorelFull:
+	.string "SOREL: Your bag's full. Make room\n"
+	.string "and come back.$"
+
+@ <<< barter

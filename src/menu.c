@@ -717,6 +717,19 @@ u8 Menu_GetCursorPos(void)
     return sMenu.cursorPos;
 }
 
+// Ashen Requiem: menus repeat while a direction is held and wrap round on a fresh press
+static void AshenMenuStep(s8 delta, bool32 freshPress)
+{
+    u8 oldPos = sMenu.cursorPos;
+
+    if (freshPress)
+        Menu_MoveCursor(delta);
+    else
+        Menu_MoveCursorNoWrapAround(delta);
+    if (oldPos != sMenu.cursorPos)
+        PlaySE(SE_SELECT);
+}
+
 s8 Menu_ProcessInput(void)
 {
     if (JOY_NEW(A_BUTTON))
@@ -729,16 +742,14 @@ s8 Menu_ProcessInput(void)
     {
         return MENU_B_PRESSED;
     }
-    else if (JOY_NEW(DPAD_UP))
+    else if (JOY_REPEAT(DPAD_UP))
     {
-        PlaySE(SE_SELECT);
-        Menu_MoveCursor(-1);
+        AshenMenuStep(-1, JOY_NEW(DPAD_UP));
         return MENU_NOTHING_CHOSEN;
     }
-    else if (JOY_NEW(DPAD_DOWN))
+    else if (JOY_REPEAT(DPAD_DOWN))
     {
-        PlaySE(SE_SELECT);
-        Menu_MoveCursor(1);
+        AshenMenuStep(1, JOY_NEW(DPAD_DOWN));
         return MENU_NOTHING_CHOSEN;
     }
 
@@ -747,8 +758,6 @@ s8 Menu_ProcessInput(void)
 
 s8 Menu_ProcessInputNoWrap(void)
 {
-    u8 oldPos = sMenu.cursorPos;
-
     if (JOY_NEW(A_BUTTON))
     {
         if (!sMenu.APressMuted)
@@ -759,16 +768,14 @@ s8 Menu_ProcessInputNoWrap(void)
     {
         return MENU_B_PRESSED;
     }
-    else if (JOY_NEW(DPAD_UP))
+    else if (JOY_REPEAT(DPAD_UP))
     {
-        if (oldPos != Menu_MoveCursorNoWrapAround(-1))
-            PlaySE(SE_SELECT);
+        AshenMenuStep(-1, JOY_NEW(DPAD_UP));
         return MENU_NOTHING_CHOSEN;
     }
-    else if (JOY_NEW(DPAD_DOWN))
+    else if (JOY_REPEAT(DPAD_DOWN))
     {
-        if (oldPos != Menu_MoveCursorNoWrapAround(1))
-            PlaySE(SE_SELECT);
+        AshenMenuStep(1, JOY_NEW(DPAD_DOWN));
         return MENU_NOTHING_CHOSEN;
     }
 
@@ -787,16 +794,14 @@ s8 ProcessMenuInput_other(void)
     {
         return MENU_B_PRESSED;
     }
-    else if ((JOY_REPEAT(DPAD_ANY)) == DPAD_UP)
+    else if (JOY_REPEAT(DPAD_UP))
     {
-        PlaySE(SE_SELECT);
-        Menu_MoveCursor(-1);
+        AshenMenuStep(-1, JOY_NEW(DPAD_UP));
         return MENU_NOTHING_CHOSEN;
     }
-    else if ((JOY_REPEAT(DPAD_ANY)) == DPAD_DOWN)
+    else if (JOY_REPEAT(DPAD_DOWN))
     {
-        PlaySE(SE_SELECT);
-        Menu_MoveCursor(1);
+        AshenMenuStep(1, JOY_NEW(DPAD_DOWN));
         return MENU_NOTHING_CHOSEN;
     }
 
@@ -805,8 +810,6 @@ s8 ProcessMenuInput_other(void)
 
 s8 Menu_ProcessInputNoWrapAround_other(void)
 {
-    u8 oldPos = sMenu.cursorPos;
-
     if (JOY_NEW(A_BUTTON))
     {
         if (!sMenu.APressMuted)
@@ -817,16 +820,14 @@ s8 Menu_ProcessInputNoWrapAround_other(void)
     {
         return MENU_B_PRESSED;
     }
-    else if (JOY_REPEAT(DPAD_ANY) == DPAD_UP)
+    else if (JOY_REPEAT(DPAD_UP))
     {
-        if (oldPos != Menu_MoveCursorNoWrapAround(-1))
-            PlaySE(SE_SELECT);
+        AshenMenuStep(-1, JOY_NEW(DPAD_UP));
         return MENU_NOTHING_CHOSEN;
     }
-    else if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN)
+    else if (JOY_REPEAT(DPAD_DOWN))
     {
-        if (oldPos != Menu_MoveCursorNoWrapAround(1))
-            PlaySE(SE_SELECT);
+        AshenMenuStep(1, JOY_NEW(DPAD_DOWN));
         return MENU_NOTHING_CHOSEN;
     }
 

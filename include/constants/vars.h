@@ -206,7 +206,7 @@
 #define VAR_NORTH_REACH_STATE                            0x40B8 // Ashen Requiem: 1 = Brineworks north fence open (story 39)
 #define VAR_MT_PYRE_STATE                                0x40B9
 #define VAR_NEW_MAUVILLE_STATE                           0x40BA
-#define VAR_UNUSED_0x40BB                                0x40BB // Unused Var
+#define VAR_ASHEN_BARTER                                 0x40BB // Ashen Requiem: THE LONG TRADE (next trade 0-7)
 #define VAR_BRAVO_TRAINER_BATTLE_TOWER_ON                0x40BC
 #define VAR_JAGGED_PASS_ASH_WEATHER                      0x40BD
 #define VAR_GLASS_WORKSHOP_STATE                         0x40BE

@@ -447,6 +447,29 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   gen_item_descs.py asserts it. hl.c: `vrec FILE` / `vrecstop` dump raw RGB24 frames (pipe them into ffmpeg), `poke ADDR V`
   writes a byte (the teaser set gSaveBlock2Ptr->localTimeOffset.hours, +0x9A, for daylight), SB1PTR comes from the map.
   TEASER: 62 s spoiler-free trailer built from headless captures (scratchpad vid/make_video.py).
+- Done: ROUND 10. TITLE (`gen_title_credit.py`): press_start.png's lower row reads "2026 DEMON_QUINGAR91" (5x6 outlined font);
+  ENABLE_QUICKSTART FALSE (no SEL New Game badge). ROOFS (`gen_roof_colors.py`, run after gen_halcyon_logo.py, metatiles from
+  REV): clinic and mart roof tiles copied into free General primary tile slots re-indexed to palette 3 (clinic ash grey, mart
+  teal; only the roof palette entries change, so grass corners keep their colours; tools/ashen/roof_tiles.json), emblem redrawn.
+  HOUSES (`gen_house_weather.py`, after gen_roof_colors.py): General palette 1 entries 11-14 = rust (also the MART/CARE/GYM sign
+  letters and the 0x003 sign post), soot specks on the common house's own tiles. Run order: gen_halcyon_logo -> gen_roof_colors
+  -> gen_house_weather (gen_halcyon_logo rewrites tiles.png from REV). SUMMARY (`gen_summary_style.py`): contest data hidden,
+  IV/EV view on A (P_SUMMARY_SCREEN_IV_EV_INFO), pages FIELD FILE / CONDITION / MOVES, TRAINER MEMO label = FIELD NOTES.
+  SCRAP BIKE: ITEM_MACH_BIKE renamed, Wren's uncle gives it from story 7 (Rustline_Workshop TryGiveBike); allow_cycling on
+  Hollow Wood, Skyway, Halcyon Spire, The Core, Spillway, North Strand. THE LONG TRADE (`gen_barter.py`, VAR_ASHEN_BARTER
+  0x40BB = next trade 0-7): CULL Saltgate (Pearl) -> NIX Rustline -> TEG Kiln -> SOREL Lanternrow -> IDA Brineworks -> VANCE
+  Old Quarter -> MAREN Gardenshade (Ability Patch + Big Nugget). POKEDEX round 5: `dex_evo_notes.py` (81 evolved forms) -> 428.
+  OPTIONS (src/option_menu.c): 10 rows in a scrolling 7-row view (sOptionScroll, scroll arrows, WINOUT/WININ now show OBJ):
+  MUSIC VOLUME / SFX VOLUME 0-100 in 5s (hold), SCROLL SPEED SLOW/MID/FAST, GAME SPEED. Stored in SaveBlock2's old padding at
+  0x14-0x17: ashenScrollSpeed:2 (0 MID, 1 SLOW, 2 FAST), ashenBgmQuiet:7 / ashenSfxQuiet:7 (= 100 - volume, so old saves read
+  full volume). Volume: TrkVolPitSet (m4a.c) scales each track by the BGM player's or any other player's setting;
+  AshenApplySoundVolume() flags every track VOLCHG (under the player's ident lock) when it changes. Scroll speed: ReadKeys
+  (main.c) swaps the default 40/5 repeat delays for 20/4 MID, 40/6 SLOW, 12/2 FAST; screens that set their own delays keep them.
+  MENUS: ListMenu_ProcessInput wraps on a fresh Up at the top / Down at the bottom (AshenListMenuWrap, skips headers, redraws);
+  Menu_ProcessInput / NoWrap / _other repeat while held and wrap on a fresh press (AshenMenuStep, menu.c); the Pokedex list
+  wraps too. Headless: options scroll/wrap/hold, music RMS halves at 50, bag pockets wrap with scrolling.
+  PROMO: teaser v2 (82 s), thumbnail 1920x1080 + poster 1080x1350 (scratchpad vid/make_poster.py: gen_title's background +
+  logo, framed captures). Tester guide got a Handy features section.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -961,7 +984,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

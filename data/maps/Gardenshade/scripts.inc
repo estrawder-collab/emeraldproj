@@ -789,3 +789,65 @@ Gardenshade_Text_Tf2GrandmaSeal:
 	.string "lovely now.$"
 
 @ <<< townsfolk2
+
+@ >>> barter (tools/ashen/gen_strays.py)
+Gardenshade_EventScript_BarterMaren::
+	lock
+	faceplayer
+	goto_if_gt VAR_ASHEN_BARTER, 6, Gardenshade_EventScript_BarterMarenDone
+	goto_if_lt VAR_ASHEN_BARTER, 6, Gardenshade_EventScript_BarterMarenWaiting
+	checkitem ITEM_MIRACLE_SEED
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_BarterMarenWant
+	msgbox Gardenshade_Text_BarterMarenPitch, MSGBOX_DEFAULT
+	removeitem ITEM_MIRACLE_SEED
+	giveitem ITEM_ABILITY_PATCH
+	giveitem ITEM_BIG_NUGGET
+	setvar VAR_ASHEN_BARTER, 7
+	msgbox Gardenshade_Text_BarterMarenThanks, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_BarterMarenDone::
+	msgbox Gardenshade_Text_BarterMarenDone, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_BarterMarenWaiting::
+	msgbox Gardenshade_Text_BarterMarenWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_BarterMarenWant::
+	msgbox Gardenshade_Text_BarterMarenWant, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Text_BarterMarenPitch:
+	.string "MAREN: Nothing I plant comes up.\n"
+	.string "FERN says the soil is getting\l"
+	.string "better. I say show me.\p"
+	.string "Is that... a MIRACLE SEED? Where\n"
+	.string "did you... No. Don't tell me.\l"
+	.string "Give it here before I cry on it.$"
+
+Gardenshade_Text_BarterMarenThanks:
+	.string "MAREN: I'll plant it in my\n"
+	.string "mother's bed. Come back and look\l"
+	.string "at it some day.$"
+
+Gardenshade_Text_BarterMarenDone:
+	.string "MAREN: Look. LOOK. Green. One\n"
+	.string "green thing in GARDENSHADE, and\l"
+	.string "it's mine. Well. It's ours.$"
+
+Gardenshade_Text_BarterMarenWaiting:
+	.string "MAREN: Trade? I don't need much.\n"
+	.string "But what I need, nobody in\l"
+	.string "GARDENSHADE has had since 03:12.$"
+
+Gardenshade_Text_BarterMarenWant:
+	.string "MAREN: What I need is a MIRACLE\n"
+	.string "SEED. Bring me one and I'll make\l"
+	.string "it worth your while.$"
+
+@ <<< barter

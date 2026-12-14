@@ -398,3 +398,78 @@ OldQuarter_Text_Tf2NoviceSeal:
 	.string "soup's still good.$"
 
 @ <<< townsfolk2
+
+@ >>> barter (tools/ashen/gen_strays.py)
+OldQuarter_EventScript_BarterVance::
+	lock
+	faceplayer
+	goto_if_gt VAR_ASHEN_BARTER, 5, OldQuarter_EventScript_BarterVanceDone
+	goto_if_lt VAR_ASHEN_BARTER, 5, OldQuarter_EventScript_BarterVanceWaiting
+	checkitem ITEM_MYSTIC_WATER
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_BarterVanceWant
+	msgbox OldQuarter_Text_BarterVancePitch, MSGBOX_DEFAULT
+	removeitem ITEM_MYSTIC_WATER
+	giveitem ITEM_MIRACLE_SEED
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_BarterVanceFull
+	setvar VAR_ASHEN_BARTER, 6
+	msgbox OldQuarter_Text_BarterVanceThanks, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_BarterVanceDone::
+	msgbox OldQuarter_Text_BarterVanceDone, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_BarterVanceWaiting::
+	msgbox OldQuarter_Text_BarterVanceWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_BarterVanceWant::
+	msgbox OldQuarter_Text_BarterVanceWant, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_BarterVanceFull::
+	setvar VAR_ASHEN_BARTER, 5
+	msgbox OldQuarter_Text_BarterVanceFull, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_BarterVancePitch:
+	.string "VANCE: My tinctures need clean\n"
+	.string "water. Everything here tastes of\l"
+	.string "the CORE, even the rain.\p"
+	.string "Spring water? Bless you. Then\n"
+	.string "this should go back into the\l"
+	.string "ground: a MIRACLE SEED. I kept it\n"
+	.string "dry in a reliquary since the\l"
+	.string "fire.$"
+
+OldQuarter_Text_BarterVanceThanks:
+	.string "VANCE: A seed is a prayer you can\n"
+	.string "hold. Someone should finally\l"
+	.string "answer it.$"
+
+OldQuarter_Text_BarterVanceDone:
+	.string "VANCE: The tinctures are working.\n"
+	.string "Coughs in the OLD QUARTER are\l"
+	.string "down. Clean water does more than\n"
+	.string "prayer.$"
+
+OldQuarter_Text_BarterVanceWaiting:
+	.string "VANCE: Trade? I don't need much.\n"
+	.string "But what I need, nobody in the\l"
+	.string "OLD QUARTER has had since 03:12.$"
+
+OldQuarter_Text_BarterVanceWant:
+	.string "VANCE: What I need is MYSTIC\n"
+	.string "WATER. Bring me one and I'll make\l"
+	.string "it worth your while.$"
+
+OldQuarter_Text_BarterVanceFull:
+	.string "VANCE: Your bag's full. Make room\n"
+	.string "and come back.$"
+
+@ <<< barter

@@ -366,6 +366,48 @@ u8 ListMenuInit(struct ListMenuTemplate *listMenuTemplate, u16 scrollOffset, u16
     return taskId;
 }
 
+// Ashen Requiem: wrap-around for list menus
+static void AshenListMenuWrap(struct ListMenu *list, bool8 toBottom)
+{
+    s32 total = list->template.totalItems;
+    s32 shown = list->template.maxShowed;
+    s32 idx;
+
+    if (total <= 1)
+        return;
+    if (shown > total)
+        shown = total;
+
+    if (toBottom)
+    {
+        idx = total - 1;
+        if (!list->template.isDynamic)
+            while (idx > 0 && list->template.items[idx].id == LIST_HEADER)
+                idx--;
+        list->scrollOffset = total - shown;
+        if (idx < list->scrollOffset)
+            list->scrollOffset = idx;
+        list->selectedRow = idx - list->scrollOffset;
+    }
+    else
+    {
+        idx = 0;
+        if (!list->template.isDynamic)
+            while (idx < total - 1 && list->template.items[idx].id == LIST_HEADER)
+                idx++;
+        list->scrollOffset = 0;
+        if (idx >= shown)
+            list->scrollOffset = idx - shown + 1;
+        list->selectedRow = idx - list->scrollOffset;
+    }
+
+    FillWindowPixelBuffer(list->template.windowId, PIXEL_FILL(list->template.fillValue));
+    ListMenuPrintEntries(list, list->scrollOffset, 0, list->template.maxShowed);
+    ListMenuDrawCursor(list);
+    ListMenuCallSelectionChangedCallback(list, FALSE);
+    CopyWindowToVram(list->template.windowId, COPYWIN_GFX);
+}
+
 s32 ListMenu_ProcessInput(u8 listTaskId)
 {
     struct ListMenu *list = (void *) gTasks[listTaskId].data;
@@ -383,12 +425,15 @@ s32 ListMenu_ProcessInput(u8 listTaskId)
     }
     else if (JOY_REPEAT(DPAD_UP))
     {
-        ListMenuChangeSelection(list, TRUE, 1, FALSE);
+        // Ashen Requiem: a fresh press at the top wraps to the bottom (holding stops at the edge)
+        if (ListMenuChangeSelection(list, TRUE, 1, FALSE) && JOY_NEW(DPAD_UP))
+            AshenListMenuWrap(list, TRUE);
         return LIST_NOTHING_CHOSEN;
     }
     else if (JOY_REPEAT(DPAD_DOWN))
     {
-        ListMenuChangeSelection(list, TRUE, 1, TRUE);
+        if (ListMenuChangeSelection(list, TRUE, 1, TRUE) && JOY_NEW(DPAD_DOWN))
+            AshenListMenuWrap(list, FALSE);
         return LIST_NOTHING_CHOSEN;
     }
     else // try to move by one window scroll
