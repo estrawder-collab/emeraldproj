@@ -1885,6 +1885,9 @@ u8 UpdateSpritePaletteWithTime(u8 paletteNum)
 
 void AshenFieldEmbersUpdate(void); // ashen_field_embers.c
 void AshenRainRipplesUpdate(void);
+void AshenFirefliesUpdate(void);
+void AshenShinyGlintUpdate(void);
+void AshenGeigerUpdate(void);
 
 static void OverworldBasic(void)
 {
@@ -1892,6 +1895,9 @@ static void OverworldBasic(void)
     RunTasks();
     AshenFieldEmbersUpdate();
     AshenRainRipplesUpdate();
+    AshenFirefliesUpdate();
+    AshenShinyGlintUpdate();
+    AshenGeigerUpdate();
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();

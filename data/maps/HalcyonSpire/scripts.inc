@@ -25,6 +25,9 @@ HalcyonSpire_OnLoadEnd:
 
 @ The epilogue Wren (FLAG_TEMP_2) only stands outside the clinic right after the credits (story 37).
 HalcyonSpire_OnTransition:
+	call HalcyonSpire_OnTransitionExhibit0
+	call HalcyonSpire_OnTransitionExhibit1
+	call HalcyonSpire_OnTransitionExhibit5
 	call_if_ne VAR_ASHEN_STORY, 37, HalcyonSpire_EventScript_HideEpilogueWren
 	call HalcyonSpire_EventScript_SetBeachIlse
 	call HalcyonSpire_EventScript_SetResidenceLegends

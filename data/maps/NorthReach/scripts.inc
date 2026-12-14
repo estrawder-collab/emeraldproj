@@ -11,6 +11,7 @@ NorthReach_MapScripts::
 	.byte 0
 
 NorthReach_OnTransition:
+	call NorthReach_OnTransitionRoamer
 	setflag FLAG_HIDE_REACH_BURN
 	setflag FLAG_HIDE_REACH_SEAL
 	setflag FLAG_HIDE_REACH_CALLOWAY_BURN

@@ -720,3 +720,191 @@ Glassfields_OnTransitionRoamerEnd::
 	return
 
 @ <<< roamer
+
+@ >>> fossils (tools/ashen/gen_strays.py)
+Glassfields_EventScript_Hetty::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_ASHEN_DIG, Glassfields_EventScript_HettyDug
+	msgbox Glassfields_Text_HettyAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Glassfields_EventScript_HettyNo
+	msgbox Glassfields_Text_HettyDig, MSGBOX_DEFAULT
+	playse SE_M_DIG
+	waitse
+	delay 20
+	playse SE_M_DIG
+	waitse
+	setflag FLAG_DAILY_ASHEN_DIG
+	random 11
+	goto_if_eq VAR_RESULT, 0, Glassfields_EventScript_HettyGot0
+	goto_if_eq VAR_RESULT, 1, Glassfields_EventScript_HettyGot1
+	goto_if_eq VAR_RESULT, 2, Glassfields_EventScript_HettyGot2
+	goto_if_eq VAR_RESULT, 3, Glassfields_EventScript_HettyGot3
+	goto_if_eq VAR_RESULT, 4, Glassfields_EventScript_HettyGot4
+	goto_if_eq VAR_RESULT, 5, Glassfields_EventScript_HettyGot5
+	goto_if_eq VAR_RESULT, 6, Glassfields_EventScript_HettyGot6
+	goto_if_eq VAR_RESULT, 7, Glassfields_EventScript_HettyGot7
+	goto_if_eq VAR_RESULT, 8, Glassfields_EventScript_HettyGot8
+	goto_if_eq VAR_RESULT, 9, Glassfields_EventScript_HettyGot9
+	goto_if_eq VAR_RESULT, 10, Glassfields_EventScript_HettyGot10
+	end
+
+Glassfields_EventScript_HettyGot0::
+	msgbox Glassfields_Text_HettyGot0, MSGBOX_DEFAULT
+	giveitem ITEM_HELIX_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot0:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "spiral shell, set in the old\n"
+	.string "rock.$"
+
+Glassfields_EventScript_HettyGot1::
+	msgbox Glassfields_Text_HettyGot1, MSGBOX_DEFAULT
+	giveitem ITEM_DOME_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot1:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "domed shell, set in the old rock.$"
+
+Glassfields_EventScript_HettyGot2::
+	msgbox Glassfields_Text_HettyGot2, MSGBOX_DEFAULT
+	giveitem ITEM_OLD_AMBER
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot2:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "lump of amber, set in the old\n"
+	.string "rock.$"
+
+Glassfields_EventScript_HettyGot3::
+	msgbox Glassfields_Text_HettyGot3, MSGBOX_DEFAULT
+	giveitem ITEM_ROOT_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot3:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "stone root, set in the old rock.$"
+
+Glassfields_EventScript_HettyGot4::
+	msgbox Glassfields_Text_HettyGot4, MSGBOX_DEFAULT
+	giveitem ITEM_CLAW_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot4:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "stone claw, set in the old rock.$"
+
+Glassfields_EventScript_HettyGot5::
+	msgbox Glassfields_Text_HettyGot5, MSGBOX_DEFAULT
+	giveitem ITEM_SKULL_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot5:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "thick skull, set in the old rock.$"
+
+Glassfields_EventScript_HettyGot6::
+	msgbox Glassfields_Text_HettyGot6, MSGBOX_DEFAULT
+	giveitem ITEM_ARMOR_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot6:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: an\l"
+	.string "armoured plate, set in the old\n"
+	.string "rock.$"
+
+Glassfields_EventScript_HettyGot7::
+	msgbox Glassfields_Text_HettyGot7, MSGBOX_DEFAULT
+	giveitem ITEM_COVER_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot7:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "shell cover, set in the old rock.$"
+
+Glassfields_EventScript_HettyGot8::
+	msgbox Glassfields_Text_HettyGot8, MSGBOX_DEFAULT
+	giveitem ITEM_PLUME_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot8:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "feathered imprint, set in the old\n"
+	.string "rock.$"
+
+Glassfields_EventScript_HettyGot9::
+	msgbox Glassfields_Text_HettyGot9, MSGBOX_DEFAULT
+	giveitem ITEM_JAW_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot9:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "great jaw, set in the old rock.$"
+
+Glassfields_EventScript_HettyGot10::
+	msgbox Glassfields_Text_HettyGot10, MSGBOX_DEFAULT
+	giveitem ITEM_SAIL_FOSSIL
+	goto Glassfields_EventScript_HettyAfter
+
+Glassfields_Text_HettyGot10:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
+	.string "trowel scrapes something hard: a\l"
+	.string "fan of bone, set in the old rock.$"
+
+Glassfields_EventScript_HettyAfter::
+	msgbox Glassfields_Text_HettyAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_EventScript_HettyNo::
+	msgbox Glassfields_Text_HettyNo, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_EventScript_HettyDug::
+	msgbox Glassfields_Text_HettyDug, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_Text_HettyAsk:
+	.string "HETTY: The heat that night\n"
+	.string "cracked the bedrock wide open.\l"
+	.string "Things in there nobody's seen for\n"
+	.string "a million years.\p"
+	.string "HETTY: I let one digger a day\n"
+	.string "into my crack. Want a go?$"
+
+Glassfields_Text_HettyDig:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}HETTY hands you a trowel. You\n"
+	.string "climb down into the crack and\l"
+	.string "dig.$"
+
+Glassfields_Text_HettyAfter:
+	.string "HETTY: Not bad! Take it to the\n"
+	.string "GARDENSHADE LAB. FERN's got a\l"
+	.string "fossil doctor working out of the\n"
+	.string "back now.$"
+
+Glassfields_Text_HettyNo:
+	.string "HETTY: Suit yourself. The rock'll\n"
+	.string "still be here tomorrow. It's good\l"
+	.string "at that.$"
+
+Glassfields_Text_HettyDug:
+	.string "HETTY: One dig a day. The crack\n"
+	.string "needs to settle. Come back\l"
+	.string "tomorrow.$"
+
+@ <<< fossils

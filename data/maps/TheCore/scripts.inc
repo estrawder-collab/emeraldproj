@@ -507,6 +507,7 @@ TheCore_Text_SurvivorSeal:
 
 
 TheCore_OnTransition:
+	call TheCore_OnTransitionTitan
 	clearflag FLAG_HIDE_CORE_HALCYON_CREWS
 	clearflag FLAG_HIDE_CORE_COVENANT
 	setflag FLAG_HIDE_CORE_MEMORIAL
@@ -556,3 +557,91 @@ TheCore_Text_Pilgrim:
 	.string "CINDERHALL.$"
 
 @ <<< requiem towns
+
+@ >>> raid (tools/ashen/gen_strays.py)
+TheCore_OnTransitionTitan::
+	special AshenRaidPrepare
+	goto_if_lt VAR_ASHEN_STORY, 39, TheCore_OnTransitionTitanHide
+	goto_if_eq VAR_RESULT, FALSE, TheCore_OnTransitionTitanHide
+	clearflag FLAG_TEMP_17
+	return
+TheCore_OnTransitionTitanHide::
+	setflag FLAG_TEMP_17
+	return
+
+TheCore_EventScript_Titan::
+	lock
+	special AshenRaidPrepare
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	playmoncry VAR_0x8004, CRY_MODE_ENCOUNTER
+	msgbox TheCore_Text_TitanLook, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox TheCore_Text_TitanAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TheCore_EventScript_TitanNo
+	setwildbattle SPECIES_TYRANITAR, 80
+	special AshenRaidSetupMon
+	settotemboost B_POSITION_OPPONENT_LEFT, 1, 1, 1, 1, 1
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, TheCore_EventScript_TitanBeaten
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, TheCore_EventScript_TitanBeaten
+	msgbox TheCore_Text_TitanStill, MSGBOX_DEFAULT
+	release
+	end
+
+TheCore_EventScript_TitanBeaten::
+	special AshenRaidWin
+	copyvar VAR_0x8009, VAR_RESULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_CORE_TITAN
+	setflag FLAG_TEMP_17
+	fadescreen FADE_FROM_BLACK
+	msgbox TheCore_Text_TitanAfter, MSGBOX_DEFAULT
+	giveitem ITEM_MOLTEN_ASH_CANDY, 2
+	giveitem ITEM_BOTTLE_CAP
+	buffernumberstring STR_VAR_2, VAR_0x8009
+	msgbox TheCore_Text_TitanCount, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenTitanEvery5
+	goto_if_eq VAR_RESULT, FALSE, TheCore_EventScript_TitanEnd
+	giveitem ITEM_GOLD_BOTTLE_CAP
+TheCore_EventScript_TitanEnd::
+	release
+	end
+
+TheCore_EventScript_TitanNo::
+	msgbox TheCore_Text_TitanNo, MSGBOX_DEFAULT
+	release
+	end
+
+TheCore_Text_TitanLook:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A {STR_VAR_1}, twice the size it\n"
+	.string "has any right to be. It has been\l"
+	.string "lying in the Core's heat for\n"
+	.string "days, and the heat has gone into\l"
+	.string "it.$"
+
+TheCore_Text_TitanAsk:
+	.string "It turns, slowly, to look at you.\n"
+	.string "Fight it?$"
+
+TheCore_Text_TitanStill:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The {STR_VAR_1} settles back into\n"
+	.string "the heat. It isn't going\l"
+	.string "anywhere. Not this week.$"
+
+TheCore_Text_TitanAfter:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The heat goes out of the rock\n"
+	.string "where it lay. Something glints in\l"
+	.string "the ash.$"
+
+TheCore_Text_TitanCount:
+	.string "Titans brought down at the Core:\n"
+	.string "{STR_VAR_2}.\p"
+	.string "Another will come when the week\n"
+	.string "turns.$"
+
+TheCore_Text_TitanNo:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You back away. It watches you go.$"
+
+@ <<< raid

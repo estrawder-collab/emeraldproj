@@ -151,3 +151,362 @@ void AshenRainRipplesUpdate(void)
         }
     }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: FIREFLIES. At night (and from the evening in the hidden grottos), a few fireflies blink and wander over
+// the places that stayed green: Saltgate, the Old Rail Bridge, Spire Road, the Spire, Hollow Wood, the postgame wilds and
+// the grottos. Never in rain. Colours are DNS lights, so they glow. Called from OverworldBasic.
+#include "rtc.h"
+#include "constants/map_groups.h"
+
+#define TAG_ASHEN_FIREFLY 0x117D
+#define MAX_FIREFLIES 7
+
+static const u32 sFireflyGfx[] = {
+    // bright (core + halo), dim, off
+    0x00000000, 0x00000000, 0x00002000, 0x00021200, 0x00002000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00003000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+static const u16 sFireflyPal[16] = {RGB(0, 0, 0), L(RGB(30, 31, 20)), L(RGB(19, 27, 8)), L(RGB(14, 20, 6))};
+static const struct SpriteSheet sFireflySheet = {sFireflyGfx, sizeof(sFireflyGfx), TAG_ASHEN_FIREFLY};
+static const struct SpritePalette sFireflyPalette = {sFireflyPal, TAG_ASHEN_FIREFLY};
+static void SpriteCB_Firefly(struct Sprite *sprite);
+static const struct SpriteTemplate sFireflyTemplate = {
+    .tileTag = TAG_ASHEN_FIREFLY,
+    .paletteTag = TAG_ASHEN_FIREFLY,
+    .oam = &sEmberOam,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Firefly,
+};
+#define fX     data[0] // 1/16 px, world
+#define fY     data[1]
+#define fDX    data[2]
+#define fDY    data[3]
+#define fBlink data[4]
+#define fLife  data[5]
+#define fAge   data[6]
+
+static u8 sFireflyTimer;
+
+static void SpriteCB_Firefly(struct Sprite *sprite)
+{
+    u32 tile, b;
+    if ((Random() & 31) == 0)
+    {
+        sprite->fDX = (s16)(Random() % 13) - 6;
+        sprite->fDY = (s16)(Random() % 9) - 4;
+    }
+    sprite->fX += sprite->fDX;
+    sprite->fY += sprite->fDY;
+    sprite->x = sprite->fX / 16;
+    sprite->y = sprite->fY / 16;
+    if (++sprite->fAge >= sprite->fLife)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    // a slow pulse: glow ~40 frames, dim, then dark ~30 frames; fades in and out at the ends of its life
+    b = (sprite->fAge + sprite->fBlink) % 96;
+    if (sprite->fAge < 12 || sprite->fLife - sprite->fAge < 12)
+        tile = 1;
+    else
+        tile = b < 40 ? 0 : (b < 56 ? 1 : (b < 64 ? 2 : (b < 88 ? 2 : 1)));
+    sprite->oam.tileNum = sprite->sheetTileStart + tile;
+}
+
+static bool32 AshenFireflyMap(void)
+{
+    u32 tod;
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS) || !MapHasNaturalLight(gMapHeader.mapType))
+        return FALSE;
+    tod = GetTimeOfDay();
+    switch (gSaveBlock1Ptr->location.mapNum)
+    {
+    case MAP_NUM(MAP_GROTTO_WITHERED_WALK):
+    case MAP_NUM(MAP_GROTTO_HOLLOW_WOOD):
+    case MAP_NUM(MAP_GROTTO_SPIRE_ROAD):
+    case MAP_NUM(MAP_GROTTO_FLOODGATE_ROAD):
+    case MAP_NUM(MAP_GROTTO_HOLLOW_ROAD):
+    case MAP_NUM(MAP_GROTTO_PYLON_WALK):
+        return tod == TIME_EVENING || tod == TIME_NIGHT;
+    case MAP_NUM(MAP_SALTGATE_DOCKS):
+    case MAP_NUM(MAP_OLD_RAIL_BRIDGE):
+    case MAP_NUM(MAP_SPIRE_ROAD):
+    case MAP_NUM(MAP_HALCYON_SPIRE):
+    case MAP_NUM(MAP_HOLLOW_WOOD):
+    case MAP_NUM(MAP_NORTH_REACH):
+    case MAP_NUM(MAP_MIREWOOD):
+    case MAP_NUM(MAP_SPILLWAY):
+    case MAP_NUM(MAP_HALCYON_NORTH_STRAND):
+        return tod == TIME_NIGHT;
+    }
+    return FALSE;
+}
+
+void AshenFirefliesUpdate(void)
+{
+    u32 i, n = 0;
+    u8 spriteId, w;
+    struct Sprite *s;
+    if (++sFireflyTimer < 24)
+        return;
+    sFireflyTimer = Random() % 16;
+    w = gWeatherPtr->currWeather;
+    if (w == WEATHER_RAIN || w == WEATHER_RAIN_THUNDERSTORM || w == WEATHER_DOWNPOUR || !AshenFireflyMap())
+        return;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Firefly)
+            n++;
+    }
+    if (n >= MAX_FIREFLIES)
+        return;
+    if (GetSpriteTileStartByTag(TAG_ASHEN_FIREFLY) == 0xFFFF && LoadSpriteSheet(&sFireflySheet) == 0)
+        return;
+    if (IndexOfSpritePaletteTag(TAG_ASHEN_FIREFLY) == 0xFF)
+    {
+        if (LoadSpritePalette(&sFireflyPalette) == 0xFF)
+            return;
+        UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_FIREFLY));
+    }
+    spriteId = CreateSprite(&sFireflyTemplate, 0, 0, 3);
+    if (spriteId == MAX_SPRITES)
+        return;
+    s = &gSprites[spriteId];
+    s->coordOffsetEnabled = TRUE;
+    s->fX = (8 + Random() % (DISPLAY_WIDTH - 16) - gSpriteCoordOffsetX) * 16;
+    s->fY = (16 + Random() % (DISPLAY_HEIGHT - 32) - gSpriteCoordOffsetY) * 16;
+    s->fDX = (s16)(Random() % 13) - 6;
+    s->fDY = (s16)(Random() % 9) - 4;
+    s->fBlink = Random() % 96;
+    s->fLife = 240 + Random() % 240;
+    s->fAge = 0;
+    SpriteCB_Firefly(s);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: SHINY GLINT. A shiny POKeMON walking about in the overworld (OBJ_EVENT_MON_SHINY) catches the light
+// every second or so: a small four-point star twinkles somewhere on it. Called from OverworldBasic.
+#include "constants/event_objects.h"
+#define TAG_ASHEN_GLINT 0x117E
+
+static const u32 sGlintGfx[] = {
+    // small, big, cross
+    0x00000000, 0x00000000, 0x00000000, 0x00010000, 0x00121000, 0x00010000, 0x00000000, 0x00000000,
+    0x00000000, 0x00010000, 0x00020000, 0x01232100, 0x00020000, 0x00010000, 0x00000000, 0x00000000,
+    0x00010000, 0x00020000, 0x00030000, 0x12333210, 0x00030000, 0x00020000, 0x00010000, 0x00000000,
+};
+static const u16 sGlintPal[16] = {RGB(0, 0, 0), L(RGB(24, 26, 31)), L(RGB(30, 30, 31)), L(RGB(31, 31, 26))};
+static const struct SpriteSheet sGlintSheet = {sGlintGfx, sizeof(sGlintGfx), TAG_ASHEN_GLINT};
+static const struct SpritePalette sGlintPalette = {sGlintPal, TAG_ASHEN_GLINT};
+static const union AnimCmd sGlintAnim[] = {
+    ANIMCMD_FRAME(0, 4), ANIMCMD_FRAME(1, 4), ANIMCMD_FRAME(2, 6), ANIMCMD_FRAME(1, 4), ANIMCMD_FRAME(0, 4), ANIMCMD_END,
+};
+static const union AnimCmd *const sGlintAnims[] = {sGlintAnim};
+static const struct OamData sGlintOam = {
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .priority = 1,
+};
+static void SpriteCB_Glint(struct Sprite *sprite)
+{
+    if (sprite->animEnded)
+        DestroySprite(sprite);
+}
+static const struct SpriteTemplate sGlintTemplate = {
+    .tileTag = TAG_ASHEN_GLINT,
+    .paletteTag = TAG_ASHEN_GLINT,
+    .oam = &sGlintOam,
+    .anims = sGlintAnims,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Glint,
+};
+
+static u8 sGlintTimer;
+
+void AshenShinyGlintUpdate(void)
+{
+    u32 i;
+    if (++sGlintTimer < 20)
+        return;
+    sGlintTimer = 0;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        struct Sprite *os;
+        u8 spriteId;
+        if (!obj->active || obj->invisible || (obj->graphicsId & (OBJ_EVENT_MON | OBJ_EVENT_MON_SHINY)) != (OBJ_EVENT_MON | OBJ_EVENT_MON_SHINY))
+            continue;
+        if (obj->spriteId >= MAX_SPRITES || (Random() % 3) != 0)
+            continue;
+        os = &gSprites[obj->spriteId];
+        if (os->invisible)
+            continue;
+        if (GetSpriteTileStartByTag(TAG_ASHEN_GLINT) == 0xFFFF && LoadSpriteSheet(&sGlintSheet) == 0)
+            return;
+        if (IndexOfSpritePaletteTag(TAG_ASHEN_GLINT) == 0xFF && LoadSpritePalette(&sGlintPalette) == 0xFF)
+            return;
+        spriteId = CreateSprite(&sGlintTemplate, os->x + os->x2 - 8 + (s16)(Random() % 16),
+                                os->y + os->y2 - 12 + (s16)(Random() % 14), 0);
+        if (spriteId == MAX_SPRITES)
+            return;
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: the GEIGER COUNTER is a toggle (bag / SELECT, like the EXP. SHARE; VAR_ASHEN_TOGGLES bit 0). While it's
+// on, every hidden item still in the ground near the player shows as a small radiation badge that twinkles now and then.
+// Called from OverworldBasic.
+#include "event_data.h"
+#include "item.h"
+#include "constants/items.h"
+#include "constants/event_bg.h"
+#include "constants/flags.h"
+#include "constants/vars.h"
+
+#define TAG_ASHEN_GEIGER 0x117F
+#define MAX_GEIGER_MARKS 10
+
+static const u32 sGeigerGfx[] = {
+    0x00000000, 0x11100000, 0x55511000, 0x25551100, 0x22555100, 0x22251510, 0x22211510, 0x12111110,
+    0x00000000, 0x00000111, 0x00011221, 0x00112111, 0x00121111, 0x01221111, 0x01222112, 0x01222221,
+    0x12111110, 0x22211210, 0x22221210, 0x22222100, 0x22221100, 0x22211000, 0x11100000, 0x00000000,
+    0x01222221, 0x01222112, 0x01221111, 0x00121111, 0x00112111, 0x00011221, 0x00000111, 0x00000000,
+    0x00000000, 0x11100000, 0x55511000, 0x25551100, 0x22555100, 0x22251510, 0x22211510, 0x12111110,
+    0x00000000, 0x00060111, 0x00041221, 0x06444611, 0x00141111, 0x01261111, 0x01222112, 0x01222221,
+    0x12111110, 0x22211210, 0x22221210, 0x22222100, 0x22221100, 0x22211000, 0x11100000, 0x00000000,
+    0x01222221, 0x01222112, 0x01221111, 0x00121111, 0x00112111, 0x00011221, 0x00000111, 0x00000000,
+    0x00000000, 0x11100000, 0x55511000, 0x25551100, 0x22555100, 0x22251510, 0x22211510, 0x12111110,
+    0x00060000, 0x00040111, 0x00041221, 0x64444461, 0x00141111, 0x01241111, 0x01262112, 0x01222221,
+    0x12111110, 0x22211210, 0x22221210, 0x22222100, 0x22221100, 0x22211000, 0x11100000, 0x00000000,
+    0x01222221, 0x01222112, 0x01221111, 0x00121111, 0x00112111, 0x00011221, 0x00000111, 0x00000000,
+    0x00000000, 0x11100000, 0x55511000, 0x25551100, 0x22555100, 0x22251510, 0x22211510, 0x12111110,
+    0x00000000, 0x00000111, 0x00011221, 0x00112111, 0x00121111, 0x01221111, 0x01222112, 0x01222221,
+    0x12111110, 0x22261210, 0x22241210, 0x26444600, 0x22241100, 0x22261000, 0x11100000, 0x00000000,
+    0x01222221, 0x01222112, 0x01221111, 0x00121111, 0x00112111, 0x00011221, 0x00000111, 0x00000000,
+};
+
+static const u16 sGeigerPal[16] = {RGB(0, 0, 0), RGB(6, 6, 4), L(RGB(31, 26, 4)), RGB(20, 16, 2), L(RGB(31, 31, 27)),
+                                   L(RGB(31, 31, 17)), L(RGB(31, 29, 18))};
+static const struct SpriteSheet sGeigerSheet = {sGeigerGfx, sizeof(sGeigerGfx), TAG_ASHEN_GEIGER};
+static const struct SpritePalette sGeigerPalette = {sGeigerPal, TAG_ASHEN_GEIGER};
+static const struct OamData sGeigerOam = {
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 2,
+};
+static const union AnimCmd sGeigerAnim[] = {
+    ANIMCMD_FRAME(0, 60), ANIMCMD_FRAME(4, 4), ANIMCMD_FRAME(8, 6), ANIMCMD_FRAME(4, 4),
+    ANIMCMD_FRAME(0, 45), ANIMCMD_FRAME(12, 5), ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sGeigerAnims[] = {sGeigerAnim};
+static void SpriteCB_GeigerMark(struct Sprite *sprite);
+static const struct SpriteTemplate sGeigerTemplate = {
+    .tileTag = TAG_ASHEN_GEIGER,
+    .paletteTag = TAG_ASHEN_GEIGER,
+    .oam = &sGeigerOam,
+    .anims = sGeigerAnims,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_GeigerMark,
+};
+#define gEvent  data[0]
+#define gMapNum data[1]
+#define gMapGrp data[2]
+#define gCellX  data[3]
+#define gCellY  data[4]
+
+bool32 AshenGeigerOn(void)
+{
+    return (VarGet(VAR_ASHEN_TOGGLES) & 1) && CheckBagHasItem(ITEM_DOWSING_MACHINE, 1);
+}
+
+static bool32 GeigerEventLive(u32 i)
+{
+    const struct MapEvents *ev = gMapHeader.events;
+    return i < ev->bgEventCount && ev->bgEvents[i].kind == BG_EVENT_HIDDEN_ITEM
+        && !FlagGet(ev->bgEvents[i].bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START);
+}
+
+static void SpriteCB_GeigerMark(struct Sprite *sprite)
+{
+    s16 px, py;
+    if (!AshenGeigerOn() || sprite->gMapNum != gSaveBlock1Ptr->location.mapNum
+     || sprite->gMapGrp != gSaveBlock1Ptr->location.mapGroup || !GeigerEventLive(sprite->gEvent))
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    PlayerGetDestCoords(&px, &py);
+    if (sprite->gCellX - px > 9 || px - sprite->gCellX > 9 || sprite->gCellY - py > 7 || py - sprite->gCellY > 7)
+        DestroySprite(sprite);
+}
+
+static u8 sGeigerTimer;
+
+void AshenGeigerUpdate(void)
+{
+    const struct MapEvents *ev;
+    s16 px, py, x, y;
+    u32 i, j, n = 0;
+    u8 spriteId;
+    if (++sGeigerTimer < 8)
+        return;
+    sGeigerTimer = 0;
+    if (!AshenGeigerOn())
+        return;
+    for (j = 0; j < MAX_SPRITES; j++)
+    {
+        if (gSprites[j].inUse && gSprites[j].callback == SpriteCB_GeigerMark)
+            n++;
+    }
+    if (n >= MAX_GEIGER_MARKS)
+        return;
+    ev = gMapHeader.events;
+    PlayerGetDestCoords(&px, &py);
+    for (i = 0; i < ev->bgEventCount && n < MAX_GEIGER_MARKS; i++)
+    {
+        if (!GeigerEventLive(i))
+            continue;
+        x = ev->bgEvents[i].x + MAP_OFFSET;
+        y = ev->bgEvents[i].y + MAP_OFFSET;
+        if (x - px > 8 || px - x > 8 || y - py > 6 || py - y > 6)
+            continue;
+        for (j = 0; j < MAX_SPRITES; j++)
+        {
+            if (gSprites[j].inUse && gSprites[j].callback == SpriteCB_GeigerMark && gSprites[j].gEvent == (s16)i)
+                break;
+        }
+        if (j < MAX_SPRITES)
+            continue;
+        if (GetSpriteTileStartByTag(TAG_ASHEN_GEIGER) == 0xFFFF && LoadSpriteSheet(&sGeigerSheet) == 0)
+            return;
+        if (IndexOfSpritePaletteTag(TAG_ASHEN_GEIGER) == 0xFF)
+        {
+            if (LoadSpritePalette(&sGeigerPalette) == 0xFF)
+                return;
+            UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_GEIGER));
+        }
+        {
+            s16 sx = x, sy = y;
+            SetSpritePosToOffsetMapCoords(&sx, &sy, 8, 8);
+            spriteId = CreateSprite(&sGeigerTemplate, sx, sy, 0xFE);
+        }
+        if (spriteId == MAX_SPRITES)
+            return;
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        gSprites[spriteId].gEvent = i;
+        gSprites[spriteId].gMapNum = gSaveBlock1Ptr->location.mapNum;
+        gSprites[spriteId].gMapGrp = gSaveBlock1Ptr->location.mapGroup;
+        gSprites[spriteId].gCellX = x;
+        gSprites[spriteId].gCellY = y;
+        StartSpriteAnimIfDifferent(&gSprites[spriteId], 0);
+        gSprites[spriteId].animCmdIndex = (i * 3) % 5;   // not all in step
+        n++;
+    }
+}

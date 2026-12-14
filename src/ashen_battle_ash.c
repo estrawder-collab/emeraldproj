@@ -1,9 +1,11 @@
-// Ashen Requiem: the burn zone's weather inside battles. On an outdoor burn-zone map (AshenIsBurnZoneMap) ash flakes
-// drift down and a few embers drift up across the battle scene, behind the POKeMON (sprite priority 3, over the scene
-// background). Also the time of day on outdoor battle scenes: warm at evening, dark blue-grey at night.
-// No EWRAM data here (this file links before ashen_harness.c); the state is IWRAM.
+// Ashen Requiem: the field's weather inside battles, outdoors only. RAIN (rain, thunderstorm, downpour on the map):
+// streaks slant down across the scene. FOG: dithered mist drifts sideways and the scene goes hazy. Otherwise, on a
+// burn-zone map (AshenIsBurnZoneMap): ash flakes drift down and a few embers drift up. Sprites sit at priority 3, behind
+// the POKeMON, over the scene background. Also the time of day on outdoor battle scenes: warm at evening, dark blue-grey
+// at night. No EWRAM data here (this file links before ashen_harness.c); the state is IWRAM.
 #include "global.h"
 #include "battle.h"
+#include "field_weather.h"
 #include "fieldmap.h"
 #include "main.h"
 #include "overworld.h"
@@ -12,21 +14,23 @@
 #include "rtc.h"
 #include "sprite.h"
 #include "constants/rgb.h"
+#include "constants/weather.h"
 
 #define ASH_TAG      0xD7B1
-#define ASH_COUNT    12
-#define ASH_EMBERS   3
+#define MAX_PARTS    20
 
-static u8 sAshSprites[ASH_COUNT];
-static bool8 sAshOn;
+enum { KIND_ASH, KIND_EMBER, KIND_RAIN, KIND_MIST };
+enum { MODE_NONE, MODE_ASH, MODE_RAIN, MODE_FOG };
+
 static bool8 sAshChecked;
 
 static const u16 sAshPal[16] = {
     RGB(0, 0, 0), RGB(25, 24, 23), RGB(18, 18, 17), RGB(31, 21, 7), RGB(31, 28, 17),
+    RGB(22, 25, 28), RGB(15, 18, 22), RGB(27, 27, 26), RGB(23, 23, 23),
 };
 
-// tile 0: an ash flake (2x2 with a soft edge), tile 1: an ember (bright core)
-static const u8 sAshPix[2][8][8] = {
+// tile 0 ash flake, 1 ember, 2 rain streak, 3 mist (dithered)
+static const u8 sAshPix[4][8][8] = {
     {
         {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0}, {0,0,0,2,0,0,0,0}, {0,0,2,1,1,0,0,0},
         {0,0,0,1,1,2,0,0}, {0,0,0,0,2,0,0,0}, {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0},
@@ -34,6 +38,14 @@ static const u8 sAshPix[2][8][8] = {
     {
         {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0}, {0,0,0,3,0,0,0,0}, {0,0,3,4,3,0,0,0},
         {0,0,0,3,0,0,0,0}, {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0},
+    },
+    {
+        {0,0,0,0,0,0,0,5}, {0,0,0,0,0,0,5,0}, {0,0,0,0,0,6,0,0}, {0,0,0,0,5,0,0,0},
+        {0,0,0,6,0,0,0,0}, {0,0,5,0,0,0,0,0}, {0,6,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0},
+    },
+    {
+        {0,0,7,0,8,0,0,0}, {0,7,0,7,0,7,0,0}, {7,0,8,0,7,0,8,0}, {0,7,0,7,0,7,0,7},
+        {8,0,7,0,8,0,7,0}, {0,7,0,7,0,7,0,0}, {0,0,8,0,7,0,0,0}, {0,0,0,7,0,0,0,0},
     },
 };
 
@@ -43,17 +55,19 @@ static const struct OamData sAshOam = {
     .priority = 3,
 };
 
-#define sX      data[0]   // 8.8 fixed point
+#define sX      data[0]   // 4 bits of fraction
 #define sY      data[1]
-#define sEmber  data[2]
+#define sKind   data[2]
 #define sPhase  data[3]
 #define sSpeed  data[4]
 
 static void SpriteCB_Ash(struct Sprite *sprite);
 
-static const union AnimCmd sAnimAsh[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
-static const union AnimCmd sAnimEmber[] = { ANIMCMD_FRAME(1, 1), ANIMCMD_END };
-static const union AnimCmd *const sAshAnims[] = { sAnimAsh, sAnimEmber };
+static const union AnimCmd sAnim0[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
+static const union AnimCmd sAnim1[] = { ANIMCMD_FRAME(1, 1), ANIMCMD_END };
+static const union AnimCmd sAnim2[] = { ANIMCMD_FRAME(2, 1), ANIMCMD_END };
+static const union AnimCmd sAnim3[] = { ANIMCMD_FRAME(3, 1), ANIMCMD_END };
+static const union AnimCmd *const sAshAnims[] = { sAnim0, sAnim1, sAnim2, sAnim3 };
 
 static const struct SpriteTemplate sAshTemplate = {
     .tileTag = ASH_TAG,
@@ -67,13 +81,24 @@ static const struct SpriteTemplate sAshTemplate = {
 
 static void PlaceFlake(struct Sprite *sprite, bool32 anywhere)
 {
-    sprite->sX = (Random() % DISPLAY_WIDTH) << 4;
-    if (anywhere)
-        sprite->sY = (Random() % 112) << 4;
-    else
-        sprite->sY = sprite->sEmber ? (112 << 4) : (-8 << 4);
-    sprite->sSpeed = 6 + Random() % 8;
+    sprite->sX = (Random() % (DISPLAY_WIDTH + 32)) << 4;
     sprite->sPhase = Random() & 0xFF;
+    switch (sprite->sKind)
+    {
+    case KIND_RAIN:
+        sprite->sY = anywhere ? (Random() % 112) << 4 : (-8 - (Random() % 24)) << 4;
+        sprite->sSpeed = 80 + Random() % 32;
+        break;
+    case KIND_MIST:
+        sprite->sX = anywhere ? (Random() % DISPLAY_WIDTH) << 4 : -8 << 4;
+        sprite->sY = (8 + Random() % 96) << 4;
+        sprite->sSpeed = 3 + Random() % 4;
+        break;
+    default:
+        sprite->sY = anywhere ? (Random() % 112) << 4 : (sprite->sKind == KIND_EMBER ? 112 << 4 : -8 << 4);
+        sprite->sSpeed = 6 + Random() % 8;
+        break;
+    }
 }
 
 static void SpriteCB_Ash(struct Sprite *sprite)
@@ -81,35 +106,63 @@ static void SpriteCB_Ash(struct Sprite *sprite)
     s32 sway;
     sprite->sPhase += 2;
     sway = ((sprite->sPhase & 0x7F) < 64 ? (sprite->sPhase & 0x3F) : 63 - (sprite->sPhase & 0x3F)) - 32;
-    sprite->sX += sway / 8;
-    if (sprite->sEmber)
-        sprite->sY -= sprite->sSpeed;
-    else
+    switch (sprite->sKind)
+    {
+    case KIND_RAIN:
         sprite->sY += sprite->sSpeed;
-    if (sprite->sY > (116 << 4) || sprite->sY < (-12 << 4) || sprite->sX < (-8 << 4) || sprite->sX > ((DISPLAY_WIDTH + 8) << 4))
+        sprite->sX -= sprite->sSpeed / 2;
+        break;
+    case KIND_MIST:
+        sprite->sX += sprite->sSpeed;
+        sprite->sY += sway / 24;
+        break;
+    case KIND_EMBER:
+        sprite->sX += sway / 8;
+        sprite->sY -= sprite->sSpeed;
+        sprite->invisible = ((sprite->sPhase >> 3) & 7) == 0;
+        break;
+    default:
+        sprite->sX += sway / 8;
+        sprite->sY += sprite->sSpeed;
+        break;
+    }
+    if (sprite->sY > (116 << 4) || sprite->sY < (-34 << 4) || sprite->sX < (-10 << 4) || sprite->sX > ((DISPLAY_WIDTH + 34) << 4))
         PlaceFlake(sprite, FALSE);
     sprite->x = sprite->sX >> 4;
     sprite->y = sprite->sY >> 4;
-    // embers flicker
-    if (sprite->sEmber)
-        sprite->invisible = ((sprite->sPhase >> 3) & 7) == 0;
 }
 
 // called from CB2_InitBattle: forget the last battle's sprites (the sprite data was reset)
 void AshenBattleAshReset(void)
 {
-    sAshOn = FALSE;
     sAshChecked = FALSE;
 }
 
-static void StartAsh(void)
+static u32 WeatherMode(void)
 {
-    u32 i, tile;
+    if (!MapHasNaturalLight(gMapHeader.mapType))
+        return MODE_NONE;
+    switch (GetCurrentWeather())
+    {
+    case WEATHER_RAIN:
+    case WEATHER_RAIN_THUNDERSTORM:
+    case WEATHER_DOWNPOUR:
+        return MODE_RAIN;
+    case WEATHER_FOG_HORIZONTAL:
+    case WEATHER_FOG_DIAGONAL:
+        return MODE_FOG;
+    }
+    return AshenIsBurnZoneMap() ? MODE_ASH : MODE_NONE;
+}
+
+static void StartParticles(u32 mode)
+{
+    u32 i, tile, n;
     struct SpriteSheet sheet;
     struct SpritePalette pal = {sAshPal, ASH_TAG};
-    static u8 tiles[2 * TILE_SIZE_4BPP] ALIGNED(4);
+    static u8 tiles[4 * TILE_SIZE_4BPP] ALIGNED(4);
 
-    for (tile = 0; tile < 2; tile++)
+    for (tile = 0; tile < 4; tile++)
         for (i = 0; i < 32; i++)
             tiles[tile * 32 + i] = sAshPix[tile][i / 4][(i % 4) * 2] | (sAshPix[tile][i / 4][(i % 4) * 2 + 1] << 4);
     sheet.data = tiles;
@@ -117,37 +170,43 @@ static void StartAsh(void)
     sheet.tag = ASH_TAG;
     if (LoadSpriteSheet(&sheet) == 0 || LoadSpritePalette(&pal) == 0xFF)
         return;
-    for (i = 0; i < ASH_COUNT; i++)
+    n = (mode == MODE_RAIN) ? MAX_PARTS : (mode == MODE_FOG ? 16 : 12);
+    for (i = 0; i < n; i++)
     {
         u8 id = CreateSprite(&sAshTemplate, 0, 0, 0);
-        sAshSprites[i] = id;
+        u32 kind;
         if (id == MAX_SPRITES)
             continue;
-        gSprites[id].sEmber = (i < ASH_EMBERS);
-        if (gSprites[id].sEmber)
-            StartSpriteAnim(&gSprites[id], 1);
+        if (mode == MODE_RAIN)
+            kind = KIND_RAIN;
+        else if (mode == MODE_FOG)
+            kind = KIND_MIST;
+        else
+            kind = (i < 3) ? KIND_EMBER : KIND_ASH;
+        gSprites[id].sKind = kind;
+        StartSpriteAnim(&gSprites[id], kind);
         PlaceFlake(&gSprites[id], TRUE);
     }
-    sAshOn = TRUE;
 }
 
 // every frame of BattleMainCB2
 void AshenBattleAshUpdate(void)
 {
+    u32 mode;
     if (sAshChecked)
         return;
     sAshChecked = TRUE;
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER))
         return;
-    if (!MapHasNaturalLight(gMapHeader.mapType) || !AshenIsBurnZoneMap())
-        return;
-    StartAsh();
+    mode = WeatherMode();
+    if (mode != MODE_NONE)
+        StartParticles(mode);
 }
 
-// the battle scene's palettes (BG 2-4) by the time of day, outdoors only
+// the battle scene's palettes (BG 2-4) by the time of day (and haze in fog), outdoors only
 void AshenBattleTimeOfDay(void)
 {
-    u32 i, rm, gm, bm;
+    u32 i, rm = 256, gm = 256, bm = 256, haze = 0;
     if (!MapHasNaturalLight(gMapHeader.mapType) || (gBattleTypeFlags & BATTLE_TYPE_LINK))
         return;
     switch (GetTimeOfDay())
@@ -159,12 +218,20 @@ void AshenBattleTimeOfDay(void)
         rm = 132, gm = 146, bm = 196;
         break;
     default:
-        return;
+        break;
     }
+    if (WeatherMode() == MODE_FOG)
+        haze = 96;   // of 256, toward pale grey
+    if (rm == 256 && gm == 256 && bm == 256 && haze == 0)
+        return;
     for (i = BG_PLTT_ID(2); i < BG_PLTT_ID(5); i++)
     {
         u32 c = gPlttBufferUnfaded[i];
-        gPlttBufferUnfaded[i] = RGB2(GET_R(c) * rm >> 8, GET_G(c) * gm >> 8, GET_B(c) * bm >> 8);
+        u32 r = GET_R(c) * rm >> 8, g = GET_G(c) * gm >> 8, b = GET_B(c) * bm >> 8;
+        r = (r * (256 - haze) + 24 * haze) >> 8;
+        g = (g * (256 - haze) + 24 * haze) >> 8;
+        b = (b * (256 - haze) + 23 * haze) >> 8;
+        gPlttBufferUnfaded[i] = RGB2(r, g, b);
         gPlttBufferFaded[i] = gPlttBufferUnfaded[i];
     }
 }

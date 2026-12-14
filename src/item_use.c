@@ -274,6 +274,30 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
 #endif
 }
 
+// Ashen Requiem: the GEIGER COUNTER switches on and off (VAR_ASHEN_TOGGLES bit 0); while on, hidden items near you show
+// as radiation badges (AshenGeigerUpdate, ashen_field_embers.c).
+void ItemUseOutOfBattle_GeigerToggle(u8 taskId)
+{
+    static const u8 sText_GeigerOn[] = _("The GEIGER COUNTER clicks into life.\nBuried things glow on the ground now.{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_GeigerOff[] = _("The GEIGER COUNTER goes quiet.{PAUSE_UNTIL_PRESS}");
+    const u8 *text;
+    VarSet(VAR_ASHEN_TOGGLES, VarGet(VAR_ASHEN_TOGGLES) ^ 1);
+    if (VarGet(VAR_ASHEN_TOGGLES) & 1)
+    {
+        PlaySE(SE_ITEMFINDER);
+        text = sText_GeigerOn;
+    }
+    else
+    {
+        PlaySE(SE_PC_OFF);
+        text = sText_GeigerOff;
+    }
+    if (!gTasks[taskId].data[2]) // pressed SELECT in the overworld
+        DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
+    else
+        DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
+}
+
 void ItemUseOutOfBattle_Bike(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;

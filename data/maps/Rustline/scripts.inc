@@ -859,6 +859,7 @@ Rustline_Text_OdalysDone:
 
 @ >>> toys (tools/ashen/gen_strays.py)
 Rustline_OnTransitionToy::
+	call Rustline_OnTransitionBand
 	call Rustline_OnTransitionGlass
 	call Rustline_OnTransitionSiren
 	setvar VAR_0x8004, 0
@@ -1220,3 +1221,56 @@ Rustline_Text_GlassTaken:
 	.string "carry it with you.$"
 
 @ <<< glass
+
+@ >>> band (tools/ashen/gen_strays.py)
+Rustline_OnTransitionBand::
+	setvar VAR_0x8004, 1
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, FALSE, Rustline_OnTransitionBandEnd
+	setflag FLAG_TEMP_1E
+Rustline_OnTransitionBandEnd::
+	return
+
+Rustline_EventScript_Band1::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, TRUE, Rustline_EventScript_Band1Ask
+	msgbox Rustline_Text_Band1Before, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_Band1Ask::
+	msgbox Rustline_Text_Band1Ask, MSGBOX_DEFAULT
+	msgbox Rustline_Text_Band1Join, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 1
+	special AshenBandSet
+	playse SE_PIN
+	msgbox Rustline_Text_Band1Gone, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BAND_RUSTLINE
+	setflag FLAG_TEMP_1E
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+Rustline_Text_Band1Before:
+	.string "RUSS: You hear that whistle off\n"
+	.string "the yard? That's the nearest I\l"
+	.string "get to a cornet now.$"
+
+Rustline_Text_Band1Ask:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tell RUSS that MAESTRO PIM in\n"
+	.string "LANTERNROW is getting the CIVIC\l"
+	.string "BAND back together.$"
+
+Rustline_Text_Band1Join:
+	.string "RUSS: One concert. For the names.\n"
+	.string "...My lip's gone, but I can still\l"
+	.string "find the notes. Tell PIM I'm in.$"
+
+Rustline_Text_Band1Gone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}RUSS went to dig out the CORNET.$"
+
+@ <<< band

@@ -314,6 +314,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SaltgateDocks_EventScript_BarterCull",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_BAND_SALTGATE_DOCKS",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 26,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SaltgateDocks_EventScript_Band0",
+      "flag": "FLAG_TEMP_1E"
     }
   ],
   "warp_events": [

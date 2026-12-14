@@ -1579,7 +1579,7 @@
 #define FLAG_DAILY_ASHEN_FISH                       (DAILY_FLAGS_START + 0x4)  // Ashen Requiem: the weigh-in (gen_fishing.py)
 #define FLAG_DAILY_ASHEN_CHALLENGE                  (DAILY_FLAGS_START + 0x5)  // Ashen Requiem: the daily bout (gen_challenge.py)
 #define FLAG_DAILY_ASHEN_GREENHOUSE                 (DAILY_FLAGS_START + 0x6)  // Ashen Requiem: the greenhouse seed (gen_greenhouse.py)
-#define FLAG_UNUSED_0x927                           (DAILY_FLAGS_START + 0x7)  // Unused Flag
+#define FLAG_DAILY_ASHEN_DIG                        (DAILY_FLAGS_START + 0x7)  // Ashen Requiem: Hetty's dig (gen_fossils.py)
 #define FLAG_UNUSED_0x928                           (DAILY_FLAGS_START + 0x8)  // Unused Flag
 #define FLAG_UNUSED_0x929                           (DAILY_FLAGS_START + 0x9)  // Unused Flag
 #define FLAG_DAILY_PICKED_LOTO_TICKET               (DAILY_FLAGS_START + 0xA)

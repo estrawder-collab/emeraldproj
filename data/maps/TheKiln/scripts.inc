@@ -300,6 +300,7 @@ TheKiln_Text_LetterPlain:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 TheKiln_OnTransitionPhoto::
+	call TheKiln_OnTransitionBand
 	call TheKiln_OnTransitionSiren
 	setvar VAR_0x8004, 2
 	special AshenPhotoTest
@@ -700,3 +701,58 @@ TheKiln_Text_SirenOn:
 	.string "waiting.$"
 
 @ <<< sirens
+
+@ >>> band (tools/ashen/gen_strays.py)
+TheKiln_OnTransitionBand::
+	setvar VAR_0x8004, 2
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, FALSE, TheKiln_OnTransitionBandEnd
+	setflag FLAG_TEMP_1E
+TheKiln_OnTransitionBandEnd::
+	return
+
+TheKiln_EventScript_Band2::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, TRUE, TheKiln_EventScript_Band2Ask
+	msgbox TheKiln_Text_Band2Before, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_Band2Ask::
+	msgbox TheKiln_Text_Band2Ask, MSGBOX_DEFAULT
+	msgbox TheKiln_Text_Band2Join, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 2
+	special AshenBandSet
+	playse SE_PIN
+	msgbox TheKiln_Text_Band2Gone, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BAND_THE_KILN
+	setflag FLAG_TEMP_1E
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+TheKiln_Text_Band2Before:
+	.string "KIT: I was the drummer. Fourteen,\n"
+	.string "the youngest they ever had. I\l"
+	.string "keep time on the furnace pipes\n"
+	.string "now.$"
+
+TheKiln_Text_Band2Ask:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tell KIT that MAESTRO PIM in\n"
+	.string "LANTERNROW is getting the CIVIC\l"
+	.string "BAND back together.$"
+
+TheKiln_Text_Band2Join:
+	.string "KIT: A real snare again? I've\n"
+	.string "been practising on the pipes for\l"
+	.string "eight years. I'm READY.$"
+
+TheKiln_Text_Band2Gone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}KIT went to dig out the SNARE\n"
+	.string "DRUM.$"
+
+@ <<< band

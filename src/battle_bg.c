@@ -978,6 +978,10 @@ void LoadBattleMenuWindowGfx(void)
     LoadUserWindowBorderGfx(2, 0x12, BG_PLTT_ID(1));
     LoadUserWindowBorderGfx(2, 0x22, BG_PLTT_ID(1));
     LoadPalette(gBattleWindowTextPalette, BG_PLTT_ID(5), PLTT_SIZE_4BPP);
+    // Ashen Requiem: the text windows inside the battle menus fill with the chosen frame's own fill colour (entry 14),
+    // so the move names / action words don't sit on a slightly different parchment box inside the frame.
+    gPlttBufferUnfaded[BG_PLTT_ID(5) + 14] = gPlttBufferUnfaded[BG_PLTT_ID(1) + 14];
+    gPlttBufferFaded[BG_PLTT_ID(5) + 14] = gPlttBufferUnfaded[BG_PLTT_ID(1) + 14];
 
     if ((gBattleTypeFlags & (BATTLE_TYPE_ARENA | BATTLE_TYPE_POKEDUDE))
     || (IS_FRLG && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)))

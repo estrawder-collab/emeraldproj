@@ -2782,10 +2782,37 @@ static void DisplayPartyPokemonMaxHP(u16 maxhp, struct PartyMenuBox *menuBox)
         DisplayPartyPokemonBarDetail(menuBox->windowId, gStringVar1, 0, &menuBox->infoRects->dimensions[16]);
 }
 
+// Ashen Requiem: PARTY EXP BARS. A 1-pixel ember line under the HP bar shows how far the POKeMON is to its next level
+// (index 15 = the box's ember accent; index 13 = the empty part, like the HP bar's).
+static void AshenDisplayPartyExpBar(struct Pokemon *mon, struct PartyMenuBox *menuBox)
+{
+    const u8 *d = menuBox->infoRects->dimensions;
+    u32 species = GetMonData(mon, MON_DATA_SPECIES), level = GetMonData(mon, MON_DATA_LEVEL);
+    u32 exp = GetMonData(mon, MON_DATA_EXP), width = d[22], fill = width;
+    if (GetMonData(mon, MON_DATA_IS_EGG))
+        return;
+    if (level < MAX_LEVEL)
+    {
+        u32 lo = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+        u32 hi = gExperienceTables[gSpeciesInfo[species].growthRate][level + 1];
+        fill = (hi > lo && exp > lo) ? ((exp - lo) * width) / (hi - lo) : 0;
+        if (fill > width)
+            fill = width;
+    }
+    if (fill)
+        FillWindowPixelRect(menuBox->windowId, 0x0F, d[20], d[21] + 3, fill, 1);
+    if (fill < width)
+        FillWindowPixelRect(menuBox->windowId, 0x0D, d[20] + fill, d[21] + 3, width - fill, 1);
+    CopyWindowToVram(menuBox->windowId, COPYWIN_GFX);
+}
+
 static void DisplayPartyPokemonHPBarCheck(struct Pokemon *mon, struct PartyMenuBox *menuBox)
 {
     if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
+    {
         DisplayPartyPokemonHPBar(GetMonData(mon, MON_DATA_HP), GetMonData(mon, MON_DATA_MAX_HP), menuBox);
+        AshenDisplayPartyExpBar(mon, menuBox);
+    }
 }
 
 static void DisplayPartyPokemonHPBar(u16 hp, u16 maxhp, struct PartyMenuBox *menuBox)

@@ -10,7 +10,7 @@
 
 u32 AshenGrottoFoundMask(void);
 
-#define ASHEN_MEDAL_COUNT 58
+#define ASHEN_MEDAL_COUNT 62
 
 static bool32 AshenMedalTools(void)
 {
@@ -21,6 +21,14 @@ static bool32 AshenMedalTools(void)
         if (!CheckBagHasItem(sTools[i], 1))
             return FALSE;
     return TRUE;
+}
+
+static u32 AshenMedalPopCount(u32 v)
+{
+    u32 n = 0;
+    for (; v; v >>= 1)
+        n += v & 1;
+    return n;
 }
 
 static u32 AshenMedalFlags(u32 first, u32 n)
@@ -93,6 +101,10 @@ static bool32 AshenMedalEarned(u32 i)
     case 55: return (VarGet(VAR_ASHEN_ROAMER) >> 5) & 1;
     case 56: return VarGet(VAR_ASHEN_CHALLENGE_WINS) >= 7;
     case 57: return VarGet(VAR_ASHEN_GREENHOUSE) & 1;
+    case 58: return (VarGet(VAR_ASHEN_BAND) >> 14) & 1;
+    case 59: return AshenMedalPopCount(VarGet(VAR_ASHEN_FOSSILS)) >= 5;
+    case 60: return AshenMedalPopCount(VarGet(VAR_ASHEN_DECOR_OWNED)) >= 4;
+    case 61: return VarGet(VAR_ASHEN_RAID_WINS) >= 1;
     }
     return FALSE;
 }

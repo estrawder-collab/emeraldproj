@@ -349,6 +349,7 @@ Skyway_Text_LetterPlain:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 Skyway_OnTransitionPhoto::
+	call Skyway_OnTransitionBand
 	call Skyway_OnTransitionExhibit3
 	setvar VAR_0x8004, 5
 	special AshenPhotoTest
@@ -873,3 +874,59 @@ Skyway_Text_Exhibit3Taken:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You pack it carefully away.$"
 
 @ <<< exhibits
+
+@ >>> band (tools/ashen/gen_strays.py)
+Skyway_OnTransitionBand::
+	setvar VAR_0x8004, 5
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, FALSE, Skyway_OnTransitionBandEnd
+	setflag FLAG_TEMP_1E
+Skyway_OnTransitionBandEnd::
+	return
+
+Skyway_EventScript_Band5::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, TRUE, Skyway_EventScript_Band5Ask
+	msgbox Skyway_Text_Band5Before, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_Band5Ask::
+	msgbox Skyway_Text_Band5Ask, MSGBOX_DEFAULT
+	msgbox Skyway_Text_Band5Join, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenBandSet
+	playse SE_PIN
+	msgbox Skyway_Text_Band5Gone, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BAND_SKYWAY
+	setflag FLAG_TEMP_1E
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+Skyway_Text_Band5Before:
+	.string "BEA: My glockenspiel's still on\n"
+	.string "the express. The bells rattle\l"
+	.string "when the wind gets up. I can hear\n"
+	.string "it from here.$"
+
+Skyway_Text_Band5Ask:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tell BEA that MAESTRO PIM in\n"
+	.string "LANTERNROW is getting the CIVIC\l"
+	.string "BAND back together.$"
+
+Skyway_Text_Band5Join:
+	.string "BEA: Then I'd better climb up and\n"
+	.string "get it before the wind takes it.\l"
+	.string "Tell the MAESTRO to save me a\n"
+	.string "spot!$"
+
+Skyway_Text_Band5Gone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}BEA went to dig out the\n"
+	.string "GLOCKENSPIEL.$"
+
+@ <<< band

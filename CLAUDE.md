@@ -702,6 +702,46 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   + daily bout row. PROMO: Build 15 + 16 devlogs (Docs), teaser v5 (scratchpad vid/c_play5.py + make_video5.py).
   Harness lessons: IWRAM symbols move between builds (gLocalTime, gSaveBlock2Ptr): use d.sym() instead of fixed addresses;
   a new .c file with static (IWRAM) state is fine anywhere in link order, only EWRAM_DATA must sort after ashen_harness.c.
+- Done: ROUND 18. BATTLE WEATHER (src/ashen_battle_ash.c): outdoors, rain / thunderstorm / downpour on the map = 20 slanting
+  rain streaks in battle, fog = 16 drifting mist blobs + a pale haze on BG palettes 2-4 (AshenBattleTimeOfDay), else the
+  burn-zone ash/embers. FIREFLIES (ashen_field_embers.c AshenFirefliesUpdate, tag 0x117D): blinking motes at night on the
+  green maps (Saltgate, Old Rail Bridge, Spire Road, the Spire, Hollow Wood, North Reach, Mirewood, Spillway, North Strand)
+  and from evening in the six grottos, never in rain. SHINY GLINT (AshenShinyGlintUpdate, tag 0x117E): a shiny overworld
+  POKeMON (OBJ_EVENT_MON_SHINY) twinkles every ~20 frames. GEIGER COUNTER is a TOGGLE now (ItemUseOutOfBattle_GeigerToggle,
+  item_use.c; VAR_ASHEN_TOGGLES 0x406E bit 0): while on, every unpicked hidden item within 8x6 cells shows a radiation-badge
+  sprite with a twinkle (AshenGeigerUpdate, tag 0x117F, priority 2 so roofs cover it).
+  WINDOWS FIX: gen_window_lights swaps window cells to copies, which made the originals look free, so gen_seam_tiles reused
+  their slots (Rustline / Spire windows went blank in Build 17). gen_ruins.extra_metatiles now also reserves the original
+  values in window_lights.json; `tools/ashen/restore_lost_metas.py REV [SECONDARY...]` restores metatiles our layouts use that
+  are all-zero (from git REV, tiles re-added). Order for a window re-run: clear seam tiles -> gen_window_lights ->
+  gen_seam_tiles -> gen_border_subst -> gen_edge_extend -> restore_lost_metas scan (expect none).
+  BATTLE MENUS (playtest): the battle menu boxes are drawn with the user's window-frame palette (LoadBattleMenuWindowGfx
+  loads it into BG palette 1 over textbox_1.pal) whose fill is entry 14; the text windows filled with text.pal 14, a
+  slightly different parchment, so every move name sat in its own box. Now palette 5 entry 14 copies palette 1 entry 14
+  at load, textbox.png tile 0x16 (the menu fill, 156 cells) is index 14, and the cursor tiles (1-2, 28-31) are drawn in
+  palette 5 (ink 13, shadow 15, fill 14; src | 0x5000 in Action/MoveSelectionCreateCursorAt) instead of palette 0's white.
+  GARDENSHADE (playtest, gen_art_fixes.py tail): the lab roof's middle row was gen_ruins' dark hole metatiles 256-258 (now
+  390/391, this tileset's 392 was redrawn); the lab's shelf foot strips (220/221) and the open left wall-shadow column are
+  floor. FIX: gen_strays.add_transition only matched `Label::`, so maps whose ON_TRANSITION label had one colon never ran the
+  added transitions (Lanternrow toy/siren/glass, Brineworks photo/siren, three Spire exhibits, the roamer on North Reach and
+  Mirewood); calls inserted, and add_transition handles both now.
+  THE BRASS BAND (`gen_band.py`): MAESTRO PIM (Lanternrow 33,6) asks you to find six players (OLA Saltgate, RUSS Rustline, KIT
+  the Kiln, MAVIS Brineworks, EDDA Old Quarter, BEA Skyway; FLAG_TEMP_1E once signed up); pays per player, concert, ALTARIA
+  lv 40. VAR_ASHEN_BAND 0x406A (found 0-5, paid 8-13, done 14, started 15). THE DIG (`gen_fossils.py`): PROSPECTOR HETTY
+  (Glassfields 26,85) one dig a day (FLAG_DAILY_ASHEN_DIG 0x927) = a random fossil of 11; DR. NAOMI (Gardenshade_Lab 3,4)
+  revives any fossil in the bag at lv 30; kinds in VAR_ASHEN_FOSSILS 0x406B. DECORATE THE FLAT (`gen_decor.py` ->
+  src/ashen_decor.c): the DECOR CATALOGUE (flat sign 2,1) = four spots (CORNER / TABLE / NOOK / WALL) x three options, option
+  0 free, others bought once; ON_LOAD special AshenDecorApply sets the metatiles; VAR_ASHEN_DECOR 0x406C (2 bits per spot),
+  VAR_ASHEN_DECOR_OWNED 0x406D (3 bits per spot); `--preview out.png`. THE CORE TITAN (`gen_raid.py` -> src/ashen_raid.c):
+  from story 39 a lv 80 pseudo-legendary (week = RTC days / 7 mod 8: Tyranitar, Dragonite, Metagross, Garchomp, Volcarona,
+  Hydreigon, Kingambit, Baxcalibur; IVs 31, hidden ability, settotemboost +1 x5) lies at TheCore 28,22 (OBJ_EVENT_GFX_VAR_E,
+  FLAG_TEMP_17); beat or catch once a week: Molten Ash Candy x2 + Bottle Cap, every 5th a Gold Bottle Cap.
+  VAR_ASHEN_RAID_WEEK 0x4070 (week + 1), VAR_ASHEN_RAID_WINS 0x4073. MEDALS 62 (ENCORE, BONE DRY, HOMEMAKER, TITAN FALL);
+  LEDGER 20 band, 21 fossils + titan row. DEX WHERE TO FIND (pokedex_area_screen.c): the AREA page names each of our maps
+  the species lives on under the map, cycling every 2 s ("GLASSFIELDS  1/3"); only our group's wild tables count (the SEAL
+  ending's borrowed Route 115/119/116 tables stand for North Reach / Mirewood / Old Cinderhall); no initialised statics in
+  that file (its .data is discarded). PARTY EXP BARS (party_menu.c AshenDisplayPartyExpBar): a 1-px ember line along the
+  HP bar's bottom row.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),

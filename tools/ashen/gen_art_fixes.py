@@ -47,3 +47,16 @@ L = Layout('LAYOUT_HALCYON_BAY_UNDERWATER')
 for y in range(6, 11): L.set(79, y, 0x213, 1, 0)
 L.save()
 print('edges closed')
+
+# ---------------- GARDENSHADE (playtest, round 18) ----------------
+# The lab's roof had a band of gen_ruins' dark "holes" metatiles (256-258) where the house's lattice row (390-392) belongs.
+L = Layout('LAYOUT_GARDENSHADE')
+for x, m in ((13, 0x390), (14, 0x391), (15, 0x391), (16, 0x391), (17, 0x391)):   # this tileset's 392 was redrawn
+    if L.get(x, 16)[0] in (0x256, 0x257, 0x258): L.set(x, 16, m)
+L.save()
+# THE LAB inside: the shelves' yellow foot strips (220/221) and the wall-shadow column on the open left side are floor now.
+L = Layout('LAYOUT_GARDENSHADE_LAB')
+for x in (0, 1, 12, 13): L.set(x, 2, 0x202, 0, 3)
+for y in range(3, 11):
+    if L.get(0, y)[0] == 0x204: L.set(0, y, 0x202, 0, 3)
+L.save()

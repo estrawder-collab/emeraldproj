@@ -2,6 +2,7 @@
 @ until the player visits the clinic.
 
 SaltgateDocks_PlayerFlat_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, SaltgateDocks_PlayerFlat_OnLoadDecor
 	.byte 0
 
 SaltgateDocks_PlayerFlat_EventScript_Landlady::
@@ -178,3 +179,191 @@ SaltgateDocks_PlayerFlat_Text_Journal:
 	.string "there.\p"
 	.string "Somebody should.$"
 
+@ >>> decor (tools/ashen/gen_decor.py)
+SaltgateDocks_PlayerFlat_OnLoadDecor::
+	special AshenDecorApply
+	end
+
+SaltgateDocks_PlayerFlat_EventScript_Decor::
+	lockall
+	msgbox SaltgateDocks_PlayerFlat_Text_DecorIntro, MSGBOX_DEFAULT
+SaltgateDocks_PlayerFlat_EventScript_DecorSpots::
+	message SaltgateDocks_PlayerFlat_Text_DecorWhich
+	waitmessage
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorSpot0, 0
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorSpot1, 1
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorSpot2, 2
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorSpot3, 3
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorDone, 4
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 0, SaltgateDocks_PlayerFlat_EventScript_DecorSpot0
+	goto_if_eq VAR_RESULT, 1, SaltgateDocks_PlayerFlat_EventScript_DecorSpot1
+	goto_if_eq VAR_RESULT, 2, SaltgateDocks_PlayerFlat_EventScript_DecorSpot2
+	goto_if_eq VAR_RESULT, 3, SaltgateDocks_PlayerFlat_EventScript_DecorSpot3
+	goto SaltgateDocks_PlayerFlat_EventScript_DecorEnd
+
+SaltgateDocks_PlayerFlat_EventScript_DecorSpot0::
+	setvar VAR_0x8004, 0
+	message SaltgateDocks_PlayerFlat_Text_DecorPick
+	waitmessage
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt0_0, 0
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt0_1, 1
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt0_2, 2
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorBack, 3
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, 3, SaltgateDocks_PlayerFlat_EventScript_DecorSpots
+	copyvar VAR_0x8005, VAR_RESULT
+	goto SaltgateDocks_PlayerFlat_EventScript_DecorTry
+
+SaltgateDocks_PlayerFlat_EventScript_DecorSpot1::
+	setvar VAR_0x8004, 1
+	message SaltgateDocks_PlayerFlat_Text_DecorPick
+	waitmessage
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt1_0, 0
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt1_1, 1
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt1_2, 2
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorBack, 3
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, 3, SaltgateDocks_PlayerFlat_EventScript_DecorSpots
+	copyvar VAR_0x8005, VAR_RESULT
+	goto SaltgateDocks_PlayerFlat_EventScript_DecorTry
+
+SaltgateDocks_PlayerFlat_EventScript_DecorSpot2::
+	setvar VAR_0x8004, 2
+	message SaltgateDocks_PlayerFlat_Text_DecorPick
+	waitmessage
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt2_0, 0
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt2_1, 1
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt2_2, 2
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorBack, 3
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, 3, SaltgateDocks_PlayerFlat_EventScript_DecorSpots
+	copyvar VAR_0x8005, VAR_RESULT
+	goto SaltgateDocks_PlayerFlat_EventScript_DecorTry
+
+SaltgateDocks_PlayerFlat_EventScript_DecorSpot3::
+	setvar VAR_0x8004, 3
+	message SaltgateDocks_PlayerFlat_Text_DecorPick
+	waitmessage
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt3_0, 0
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt3_1, 1
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorOpt3_2, 2
+	dynmultipush SaltgateDocks_PlayerFlat_Text_DecorBack, 3
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, 3, SaltgateDocks_PlayerFlat_EventScript_DecorSpots
+	copyvar VAR_0x8005, VAR_RESULT
+	goto SaltgateDocks_PlayerFlat_EventScript_DecorTry
+
+SaltgateDocks_PlayerFlat_EventScript_DecorTry::
+	special AshenDecorCheck
+	goto_if_eq VAR_RESULT, 0, SaltgateDocks_PlayerFlat_EventScript_DecorAlready
+	goto_if_eq VAR_RESULT, 1, SaltgateDocks_PlayerFlat_EventScript_DecorSwap
+	goto_if_eq VAR_RESULT, 3, SaltgateDocks_PlayerFlat_EventScript_DecorPoor
+	msgbox SaltgateDocks_PlayerFlat_Text_DecorBuy, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SaltgateDocks_PlayerFlat_EventScript_DecorSpots
+	playse SE_SHOP
+	goto SaltgateDocks_PlayerFlat_EventScript_DecorSwap
+
+SaltgateDocks_PlayerFlat_EventScript_DecorSwap::
+	fadescreen FADE_TO_BLACK
+	special AshenDecorChoose
+	special DrawWholeMapView
+	playse SE_M_STRENGTH
+	fadescreen FADE_FROM_BLACK
+	msgbox SaltgateDocks_PlayerFlat_Text_DecorMoved, MSGBOX_DEFAULT
+	goto SaltgateDocks_PlayerFlat_EventScript_DecorSpots
+
+SaltgateDocks_PlayerFlat_EventScript_DecorAlready::
+	msgbox SaltgateDocks_PlayerFlat_Text_DecorAlready, MSGBOX_DEFAULT
+	goto SaltgateDocks_PlayerFlat_EventScript_DecorSpots
+
+SaltgateDocks_PlayerFlat_EventScript_DecorPoor::
+	msgbox SaltgateDocks_PlayerFlat_Text_DecorPoor, MSGBOX_DEFAULT
+	goto SaltgateDocks_PlayerFlat_EventScript_DecorSpots
+
+SaltgateDocks_PlayerFlat_EventScript_DecorEnd::
+	releaseall
+	end
+
+SaltgateDocks_PlayerFlat_Text_DecorIntro:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A DECOR CATALOGUE, dog-eared. The\n"
+	.string "landlady has circled “We\l"
+	.string "deliver!” in pencil and written\n"
+	.string "“ask me first” next to it.$"
+
+SaltgateDocks_PlayerFlat_Text_DecorWhich:
+	.string "Change which spot?$"
+
+SaltgateDocks_PlayerFlat_Text_DecorPick:
+	.string "Put what there?$"
+
+SaltgateDocks_PlayerFlat_Text_DecorBuy:
+	.string "That one costs ¥{STR_VAR_1}.\n"
+	.string "Order it?$"
+
+SaltgateDocks_PlayerFlat_Text_DecorMoved:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You shift things around. The room\n"
+	.string "looks a little more like yours.$"
+
+SaltgateDocks_PlayerFlat_Text_DecorAlready:
+	.string "That's already there.$"
+
+SaltgateDocks_PlayerFlat_Text_DecorPoor:
+	.string "That one costs ¥{STR_VAR_1}. You\n"
+	.string "can't afford it yet.$"
+
+SaltgateDocks_PlayerFlat_Text_DecorSpot0:
+	.string "CORNER$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt0_0:
+	.string "TWO POTTED PLANTS$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt0_1:
+	.string "BOOKCASE$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt0_2:
+	.string "STEREO CABINET$"
+
+SaltgateDocks_PlayerFlat_Text_DecorSpot1:
+	.string "TABLE$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt1_0:
+	.string "TEA TABLE$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt1_1:
+	.string "MORE CHAIRS$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt1_2:
+	.string "NO TABLE$"
+
+SaltgateDocks_PlayerFlat_Text_DecorSpot2:
+	.string "NOOK$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt2_0:
+	.string "NOTHING$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt2_1:
+	.string "BED$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt2_2:
+	.string "FRIDGE$"
+
+SaltgateDocks_PlayerFlat_Text_DecorSpot3:
+	.string "WALL$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt3_0:
+	.string "WINDOW$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt3_1:
+	.string "CURTAINS$"
+
+SaltgateDocks_PlayerFlat_Text_DecorOpt3_2:
+	.string "TAPESTRY$"
+
+SaltgateDocks_PlayerFlat_Text_DecorDone:
+	.string "DONE$"
+
+SaltgateDocks_PlayerFlat_Text_DecorBack:
+	.string "BACK$"
+
+@ <<< decor

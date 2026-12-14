@@ -20,6 +20,9 @@ Brineworks_EventScript_OnLoadEnd:
 
 @ Postgame (story 39): the twins at the Purification Tower, CORIN at the pipes, WREN moves into the gym.
 Brineworks_OnTransition:
+	call Brineworks_OnTransitionPhoto
+	call Brineworks_OnTransitionSiren
+	call Brineworks_OnTransitionBand
 	setflag FLAG_HIDE_BRINE_POSTGAME
 	goto_if_lt VAR_ASHEN_STORY, 39, Brineworks_EventScript_TransitionEnd
 	setvar VAR_NORTH_REACH_STATE, 1
@@ -1220,3 +1223,58 @@ Brineworks_Text_OrlenBye:
 	.string "ORLEN: Board changes at midnight.$"
 
 @ <<< challenge
+
+@ >>> band (tools/ashen/gen_strays.py)
+Brineworks_OnTransitionBand::
+	setvar VAR_0x8004, 3
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_OnTransitionBandEnd
+	setflag FLAG_TEMP_1E
+Brineworks_OnTransitionBandEnd::
+	return
+
+Brineworks_EventScript_Band3::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_EventScript_Band3Ask
+	msgbox Brineworks_Text_Band3Before, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_Band3Ask::
+	msgbox Brineworks_Text_Band3Ask, MSGBOX_DEFAULT
+	msgbox Brineworks_Text_Band3Join, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 3
+	special AshenBandSet
+	playse SE_PIN
+	msgbox Brineworks_Text_Band3Gone, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BAND_BRINEWORKS
+	setflag FLAG_TEMP_1E
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+Brineworks_Text_Band3Before:
+	.string "MAVIS: The trombone's under my\n"
+	.string "bed. I can't bring myself to open\l"
+	.string "the case. My brother tuned it\n"
+	.string "last.$"
+
+Brineworks_Text_Band3Ask:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tell MAVIS that MAESTRO PIM\n"
+	.string "in LANTERNROW is getting the\l"
+	.string "CIVIC BAND back together.$"
+
+Brineworks_Text_Band3Join:
+	.string "MAVIS: He'd want it played. He'd\n"
+	.string "want it played LOUD. All right.\l"
+	.string "I'll open the case.$"
+
+Brineworks_Text_Band3Gone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}MAVIS went to dig out the\n"
+	.string "TROMBONE.$"
+
+@ <<< band

@@ -14051,12 +14051,12 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .description = COMPOUND_STRING(
             "FERN's old counter.\n"
-            "Clicks near hidden\n"
-            "items. Register it!"),
+            "Switch it on and\n"
+            "hidden items glow."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
-        .fieldUseFunc = ItemUseOutOfBattle_Itemfinder,
+        .fieldUseFunc = ItemUseOutOfBattle_GeigerToggle,
         .iconPic = gItemIcon_DowsingMachine,
         .iconPalette = gItemIconPalette_DowsingMachine,
     },

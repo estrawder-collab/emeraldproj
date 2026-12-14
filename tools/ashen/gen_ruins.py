@@ -96,6 +96,11 @@ def extra_metatiles(lid):
     seam = 'tools/ashen/seam_tiles.json'
     if os.path.exists(seam):
         out.update(json.load(open(seam)).get(lay['secondary_tileset'], {}).get('metas', []))
+    # the window metatiles gen_window_lights.py swapped out of the layout: its re-run puts them back, so their slots
+    # (and tiles) must stay as they are (round 17 lost six of them to gen_seam_tiles)
+    wl = 'tools/ashen/window_lights.json'
+    if os.path.exists(wl):
+        out.update(v & 0x3FF for v in json.load(open(wl)).get('cells', {}).get(lid, {}).values())
     return out
 
 

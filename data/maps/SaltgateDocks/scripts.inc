@@ -577,6 +577,7 @@ SaltgateDocks_EventScript_ShuttleStop::
 
 @ >>> strays (tools/ashen/gen_strays.py)
 SaltgateDocks_OnTransitionStrays::
+	call SaltgateDocks_OnTransitionBand
 	setvar VAR_0x8004, 0
 	special AshenStrayTest
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionStrayHide0
@@ -1034,3 +1035,58 @@ SaltgateDocks_Text_BarterCullFull:
 	.string "and come back.$"
 
 @ <<< barter
+
+@ >>> band (tools/ashen/gen_strays.py)
+SaltgateDocks_OnTransitionBand::
+	setvar VAR_0x8004, 0
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionBandEnd
+	setflag FLAG_TEMP_1E
+SaltgateDocks_OnTransitionBandEnd::
+	return
+
+SaltgateDocks_EventScript_Band0::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_Band0Ask
+	msgbox SaltgateDocks_Text_Band0Before, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_Band0Ask::
+	msgbox SaltgateDocks_Text_Band0Ask, MSGBOX_DEFAULT
+	msgbox SaltgateDocks_Text_Band0Join, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	special AshenBandSet
+	playse SE_PIN
+	msgbox SaltgateDocks_Text_Band0Gone, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BAND_SALTGATE_DOCKS
+	setflag FLAG_TEMP_1E
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+SaltgateDocks_Text_Band0Before:
+	.string "OLA: I had a tuba once. Sold it\n"
+	.string "for a month's rent the winter\l"
+	.string "after the fire. Didn't miss it.\n"
+	.string "Much.$"
+
+SaltgateDocks_Text_Band0Ask:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tell OLA that MAESTRO PIM in\n"
+	.string "LANTERNROW is getting the CIVIC\l"
+	.string "BAND back together.$"
+
+SaltgateDocks_Text_Band0Join:
+	.string "OLA: PIM wants the band back?\n"
+	.string "...The pawnshop still has my\l"
+	.string "tuba. I check every week. I'll\n"
+	.string "get it out.$"
+
+SaltgateDocks_Text_Band0Gone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}OLA went to dig out the TUBA.$"
+
+@ <<< band

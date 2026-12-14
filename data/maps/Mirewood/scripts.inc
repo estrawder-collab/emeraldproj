@@ -11,6 +11,7 @@ Mirewood_MapScripts::
 	.byte 0
 
 Mirewood_OnTransition:
+	call Mirewood_OnTransitionRoamer
 	setflag FLAG_HIDE_MIRE_BURN
 	setflag FLAG_HIDE_MIRE_SEAL
 	setflag FLAG_HIDE_MIRE_MAELIS

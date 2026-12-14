@@ -298,6 +298,7 @@ OldQuarter_Text_LetterPlain:
 
 @ >>> toys (tools/ashen/gen_strays.py)
 OldQuarter_OnTransitionToy::
+	call OldQuarter_OnTransitionBand
 	call OldQuarter_OnTransitionSiren
 	setvar VAR_0x8004, 5
 	special AshenToyTest
@@ -1113,3 +1114,58 @@ OldQuarter_Text_OdileDone:
 	.string "on purpose.$"
 
 @ <<< glass
+
+@ >>> band (tools/ashen/gen_strays.py)
+OldQuarter_OnTransitionBand::
+	setvar VAR_0x8004, 4
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_OnTransitionBandEnd
+	setflag FLAG_TEMP_1E
+OldQuarter_OnTransitionBandEnd::
+	return
+
+OldQuarter_EventScript_Band4::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_Band4Ask
+	msgbox OldQuarter_Text_Band4Before, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_Band4Ask::
+	msgbox OldQuarter_Text_Band4Ask, MSGBOX_DEFAULT
+	msgbox OldQuarter_Text_Band4Join, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 4
+	special AshenBandSet
+	playse SE_PIN
+	msgbox OldQuarter_Text_Band4Gone, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BAND_OLD_QUARTER
+	setflag FLAG_TEMP_1E
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+OldQuarter_Text_Band4Before:
+	.string "EDDA: I play the clarinet at\n"
+	.string "funerals now. Only funerals.\l"
+	.string "There have been a great many.$"
+
+OldQuarter_Text_Band4Ask:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tell EDDA that MAESTRO PIM in\n"
+	.string "LANTERNROW is getting the CIVIC\l"
+	.string "BAND back together.$"
+
+OldQuarter_Text_Band4Join:
+	.string "EDDA: A concert that isn't a\n"
+	.string "funeral. I'd almost forgotten\l"
+	.string "there was such a thing. Yes,\n"
+	.string "dear. Yes.$"
+
+OldQuarter_Text_Band4Gone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}EDDA went to dig out the\n"
+	.string "CLARINET.$"
+
+@ <<< band

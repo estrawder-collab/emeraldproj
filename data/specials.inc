@@ -217,6 +217,20 @@ gSpecials::
 	def_special AshenExhibitSet
 	def_special AshenExhibitFound
 	def_special AshenExhibitNextReward
+	def_special AshenBandTest
+	def_special AshenBandSet
+	def_special AshenBandFound
+	def_special AshenBandNextReward
+	def_special AshenFossilSet
+	def_special AshenFossilCount
+	def_special AshenDecorApply
+	def_special AshenDecorCheck
+	def_special AshenDecorChoose
+	def_special AshenDecorOwnedCount
+	def_special AshenRaidPrepare
+	def_special AshenRaidSetupMon
+	def_special AshenRaidWin
+	def_special AshenTitanEvery5
 	def_special AshenFishToday
 	def_special AshenFishWeigh
 	def_special AshenFishRecord

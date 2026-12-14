@@ -337,11 +337,30 @@ static void FindMapsWithMon(enum Species species)
     {
         u32 headerSectionId = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum)->regionMapSectionId;
 
-        if (GetRegionMapType(headerSectionId) != currentRegionMapType)
-            continue;
+        (void)currentRegionMapType;   // Ashen Requiem: one region
 
         if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], headerSectionId, species))
         {
+            // Ashen Requiem: only our maps count; the three vanilla tables the SEAL ending borrows stand for our maps.
+            u32 g = gWildMonHeaders[i].mapGroup, n = gWildMonHeaders[i].mapNum;
+            if (g == MAP_GROUP(MAP_ROUTE115) && n == MAP_NUM(MAP_ROUTE115))
+                g = MAP_GROUP(MAP_NORTH_REACH), n = MAP_NUM(MAP_NORTH_REACH);
+            else if (g == MAP_GROUP(MAP_ROUTE119) && n == MAP_NUM(MAP_ROUTE119))
+                g = MAP_GROUP(MAP_MIREWOOD), n = MAP_NUM(MAP_MIREWOOD);
+            else if (g == MAP_GROUP(MAP_ROUTE116) && n == MAP_NUM(MAP_ROUTE116))
+                g = MAP_GROUP(MAP_OLD_CINDERHALL), n = MAP_NUM(MAP_OLD_CINDERHALL);
+            if (g == MAP_GROUP(MAP_SALTGATE_DOCKS))
+            {
+                u32 k;
+                for (k = 0; k < sPokedexAreaScreen->numOverworldAreas; k++)
+                {
+                    if (sPokedexAreaScreen->overworldAreasWithMons[k].mapGroup == g && sPokedexAreaScreen->overworldAreasWithMons[k].mapNum == n)
+                        break;
+                }
+                if (k == sPokedexAreaScreen->numOverworldAreas)
+                    SetAreaHasMon(g, n);
+            }
+            continue;
             switch (gWildMonHeaders[i].mapGroup)
             {
             case MAP_GROUP_TOWNS_AND_ROUTES:
@@ -706,6 +725,80 @@ bool32 ShouldShowAreaUnknownLabel(void)
     return !sPokedexAreaScreen->numOverworldAreas && !sPokedexAreaScreen->numSpecialAreas;
 }
 
+// Ashen Requiem: WHERE TO FIND. Under the region map, the places the POKeMON lives are named one at a time (cycling every
+// two seconds): "WITHERED WALK  1/3". Uses the overworld areas FindMapsWithMon found; nothing when the area is unknown.
+#define ASHEN_AREA_MAX 16
+static u8 sAshenAreaWin;   // set to WINDOW_NONE before use (no .data in this file)
+static u8 sAshenAreaCount, sAshenAreaIdx;
+static u16 sAshenAreaTimer;
+static mapsec_u16_t sAshenAreaSecs[ASHEN_AREA_MAX];
+
+static void AshenAreaPrint(void)
+{
+    u8 buf[48];
+    u8 *end;
+    int x;
+    if (sAshenAreaWin == WINDOW_NONE || sAshenAreaCount == 0)
+        return;
+    end = GetMapName(buf, sAshenAreaSecs[sAshenAreaIdx], 0);
+    if (sAshenAreaCount > 1)
+    {
+        *end++ = CHAR_SPACE;
+        *end++ = CHAR_SPACE;
+        end = ConvertIntToDecimalStringN(end, sAshenAreaIdx + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+        *end++ = CHAR_SLASH;
+        end = ConvertIntToDecimalStringN(end, sAshenAreaCount, STR_CONV_MODE_LEFT_ALIGN, 2);
+    }
+    FillWindowPixelBuffer(sAshenAreaWin, PIXEL_FILL(7));
+    x = GetStringCenterAlignXOffset(FONT_NARROW, buf, 26 * 8);
+    AddTextPrinterParameterized4(sAshenAreaWin, FONT_NARROW, x, 0, 0, 0, sFontColor_AreaInfo, TEXT_SKIP_DRAW, buf);
+    PutWindowTilemap(sAshenAreaWin);
+    CopyWindowToVram(sAshenAreaWin, COPYWIN_FULL);
+}
+
+static void AshenAreaListOpen(void)
+{
+    static const struct WindowTemplate sAshenAreaWindow = {
+        .bg = LABEL_WINDOW_BG, .tilemapLeft = 2, .tilemapTop = 18, .width = 26, .height = 2, .paletteNum = 0, .baseBlock = 0x16C,
+    };
+    u32 i, j;
+    sAshenAreaCount = 0;
+    sAshenAreaIdx = 0;
+    sAshenAreaTimer = 0;
+    for (i = 0; i < sPokedexAreaScreen->numOverworldAreas && sAshenAreaCount < ASHEN_AREA_MAX; i++)
+    {
+        mapsec_u16_t sec = sPokedexAreaScreen->overworldAreasWithMons[i].regionMapSectionId;
+        for (j = 0; j < sAshenAreaCount && sAshenAreaSecs[j] != sec; j++)
+            ;
+        if (j == sAshenAreaCount)
+            sAshenAreaSecs[sAshenAreaCount++] = sec;
+    }
+    if (sAshenAreaCount == 0)
+        return;
+    sAshenAreaWin = AddWindow(&sAshenAreaWindow);
+    if (sAshenAreaWin == WINDOW_NONE)
+        return;
+    AshenAreaPrint();
+}
+
+static void AshenAreaListTick(void)
+{
+    if (sAshenAreaWin == WINDOW_NONE || sAshenAreaCount < 2 || ++sAshenAreaTimer < 120)
+        return;
+    sAshenAreaTimer = 0;
+    sAshenAreaIdx = (sAshenAreaIdx + 1) % sAshenAreaCount;
+    AshenAreaPrint();
+}
+
+static void AshenAreaListClose(void)
+{
+    if (sAshenAreaWin == WINDOW_NONE)
+        return;
+    ClearWindowTilemap(sAshenAreaWin);
+    RemoveWindow(sAshenAreaWin);
+    sAshenAreaWin = WINDOW_NONE;
+}
+
 #define tState data[0]
 
 void DisplayPokedexAreaScreen(enum Species species, u8 *screenSwitchState, enum TimeOfDay timeOfDay, enum PokedexAreaScreenState areaState)
@@ -713,6 +806,7 @@ void DisplayPokedexAreaScreen(enum Species species, u8 *screenSwitchState, enum 
     u8 taskId;
 
     sPokedexAreaScreen = AllocZeroed(sizeof(*sPokedexAreaScreen));
+    sAshenAreaWin = WINDOW_NONE;
     sPokedexAreaScreen->species = species;
     sPokedexAreaScreen->screenSwitchState = screenSwitchState;
     sPokedexAreaScreen->areaState = areaState;
@@ -785,6 +879,11 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
                 ShowAreaUnknownLabel();
             DoScheduledBgTilemapCopiesToVram();
         }
+        else
+        {
+            sAshenAreaWin = WINDOW_NONE;
+            AshenAreaListOpen();
+        }
         if (POKEDEX_PLUS_HGSS)
             LoadHGSSScreenSelectBarSubmenu();
         ShowBg(2);
@@ -855,6 +954,7 @@ static void Task_UpdatePokedexAreaScreen(u8 taskId)
 static void Task_HandlePokedexAreaScreenInput(u8 taskId)
 {
     DoAreaGlow();
+    AshenAreaListTick();
     switch (gTasks[taskId].tState)
     {
     default:
@@ -914,6 +1014,7 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         if (gPaletteFade.active)
             return;
         DestroyAreaScreenSprites();
+        AshenAreaListClose();
         if (OW_TIME_OF_DAY_ENCOUNTERS)
         {
             ClearAreaWindowLabel(DEX_AREA_LABEL_TIME_OF_DAY);

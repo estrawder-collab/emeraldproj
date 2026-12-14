@@ -239,3 +239,291 @@ Gardenshade_Lab_Text_FernPostgameSeal:
 	.string "FERN: The radiation in the soil is\nfalling. Slowly.\pThings will grow here again in my\nlifetime. I didn't think so before.$"
 
 @ <<< postgame rematch
+
+@ >>> fossils (tools/ashen/gen_strays.py)
+Gardenshade_Lab_EventScript_Naomi::
+	lock
+	faceplayer
+	checkitem ITEM_HELIX_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas0
+	checkitem ITEM_DOME_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas1
+	checkitem ITEM_OLD_AMBER
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas2
+	checkitem ITEM_ROOT_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas3
+	checkitem ITEM_CLAW_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas4
+	checkitem ITEM_SKULL_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas5
+	checkitem ITEM_ARMOR_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas6
+	checkitem ITEM_COVER_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas7
+	checkitem ITEM_PLUME_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas8
+	checkitem ITEM_JAW_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas9
+	checkitem ITEM_SAIL_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_Lab_EventScript_NaomiHas10
+	msgbox Gardenshade_Lab_Text_NaomiNone, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas0::
+	bufferitemname STR_VAR_1, ITEM_HELIX_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_OMANYTE, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_HELIX_FOSSIL
+	setvar VAR_0x8004, 0
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_OMANYTE
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas1::
+	bufferitemname STR_VAR_1, ITEM_DOME_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_KABUTO, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_DOME_FOSSIL
+	setvar VAR_0x8004, 1
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_KABUTO
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas2::
+	bufferitemname STR_VAR_1, ITEM_OLD_AMBER
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_AERODACTYL, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_OLD_AMBER
+	setvar VAR_0x8004, 2
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_AERODACTYL
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas3::
+	bufferitemname STR_VAR_1, ITEM_ROOT_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_LILEEP, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_ROOT_FOSSIL
+	setvar VAR_0x8004, 3
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_LILEEP
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas4::
+	bufferitemname STR_VAR_1, ITEM_CLAW_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_ANORITH, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_CLAW_FOSSIL
+	setvar VAR_0x8004, 4
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_ANORITH
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas5::
+	bufferitemname STR_VAR_1, ITEM_SKULL_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_CRANIDOS, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_SKULL_FOSSIL
+	setvar VAR_0x8004, 5
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_CRANIDOS
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas6::
+	bufferitemname STR_VAR_1, ITEM_ARMOR_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_SHIELDON, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_ARMOR_FOSSIL
+	setvar VAR_0x8004, 6
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_SHIELDON
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas7::
+	bufferitemname STR_VAR_1, ITEM_COVER_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_TIRTOUGA, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_COVER_FOSSIL
+	setvar VAR_0x8004, 7
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_TIRTOUGA
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas8::
+	bufferitemname STR_VAR_1, ITEM_PLUME_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_ARCHEN, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_PLUME_FOSSIL
+	setvar VAR_0x8004, 8
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_ARCHEN
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas9::
+	bufferitemname STR_VAR_1, ITEM_JAW_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_TYRUNT, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_JAW_FOSSIL
+	setvar VAR_0x8004, 9
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_TYRUNT
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiHas10::
+	bufferitemname STR_VAR_1, ITEM_SAIL_FOSSIL
+	msgbox Gardenshade_Lab_Text_NaomiAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_Lab_EventScript_NaomiNo
+	msgbox Gardenshade_Lab_Text_NaomiWork, MSGBOX_DEFAULT
+	givemon SPECIES_AMAURA, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_Lab_EventScript_NaomiNoRoom
+	removeitem ITEM_SAIL_FOSSIL
+	setvar VAR_0x8004, 10
+	special AshenFossilSet
+	bufferspeciesname STR_VAR_2, SPECIES_AMAURA
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Lab_Text_NaomiGot
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Lab_Text_NaomiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiNo::
+	msgbox Gardenshade_Lab_Text_NaomiNo, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_EventScript_NaomiNoRoom::
+	msgbox Gardenshade_Lab_Text_NaomiNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Lab_Text_NaomiNone:
+	.string "NAOMI: I'm a palaeontologist.\n"
+	.string "FERN lets me use the soil\l"
+	.string "analyser after hours. It reads\n"
+	.string "bone as well as dirt.\p"
+	.string "NAOMI: HETTY's been pulling\n"
+	.string "fossils out of the GLASSFIELDS.\l"
+	.string "Bring me one and I'll bring it\n"
+	.string "back.$"
+
+Gardenshade_Lab_Text_NaomiAsk:
+	.string "NAOMI: Oh! Is that a {STR_VAR_1}?\n"
+	.string "Shall I wake it up?$"
+
+Gardenshade_Lab_Text_NaomiWork:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}NAOMI sets the fossil in the old\n"
+	.string "analyser. It hums, then clicks,\l"
+	.string "then something inside it moves.$"
+
+Gardenshade_Lab_Text_NaomiGot:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The {STR_VAR_2} woke up and\n"
+	.string "joined you!$"
+
+Gardenshade_Lab_Text_NaomiAfter:
+	.string "NAOMI: A million years asleep,\n"
+	.string "and the first thing it sees is\l"
+	.string "this city. Be kind to it.$"
+
+Gardenshade_Lab_Text_NaomiNo:
+	.string "NAOMI: It's waited this long. It\n"
+	.string "can wait.$"
+
+Gardenshade_Lab_Text_NaomiNoRoom:
+	.string "NAOMI: You've no room for it.\n"
+	.string "I'll keep the fossil until you\l"
+	.string "do.$"
+
+@ <<< fossils

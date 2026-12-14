@@ -75,7 +75,8 @@ def add_transition(m, label):
     if tr and tr.group(1) != label:
         own = tr.group(1)
         if '\tcall %s\n' % label not in s:
-            s = s.replace('%s::\n' % own, '%s::\n\tcall %s\n' % (own, label), 1)
+            colon = '::' if '%s::\n' % own in s else ':'
+            s = s.replace('%s%s\n' % (own, colon), '%s%s\n\tcall %s\n' % (own, colon, label), 1)
     elif not tr:
         s = s.replace('%s_MapScripts::\n' % m, '%s_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, %s\n' % (m, label), 1)
     open(p, 'w').write(s)

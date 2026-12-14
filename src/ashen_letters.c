@@ -671,6 +671,72 @@ void AshenExhibitNextReward(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE BRASS BAND (tools/ashen/gen_band.py). VAR_ASHEN_BAND: 0-5 players found, 8-13 paid, 14 done, 15 started.
+#define ASHEN_BAND_COUNT 6
+
+static u32 CountBand(u32 v, u32 shift)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ASHEN_BAND_COUNT; i++)
+        n += (v >> (i + shift)) & 1;
+    return n;
+}
+
+void AshenBandTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_BAND) >> gSpecialVar_0x8004) & 1;
+}
+
+void AshenBandSet(void)
+{
+    VarSet(VAR_ASHEN_BAND, VarGet(VAR_ASHEN_BAND) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = players found, VAR_0x8005 = the first one still missing (ASHEN_BAND_COUNT if none)
+void AshenBandFound(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_BAND);
+    gSpecialVar_Result = CountBand(v, 0);
+    for (i = 0; i < ASHEN_BAND_COUNT && ((v >> i) & 1); i++)
+        ;
+    gSpecialVar_0x8005 = i;
+}
+
+// VAR_RESULT = the first player found but not paid for (marked now), ASHEN_BAND_COUNT if none; VAR_0x8005 = paid after
+void AshenBandNextReward(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_BAND);
+    for (i = 0; i < ASHEN_BAND_COUNT; i++)
+    {
+        if (((v >> i) & 1) && !((v >> (i + 8)) & 1))
+        {
+            v |= 1 << (i + 8);
+            VarSet(VAR_ASHEN_BAND, v);
+            break;
+        }
+    }
+    gSpecialVar_Result = i;
+    gSpecialVar_0x8005 = CountBand(v, 8);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE FOSSIL BENCH (tools/ashen/gen_fossils.py). VAR_ASHEN_FOSSILS: one bit per kind revived.
+// VAR_0x8004 = kind -> sets its bit
+void AshenFossilSet(void)
+{
+    VarSet(VAR_ASHEN_FOSSILS, VarGet(VAR_ASHEN_FOSSILS) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = kinds revived
+void AshenFossilCount(void)
+{
+    u32 i, n = 0, v = VarGet(VAR_ASHEN_FOSSILS);
+    for (i = 0; i < 11; i++)
+        n += (v >> i) & 1;
+    gSpecialVar_Result = n;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
 void AshenReturnCaught(void);
 u32 AshenGrottoFoundMask(void);
@@ -716,6 +782,8 @@ void AshenLedgerCount(void)
     case 17: r = AshenLedgerBits(AshenGrottoFoundMask(), 6); break;
     case 18: r = AshenLedgerBits(VarGet(VAR_ASHEN_GLASS), 6); break;
     case 19: r = AshenLedgerBits(VarGet(VAR_ASHEN_EXHIBITS), 6); break;
+    case 20: r = AshenLedgerBits(VarGet(VAR_ASHEN_BAND), 6); break;
+    case 21: r = AshenLedgerBits(VarGet(VAR_ASHEN_FOSSILS), 11); break;
     }
     gSpecialVar_Result = r;
 }

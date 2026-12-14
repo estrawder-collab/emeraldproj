@@ -6,6 +6,9 @@ Lanternrow_MapScripts::
 
 @ The herald and Corin are already preaching in the square when you walk in, so they don't pop in at the trigger.
 Lanternrow_OnTransition:
+	call Lanternrow_OnTransitionToy
+	call Lanternrow_OnTransitionSiren
+	call Lanternrow_OnTransitionGlass
 	call_if_eq VAR_ASHEN_STORY, 15, Lanternrow_EventScript_ShowCorinScene
 	end
 
@@ -1460,3 +1463,328 @@ Lanternrow_Text_GlassTaken:
 	.string "carry it with you.$"
 
 @ <<< glass
+
+@ >>> band (tools/ashen/gen_strays.py)
+Lanternrow_EventScript_Pim::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 14
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, TRUE, Lanternrow_EventScript_PimDone
+	setvar VAR_0x8004, 15
+	special AshenBandTest
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_PimIntro
+Lanternrow_EventScript_PimLoop::
+	special AshenBandNextReward
+	goto_if_eq VAR_RESULT, 6, Lanternrow_EventScript_PimCount
+	copyvar VAR_0x8009, VAR_0x8005   @ giveitem uses 0x8006 and 0x8007
+	goto_if_eq VAR_RESULT, 0, Lanternrow_EventScript_PimThank0
+	goto_if_eq VAR_RESULT, 1, Lanternrow_EventScript_PimThank1
+	goto_if_eq VAR_RESULT, 2, Lanternrow_EventScript_PimThank2
+	goto_if_eq VAR_RESULT, 3, Lanternrow_EventScript_PimThank3
+	goto_if_eq VAR_RESULT, 4, Lanternrow_EventScript_PimThank4
+	goto_if_eq VAR_RESULT, 5, Lanternrow_EventScript_PimThank5
+	end
+
+Lanternrow_EventScript_PimThank0::
+	msgbox Lanternrow_Text_PimThank0, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_PimPay
+
+Lanternrow_EventScript_PimThank1::
+	msgbox Lanternrow_Text_PimThank1, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_PimPay
+
+Lanternrow_EventScript_PimThank2::
+	msgbox Lanternrow_Text_PimThank2, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_PimPay
+
+Lanternrow_EventScript_PimThank3::
+	msgbox Lanternrow_Text_PimThank3, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_PimPay
+
+Lanternrow_EventScript_PimThank4::
+	msgbox Lanternrow_Text_PimThank4, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_PimPay
+
+Lanternrow_EventScript_PimThank5::
+	msgbox Lanternrow_Text_PimThank5, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_PimPay
+
+Lanternrow_EventScript_PimPay::
+	goto_if_eq VAR_0x8009, 1, Lanternrow_EventScript_PimPay1
+	goto_if_eq VAR_0x8009, 2, Lanternrow_EventScript_PimPay2
+	goto_if_eq VAR_0x8009, 3, Lanternrow_EventScript_PimPay3
+	goto_if_eq VAR_0x8009, 4, Lanternrow_EventScript_PimPay4
+	goto_if_eq VAR_0x8009, 5, Lanternrow_EventScript_PimPay5
+	goto_if_eq VAR_0x8009, 6, Lanternrow_EventScript_PimPay6
+	end
+
+Lanternrow_EventScript_PimPay1::
+	giveitem ITEM_METRONOME
+	goto Lanternrow_EventScript_PimLoop
+
+Lanternrow_EventScript_PimPay2::
+	giveitem ITEM_RARE_CANDY, 2
+	goto Lanternrow_EventScript_PimLoop
+
+Lanternrow_EventScript_PimPay3::
+	giveitem ITEM_THROAT_SPRAY
+	goto Lanternrow_EventScript_PimLoop
+
+Lanternrow_EventScript_PimPay4::
+	giveitem ITEM_PP_UP, 2
+	goto Lanternrow_EventScript_PimLoop
+
+Lanternrow_EventScript_PimPay5::
+	giveitem ITEM_SHELL_BELL
+	goto Lanternrow_EventScript_PimLoop
+
+Lanternrow_EventScript_PimPay6::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto Lanternrow_EventScript_PimFinal
+
+Lanternrow_EventScript_PimIntro::
+	msgbox Lanternrow_Text_PimIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Lanternrow_EventScript_PimIntroNo
+	setvar VAR_0x8004, 15
+	special AshenBandSet
+	msgbox Lanternrow_Text_PimIntroYes, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimIntroNo::
+	msgbox Lanternrow_Text_PimIntroNo, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimFinal::
+	msgbox Lanternrow_Text_PimFinal, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	playbgm MUS_ASHEN_VICTORY_LEADER, FALSE
+	msgbox Lanternrow_Text_PimConcert, MSGBOX_DEFAULT
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	msgbox Lanternrow_Text_PimAfter, MSGBOX_DEFAULT
+	givemon SPECIES_ALTARIA, 40
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Lanternrow_EventScript_PimNoRoom
+	setvar VAR_0x8004, 14
+	special AshenBandSet
+	playfanfare MUS_OBTAIN_ITEM
+	message Lanternrow_Text_PimGotAltaria
+	waitmessage
+	waitfanfare
+	msgbox Lanternrow_Text_PimBye, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimNoRoom::
+	msgbox Lanternrow_Text_PimNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimCount::
+	goto_if_eq VAR_0x8005, 6, Lanternrow_EventScript_PimFinal
+	special AshenBandFound
+	goto_if_eq VAR_RESULT, 0, Lanternrow_EventScript_PimNone
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Lanternrow_Text_PimCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, Lanternrow_EventScript_PimHint0
+	goto_if_eq VAR_0x8005, 1, Lanternrow_EventScript_PimHint1
+	goto_if_eq VAR_0x8005, 2, Lanternrow_EventScript_PimHint2
+	goto_if_eq VAR_0x8005, 3, Lanternrow_EventScript_PimHint3
+	goto_if_eq VAR_0x8005, 4, Lanternrow_EventScript_PimHint4
+	goto_if_eq VAR_0x8005, 5, Lanternrow_EventScript_PimHint5
+	release
+	end
+
+Lanternrow_EventScript_PimNone::
+	msgbox Lanternrow_Text_PimNone, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimHint0::
+	msgbox Lanternrow_Text_PimHint0, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimHint1::
+	msgbox Lanternrow_Text_PimHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimHint2::
+	msgbox Lanternrow_Text_PimHint2, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimHint3::
+	msgbox Lanternrow_Text_PimHint3, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimHint4::
+	msgbox Lanternrow_Text_PimHint4, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimHint5::
+	msgbox Lanternrow_Text_PimHint5, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_PimDone::
+	msgbox Lanternrow_Text_PimDone, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_PimIntro:
+	.string "PIM: Do you know what this square\n"
+	.string "was, before? The bandstand. Every\l"
+	.string "Founders' Day, the CIVIC BAND\n"
+	.string "played here till the lamps came\l"
+	.string "on.\p"
+	.string "Nobody has played since 03:12.\n"
+	.string "Not one note. I don't blame them.\p"
+	.string "But the names deserve music. One\n"
+	.string "concert. I need my six players\l"
+	.string "back. Will you find them for me?$"
+
+Lanternrow_Text_PimIntroYes:
+	.string "PIM: Bless you. They're scattered\n"
+	.string "all over now. A tuba in SALTGATE,\l"
+	.string "a cornet in RUSTLINE, a drummer\n"
+	.string "in THE KILN...\p"
+	.string "A trombone in the BRINEWORKS, a\n"
+	.string "clarinet in the OLD QUARTER, and\l"
+	.string "a glockenspiel up on the SKYWAY.\p"
+	.string "Tell them PIM sent you. They'll\n"
+	.string "know.$"
+
+Lanternrow_Text_PimIntroNo:
+	.string "PIM: No. No, of course. It's a\n"
+	.string "silly old man's idea.$"
+
+Lanternrow_Text_PimThank0:
+	.string "PIM: OLA wrote! He's bought the\n"
+	.string "tuba back. Six notes in, the\l"
+	.string "whole street opened its windows.\p"
+	.string "PIM: Here. The band fund. It's\n"
+	.string "been sitting in a tin for eight\l"
+	.string "years.$"
+
+Lanternrow_Text_PimThank1:
+	.string "PIM: RUSS is coming. His lip's\n"
+	.string "gone, he says. It went the first\l"
+	.string "time too. It came back.\p"
+	.string "PIM: Here. The band fund. It's\n"
+	.string "been sitting in a tin for eight\l"
+	.string "years.$"
+
+Lanternrow_Text_PimThank2:
+	.string "PIM: KIT! Our little drummer. Not\n"
+	.string "little now, I expect.\p"
+	.string "PIM: Here. The band fund. It's\n"
+	.string "been sitting in a tin for eight\l"
+	.string "years.$"
+
+Lanternrow_Text_PimThank3:
+	.string "PIM: MAVIS opened the case. I\n"
+	.string "know what that took. Her brother\l"
+	.string "sat next to me for twenty years.\p"
+	.string "PIM: Here. The band fund. It's\n"
+	.string "been sitting in a tin for eight\l"
+	.string "years.$"
+
+Lanternrow_Text_PimThank4:
+	.string "PIM: EDDA. She played at my\n"
+	.string "wife's funeral. She'll play at\l"
+	.string "this. It isn't a funeral.\p"
+	.string "PIM: Here. The band fund. It's\n"
+	.string "been sitting in a tin for eight\l"
+	.string "years.$"
+
+Lanternrow_Text_PimThank5:
+	.string "PIM: BEA climbed the express for\n"
+	.string "her bells! In this wind! Ha!\p"
+	.string "PIM: Here. The band fund. It's\n"
+	.string "been sitting in a tin for eight\l"
+	.string "years.$"
+
+Lanternrow_Text_PimCount:
+	.string "PIM: {STR_VAR_1} of my six have\n"
+	.string "said yes.$"
+
+Lanternrow_Text_PimNone:
+	.string "PIM: No word from any of them\n"
+	.string "yet. Tell them PIM sent you.$"
+
+Lanternrow_Text_PimHint0:
+	.string "PIM: I haven't heard from the one\n"
+	.string "down at SALTGATE's docks.$"
+
+Lanternrow_Text_PimHint1:
+	.string "PIM: I haven't heard from the one\n"
+	.string "in RUSTLINE's yard.$"
+
+Lanternrow_Text_PimHint2:
+	.string "PIM: I haven't heard from the one\n"
+	.string "in THE KILN.$"
+
+Lanternrow_Text_PimHint3:
+	.string "PIM: I haven't heard from the one\n"
+	.string "in the BRINEWORKS.$"
+
+Lanternrow_Text_PimHint4:
+	.string "PIM: I haven't heard from the one\n"
+	.string "in the OLD QUARTER.$"
+
+Lanternrow_Text_PimHint5:
+	.string "PIM: I haven't heard from the one\n"
+	.string "up on the SKYWAY.$"
+
+Lanternrow_Text_PimFinal:
+	.string "PIM: That's everyone. Everyone!\n"
+	.string "Then there's only one thing for\l"
+	.string "it.\p"
+	.string "PIM: Places, please!$"
+
+Lanternrow_Text_PimConcert:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The CIVIC BAND plays in the\n"
+	.string "square for the first time in\l"
+	.string "eight years. The tuba is flat.\n"
+	.string "The cornet cracks on the high\l"
+	.string "note. Nobody cares.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Windows open all down the road.\n"
+	.string "Somebody starts to read the names\l"
+	.string "over the music. Then everyone\n"
+	.string "does.$"
+
+Lanternrow_Text_PimAfter:
+	.string "PIM: ...Thank you. Truly.\p"
+	.string "PIM: The band had a mascot once.\n"
+	.string "An ALTARIA that sang along,\l"
+	.string "badly. Her grandchild still nests\n"
+	.string "on the bandstand.\p"
+	.string "PIM: She heard the music and came\n"
+	.string "down. I think she'd rather sing\l"
+	.string "for you now.$"
+
+Lanternrow_Text_PimGotAltaria:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The bandstand's ALTARIA joined\n"
+	.string "you!$"
+
+Lanternrow_Text_PimBye:
+	.string "PIM: Founders' Day is in the\n"
+	.string "spring. We'll be here. Come and\l"
+	.string "listen.$"
+
+Lanternrow_Text_PimNoRoom:
+	.string "PIM: Ah, your team's full. She'll\n"
+	.string "wait on the bandstand.$"
+
+Lanternrow_Text_PimDone:
+	.string "PIM: We practise every evening\n"
+	.string "now. The whole street complains.\l"
+	.string "It's wonderful.$"
+
+@ <<< band

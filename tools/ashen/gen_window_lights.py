@@ -417,6 +417,8 @@ def main():
                     topcut = [[0 if glass[y][x] else p1[y][x] for x in range(8)] for y in range(8)]
                     plan.append((qd, 'merge', base, topcut))
                 lit += n
+            if os.environ.get('WL_DEBUG') and lid in os.environ['WL_DEBUG']:
+                print('  dbg', lid, hex(m), 'lit', lit, 'plan', [(a, b) for a, b, _, _ in plan], 'spare', spare, 'plain', len(plain), 'free', free)
             if lit < 4:
                 continue
             try:
