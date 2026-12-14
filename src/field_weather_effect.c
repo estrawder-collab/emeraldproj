@@ -1074,9 +1074,9 @@ void Downpour_InitAll(void)
 //   (SHORT_BOLT){1,2}(LONG_BOLT)?
 //
 // Thunder only plays on the final bolt of the cycle.
-// Ashen Requiem: lightning brightens the field to colour map 15, not 19 (19 turns the screen white: too harsh, and a
+// Ashen Requiem: lightning brightens the field to colour map 12, not 19 (19 turns the screen white: too harsh, and a
 // photosensitivity risk next to the notice at power-on)
-#define ASHEN_LIGHTNING_MAP 15
+#define ASHEN_LIGHTNING_MAP 12
 
 void Thunderstorm_Main(void)
 {

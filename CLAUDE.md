@@ -818,7 +818,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (Spire Road, Hollow Wood, Old Rail Bridge, North Reach, Mirewood, Spillway, North Strand) by morning/day, not in rain.
   IsDecorTag now covers 0x117B-0x1184. THUNDERSTORMS (`gen_storms.py`, special AshenThunderNow): about one hour in three the
   rain on Floodgate Road and the Brineworks becomes WEATHER_RAIN_THUNDERSTORM on entry; field lightning is capped at colour map
-  15 (ASHEN_LIGHTNING_MAP, field_weather_effect.c: 19 whited the screen out); in battle (ashen_battle_ash.c UpdateLightning) a
+  12 (ASHEN_LIGHTNING_MAP, field_weather_effect.c: 19 whited the screen out); in battle (ashen_battle_ash.c UpdateLightning) a
   strike is a hardware brightness pulse on BG3 + backdrop (BLDCNT lighten, only while no animation runs and BLDCNT is free)
   with SE_THUNDER. THE BUG CONTEST (`gen_bugcontest.py` + src/ashen_bugcontest.c): JUDGE BARNABY (Hollow Wood 15,10, from
   story 23), once a day (FLAG_DAILY_ASHEN_BUG 0x928): 400 steps (VAR_ASHEN_BUG 0x407C: steps 0-9, active 15) in which every
