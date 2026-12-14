@@ -419,6 +419,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   FIX: graphics/starter_choose/tiles.png had a 256-colour palette (gen_clinic_people.py padded it); starter_choose.c loads it
   with sizeof(), which overwrote BG palette 14 and made the starter label black on dark brown. It is 32 colours again.
   Any PNG whose .gbapal is loaded with sizeof() must keep its vanilla palette length.
+  FIX: the Town Map's title window (field_region_map.c, 7 tiles = 56 px) cut CINDERHALL's last L; it prints in FONT_NARROW now.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
