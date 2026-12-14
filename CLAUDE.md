@@ -897,6 +897,19 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (wild_encounter_ow.c) and scatters the ones about; fishing / Rock Smash / DexNav / scripted battles still work; the
   LANDLADY gives it from story 4 on the next talk. "DAD's advice..." (gText_DadsAdvice) reworded.
   hl.c now calls core->deinit at the end so in-game saves reach the .sav file (only the `save` mailbox did before).
+- Done: ROUND 24 (QoL). PARTY INFO LINE (party_menu.c AshenPrintPartyInfoLine): in the field party menu's choose-a-POKeMON
+  box the POKeMON under the cursor shows its ability (GetMonAbility, so MON TOOLS overrides count) and held item ("No item"
+  dimmed); CANCEL / eggs show the normal prompt. NEW TAGS (item_menu.c): AddBagItem (item.c) calls AshenMarkItemNew; the 16
+  newest items carry an ember "NEW" pill after their name until the bag is opened again after their pocket was shown
+  (session-only, IWRAM statics; COLORID_ASHEN_NEW = bag palette 1 entries 10 on 5). BASE VIEW (pokemon_summary_screen.c):
+  the skills page's A cycle is STATS -> IVs -> EVs -> BASE; BASE lays a window over bg0 tiles 10-29 rows 6-12 (baseBlock 830,
+  palette 7 entries 9-12 = bar colours red/amber/green/teal at <60/<90/<120/120+, bars scaled to 180) with the six base
+  stats and the total; AshenHideBaseOverlay puts the label/value windows back on any other view, page or POKeMON change.
+  MINER'S LINE (ITEM_MINERS_LINE 899, key item, ItemUseOutOfBattle_EscapeRope; I_KEY_ESCAPE_ROPE keeps it): BRAM gives it
+  after the Sledgehammer/Haul Gloves (TheKiln_Gym_EventScript_GiveTools; saves past badge 4, postgame included, get it on the
+  next talk). allow_escaping is now TRUE on the Furnace Tunnels, Catacombs B1F/B2F, Purification Tower 1F-3F, Spire 1F-5F,
+  Meridian 1F-4F and the Cooling Stack (its sign warp does `setescapewarp MAP_GLASSFIELDS, 5, 55` first: scripted warps
+  don't set the escape warp). RAFT SPEED: surfing uses PlayerWalkFaster (bike speed, 2x the old surf), field_player_avatar.c.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),

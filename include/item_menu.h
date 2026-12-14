@@ -126,4 +126,6 @@ void CloseItemMessage(u8 taskId);
 void CB2_ChooseBall(void);
 void SortItemsInBag(struct BagPocket *pocket, enum BagSortOptions type);
 
+void AshenMarkItemNew(enum Item item);
+
 #endif //GUARD_ITEM_MENU_H

@@ -324,6 +324,10 @@ static void PartyMenuDisplayYesNoMenu(void);
 static void Task_HandleCancelChooseMonYesNoInput(u8);
 static void Task_ReturnToChooseMonAfterText(u8);
 static void UpdateCurrentPartySelection(s8 *, s8);
+static bool32 AshenPartyInfoAllowed(void);
+static bool32 AshenPrintPartyInfoLine(u8 windowId);
+static void AshenRefreshPartyInfoLine(void);
+static bool8 sAshenPartyInfoShown;
 static void UpdatePartySelectionSingleLayout(s8 *, s8);
 static void UpdatePartySelectionDoubleLayout(s8 *, s8);
 static s8 GetNewSlotDoubleLayout(s8, s8);
@@ -1897,6 +1901,7 @@ static void UpdateCurrentPartySelection(s8 *slotPtr, s8 movementDir)
         PlaySE(SE_SELECT);
         AnimatePartySlot(newSlotId, 0);
         AnimatePartySlot(*slotPtr, 1);
+        AshenRefreshPartyInfoLine();
     }
 }
 
@@ -2920,9 +2925,82 @@ void DisplayPartyMenuStdMessage(u32 stringId)
                 stringId = PARTY_MSG_NO_POKEMON;
         }
         DrawStdFrameWithCustomTileAndPalette(*windowPtr, FALSE, 0x4F, 13);
+        sAshenPartyInfoShown = (stringId == PARTY_MSG_CHOOSE_MON && AshenPartyInfoAllowed());
+        if (sAshenPartyInfoShown && AshenPrintPartyInfoLine(*windowPtr))
+        {
+            ScheduleBgCopyTilemapToVram(2);
+            return;
+        }
         StringExpandPlaceholders(gStringVar4, sActionStringTable[stringId]);
         AddTextPrinterParameterized(*windowPtr, FONT_NORMAL, gStringVar4, 0, 1, 0, 0);
         ScheduleBgCopyTilemapToVram(2);
+    }
+}
+
+// Ashen Requiem: the choose-a-POKeMON box shows the POKeMON under the cursor's ability and held item.
+static bool32 AshenPartyInfoAllowed(void)
+{
+    return gPartyMenu.action == PARTY_ACTION_CHOOSE_MON
+        && (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD || gPartyMenu.menuType == PARTY_MENU_TYPE_IN_BATTLE)
+        && !sPartyMenuInternal->chooseHalf
+        && gPartiesCount[B_TRAINER_PLAYER] != 0;
+}
+
+static const u8 sText_AshenNoItem[] = _("No item");
+static const u8 sText_AshenSep[] = _("·");
+
+static bool32 AshenPrintPartyInfoLine(u8 windowId)
+{
+    struct Pokemon *mon;
+    enum Item item;
+    const u8 *name;
+    u32 font, x;
+    static const u8 sColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+    static const u8 sDimColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE};
+
+    if (gPartyMenu.slotId >= gPartiesCount[B_TRAINER_PLAYER] || gPartyMenu.slotId >= PARTY_SIZE)
+        return FALSE;
+    mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    if (GetMonData(mon, MON_DATA_IS_EGG))
+        return FALSE;
+
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    name = gAbilitiesInfo[GetMonAbility(mon)].name;
+    font = GetFontIdToFit(name, FONT_NORMAL, 0, 78);
+    AddTextPrinterParameterized3(windowId, font, 0, 1, sColors, TEXT_SKIP_DRAW, name);
+    AddTextPrinterParameterized3(windowId, FONT_NORMAL, 81, 1, sDimColors, TEXT_SKIP_DRAW, sText_AshenSep);
+    x = 88;
+    item = GetMonData(mon, MON_DATA_HELD_ITEM);
+    if (item != ITEM_NONE)
+    {
+        name = GetItemName(item);
+        font = GetFontIdToFit(name, FONT_NORMAL, 0, 168 - x);
+        AddTextPrinterParameterized3(windowId, font, x, 1, sColors, TEXT_SKIP_DRAW, name);
+    }
+    else
+    {
+        AddTextPrinterParameterized3(windowId, FONT_NORMAL, x, 1, sDimColors, TEXT_SKIP_DRAW, sText_AshenNoItem);
+    }
+    PutWindowTilemap(windowId);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+    return TRUE;
+}
+
+static void AshenRefreshPartyInfoLine(void)
+{
+    u8 windowId = sPartyMenuInternal->windowId[1];
+
+    if (!sAshenPartyInfoShown || windowId == WINDOW_NONE)
+        return;
+    if (!AshenPrintPartyInfoLine(windowId))
+    {
+        u32 id = PARTY_MSG_CHOOSE_MON;
+        if (!ShouldUseChooseMonText())
+            id = PARTY_MSG_CHOOSE_MON_OR_CANCEL;
+        FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+        StringExpandPlaceholders(gStringVar4, sActionStringTable[id]);
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar4, 0, 1, 0, 0);
+        CopyWindowToVram(windowId, COPYWIN_FULL);
     }
 }
 

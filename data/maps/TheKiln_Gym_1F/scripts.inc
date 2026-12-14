@@ -60,6 +60,7 @@ TheKiln_Gym_EventScript_CheckTrainerScriptB1F::
 
 @ ---------------- Bram (story 14 -> 15) ----------------
 TheKiln_Gym_EventScript_Bram::
+	call_if_ge VAR_ASHEN_STORY, 39, TheKiln_Gym_EventScript_GiveToolsLate
 	goto_if_ge VAR_ASHEN_STORY, 39, TheKiln_Gym_1F_EventScript_BramPostgame
 	trainerbattle_single TRAINER_BRAM_HOLLOWAY_1, TheKiln_Gym_Text_BramIntro, TheKiln_Gym_Text_BramDefeat, TheKiln_Gym_EventScript_BramDefeated, NO_MUSIC
 	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, TheKiln_Gym_EventScript_GiveOverheat
@@ -363,7 +364,31 @@ TheKiln_Gym_EventScript_GiveGloves:
 	giveitem ITEM_HAUL_GLOVES
 	msgbox TheKiln_Gym_Text_ExplainTools, MSGBOX_DEFAULT
 TheKiln_Gym_EventScript_GiveToolsEnd:
+	@ Ashen Requiem: MINER'S LINE (round 24), a reusable Escape Rope; older saves get it on the next talk
+	checkitem ITEM_MINERS_LINE
+	goto_if_eq VAR_RESULT, TRUE, TheKiln_Gym_EventScript_GiveLineEnd
+	msgbox TheKiln_Gym_Text_BramLine, MSGBOX_DEFAULT
+	giveitem ITEM_MINERS_LINE
+	msgbox TheKiln_Gym_Text_ExplainLine, MSGBOX_DEFAULT
+TheKiln_Gym_EventScript_GiveLineEnd:
 	return
+
+TheKiln_Gym_EventScript_GiveToolsLate::
+	lock
+	faceplayer
+	call TheKiln_Gym_EventScript_GiveTools
+	return
+
+TheKiln_Gym_Text_BramLine:
+	.string "BRAM: One more thing. Every crew\n"
+	.string "on the furnace floor carries one.$"
+
+TheKiln_Gym_Text_ExplainLine:
+	.string "BRAM: Tie the MINER'S LINE off at\n"
+	.string "the way in. If a tunnel or a ruin\l"
+	.string "turns on you, haul yourself out.\p"
+	.string "It works anywhere a cave rope\n"
+	.string "would. It never wears through.$"
 
 TheKiln_Gym_Text_BramTools:
 	.string "BRAM: And take these. Foundry\n"

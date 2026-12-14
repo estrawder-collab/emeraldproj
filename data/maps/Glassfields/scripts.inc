@@ -100,6 +100,7 @@ Glassfields_EventScript_CoolingStack::
 	goto_if_eq VAR_RESULT, NO, Glassfields_EventScript_CoolingStackEnd
 	closemessage
 	playse SE_EXIT
+	setescapewarp MAP_GLASSFIELDS, 5, 55
 	warp MAP_COOLING_STACK_BASE, 0
 	waitstate
 Glassfields_EventScript_CoolingStackEnd::

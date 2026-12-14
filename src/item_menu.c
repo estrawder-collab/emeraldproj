@@ -413,6 +413,7 @@ enum {
     COLORID_GRAY_CURSOR,
     COLORID_UNUSED,
     COLORID_TMHM_INFO,
+    COLORID_ASHEN_NEW,
     COLORID_NONE = 0xFF
 };
 static const u8 sFontColorTable[][3] = {
@@ -421,7 +422,8 @@ static const u8 sFontColorTable[][3] = {
     [COLORID_POCKET_NAME] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_RED},
     [COLORID_GRAY_CURSOR] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_GREEN},
     [COLORID_UNUSED]      = {TEXT_COLOR_DARK_GRAY,   TEXT_COLOR_WHITE,      TEXT_COLOR_LIGHT_GRAY},
-    [COLORID_TMHM_INFO]   = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_5,  TEXT_DYNAMIC_COLOR_1}
+    [COLORID_TMHM_INFO]   = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_5,  TEXT_DYNAMIC_COLOR_1},
+    [COLORID_ASHEN_NEW]   = {TEXT_COLOR_TRANSPARENT, 10,                    5}, // parchment on ember (bag palette 1)
 };
 
 static const struct WindowTemplate sDefaultBagWindows[] =
@@ -662,6 +664,94 @@ void QuizLadyOpenBagMenu(void)
 static bool8 sAshenBagRestored;
 static bool8 sAshenBagPocketForced;
 
+// Ashen Requiem: NEW TAGS (round 24). Items added to the bag (AddBagItem -> AshenMarkItemNew) carry a NEW tag in the list
+// until the bag is opened again after their pocket was shown. Session-only (not saved), 16 most recent items.
+#define ASHEN_NEW_SLOTS 16
+static u16 sAshenNewItems[ASHEN_NEW_SLOTS];
+static u16 sAshenNewSeen;   // bit i: slot i's pocket was shown during this bag visit
+
+void AshenMarkItemNew(enum Item item)
+{
+    u32 i;
+
+    if (item == ITEM_NONE)
+        return;
+    for (i = 0; i < ASHEN_NEW_SLOTS; i++)
+    {
+        if (sAshenNewItems[i] == item)
+        {
+            sAshenNewSeen &= ~(1 << i);
+            return;
+        }
+    }
+    for (i = 0; i < ASHEN_NEW_SLOTS; i++)
+    {
+        if (sAshenNewItems[i] == ITEM_NONE)
+            break;
+    }
+    if (i == ASHEN_NEW_SLOTS)
+    {
+        // full: drop the oldest (slot 0) and shift
+        for (i = 0; i < ASHEN_NEW_SLOTS - 1; i++)
+            sAshenNewItems[i] = sAshenNewItems[i + 1];
+        sAshenNewSeen >>= 1;
+        i = ASHEN_NEW_SLOTS - 1;
+    }
+    sAshenNewItems[i] = item;
+    sAshenNewSeen &= ~(1 << i);
+}
+
+static void AshenNewItemsBagOpened(void)
+{
+    u32 i, j = 0;
+
+    for (i = 0; i < ASHEN_NEW_SLOTS; i++)
+    {
+        if (sAshenNewItems[i] != ITEM_NONE && !(sAshenNewSeen & (1 << i)) && CheckBagHasItem(sAshenNewItems[i], 1))
+            sAshenNewItems[j++] = sAshenNewItems[i];
+    }
+    while (j < ASHEN_NEW_SLOTS)
+        sAshenNewItems[j++] = ITEM_NONE;
+    sAshenNewSeen = 0;
+}
+
+static void AshenNewItemsPocketShown(u32 pocket)
+{
+    u32 i;
+
+    for (i = 0; i < ASHEN_NEW_SLOTS; i++)
+    {
+        if (sAshenNewItems[i] != ITEM_NONE && GetItemPocket(sAshenNewItems[i]) == pocket)
+            sAshenNewSeen |= 1 << i;
+    }
+}
+
+static bool32 AshenIsItemNew(enum Item item)
+{
+    u32 i;
+
+    for (i = 0; i < ASHEN_NEW_SLOTS; i++)
+    {
+        if (item != ITEM_NONE && sAshenNewItems[i] == item)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static const u8 sText_AshenNew[] = _("NEW");
+
+static void AshenDrawNewTag(u8 windowId, u32 itemIndex, u8 y, s32 rightLimit)
+{
+    s32 x = 8 + GetStringWidth(FONT_NARROW, sListBuffer2->name[itemIndex], 0) + 4;
+    s32 w = GetStringWidth(FONT_SMALL, sText_AshenNew, 0) + 3;
+
+    if (x + w > rightLimit)
+        x = rightLimit - w;
+    FillWindowPixelRect(windowId, PIXEL_FILL(0), x - 1, y, w + 2, 14);
+    FillWindowPixelRect(windowId, PIXEL_FILL(5), x, y + 3, w, 9);
+    BagMenu_Print(windowId, FONT_SMALL, sText_AshenNew, x + 2, y + 1, 0, 0, TEXT_SKIP_DRAW, COLORID_ASHEN_NEW);
+}
+
 static void AshenRestoreBagSpot(void)
 {
     enum Item item = VarGet(VAR_ASHEN_BAG_LAST);
@@ -816,6 +906,7 @@ static bool8 SetupBagMenu(void)
         break;
     case 10:
         UpdatePocketItemLists();
+        AshenNewItemsBagOpened();
         AshenRestoreBagSpot();
         InitPocketListPositions();
         InitPocketScrollPositions();
@@ -955,6 +1046,7 @@ static void LoadBagItemListBuffers(u8 pocketId)
     u16 i;
     struct ListMenuItem *subBuffer;
 
+    AshenNewItemsPocketShown(pocketId);
     if (!gBagMenu->hideCloseBagText)
     {
         for (i = 0; i < gBagMenu->numItemStacks[pocketId] - 1; i++)
@@ -1066,12 +1158,17 @@ static void BagMenu_ItemPrintCallback(u8 windowId, u32 itemIndex, u8 y)
             ConvertIntToDecimalStringN(gStringVar1, itemSlot.quantity, STR_CONV_MODE_RIGHT_ALIGN, MAX_ITEM_DIGITS);
             StringExpandPlaceholders(gStringVar4, gText_xVar1);
             offset = GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 119);
+            if (AshenIsItemNew(itemSlot.itemId))
+                AshenDrawNewTag(windowId, itemIndex, y, offset - 2);
             BagMenu_Print(windowId, FONT_NARROW, gStringVar4, offset, y, 0, 0, TEXT_SKIP_DRAW, COLORID_NORMAL);
         }
         else
         {
+            bool32 registered = (itemSlot.itemId != ITEM_NONE && AshenIsRegistered(itemSlot.itemId));
+            if (AshenIsItemNew(itemSlot.itemId))
+                AshenDrawNewTag(windowId, itemIndex, y, registered ? 94 : 119);
             // Print registered icon
-            if (itemSlot.itemId != ITEM_NONE && AshenIsRegistered(itemSlot.itemId))
+            if (registered)
                 BlitBitmapToWindow(windowId, sRegisteredSelect_Gfx, 96, y - 1, 24, 16);
         }
     }

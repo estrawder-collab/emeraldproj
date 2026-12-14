@@ -189,6 +189,7 @@ static EWRAM_DATA struct PokemonSummaryScreenData
     s16 switchCounter; // Used for various switch statement cases that decompress/load graphics or Pokémon data
     u8 unk_filler4[6];
     u8 categoryIconSpriteId;
+    u8 ashenBaseWin; // Ashen Requiem: BASE stats overlay window + 1 (0 = none)
 } *sMonSummaryScreen = NULL;
 
 EWRAM_DATA u8 gLastViewedMonIndex = 0;
@@ -334,6 +335,8 @@ static void PrintTextOnWindowWithFont(u8 windowId, const u8 *string, u8 x, u8 y,
 static const u8 *GetLetterGrade(u32 stat);
 static u8 AddWindowFromTemplateList(const struct WindowTemplate *template, u8 templateId);
 static u8 IncrementSkillsStatsMode(u8 mode);
+static void AshenShowBaseOverlay(struct Pokemon *mon);
+static void AshenHideBaseOverlay(void);
 static void ClearStatLabel(u32 length, u32 statsCoordX, u32 statsCoordY);
 u32 GetAdjustedIvData(struct Pokemon *mon, u32 stat);
 static void UpdateMoveRelearnerState();
@@ -1847,11 +1850,99 @@ static u8 IncrementSkillsStatsMode(u8 mode)
             return SUMMARY_SKILLS_MODE_EVS;
         }
     case SUMMARY_SKILLS_MODE_EVS:
+        sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_ASHEN_BASE;
+        return SUMMARY_SKILLS_MODE_ASHEN_BASE;
+    case SUMMARY_SKILLS_MODE_ASHEN_BASE:
     default:
         sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_STATS;
         return SUMMARY_SKILLS_MODE_STATS;
     }
 
+}
+
+// Ashen Requiem: BASE view (round 24). A fourth A-press view on the skills page: the species' base stats as numbers and
+// bars, in a window laid over the whole stats block (bg0 tiles 10-29, rows 6-12: a header row with the total, then the six stats; palette 7, whose entries 9-12 are unused,
+// gets the bar colours). Removed again on any other view, page change or POKeMON change.
+static const struct WindowTemplate sAshenBaseWindow = {
+    .bg = 0, .tilemapLeft = 10, .tilemapTop = 6, .width = 20, .height = 7, .paletteNum = 7, .baseBlock = 830,
+};
+static const u16 sAshenBaseBarColors[] = {RGB(28, 8, 5), RGB(30, 20, 6), RGB(12, 24, 9), RGB(6, 19, 24)};
+static const u8 *const sAshenBaseLabels[NUM_STATS] = {
+    COMPOUND_STRING("HP"), COMPOUND_STRING("ATK"), COMPOUND_STRING("DEF"),
+    COMPOUND_STRING("SP.ATK"), COMPOUND_STRING("SP.DEF"), COMPOUND_STRING("SPEED"),
+};
+
+static void AshenShowBaseOverlay(struct Pokemon *mon)
+{
+    static const u8 sLabelColors[] = {7, 1, 2};
+    static const u8 sNumColors[] = {7, 1, 2};
+    static const u8 sTotalColors[] = {7, 4, 2};
+    const struct SpeciesInfo *info = &gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)];
+    u8 base[NUM_STATS];
+    u32 i, win, total = 0;
+    u8 buf[8];
+
+    base[STAT_HP] = info->baseHP;
+    base[STAT_ATK] = info->baseAttack;
+    base[STAT_DEF] = info->baseDefense;
+    base[STAT_SPATK] = info->baseSpAttack;
+    base[STAT_SPDEF] = info->baseSpDefense;
+    base[STAT_SPEED] = info->baseSpeed;
+
+    if (sMonSummaryScreen->ashenBaseWin == 0)
+    {
+        win = AddWindow(&sAshenBaseWindow);
+        if (win == WINDOW_NONE)
+            return;
+        sMonSummaryScreen->ashenBaseWin = win + 1;
+    }
+    win = sMonSummaryScreen->ashenBaseWin - 1;
+    LoadPalette(sAshenBaseBarColors, BG_PLTT_ID(7) + 9, sizeof(sAshenBaseBarColors));
+    FillWindowPixelBuffer(win, PIXEL_FILL(7));
+
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        u32 col = (i < 3) ? 0 : 80, y = 8 + (i % 3) * 16;
+        u32 len = base[i] >= 180 ? 22 : base[i] * 22 / 180;
+        u32 color = base[i] < 60 ? 9 : base[i] < 90 ? 10 : base[i] < 120 ? 11 : 12;
+        total += base[i];
+        AddTextPrinterParameterized3(win, FONT_SMALL_NARROW, col + 3, y + 3, sLabelColors, TEXT_SKIP_DRAW, sAshenBaseLabels[i]);
+        ConvertIntToDecimalStringN(buf, base[i], STR_CONV_MODE_LEFT_ALIGN, 3);
+        AddTextPrinterParameterized3(win, FONT_NARROW, col + 50 - GetStringWidth(FONT_NARROW, buf, 0), y + 1, sNumColors, TEXT_SKIP_DRAW, buf);
+        FillWindowPixelRect(win, PIXEL_FILL(8), col + 52, y + 6, 24, 6);
+        FillWindowPixelRect(win, PIXEL_FILL(2), col + 53, y + 7, 22, 4);
+        if (len)
+            FillWindowPixelRect(win, PIXEL_FILL(color), col + 53, y + 7, len, 4);
+    }
+    FillWindowPixelRect(win, PIXEL_FILL(8), 0, 9, 160, 1);
+    FillWindowPixelRect(win, PIXEL_FILL(8), 78, 10, 1, 44);
+    AddTextPrinterParameterized3(win, FONT_SMALL_NARROW, 3, 0, sTotalColors, TEXT_SKIP_DRAW, COMPOUND_STRING("BASE STATS"));
+    buf[0] = 0;
+    StringCopy(gStringVar4, COMPOUND_STRING("TOTAL "));
+    ConvertIntToDecimalStringN(buf, total, STR_CONV_MODE_LEFT_ALIGN, 3);
+    StringAppend(gStringVar4, buf);
+    AddTextPrinterParameterized3(win, FONT_SMALL_NARROW, 157 - GetStringWidth(FONT_SMALL_NARROW, gStringVar4, 0), 0, sTotalColors, TEXT_SKIP_DRAW, gStringVar4);
+    PutWindowTilemap(win);
+    CopyWindowToVram(win, COPYWIN_FULL);
+}
+
+static void AshenHideBaseOverlay(void)
+{
+    u32 win;
+
+    if (sMonSummaryScreen == NULL || sMonSummaryScreen->ashenBaseWin == 0)
+        return;
+    win = sMonSummaryScreen->ashenBaseWin - 1;
+    sMonSummaryScreen->ashenBaseWin = 0;
+    ClearWindowTilemap(win);
+    RemoveWindow(win);
+    PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_LEFT);
+    PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_RIGHT);
+    if (sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_SKILLS_STATS_LEFT] != WINDOW_NONE)
+        PutWindowTilemap(sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_SKILLS_STATS_LEFT]);
+    if (sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_SKILLS_STATS_RIGHT] != WINDOW_NONE)
+        PutWindowTilemap(sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_SKILLS_STATS_RIGHT]);
+    ScheduleBgCopyTilemapToVram(0);
 }
 
 static void ShowMonSkillsInfo(u8 taskId, s16 mode)
@@ -1867,6 +1958,14 @@ static void ShowMonSkillsInfo(u8 taskId, s16 mode)
         ChangeStatLabel(mode);
         ShowUtilityPrompt(mode);
     }
+
+    if (mode == SUMMARY_SKILLS_MODE_ASHEN_BASE)
+    {
+        AshenShowBaseOverlay(mon);
+        gTasks[taskId].func = Task_HandleInput;
+        return;
+    }
+    AshenHideBaseOverlay();
 
     if (mode == SUMMARY_SKILLS_MODE_STATS)
     {
@@ -2022,6 +2121,7 @@ static void Task_ChangeSummaryMon(u8 taskId)
         if (P_SUMMARY_SCREEN_RENAME && sMonSummaryScreen->currPageIndex == PSS_PAGE_INFO)
             ShowUtilityPrompt(SUMMARY_MODE_NORMAL);
 
+        AshenHideBaseOverlay();
         if (ShouldShowIvEvPrompt() && sMonSummaryScreen->currPageIndex == PSS_PAGE_SKILLS)
         {
             sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_STATS;
@@ -2174,6 +2274,7 @@ static void ChangePage(u8 taskId, s8 delta)
 
         if (sMonSummaryScreen->skillsPageMode != SUMMARY_SKILLS_MODE_STATS)
             sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_STATS;
+        AshenHideBaseOverlay();
 
         ShowUtilityPrompt(sMonSummaryScreen->skillsPageMode);
         ExtractMonSkillStatsData(mon, summary);
@@ -5012,6 +5113,10 @@ static inline void ShowUtilityPrompt(s16 mode)
                     promptText = gText_SkillPageEvs;
             }
             else if (mode == SUMMARY_SKILLS_MODE_EVS)
+            {
+                promptText = COMPOUND_STRING("BASE");
+            }
+            else if (mode == SUMMARY_SKILLS_MODE_ASHEN_BASE)
             {
                 promptText = gText_SkillPageStats;
             }

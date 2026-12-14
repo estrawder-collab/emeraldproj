@@ -243,7 +243,7 @@ def head(name, layout, mtype='MAP_TYPE_UNDERGROUND', music='MUS_VICTORY_ROAD'):
     return {'id': 'MAP_' + name.upper(), 'name': name,
             'layout': layout, 'music': music, 'region': 'REGION_HOENN', 'region_map_section': 'MAPSEC_THE_MERIDIAN',
             'requires_flash': False, 'weather': 'WEATHER_NONE', 'map_type': mtype, 'allow_cycling': False,
-            'allow_escaping': False, 'allow_running': True, 'show_map_name': True,
+            'allow_escaping': mtype != 'MAP_TYPE_ROUTE', 'allow_running': True, 'show_map_name': True,
             'battle_scene': 'MAP_BATTLE_SCENE_NORMAL', 'connections': None, 'coord_events': [], 'bg_events': []}
 def warp(x, y, dest, wid): return {'x': x, 'y': y, 'elevation': 0, 'dest_map': dest, 'dest_warp_id': str(wid)}
 

@@ -16490,6 +16490,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Repel,
         .iconPalette = gItemIconPalette_MaxRepel,
     },
+
+    [ITEM_MINERS_LINE] =
+    {
+        .name = ITEM_NAME("Miner's Line"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A foundry crew's\n"
+            "rope. Pulls you out\n"
+            "of a tunnel or ruin."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_EscapeRope,
+        .iconPic = gItemIcon_EscapeRope,
+        .iconPalette = gItemIconPalette_EscapeRope,
+    },
 };
 
 #undef ITEM_NAME

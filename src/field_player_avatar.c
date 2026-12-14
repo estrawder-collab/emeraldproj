@@ -913,8 +913,8 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
         }
         else
         {
-            // speed 2 is fast, same speed as running
-            PlayerWalkFast(direction);
+            // Ashen Requiem: the raft moves at bike speed (speed 3; vanilla surf was speed 2, same as running)
+            PlayerWalkFaster(direction);
         }
         return;
     }

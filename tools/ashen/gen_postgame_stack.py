@@ -125,7 +125,7 @@ def sign(x, y, script):
 def mapjson(name, mid, lid, objs, warps, bgs, scripts_name):
     return {'id': mid, 'name': name, 'layout': lid, 'music': 'MUS_ASHEN_CORE', 'region': 'REGION_HOENN',
             'region_map_section': 'MAPSEC_GLASSFIELDS', 'requires_flash': False, 'weather': 'WEATHER_NONE',
-            'map_type': 'MAP_TYPE_INDOOR', 'allow_cycling': False, 'allow_escaping': False, 'allow_running': True,
+            'map_type': 'MAP_TYPE_INDOOR', 'allow_cycling': False, 'allow_escaping': True, 'allow_running': True,
             'show_map_name': False, 'battle_scene': 'MAP_BATTLE_SCENE_NORMAL', 'connections': None,
             'object_events': objs, 'warp_events': warps, 'coord_events': [], 'bg_events': bgs}
 
@@ -311,6 +311,7 @@ g = re.sub(r'Glassfields_EventScript_CoolingStack::\n.*?\tend\n', '''Glassfields
 	goto_if_eq VAR_RESULT, NO, Glassfields_EventScript_CoolingStackEnd
 	closemessage
 	playse SE_EXIT
+	setescapewarp MAP_GLASSFIELDS, 5, 55
 	warp MAP_COOLING_STACK_BASE, 0
 	waitstate
 Glassfields_EventScript_CoolingStackEnd::
