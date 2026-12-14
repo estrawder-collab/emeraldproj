@@ -465,6 +465,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "EventScript_AshenNames7"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "FloodgateRoad_EventScript_Stake2"
     }
   ]
 }

@@ -37,6 +37,16 @@ MEDALS = [
     ('IRON WILL', 'Become CHAMPION with the nuzlocke password on.', 'VarGet(VAR_ASHEN_STORY) >= 37 && FlagGet(FLAG_ASHEN_PW_NUZLOCKE)'),
     ('WELL OFF', 'Save up ¥500,000.', 'GetMoney(&gSaveBlock1Ptr->money) >= 500000'),
     ('LONG ROAD', 'Play for 20 hours.', 'gSaveBlock2Ptr->playTimeHours >= 20'),
+    # round 12
+    ('SURVEYOR', 'Follow RAINE\'s survey stakes to the end.', '((VarGet(VAR_ASHEN_INQUIRY) >> 8) & 0xF) >= 8'),
+    ('COLLECTOR', 'Catch 250 kinds of POKéMON.', 'GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 250'),
+    ('WIDE NET', 'See 500 kinds of POKéMON.', 'GetNationalPokedexCount(FLAG_GET_SEEN) >= 500'),
+    ('RINGMASTER', 'Win 49 in a row in the ASHEN CIRCUIT.', 'VarGet(VAR_CIRCUIT_BEST) >= 49'),
+    ('SCRAPHEAP', 'Beat WREN in the BRINEWORKS gym.', 'FlagGet(FLAG_DEFEATED_WREN_GYM)'),
+    ('SPILLWAY', 'Catch the legend at the head of the falls.', 'FlagGet(FLAG_ASHEN_SUICUNE_CAUGHT)'),
+    ('THE GROVE', 'Catch the legend in NORTH REACH\'s grove.', 'FlagGet(FLAG_ASHEN_HO_OH_CAUGHT) || FlagGet(FLAG_ASHEN_CELEBI_CAUGHT)'),
+    ('HOUSE CALL', 'Bring the family ARCANINE home with you.', 'FlagGet(FLAG_ASHEN_HOME_ARCANINE)'),
+    ('THE FOUNDER', 'Meet the man behind HALCYON NET\'s back doors.', 'FlagGet(FLAG_ASHEN_RELAY_ROTOM)'),
 ]
 
 

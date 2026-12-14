@@ -38,10 +38,10 @@ const u8 gEeveePokedexText[] = _(
 
 // Gen 2 families
 const u8 gUnownPokedexText[] = _(
-    "This Pokémon is shaped like ancient text\n"
-    "characters. Although research is ongoing,\n"
-    "it is a mystery as to which came first,\n"
-    "the ancient writings or the various Unown.");
+    "Shaped like ancient letters. Some appeared\n"
+    "in the CATACOMBS, spelling out names.\n"
+    "\n"
+    "");
 
 // Gen 4 families
 const u8 gMothimPokedexText[] = _(

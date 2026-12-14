@@ -861,3 +861,57 @@ Brineworks_Text_RadioBrunoNo:
 	.string "BRUNO: Fair enough. Offer stands.$"
 
 @ <<< radio
+
+@ >>> stakes (tools/ashen/gen_strays.py)
+Brineworks_EventScript_Stake3::
+	lockall
+	special AshenStakeGet
+	goto_if_eq VAR_RESULT, 0, Brineworks_EventScript_Stake3Idle
+	goto_if_lt VAR_RESULT, 3, Brineworks_EventScript_Stake3Early
+	goto_if_gt VAR_RESULT, 3, Brineworks_EventScript_Stake3Done
+	playse SE_RG_CARD_FLIP
+	msgbox Brineworks_Text_Stake3Read, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 4
+	special AshenStakeSet
+	releaseall
+	end
+
+Brineworks_EventScript_Stake3Idle::
+	msgbox Brineworks_Text_Stake3Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Brineworks_EventScript_Stake3Early::
+	msgbox Brineworks_Text_Stake3Early, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Brineworks_EventScript_Stake3Done::
+	msgbox Brineworks_Text_Stake3Done, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Brineworks_Text_Stake3Read:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. The tag\n"
+	.string "reads: SITE 3. 3.3 mSv/h. Someone\l"
+	.string "has stamped SAFE over it.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched underneath: “On the\n"
+	.string "shore of the lake on HOLLOW ROAD\l"
+	.string "where nothing lives any more.”\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You copy the tag down for RAINE.$"
+
+Brineworks_Text_Stake3Idle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake, half\n"
+	.string "buried in ash. The tag is just\l"
+	.string "numbers.$"
+
+Brineworks_Text_Stake3Early:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. Without\n"
+	.string "the earlier tags, this one makes\l"
+	.string "no sense yet.$"
+
+Brineworks_Text_Stake3Done:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SITE 3. 3.3 mSv/h. You already\n"
+	.string "copied it down.$"
+
+@ <<< stakes

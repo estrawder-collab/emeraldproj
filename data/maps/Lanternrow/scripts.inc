@@ -1154,3 +1154,149 @@ Lanternrow_Text_RadioWynGot:
 	.string "radio!$"
 
 @ <<< radio
+
+@ >>> stakes (tools/ashen/gen_strays.py)
+Lanternrow_EventScript_StakeRaine::
+	lock
+	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 17, Lanternrow_EventScript_StakeRaineEarly
+	special AshenStakeGet
+	goto_if_eq VAR_RESULT, 0, Lanternrow_EventScript_StakeRaineIntro
+	goto_if_eq VAR_RESULT, 7, Lanternrow_EventScript_StakeRainePay
+	goto_if_ge VAR_RESULT, 8, Lanternrow_EventScript_StakeRaineDone
+	goto_if_eq VAR_RESULT, 1, Lanternrow_EventScript_StakeRaineHint1
+	goto_if_eq VAR_RESULT, 2, Lanternrow_EventScript_StakeRaineHint2
+	goto_if_eq VAR_RESULT, 3, Lanternrow_EventScript_StakeRaineHint3
+	goto_if_eq VAR_RESULT, 4, Lanternrow_EventScript_StakeRaineHint4
+	goto_if_eq VAR_RESULT, 5, Lanternrow_EventScript_StakeRaineHint5
+	goto_if_eq VAR_RESULT, 6, Lanternrow_EventScript_StakeRaineHint6
+	release
+	end
+
+Lanternrow_EventScript_StakeRaineEarly::
+	msgbox Lanternrow_Text_StakeRaineEarly, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_StakeRaineIntro::
+	msgbox Lanternrow_Text_StakeRaineIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 1
+	special AshenStakeSet
+	msgbox Lanternrow_Text_StakeRaineHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_StakeRaineHint1::
+	msgbox Lanternrow_Text_StakeRaineHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_StakeRaineHint2::
+	msgbox Lanternrow_Text_StakeRaineHint2, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_StakeRaineHint3::
+	msgbox Lanternrow_Text_StakeRaineHint3, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_StakeRaineHint4::
+	msgbox Lanternrow_Text_StakeRaineHint4, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_StakeRaineHint5::
+	msgbox Lanternrow_Text_StakeRaineHint5, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_StakeRaineHint6::
+	msgbox Lanternrow_Text_StakeRaineHint6, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_StakeRainePay::
+	msgbox Lanternrow_Text_StakeRainePay, MSGBOX_DEFAULT
+	giveitem ITEM_PP_MAX
+	giveitem ITEM_BOTTLE_CAP, 2
+	giveitem ITEM_ABILITY_CAPSULE
+	setvar VAR_0x8004, 8
+	special AshenStakeSet
+	msgbox Lanternrow_Text_StakeRainePaid, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_StakeRaineDone::
+	msgbox Lanternrow_Text_StakeRaineDone, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_StakeRaineEarly:
+	.string "RAINE: I used to measure things\n"
+	.string "for HALCYON. Now I mostly measure\l"
+	.string "how long it's been since I slept.$"
+
+Lanternrow_Text_StakeRaineIntro:
+	.string "RAINE: You work with the PRESS?\n"
+	.string "Then hear this. I was on\l"
+	.string "HALCYON's Renewal survey. Six\n"
+	.string "stakes around the road, each one\l"
+	.string "tagged with what we measured.\p"
+	.string "HALCYON filed all six as SAFE. I\n"
+	.string "want the real tags. But my old\l"
+	.string "crew were careful: each stake\n"
+	.string "only tells you where the next one\l"
+	.string "is. Read them in order.$"
+
+Lanternrow_Text_StakeRaineHint1:
+	.string "RAINE: The first stake: “Where\n"
+	.string "the OLD HIGHWAY runs out of road,\l"
+	.string "as far east as it goes.”$"
+
+Lanternrow_Text_StakeRaineHint2:
+	.string "RAINE: The second stake: “Where\n"
+	.string "the old pier pokes out into the\l"
+	.string "FLOODGATE ROAD canal.”$"
+
+Lanternrow_Text_StakeRaineHint3:
+	.string "RAINE: The third stake: “At the\n"
+	.string "foot of the tower that was meant\l"
+	.string "to clean the BRINEWORKS water.”$"
+
+Lanternrow_Text_StakeRaineHint4:
+	.string "RAINE: The fourth stake: “On the\n"
+	.string "shore of the lake on HOLLOW ROAD\l"
+	.string "where nothing lives any more.”$"
+
+Lanternrow_Text_StakeRaineHint5:
+	.string "RAINE: The fifth stake: “Under\n"
+	.string "the first pylon on PYLON WALK,\l"
+	.string "where the power line starts.”$"
+
+Lanternrow_Text_StakeRaineHint6:
+	.string "RAINE: The sixth stake: “Beside\n"
+	.string "the pond on SPIRE ROAD where\l"
+	.string "pilgrims stop to wash.”$"
+
+Lanternrow_Text_StakeRainePay:
+	.string "RAINE: All six. 4.1 mSv/h, 2.7\n"
+	.string "mSv/h, 3.3 mSv/h, 1.9 mSv/h, 2.2\l"
+	.string "mSv/h, 1.4 mSv/h.\p"
+	.string "Every one of them over the limit.\n"
+	.string "Every one of them filed SAFE. The\l"
+	.string "PRESS gets this tonight. Take\n"
+	.string "these. I don't need HALCYON's pay\l"
+	.string "any more.$"
+
+Lanternrow_Text_StakeRainePaid:
+	.string "RAINE: If anyone ever asks you\n"
+	.string "who measured the city, tell them:\l"
+	.string "people who stayed.$"
+
+Lanternrow_Text_StakeRaineDone:
+	.string "RAINE: The PRESS ran the numbers\n"
+	.string "on the front page. HALCYON hasn't\l"
+	.string "said a word. That says plenty.$"
+
+@ <<< stakes

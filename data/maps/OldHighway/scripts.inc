@@ -484,3 +484,57 @@ OldHighway_Text_Tf2SignpainterSeal:
 	.string "shook doing the first one.$"
 
 @ <<< townsfolk2
+
+@ >>> stakes (tools/ashen/gen_strays.py)
+OldHighway_EventScript_Stake1::
+	lockall
+	special AshenStakeGet
+	goto_if_eq VAR_RESULT, 0, OldHighway_EventScript_Stake1Idle
+	goto_if_lt VAR_RESULT, 1, OldHighway_EventScript_Stake1Early
+	goto_if_gt VAR_RESULT, 1, OldHighway_EventScript_Stake1Done
+	playse SE_RG_CARD_FLIP
+	msgbox OldHighway_Text_Stake1Read, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 2
+	special AshenStakeSet
+	releaseall
+	end
+
+OldHighway_EventScript_Stake1Idle::
+	msgbox OldHighway_Text_Stake1Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+OldHighway_EventScript_Stake1Early::
+	msgbox OldHighway_Text_Stake1Early, MSGBOX_DEFAULT
+	releaseall
+	end
+
+OldHighway_EventScript_Stake1Done::
+	msgbox OldHighway_Text_Stake1Done, MSGBOX_DEFAULT
+	releaseall
+	end
+
+OldHighway_Text_Stake1Read:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. The tag\n"
+	.string "reads: SITE 1. 4.1 mSv/h. Someone\l"
+	.string "has stamped SAFE over it.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched underneath: “Where the\n"
+	.string "old pier pokes out into the\l"
+	.string "FLOODGATE ROAD canal.”\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You copy the tag down for RAINE.$"
+
+OldHighway_Text_Stake1Idle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake, half\n"
+	.string "buried in ash. The tag is just\l"
+	.string "numbers.$"
+
+OldHighway_Text_Stake1Early:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. Without\n"
+	.string "the earlier tags, this one makes\l"
+	.string "no sense yet.$"
+
+OldHighway_Text_Stake1Done:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SITE 1. 4.1 mSv/h. You already\n"
+	.string "copied it down.$"
+
+@ <<< stakes

@@ -6,7 +6,7 @@
 #include "constants/flags.h"
 #include "constants/vars.h"
 
-#define ASHEN_MEDAL_COUNT 27
+#define ASHEN_MEDAL_COUNT 36
 
 static u32 AshenMedalFlags(u32 first, u32 n)
 {
@@ -47,6 +47,15 @@ static bool32 AshenMedalEarned(u32 i)
     case 24: return VarGet(VAR_ASHEN_STORY) >= 37 && FlagGet(FLAG_ASHEN_PW_NUZLOCKE);
     case 25: return GetMoney(&gSaveBlock1Ptr->money) >= 500000;
     case 26: return gSaveBlock2Ptr->playTimeHours >= 20;
+    case 27: return ((VarGet(VAR_ASHEN_INQUIRY) >> 8) & 0xF) >= 8;
+    case 28: return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 250;
+    case 29: return GetNationalPokedexCount(FLAG_GET_SEEN) >= 500;
+    case 30: return VarGet(VAR_CIRCUIT_BEST) >= 49;
+    case 31: return FlagGet(FLAG_DEFEATED_WREN_GYM);
+    case 32: return FlagGet(FLAG_ASHEN_SUICUNE_CAUGHT);
+    case 33: return FlagGet(FLAG_ASHEN_HO_OH_CAUGHT) || FlagGet(FLAG_ASHEN_CELEBI_CAUGHT);
+    case 34: return FlagGet(FLAG_ASHEN_HOME_ARCANINE);
+    case 35: return FlagGet(FLAG_ASHEN_RELAY_ROTOM);
     }
     return FALSE;
 }

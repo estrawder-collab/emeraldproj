@@ -945,7 +945,7 @@ static void GetItemNameFromPocket(u8 *dest, enum Item itemId)
     {
     case POCKET_TM_HM:
         end = StringCopy(gStringVar2, GetMoveName(ItemIdToBattleMoveId(itemId)));
-        PrependFontIdToFit(gStringVar2, end, FONT_NARROW, NUM_TECHNICAL_MACHINES >= 100 ? 60 : 65);
+        PrependFontIdToFit(gStringVar2, end, FONT_NARROW, NUM_TECHNICAL_MACHINES >= 100 ? 70 : 76); // Ashen Requiem: TMs show no quantity (reusable), so long names keep FONT_NARROW (the narrower font draws "m" like "n")
         if (GetItemTMHMIndex(itemId) > NUM_TECHNICAL_MACHINES)
         {
             // Get HM number
@@ -1041,7 +1041,7 @@ static void PrintItemDescription(int itemIndex)
     {
         // Print 'Cancel' description
         StringCopy(gStringVar1, gBagMenu_ReturnToStrings[gBagPosition.location]);
-        StringExpandPlaceholders(gStringVar4, gText_ReturnToVar1);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Return to\n{STR_VAR_1}.\nSTART sorts items.")); // Ashen Requiem
         str = gStringVar4;
     }
     FillWindowPixelBuffer(WIN_DESCRIPTION, PIXEL_FILL(0));
@@ -1308,9 +1308,8 @@ static void Task_BagMenu_HandleInput(u8 taskId)
                     data[1] = GetItemListPosition(gBagPosition.pocket);
                     tempItem = GetBagItemIdAndQuantity(gBagPosition.pocket, data[1]);
                     data[2] = tempItem.quantity;
-                    if (gBagPosition.cursorPosition[gBagPosition.pocket] == gBagMenu->numItemStacks[gBagPosition.pocket])
-                        break;
-                    else
+                    // Ashen Requiem: START sorts from the CLOSE BAG row too
+                    if (gBagPosition.cursorPosition[gBagPosition.pocket] != gBagMenu->numItemStacks[gBagPosition.pocket])
                         gSpecialVar_ItemId = tempItem.itemId;
 
                     PlaySE(SE_SELECT);

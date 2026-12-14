@@ -281,3 +281,57 @@ SpireRoad_Text_StrayNoTags:
 	.string "need a way to get it there.$"
 
 @ <<< strays
+
+@ >>> stakes (tools/ashen/gen_strays.py)
+SpireRoad_EventScript_Stake6::
+	lockall
+	special AshenStakeGet
+	goto_if_eq VAR_RESULT, 0, SpireRoad_EventScript_Stake6Idle
+	goto_if_lt VAR_RESULT, 6, SpireRoad_EventScript_Stake6Early
+	goto_if_gt VAR_RESULT, 6, SpireRoad_EventScript_Stake6Done
+	playse SE_RG_CARD_FLIP
+	msgbox SpireRoad_Text_Stake6Read, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 7
+	special AshenStakeSet
+	releaseall
+	end
+
+SpireRoad_EventScript_Stake6Idle::
+	msgbox SpireRoad_Text_Stake6Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SpireRoad_EventScript_Stake6Early::
+	msgbox SpireRoad_Text_Stake6Early, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SpireRoad_EventScript_Stake6Done::
+	msgbox SpireRoad_Text_Stake6Done, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SpireRoad_Text_Stake6Read:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. The tag\n"
+	.string "reads: SITE 6. 1.4 mSv/h. Someone\l"
+	.string "has stamped SAFE over it.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched underneath: “That was\n"
+	.string "the last. Take the tags back to\l"
+	.string "RAINE in LANTERNROW.”\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You copy the tag down for RAINE.$"
+
+SpireRoad_Text_Stake6Idle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake, half\n"
+	.string "buried in ash. The tag is just\l"
+	.string "numbers.$"
+
+SpireRoad_Text_Stake6Early:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. Without\n"
+	.string "the earlier tags, this one makes\l"
+	.string "no sense yet.$"
+
+SpireRoad_Text_Stake6Done:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SITE 6. 1.4 mSv/h. You already\n"
+	.string "copied it down.$"
+
+@ <<< stakes

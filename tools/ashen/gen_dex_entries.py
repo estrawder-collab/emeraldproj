@@ -188,6 +188,8 @@ def main():
     MORE = dict(MORE, **{k: v for k, v in EVO.items() if k not in MORE})
     from dex_gen1_notes import GEN1     # round 11: Kanto species (WONDER TRADE / MON TOOLS) + the wild-family gaps
     MORE = dict(MORE, **{k: v for k, v in GEN1.items() if k not in MORE})
+    from dex_gen23_notes import GEN23   # round 12: Johto + Hoenn species that still had vanilla text
+    MORE = dict(MORE, **{k: v for k, v in GEN23.items() if k not in MORE})
     for sp, note in MORE.items():
         if sp in DEX: continue
         lines = wrap(note)

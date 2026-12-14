@@ -274,3 +274,57 @@ HollowRoad_Text_WitnessPlain:
 	.string "notebook, I'd tell them.$"
 
 @ <<< inquiry
+
+@ >>> stakes (tools/ashen/gen_strays.py)
+HollowRoad_EventScript_Stake4::
+	lockall
+	special AshenStakeGet
+	goto_if_eq VAR_RESULT, 0, HollowRoad_EventScript_Stake4Idle
+	goto_if_lt VAR_RESULT, 4, HollowRoad_EventScript_Stake4Early
+	goto_if_gt VAR_RESULT, 4, HollowRoad_EventScript_Stake4Done
+	playse SE_RG_CARD_FLIP
+	msgbox HollowRoad_Text_Stake4Read, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenStakeSet
+	releaseall
+	end
+
+HollowRoad_EventScript_Stake4Idle::
+	msgbox HollowRoad_Text_Stake4Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HollowRoad_EventScript_Stake4Early::
+	msgbox HollowRoad_Text_Stake4Early, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HollowRoad_EventScript_Stake4Done::
+	msgbox HollowRoad_Text_Stake4Done, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HollowRoad_Text_Stake4Read:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. The tag\n"
+	.string "reads: SITE 4. 1.9 mSv/h. Someone\l"
+	.string "has stamped SAFE over it.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched underneath: “Under the\n"
+	.string "first pylon on PYLON WALK, where\l"
+	.string "the power line starts.”\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You copy the tag down for RAINE.$"
+
+HollowRoad_Text_Stake4Idle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake, half\n"
+	.string "buried in ash. The tag is just\l"
+	.string "numbers.$"
+
+HollowRoad_Text_Stake4Early:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. Without\n"
+	.string "the earlier tags, this one makes\l"
+	.string "no sense yet.$"
+
+HollowRoad_Text_Stake4Done:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SITE 4. 1.9 mSv/h. You already\n"
+	.string "copied it down.$"
+
+@ <<< stakes

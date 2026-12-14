@@ -198,9 +198,12 @@ gSpecials::
 	def_special AshenReturnCaught
 	def_special AshenReturnNextReward
 	def_special AshenRadioParts
+	def_special AshenStakeGet
+	def_special AshenStakeSet
 	def_special AshenLedgerCount
 	def_special AshenMedalTest
 	def_special AshenMedalCount
+	def_special AshenRematchArm
 	def_special AshenInquiryTest
 	def_special AshenInquirySet
 	def_special AshenInquiryCount

@@ -350,3 +350,57 @@ FloodgateRoad_Text_ToyTaken:
 	.string "your bag.$"
 
 @ <<< toys
+
+@ >>> stakes (tools/ashen/gen_strays.py)
+FloodgateRoad_EventScript_Stake2::
+	lockall
+	special AshenStakeGet
+	goto_if_eq VAR_RESULT, 0, FloodgateRoad_EventScript_Stake2Idle
+	goto_if_lt VAR_RESULT, 2, FloodgateRoad_EventScript_Stake2Early
+	goto_if_gt VAR_RESULT, 2, FloodgateRoad_EventScript_Stake2Done
+	playse SE_RG_CARD_FLIP
+	msgbox FloodgateRoad_Text_Stake2Read, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 3
+	special AshenStakeSet
+	releaseall
+	end
+
+FloodgateRoad_EventScript_Stake2Idle::
+	msgbox FloodgateRoad_Text_Stake2Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+FloodgateRoad_EventScript_Stake2Early::
+	msgbox FloodgateRoad_Text_Stake2Early, MSGBOX_DEFAULT
+	releaseall
+	end
+
+FloodgateRoad_EventScript_Stake2Done::
+	msgbox FloodgateRoad_Text_Stake2Done, MSGBOX_DEFAULT
+	releaseall
+	end
+
+FloodgateRoad_Text_Stake2Read:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. The tag\n"
+	.string "reads: SITE 2. 2.7 mSv/h. Someone\l"
+	.string "has stamped SAFE over it.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched underneath: “At the\n"
+	.string "foot of the tower that was meant\l"
+	.string "to clean the BRINEWORKS water.”\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You copy the tag down for RAINE.$"
+
+FloodgateRoad_Text_Stake2Idle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake, half\n"
+	.string "buried in ash. The tag is just\l"
+	.string "numbers.$"
+
+FloodgateRoad_Text_Stake2Early:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. Without\n"
+	.string "the earlier tags, this one makes\l"
+	.string "no sense yet.$"
+
+FloodgateRoad_Text_Stake2Done:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SITE 2. 2.7 mSv/h. You already\n"
+	.string "copied it down.$"
+
+@ <<< stakes

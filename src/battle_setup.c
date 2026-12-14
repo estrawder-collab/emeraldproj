@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_rematch.h"
 #include "ashen_passwords.h"
 #include "data.h"
 #include "main.h"
@@ -1257,6 +1258,19 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
 
     bool32 isTrainerDefeated = !battleParams->params.skipFlagCheck && GetTrainerFlag();
 
+    // Ashen Requiem: a beaten route trainer may offer a rematch at a higher level (src/ashen_rematch.c)
+    if (isTrainerDefeated && !battleParams->params.isRematch && AshenRematchAvailable()
+     && (!battleParams->params.isDoubleBattle || HasEnoughMonsForDoubleBattle2()))
+    {
+        // the offer is the intro line; the trainer's own intro would repeat itself
+        PUSH_IF_SET(EventSnippet_SetTrainerFacingDirection, battleParams->params.facePlayer);
+        PUSH(EventSnippet_AshenOfferRematch)
+        PUSH_IF_SET(EventSnippet_PlayTrainerEncounterMusic, battleParams->params.playMusicA)
+        PUSH(EventSnippet_DoTrainerBattle)
+        PUSH(EventSnippet_EndTrainerBattle)
+        return;
+    }
+
     if ((isTrainerDefeated && !battleParams->params.isRematch)
     || (!IsTrainerReadyForRematch() && battleParams->params.isRematch)) {
         PUSH(EventSnippet_GotoPostBattleScript)
@@ -2247,6 +2261,8 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     Free(trainerGen);
     if (party != gParties[B_TRAINER_PLAYER] && party != gParties[B_TRAINER_PARTNER])
         AshenPW_AdjustTrainerParty(party, monsCount);   // Ashen Requiem: password (litemode, fullevs, leveloffset...)
+    if (party != gParties[B_TRAINER_PLAYER] && party != gParties[B_TRAINER_PARTNER])
+        AshenRematchApplyToParty(party, monsCount);   // Ashen Requiem: mid-game rematch (ashen_rematch.c)
 }
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)

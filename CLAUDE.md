@@ -504,6 +504,39 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   -> 520 entries. Harness: hl `script N` (mailbox 10, ASHEN_HARNESS_SCRIPT: 0 MON TOOLS, 1 FIELD JOURNAL, 2 RADIO).
   PROMO: vertical 9:16 teaser (vid/make_vertical.py), CHANGELOG Docs page https://claude.ai/artifact/8tDKVX2ZeBToFjVTdefCou
   (add a section per build; the tester guide links it).
+- Done: ROUND 12. MID-GAME REMATCHES (src/ashen_rematch.c): talking to a beaten trainer on an outdoor map of ours whose
+  class is ordinary (no leaders, Elites, rivals, admins, SISTER) offers a rematch once the player's top level is 6+ above
+  theirs (and no continueScript / second trainer / earlyRival / vanilla rematch). The offer replaces the intro line
+  (EventSnippet_AshenOfferRematch in trainer_battle.inc, pushed in BattleSetup_ConfigureTrainerBattle before the
+  "already beaten" exit; NO = their post-battle line). YES arms gAshenRematchLevel = min(player top - 2, level cap, 82);
+  CreateNPCTrainerPartyFromTrainer then ramps the party up to it (AshenRematchApplyToParty: last mon = target, each earlier
+  one a level lower), evolves by level (stones / trade at 36+), renames mons that weren't nicknamed, fresh moveset. One-shot.
+  NICKNAME on the party screen (MENU_NICKNAME after SUMMARY, CursorCb_Nickname -> naming screen -> back to the party with
+  the action menu, like SUMMARY). BAG: expansion's START sort was hidden; CLOSE BAG's description now says "START sorts
+  items." and START works with the cursor on CLOSE BAG. TM names in the bag fit 76 px (TMs show no quantity), so long names
+  keep FONT_NARROW (FONT_NARROWER draws "m" like "n": "Dazzling Gleam" read "Glean").
+  THE SURVEY STAKES (`gen_markers.py`, re-runnable, block tag 'stakes'): SURVEYOR RAINE (Lanternrow 20,17, from story 17)
+  hands out a riddle chain over six HALCYON survey stakes (bg signs, read facing north): Old Highway 92,7, Floodgate Road
+  44,12, Brineworks 10,9, Hollow Road 26,3, Pylon Walk 3,4, Spire Road 25,63; each tag gives a reading and the next riddle;
+  all six -> PP Max, Bottle Cap x2, Ability Capsule. State in VAR_ASHEN_INQUIRY bits 8-11 (0 none, k = next stake, 7 all
+  read, 8 paid; AshenStakeGet/Set in src/ashen_letters.c). LEDGER case 13. MEDALS: 36 (SURVEYOR, COLLECTOR 250 caught,
+  WIDE NET 500 seen, RINGMASTER Circuit 49, SCRAPHEAP, SPILLWAY, THE GROVE, HOUSE CALL, THE FOUNDER).
+  POKEDEX round 7: `dex_gen23_notes.py` (Johto + Hoenn) -> 642 entries. MOVES: the five Starmobile "Torque" moves had "---"
+  descriptions (the only placeholders left).
+  DOME GYMS (`gen_dome_gyms.py`): Lanternrow's and Gardenshade's glass domes draw with General's palette 1 (every house's),
+  so their metatiles move to secondary slot 12 (unused in Fallarbor and Gardenshade) = a copy of General palette 1 with
+  amber glass (entries 2-4, 9, 10); the winged-ball emblem is a symmetric flame in a ring written into the dome's tiles
+  (tiles checked dome-only, mirrored pixels checked; originals kept in tools/ashen/dome_tiles.json; Gardenshade's scorch
+  index 8 stays on top). A secondary tileset's palettes 0-5 files are never loaded (primary slots).
+  BATTLE MENUS (`gen_battle_menu.py`, after gen_ui_theme): the action menu, move list, PP/type box, YES/NO, level-up window
+  are parchment with a warm-brown frame (textbox_1.pal 5-7, text.pal 13-15, text_pp.pal 6-7); the ability pop-up palette
+  (also the L MOVE INFO / R last-ball tabs) warm browns + parchment. FIELD WINDOWS (gen_text_tint.py): std_menu.pal and
+  message_box.png fill (WHITE, index 1) = parchment, every frame's pure-white inner strip = parchment, the default frame 1's
+  greys warmed (fixed map FRAME1_WARM). PARTY ICONS (`gen_party_icons.py`, from REV): held-item tag leather + ember, mail
+  parchment. DEXNAV (`gen_dexnav_screen.py`): gui.pal blues -> charcoal/browns, reds -> ember, green -> moss.
+  PROMO: forum post draft (Docs) https://claude.ai/artifact/SRY9QjNSzWP6mEFSNxNYXR; screenshot pack (12 shots at 3x +
+  contact sheet, scratchpad shotpack/). Saltgate's market stalls still look like Slateport's (an art item for later).
+  Harness lesson: advw writes PP 30 into the lead's battle moves, which sticks in the save (`heal` before a screenshot).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),

@@ -176,6 +176,19 @@ EventSnippet_GotoPostBattleScript::
 	gotopostbattlescript
 	return
 
+@ Ashen Requiem: a beaten route trainer offers a rematch (src/ashen_rematch.c). NO = their usual post-battle line.
+EventSnippet_AshenOfferRematch::
+	msgbox Text_AshenRematchAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventSnippet_AshenRematchDecline
+	special AshenRematchArm
+	return
+EventSnippet_AshenRematchDecline::
+	gotopostbattlescript
+
+Text_AshenRematchAsk:
+	.string "You again? You've come a long way.\n"
+	.string "So have I. Want another round?$"
+
 EventSnippet_DoTrainerBattle::
 	dotrainerbattle
 	return

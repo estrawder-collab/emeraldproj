@@ -313,3 +313,57 @@ PylonWalk_Text_Tf2KiteGirlSeal:
 	.string "you know the sky is blue?$"
 
 @ <<< townsfolk2
+
+@ >>> stakes (tools/ashen/gen_strays.py)
+PylonWalk_EventScript_Stake5::
+	lockall
+	special AshenStakeGet
+	goto_if_eq VAR_RESULT, 0, PylonWalk_EventScript_Stake5Idle
+	goto_if_lt VAR_RESULT, 5, PylonWalk_EventScript_Stake5Early
+	goto_if_gt VAR_RESULT, 5, PylonWalk_EventScript_Stake5Done
+	playse SE_RG_CARD_FLIP
+	msgbox PylonWalk_Text_Stake5Read, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 6
+	special AshenStakeSet
+	releaseall
+	end
+
+PylonWalk_EventScript_Stake5Idle::
+	msgbox PylonWalk_Text_Stake5Idle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PylonWalk_EventScript_Stake5Early::
+	msgbox PylonWalk_Text_Stake5Early, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PylonWalk_EventScript_Stake5Done::
+	msgbox PylonWalk_Text_Stake5Done, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PylonWalk_Text_Stake5Read:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. The tag\n"
+	.string "reads: SITE 5. 2.2 mSv/h. Someone\l"
+	.string "has stamped SAFE over it.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched underneath: “Beside the\n"
+	.string "pond on SPIRE ROAD where pilgrims\l"
+	.string "stop to wash.”\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You copy the tag down for RAINE.$"
+
+PylonWalk_Text_Stake5Idle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake, half\n"
+	.string "buried in ash. The tag is just\l"
+	.string "numbers.$"
+
+PylonWalk_Text_Stake5Early:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON survey stake. Without\n"
+	.string "the earlier tags, this one makes\l"
+	.string "no sense yet.$"
+
+PylonWalk_Text_Stake5Done:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}SITE 5. 2.2 mSv/h. You already\n"
+	.string "copied it down.$"
+
+@ <<< stakes

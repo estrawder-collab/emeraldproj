@@ -352,6 +352,19 @@ void AshenRadioParts(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE SURVEY STAKES (tools/ashen/gen_markers.py). VAR_ASHEN_INQUIRY bits 8-11 = step.
+void AshenStakeGet(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_INQUIRY) >> 8) & 0xF;
+}
+
+// VAR_0x8004 = new step
+void AshenStakeSet(void)
+{
+    VarSet(VAR_ASHEN_INQUIRY, (VarGet(VAR_ASHEN_INQUIRY) & ~0x0F00) | ((gSpecialVar_0x8004 & 0xF) << 8));
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
 void AshenReturnCaught(void);
 
@@ -389,6 +402,7 @@ void AshenLedgerCount(void)
     case 10: r = AshenLedgerBits(VarGet(VAR_ASHEN_RETURN) >> 7, 5); break;
     case 11: r = AshenLedgerBits(VarGet(VAR_ASHEN_TOYS), 6); break;
     case 12: r = VarGet(VAR_ASHEN_BARTER); break;
+    case 13: { u32 st = (VarGet(VAR_ASHEN_INQUIRY) >> 8) & 0xF; r = st == 0 ? 0 : (st > 7 ? 6 : st - 1); break; }
     }
     gSpecialVar_Result = r;
 }
