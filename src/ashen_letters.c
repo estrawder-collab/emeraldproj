@@ -150,3 +150,12 @@ void AshenPartyHasType(void)
         }
     }
 }
+
+// Ashen Requiem: the FIELD JOURNAL (tools/ashen/gen_journal.py): VAR_RESULT = chalk lists of the 412 names copied
+void AshenJournalNamesCount(void)
+{
+    u32 i, n = 0;
+    for (i = 0; i < 12; i++)
+        n += FlagGet(FLAG_ASHEN_NAMES_1 + i) ? 1 : 0;
+    gSpecialVar_Result = n;
+}

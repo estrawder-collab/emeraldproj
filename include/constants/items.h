@@ -1080,6 +1080,7 @@ enum __attribute__((packed)) Item
     ITEM_DIM_ASH_CANDY = 891,
     ITEM_GLOWING_ASH_CANDY = 892,
     ITEM_MOLTEN_ASH_CANDY = 893,
+    ITEM_FIELD_JOURNAL = 894, // Ashen Requiem: lore journal (tools/ashen/gen_journal.py)
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

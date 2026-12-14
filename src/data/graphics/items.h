@@ -2154,3 +2154,7 @@ const u32 gItemIcon_AshenMoltenRadTonic[] = INCGFX_U32("graphics/items/icons/ash
 const u16 gItemIconPalette_AshenMoltenRadTonic[] = INCGFX_U16("graphics/items/icon_palettes/ashen_molten_rad_tonic.pal", ".gbapal");
 const u32 gItemIcon_AshenMoltenAshCandy[] = INCGFX_U32("graphics/items/icons/ashen_molten_ash_candy.png", ".4bpp.smol");
 const u16 gItemIconPalette_AshenMoltenAshCandy[] = INCGFX_U16("graphics/items/icon_palettes/ashen_molten_ash_candy.pal", ".gbapal");
+
+// Ashen Requiem: our own item icons (tools/ashen/gen_item_icons.py)
+const u32 gItemIcon_AshenFieldJournal[] = INCGFX_U32("graphics/items/icons/ashen_field_journal.png", ".4bpp.smol");
+const u16 gItemIconPalette_AshenFieldJournal[] = INCGFX_U16("graphics/items/icon_palettes/ashen_field_journal.pal", ".gbapal");

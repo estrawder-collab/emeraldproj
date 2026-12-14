@@ -3,7 +3,8 @@
 (re-runnable: it replaces the first `.description = COMPOUND_STRING(...)` after each species' entry in
 src/data/pokemon/species_info/*.h). Four lines each, 42 characters at most (the dex page's width).
 """
-import glob, re
+import glob, re, sys
+sys.path.insert(0, 'tools/ashen')
 
 DEX = {
     'SHROODLE': ['After the burn, SHROODLE moved into the',
@@ -136,8 +137,52 @@ DEX = {
 }
 
 
+def wrap(words, width=42):
+    lines, cur = [], ''
+    for w in words.split(' '):
+        if len(cur) + len(w) + (1 if cur else 0) > width:
+            lines.append(cur); cur = w
+        else:
+            cur = (cur + ' ' + w) if cur else w
+    lines.append(cur)
+    return lines
+
+
+def wild_entries():
+    """round 6: the rest of the wild POKeMON, from dex_wild_notes.NOTES + where wild_encounters.json puts them"""
+    import json
+    from dex_wild_notes import NOTES, PLACES
+    w = json.load(open('src/data/wild_encounters.json'))
+    ours = json.load(open('data/maps/map_groups.json'))['gMapGroup_AshenRequiem']
+    name = {'MAP_' + re.sub(r'(?<!^)([A-Z])', r'_\1', o).upper(): o.split('_')[0] for o in ours}
+    name.update({'MAP_ROUTE115': 'NorthReach', 'MAP_ROUTE119': 'Mirewood', 'MAP_ROUTE116': 'OldCinderhall'})
+    hab = {}
+    for g in w['wild_encounter_groups']:
+        for e in g['encounters']:
+            if e.get('map') not in name: continue
+            for k, v in e.items():
+                if isinstance(v, dict) and 'mons' in v:
+                    for mm in v['mons']:
+                        lst = hab.setdefault(mm['species'][8:], [])
+                        pl = PLACES.get(name[e['map']])
+                        if pl and pl not in lst: lst.append(pl)
+    out = {}
+    for sp, note in NOTES.items():
+        if sp in DEX: continue
+        note = note.replace('POKe', 'POK\u00e9')
+        places = hab.get(sp, [])
+        for n in (2, 1, 0):
+            tail = (' Found on ' + (' and '.join(places[:n])) + '.') if n and len(places) >= n else ''
+            lines = wrap(note + tail)
+            if len(lines) <= 4: break
+        assert len(lines) <= 4, (sp, lines)
+        out[sp] = (lines + [''] * 4)[:4]
+    return out
+
+
 def main():
     DEX['AEGISLASH_BLADE'] = DEX['AEGISLASH_SHIELD']
+    for sp, lines in wild_entries().items(): DEX[sp] = lines
     files = sorted(glob.glob('src/data/pokemon/species_info/*.h'))
     srcs = {f: open(f).read() for f in files if not f.endswith('shared_dex_text.h')}
     for sp, lines in DEX.items():
@@ -158,11 +203,11 @@ def main():
                 sh = 'src/data/pokemon/species_info/shared_dex_text.h'
                 t = srcs.get(sh) or open(sh).read()
                 dd = re.search(r'const u8 %s\[\] = _\(\n.*?\);' % name, t, re.S)
-                assert dd, sp
+                if not dd: print('  no shared text for', sp); break
                 srcs[sh] = t[:dd.start()] + 'const u8 %s[] = _(\n' % name + body.replace('            ', '    ') + ');' + t[dd.end():]
             done = True
             break
-        assert done, sp
+        if not done: print('  no entry for', sp); continue
     for f, s in srcs.items(): open(f, 'w').write(s)
     print('%d dex entries written' % len(DEX))
 

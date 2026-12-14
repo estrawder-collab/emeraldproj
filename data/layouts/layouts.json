@@ -10269,6 +10269,28 @@
       "border_filepath": "data/layouts/HalcyonNorthStrand/border.bin",
       "blockdata_filepath": "data/layouts/HalcyonNorthStrand/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_COOLING_STACK_BASE",
+      "name": "CoolingStackBase_Layout",
+      "width": 19,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/CoolingStackBase/border.bin",
+      "blockdata_filepath": "data/layouts/CoolingStackBase/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_COOLING_STACK_TOP",
+      "name": "CoolingStackTop_Layout",
+      "width": 19,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/CoolingStackTop/border.bin",
+      "blockdata_filepath": "data/layouts/CoolingStackTop/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

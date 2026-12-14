@@ -1258,6 +1258,8 @@
     "OldCinderhall_FamilyHome",
     "ThaneResidence",
     "HalcyonBreakwater",
-    "HalcyonNorthStrand"
+    "HalcyonNorthStrand",
+    "CoolingStack_Base",
+    "CoolingStack_Top"
   ]
 }

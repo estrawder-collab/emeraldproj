@@ -11,6 +11,8 @@ SaltgateDocks_PlayerFlat_EventScript_Landlady::
 	goto_if_eq VAR_ASHEN_STORY, 2, SaltgateDocks_PlayerFlat_EventScript_Morning
 	checkitem ITEM_TOWN_MAP
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateTownMap
+	checkitem ITEM_FIELD_JOURNAL
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateJournal
 	msgbox SaltgateDocks_PlayerFlat_Text_Rest, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
@@ -22,6 +24,12 @@ SaltgateDocks_PlayerFlat_EventScript_Landlady::
 SaltgateDocks_PlayerFlat_EventScript_LateTownMap::
 	msgbox SaltgateDocks_PlayerFlat_Text_LateTownMap, MSGBOX_DEFAULT
 	giveitem ITEM_TOWN_MAP
+	release
+	end
+
+SaltgateDocks_PlayerFlat_EventScript_LateJournal::
+	msgbox SaltgateDocks_PlayerFlat_Text_Journal, MSGBOX_DEFAULT
+	giveitem ITEM_FIELD_JOURNAL
 	release
 	end
 
@@ -52,6 +60,8 @@ SaltgateDocks_PlayerFlat_EventScript_Morning::
 	giveitem ITEM_POKE_BALL, 5
 	msgbox SaltgateDocks_PlayerFlat_Text_TownMap, MSGBOX_DEFAULT
 	giveitem ITEM_TOWN_MAP
+	msgbox SaltgateDocks_PlayerFlat_Text_Journal, MSGBOX_DEFAULT
+	giveitem ITEM_FIELD_JOURNAL
 	msgbox SaltgateDocks_PlayerFlat_Text_GoSeeDex, MSGBOX_DEFAULT
 	setvar VAR_ASHEN_STORY, 3
 	release
@@ -161,4 +171,10 @@ SaltgateDocks_PlayerFlat_Text_MonToolsAgain:
 	.string "DEMON: Forgot how the kit works?\n"
 	.string "Fine. I'll open it for you.$"
 
+SaltgateDocks_PlayerFlat_Text_Journal:
+	.string "And this notebook. My late\n"
+	.string "husband kept one for the PRESS.\l"
+	.string "Write down what you find out\n"
+	.string "there.\p"
+	.string "Somebody should.$"
 

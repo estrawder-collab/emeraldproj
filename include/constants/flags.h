@@ -1250,7 +1250,7 @@
 #define FLAG_ITEM_MERIDIAN_3F 0x4AC // Ashen Requiem: Meridian 3F item ball
 #define FLAG_ITEM_MERIDIAN_4F 0x4AD // Ashen Requiem: Meridian 4F item ball
 #define FLAG_ITEM_MERIDIAN_ROOF 0x4AE // Ashen Requiem: Meridian roof item ball
-#define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
+#define FLAG_ASHEN_STACK_BOSS_BEATEN                                0x4AF // Ashen Requiem: Cooling Stack (gen_postgame_stack.py)
 #define FLAG_ASHEN_NUZLOCKE_AREAS_START 0x4B0 // 48 flags, one per Ashen MAPSEC (MAPSEC - MAPSEC_SALTGATE_DOCKS)
 #define FLAG_ASHEN_NUZLOCKE_AREA_00 0x4B0 // Ashen Requiem: nuzlocke, encounter used in area 0
 #define FLAG_ASHEN_NUZLOCKE_AREA_01 0x4B1 // Ashen Requiem: nuzlocke, encounter used in area 1
@@ -1565,13 +1565,13 @@
 #define FLAG_ITEM_NORTH_STRAND_1 (SYSTEM_FLAGS + 0xBB) // Ashen Requiem: the Holding Camp (gen_postgame_camp.py)
 #define FLAG_ASHEN_LETTERS_STARTED                  (SYSTEM_FLAGS + 0xBC) // Ashen Requiem: THE LAST POST
 #define FLAG_ASHEN_LETTERS_DONE                     (SYSTEM_FLAGS + 0xBD) // Ashen Requiem: THE LAST POST
-#define FLAG_UNUSED_0x91E                           (SYSTEM_FLAGS + 0xBE) // Unused Flag
-#define FLAG_UNUSED_0x91F                           (SYSTEM_FLAGS + 0xBF) // Unused Flag
+#define FLAG_ASHEN_VOLCANION_CAUGHT                 (SYSTEM_FLAGS + 0xBE) // Ashen Requiem: Cooling Stack
+#define FLAG_ASHEN_KYUREM_CAUGHT                    (SYSTEM_FLAGS + 0xBF) // Ashen Requiem: Cooling Stack
 
 // Daily Flags
 // These flags are cleared once per day
 // The start and end are byte-aligned because the flags are cleared in byte increments
-#define DAILY_FLAGS_START                           (FLAG_UNUSED_0x91F + (8 - FLAG_UNUSED_0x91F % 8))
+#define DAILY_FLAGS_START                           (SYSTEM_FLAGS + 0xC0) // Ashen Requiem: = 0x920 (0x91E/0x91F are used)
 #define FLAG_UNUSED_0x920                           (DAILY_FLAGS_START + 0x0)  // Unused Flag
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     (DAILY_FLAGS_START + 0x1)
 #define FLAG_DAILY_SECRET_BASE                      (DAILY_FLAGS_START + 0x2)

@@ -231,3 +231,9 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_EDMOND | TRAINER_CAMP_PRUE | Holding Camp (SEAL: Halcyon orderly) |
 | TRAINER_LEONARD | TRAINER_CAMP_SELWYN | Holding Camp (BURN: Cantor Selwyn) |
 | TRAINER_ATHENA | TRAINER_CAMP_VALE | Holding Camp (SEAL: Registrar Vale) |
+| TRAINER_VINCENT | TRAINER_STACK_BRISK | Cooling Stack (BURN: Covenant stoker) |
+| TRAINER_LEROY | TRAINER_STACK_ADA | Cooling Stack (BURN: Covenant bellows-keeper) |
+| TRAINER_ALBERT | TRAINER_STACK_COLE | Cooling Stack (SEAL: Halcyon cement crew) |
+| TRAINER_WARREN | TRAINER_STACK_RENA | Cooling Stack (SEAL: Halcyon site engineer) |
+| TRAINER_KEIRA | TRAINER_STACK_MAGDA | Cooling Stack (BURN: Stoker Magda) |
+| TRAINER_JENNIFER | TRAINER_STACK_TARRANT | Cooling Stack (SEAL: Chief Engineer Tarrant) |

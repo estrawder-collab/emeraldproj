@@ -190,6 +190,7 @@ gSpecials::
 	def_special AshenInquiryCount
 	def_special AshenJobToday
 	def_special AshenPartyHasType
+	def_special AshenJournalNamesCount
 	def_special AshenShowBadgePopup
 	def_special AshenHideBadgePopup
 	def_special AshenMT_PushNames

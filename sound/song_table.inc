@@ -616,6 +616,8 @@ gSongTable::
 	song mus_ashen_hof_room, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_credits, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_end, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_intro, MUSIC_PLAYER_BGM, 0
+	song mus_ashen_newgame, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_enc_male, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_enc_female, MUSIC_PLAYER_BGM, 0
 	song mus_ashen_enc_girl, MUSIC_PLAYER_BGM, 0

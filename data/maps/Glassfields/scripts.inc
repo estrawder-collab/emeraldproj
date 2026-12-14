@@ -89,7 +89,17 @@ Glassfields_EventScript_SealedRuins::
 	end
 
 Glassfields_EventScript_CoolingStack::
-	msgbox Glassfields_Text_CoolingStack, MSGBOX_SIGN
+	lockall
+	msgbox Glassfields_Text_CoolingStack, MSGBOX_DEFAULT
+	goto_if_lt VAR_ASHEN_STORY, 39, Glassfields_EventScript_CoolingStackEnd
+	msgbox Glassfields_Text_CoolingStackHatch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Glassfields_EventScript_CoolingStackEnd
+	closemessage
+	playse SE_EXIT
+	warp MAP_COOLING_STACK_BASE, 0
+	waitstate
+Glassfields_EventScript_CoolingStackEnd::
+	releaseall
 	end
 
 Glassfields_EventScript_RestStopSign::
@@ -432,3 +442,9 @@ Glassfields_Text_StrayNoTags:
 	.string "need a way to get it there.$"
 
 @ <<< strays
+
+Glassfields_Text_CoolingStackHatch:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Its maintenance hatch has been\n"
+	.string "forced open. Warm air breathes\l"
+	.string "out of it. Climb inside?$"
+

@@ -1610,4 +1610,27 @@ void ItemUseOutOfBattle_MonTools(u8 taskId)
     }
 }
 
+// Ashen Requiem: the FIELD JOURNAL opens EventScript_AshenJournal (data/scripts/ashen_journal.inc).
+static void ItemUseOnFieldCB_FieldJournal(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_AshenJournal);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_FieldJournal(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_FieldJournal;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gTasks[taskId].func = ItemUseOnFieldCB_FieldJournal;
+    }
+}
+
 #undef tUsingRegisteredKeyItem

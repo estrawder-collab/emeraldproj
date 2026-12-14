@@ -202,10 +202,21 @@ def ash_candy(t):
     return i
 
 
+def field_journal():
+    i = Icon(); i.material(1, *LEATHER); i.material(2, *WHITE); i.material(3, *RED)
+    i.rect(5, 3, 18, 21, 1)                                             # cover
+    i.rect(17, 4, 19, 20, 2)                                            # page edges
+    i.rect(7, 3, 8, 21, 3)                                              # spine band
+    i.line([(13, 3), (13, 12)], 3, 1)                                   # ribbon
+    i.px(10, 7, (236, 190, 140)); i.px(11, 7, (236, 190, 140)); i.px(10, 9, (236, 190, 140))
+    return i
+
+
 ITEMS = {  # item constant -> (icon key, builder)
     'MACHETE': ('machete', machete), 'SLEDGEHAMMER': ('sledgehammer', sledgehammer), 'HAUL_GLOVES': ('haul_gloves', haul_gloves),
     'RAFT': ('raft', raft), 'MON_TOOLS': ('mon_tools', mon_tools), 'GRAPPLE_WINCH': ('grapple_winch', grapple_winch),
     'REBREATHER': ('rebreather', rebreather), 'STORM_LANTERN': ('storm_lantern', storm_lantern),
+    'FIELD_JOURNAL': ('field_journal', field_journal),
 }
 for t in ('dim', 'glowing', 'molten'):
     T = t.upper()

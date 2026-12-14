@@ -13,10 +13,10 @@ const u8 gRaticateAlolaPokedexText[] = _(
     "over food happen often.");
 
 const u8 gPichuPokedexText[] = _(
-    "It is still inept at retaining electricity.\n"
-    "When it is startled, it discharges power\n"
-    "accidentally. It gets better at holding\n"
-    "power as it grows older.");
+    "Little ones sparking near the substations.\n"
+    "The crews shoo them away gently.\n"
+    "\n"
+    "");
 
 const u8 gPikachuPokedexText[] = _(
     "It stores electricity in the electric sacs\n"
@@ -120,10 +120,10 @@ const u8 gVikavoltPokedexText[] = _(
     "beams of electrical energy.");
 
 const u8 gRibombeePokedexText[] = _(
-    "Ribombee rolls up pollen into puffs.\n"
-    "It makes many different varieties, some\n"
-    "used as food and others used in battle.\n"
-    "They are sometimes sold as supplements.");
+    "Makes pollen puffs from the few flowers\n"
+    "left. Precious stuff.\n"
+    "\n"
+    "");
 
 const u8 gRockruffPokedexText[] = _(
     "This Pokémon has lived with people since\n"
@@ -132,22 +132,22 @@ const u8 gRockruffPokedexText[] = _(
     "close by its Trainer's side.");
 
 const u8 gAraquanidPokedexText[] = _(
-    "Despite what its appearance suggests,\n"
-    "it cares for others. If it finds vulnerable,\n"
-    "weak Pokémon, it protectively brings\n"
-    "them into its water bubble.");
+    "Carries clean water in its bubble.\n"
+    "Children follow it to find wells that are\n"
+    "safe.\n"
+    "");
 
 const u8 gLurantisPokedexText[] = _(
-    "It requires a lot of effort to maintain\n"
-    "Lurantis's vivid coloring, but some\n"
-    "collectors enjoy this work and treat it\n"
-    "as their hobby.");
+    "Bright as a flower. It was the first thing\n"
+    "GARDENSHADE had to show visitors.\n"
+    "\n"
+    "");
 
 const u8 gSalazzlePokedexText[] = _(
-    "For some reason, only females have\n"
-    "been found. It creates a reverse harem of\n"
-    "male Salandit to live with. Its poisonous\n"
-    "gas is filled with pheromones.");
+    "Leads its Salandit on raids. The slag is\n"
+    "its throne. Found on NORTH REACH and the\n"
+    "MIREWOOD.\n"
+    "");
 
 const u8 gSilvallyNormalPokedexText[] = _(
     "Its trust in its partner awakens it.\n"
@@ -174,10 +174,10 @@ const u8 gMiniorCorePokedexText[] = _(
     "quickly enough.");
 
 const u8 gTogedemaruPokedexText[] = _(
-    "The spiny fur on its back is normally\n"
-    "at rest. When this Pokémon becomes\n"
-    "agitated, its fur stands on end and stabs\n"
-    "into its attackers.");
+    "Collects static on its spines. It runs up\n"
+    "the pylons for fun.\n"
+    "\n"
+    "");
 
 const u8 gMimikyuDisguisedPokedexText[] = _(
     "A lonely Pokémon, it hides its terrifying\n"

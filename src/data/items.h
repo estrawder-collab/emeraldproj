@@ -16456,6 +16456,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_AshenMoltenAshCandy,
         .iconPalette = gItemIconPalette_AshenMoltenAshCandy,
     },
+
+    [ITEM_FIELD_JOURNAL] =
+    {
+        .name = ITEM_NAME("Field Journal"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Everything you've\n"
+            "found about 03:12,\n"
+            "kept in one place."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_FieldJournal,
+        .iconPic = gItemIcon_AshenFieldJournal,
+        .iconPalette = gItemIconPalette_AshenFieldJournal,
+    },
 };
 
 #undef ITEM_NAME

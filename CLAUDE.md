@@ -376,6 +376,26 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   only the leading tone flattened.
 - Done: CLINIC + SHOP LINES (`gen_shop_lines.py`): the nurse texts (data/text/pkmn_center_nurse.inc), the clerk's
   greeting/goodbye (data/scripts/mart_clerk.inc) and the shop menu lines (src/strings.c) rewritten in Cinderhall's voice.
+- Done: ROUND 6 screens + sound + content. SAVE / CONTINUE + NEW GAME (`gen_save_screens.py`): main menu box colours (parchment,
+  ember/rose frames, main_menu.c), the new-game narration shows ILSE (graphics/birch_speech/birch.png = her portrait) on a dusk
+  backdrop (bg0-2.pal). HALL OF FAME record (`gen_hof_screen.py`): bronze wash, gold/ember backdrop, ember confetti, the PC
+  viewer's top bar (hof_pc_topbar.pal 11-15). TYPE + STATUS ICONS (`gen_type_icons.py`): dusted (less saturated, white ->
+  parchment). FIELD EFFECTS (`gen_field_fx.py`): grass rustle/cut grass straw, water teal, rain sooty grey, ash grey. MUSIC:
+  MUS_ASHEN_INTRO (intro.c) and MUS_ASHEN_NEWGAME (main_menu.c) reworks; eleven common sound effects (door, exit, PC on/login/
+  off, select, window, ledge, ding-dong, use item, repel) reworked IN PLACE from git (gen_music.py `sfx()`, SFX_REV).
+  FIELD JOURNAL (ITEM_FIELD_JOURNAL 894, key item, `gen_journal.py` -> data/scripts/ashen_journal.inc, EventScript_AshenJournal
+  via ItemUseOutOfBattle_FieldJournal): chapters LETTERS / WITNESSES / THE PARENT / HALCYON PAPERS / THE NAMES, entries show once
+  their flag/story/quest bit is set; the landlady gives it (with the Pokedex, or on the next talk for older saves).
+  POKEDEX ENTRIES round 3: `dex_wild_notes.py` (one line per wild species + where it lives) -> 279 entries. BATTLE LINES
+  (`gen_battle_lines.py`, battle_message.c): prize money, whiteout, run-away lines in Cinderhall's voice.
+- Done: THE COOLING STACK, postgame (`tools/ashen/gen_postgame_stack.py`, re-runnable): CORE COOLING STACK 2 in Glassfields'
+  west bay. From story 39 the sign at 5,54 offers to climb in (YES/NO) -> CoolingStack_Base (LAYOUT_COOLING_STACK_BASE 19x14,
+  the Purification Tower's Floor class: inspection board 6,1 "FAILED x3 ... TARRANT", medic 3,12, stairs 16,1, mat 9-10,13 back to
+  Glassfields 5,55) -> CoolingStack_Top (19x12, condenser, welded valve sign 6,1 "02:49. A.T."). Crew guard the stairs (13,2 faces
+  right, 17,3 faces left: both forced). BURN: Covenant BRISK / ADA, STOKER MAGDA (9,7, lv 85-87, Skeledirge) -> Loaded Dice,
+  VOLCANION lv70 at 10,6. SEAL: Halcyon COLE / RENA, CHIEF ENGINEER TARRANT (Ice/Steel snow, Cetitan) -> Clear Amulet, KYUREM.
+  Flags 0x4AF beaten, 0x91E / 0x91F caught; hide flags FLAG_TEMP_11-16. Trainers recycle VINCENT, LEROY, ALBERT, WARREN,
+  KEIRA, JENNIFER. Headless at 3x: both endings, hatch, medic, crew, boss, legendary battle, back out to Glassfields.
 - Done: THE INQUIRY, side quest (`gen_inquiry.py`, after gen_strays): ADVOCATE SOLANGE (Lantern Press legal desk) on the
   Old Rail Bridge's south bank (14,92) gives her notebook; six witnesses give statements: DORA Old Rail Bridge (11,84),
   HUGH Purification Tower 1F, NELL Hollow Road, ABEL Catacombs B1F, RHYS Furnace Tunnels, OONA Halcyon Spire. With all six
@@ -869,8 +889,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_SALTGATE_STATE` 1 = north gate open; `VAR_RUSTLINE_STATE` (0x409B) 1 = west checkpoint open;
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
-  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4AE, 0x4B0-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (left: 0x4AF; then
-  the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91D used (412 names, bounties, residence, breakwater, camp, last post), 0x91E-0x91F free, but 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
+  New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
+  the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a

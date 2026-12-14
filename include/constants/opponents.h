@@ -1090,6 +1090,12 @@
 #define TRAINER_CAMP_PRUE                  TRAINER_EDMOND
 #define TRAINER_CAMP_SELWYN                TRAINER_LEONARD
 #define TRAINER_CAMP_VALE                  TRAINER_ATHENA
+#define TRAINER_STACK_BRISK                TRAINER_VINCENT
+#define TRAINER_STACK_ADA                  TRAINER_LEROY
+#define TRAINER_STACK_COLE                 TRAINER_ALBERT
+#define TRAINER_STACK_RENA                 TRAINER_WARREN
+#define TRAINER_STACK_MAGDA                TRAINER_KEIRA
+#define TRAINER_STACK_TARRANT              TRAINER_JENNIFER
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

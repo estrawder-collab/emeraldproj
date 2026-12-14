@@ -82,6 +82,10 @@ REWORKS = [
     ('MUS_ASHEN_HOF_ROOM', 'mus_ashen_hof_room', 'mus_hall_of_fame_room', 0.9, -2, True),
     ('MUS_ASHEN_CREDITS', 'mus_ashen_credits', 'mus_credits', 1.0, -1, 'mixo'),
     ('MUS_ASHEN_END', 'mus_ashen_end', 'mus_end', 1.0, -1, 'mixo'),
+    # round 6: the opening cutscene (same tempo: the scenes are timed in frames) and the new-game narration (the hometown
+    # theme, slowed: there is no home to go back to)
+    ('MUS_ASHEN_INTRO', 'mus_ashen_intro', 'mus_intro', 1.0, -1, True),
+    ('MUS_ASHEN_NEWGAME', 'mus_ashen_newgame', 'mus_littleroot', 0.8, -3, True),
 ] + [('MUS_ASHEN_ENC_%s' % n.upper(), 'mus_ashen_enc_%s' % n, 'mus_encounter_%s' % n, 0.95, -1,
        n not in ('suspicious', 'intense', 'aqua', 'magma', 'elite_four'))      # the dark ones are minor already
       for n in ENCOUNTERS] + [
@@ -679,6 +683,12 @@ def wire():
         open(p, 'w').write(t)
     for p in ('src/hall_of_fame.c',):
         t = rd(p); t = re.sub(r'\bMUS_HALL_OF_FAME\b', 'MUS_ASHEN_HALL_OF_FAME', t); open(p, 'w').write(t)
+    p = 'src/intro.c'; t = rd(p)
+    t = t.replace('m4aSongNumStart(MUS_INTRO);', 'm4aSongNumStart(MUS_ASHEN_INTRO);'); open(p, 'w').write(t)
+    p = 'src/main_menu.c'; t = rd(p)
+    t = t.replace('PlayBGM(MUS_MT_PYRE); // Ashen Requiem: somber intro (was MUS_ROUTE122)',
+                  'PlayBGM(MUS_ASHEN_NEWGAME); // Ashen Requiem: the hometown theme, slowed (was MUS_ROUTE122)')
+    open(p, 'w').write(t)
     p = 'src/credits.c'; t = rd(p)
     t = t.replace('m4aSongNumStart(MUS_CREDITS);', 'm4aSongNumStart(MUS_ASHEN_CREDITS);')
     t = t.replace('m4aSongNumStart(MUS_END);', 'm4aSongNumStart(MUS_ASHEN_END);')
@@ -690,8 +700,29 @@ def wire():
         open(p, 'w').write(s)
 
 
+# round 6: common sound effects, reworked IN PLACE (same song ids, so every call site keeps working): lower and a touch
+# slower, read from the vanilla midi at git SFX_REV so a re-run doesn't stack the change
+SFX_REV = 'c54e470b'
+SFX = [('se_door', -3, 0.95), ('se_exit', -3, 0.95), ('se_pc_on', -4, 0.9), ('se_pc_login', -4, 0.9),
+       ('se_pc_off', -4, 0.9), ('se_select', -2, 1.0), ('se_win_open', -2, 1.0), ('se_ledge', -2, 1.0),
+       ('se_ding_dong', -3, 0.9), ('se_use_item', -3, 0.95), ('se_repel', -3, 0.95)]
+
+
+def sfx():
+    import io, subprocess
+    for stem, semis, factor in SFX:
+        data = subprocess.run(['git', 'show', '%s:%s/%s.mid' % (SFX_REV, MID, stem)], capture_output=True, check=True).stdout
+        mf = mido.MidiFile(file=io.BytesIO(data), clip=True)
+        for tr in mf.tracks:
+            for m in tr:
+                if m.type == 'set_tempo': m.tempo = int(m.tempo / factor)
+                if m.type in ('note_on', 'note_off'): m.note = max(0, min(127, m.note + semis))
+        mf.save(MID + '/' + stem + '.mid')
+
+
 if __name__ == '__main__':
     register()
+    sfx()
     for c, f, src, fac, semis, minor, *given in REWORKS:
         k, mode = rework(src, f, fac, semis, minor, given[0] if given else None)
         print('%-24s from %-16s key %s %s' % (f, src, 'C C# D Eb E F F# G Ab A Bb B'.split()[k], mode))
