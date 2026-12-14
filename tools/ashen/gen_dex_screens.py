@@ -40,6 +40,17 @@ def remap(c):
     return tuple(int(round(x * 255)) for x in colorsys.hsv_to_rgb(nh, ns, nv))
 
 
+def paper(c):
+    """Dex files only (round 13): white panels -> parchment, light neutral greys warmed, like the menus."""
+    r, g, b = c
+    if max(c) - min(c) < 18:
+        if min(c) >= 235:
+            return (246, 238, 218)
+        if min(c) >= 180:
+            return (r, int(g * 0.96), int(b * 0.88))
+    return c
+
+
 GLYPHS = {
     'L': ['1...', '1...', '1...', '1...', '1...', '1...', '1111'],
     'O': ['.11.', '1..1', '1..1', '1..1', '1..1', '1..1', '.11.'],
@@ -69,13 +80,17 @@ def main():
         im = Image.open(io.BytesIO(git_bytes(p)))
         pal = im.getpalette(); n = len(pal) // 3
         new = []
-        for i in range(n): new += list(remap(tuple(pal[i * 3:i * 3 + 3])))
+        for i in range(n):
+            c = remap(tuple(pal[i * 3:i * 3 + 3]))
+            new += list(paper(c) if 'pokedex' in p and i % 16 else c)
         im.putpalette(new)
         if p.endswith('interface.png'): redraw_label(im)
         im.save(p)
     for p in PALS:
         l = git_bytes(p).decode().replace('\r', '').split('\n'); n = int(l[2])
         cols = [remap(tuple(int(x) for x in l[3 + i].split())) for i in range(n)]
+        if 'pokedex' in p:
+            cols = [paper(c) if i % 16 else c for i, c in enumerate(cols)]
         open(p, 'w', newline='\r\n').write('JASC-PAL\n0100\n%d\n' % n + ''.join('%d %d %d\n' % c for c in cols))
     print('dex + trainer card restyled')
 

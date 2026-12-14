@@ -20,8 +20,12 @@ DOMES = {
     # name: (layout, tileset dir, dome cells x0, y0, w, h, emblem centre in dome pixels, keep index)
     'lanternrow': ('LAYOUT_LANTERNROW', 'fallarbor', 15, 3, 5, 5, (40, 42), None),
     'gardenshade': ('LAYOUT_GARDENSHADE', 'gardenshade', 12, 4, 5, 5, (40, 41), 8),
+    'saltgate': ('LAYOUT_SALTGATE_DOCKS', 'slateport', 13, 9, 5, 5, (40, 42), 8),   # the ruined dome by the north gate
 }
 RADIUS = 10.5
+# cells whose metatile's top layer is cleared: gen_boards nailed planks over Fern's dome while its door had no warp yet,
+# and the door (14,8) opens fine, so the planks above it (14,7) only made it look shut
+UNBOARD = {'gardenshade': [(14, 7)]}
 
 
 def flame_px(dx, dy):
@@ -54,6 +58,17 @@ def flame_px(dx, dy):
     return 10                        # deep amber glass behind
 
 
+def our_layouts():
+    groups = json.load(open(os.path.join(ROOT, 'data/maps/map_groups.json')))
+    out = set()
+    for m in groups['gMapGroup_AshenRequiem']:
+        out.add(json.load(open(os.path.join(ROOT, 'data/maps', m, 'map.json')))['layout'])
+    return out
+
+
+OUR_LAYOUTS = our_layouts()   # vanilla maps we never reach (Slateport, Route 109...) may share tiles freely
+
+
 def load_layout(lid):
     L = json.load(open(os.path.join(ROOT, 'data/layouts/layouts.json')))['layouts']
     l = [a for a in L if a.get('id') == lid][0]
@@ -71,11 +86,14 @@ def main():
         dome_mt = [[struct.unpack_from('<H', blk, ((y0 + r) * W + x0 + c) * 2)[0] & 0x3FF for c in range(w)]
                    for r in range(h)]
         flat = {m for row in dome_mt for m in row}
-        assert all(m >= 0x200 for m in flat), name
+        flat = {m for m in flat if m >= 0x200}       # primary cells (ground around a ruined dome) are left alone
+        dome_mt = [[m if m >= 0x200 else None for m in row] for row in dome_mt]
         # every placement of a palette-1 secondary tile in the dome: (tile, tx, ty) -> dome pixel
         place = []
         for r, row in enumerate(dome_mt):
             for c, m in enumerate(row):
+                if m is None:
+                    continue
                 for k in range(8):
                     v = struct.unpack_from('<H', mt, (m - 0x200) * 16 + k * 2)[0]
                     t, hf, vf, pal = v & 0x3FF, v & 0x400, v & 0x800, v >> 12
@@ -93,7 +111,7 @@ def main():
                 if (v & 0x3FF) - 0x200 in tiles and v & 0x3FF >= 0x200:
                     # a metatile outside the dome shares the tile: only fine if no layout uses it
                     users = [a['id'] for a in json.load(open(os.path.join(ROOT, 'data/layouts/layouts.json')))['layouts']
-                             if a.get('secondary_tileset') == l['secondary_tileset']]
+                             if a.get('secondary_tileset') == l['secondary_tileset'] and a['id'] in OUR_LAYOUTS]
                     for u in users:
                         _, ub = load_layout(u)
                         if any((struct.unpack_from('<H', ub, i * 2)[0] & 0x3FF) == m + 0x200 for i in range(len(ub) // 2)):
@@ -136,6 +154,10 @@ def main():
                 v = struct.unpack_from('<H', mtb, o)[0]
                 if v >> 12 == 1:
                     struct.pack_into('<H', mtb, o, (v & 0x0FFF) | (SLOT << 12))
+        for (ux, uy) in UNBOARD.get(name, []):
+            m = struct.unpack_from('<H', blk, (uy * W + ux) * 2)[0] & 0x3FF
+            for k in range(4, 8):
+                struct.pack_into('<H', mtb, (m - 0x200) * 16 + k * 2, 0)
         open(os.path.join(tdir, 'metatiles.bin'), 'wb').write(bytes(mtb))
         lines = open(os.path.join(ROOT, 'data/tilesets/primary/general/palettes/01.pal')).read().split('\n')
         for i, rgb in GLASS.items():

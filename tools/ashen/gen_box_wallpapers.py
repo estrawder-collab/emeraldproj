@@ -32,6 +32,10 @@ THEMES = {
     'plain':      ('MENU_SIMPLE', 'ASH', 28, 0.12, 18, 1.0),
 }
 SETS = {'MENU_SCENERY_1': 'ROADS', 'MENU_SCENERY_2': 'BURN ZONE', 'MENU_SCENERY_3': 'COAST', 'MENU_ETCETERA': 'OTHER'}
+# the PKMN DATA panel prints its text on palette 3 (the scrolling background): entries 4/5 = the male symbol (6/7 the
+# female); the remap made them ember like the female's, so they stay a slate blue (the background tiles use 8-10)
+UI_KEEP_COOL = {p: {4: (96, 150, 206), 5: (52, 104, 150)} for p in
+                ['graphics/pokemon_storage/scrolling_bg.pal', 'graphics/pokemon_storage/scrolling_bg_move_items.pal']}
 UI_PALS = ['graphics/pokemon_storage/scrolling_bg.pal', 'graphics/pokemon_storage/interface.pal',
            'graphics/pokemon_storage/display_menu.pal', 'graphics/pokemon_storage/party_menu.pal',
            'graphics/pokemon_storage/text_windows.pal', 'graphics/pokemon_storage/box_selection_popup.pal',
@@ -92,6 +96,8 @@ def main(preview=None):
     for p in UI_PALS:
         l = git_bytes(p).decode().replace('\r', '').split('\n'); n = int(l[2])
         cols = [ui_remap(tuple(int(x) for x in l[3 + i].split())) for i in range(n)]
+        for i, c in UI_KEEP_COOL.get(p, {}).items():
+            cols[i] = c
         open(p, 'w', newline='\r\n').write('JASC-PAL\n0100\n%d\n' % n + ''.join('%d %d %d\n' % c for c in cols))
     print('box wallpapers + storage screen written')
 

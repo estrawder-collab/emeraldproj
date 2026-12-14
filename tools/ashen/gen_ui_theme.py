@@ -30,6 +30,15 @@ OVERRIDES = {'graphics/naming_screen/keyboard.pal': {13: (182, 170, 156), 14: (2
 
 # the main menu's backdrop (entry 0) was a loud peach after the remap: dark ash behind CONTINUE / NEW GAME
 POST = {'graphics/interface/main_menu_bg.pal': {0: (44, 36, 32)}}
+# PNG palette entries set by hand after the remap (palette, entry): the summary screen's text palette 6 keeps a cool
+# colour for the lowered nature stat (7/8) and the male symbol (11/12), the party screen its male symbol; the remap had
+# made them ember like the reds, so male / female and raised / lowered looked the same
+PNG_POST = {'graphics/summary_screen/tiles.png': {(6, 7): (150, 190, 214), (6, 8): (52, 104, 150),
+                                                  (6, 11): (176, 214, 226), (6, 12): (70, 128, 170)},
+            # party screen: the male symbol's two colours (sGenderMalePalIds 59/60 = palette 3 entries 11/12)
+            'graphics/party_menu/bg.png': {(3, 11): (150, 190, 214), (3, 12): (52, 104, 150)},
+            # shop buy screen: the white money / description panels and their greys -> parchment, like the menus
+            'graphics/shop/menu.png': {(0, 1): (246, 238, 218), (0, 2): (210, 198, 178), (0, 3): (166, 154, 138)}}
 
 
 def remap(c):
@@ -61,6 +70,8 @@ def run():
         new = []
         for i in range(n):
             new += list(remap(tuple(pal[i * 3:i * 3 + 3])))
+        for (pl, e), rgb in PNG_POST.get(p, {}).items():
+            new[(pl * 16 + e) * 3:(pl * 16 + e) * 3 + 3] = list(rgb)
         im.putpalette(new)
         im.save(p, transparency=im.info.get('transparency')) if 'transparency' in im.info else im.save(p)
     for p in PALS:
