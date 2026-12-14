@@ -509,3 +509,348 @@ WitheredWalk_OnTransitionRoamerEnd::
 	return
 
 @ <<< roamer
+
+@ >>> nursery (tools/ashen/gen_strays.py)
+WitheredWalk_EventScript_NurseryGideon::
+	lock
+	faceplayer
+	special GetDaycareMonNicknames
+	specialvar VAR_RESULT, GetDaycareState
+	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, WitheredWalk_EventScript_NurseryEgg
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, WitheredWalk_EventScript_NurseryOne
+	goto_if_eq VAR_RESULT, DAYCARE_TWO_MONS, WitheredWalk_EventScript_NurseryTwo
+	msgbox WitheredWalk_Text_NurserySeeFay, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryEgg::
+	msgbox WitheredWalk_Text_NurseryWantEgg, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryTakeEgg
+	msgbox WitheredWalk_Text_NurseryKeepEgg, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryTakeEgg
+	msgbox WitheredWalk_Text_NurseryIllKeepIt, MSGBOX_DEFAULT
+	special RejectEggFromDayCare
+	release
+	end
+
+WitheredWalk_EventScript_NurseryTakeEgg::
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_ne VAR_RESULT, PARTY_SIZE, WitheredWalk_EventScript_NurseryGiveEgg
+	msgbox WitheredWalk_Text_NurseryNoRoomEgg, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryGiveEgg::
+	message WitheredWalk_Text_NurseryGotEgg
+	playfanfare MUS_LEVEL_UP
+	waitfanfare
+	waitbuttonpress
+	msgbox WitheredWalk_Text_NurseryCareForIt, MSGBOX_DEFAULT
+	special GiveEggFromDaycare
+	release
+	end
+
+WitheredWalk_EventScript_NurseryOne::
+	msgbox WitheredWalk_Text_NurseryOneFine, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryTwo::
+	msgbox WitheredWalk_Text_NurseryTwoFine, MSGBOX_DEFAULT
+	special SetDaycareCompatibilityString
+	special ShowFieldMessageStringVar4
+	waitmessage
+	waitbuttonpress
+	release
+	end
+
+WitheredWalk_EventScript_NurseryFay::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, GetDaycareState
+	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, WitheredWalk_EventScript_NurseryFayEgg
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, WitheredWalk_EventScript_NurseryFayOne
+	goto_if_eq VAR_RESULT, DAYCARE_TWO_MONS, WitheredWalk_EventScript_NurseryFayTwo
+	msgbox WitheredWalk_Text_NurseryWelcome, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryGive
+	msgbox WitheredWalk_Text_NurseryComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryGive::
+	specialvar VAR_RESULT, CountPartyNonEggMons
+	goto_if_eq VAR_RESULT, 1, WitheredWalk_EventScript_NurseryOnlyOne
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons
+	goto_if_eq VAR_RESULT, 2, WitheredWalk_EventScript_NurseryOnlyTwoAlive
+	msgbox WitheredWalk_Text_NurseryWhich, MSGBOX_DEFAULT
+	chooseboxmon SELECT_PC_MON_DAYCARE
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, WitheredWalk_EventScript_NurseryBye
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
+	goto_if_eq VAR_RESULT, 0, WitheredWalk_EventScript_NurseryNoneAlive
+	specialvar VAR_0x8005, GetSelectedMonNicknameAndSpecies
+	waitse
+	playmoncry VAR_0x8005, CRY_MODE_NORMAL
+	msgbox WitheredWalk_Text_NurseryWellRaise, MSGBOX_DEFAULT
+	waitmoncry
+	special StoreSelectedPokemonInDaycare
+	callnative UpdateFollowingPokemon
+	incrementgamestat GAME_STAT_USED_DAYCARE
+	specialvar VAR_RESULT, GetDaycareState
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, WitheredWalk_EventScript_NurseryOneMore
+	release
+	end
+
+WitheredWalk_EventScript_NurseryBye::
+	msgbox WitheredWalk_Text_NurseryComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryOneMore::
+	msgbox WitheredWalk_Text_NurseryOneMore, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryGive
+	goto WitheredWalk_EventScript_NurseryBye
+	end
+
+WitheredWalk_EventScript_NurseryOnlyOne::
+	msgbox WitheredWalk_Text_NurseryOnlyOne, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryNoneAlive::
+	msgbox WitheredWalk_Text_NurseryNoneAlive, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryOnlyTwoAlive::
+	msgbox WitheredWalk_Text_NurseryOnlyTwoAlive, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryFayEgg::
+	msgbox WitheredWalk_Text_NurseryGideonLooking, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryLevels::
+	specialvar VAR_RESULT, GetNumLevelsGainedFromDaycare
+	call_if_ne VAR_RESULT, 0, WitheredWalk_EventScript_NurseryGrown
+	return
+
+WitheredWalk_EventScript_NurseryGrown::
+	msgbox WitheredWalk_Text_NurseryGrown, MSGBOX_DEFAULT
+	return
+
+WitheredWalk_EventScript_NurseryFayOne::
+	msgbox WitheredWalk_Text_NurseryGoodToSee, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call WitheredWalk_EventScript_NurseryLevels
+	msgbox WitheredWalk_Text_NurseryOneMore, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryGive
+	msgbox WitheredWalk_Text_NurseryTakeBack, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryRetrieve
+	goto WitheredWalk_EventScript_NurseryBye
+	end
+
+WitheredWalk_EventScript_NurseryFayTwo::
+	msgbox WitheredWalk_Text_NurseryGoodToSee, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	call WitheredWalk_EventScript_NurseryLevels
+	setvar VAR_0x8004, 1
+	call WitheredWalk_EventScript_NurseryLevels
+	msgbox WitheredWalk_Text_NurseryTakeBack, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryRetrieve
+	goto WitheredWalk_EventScript_NurseryBye
+	end
+
+WitheredWalk_EventScript_NurseryRetrieve::
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_eq VAR_RESULT, PARTY_SIZE, WitheredWalk_EventScript_NurseryFull
+	specialvar VAR_RESULT, GetDaycareState
+	setvar VAR_0x8004, 0
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, WitheredWalk_EventScript_NurseryCost
+	special ShowDaycareLevelMenu
+	copyvar VAR_0x8004, VAR_RESULT
+	goto_if_eq VAR_RESULT, DAYCARE_EXITED_LEVEL_MENU, WitheredWalk_EventScript_NurseryBye
+	goto WitheredWalk_EventScript_NurseryCost
+	end
+
+WitheredWalk_EventScript_NurseryCost::
+	special GetDaycareCostAndPrepareString
+	msgbox WitheredWalk_Text_NurseryCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryPay
+	goto WitheredWalk_EventScript_NurseryBye
+	end
+
+WitheredWalk_EventScript_NurseryPay::
+	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
+	goto_if_eq VAR_RESULT, 1, WitheredWalk_EventScript_NurseryHandOver
+	msgbox WitheredWalk_Text_NurseryNoMoney, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryHandOver::
+	applymovement LOCALID_NURSERY_FAY, WitheredWalk_Movement_NurseryFetch
+	waitmovement 0
+	specialvar VAR_RESULT, TakePokemonFromDaycare
+	special SubtractMoneyFromVar0x8005
+	playse SE_SHOP
+	msgbox WitheredWalk_Text_NurseryHeresYourMon, MSGBOX_DEFAULT
+	waitse
+	playmoncry VAR_RESULT, CRY_MODE_NORMAL
+	msgbox WitheredWalk_Text_NurseryTookBack, MSGBOX_DEFAULT
+	waitmoncry
+	specialvar VAR_RESULT, GetDaycareState
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, WitheredWalk_EventScript_NurseryOther
+	goto WitheredWalk_EventScript_NurseryBye
+	end
+
+WitheredWalk_EventScript_NurseryOther::
+	msgbox WitheredWalk_Text_NurseryOther, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryRetrieve
+	goto WitheredWalk_EventScript_NurseryBye
+	end
+
+WitheredWalk_EventScript_NurseryFull::
+	msgbox WitheredWalk_Text_NurseryFull, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_Movement_NurseryFetch:
+	delay_16
+	face_left
+	delay_16
+	delay_16
+	face_right
+	delay_16
+	delay_16
+	face_down
+	step_end
+
+WitheredWalk_Text_NurserySeeFay:
+	.string "GIDEON: Our nursery's open again.\n"
+	.string "The yard's half ash, but the\l"
+	.string "POKéMON don't mind.\p"
+	.string "Talk to FAY by the farmhouse if\n"
+	.string "you want us to mind one or two.$"
+
+WitheredWalk_Text_NurseryWantEgg:
+	.string "GIDEON: Well, now. Look what\n"
+	.string "turned up in the straw this\l"
+	.string "morning. An EGG!\p"
+	.string "Your two were together the whole\n"
+	.string "time. Do you want it?$"
+
+WitheredWalk_Text_NurseryKeepEgg:
+	.string "GIDEON: You're sure? FAY's\n"
+	.string "knitting it a little blanket\l"
+	.string "already. Take it?$"
+
+WitheredWalk_Text_NurseryIllKeepIt:
+	.string "GIDEON: Then FAY keeps it. She'll\n"
+	.string "be pleased, mind.$"
+
+WitheredWalk_Text_NurseryNoRoomEgg:
+	.string "GIDEON: Your arms are full. Make\n"
+	.string "room in your party and come back\l"
+	.string "for it.$"
+
+WitheredWalk_Text_NurseryGotEgg:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}{PLAYER} received the EGG from\n"
+	.string "OLD GIDEON.$"
+
+WitheredWalk_Text_NurseryCareForIt:
+	.string "GIDEON: Keep it warm and keep\n"
+	.string "walking. The first thing born on\l"
+	.string "this farm in eight years.$"
+
+WitheredWalk_Text_NurseryOneFine:
+	.string "GIDEON: Your {STR_VAR_1}'s out in\n"
+	.string "the meadow. Eating our last good\l"
+	.string "grass, the rascal.$"
+
+WitheredWalk_Text_NurseryTwoFine:
+	.string "GIDEON: Your {STR_VAR_1} and\n"
+	.string "{STR_VAR_2} are out in the\l"
+	.string "meadow.$"
+
+WitheredWalk_Text_NurseryWelcome:
+	.string "FAY: This was the old nursery.\n"
+	.string "When the ash came I didn't have\l"
+	.string "the heart to shut the gate.\p"
+	.string "GIDEON and I mind POKéMON again.\n"
+	.string "Shall we raise one of yours?$"
+
+WitheredWalk_Text_NurseryComeAgain:
+	.string "FAY: Come back any time, dear.\n"
+	.string "The kettle's always on.$"
+
+WitheredWalk_Text_NurseryWhich:
+	.string "FAY: Which one shall we look\n"
+	.string "after?$"
+
+WitheredWalk_Text_NurseryWellRaise:
+	.string "FAY: Hello, {STR_VAR_1}. We'll\n"
+	.string "take good care of you.\p"
+	.string "Come back for it later, dear.$"
+
+WitheredWalk_Text_NurseryOneMore:
+	.string "FAY: We've room for one more. Two\n"
+	.string "of them keep each other company.\l"
+	.string "Leave another?$"
+
+WitheredWalk_Text_NurseryOnlyOne:
+	.string "FAY: You've only the one with\n"
+	.string "you. You'd have nobody on the\l"
+	.string "road!$"
+
+WitheredWalk_Text_NurseryNoneAlive:
+	.string "FAY: And what would you battle\n"
+	.string "with, dear? Visit a clinic first.$"
+
+WitheredWalk_Text_NurseryOnlyTwoAlive:
+	.string "FAY: You'd be left with just one\n"
+	.string "that can fight. Heal your team\l"
+	.string "first.$"
+
+WitheredWalk_Text_NurseryGideonLooking:
+	.string "FAY: GIDEON's been looking for\n"
+	.string "you! Something turned up in the\l"
+	.string "straw. Go on, he's by the meadow.$"
+
+WitheredWalk_Text_NurseryGrown:
+	.string "FAY: By level, your {STR_VAR_1}\n"
+	.string "has grown by {STR_VAR_2}.$"
+
+WitheredWalk_Text_NurseryGoodToSee:
+	.string "FAY: There you are! Good to see\n"
+	.string "you, dear.$"
+
+WitheredWalk_Text_NurseryTakeBack:
+	.string "FAY: Would you like yours back?$"
+
+WitheredWalk_Text_NurseryCost:
+	.string "FAY: If you want your {STR_VAR_1}\n"
+	.string "back, it's ¥{STR_VAR_2}. For the\l"
+	.string "feed.$"
+
+WitheredWalk_Text_NurseryNoMoney:
+	.string "FAY: Oh dear. That's not quite\n"
+	.string "enough for the feed.$"
+
+WitheredWalk_Text_NurseryHeresYourMon:
+	.string "FAY: Here you are. Brushed and\n"
+	.string "fed.$"
+
+WitheredWalk_Text_NurseryTookBack:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}{PLAYER} took back {STR_VAR_1}\n"
+	.string "from GRANNY FAY.$"
+
+WitheredWalk_Text_NurseryOther:
+	.string "FAY: And the other one too?$"
+
+WitheredWalk_Text_NurseryFull:
+	.string "FAY: Your party's full, dear.\n"
+	.string "Make some room first.$"
+
+@ <<< nursery

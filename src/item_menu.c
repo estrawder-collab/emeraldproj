@@ -1262,6 +1262,44 @@ static void PrintItemSoldAmount(int windowId, int numSold, int moneyEarned)
     PrintMoneyAmount(windowId, CalculateMoneyTextHorizontalPosition(moneyEarned), 1, moneyEarned, 0);
 }
 
+// Ashen Requiem: REPEAT LAST BATTLE ITEM. SELECT in the battle's action menu opens the bag with this set; the bag then
+// uses VAR_ASHEN_LAST_BATTLE_ITEM at once (its party menu, or on the battler), as if picked and USEd. Cancelling the
+// party menu comes back to the bag as usual.
+bool8 gAshenRepeatBattleItem;
+
+bool32 AshenCanRepeatBattleItem(void)
+{
+    u16 item = VarGet(VAR_ASHEN_LAST_BATTLE_ITEM);
+    if (item == ITEM_NONE || item >= ITEMS_COUNT || !CheckBagHasItem(item, 1) || !GetItemBattleUsage(item))
+        return FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED))
+        return FALSE;
+    if (B_VAR_NO_BAG_USE != 0 && VarGet(B_VAR_NO_BAG_USE) != 0)
+        return FALSE;
+    return CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE;
+}
+
+static bool32 AshenTryRepeatBattleItem(u8 taskId)
+{
+    enum ItemType type;
+    if (!gAshenRepeatBattleItem)
+        return FALSE;
+    gAshenRepeatBattleItem = FALSE;
+    if (gBagPosition.location != ITEMMENULOCATION_BATTLE || !AshenCanRepeatBattleItem())
+        return FALSE;
+    gSpecialVar_ItemId = VarGet(VAR_ASHEN_LAST_BATTLE_ITEM);
+    type = GetItemType(gSpecialVar_ItemId);
+    if (type == ITEM_USE_BAG_MENU || (type == ITEM_USE_BATTLER && !IsDoubleBattle()))
+        ItemUseInBattle_BagMenu(taskId);
+    else if (type == ITEM_USE_PARTY_MENU || (type == ITEM_USE_BATTLER && IsDoubleBattle()))
+        ItemUseInBattle_PartyMenu(taskId);
+    else if (type == ITEM_USE_PARTY_MENU_MOVES)
+        ItemUseInBattle_PartyMenuChooseMove(taskId);
+    else
+        return FALSE;
+    return TRUE;
+}
+
 static void Task_BagMenu_HandleInput(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -1271,6 +1309,8 @@ static void Task_BagMenu_HandleInput(u8 taskId)
 
     if (MenuHelpers_ShouldWaitForLinkRecv() != TRUE && !gPaletteFade.active)
     {
+        if (AshenTryRepeatBattleItem(taskId))
+            return;
         switch (GetSwitchBagPocketDirection())
         {
         case SWITCH_POCKET_LEFT:

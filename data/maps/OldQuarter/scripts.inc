@@ -1169,3 +1169,336 @@ OldQuarter_Text_Band4Gone:
 	.string "CLARINET.$"
 
 @ <<< band
+
+@ >>> clocks (tools/ashen/gen_strays.py)
+OldQuarter_EventScript_ClockIvo::
+	lock
+	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 26, OldQuarter_EventScript_ClockIvoEarly
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 14
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_ClockIvoDone
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_ClockIvoIntro
+	call OldQuarter_EventScript_ClockIvoPay0
+	call OldQuarter_EventScript_ClockIvoPay1
+	call OldQuarter_EventScript_ClockIvoPay2
+	call OldQuarter_EventScript_ClockIvoPay3
+	call OldQuarter_EventScript_ClockIvoPay4
+	call OldQuarter_EventScript_ClockIvoPay5
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 6
+	special AshenBitCount
+	goto_if_eq VAR_RESULT, 6, OldQuarter_EventScript_ClockIvoAll
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox OldQuarter_Text_ClockIvoCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8006, 0, OldQuarter_EventScript_ClockIvoHint0
+	goto_if_eq VAR_0x8006, 1, OldQuarter_EventScript_ClockIvoHint1
+	goto_if_eq VAR_0x8006, 2, OldQuarter_EventScript_ClockIvoHint2
+	goto_if_eq VAR_0x8006, 3, OldQuarter_EventScript_ClockIvoHint3
+	goto_if_eq VAR_0x8006, 4, OldQuarter_EventScript_ClockIvoHint4
+	goto_if_eq VAR_0x8006, 5, OldQuarter_EventScript_ClockIvoHint5
+	release
+	end
+
+OldQuarter_EventScript_ClockIvoRet::
+	return
+
+OldQuarter_EventScript_ClockIvoPay0::
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 0
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 8
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 8
+	special AshenBitSet
+	msgbox OldQuarter_Text_ClockIvoPaid0, MSGBOX_DEFAULT
+	giveitem ITEM_QUICK_CLAW
+	return
+
+OldQuarter_EventScript_ClockIvoHint0::
+	msgbox OldQuarter_Text_ClockIvoHint0, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_ClockIvoPaid0:
+	.string "IVO: The harbour clock of\n"
+	.string "SALTGATE is going? I can hear it\l"
+	.string "from here, I swear. Take this,\n"
+	.string "for your trouble.$"
+
+OldQuarter_Text_ClockIvoHint0:
+	.string "IVO: Still stopped: the harbour\n"
+	.string "clock, on a wall near the clinic\l"
+	.string "in SALTGATE.$"
+
+OldQuarter_EventScript_ClockIvoPay1::
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 1
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 9
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 9
+	special AshenBitSet
+	msgbox OldQuarter_Text_ClockIvoPaid1, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 2
+	return
+
+OldQuarter_EventScript_ClockIvoHint1::
+	msgbox OldQuarter_Text_ClockIvoHint1, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_ClockIvoPaid1:
+	.string "IVO: The yard clock of RUSTLINE\n"
+	.string "is going? I can hear it from\l"
+	.string "here, I swear. Take this, for\n"
+	.string "your trouble.$"
+
+OldQuarter_Text_ClockIvoHint1:
+	.string "IVO: Still stopped: the yard\n"
+	.string "clock, on a wall near the clinic\l"
+	.string "in RUSTLINE.$"
+
+OldQuarter_EventScript_ClockIvoPay2::
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 10
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 10
+	special AshenBitSet
+	msgbox OldQuarter_Text_ClockIvoPaid2, MSGBOX_DEFAULT
+	giveitem ITEM_PP_UP, 2
+	return
+
+OldQuarter_EventScript_ClockIvoHint2::
+	msgbox OldQuarter_Text_ClockIvoHint2, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_ClockIvoPaid2:
+	.string "IVO: The foundry clock of THE\n"
+	.string "KILN is going? I can hear it from\l"
+	.string "here, I swear. Take this, for\n"
+	.string "your trouble.$"
+
+OldQuarter_Text_ClockIvoHint2:
+	.string "IVO: Still stopped: the foundry\n"
+	.string "clock, on a wall near the clinic\l"
+	.string "in THE KILN.$"
+
+OldQuarter_EventScript_ClockIvoPay3::
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 3
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 11
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 11
+	special AshenBitSet
+	msgbox OldQuarter_Text_ClockIvoPaid3, MSGBOX_DEFAULT
+	giveitem ITEM_METRONOME
+	return
+
+OldQuarter_EventScript_ClockIvoHint3::
+	msgbox OldQuarter_Text_ClockIvoHint3, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_ClockIvoPaid3:
+	.string "IVO: The square clock of\n"
+	.string "LANTERNROW is going? I can hear\l"
+	.string "it from here, I swear. Take this,\n"
+	.string "for your trouble.$"
+
+OldQuarter_Text_ClockIvoHint3:
+	.string "IVO: Still stopped: the square\n"
+	.string "clock, on a wall near the clinic\l"
+	.string "in LANTERNROW.$"
+
+OldQuarter_EventScript_ClockIvoPay4::
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 4
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 12
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 12
+	special AshenBitSet
+	msgbox OldQuarter_Text_ClockIvoPaid4, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_CAPSULE
+	return
+
+OldQuarter_EventScript_ClockIvoHint4::
+	msgbox OldQuarter_Text_ClockIvoHint4, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_ClockIvoPaid4:
+	.string "IVO: The pumping-station clock of\n"
+	.string "the BRINEWORKS is going? I can\l"
+	.string "hear it from here, I swear. Take\n"
+	.string "this, for your trouble.$"
+
+OldQuarter_Text_ClockIvoHint4:
+	.string "IVO: Still stopped: the\n"
+	.string "pumping-station clock, on a wall\l"
+	.string "near the clinic in the\n"
+	.string "BRINEWORKS.$"
+
+OldQuarter_EventScript_ClockIvoPay5::
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 5
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 13
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_ClockIvoRet
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 13
+	special AshenBitSet
+	msgbox OldQuarter_Text_ClockIvoPaid5, MSGBOX_DEFAULT
+	giveitem ITEM_BOTTLE_CAP
+	return
+
+OldQuarter_EventScript_ClockIvoHint5::
+	msgbox OldQuarter_Text_ClockIvoHint5, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_ClockIvoPaid5:
+	.string "IVO: The platform clock of the\n"
+	.string "SKYWAY is going? I can hear it\l"
+	.string "from here, I swear. Take this,\n"
+	.string "for your trouble.$"
+
+OldQuarter_Text_ClockIvoHint5:
+	.string "IVO: Still stopped: the platform\n"
+	.string "clock, on a wall near the clinic\l"
+	.string "in the SKYWAY.$"
+
+OldQuarter_EventScript_ClockIvoIntro::
+	msgbox OldQuarter_Text_ClockIvoIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 15
+	special AshenBitSet
+	msgbox OldQuarter_Text_ClockIvoKey, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_ClockIvoAll::
+	msgbox OldQuarter_Text_ClockIvoAll, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_eq VAR_RESULT, PARTY_SIZE, OldQuarter_EventScript_ClockIvoNoRoom
+	givemon SPECIES_KLINK, 35
+	playfanfare MUS_OBTAIN_ITEM
+	message OldQuarter_Text_ClockIvoGotKlink
+	waitmessage
+	waitfanfare
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 14
+	special AshenBitSet
+	msgbox OldQuarter_Text_ClockIvoAfter, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_ClockIvoNoRoom::
+	msgbox OldQuarter_Text_ClockIvoNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_ClockIvoDone::
+	special AshenBufferClockTime
+	msgbox OldQuarter_Text_ClockIvoDone, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_ClockIvoEarly::
+	msgbox OldQuarter_Text_ClockIvoEarly, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_ClockIvoEarly:
+	.string "IVO: Clockmaker. Was, anyway.\n"
+	.string "Every clock in this city stopped\l"
+	.string "at 3:12, and I've not had the\n"
+	.string "heart to touch one since.$"
+
+OldQuarter_Text_ClockIvoIntro:
+	.string "IVO: Every public clock in\n"
+	.string "CINDERHALL stopped at 3:12. The\l"
+	.string "pulse came down the mains and\n"
+	.string "froze the lot.\p"
+	.string "Folk say leave them. A stopped\n"
+	.string "clock's the one memorial nobody\l"
+	.string "had to pay for.\p"
+	.string "But you know what I think? The\n"
+	.string "dead didn't stop. Time didn't.\l"
+	.string "Only we did.\p"
+	.string "Six town clocks, on the walls by\n"
+	.string "the clinics: SALTGATE, RUSTLINE,\l"
+	.string "THE KILN, LANTERNROW, the\n"
+	.string "BRINEWORKS and the SKYWAY. Wind\l"
+	.string "them for me?$"
+
+OldQuarter_Text_ClockIvoKey:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}{PLAYER} received IVO's winding\n"
+	.string "key.\p"
+	.string "IVO: Gentle with the springs.\n"
+	.string "Eight years is a long sleep.$"
+
+OldQuarter_Text_ClockIvoCount:
+	.string "IVO: {STR_VAR_1} of six going. I\n"
+	.string "listen at night. I think I can\l"
+	.string "hear them.$"
+
+OldQuarter_Text_ClockIvoAll:
+	.string "IVO: All six! Every clock in the\n"
+	.string "city telling the same time again.\l"
+	.string "I never thought I'd hear it.\p"
+	.string "Here. I built a home for this one\n"
+	.string "out of the old cathedral clock\l"
+	.string "case. It's been waiting for the\n"
+	.string "right hands.$"
+
+OldQuarter_Text_ClockIvoGotKlink:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}{PLAYER} received KLINK!$"
+
+OldQuarter_Text_ClockIvoNoRoom:
+	.string "IVO: Your party's full. Make some\n"
+	.string "room and come back, the little\l"
+	.string "one isn't going anywhere.$"
+
+OldQuarter_Text_ClockIvoAfter:
+	.string "IVO: Look after it. It keeps\n"
+	.string "better time than I do these days.$"
+
+OldQuarter_Text_ClockIvoDone:
+	.string "IVO: Hear that? {STR_VAR_1}, all\n"
+	.string "over the city. Six clocks, one\l"
+	.string "time.$"
+
+@ <<< clocks

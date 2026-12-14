@@ -756,3 +756,61 @@ TheKiln_Text_Band2Gone:
 	.string "DRUM.$"
 
 @ <<< band
+
+@ >>> clocks (tools/ashen/gen_strays.py)
+TheKiln_EventScript_Clock::
+	lockall
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, TheKiln_EventScript_ClockGoing
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, TheKiln_EventScript_ClockStopped
+	msgbox TheKiln_Text_ClockWind, MSGBOX_DEFAULT
+	playse SE_BIKE_HOP
+	waitse
+	delay 20
+	playse SE_BALL_TRAY_BALL
+	waitse
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 2
+	special AshenBitSet
+	special AshenBufferClockTime
+	msgbox TheKiln_Text_ClockStarted, MSGBOX_DEFAULT
+	releaseall
+	end
+
+TheKiln_EventScript_ClockGoing::
+	special AshenBufferClockTime
+	msgbox TheKiln_Text_ClockGoing, MSGBOX_DEFAULT
+	releaseall
+	end
+
+TheKiln_EventScript_ClockStopped::
+	msgbox TheKiln_Text_ClockStopped, MSGBOX_DEFAULT
+	releaseall
+	end
+
+TheKiln_Text_ClockStopped:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the wall hangs the foundry\n"
+	.string "clock. Its hands are stopped at\l"
+	.string "3:12, rusted where they stand.$"
+
+TheKiln_Text_ClockWind:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
+	.string "{PLAYER} fits IVO's winding key\l"
+	.string "and turns it, slowly, until the\n"
+	.string "spring takes.$"
+
+TheKiln_Text_ClockStarted:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Tick. Tick. Tick. The foundry\n"
+	.string "clock of THE KILN is going again.\l"
+	.string "It reads {STR_VAR_1}.$"
+
+TheKiln_Text_ClockGoing:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The foundry clock of THE KILN\n"
+	.string "ticks away. It reads {STR_VAR_1}.$"
+
+@ <<< clocks

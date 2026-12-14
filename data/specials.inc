@@ -218,6 +218,10 @@ gSpecials::
 	def_special AshenExhibitFound
 	def_special AshenExhibitNextReward
 	def_special AshenBandTest
+	def_special AshenBitTest
+	def_special AshenBitSet
+	def_special AshenBitCount
+	def_special AshenBufferClockTime
 	def_special AshenBandSet
 	def_special AshenBandFound
 	def_special AshenBandNextReward

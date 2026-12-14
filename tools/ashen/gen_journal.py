@@ -88,6 +88,8 @@ CHAPTERS = [
         ('THE DAILY BOUT', 'goto_if_eq VAR_ASHEN_CHALLENGE_WINS, 0,', ['ORLEN\'s daily bouts won: {STR_VAR_1}.'], 'buffernumberstring STR_VAR_1, VAR_ASHEN_CHALLENGE_WINS'),
         ('THE BRASS BAND', 'setvar VAR_0x8004, 15\n\tspecial AshenBandTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of PIM\'s 6 players signed up.'], 'setvar VAR_0x8004, 20\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE FOSSIL BENCH', 'goto_if_eq VAR_ASHEN_FOSSILS, 0,', ['{STR_VAR_1} of 11 kinds of fossil revived by NAOMI.'], 'setvar VAR_0x8004, 21\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE STOPPED CLOCKS', 'goto_if_eq VAR_ASHEN_CLOCKS, 0,', ['{STR_VAR_1} of IVO\'s 6 town clocks going again.'], 'setvar VAR_0x8004, 22\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('MOST WANTED', 'goto_if_eq VAR_ASHEN_WANTED, 0,', ['{STR_VAR_1} of the 7 signatories paid out.'], 'setvar VAR_0x8004, 23\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE CORE TITAN', 'goto_if_eq VAR_ASHEN_RAID_WINS, 0,', ['Titans brought down at THE CORE: {STR_VAR_1}.'], 'buffernumberstring STR_VAR_1, VAR_ASHEN_RAID_WINS'),
         ('THE LONG TRADE', 'goto_if_eq VAR_ASHEN_BARTER, 0,', ['{STR_VAR_1} of the 7 trades made.'], 'setvar VAR_0x8004, 12\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
     ]),
@@ -143,6 +145,8 @@ void AshenLedgerCount(void)
     case 19: r = AshenLedgerBits(VarGet(VAR_ASHEN_EXHIBITS), 6); break;
     case 20: r = AshenLedgerBits(VarGet(VAR_ASHEN_BAND), 6); break;
     case 21: r = AshenLedgerBits(VarGet(VAR_ASHEN_FOSSILS), 11); break;
+    case 22: r = AshenLedgerBits(VarGet(VAR_ASHEN_CLOCKS), 6); break;
+    case 23: r = AshenLedgerBits(VarGet(VAR_ASHEN_WANTED), 7); break;
     }
     gSpecialVar_Result = r;
 }

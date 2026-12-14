@@ -1,6 +1,8 @@
 // Test harness mailbox (debug builds only). The BizHawk script ashen_test.lua writes a command into
 // gAshenHarness; the overworld runs it on the next frame the player is free to move.
 #include "global.h"
+extern bool8 gAshenScorchedBattle;
+void AshenMakeScorched(struct Pokemon *mon);
 #include "ashen_harness.h"
 #include "field_control_avatar.h"
 #include "field_screen_effect.h"
@@ -57,6 +59,11 @@ void AshenHarness_Poll(void)
         {
             bool8 shiny = TRUE;
             SetMonData(&gEnemyParty[0], MON_DATA_IS_SHINY, &shiny);
+        }
+        else if (h->item == 2) // a SCORCHED wild POKeMON (ashen_scorched.c)
+        {
+            AshenMakeScorched(&gEnemyParty[0]);
+            gAshenScorchedBattle = TRUE;
         }
         BattleSetup_StartWildBattle();
         break;

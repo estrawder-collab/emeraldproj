@@ -9,6 +9,7 @@ OldCinderhall_MapScripts::
 	.byte 0
 
 OldCinderhall_OnTransition:
+	call OldCinderhall_OnTransitionWanted
 	setflag FLAG_HIDE_CINDER_BURN
 	setflag FLAG_HIDE_CINDER_SEAL
 	setflag FLAG_HIDE_CINDER_EMBRY
@@ -514,3 +515,37 @@ OldCinderhall_EventScript_FamilyDoorStands::
 	releaseall
 	end
 @ <<< family home
+
+@ >>> wanted
+OldCinderhall_OnTransitionWanted::
+	setflag FLAG_TEMP_19
+	goto_if_lt VAR_ASHEN_STORY, 39, OldCinderhall_OnTransitionWantedEnd
+	goto_if_unset FLAG_ASHEN_BOUNTY_ALL, OldCinderhall_OnTransitionWantedEnd
+	clearflag FLAG_TEMP_19
+OldCinderhall_OnTransitionWantedEnd::
+	return
+
+OldCinderhall_EventScript_Wanted::
+	trainerbattle_single TRAINER_WANTED_ORME, OldCinderhall_Text_WantedIntro, OldCinderhall_Text_WantedDefeat
+	msgbox OldCinderhall_Text_WantedAfter, MSGBOX_AUTOCLOSE
+	end
+
+OldCinderhall_Text_WantedIntro:
+	.string "PLANNER ORME: I drew the new\n"
+	.string "city. Glass towers on this\l"
+	.string "street. A plaza where the school\l"
+	.string "was.\p"
+	.string "I come back here to see what I'd\n"
+	.string "have knocked down. I can't stop\l"
+	.string "coming back.$"
+
+OldCinderhall_Text_WantedDefeat:
+	.string "The plan is... void.$"
+
+OldCinderhall_Text_WantedAfter:
+	.string "ORME: I measured every house on\n"
+	.string "this street for demolition. Now\l"
+	.string "I'm the only one who knows how\l"
+	.string "big they were.$"
+
+@ <<< wanted

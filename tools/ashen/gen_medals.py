@@ -78,6 +78,9 @@ MEDALS = [
     ('BONE DRY', 'Revive five kinds of fossil.', 'AshenMedalPopCount(VarGet(VAR_ASHEN_FOSSILS)) >= 5'),
     ('HOMEMAKER', 'Order four pieces from the catalogue.', 'AshenMedalPopCount(VarGet(VAR_ASHEN_DECOR_OWNED)) >= 4'),
     ('TITAN FALL', 'Bring down a CORE TITAN.', 'VarGet(VAR_ASHEN_RAID_WINS) >= 1'),
+    ('CLOCKWORK', 'Wind all six town clocks for IVO.', '(VarGet(VAR_ASHEN_CLOCKS) >> 14) & 1'),
+    ('FIRST LIGHT', 'Hatch an EGG from the farmhouse nursery.', 'GetGameStat(GAME_STAT_HATCHED_EGGS) >= 1'),
+    ('MOST WANTED', 'Find all seven signatories.', '(VarGet(VAR_ASHEN_WANTED) >> 8) & 1'),
 ]
 
 
@@ -87,6 +90,7 @@ def c_source():
 #include "global.h"
 #include "event_data.h"
 #include "money.h"
+#include "overworld.h"
 #include "pokedex.h"
 #include "item.h"
 #include "constants/flags.h"

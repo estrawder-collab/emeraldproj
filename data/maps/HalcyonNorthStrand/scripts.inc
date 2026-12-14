@@ -6,6 +6,7 @@ HalcyonNorthStrand_MapScripts::
 	.byte 0
 
 HalcyonNorthStrand_OnTransition:
+	call HalcyonNorthStrand_OnTransitionWanted
 	setflag FLAG_TEMP_11
 	setflag FLAG_TEMP_12
 	setflag FLAG_TEMP_13
@@ -361,3 +362,34 @@ HalcyonNorthStrand_Text_JirachiStays:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}JIRACHI floats over the wishes,\n"
 	.string "reading them one by one.$"
 
+@ >>> wanted
+HalcyonNorthStrand_OnTransitionWanted::
+	setflag FLAG_TEMP_19
+	goto_if_lt VAR_ASHEN_STORY, 39, HalcyonNorthStrand_OnTransitionWantedEnd
+	goto_if_unset FLAG_ASHEN_BOUNTY_ALL, HalcyonNorthStrand_OnTransitionWantedEnd
+	clearflag FLAG_TEMP_19
+HalcyonNorthStrand_OnTransitionWantedEnd::
+	return
+
+HalcyonNorthStrand_EventScript_Wanted::
+	trainerbattle_single TRAINER_WANTED_BASK, HalcyonNorthStrand_Text_WantedIntro, HalcyonNorthStrand_Text_WantedDefeat
+	msgbox HalcyonNorthStrand_Text_WantedAfter, MSGBOX_AUTOCLOSE
+	end
+
+HalcyonNorthStrand_Text_WantedIntro:
+	.string "WARDEN BASK: Forty days I ran\n"
+	.string "this camp. Nine hundred and\l"
+	.string "seventeen people. “Processing”.\l"
+	.string "Nobody left without my stamp.\p"
+	.string "I came back to burn the intake\n"
+	.string "ledger. Somebody already took it.$"
+
+HalcyonNorthStrand_Text_WantedDefeat:
+	.string "Released...$"
+
+HalcyonNorthStrand_Text_WantedAfter:
+	.string "BASK: Twelve TRANSFERRED. I never\n"
+	.string "asked where. I'll tell the PRESS\l"
+	.string "everything I know. It isn't much.$"
+
+@ <<< wanted

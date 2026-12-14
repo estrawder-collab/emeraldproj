@@ -142,6 +142,9 @@ static inline bool32 IsObjectActiveOWE(struct ObjectEvent *owe)
 }
 
 static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y);
+extern bool8 gAshenScorchedBattle; // Ashen Requiem (ashen_scorched.c)
+bool32 AshenOweIsScorched(struct ObjectEvent *owe);
+void AshenMakeScorched(struct Pokemon *mon);
 static bool32 OWE_DoesOWERoamerExist(void);
 static bool32 StartWildBattleWithOWE_CheckRoamer(enum CategoryOWE category);
 static bool32 StartWildBattleWithOWE_CheckBattleFrontier(u32 headerId);
@@ -415,6 +418,10 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], speciesId, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY, &shiny);
+    // Ashen Requiem: a SCORCHED OWE (ashen_scorched.c) is tougher, and the battle says so
+    gAshenScorchedBattle = AshenOweIsScorched(owe);
+    if (gAshenScorchedBattle)
+        AshenMakeScorched(&gParties[B_TRAINER_OPPONENT_A][0]);
     
     if (StartWildBattleWithOWE_CheckBattleFrontier(headerId))
         return;

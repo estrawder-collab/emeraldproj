@@ -577,6 +577,7 @@ SaltgateDocks_EventScript_ShuttleStop::
 
 @ >>> strays (tools/ashen/gen_strays.py)
 SaltgateDocks_OnTransitionStrays::
+	call SaltgateDocks_OnTransitionMarket
 	call SaltgateDocks_OnTransitionBand
 	setvar VAR_0x8004, 0
 	special AshenStrayTest
@@ -1090,3 +1091,369 @@ SaltgateDocks_Text_Band0Gone:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}OLA went to dig out the TUBA.$"
 
 @ <<< band
+
+@ >>> clocks (tools/ashen/gen_strays.py)
+SaltgateDocks_EventScript_Clock::
+	lockall
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 0
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_ClockGoing
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_ClockStopped
+	msgbox SaltgateDocks_Text_ClockWind, MSGBOX_DEFAULT
+	playse SE_BIKE_HOP
+	waitse
+	delay 20
+	playse SE_BALL_TRAY_BALL
+	waitse
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 0
+	special AshenBitSet
+	special AshenBufferClockTime
+	msgbox SaltgateDocks_Text_ClockStarted, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SaltgateDocks_EventScript_ClockGoing::
+	special AshenBufferClockTime
+	msgbox SaltgateDocks_Text_ClockGoing, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SaltgateDocks_EventScript_ClockStopped::
+	msgbox SaltgateDocks_Text_ClockStopped, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SaltgateDocks_Text_ClockStopped:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the wall hangs the harbour\n"
+	.string "clock. Its hands are stopped at\l"
+	.string "3:12, rusted where they stand.$"
+
+SaltgateDocks_Text_ClockWind:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
+	.string "{PLAYER} fits IVO's winding key\l"
+	.string "and turns it, slowly, until the\n"
+	.string "spring takes.$"
+
+SaltgateDocks_Text_ClockStarted:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Tick. Tick. Tick. The harbour\n"
+	.string "clock of SALTGATE is going again.\l"
+	.string "It reads {STR_VAR_1}.$"
+
+SaltgateDocks_Text_ClockGoing:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The harbour clock of SALTGATE\n"
+	.string "ticks away. It reads {STR_VAR_1}.$"
+
+@ <<< clocks
+
+@ >>> market (tools/ashen/gen_strays.py)
+SaltgateDocks_OnTransitionMarket::
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	goto_if_lt VAR_ASHEN_STORY, 10, SaltgateDocks_OnTransitionMarketEnd
+	clearflag FLAG_TEMP_11
+	goto_if_lt VAR_ASHEN_STORY, 23, SaltgateDocks_OnTransitionMarketEnd
+	clearflag FLAG_TEMP_12
+	goto_if_lt VAR_ASHEN_STORY, 39, SaltgateDocks_OnTransitionMarketEnd
+	clearflag FLAG_TEMP_13
+SaltgateDocks_OnTransitionMarketEnd::
+	return
+
+SaltgateDocks_EventScript_MarketBryony::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_MarketBryonyBurn
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_MarketBryonySeal
+	msgbox SaltgateDocks_Text_MarketBryonyBefore, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketBryonyBurn::
+	msgbox SaltgateDocks_Text_MarketBryonyBurn, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketBryonySeal::
+	msgbox SaltgateDocks_Text_MarketBryonySeal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_MarketBryonyBefore:
+	.string "BRYONY: First catch I've sold\n"
+	.string "here in eight years. Mackerel.\l"
+	.string "Nothing glows. I checked them\n"
+	.string "twice with a borrowed counter.$"
+
+SaltgateDocks_Text_MarketBryonyBurn:
+	.string "BRYONY: The Covenant buys my fish\n"
+	.string "now and burns the bones at the\l"
+	.string "hearth. Odd, but they pay in\n"
+	.string "coin.$"
+
+SaltgateDocks_Text_MarketBryonySeal:
+	.string "BRYONY: The harbour master says\n"
+	.string "the bay's clean down to the\l"
+	.string "seabed. My nets came up full this\n"
+	.string "morning!$"
+
+SaltgateDocks_EventScript_MarketOtto::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_MarketOttoBurn
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_MarketOttoSeal
+	msgbox SaltgateDocks_Text_MarketOttoBefore, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketOttoBurn::
+	msgbox SaltgateDocks_Text_MarketOttoBurn, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketOttoSeal::
+	msgbox SaltgateDocks_Text_MarketOttoSeal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_MarketOttoBefore:
+	.string "OTTO: Oranges off the morning\n"
+	.string "ferry! Don't ask what they cost\l"
+	.string "me. Ask how good they smell.$"
+
+SaltgateDocks_Text_MarketOttoBurn:
+	.string "OTTO: Fruit still comes in on the\n"
+	.string "ferry. People say it tastes of\l"
+	.string "smoke now. Maybe it's the air.$"
+
+SaltgateDocks_Text_MarketOttoSeal:
+	.string "OTTO: I've planted an orange tree\n"
+	.string "in Gardenshade. FERN says the\l"
+	.string "soil will take it. Ten years and\n"
+	.string "it's Saltgate fruit.$"
+
+SaltgateDocks_EventScript_MarketWen::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_MarketWenBurn
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_MarketWenSeal
+	msgbox SaltgateDocks_Text_MarketWenBefore, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketWenBurn::
+	msgbox SaltgateDocks_Text_MarketWenBurn, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketWenSeal::
+	msgbox SaltgateDocks_Text_MarketWenSeal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_MarketWenBefore:
+	.string "WEN: Pots from the Kiln's clay.\n"
+	.string "BRAM fires them for me in the\l"
+	.string "gym's furnace when no one's\n"
+	.string "battling.$"
+
+SaltgateDocks_Text_MarketWenBurn:
+	.string "WEN: I make urns now, mostly. For\n"
+	.string "the hearth up north. It's honest\l"
+	.string "work.$"
+
+SaltgateDocks_Text_MarketWenSeal:
+	.string "WEN: Planters! Everyone wants\n"
+	.string "planters. The whole city wants\l"
+	.string "something green on the\n"
+	.string "windowsill.$"
+
+SaltgateDocks_EventScript_MarketSalim::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_MarketSalimBurn
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_MarketSalimSeal
+	msgbox SaltgateDocks_Text_MarketSalimBefore, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketSalimBurn::
+	msgbox SaltgateDocks_Text_MarketSalimBurn, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketSalimSeal::
+	msgbox SaltgateDocks_Text_MarketSalimSeal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_MarketSalimBefore:
+	.string "SALIM: Rugs from the Brineworks\n"
+	.string "looms. The twins' grandmother\l"
+	.string "still weaves. Feel that. Not a\n"
+	.string "single scorch mark.$"
+
+SaltgateDocks_Text_MarketSalimBurn:
+	.string "SALIM: Ash-grey wool is the\n"
+	.string "fashion now. I dye nothing. I\l"
+	.string "simply leave it out overnight.$"
+
+SaltgateDocks_Text_MarketSalimSeal:
+	.string "SALIM: I'm weaving a rug of the\n"
+	.string "old city map. Every street, every\l"
+	.string "name. For the Lantern Press.$"
+
+SaltgateDocks_EventScript_MarketShopper1::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_MarketShopper1Burn
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_MarketShopper1Seal
+	msgbox SaltgateDocks_Text_MarketShopper1Before, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketShopper1Burn::
+	msgbox SaltgateDocks_Text_MarketShopper1Burn, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketShopper1Seal::
+	msgbox SaltgateDocks_Text_MarketShopper1Seal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_MarketShopper1Before:
+	.string "SHOPPER: I came down from\n"
+	.string "Rustline just to walk round a\l"
+	.string "market again. I didn't even bring\n"
+	.string "money.$"
+
+SaltgateDocks_Text_MarketShopper1Burn:
+	.string "SHOPPER: The square's busy on\n"
+	.string "hearth days. People come to talk\l"
+	.string "more than to buy.$"
+
+SaltgateDocks_Text_MarketShopper1Seal:
+	.string "SHOPPER: I bought a planter, a\n"
+	.string "rug AND a fish. I've no idea how\l"
+	.string "I'll carry them home.$"
+
+SaltgateDocks_EventScript_MarketLiesl::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_MarketLieslBurn
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_MarketLieslSeal
+	msgbox SaltgateDocks_Text_MarketLieslSeal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketLieslBurn::
+	msgbox SaltgateDocks_Text_MarketLieslBurn, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketLieslSeal::
+	msgbox SaltgateDocks_Text_MarketLieslSeal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_MarketLieslBurn:
+	.string "LIESL: Ash lilies! They only grow\n"
+	.string "where something burned. Mum says\l"
+	.string "that makes them lucky.$"
+
+SaltgateDocks_Text_MarketLieslSeal:
+	.string "LIESL: Flowers from Gardenshade!\n"
+	.string "Real ones! FERN let me pick them\l"
+	.string "myself.$"
+
+SaltgateDocks_EventScript_MarketGram::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_MarketGramBurn
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_MarketGramSeal
+	msgbox SaltgateDocks_Text_MarketGramSeal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketGramBurn::
+	msgbox SaltgateDocks_Text_MarketGramBurn, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketGramSeal::
+	msgbox SaltgateDocks_Text_MarketGramSeal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_MarketGramBurn:
+	.string "GRAM: Hammers and chisels. The\n"
+	.string "Covenant builds with stone now.\l"
+	.string "Good customers. Strange songs.$"
+
+SaltgateDocks_Text_MarketGramSeal:
+	.string "GRAM: Hammers and chisels. Half\n"
+	.string "the Spire district is being\l"
+	.string "rebuilt by hand. I can't make\n"
+	.string "them fast enough.$"
+
+SaltgateDocks_EventScript_MarketShopper2::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_MarketShopper2Burn
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_MarketShopper2Seal
+	msgbox SaltgateDocks_Text_MarketShopper2Seal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketShopper2Burn::
+	msgbox SaltgateDocks_Text_MarketShopper2Burn, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketShopper2Seal::
+	msgbox SaltgateDocks_Text_MarketShopper2Seal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_MarketShopper2Burn:
+	.string "SHOPPER: Eight years nobody came\n"
+	.string "here. Now look at it. Fire or no\l"
+	.string "fire.$"
+
+SaltgateDocks_Text_MarketShopper2Seal:
+	.string "SHOPPER: Eight years nobody came\n"
+	.string "here. Now look at it.$"
+
+SaltgateDocks_EventScript_MarketShopper3::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_MarketShopper3Burn
+	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_MarketShopper3Seal
+	msgbox SaltgateDocks_Text_MarketShopper3Seal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketShopper3Burn::
+	msgbox SaltgateDocks_Text_MarketShopper3Burn, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_MarketShopper3Seal::
+	msgbox SaltgateDocks_Text_MarketShopper3Seal, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_MarketShopper3Burn:
+	.string "BOY: Mum said I could have one\n"
+	.string "thing. I want ALL the things.$"
+
+SaltgateDocks_Text_MarketShopper3Seal:
+	.string "BOY: Mum said I could have one\n"
+	.string "thing. I want ALL the things.$"
+
+@ <<< market

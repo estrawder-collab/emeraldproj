@@ -1278,3 +1278,64 @@ Brineworks_Text_Band3Gone:
 	.string "TROMBONE.$"
 
 @ <<< band
+
+@ >>> clocks (tools/ashen/gen_strays.py)
+Brineworks_EventScript_Clock::
+	lockall
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 4
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_EventScript_ClockGoing
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_EventScript_ClockStopped
+	msgbox Brineworks_Text_ClockWind, MSGBOX_DEFAULT
+	playse SE_BIKE_HOP
+	waitse
+	delay 20
+	playse SE_BALL_TRAY_BALL
+	waitse
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 4
+	special AshenBitSet
+	special AshenBufferClockTime
+	msgbox Brineworks_Text_ClockStarted, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Brineworks_EventScript_ClockGoing::
+	special AshenBufferClockTime
+	msgbox Brineworks_Text_ClockGoing, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Brineworks_EventScript_ClockStopped::
+	msgbox Brineworks_Text_ClockStopped, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Brineworks_Text_ClockStopped:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the wall hangs the\n"
+	.string "pumping-station clock. Its hands\l"
+	.string "are stopped at 3:12, rusted where\n"
+	.string "they stand.$"
+
+Brineworks_Text_ClockWind:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
+	.string "{PLAYER} fits IVO's winding key\l"
+	.string "and turns it, slowly, until the\n"
+	.string "spring takes.$"
+
+Brineworks_Text_ClockStarted:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Tick. Tick. Tick. The\n"
+	.string "pumping-station clock of the\l"
+	.string "BRINEWORKS is going again. It\n"
+	.string "reads {STR_VAR_1}.$"
+
+Brineworks_Text_ClockGoing:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The pumping-station clock of the\n"
+	.string "BRINEWORKS ticks away. It reads\l"
+	.string "{STR_VAR_1}.$"
+
+@ <<< clocks

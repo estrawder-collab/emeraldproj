@@ -363,6 +363,7 @@ Glassfields_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 Glassfields_OnTransitionStray::
+	call Glassfields_OnTransitionWanted
 	call Glassfields_OnTransitionRoamer
 	call Glassfields_OnTransitionGlass
 	call Glassfields_OnTransitionVigil
@@ -908,3 +909,36 @@ Glassfields_Text_HettyDug:
 	.string "tomorrow.$"
 
 @ <<< fossils
+
+@ >>> wanted
+Glassfields_OnTransitionWanted::
+	setflag FLAG_TEMP_19
+	goto_if_lt VAR_ASHEN_STORY, 39, Glassfields_OnTransitionWantedEnd
+	goto_if_unset FLAG_ASHEN_BOUNTY_ALL, Glassfields_OnTransitionWantedEnd
+	clearflag FLAG_TEMP_19
+Glassfields_OnTransitionWantedEnd::
+	return
+
+Glassfields_EventScript_Wanted::
+	trainerbattle_single TRAINER_WANTED_PELLAM, Glassfields_Text_WantedIntro, Glassfields_Text_WantedDefeat
+	msgbox Glassfields_Text_WantedAfter, MSGBOX_AUTOCLOSE
+	end
+
+Glassfields_Text_WantedIntro:
+	.string "TREASURER PELLAM: I paid for all\n"
+	.string "of it. The cement, the clinics,\l"
+	.string "the camp, the plan. Every receipt\l"
+	.string "in my own hand.\p"
+	.string "Out here the sand fills in your\n"
+	.string "footprints. I liked that. Until\l"
+	.string "you.$"
+
+Glassfields_Text_WantedDefeat:
+	.string "The accounts... are closed.$"
+
+Glassfields_Text_WantedAfter:
+	.string "PELLAM: Seven signatures. Mine\n"
+	.string "was the last. Go and collect. The\l"
+	.string "PRESS can have the receipts.$"
+
+@ <<< wanted

@@ -1,6 +1,7 @@
 // Ashen Requiem: the field's weather inside battles, outdoors only. RAIN (rain, thunderstorm, downpour on the map):
 // streaks slant down across the scene. FOG: dithered mist drifts sideways and the scene goes hazy. Otherwise, on a
-// burn-zone map (AshenIsBurnZoneMap): ash flakes drift down and a few embers drift up. Sprites sit at priority 3, behind
+// burn-zone map (AshenIsBurnZoneMap): ash flakes drift down and a few embers drift up. SNOW / SANDSTORM, on the map or
+// raised in battle (Snow Warning, Sand Stream, the moves): flakes tumble down / grit blows across, and go when it ends. Sprites sit at priority 3, behind
 // the POKeMON, over the scene background. Also the time of day on outdoor battle scenes: warm at evening, dark blue-grey
 // at night. No EWRAM data here (this file links before ashen_harness.c); the state is IWRAM.
 #include "global.h"
@@ -19,18 +20,23 @@
 #define ASH_TAG      0xD7B1
 #define MAX_PARTS    20
 
-enum { KIND_ASH, KIND_EMBER, KIND_RAIN, KIND_MIST };
-enum { MODE_NONE, MODE_ASH, MODE_RAIN, MODE_FOG };
+enum { KIND_ASH, KIND_EMBER, KIND_RAIN, KIND_MIST, KIND_SNOW, KIND_SAND };
+enum { MODE_NONE, MODE_ASH, MODE_RAIN, MODE_FOG, MODE_SNOW, MODE_SAND };
 
+#define MAX_WX 12
 static bool8 sAshChecked;
+static u8 sWxMode;          // the snow / sand set now on screen (MODE_NONE if none)
+static u8 sWxCount;
+static u8 sWxIds[MAX_WX];
 
 static const u16 sAshPal[16] = {
     RGB(0, 0, 0), RGB(25, 24, 23), RGB(18, 18, 17), RGB(31, 21, 7), RGB(31, 28, 17),
     RGB(22, 25, 28), RGB(15, 18, 22), RGB(27, 27, 26), RGB(23, 23, 23),
+    RGB(31, 31, 31), RGB(21, 25, 30), RGB(31, 29, 22), RGB(19, 14, 8),
 };
 
-// tile 0 ash flake, 1 ember, 2 rain streak, 3 mist (dithered)
-static const u8 sAshPix[4][8][8] = {
+// tile 0 ash flake, 1 ember, 2 rain streak, 3 mist (dithered), 4 snowflake, 5 blown grit
+static const u8 sAshPix[6][8][8] = {
     {
         {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0}, {0,0,0,2,0,0,0,0}, {0,0,2,1,1,0,0,0},
         {0,0,0,1,1,2,0,0}, {0,0,0,0,2,0,0,0}, {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0},
@@ -47,12 +53,20 @@ static const u8 sAshPix[4][8][8] = {
         {0,0,7,0,8,0,0,0}, {0,7,0,7,0,7,0,0}, {7,0,8,0,7,0,8,0}, {0,7,0,7,0,7,0,7},
         {8,0,7,0,8,0,7,0}, {0,7,0,7,0,7,0,0}, {0,0,8,0,7,0,0,0}, {0,0,0,7,0,0,0,0},
     },
+    {
+        {0,0,0,0,0,0,0,0}, {0,0,0,10,0,0,0,0}, {0,10,0,9,0,10,0,0}, {0,0,9,9,9,0,0,0},
+        {10,9,9,9,9,9,10,0}, {0,0,9,9,9,0,0,0}, {0,10,0,9,0,10,0,0}, {0,0,0,10,0,0,0,0},
+    },
+    {
+        {0,0,0,0,0,0,0,0}, {11,11,11,11,12,0,0,0}, {0,0,0,0,0,0,0,0}, {0,0,12,11,11,11,11,11},
+        {0,0,0,0,0,0,0,0}, {0,0,0,0,0,0,0,0}, {11,11,12,0,0,0,12,11}, {0,0,0,0,0,0,0,0},
+    },
 };
 
 static const struct OamData sAshOam = {
     .shape = SPRITE_SHAPE(8x8),
     .size = SPRITE_SIZE(8x8),
-    .priority = 3,
+    .priority = 1,
 };
 
 #define sX      data[0]   // 4 bits of fraction
@@ -67,7 +81,9 @@ static const union AnimCmd sAnim0[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
 static const union AnimCmd sAnim1[] = { ANIMCMD_FRAME(1, 1), ANIMCMD_END };
 static const union AnimCmd sAnim2[] = { ANIMCMD_FRAME(2, 1), ANIMCMD_END };
 static const union AnimCmd sAnim3[] = { ANIMCMD_FRAME(3, 1), ANIMCMD_END };
-static const union AnimCmd *const sAshAnims[] = { sAnim0, sAnim1, sAnim2, sAnim3 };
+static const union AnimCmd sAnim4[] = { ANIMCMD_FRAME(4, 1), ANIMCMD_END };
+static const union AnimCmd sAnim5[] = { ANIMCMD_FRAME(5, 1), ANIMCMD_END };
+static const union AnimCmd *const sAshAnims[] = { sAnim0, sAnim1, sAnim2, sAnim3, sAnim4, sAnim5 };
 
 static const struct SpriteTemplate sAshTemplate = {
     .tileTag = ASH_TAG,
@@ -88,6 +104,15 @@ static void PlaceFlake(struct Sprite *sprite, bool32 anywhere)
     case KIND_RAIN:
         sprite->sY = anywhere ? (Random() % 112) << 4 : (-8 - (Random() % 24)) << 4;
         sprite->sSpeed = 80 + Random() % 32;
+        break;
+    case KIND_SNOW:
+        sprite->sY = anywhere ? (Random() % 112) << 4 : (-8 - (Random() % 16)) << 4;
+        sprite->sSpeed = 8 + Random() % 10;
+        break;
+    case KIND_SAND:
+        sprite->sX = anywhere ? (Random() % DISPLAY_WIDTH) << 4 : (DISPLAY_WIDTH + 8 + Random() % 24) << 4;
+        sprite->sY = (Random() % 112) << 4;
+        sprite->sSpeed = 56 + Random() % 40;
         break;
     case KIND_MIST:
         sprite->sX = anywhere ? (Random() % DISPLAY_WIDTH) << 4 : -8 << 4;
@@ -111,6 +136,14 @@ static void SpriteCB_Ash(struct Sprite *sprite)
     case KIND_RAIN:
         sprite->sY += sprite->sSpeed;
         sprite->sX -= sprite->sSpeed / 2;
+        break;
+    case KIND_SNOW:
+        sprite->sX += sway / 5;
+        sprite->sY += sprite->sSpeed;
+        break;
+    case KIND_SAND:
+        sprite->sX -= sprite->sSpeed;
+        sprite->sY += sway / 10 + 2;
         break;
     case KIND_MIST:
         sprite->sX += sprite->sSpeed;
@@ -136,6 +169,8 @@ static void SpriteCB_Ash(struct Sprite *sprite)
 void AshenBattleAshReset(void)
 {
     sAshChecked = FALSE;
+    sWxMode = MODE_NONE;
+    sWxCount = 0;
 }
 
 static u32 WeatherMode(void)
@@ -151,29 +186,45 @@ static u32 WeatherMode(void)
     case WEATHER_FOG_HORIZONTAL:
     case WEATHER_FOG_DIAGONAL:
         return MODE_FOG;
+    case WEATHER_SNOW:
+        return MODE_SNOW;
+    case WEATHER_SANDSTORM:
+        return MODE_SAND;
     }
     return AshenIsBurnZoneMap() ? MODE_ASH : MODE_NONE;
 }
 
-static void StartParticles(u32 mode)
+static bool32 LoadParticleGfx(void)
 {
-    u32 i, tile, n;
+    u32 i, tile;
     struct SpriteSheet sheet;
     struct SpritePalette pal = {sAshPal, ASH_TAG};
-    static u8 tiles[4 * TILE_SIZE_4BPP] ALIGNED(4);
+    static u8 tiles[6 * TILE_SIZE_4BPP] ALIGNED(4);
 
-    for (tile = 0; tile < 4; tile++)
+    if (GetSpriteTileStartByTag(ASH_TAG) != 0xFFFF)
+        return TRUE;
+    for (tile = 0; tile < 6; tile++)
         for (i = 0; i < 32; i++)
             tiles[tile * 32 + i] = sAshPix[tile][i / 4][(i % 4) * 2] | (sAshPix[tile][i / 4][(i % 4) * 2 + 1] << 4);
     sheet.data = tiles;
     sheet.size = sizeof(tiles);
     sheet.tag = ASH_TAG;
-    if (LoadSpriteSheet(&sheet) == 0 || LoadSpritePalette(&pal) == 0xFF)
+    return LoadSpriteSheet(&sheet) != 0 && LoadSpritePalette(&pal) != 0xFF;
+}
+
+static void StartParticles(u32 mode)
+{
+    u32 i, n;
+
+    if (!LoadParticleGfx())
         return;
-    n = (mode == MODE_RAIN) ? MAX_PARTS : (mode == MODE_FOG ? 16 : 12);
+    if (mode == MODE_SNOW || mode == MODE_SAND)
+        n = MAX_WX, sWxMode = mode, sWxCount = 0;
+    else
+        n = (mode == MODE_RAIN) ? MAX_PARTS : (mode == MODE_FOG ? 16 : 12);
     for (i = 0; i < n; i++)
     {
-        u8 id = CreateSprite(&sAshTemplate, 0, 0, 0);
+        u8 id = CreateSprite(&sAshTemplate, 0, 0, 255);
         u32 kind;
         if (id == MAX_SPRITES)
             continue;
@@ -181,26 +232,63 @@ static void StartParticles(u32 mode)
             kind = KIND_RAIN;
         else if (mode == MODE_FOG)
             kind = KIND_MIST;
+        else if (mode == MODE_SNOW)
+            kind = KIND_SNOW;
+        else if (mode == MODE_SAND)
+            kind = KIND_SAND;
         else
             kind = (i < 3) ? KIND_EMBER : KIND_ASH;
         gSprites[id].sKind = kind;
         StartSpriteAnim(&gSprites[id], kind);
         PlaceFlake(&gSprites[id], TRUE);
+        if (kind == KIND_SNOW || kind == KIND_SAND)
+            sWxIds[sWxCount++] = id;
     }
+}
+
+static void StopWeatherParticles(void)
+{
+    u32 i;
+    for (i = 0; i < sWxCount; i++)
+        DestroySprite(&gSprites[sWxIds[i]]);
+    sWxCount = 0;
+    sWxMode = MODE_NONE;
+}
+
+// snow / sand raised in battle (or ended): follow gBattleWeather, outdoors or in
+static void FollowBattleWeather(void)
+{
+    u32 want = MODE_NONE;
+    if (gBattleWeather & B_WEATHER_SANDSTORM)
+        want = MODE_SAND;
+    else if (gBattleWeather & B_WEATHER_ICY_ANY)
+        want = MODE_SNOW;
+    if (want == sWxMode)
+        return;
+    StopWeatherParticles();
+    if (want != MODE_NONE)
+        StartParticles(want);
 }
 
 // every frame of BattleMainCB2
 void AshenBattleAshUpdate(void)
 {
     u32 mode;
-    if (sAshChecked)
-        return;
-    sAshChecked = TRUE;
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER))
         return;
-    mode = WeatherMode();
-    if (mode != MODE_NONE)
-        StartParticles(mode);
+    // back from the bag / party / summary screen: those freed every sprite, so start the particles again
+    if (sAshChecked && GetSpriteTileStartByTag(ASH_TAG) == 0xFFFF && (sWxCount != 0 || WeatherMode() != MODE_NONE))
+        AshenBattleAshReset();
+    if (!sAshChecked)
+    {
+        sAshChecked = TRUE;
+        mode = WeatherMode();
+        if (mode == MODE_SNOW || mode == MODE_SAND)
+            mode = MODE_NONE;   // the battle sets its own sand / snow from the map; FollowBattleWeather draws it
+        if (mode != MODE_NONE)
+            StartParticles(mode);
+    }
+    FollowBattleWeather();
 }
 
 // the battle scene's palettes (BG 2-4) by the time of day (and haze in fog), outdoors only

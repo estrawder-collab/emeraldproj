@@ -1096,6 +1096,13 @@
 #define TRAINER_STACK_RENA                 TRAINER_WARREN
 #define TRAINER_STACK_MAGDA                TRAINER_KEIRA
 #define TRAINER_STACK_TARRANT              TRAINER_JENNIFER
+#define TRAINER_WANTED_HESS                TRAINER_HITOSHI
+#define TRAINER_WANTED_LINDQVIST           TRAINER_YUJI
+#define TRAINER_WANTED_ORME                TRAINER_DAISUKE
+#define TRAINER_WANTED_KOTA                TRAINER_ATSUSHI
+#define TRAINER_WANTED_BASK                TRAINER_DREW
+#define TRAINER_WANTED_SELBY               TRAINER_LARRY
+#define TRAINER_WANTED_PELLAM              TRAINER_SHANE
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

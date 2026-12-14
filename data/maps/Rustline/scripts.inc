@@ -1274,3 +1274,61 @@ Rustline_Text_Band1Gone:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}RUSS went to dig out the CORNET.$"
 
 @ <<< band
+
+@ >>> clocks (tools/ashen/gen_strays.py)
+Rustline_EventScript_Clock::
+	lockall
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 1
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Rustline_EventScript_ClockGoing
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, Rustline_EventScript_ClockStopped
+	msgbox Rustline_Text_ClockWind, MSGBOX_DEFAULT
+	playse SE_BIKE_HOP
+	waitse
+	delay 20
+	playse SE_BALL_TRAY_BALL
+	waitse
+	setvar VAR_0x8005, VAR_ASHEN_CLOCKS
+	setvar VAR_0x8004, 1
+	special AshenBitSet
+	special AshenBufferClockTime
+	msgbox Rustline_Text_ClockStarted, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Rustline_EventScript_ClockGoing::
+	special AshenBufferClockTime
+	msgbox Rustline_Text_ClockGoing, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Rustline_EventScript_ClockStopped::
+	msgbox Rustline_Text_ClockStopped, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Rustline_Text_ClockStopped:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the wall hangs the yard clock.\n"
+	.string "Its hands are stopped at 3:12,\l"
+	.string "rusted where they stand.$"
+
+Rustline_Text_ClockWind:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
+	.string "{PLAYER} fits IVO's winding key\l"
+	.string "and turns it, slowly, until the\n"
+	.string "spring takes.$"
+
+Rustline_Text_ClockStarted:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Tick. Tick. Tick. The yard clock\n"
+	.string "of RUSTLINE is going again. It\l"
+	.string "reads {STR_VAR_1}.$"
+
+Rustline_Text_ClockGoing:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The yard clock of RUSTLINE ticks\n"
+	.string "away. It reads {STR_VAR_1}.$"
+
+@ <<< clocks

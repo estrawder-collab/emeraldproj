@@ -11,6 +11,7 @@ NorthReach_MapScripts::
 	.byte 0
 
 NorthReach_OnTransition:
+	call NorthReach_OnTransitionWanted
 	call NorthReach_OnTransitionRoamer
 	setflag FLAG_HIDE_REACH_BURN
 	setflag FLAG_HIDE_REACH_SEAL
@@ -421,3 +422,35 @@ NorthReach_OnTransitionRoamerEnd::
 	return
 
 @ <<< roamer
+
+@ >>> wanted
+NorthReach_OnTransitionWanted::
+	setflag FLAG_TEMP_19
+	goto_if_lt VAR_ASHEN_STORY, 39, NorthReach_OnTransitionWantedEnd
+	goto_if_unset FLAG_ASHEN_BOUNTY_ALL, NorthReach_OnTransitionWantedEnd
+	clearflag FLAG_TEMP_19
+NorthReach_OnTransitionWantedEnd::
+	return
+
+NorthReach_EventScript_Wanted::
+	trainerbattle_single TRAINER_WANTED_HESS, NorthReach_Text_WantedIntro, NorthReach_Text_WantedDefeat
+	msgbox NorthReach_Text_WantedAfter, MSGBOX_AUTOCLOSE
+	end
+
+NorthReach_Text_WantedIntro:
+	.string "COMPTROLLER HESS: You read the\n"
+	.string "PRESS. Then you know my name is\l"
+	.string "on page one. COMPTROLLER HESS. I\l"
+	.string "approved the budget for the\l"
+	.string "bulldozers.\p"
+	.string "I'm not going back to the city to\n"
+	.string "be stared at.$"
+
+NorthReach_Text_WantedDefeat:
+	.string "Audited...$"
+
+NorthReach_Text_WantedAfter:
+	.string "HESS: Tell the PRESS where I am.\n"
+	.string "I'm tired of the cold.$"
+
+@ <<< wanted

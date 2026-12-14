@@ -2,6 +2,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "money.h"
+#include "overworld.h"
 #include "pokedex.h"
 #include "item.h"
 #include "constants/flags.h"
@@ -10,7 +11,7 @@
 
 u32 AshenGrottoFoundMask(void);
 
-#define ASHEN_MEDAL_COUNT 62
+#define ASHEN_MEDAL_COUNT 65
 
 static bool32 AshenMedalTools(void)
 {
@@ -105,6 +106,9 @@ static bool32 AshenMedalEarned(u32 i)
     case 59: return AshenMedalPopCount(VarGet(VAR_ASHEN_FOSSILS)) >= 5;
     case 60: return AshenMedalPopCount(VarGet(VAR_ASHEN_DECOR_OWNED)) >= 4;
     case 61: return VarGet(VAR_ASHEN_RAID_WINS) >= 1;
+    case 62: return (VarGet(VAR_ASHEN_CLOCKS) >> 14) & 1;
+    case 63: return GetGameStat(GAME_STAT_HATCHED_EGGS) >= 1;
+    case 64: return (VarGet(VAR_ASHEN_WANTED) >> 8) & 1;
     }
     return FALSE;
 }

@@ -747,6 +747,41 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   ending's borrowed Route 115/119/116 tables stand for North Reach / Mirewood / Old Cinderhall); no initialised statics in
   that file (its .data is discarded). PARTY EXP BARS (party_menu.c AshenDisplayPartyExpBar): a 1-px ember line along the
   HP bar's bottom row.
+- Done: ROUND 19. HIDDEN SWEEP 2: Spillway medic 30,7 (was behind the tent), Glassfields Branden 34,90. SALTGATE MARKET
+  (`gen_market_stalls.py`, re-runnable, originals in tools/ashen/market_stalls.json): the stall awnings (gTileset_Slateport,
+  palette 9 roof pixels of 14 metatiles) are terra/cream stripes with scalloped eaves, as new metatiles used only in the
+  market box x 27-40 rows 22-34. MARKET PEOPLE (`gen_market_people.py`, after gen_market_stalls / gen_band): people come back
+  in waves, FLAG_TEMP_11 (story 10: fishwife BRYONY 30,26, fruit seller OTTO 37,26), _12 (story 23: potter WEN 29,30, rug
+  trader SALIM 36,30, a shopper 35,28), _13 (story 39: flower girl LIESL 28,34, toolmaker GRAM 36,34, two shoppers); vendors
+  stand in front of their counters facing down (under an awning they were hidden); Burn/Seal lines after the Requiem.
+  Stall awning rows are walkable and covered: never put a person there. BATTLE SNOW / SAND (ashen_battle_ash.c): follows
+  gBattleWeather every frame (B_WEATHER_SANDSTORM = blown grit, B_WEATHER_ICY_ANY = tumbling flakes, 12 sprites, gone when
+  it ends); the particles respawn after the bag / party screen (they free every sprite). Particles are OAM priority 1 /
+  subpriority 255 now: at priority 3 a battle animation left BG2 at priority 0 and they vanished. MOONLIGHT ON WATER
+  (ashen_field_embers.c AshenMoonGlintsUpdate, tag 0x1180): at night, outdoors, not in rain/fog, short glints flare on surfable
+  cells near the player. SCORCHED POKeMON (src/ashen_scorched.c): on a burn-zone map 1 OWE in 40 (ASHEN_SCORCHED_ONE_IN, a
+  hash of map / spawn cell / slot / species / level, so overworld and battle agree) is SCORCHED: embers flicker off it (tag
+  0x1181), the intro reads "A SCORCHED X appeared!", 3 perfect IVs (rest >= 15), hidden ability, holds Charcoal / Dim Ash
+  Candy / Dim Core Shard / Rare Candy. Harness `wild SPECIES LV 2` makes a scorched one. THE FARMHOUSE NURSERY
+  (`gen_daycare.py`): GRANNY FAY (Withered Walk 33,5) takes / returns POKeMON (vanilla day-care specials, chooseboxmon),
+  OLD GIDEON (47,9) hands over eggs. THE STOPPED CLOCKS (`gen_clocks.py`): CLOCKMAKER IVO (Old Quarter 22,5, story 26) gives
+  his winding key; six town clocks = bg signs on a wall by each clinic (Rustline's by the mart): Saltgate 21,19, Rustline 25,9,
+  the Kiln 12,11, Lanternrow 27,7, Brineworks 22,18, Skyway 15,7; once wound a clock reads the real time
+  (AshenBufferClockTime); pays Quick Claw, Rare Candy x2, PP Up x2, Metronome, Ability Capsule, Bottle Cap; all six = KLINK
+  lv 35. VAR_ASHEN_CLOCKS 0x4076 (wound 0-5, paid 8-13, done 14, started 15). MOST WANTED (`gen_wanted.py`, after
+  gen_bounties.py): from story 39 with the first board cleared, the Press board's AllDone path shows a second sheet: the seven
+  Renewal Plan signatories (lv 80-86, six mons, recycled HITOSHI/YUJI/DAISUKE/ATSUSHI/DREW/LARRY/SHANE): HESS North Reach,
+  LINDQVIST Mirewood, ORME Old Cinderhall, KOTA Spillway 20,4, BASK North Strand 9,5, SELBY Breakwater 16,5, PELLAM Glassfields;
+  hidden with FLAG_TEMP_19 until then; all seven = Master Ball. VAR_ASHEN_WANTED 0x4075 (paid 0-6, all 8). Generic specials
+  AshenBitTest / AshenBitSet / AshenBitCount (VAR_0x8005 = the var, VAR_0x8004 = the bit / count; Count leaves the first
+  clear bit in VAR_0x8006): new quests can use them instead of a special each. They live in ashen_letters.c after the ledger
+  under a `// Ashen Requiem: ` header (gen_journal's ledger re-write swallows anything up to the next such header).
+  REPEAT LAST BATTLE ITEM: SELECT in the battle action menu (when VAR_ASHEN_LAST_BATTLE_ITEM 0x4077, set in battle_main.c when
+  the player uses a non-ball item, is still in the bag and the bag is allowed) opens the bag, which at once uses that item
+  (AshenTryRepeatBattleItem, item_menu.c: party menu / battler), cancelling falls back to the bag. Before, SELECT only opened
+  the debug battle menu (still does when there's nothing to repeat). MEDALS 65 (CLOCKWORK, FIRST LIGHT, MOST WANTED); LEDGER
+  22 clocks, 23 wanted. PROMO: Build 18 devlog (Docs) https://claude.ai/artifact/QMztHGVdakoUaVd2hHZeTZ, teaser v6
+  (scratchpad vid/c_play6.py + make_video6.py).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1264,7 +1299,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS now; 0x407F and the vanilla "Unused Var" slots 0x406A-... are still free).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM now; 0x4078-0x407A, 0x407C-0x4081 and the vanilla "Unused Var" slots 0x406A-... are still free).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

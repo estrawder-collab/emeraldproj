@@ -168,6 +168,7 @@ AshenBounty_All::
 	end
 
 AshenBounty_AllDone::
+	goto_if_ge VAR_ASHEN_STORY, 39, EventScript_AshenWantedBoard
 	msgbox AshenBounty_Text_AllDone, MSGBOX_DEFAULT
 	releaseall
 	end

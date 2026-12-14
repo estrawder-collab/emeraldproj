@@ -107,7 +107,7 @@ open('data/layouts/layouts.json', 'w').write(json.dumps(LJ, indent=2, ensure_asc
 p = 'data/maps/Spillway/map.json'; dj = json.load(open(p)); dj['layout'] = LID
 for c in dj['connections']:
     if c['map'] == 'MAP_HALCYON_BAY': c['offset'] = 0
-POS = {'LOCALID_SPILLWAY_SUICUNE': (12, 1), 'LOCALID_SPILLWAY_MEDIC': (28, 7), 'LOCALID_SPILLWAY_ABILITY_PATCH': (8, 3)}
+POS = {'LOCALID_SPILLWAY_SUICUNE': (12, 1), 'LOCALID_SPILLWAY_MEDIC': (30, 7), 'LOCALID_SPILLWAY_ABILITY_PATCH': (8, 3)}
 for o in dj['object_events']: o['x'], o['y'] = POS[o['local_id']]
 for b in dj['bg_events']:
     if b['type'] == 'hidden_item': b['x'], b['y'] = 24, 4

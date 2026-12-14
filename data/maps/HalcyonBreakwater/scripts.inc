@@ -6,6 +6,7 @@ HalcyonBreakwater_MapScripts::
 	.byte 0
 
 HalcyonBreakwater_OnTransition:
+	call HalcyonBreakwater_OnTransitionWanted
 	setflag FLAG_HIDE_BREAKWATER_BURN
 	setflag FLAG_HIDE_BREAKWATER_SEAL
 	setflag FLAG_HIDE_BREAKWATER_ODO
@@ -307,3 +308,35 @@ HalcyonBreakwater_Text_LatiasStays:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}LATIAS hovers by the light,\n"
 	.string "watching the fog.$"
 
+@ >>> wanted
+HalcyonBreakwater_OnTransitionWanted::
+	setflag FLAG_TEMP_19
+	goto_if_lt VAR_ASHEN_STORY, 39, HalcyonBreakwater_OnTransitionWantedEnd
+	goto_if_unset FLAG_ASHEN_BOUNTY_ALL, HalcyonBreakwater_OnTransitionWantedEnd
+	clearflag FLAG_TEMP_19
+HalcyonBreakwater_OnTransitionWantedEnd::
+	return
+
+HalcyonBreakwater_EventScript_Wanted::
+	trainerbattle_single TRAINER_WANTED_SELBY, HalcyonBreakwater_Text_WantedIntro, HalcyonBreakwater_Text_WantedDefeat
+	msgbox HalcyonBreakwater_Text_WantedAfter, MSGBOX_AUTOCLOSE
+	end
+
+HalcyonBreakwater_Text_WantedIntro:
+	.string "CAPTAIN SELBY: My boats turned\n"
+	.string "back the fishing fleet that\l"
+	.string "night. “Exclusion zone.” They'd\l"
+	.string "have pulled people off the beach.\p"
+	.string "Now I wait for a boat of my own.\n"
+	.string "It hasn't come.$"
+
+HalcyonBreakwater_Text_WantedDefeat:
+	.string "Run aground.$"
+
+HalcyonBreakwater_Text_WantedAfter:
+	.string "SELBY: No boat's coming, is it.\n"
+	.string "Tell them CAPTAIN SELBY will be\l"
+	.string "at the harbour office in the\l"
+	.string "morning.$"
+
+@ <<< wanted

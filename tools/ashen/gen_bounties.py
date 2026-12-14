@@ -236,7 +236,7 @@ for i, b in enumerate(B):
     out.append('AshenBounty_Hint%d::\n\tmsgbox AshenBounty_Text_Hint%d, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n' % (n, n))
 out.append('AshenBounty_All::\n\tmsgbox AshenBounty_Text_All, MSGBOX_DEFAULT\n\tgiveitem ITEM_AMULET_COIN\n'
            '\tsetflag FLAG_ASHEN_BOUNTY_ALL\n\treleaseall\n\tend\n\n')
-out.append('AshenBounty_AllDone::\n\tmsgbox AshenBounty_Text_AllDone, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n')
+out.append('AshenBounty_AllDone::\n\tgoto_if_ge VAR_ASHEN_STORY, 39, EventScript_AshenWantedBoard\n\tmsgbox AshenBounty_Text_AllDone, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n')
 out.append('AshenBounty_Closed::\n\tmsgbox AshenBounty_Text_Closed, MSGBOX_DEFAULT\n\treleaseall\n\tend\n\n')
 
 out.append(textblock('AshenBounty_Text_Closed', BLUE + 'Notices about lost POKéMON and the price of bread. Someone has pinned up a blank sheet headed BOUNTIES.'))

@@ -737,6 +737,46 @@ void AshenFossilCount(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: generic bit specials (round 19). VAR_0x8005 = the var, VAR_0x8004 = the bit.
+#include "string_util.h"
+#include "constants/characters.h"
+
+void AshenBitTest(void)
+{
+    gSpecialVar_Result = (VarGet(gSpecialVar_0x8005) >> gSpecialVar_0x8004) & 1;
+}
+
+void AshenBitSet(void)
+{
+    VarSet(gSpecialVar_0x8005, VarGet(gSpecialVar_0x8005) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = how many of bits 0..VAR_0x8004-1 of var VAR_0x8005 are set, VAR_0x8006 = the first clear one (0xFF if none)
+void AshenBitCount(void)
+{
+    u32 i, n = 0, first = 0xFF, v = VarGet(gSpecialVar_0x8005);
+    for (i = 0; i < gSpecialVar_0x8004; i++)
+    {
+        if ((v >> i) & 1)
+            n++;
+        else if (first == 0xFF)
+            first = i;
+    }
+    gSpecialVar_Result = n;
+    gSpecialVar_0x8006 = first;
+}
+
+// THE STOPPED CLOCKS: gStringVar1 = the time now, "16:05"
+void AshenBufferClockTime(void)
+{
+    u8 *p;
+    RtcCalcLocalTime();
+    p = ConvertIntToDecimalStringN(gStringVar1, gLocalTime.hours, STR_CONV_MODE_LEFT_ALIGN, 2);
+    *p++ = CHAR_COLON;
+    ConvertIntToDecimalStringN(p, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
 void AshenReturnCaught(void);
 u32 AshenGrottoFoundMask(void);
@@ -784,6 +824,8 @@ void AshenLedgerCount(void)
     case 19: r = AshenLedgerBits(VarGet(VAR_ASHEN_EXHIBITS), 6); break;
     case 20: r = AshenLedgerBits(VarGet(VAR_ASHEN_BAND), 6); break;
     case 21: r = AshenLedgerBits(VarGet(VAR_ASHEN_FOSSILS), 11); break;
+    case 22: r = AshenLedgerBits(VarGet(VAR_ASHEN_CLOCKS), 6); break;
+    case 23: r = AshenLedgerBits(VarGet(VAR_ASHEN_WANTED), 7); break;
     }
     gSpecialVar_Result = r;
 }

@@ -477,14 +477,22 @@ AshenJournal_Ch5Skip22:
 	dynmultipush AshenJournal_Text_Ch5E23, 23
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip23:
-	goto_if_eq VAR_ASHEN_RAID_WINS, 0, AshenJournal_Ch5Skip24
+	goto_if_eq VAR_ASHEN_CLOCKS, 0, AshenJournal_Ch5Skip24
 	dynmultipush AshenJournal_Text_Ch5E24, 24
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip24:
-	goto_if_eq VAR_ASHEN_BARTER, 0, AshenJournal_Ch5Skip25
+	goto_if_eq VAR_ASHEN_WANTED, 0, AshenJournal_Ch5Skip25
 	dynmultipush AshenJournal_Text_Ch5E25, 25
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip25:
+	goto_if_eq VAR_ASHEN_RAID_WINS, 0, AshenJournal_Ch5Skip26
+	dynmultipush AshenJournal_Text_Ch5E26, 26
+	addvar VAR_0x8009, 1
+AshenJournal_Ch5Skip26:
+	goto_if_eq VAR_ASHEN_BARTER, 0, AshenJournal_Ch5Skip27
+	dynmultipush AshenJournal_Text_Ch5E27, 27
+	addvar VAR_0x8009, 1
+AshenJournal_Ch5Skip27:
 	goto_if_eq VAR_0x8009, 0, AshenJournal_Empty
 	message AshenJournal_Text_Ch5
 	waitmessage
@@ -516,6 +524,8 @@ AshenJournal_Ch5Skip25:
 	goto_if_eq VAR_RESULT, 23, AshenJournal_Ch5Read23
 	goto_if_eq VAR_RESULT, 24, AshenJournal_Ch5Read24
 	goto_if_eq VAR_RESULT, 25, AshenJournal_Ch5Read25
+	goto_if_eq VAR_RESULT, 26, AshenJournal_Ch5Read26
+	goto_if_eq VAR_RESULT, 27, AshenJournal_Ch5Read27
 	goto AshenJournal_Chapters
 
 AshenJournal_Ch5Read0::
@@ -682,15 +692,29 @@ AshenJournal_Ch5Read23::
 	goto AshenJournal_Ch5
 
 AshenJournal_Ch5Read24::
-	buffernumberstring STR_VAR_1, VAR_ASHEN_RAID_WINS
+	setvar VAR_0x8004, 22
+	special AshenLedgerCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox AshenJournal_Text_Ch5N24, MSGBOX_DEFAULT
 	goto AshenJournal_Ch5
 
 AshenJournal_Ch5Read25::
-	setvar VAR_0x8004, 12
+	setvar VAR_0x8004, 23
 	special AshenLedgerCount
 	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox AshenJournal_Text_Ch5N25, MSGBOX_DEFAULT
+	goto AshenJournal_Ch5
+
+AshenJournal_Ch5Read26::
+	buffernumberstring STR_VAR_1, VAR_ASHEN_RAID_WINS
+	msgbox AshenJournal_Text_Ch5N26, MSGBOX_DEFAULT
+	goto AshenJournal_Ch5
+
+AshenJournal_Ch5Read27::
+	setvar VAR_0x8004, 12
+	special AshenLedgerCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox AshenJournal_Text_Ch5N27, MSGBOX_DEFAULT
 	goto AshenJournal_Ch5
 
 AshenJournal_Empty::
@@ -1198,6 +1222,30 @@ AshenJournal_MedalNext60:
 AshenJournal_MedalLock61:
 	dynmultipush AshenJournal_Text_MedalLocked, 161
 AshenJournal_MedalNext61:
+	setvar VAR_0x8004, 62
+	special AshenMedalTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_MedalLock62
+	dynmultipush AshenJournal_Text_Medal62, 62
+	goto AshenJournal_MedalNext62
+AshenJournal_MedalLock62:
+	dynmultipush AshenJournal_Text_MedalLocked, 162
+AshenJournal_MedalNext62:
+	setvar VAR_0x8004, 63
+	special AshenMedalTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_MedalLock63
+	dynmultipush AshenJournal_Text_Medal63, 63
+	goto AshenJournal_MedalNext63
+AshenJournal_MedalLock63:
+	dynmultipush AshenJournal_Text_MedalLocked, 163
+AshenJournal_MedalNext63:
+	setvar VAR_0x8004, 64
+	special AshenMedalTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_MedalLock64
+	dynmultipush AshenJournal_Text_Medal64, 64
+	goto AshenJournal_MedalNext64
+AshenJournal_MedalLock64:
+	dynmultipush AshenJournal_Text_MedalLocked, 164
+AshenJournal_MedalNext64:
 	dynmultipush AshenJournal_Text_Back, 99
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto_if_eq VAR_RESULT, 0, AshenJournal_MedalRead0
@@ -1324,6 +1372,12 @@ AshenJournal_MedalNext61:
 	goto_if_eq VAR_RESULT, 160, AshenJournal_MedalHint60
 	goto_if_eq VAR_RESULT, 61, AshenJournal_MedalRead61
 	goto_if_eq VAR_RESULT, 161, AshenJournal_MedalHint61
+	goto_if_eq VAR_RESULT, 62, AshenJournal_MedalRead62
+	goto_if_eq VAR_RESULT, 162, AshenJournal_MedalHint62
+	goto_if_eq VAR_RESULT, 63, AshenJournal_MedalRead63
+	goto_if_eq VAR_RESULT, 163, AshenJournal_MedalHint63
+	goto_if_eq VAR_RESULT, 64, AshenJournal_MedalRead64
+	goto_if_eq VAR_RESULT, 164, AshenJournal_MedalHint64
 	goto AshenJournal_Chapters
 
 AshenJournal_MedalRead0::
@@ -1760,6 +1814,27 @@ AshenJournal_MedalHint61::
 	msgbox AshenJournal_Text_MedalH61, MSGBOX_DEFAULT
 	goto AshenJournal_Medals
 
+AshenJournal_MedalRead62::
+	msgbox AshenJournal_Text_MedalN62, MSGBOX_DEFAULT
+	goto AshenJournal_Medals
+AshenJournal_MedalHint62::
+	msgbox AshenJournal_Text_MedalH62, MSGBOX_DEFAULT
+	goto AshenJournal_Medals
+
+AshenJournal_MedalRead63::
+	msgbox AshenJournal_Text_MedalN63, MSGBOX_DEFAULT
+	goto AshenJournal_Medals
+AshenJournal_MedalHint63::
+	msgbox AshenJournal_Text_MedalH63, MSGBOX_DEFAULT
+	goto AshenJournal_Medals
+
+AshenJournal_MedalRead64::
+	msgbox AshenJournal_Text_MedalN64, MSGBOX_DEFAULT
+	goto AshenJournal_Medals
+AshenJournal_MedalHint64::
+	msgbox AshenJournal_Text_MedalH64, MSGBOX_DEFAULT
+	goto AshenJournal_Medals
+
 AshenJournal_Text_Ch0E0:
 	.string "To MRS. ODELL$"
 
@@ -2178,16 +2253,30 @@ AshenJournal_Text_Ch5N23:
 	.string "revived by NAOMI.$"
 
 AshenJournal_Text_Ch5E24:
-	.string "THE CORE TITAN$"
+	.string "THE STOPPED CLOCKS$"
 
 AshenJournal_Text_Ch5N24:
+	.string "{STR_VAR_1} of IVO's 6 town\n"
+	.string "clocks going again.$"
+
+AshenJournal_Text_Ch5E25:
+	.string "MOST WANTED$"
+
+AshenJournal_Text_Ch5N25:
+	.string "{STR_VAR_1} of the 7 signatories\n"
+	.string "paid out.$"
+
+AshenJournal_Text_Ch5E26:
+	.string "THE CORE TITAN$"
+
+AshenJournal_Text_Ch5N26:
 	.string "Titans brought down at THE CORE:\n"
 	.string "{STR_VAR_1}.$"
 
-AshenJournal_Text_Ch5E25:
+AshenJournal_Text_Ch5E27:
 	.string "THE LONG TRADE$"
 
-AshenJournal_Text_Ch5N25:
+AshenJournal_Text_Ch5N27:
 	.string "{STR_VAR_1} of the 7 trades made.$"
 
 AshenJournal_Text_Ch5:
@@ -2872,6 +2961,39 @@ AshenJournal_Text_MedalH61:
 	.string "Not yet earned. Bring down a CORE\n"
 	.string "TITAN.$"
 
+AshenJournal_Text_Medal62:
+	.string "CLOCKWORK$"
+
+AshenJournal_Text_MedalN62:
+	.string "CLOCKWORK. Wind all six town\n"
+	.string "clocks for IVO. Earned.$"
+
+AshenJournal_Text_MedalH62:
+	.string "Not yet earned. Wind all six town\n"
+	.string "clocks for IVO.$"
+
+AshenJournal_Text_Medal63:
+	.string "FIRST LIGHT$"
+
+AshenJournal_Text_MedalN63:
+	.string "FIRST LIGHT. Hatch an EGG from\n"
+	.string "the farmhouse nursery. Earned.$"
+
+AshenJournal_Text_MedalH63:
+	.string "Not yet earned. Hatch an EGG from\n"
+	.string "the farmhouse nursery.$"
+
+AshenJournal_Text_Medal64:
+	.string "MOST WANTED$"
+
+AshenJournal_Text_MedalN64:
+	.string "MOST WANTED. Find all seven\n"
+	.string "signatories. Earned.$"
+
+AshenJournal_Text_MedalH64:
+	.string "Not yet earned. Find all seven\n"
+	.string "signatories.$"
+
 AshenJournal_Text_MedalLocked:
 	.string "??? (locked)$"
 
@@ -2879,7 +3001,7 @@ AshenJournal_Text_ChMedals:
 	.string "MEDALS$"
 
 AshenJournal_Text_MedalsOpen:
-	.string "MEDALS: {STR_VAR_1} of 62 earned.$"
+	.string "MEDALS: {STR_VAR_1} of 65 earned.$"
 
 AshenJournal_Text_Close:
 	.string "CLOSE$"

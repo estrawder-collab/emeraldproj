@@ -138,7 +138,7 @@ open(LAYOUT, 'wb').write(struct.pack('<%dH' % (W * H), *[v for row in out for v 
 p = 'data/maps/Glassfields/map.json'; dj = json.load(open(p))
 POS = {'LOCALID_GLASS_GIRL': (23, 8, None), 'LOCALID_GLASS_BEAU': (21, 47, None),
        'LOCALID_GLASS_HEIDI': (24, 51, None), 'LOCALID_GLASS_BECKY': (22, 70, None),
-       'LOCALID_GLASS_BRYAN': (22, 82, None), 'LOCALID_GLASS_BRANDEN': (35, 90, None),
+       'LOCALID_GLASS_BRYAN': (22, 82, None), 'LOCALID_GLASS_BRANDEN': (34, 90, None),
        'LOCALID_GLASS_CELINA': (12, 128, None), 'LOCALID_GLASS_SCAVENGER': (10, 90, None),
        'LOCALID_GLASS_TRUCKER': (22, 110, None), 'LOCALID_GLASS_HIKER': (12, 56, None),
        'LOCALID_GLASS_BERRY_TREE_5': (25, 22, None), 'LOCALID_GLASS_BERRY_TREE_6': (26, 22, None),

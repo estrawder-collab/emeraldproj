@@ -510,3 +510,102 @@ void AshenGeigerUpdate(void)
         n++;
     }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: MOONLIGHT ON THE WATER. At night, on outdoor water near the player, short glints of moonlight flare and
+// fade (a thin bright dash that widens, then dims). Not in rain or fog. DNS light colours, so they stay bright at night.
+// Called from OverworldBasic.
+#define TAG_ASHEN_MOONGLINT 0x1180
+#define MAX_MOONGLINTS 6
+
+static const u32 sMoonGlintGfx[] = {
+    // 0 a dot, 1 a short dash, 2 a long dash with a bright core
+    0x00000000, 0x00000000, 0x00000000, 0x00020000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00222000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x03221230, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+static const u16 sMoonGlintPal[16] = {RGB(0, 0, 0), L(RGB(31, 31, 31)), L(RGB(24, 28, 31)), L(RGB(16, 21, 27))};
+static const struct SpriteSheet sMoonGlintSheet = {sMoonGlintGfx, sizeof(sMoonGlintGfx), TAG_ASHEN_MOONGLINT};
+static const struct SpritePalette sMoonGlintPalette = {sMoonGlintPal, TAG_ASHEN_MOONGLINT};
+static void SpriteCB_MoonGlint(struct Sprite *sprite);
+static const struct SpriteTemplate sMoonGlintTemplate = {
+    .tileTag = TAG_ASHEN_MOONGLINT,
+    .paletteTag = TAG_ASHEN_MOONGLINT,
+    .oam = &sEmberOam,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_MoonGlint,
+};
+#define mAge  data[0]
+#define mLife data[1]
+
+static u8 sMoonGlintTimer;
+
+static void SpriteCB_MoonGlint(struct Sprite *sprite)
+{
+    u32 t, tile;
+    if (++sprite->mAge >= sprite->mLife)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    t = sprite->mAge * 8 / sprite->mLife;   // 0-7
+    tile = (t == 0 || t == 7) ? 0 : ((t == 1 || t == 6) ? 1 : 2);
+    sprite->oam.tileNum = sprite->sheetTileStart + tile;
+}
+
+void AshenMoonGlintsUpdate(void)
+{
+    u32 i, n = 0, tries;
+    s16 x, y;
+    u8 spriteId, w;
+    struct Sprite *s;
+    if (++sMoonGlintTimer < 10)
+        return;
+    sMoonGlintTimer = Random() % 6;
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS) || !MapHasNaturalLight(gMapHeader.mapType)
+     || GetTimeOfDay() != TIME_NIGHT)
+        return;
+    w = gWeatherPtr->currWeather;
+    if (w == WEATHER_RAIN || w == WEATHER_RAIN_THUNDERSTORM || w == WEATHER_DOWNPOUR
+     || w == WEATHER_FOG_HORIZONTAL || w == WEATHER_FOG_DIAGONAL || w == WEATHER_UNDERWATER_BUBBLES)
+        return;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse)
+        {
+            n += 0x100;
+            if (gSprites[i].callback == SpriteCB_MoonGlint)
+                n++;
+        }
+    }
+    if ((n & 0xFF) >= MAX_MOONGLINTS || (n >> 8) > 48)
+        return;
+    for (tries = 0; tries < 4; tries++)
+    {
+        x = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.x - 7 + (s16)(Random() % 15);
+        y = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y - 5 + (s16)(Random() % 11);
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(x, y)))
+            break;
+    }
+    if (tries == 4)
+        return;
+    if (GetSpriteTileStartByTag(TAG_ASHEN_MOONGLINT) == 0xFFFF && LoadSpriteSheet(&sMoonGlintSheet) == 0)
+        return;
+    if (IndexOfSpritePaletteTag(TAG_ASHEN_MOONGLINT) == 0xFF)
+    {
+        if (LoadSpritePalette(&sMoonGlintPalette) == 0xFF)
+            return;
+        UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_MOONGLINT));
+    }
+    SetSpritePosToOffsetMapCoords(&x, &y, 8, 8);
+    spriteId = CreateSprite(&sMoonGlintTemplate, x + (s16)(Random() % 10) - 5, y + (s16)(Random() % 10) - 5, 4);
+    if (spriteId == MAX_SPRITES)
+        return;
+    s = &gSprites[spriteId];
+    s->coordOffsetEnabled = TRUE;
+    s->mAge = 0;
+    s->mLife = 36 + Random() % 30;
+    SpriteCB_MoonGlint(s);
+}

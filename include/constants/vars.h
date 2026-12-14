@@ -136,9 +136,9 @@
 #define VAR_ROUTE119_STATE                               0x4072
 #define VAR_ASHEN_RAID_WINS                              0x4073 // Ashen Requiem: the Core titan, clears
 #define VAR_ROUTE121_STATE                               0x4074
-#define VAR_ROUTE122_STATE                               0x4075 // Unused Var
-#define VAR_ROUTE123_STATE                               0x4076 // Unused Var
-#define VAR_ROUTE124_STATE                               0x4077 // Unused Var
+#define VAR_ASHEN_WANTED                                 0x4075 // Ashen Requiem: MOST WANTED board (paid 0-6, all 8)
+#define VAR_ASHEN_CLOCKS                                 0x4076 // Ashen Requiem: THE STOPPED CLOCKS (wound 0-5, paid 8-13, done 14, started 15)
+#define VAR_ASHEN_LAST_BATTLE_ITEM                       0x4077 // Ashen Requiem: the last item used in battle (repeat button)
 #define VAR_ROUTE125_STATE                               0x4078 // Unused Var
 #define VAR_ROUTE126_STATE                               0x4079 // Unused Var
 #define VAR_ROUTE127_STATE                               0x407A // Unused Var

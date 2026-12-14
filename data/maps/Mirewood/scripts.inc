@@ -11,6 +11,7 @@ Mirewood_MapScripts::
 	.byte 0
 
 Mirewood_OnTransition:
+	call Mirewood_OnTransitionWanted
 	call Mirewood_OnTransitionRoamer
 	setflag FLAG_HIDE_MIRE_BURN
 	setflag FLAG_HIDE_MIRE_SEAL
@@ -430,3 +431,36 @@ Mirewood_OnTransitionRoamerEnd::
 	return
 
 @ <<< roamer
+
+@ >>> wanted
+Mirewood_OnTransitionWanted::
+	setflag FLAG_TEMP_19
+	goto_if_lt VAR_ASHEN_STORY, 39, Mirewood_OnTransitionWantedEnd
+	goto_if_unset FLAG_ASHEN_BOUNTY_ALL, Mirewood_OnTransitionWantedEnd
+	clearflag FLAG_TEMP_19
+Mirewood_OnTransitionWantedEnd::
+	return
+
+Mirewood_EventScript_Wanted::
+	trainerbattle_single TRAINER_WANTED_LINDQVIST, Mirewood_Text_WantedIntro, Mirewood_Text_WantedDefeat
+	msgbox Mirewood_Text_WantedAfter, MSGBOX_AUTOCLOSE
+	end
+
+Mirewood_Text_WantedIntro:
+	.string "DR. LINDQVIST: I wrote the clinic\n"
+	.string "pledges. “No radiation found.” I\l"
+	.string "signed four hundred of them.\p"
+	.string "The coolant ran into this swamp.\n"
+	.string "Somehow this is the only place I\l"
+	.string "can sleep.$"
+
+Mirewood_Text_WantedDefeat:
+	.string "Diagnosis: beaten.$"
+
+Mirewood_Text_WantedAfter:
+	.string "LINDQVIST: Four hundred pledges.\n"
+	.string "I remember every name. That's my\l"
+	.string "sentence, whatever the court\l"
+	.string "says.$"
+
+@ <<< wanted

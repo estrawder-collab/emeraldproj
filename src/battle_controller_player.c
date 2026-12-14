@@ -96,6 +96,8 @@ static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId batt
 static u32 CheckTargetTypeEffectiveness(enum BattlerId battler);
 static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum BattlerId battler);
 static void AshenColorMoveNames(enum BattlerId battler, u32 target);
+extern bool8 gAshenRepeatBattleItem; // Ashen Requiem (item_menu.c)
+bool32 AshenCanRepeatBattleItem(void);
 
 enum
 {
@@ -414,6 +416,15 @@ static void HandleInputChooseAction(enum BattlerId battler)
         PlaySE(SE_SELECT);
         TryHideLastUsedBall();
         BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_RUN, 0);
+        BtlController_Complete(battler);
+    }
+    // Ashen Requiem: SELECT uses the last item used in battle again (the bag opens straight into its party menu)
+    else if (JOY_NEW(SELECT_BUTTON) && AshenCanRepeatBattleItem())
+    {
+        PlaySE(SE_SELECT);
+        TryHideLastUsedBall();
+        gAshenRepeatBattleItem = TRUE;
+        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_USE_ITEM, 0);
         BtlController_Complete(battler);
     }
     else if (DEBUG_BATTLE_MENU == TRUE && JOY_NEW(SELECT_BUTTON))

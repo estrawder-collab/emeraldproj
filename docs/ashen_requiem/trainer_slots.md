@@ -241,3 +241,10 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_LUIS | TRAINER_CHALLENGE_B | Brineworks, the daily bout (ORLEN) |
 | TRAINER_SPENCER | TRAINER_CHALLENGE_C | Brineworks, the daily bout (ORLEN) |
 | TRAINER_ROLAND | TRAINER_CHALLENGE_D | Brineworks, the daily bout (ORLEN) |
+| TRAINER_HITOSHI | TRAINER_WANTED_HESS | NorthReach (Halcyon signatory, MOST WANTED) |
+| TRAINER_YUJI | TRAINER_WANTED_LINDQVIST | Mirewood (Halcyon signatory, MOST WANTED) |
+| TRAINER_DAISUKE | TRAINER_WANTED_ORME | OldCinderhall (Halcyon signatory, MOST WANTED) |
+| TRAINER_ATSUSHI | TRAINER_WANTED_KOTA | Spillway (Halcyon signatory, MOST WANTED) |
+| TRAINER_DREW | TRAINER_WANTED_BASK | HalcyonNorthStrand (Halcyon signatory, MOST WANTED) |
+| TRAINER_LARRY | TRAINER_WANTED_SELBY | HalcyonBreakwater (Halcyon signatory, MOST WANTED) |
+| TRAINER_SHANE | TRAINER_WANTED_PELLAM | Glassfields (Halcyon signatory, MOST WANTED) |
