@@ -354,8 +354,9 @@ OldQuarter_Gym_Text_TakaoPost:
 	.string "candle for every acolyte you beat.$"
 
 OldQuarter_Gym_Text_JocelynIntro:
-	.string "Tea with the departed? Steep a\n"
-	.string "little longer, dear!$"
+	.string "Tea with the departed? OSRIC lets\n"
+	.string "us set a cup for each of them.\l"
+	.string "Steep a little longer, dear!$"
 
 OldQuarter_Gym_Text_JocelynDefeat:
 	.string "Oversteeped...$"
@@ -365,8 +366,9 @@ OldQuarter_Gym_Text_JocelynPost:
 	.string "ghosts. It's their home.$"
 
 OldQuarter_Gym_Text_LauraIntro:
-	.string "I sing hymns to the ghosts.\n"
-	.string "They sing back. Listen!$"
+	.string "I sing the names of the four\n"
+	.string "hundred and twelve. The ghosts\l"
+	.string "sing back. Listen!$"
 
 OldQuarter_Gym_Text_LauraDefeat:
 	.string "The hymn is over.$"
@@ -376,8 +378,9 @@ OldQuarter_Gym_Text_LauraPost:
 	.string "POKéMON move first in there.$"
 
 OldQuarter_Gym_Text_CristianIntro:
-	.string "I keep the graves tidy. And the\n"
-	.string "challengers out!$"
+	.string "I dug half the graves in the OLD\n"
+	.string "QUARTER that winter. I keep them\l"
+	.string "tidy, and the challengers out!$"
 
 OldQuarter_Gym_Text_CristianDefeat:
 	.string "Swept away.$"
@@ -387,8 +390,8 @@ OldQuarter_Gym_Text_CristianPost:
 	.string "Osric lets them. He says all are\lwelcome in a house of mourning.$"
 
 OldQuarter_Gym_Text_LilithIntro:
-	.string "Do you believe in curses? You\n"
-	.string "will in a moment!$"
+	.string "Do you believe in curses?\n"
+	.string "Everyone in CINDERHALL does now!$"
 
 OldQuarter_Gym_Text_LilithDefeat:
 	.string "Cursed myself...$"

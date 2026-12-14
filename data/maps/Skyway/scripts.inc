@@ -2,6 +2,7 @@
 @ (Calloway invites you onto the Director's car). The Halcyon cordon in front of the gym goes once Skye wakes you (29).
 
 Skyway_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Skyway_OnTransitionPhoto
 	.byte 0
 
 Skyway_EventScript_ArrivalScene::
@@ -343,3 +344,44 @@ Skyway_Text_LetterPlain:
 	.string "still check, out of habit.$"
 
 @ <<< last post
+
+@ >>> photos (tools/ashen/gen_strays.py)
+Skyway_OnTransitionPhoto::
+	setvar VAR_0x8004, 5
+	special AshenPhotoTest
+	goto_if_eq VAR_RESULT, FALSE, Skyway_OnTransitionPhotoEnd
+	setflag FLAG_TEMP_1F
+Skyway_OnTransitionPhotoEnd::
+	return
+
+Skyway_EventScript_Photo::
+	lock
+	msgbox Skyway_Text_PhotoOpen, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox Skyway_Text_PhotoShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenPhotoSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_PHOTO_SKYWAY
+	msgbox Skyway_Text_PhotoTaken, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_Text_PhotoOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
+	.string "seams. LANTERN PRESS is stamped\l"
+	.string "on the flap. Inside, one\n"
+	.string "photograph, sealed in a sleeve.$"
+
+Skyway_Text_PhotoShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The cable cars strung with paper\n"
+	.string "lanterns over the ravine,\l"
+	.string "fireworks behind the pylons.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the back, in pencil: “NEW\n"
+	.string "YEAR'S EVE, THE SKYWAY. INES, for\l"
+	.string "the PRESS.”$"
+
+Skyway_Text_PhotoTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
+
+@ <<< photos

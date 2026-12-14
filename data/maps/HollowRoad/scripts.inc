@@ -60,8 +60,8 @@ HollowRoad_EventScript_SouthSign::
 	end
 
 HollowRoad_Text_IvanIntro:
-	.string "Nothing bites in the canal anymore.\n"
-	.string "Except my POKéMON!$"
+	.string "Nothing lives in the dead lake\n"
+	.string "anymore. Except my POKéMON!$"
 
 HollowRoad_Text_IvanDefeat:
 	.string "Line snapped.$"
@@ -83,8 +83,9 @@ HollowRoad_Text_DarianPost:
 	.string "have the same date.$"
 
 HollowRoad_Text_BillyIntro:
-	.string "I'm not scared of the woods! I'm\n"
-	.string "not! Battle me to prove it!$"
+	.string "I'm not scared of HOLLOW WOOD!\n"
+	.string "Even if it burned from the inside\l"
+	.string "out! Battle me to prove it!$"
 
 HollowRoad_Text_BillyDefeat:
 	.string "Okay, maybe I'm a little scared.$"

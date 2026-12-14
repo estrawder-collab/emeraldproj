@@ -183,14 +183,21 @@ def wild_entries():
 def main():
     DEX['AEGISLASH_BLADE'] = DEX['AEGISLASH_SHIELD']
     for sp, lines in wild_entries().items(): DEX[sp] = lines
+    from dex_more_notes import MORE     # round 7: gifts, trade evolutions, legendaries, Wonder Trade favourites
+    for sp, note in MORE.items():
+        if sp in DEX: continue
+        lines = wrap(note)
+        assert len(lines) <= 4, (sp, lines)
+        DEX[sp] = (lines + [''] * 4)[:4]
     files = sorted(glob.glob('src/data/pokemon/species_info/*.h'))
     srcs = {f: open(f).read() for f in files if not f.endswith('shared_dex_text.h')}
     for sp, lines in DEX.items():
         assert len(lines) == 4 and all(len(l) <= 42 for l in lines), (sp, [len(l) for l in lines])
         body = '\n'.join('            "%s%s"' % (l.replace('"', '\\"'), '\\n' if k < 3 else '') for k, l in enumerate(lines))
         done = False
+        exact = any(re.search(r'\[SPECIES_%s\]\s*=' % sp, s) for s in srcs.values())
         for f, s in srcs.items():
-            m = re.search(r'\[SPECIES_%s\]\s*=' % sp, s)
+            m = re.search(r'\[SPECIES_%s\]\s*=' % sp, s) if exact else re.search(r'\[SPECIES_%s_\w+\]\s*=' % sp, s)
             if not m: continue
             nxt = re.compile(r'\[SPECIES_\w+\]\s*=').search(s, m.end())
             end = nxt.start() if nxt else len(s)

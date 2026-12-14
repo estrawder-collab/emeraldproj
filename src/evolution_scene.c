@@ -697,7 +697,7 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_INTRO_SOUND:
         if (EvoScene_IsMonAnimFinished(sEvoStructPtr->preEvoSpriteId))
         {
-            PlaySE(MUS_EVOLUTION_INTRO);
+            PlaySE(MUS_ASHEN_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
         break;
@@ -1130,7 +1130,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         if (IsCryFinished())
         {
             m4aSongNumStop(MUS_ASHEN_EVOLUTION);
-            PlaySE(MUS_EVOLUTION_INTRO);
+            PlaySE(MUS_ASHEN_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
         break;

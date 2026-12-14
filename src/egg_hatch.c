@@ -562,7 +562,7 @@ static void Task_EggHatchPlayBGM(u8 taskId)
     }
 
     if (gTasks[taskId].tTimer == 1)
-        PlayBGM(MUS_EVOLUTION_INTRO);
+        PlayBGM(MUS_ASHEN_EVOLUTION_INTRO);
 
     if (gTasks[taskId].tTimer > 60)
     {

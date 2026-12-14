@@ -687,3 +687,287 @@ Lanternrow_Text_DispatcherDoneToday:
 	.string "always something.$"
 
 @ <<< jobs
+
+@ >>> photos (tools/ashen/gen_strays.py)
+Lanternrow_EventScript_Ines::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 14
+	special AshenPhotoTest
+	goto_if_eq VAR_RESULT, TRUE, Lanternrow_EventScript_InesDone
+Lanternrow_EventScript_InesLoop::
+	special AshenPhotoNextReward
+	goto_if_eq VAR_RESULT, 6, Lanternrow_EventScript_InesCount
+	copyvar VAR_0x8009, VAR_0x8005   @ giveitem uses 0x8006 and 0x8007
+	goto_if_eq VAR_RESULT, 0, Lanternrow_EventScript_InesThank0
+	goto_if_eq VAR_RESULT, 1, Lanternrow_EventScript_InesThank1
+	goto_if_eq VAR_RESULT, 2, Lanternrow_EventScript_InesThank2
+	goto_if_eq VAR_RESULT, 3, Lanternrow_EventScript_InesThank3
+	goto_if_eq VAR_RESULT, 4, Lanternrow_EventScript_InesThank4
+	goto_if_eq VAR_RESULT, 5, Lanternrow_EventScript_InesThank5
+	end
+
+Lanternrow_EventScript_InesThank0::
+	msgbox Lanternrow_Text_InesThank0, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_InesPay
+
+Lanternrow_EventScript_InesThank1::
+	msgbox Lanternrow_Text_InesThank1, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_InesPay
+
+Lanternrow_EventScript_InesThank2::
+	msgbox Lanternrow_Text_InesThank2, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_InesPay
+
+Lanternrow_EventScript_InesThank3::
+	msgbox Lanternrow_Text_InesThank3, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_InesPay
+
+Lanternrow_EventScript_InesThank4::
+	msgbox Lanternrow_Text_InesThank4, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_InesPay
+
+Lanternrow_EventScript_InesThank5::
+	msgbox Lanternrow_Text_InesThank5, MSGBOX_DEFAULT
+	goto Lanternrow_EventScript_InesPay
+
+Lanternrow_EventScript_InesPay::
+	goto_if_eq VAR_0x8009, 1, Lanternrow_EventScript_InesPay1
+	goto_if_eq VAR_0x8009, 2, Lanternrow_EventScript_InesPay2
+	goto_if_eq VAR_0x8009, 3, Lanternrow_EventScript_InesPay3
+	goto_if_eq VAR_0x8009, 4, Lanternrow_EventScript_InesPay4
+	goto_if_eq VAR_0x8009, 5, Lanternrow_EventScript_InesPay5
+	goto_if_eq VAR_0x8009, 6, Lanternrow_EventScript_InesPay6
+	end
+
+Lanternrow_EventScript_InesPay1::
+	giveitem ITEM_NUGGET
+	goto Lanternrow_EventScript_InesLoop
+
+Lanternrow_EventScript_InesPay2::
+	giveitem ITEM_PP_UP, 2
+	goto Lanternrow_EventScript_InesLoop
+
+Lanternrow_EventScript_InesPay3::
+	giveitem ITEM_RARE_CANDY, 3
+	goto Lanternrow_EventScript_InesLoop
+
+Lanternrow_EventScript_InesPay4::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto Lanternrow_EventScript_InesLoop
+
+Lanternrow_EventScript_InesPay5::
+	giveitem ITEM_BIG_NUGGET
+	goto Lanternrow_EventScript_InesLoop
+
+Lanternrow_EventScript_InesPay6::
+	giveitem ITEM_BOTTLE_CAP
+	goto Lanternrow_EventScript_InesFinal
+
+Lanternrow_EventScript_InesFinal::
+	msgbox Lanternrow_Text_InesFinal, MSGBOX_DEFAULT
+	givemon SPECIES_SMEARGLE, 30
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Lanternrow_EventScript_InesNoRoom
+	setvar VAR_0x8004, 14
+	special AshenPhotoSet
+	playfanfare MUS_OBTAIN_ITEM
+	message Lanternrow_Text_InesGotSmeargle
+	waitmessage
+	waitfanfare
+	msgbox Lanternrow_Text_InesBye, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesNoRoom::
+	msgbox Lanternrow_Text_InesNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesCount::
+	goto_if_eq VAR_0x8005, 6, Lanternrow_EventScript_InesFinal
+	special AshenPhotoFound
+	goto_if_eq VAR_RESULT, 0, Lanternrow_EventScript_InesIntro
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Lanternrow_Text_InesCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, Lanternrow_EventScript_InesHint0
+	goto_if_eq VAR_0x8005, 1, Lanternrow_EventScript_InesHint1
+	goto_if_eq VAR_0x8005, 2, Lanternrow_EventScript_InesHint2
+	goto_if_eq VAR_0x8005, 3, Lanternrow_EventScript_InesHint3
+	goto_if_eq VAR_0x8005, 4, Lanternrow_EventScript_InesHint4
+	goto_if_eq VAR_0x8005, 5, Lanternrow_EventScript_InesHint5
+	release
+	end
+
+Lanternrow_EventScript_InesIntro::
+	msgbox Lanternrow_Text_InesIntro, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesHint0::
+	msgbox Lanternrow_Text_InesHint0, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesHint1::
+	msgbox Lanternrow_Text_InesHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesHint2::
+	msgbox Lanternrow_Text_InesHint2, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesHint3::
+	msgbox Lanternrow_Text_InesHint3, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesHint4::
+	msgbox Lanternrow_Text_InesHint4, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesHint5::
+	msgbox Lanternrow_Text_InesHint5, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_InesDone::
+	msgbox Lanternrow_Text_InesDone, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_InesIntro:
+	.string "INES: I ran the PRESS photo desk.\n"
+	.string "Before.\p"
+	.string "The week of 03:12 I printed a\n"
+	.string "whole year of CINDERHALL for a\l"
+	.string "special edition. Weddings,\n"
+	.string "markets, the fair, the trains.\p"
+	.string "The prints went out on the\n"
+	.string "evacuation buses in courier\l"
+	.string "satchels. The buses dumped their\n"
+	.string "loads to fit more people.\p"
+	.string "I don't blame them. But the\n"
+	.string "satchels are still out there\l"
+	.string "somewhere, in the burn zone.\p"
+	.string "If you find one, bring me the\n"
+	.string "print. I want people to remember\l"
+	.string "the city had a face.$"
+
+Lanternrow_Text_InesThank0:
+	.string "INES: The high line, six in the\n"
+	.string "morning. My husband's on that\l"
+	.string "train, fourth window. He always\n"
+	.string "waved.\p"
+	.string "INES: Thank you. Take this. It's\n"
+	.string "not much against what this is\l"
+	.string "worth to me.$"
+
+Lanternrow_Text_InesThank1:
+	.string "INES: The Bloom Fair! FERN judged\n"
+	.string "the roses that year. She gave\l"
+	.string "everyone first prize.\p"
+	.string "INES: Thank you. Take this. It's\n"
+	.string "not much against what this is\l"
+	.string "worth to me.$"
+
+Lanternrow_Text_InesThank2:
+	.string "INES: KILN ROW. Look at them\n"
+	.string "laughing. BRAM's the tall one\l"
+	.string "with the flask. He'll deny it.\p"
+	.string "INES: Thank you. Take this. It's\n"
+	.string "not much against what this is\l"
+	.string "worth to me.$"
+
+Lanternrow_Text_InesThank3:
+	.string "INES: The north road on a Friday.\n"
+	.string "That bus was full of kids going\l"
+	.string "to camp. They got back on Sunday.\n"
+	.string "They were lucky.\p"
+	.string "INES: Thank you. Take this. It's\n"
+	.string "not much against what this is\l"
+	.string "worth to me.$"
+
+Lanternrow_Text_InesThank4:
+	.string "INES: The sea wall. You could see\n"
+	.string "the bottom then. The twins are in\l"
+	.string "this one, I think. Somewhere in\n"
+	.string "the splash.\p"
+	.string "INES: Thank you. Take this. It's\n"
+	.string "not much against what this is\l"
+	.string "worth to me.$"
+
+Lanternrow_Text_InesThank5:
+	.string "INES: New Year on the SKYWAY.\n"
+	.string "Everyone said it was going to be\l"
+	.string "a good year.\p"
+	.string "INES: Thank you. Take this. It's\n"
+	.string "not much against what this is\l"
+	.string "worth to me.$"
+
+Lanternrow_Text_InesCount:
+	.string "INES: {STR_VAR_1} of the six\n"
+	.string "prints are back on my desk.$"
+
+Lanternrow_Text_InesHint0:
+	.string "INES: One of the buses went on\n"
+	.string "the OLD RAIL BRIDGE. There may be\l"
+	.string "a satchel there.$"
+
+Lanternrow_Text_InesHint1:
+	.string "INES: One of the buses went in\n"
+	.string "GARDENSHADE. There may be a\l"
+	.string "satchel there.$"
+
+Lanternrow_Text_InesHint2:
+	.string "INES: One of the buses went in\n"
+	.string "THE KILN. There may be a satchel\l"
+	.string "there.$"
+
+Lanternrow_Text_InesHint3:
+	.string "INES: One of the buses went on\n"
+	.string "the OLD HIGHWAY. There may be a\l"
+	.string "satchel there.$"
+
+Lanternrow_Text_InesHint4:
+	.string "INES: One of the buses went in\n"
+	.string "the BRINEWORKS. There may be a\l"
+	.string "satchel there.$"
+
+Lanternrow_Text_InesHint5:
+	.string "INES: One of the buses went on\n"
+	.string "the SKYWAY. There may be a\l"
+	.string "satchel there.$"
+
+Lanternrow_Text_InesFinal:
+	.string "INES: That's all six. I'm going\n"
+	.string "to hang them in the PRESS window.\l"
+	.string "One word above them: BEFORE.\p"
+	.string "So people walking past remember\n"
+	.string "what we're building back to.\p"
+	.string "My SMEARGLE kept my darkroom\n"
+	.string "company for twenty years. It\l"
+	.string "wants to paint the new city. I\n"
+	.string "think it should go with you.$"
+
+Lanternrow_Text_InesGotSmeargle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}INES's SMEARGLE joined you!$"
+
+Lanternrow_Text_InesBye:
+	.string "INES: Show it everything. Even\n"
+	.string "the ugly parts. Especially those.$"
+
+Lanternrow_Text_InesNoRoom:
+	.string "INES: You've no room for my\n"
+	.string "SMEARGLE. Make some, and come\l"
+	.string "back.$"
+
+Lanternrow_Text_InesDone:
+	.string "INES: People stop at the window\n"
+	.string "every day. Some of them cry. Most\l"
+	.string "of them point and say, “That was\n"
+	.string "my street.”$"
+
+@ <<< photos

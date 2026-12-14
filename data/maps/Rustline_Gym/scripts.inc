@@ -233,44 +233,49 @@ Rustline_Gym_Text_NadiaPostBattle:
 	.string "the old plant records. Ask her.$"
 
 Rustline_Gym_Text_KirkIntro:
-	.string "First rule of the yard:\n"
-	.string "never stand on the tracks!$"
+	.string "First rule of the yard: never\n"
+	.string "stand on the tracks. Second rule:\l"
+	.string "HALCYON owns the tracks now.$"
 
 Rustline_Gym_Text_KirkDefeat:
-	.string "Ran over. Classic.$"
+	.string "Ran over. NADIA's going to laugh.$"
 
 Rustline_Gym_Text_KirkPost:
 	.string "Every floor switch flips the\n"
 	.string "barriers. Watch the pattern.$"
 
 Rustline_Gym_Text_ShawnIntro:
-	.string "I welded half these barriers\n"
-	.string "myself. You won't get past!$"
+	.string "I welded these barriers out of\n"
+	.string "the cars HALCYON scrapped. You\l"
+	.string "won't get past my work!$"
 
 Rustline_Gym_Text_ShawnDefeat:
-	.string "Bad weld...$"
+	.string "Bad weld... I'll redo it tonight.$"
 
 Rustline_Gym_Text_ShawnPost:
 	.string "Fire and Ground moves melt\n"
 	.string "through Steel. Just saying.$"
 
 Rustline_Gym_Text_BenIntro:
-	.string "My PAWNIARD's been sharpening\n"
-	.string "itself on old rail all week!$"
+	.string "My PAWNIARD sharpens itself on\n"
+	.string "the old rail. Eight years of\l"
+	.string "rust, and it's still hungry!$"
 
 Rustline_Gym_Text_BenDefeat:
-	.string "Blunted!$"
+	.string "Blunted on the first swing!$"
 
 Rustline_Gym_Text_BenPost:
 	.string "NADIA's MAGNEMITE can paralyze.\n"
 	.string "Bring a Paralyze Heal.$"
 
 Rustline_Gym_Text_VivianIntro:
-	.string "Gears, bells, bolts... Steel\n"
-	.string "POKéMON are just tidy machines!$"
+	.string "Steel doesn't burn. That's why\n"
+	.string "everything in RUSTLINE that\l"
+	.string "survived is made of it!$"
 
 Rustline_Gym_Text_VivianDefeat:
-	.string "Stripped my gears!$"
+	.string "Stripped my gears... you're\n"
+	.string "tougher than steel.$"
 
 Rustline_Gym_Text_VivianPost:
 	.string "Her KLANG wears an EVIOLITE.\n"

@@ -239,8 +239,9 @@ Brineworks_Gym_Text_StatueCertified:
 	.string "TRAINERS: {PLAYER}$"
 
 Brineworks_Gym_Text_JoshIntro:
-	.string "Feel that hum in the floor? This\n"
-	.string "gym runs on live current!$"
+	.string "Feel that hum in the floor? The\n"
+	.string "twins wired this gym off the old\l"
+	.string "CORE line!$"
 
 Brineworks_Gym_Text_JoshDefeat:
 	.string "Short circuit!$"
@@ -250,8 +251,9 @@ Brineworks_Gym_Text_JoshPost:
 	.string "TERRAIN. Sleep won't work here.$"
 
 Brineworks_Gym_Text_TommyIntro:
-	.string "I play a mean guitar. And my\n"
-	.string "POKéMON play louder!$"
+	.string "I play guitar on the sea wall for\n"
+	.string "the dock crews. My POKéMON play\l"
+	.string "louder!$"
 
 Brineworks_Gym_Text_TommyDefeat:
 	.string "Feedback overload...$"
@@ -261,8 +263,9 @@ Brineworks_Gym_Text_TommyPost:
 	.string "the plant's backup generator.$"
 
 Brineworks_Gym_Text_MarcIntro:
-	.string "GROUND types fear nothing here!\n"
-	.string "Too bad mine are ELECTRIC!$"
+	.string "GROUND types fear nothing in the\n"
+	.string "BRINEWORKS! Too bad mine are\l"
+	.string "ELECTRIC!$"
 
 Brineworks_Gym_Text_MarcDefeat:
 	.string "Grounded, me...$"

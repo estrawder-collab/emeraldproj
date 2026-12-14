@@ -664,3 +664,44 @@ Brineworks_Text_LetterPlain:
 	.string "out of habit.$"
 
 @ <<< last post
+
+@ >>> photos (tools/ashen/gen_strays.py)
+Brineworks_OnTransitionPhoto::
+	setvar VAR_0x8004, 4
+	special AshenPhotoTest
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_OnTransitionPhotoEnd
+	setflag FLAG_TEMP_1F
+Brineworks_OnTransitionPhotoEnd::
+	return
+
+Brineworks_EventScript_Photo::
+	lock
+	msgbox Brineworks_Text_PhotoOpen, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox Brineworks_Text_PhotoShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 4
+	special AshenPhotoSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_PHOTO_BRINEWORKS
+	msgbox Brineworks_Text_PhotoTaken, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_PhotoOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
+	.string "seams. LANTERN PRESS is stamped\l"
+	.string "on the flap. Inside, one\n"
+	.string "photograph, sealed in a sleeve.$"
+
+Brineworks_Text_PhotoShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Children diving off the sea wall\n"
+	.string "into water so clear you can see\l"
+	.string "their shadows on the sand.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the back, in pencil: “SUMMER,\n"
+	.string "THE BRINEWORKS. INES, for the\l"
+	.string "PRESS.”$"
+
+Brineworks_Text_PhotoTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
+
+@ <<< photos

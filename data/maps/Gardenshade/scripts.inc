@@ -1,6 +1,7 @@
 @ Ashen Requiem: Gardenshade (Verdanturf layout). Badge 3 town: the dead garden district.
 
 Gardenshade_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Gardenshade_OnTransitionPhoto
 	map_script MAP_SCRIPT_ON_LOAD, Gardenshade_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Gardenshade_OnFrame
 	.byte 0
@@ -401,3 +402,44 @@ Gardenshade_Text_LetterPlain:
 	.string "still check, out of habit.$"
 
 @ <<< last post
+
+@ >>> photos (tools/ashen/gen_strays.py)
+Gardenshade_OnTransitionPhoto::
+	setvar VAR_0x8004, 1
+	special AshenPhotoTest
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_OnTransitionPhotoEnd
+	setflag FLAG_TEMP_1F
+Gardenshade_OnTransitionPhotoEnd::
+	return
+
+Gardenshade_EventScript_Photo::
+	lock
+	msgbox Gardenshade_Text_PhotoOpen, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox Gardenshade_Text_PhotoShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 1
+	special AshenPhotoSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_PHOTO_GARDENSHADE
+	msgbox Gardenshade_Text_PhotoTaken, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Text_PhotoOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
+	.string "seams. LANTERN PRESS is stamped\l"
+	.string "on the flap. Inside, one\n"
+	.string "photograph, sealed in a sleeve.$"
+
+Gardenshade_Text_PhotoShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The fields behind the gym in full\n"
+	.string "bloom, a striped tent, children\l"
+	.string "with flower crowns.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the back, in pencil: “THE\n"
+	.string "BLOOM FAIR, GARDENSHADE. INES,\l"
+	.string "for the PRESS.”$"
+
+Gardenshade_Text_PhotoTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
+
+@ <<< photos

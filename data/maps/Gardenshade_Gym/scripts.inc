@@ -151,22 +151,25 @@ Gardenshade_Gym_Text_FernMeetAtLab:
 	.string "square. Meet me there.$"
 
 Gardenshade_Gym_Text_JaredIntro:
-	.string "These trellis gates only turn\n"
-	.string "one way. So do I!$"
+	.string "These trellis gates only turn one\n"
+	.string "way. FERN says that's how roots\l"
+	.string "grow, too!$"
 
 Gardenshade_Gym_Text_JaredDefeat:
-	.string "Turned around...$"
+	.string "Turned around... and pruned.$"
 
 Gardenshade_Gym_Text_JaredPost:
 	.string "Push a gate and it swings on its\n"
 	.string "post. Think before you push.$"
 
 Gardenshade_Gym_Text_FlintIntro:
-	.string "My seeds are hard as rock!\n"
-	.string "Ready?$"
+	.string "My seeds grew in soil FERN\n"
+	.string "carried in by the bucket. Hard as\l"
+	.string "rock now!$"
 
 Gardenshade_Gym_Text_FlintDefeat:
-	.string "Cracked open.$"
+	.string "Cracked open. Still, they\n"
+	.string "sprouted.$"
 
 Gardenshade_Gym_Text_FlintPost:
 	.string "FERN keeps the gym floor in\n"
@@ -174,22 +177,26 @@ Gardenshade_Gym_Text_FlintPost:
 	.string "POKéMON a bit every turn.$"
 
 Gardenshade_Gym_Text_AshleyIntro:
-	.string "This is the only place in town\n"
-	.string "where flowers still bloom!$"
+	.string "This gym is the only place in\n"
+	.string "GARDENSHADE where flowers still\l"
+	.string "bloom. I won't let you trample\l"
+	.string "them!$"
 
 Gardenshade_Gym_Text_AshleyDefeat:
-	.string "Wilted...$"
+	.string "Wilted... but the roots are fine.$"
 
 Gardenshade_Gym_Text_AshleyPost:
 	.string "I come here just to smell the\n"
 	.string "flowers. Is that silly?$"
 
 Gardenshade_Gym_Text_RosaIntro:
-	.string "A sweet scent, a bitter sting!\n"
-	.string "Breathe it in!$"
+	.string "Outside it smells of smoke. In\n"
+	.string "here, it smells sweet. Breathe it\l"
+	.string "in!$"
 
 Gardenshade_Gym_Text_RosaDefeat:
-	.string "My perfume's gone flat.$"
+	.string "My perfume's gone flat... like\n"
+	.string "the town.$"
 
 Gardenshade_Gym_Text_RosaPost:
 	.string "FERN's POKéMON love to put\n"

@@ -28,6 +28,9 @@ OVERRIDES = {'graphics/naming_screen/keyboard.pal': {13: (182, 170, 156), 14: (2
              'graphics/text_window/text_pal2.pal': {11: (255, 176, 96), 12: (232, 128, 56), 13: (64, 36, 28),
                                                     14: (118, 58, 34), 15: (150, 72, 40)}}
 
+# the main menu's backdrop (entry 0) was a loud peach after the remap: dark ash behind CONTINUE / NEW GAME
+POST = {'graphics/interface/main_menu_bg.pal': {0: (44, 36, 32)}}
+
 
 def remap(c):
     r, g, b = c
@@ -67,6 +70,11 @@ def run():
         open(p, 'w', newline='\r\n').write('JASC-PAL\n0100\n%d\n' % n + ''.join('%d %d %d\n' % c for c in cols))
     for p, table in OVERRIDES.items():
         lines = git_bytes(p).decode().replace('\r', '').split('\n')
+        n = int(lines[2])
+        cols = [table.get(i, tuple(int(x) for x in lines[3 + i].split())) for i in range(n)]
+        open(p, 'w', newline='\r\n').write('JASC-PAL\n0100\n%d\n' % n + ''.join('%d %d %d\n' % c for c in cols))
+    for p, table in POST.items():                      # after the remap: single entries set by hand
+        lines = open(p).read().replace('\r', '').split('\n')
         n = int(lines[2])
         cols = [table.get(i, tuple(int(x) for x in lines[3 + i].split())) for i in range(n)]
         open(p, 'w', newline='\r\n').write('JASC-PAL\n0100\n%d\n' % n + ''.join('%d %d %d\n' % c for c in cols))

@@ -86,6 +86,11 @@ REWORKS = [
     # theme, slowed: there is no home to go back to)
     ('MUS_ASHEN_INTRO', 'mus_ashen_intro', 'mus_intro', 1.0, -1, True),
     ('MUS_ASHEN_NEWGAME', 'mus_ashen_newgame', 'mus_littleroot', 0.8, -3, True),
+    # round 7: the last vanilla tracks you can still hear: the catch jingle (Gotcha!) and the evolution / hatch intro
+    # (both at their own tempo: the battle text and the evolution scene wait on them)
+    ('MUS_ASHEN_CAUGHT', 'mus_ashen_caught', 'mus_caught', 1.0, -2, 'mixo'),
+    ('MUS_ASHEN_CAUGHT_INTRO', 'mus_ashen_caught_intro', 'mus_rg_caught_intro', 1.0, -2, 'mixo'),
+    ('MUS_ASHEN_EVOLUTION_INTRO', 'mus_ashen_evolution_intro', 'mus_evolution_intro', 1.0, -2, True),
 ] + [('MUS_ASHEN_ENC_%s' % n.upper(), 'mus_ashen_enc_%s' % n, 'mus_encounter_%s' % n, 0.95, -1,
        n not in ('suspicious', 'intense', 'aqua', 'magma', 'elite_four'))      # the dark ones are minor already
       for n in ENCOUNTERS] + [
@@ -574,6 +579,17 @@ def voicegroup():
 
 
 def wire():
+    # round 7: catch jingle and evolution / hatch intro. {PLAY_BGM X} in a battle string needs X in charmap.txt
+    num = int(re.search(r'#define MUS_ASHEN_CAUGHT +(\d+)', rd('include/constants/songs.h')).group(1))
+    cm = re.sub(r'MUS_ASHEN_CAUGHT = .*\n', '', rd('charmap.txt'))
+    cm = cm.replace('MUS_CAUGHT = 60 01\n', 'MUS_CAUGHT = 60 01\nMUS_ASHEN_CAUGHT = %02X %02X\n' % (num & 0xFF, num >> 8), 1)
+    open('charmap.txt', 'w').write(cm)
+    for p, a, b in (('src/battle_message.c', '{PLAY_BGM MUS_CAUGHT}', '{PLAY_BGM MUS_ASHEN_CAUGHT}'),
+                    ('src/evolution_scene.c', 'PlaySE(MUS_EVOLUTION_INTRO);', 'PlaySE(MUS_ASHEN_EVOLUTION_INTRO);'),
+                    ('src/egg_hatch.c', 'PlayBGM(MUS_EVOLUTION_INTRO);', 'PlayBGM(MUS_ASHEN_EVOLUTION_INTRO);'),
+                    ('src/battle_anim_throw.c', 'PlaySE(MUS_RG_CAUGHT_INTRO);', 'PlaySE(MUS_ASHEN_CAUGHT_INTRO);')):
+        t = rd(p)
+        open(p, 'w').write(t.replace(a, b))
     for song, maps in MAP_MUSIC.items():
         for m in maps:
             p = 'data/maps/%s/map.json' % m
@@ -705,7 +721,20 @@ def wire():
 SFX_REV = 'c54e470b'
 SFX = [('se_door', -3, 0.95), ('se_exit', -3, 0.95), ('se_pc_on', -4, 0.9), ('se_pc_login', -4, 0.9),
        ('se_pc_off', -4, 0.9), ('se_select', -2, 1.0), ('se_win_open', -2, 1.0), ('se_ledge', -2, 1.0),
-       ('se_ding_dong', -3, 0.9), ('se_use_item', -3, 0.95), ('se_repel', -3, 0.95)]
+       ('se_ding_dong', -3, 0.9), ('se_use_item', -3, 0.95), ('se_repel', -3, 0.95),
+       # round 7, battle: throws, ball, catch clicks, tray, faint, low HP, hit feedback, flee, shiny, stats, Exp.
+       ('se_ball_throw', -2, 1.0), ('se_ball_open', -3, 1.0), ('se_ball', -3, 1.0), ('se_ball_bounce_1', -2, 1.0),
+       ('se_ball_bounce_2', -2, 1.0), ('se_ball_bounce_3', -2, 1.0), ('se_ball_bounce_4', -2, 1.0),
+       ('se_ball_tray_enter', -3, 1.0), ('se_ball_tray_ball', -3, 1.0), ('se_ball_tray_exit', -3, 1.0),
+       ('se_faint', -3, 0.92), ('se_low_health', -4, 0.9), ('se_effective', -2, 1.0), ('se_super_effective', -3, 1.0),
+       ('se_not_effective', -3, 1.0), ('se_flee', -3, 0.95), ('se_shiny', -2, 0.95), ('se_m_stat_increase', -3, 1.0),
+       ('se_m_stat_decrease', -3, 1.0), ('se_exp', -3, 1.0), ('se_exp_max', -3, 0.95),
+       # round 7, menus and field: save, bag pocket switch, bump, warps, shop, dex, card, clicks, success/fail, unlock,
+       # Geiger counter (itemfinder), sliding door, rotating gate
+       ('se_save', -3, 0.92), ('se_switch', -2, 1.0), ('se_wall_hit', -3, 1.0), ('se_warp_in', -4, 0.92),
+       ('se_warp_out', -4, 0.92), ('se_shop', -3, 0.95), ('se_dex_page', -2, 1.0), ('se_dex_scroll', -2, 1.0),
+       ('se_card', -3, 1.0), ('se_click', -2, 1.0), ('se_success', -3, 0.95), ('se_failure', -3, 0.95),
+       ('se_unlock', -3, 0.95), ('se_itemfinder', -5, 1.0), ('se_sliding_door', -3, 0.95), ('se_rotating_gate', -3, 1.0)]
 
 
 def sfx():

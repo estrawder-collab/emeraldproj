@@ -73,11 +73,13 @@ WitheredWalk_Text_DerekPost:
 	.string "Not my department.$"
 
 WitheredWalk_Text_BrandiIntro:
-	.string "I come out here to picnic where\n"
-	.string "the flowers used to be. Battle?$"
+	.string "I picnic where the flower fields\n"
+	.string "used to be. Mum says they'll come\l"
+	.string "back. Battle?$"
 
 WitheredWalk_Text_BrandiDefeat:
-	.string "Oh, my lunch went flying...$"
+	.string "My lunch went flying into the\n"
+	.string "dust...$"
 
 WitheredWalk_Text_BrandiPost:
 	.string "My grandma said this road was\n"
@@ -86,12 +88,12 @@ WitheredWalk_Text_BrandiPost:
 	.string "brown.$"
 
 WitheredWalk_Text_MelinaIntro:
-	.string "I run this road every morning.\n"
-	.string "Try to keep up!$"
+	.string "I run this road every morning,\n"
+	.string "ash or no ash. Try to keep up!$"
 
 WitheredWalk_Text_MelinaDefeat:
-	.string "Out of breath... and out of\n"
-	.string "POKéMON.$"
+	.string "Out of breath... the dust gets in\n"
+	.string "your lungs out here.$"
 
 WitheredWalk_Text_MelinaPost:
 	.string "I quit running the north loop.\n"
@@ -99,11 +101,13 @@ WitheredWalk_Text_MelinaPost:
 	.string "like pennies.$"
 
 WitheredWalk_Text_AishaIntro:
-	.string "My fists are clean, my\n"
-	.string "conscience too. Show me yours!$"
+	.string "My grandfather farmed this whole\n"
+	.string "walk. Now I train on it. Show me\l"
+	.string "what you've got!$"
 
 WitheredWalk_Text_AishaDefeat:
-	.string "Hah! Good form!$"
+	.string "Hah! Good form! Grandpa would've\n"
+	.string "liked you.$"
 
 WitheredWalk_Text_AishaPost:
 	.string "HALCYON pays well to stand at\n"

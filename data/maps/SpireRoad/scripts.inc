@@ -79,8 +79,9 @@ SpireRoad_Text_RookPost:
 	.string "sky's finally safe.$"
 
 SpireRoad_Text_HayateIntro:
-	.string "You walked right past me! The\n"
-	.string "art of the tree never fails!$"
+	.string "You walked right past me! I\n"
+	.string "learned to hide in the trees\l"
+	.string "while HALCYON's patrols went by!$"
 
 SpireRoad_Text_HayateDefeat:
 	.string "The tree has fallen...$"

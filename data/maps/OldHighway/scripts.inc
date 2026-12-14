@@ -1,6 +1,7 @@
 @ Ashen Requiem: Old Highway (Route 113 layout). Ash-buried road from the Glassfields west to Lanternrow.
 
 OldHighway_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, OldHighway_OnTransitionPhoto
 	.byte 0
 
 @ ---------------- trainers ----------------
@@ -90,11 +91,12 @@ OldHighway_Text_LungPost:
 	.string "my hiding from them.$"
 
 OldHighway_Text_JaylenIntro:
-	.string "The highway's open again!\n"
-	.string "First one through battles me!$"
+	.string "The highway's open again for the\n"
+	.string "first time in eight years! First\l"
+	.string "one through battles me!$"
 
 OldHighway_Text_JaylenDefeat:
-	.string "Wow, you're fast.$"
+	.string "Wow, you drive the ash off fast.$"
 
 OldHighway_Text_JaylenPost:
 	.string "Before the CORE, cars drove this\n"
@@ -373,3 +375,44 @@ OldHighway_Text_GaleDone:
 	.string "finished.$"
 
 @ <<< last post
+
+@ >>> photos (tools/ashen/gen_strays.py)
+OldHighway_OnTransitionPhoto::
+	setvar VAR_0x8004, 3
+	special AshenPhotoTest
+	goto_if_eq VAR_RESULT, FALSE, OldHighway_OnTransitionPhotoEnd
+	setflag FLAG_TEMP_1F
+OldHighway_OnTransitionPhotoEnd::
+	return
+
+OldHighway_EventScript_Photo::
+	lock
+	msgbox OldHighway_Text_PhotoOpen, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox OldHighway_Text_PhotoShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 3
+	special AshenPhotoSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_PHOTO_OLD_HIGHWAY
+	msgbox OldHighway_Text_PhotoTaken, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_Text_PhotoOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
+	.string "seams. LANTERN PRESS is stamped\l"
+	.string "on the flap. Inside, one\n"
+	.string "photograph, sealed in a sleeve.$"
+
+OldHighway_Text_PhotoShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Four lanes of Friday traffic\n"
+	.string "heading north. A school bus with\l"
+	.string "a banner: SUMMER CAMP!\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the back, in pencil: “THE\n"
+	.string "NORTH ROAD, FRIDAY. INES, for the\l"
+	.string "PRESS.”$"
+
+OldHighway_Text_PhotoTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
+
+@ <<< photos

@@ -32,7 +32,8 @@ HollowWood_EventScript_Sign2::
 
 HollowWood_Text_LyleIntro:
 	.string "The only bugs left in here are\n"
-	.string "the tough ones! Like mine!$"
+	.string "the ones tough enough to live in\l"
+	.string "ash. Like mine!$"
 
 HollowWood_Text_LyleDefeat:
 	.string "Not tough enough...$"

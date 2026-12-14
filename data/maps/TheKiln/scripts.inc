@@ -1,6 +1,7 @@
 @ Ashen Requiem: The Kiln (own layout, gen_kiln.py). Foundry town; Halcyon trades medicine for silence.
 
 TheKiln_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, TheKiln_OnTransitionPhoto
 	.byte 0
 
 @ ---------------- furnace door (VAR_KILN_STATE 1: crew only until Bram vouches in the clinic) ----------------
@@ -290,3 +291,45 @@ TheKiln_Text_LetterPlain:
 	.string "still check, out of habit.$"
 
 @ <<< last post
+
+@ >>> photos (tools/ashen/gen_strays.py)
+TheKiln_OnTransitionPhoto::
+	setvar VAR_0x8004, 2
+	special AshenPhotoTest
+	goto_if_eq VAR_RESULT, FALSE, TheKiln_OnTransitionPhotoEnd
+	setflag FLAG_TEMP_1F
+TheKiln_OnTransitionPhotoEnd::
+	return
+
+TheKiln_EventScript_Photo::
+	lock
+	msgbox TheKiln_Text_PhotoOpen, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox TheKiln_Text_PhotoShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 2
+	special AshenPhotoSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_PHOTO_THE_KILN
+	msgbox TheKiln_Text_PhotoTaken, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_Text_PhotoOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
+	.string "seams. LANTERN PRESS is stamped\l"
+	.string "on the flap. Inside, one\n"
+	.string "photograph, sealed in a sleeve.$"
+
+TheKiln_Text_PhotoShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Foundry crews sitting on a roof\n"
+	.string "at sunset, sharing one flask,\l"
+	.string "faces black with soot and\n"
+	.string "grinning.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the back, in pencil: “KILN\n"
+	.string "ROW, END OF SHIFT. INES, for the\l"
+	.string "PRESS.”$"
+
+TheKiln_Text_PhotoTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
+
+@ <<< photos

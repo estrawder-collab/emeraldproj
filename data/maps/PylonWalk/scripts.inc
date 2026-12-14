@@ -44,8 +44,9 @@ PylonWalk_EventScript_EastSign::
 	end
 
 PylonWalk_Text_PhilIntro:
-	.string "My birds nest on the old pylons.\n"
-	.string "Nobody else is mad enough to.$"
+	.string "My birds nest on the dead pylons.\n"
+	.string "Nobody else is mad enough to go\l"
+	.string "near them.$"
 
 PylonWalk_Text_PhilDefeat:
 	.string "Grounded! Ha!$"
@@ -68,11 +69,13 @@ PylonWalk_Text_DoranPost:
 	.string "you. I'm just the fence.$"
 
 PylonWalk_Text_JennaIntro:
-	.string "I count the wild flocks for the\n"
-	.string "RANGERS. You're scaring them!$"
+	.string "I count the flocks for the\n"
+	.string "RANGERS. They're coming back to\l"
+	.string "the burn zone! You're scaring\l"
+	.string "them!$"
 
 PylonWalk_Text_JennaDefeat:
-	.string "Okay, okay! You win!$"
+	.string "Okay, okay! You win! Shh!$"
 
 PylonWalk_Text_JennaPost:
 	.string "The flocks came back after the\n"

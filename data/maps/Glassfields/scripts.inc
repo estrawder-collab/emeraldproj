@@ -138,22 +138,25 @@ Glassfields_Text_BeauPost:
 	.string "is it.$"
 
 Glassfields_Text_HeidiIntro:
-	.string "Cactus POKéMON are the only\n"
-	.string "things that grow out here!$"
+	.string "Only cactus POKéMON grow out here\n"
+	.string "since the fire turned the sand to\l"
+	.string "glass!$"
 
 Glassfields_Text_HeidiDefeat:
-	.string "Ouch, prickly loss.$"
+	.string "Ouch, a prickly loss.$"
 
 Glassfields_Text_HeidiPost:
 	.string "Cactus don't need much water.\n"
 	.string "Good thing. There isn't any.$"
 
 Glassfields_Text_BeckyIntro:
-	.string "Watch your step! The sand pits\n"
-	.string "out here swallow people!$"
+	.string "Watch your step! The glass crust\n"
+	.string "breaks and the hot sand under it\l"
+	.string "swallows you!$"
 
 Glassfields_Text_BeckyDefeat:
-	.string "I sank...$"
+	.string "I sank... right through the\n"
+	.string "crust.$"
 
 Glassfields_Text_BeckyPost:
 	.string "My TRAPINCH dug up a HALCYON\n"
@@ -162,11 +165,12 @@ Glassfields_Text_BeckyPost:
 	.string "it. The needle was stuck at max.$"
 
 Glassfields_Text_BryanIntro:
-	.string "Climbed every rock between here\n"
-	.string "and THE KILN. Let's rumble!$"
+	.string "Climbed every slag heap between\n"
+	.string "here and THE KILN. Let's rumble!$"
 
 Glassfields_Text_BryanDefeat:
-	.string "Rolled right over me.$"
+	.string "Rolled right over me, like a\n"
+	.string "loose cinder.$"
 
 Glassfields_Text_BryanPost:
 	.string "Soil trucks run this road day\n"

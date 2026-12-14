@@ -159,3 +159,55 @@ void AshenJournalNamesCount(void)
         n += FlagGet(FLAG_ASHEN_NAMES_1 + i) ? 1 : 0;
     gSpecialVar_Result = n;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: BEFORE (tools/ashen/gen_photos.py). VAR_ASHEN_PHOTOS: bits 0-5 prints found, 8-13 paid for, 14 done.
+#define ASHEN_PHOTO_COUNT 6
+
+static u32 CountPhotos(u32 v, u32 shift)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ASHEN_PHOTO_COUNT; i++)
+        n += (v >> (i + shift)) & 1;
+    return n;
+}
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenPhotoTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_PHOTOS) >> gSpecialVar_0x8004) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenPhotoSet(void)
+{
+    VarSet(VAR_ASHEN_PHOTOS, VarGet(VAR_ASHEN_PHOTOS) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = prints found, VAR_0x8005 = the first one still out (ASHEN_PHOTO_COUNT if none)
+void AshenPhotoFound(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_PHOTOS);
+    gSpecialVar_Result = CountPhotos(v, 0);
+    for (i = 0; i < ASHEN_PHOTO_COUNT && ((v >> i) & 1); i++)
+        ;
+    gSpecialVar_0x8005 = i;
+}
+
+// VAR_RESULT = the first print found but not paid for (marked paid now), ASHEN_PHOTO_COUNT if none;
+// VAR_0x8005 = how many are paid for after this
+void AshenPhotoNextReward(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_PHOTOS);
+    for (i = 0; i < ASHEN_PHOTO_COUNT; i++)
+    {
+        if (((v >> i) & 1) && !((v >> (i + 8)) & 1))
+        {
+            v |= 1 << (i + 8);
+            VarSet(VAR_ASHEN_PHOTOS, v);
+            break;
+        }
+    }
+    gSpecialVar_Result = i;
+    gSpecialVar_0x8005 = CountPhotos(v, 8);
+}

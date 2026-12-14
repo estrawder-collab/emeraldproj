@@ -78,8 +78,9 @@ FloodgateRoad_Text_MylesPost:
 	.string "canal anymore. Smart animals.$"
 
 FloodgateRoad_Text_PatIntro:
-	.string "My LANTURN lights the road on\n"
-	.string "dark nights. Here's its glow!$"
+	.string "The street lamps on the levee\n"
+	.string "burned out eight years ago. My\l"
+	.string "LANTURN lights the road now!$"
 
 FloodgateRoad_Text_PatDefeat:
 	.string "Lights out...$"
@@ -91,11 +92,12 @@ FloodgateRoad_Text_PatPost:
 	.string "nobody fights HALCYON.$"
 
 FloodgateRoad_Text_MarcelIntro:
-	.string "Lightning loves the rain. And\n"
-	.string "my team loves lightning!$"
+	.string "Rain on the canal, ash in the\n"
+	.string "rain, lightning in the ash! My\l"
+	.string "team loves it!$"
 
 FloodgateRoad_Text_MarcelDefeat:
-	.string "Grounded!$"
+	.string "Grounded in the grey mud!$"
 
 FloodgateRoad_Text_MarcelPost:
 	.string "The twins in the BRINEWORKS run\n"
@@ -104,8 +106,9 @@ FloodgateRoad_Text_MarcelPost:
 	.string "sides of the field.$"
 
 FloodgateRoad_Text_CaleIntro:
-	.string "Bugs come out after the rain!\n"
-	.string "So do I!$"
+	.string "Bugs come out after the rain\n"
+	.string "washes the ash off the leaves! So\l"
+	.string "do I!$"
 
 FloodgateRoad_Text_CaleDefeat:
 	.string "Squished in the mud.$"

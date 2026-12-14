@@ -381,30 +381,34 @@ Lanternrow_Gym_Text_PrestonPost:
 	.string "on a colored floor switch.$"
 
 Lanternrow_Gym_Text_BlakeIntro:
-	.string "I can see your next move. And\n"
-	.string "the one after that!$"
+	.string "VESPER taught me to read the\n"
+	.string "lanterns. Yours burns bright.\l"
+	.string "Let's see how bright!$"
 
 Lanternrow_Gym_Text_BlakeDefeat:
-	.string "Didn't see that one coming.$"
+	.string "Didn't see that one in the flame.$"
 
 Lanternrow_Gym_Text_BlakePost:
 	.string "Each switch spins every statue\n"
 	.string "of its own color.$"
 
 Lanternrow_Gym_Text_MauraIntro:
-	.string "Shh. The cards are speaking.\n"
-	.string "They say: battle!$"
+	.string "Shh. The cards keep showing the\n"
+	.string "same tower, burning. And you.\l"
+	.string "Battle!$"
 
 Lanternrow_Gym_Text_MauraDefeat:
-	.string "The cards were wrong?$"
+	.string "The cards were right about you,\n"
+	.string "at least.$"
 
 Lanternrow_Gym_Text_MauraPost:
 	.string "VESPER reads three cards for\n"
 	.string "everyone. Past, present, future.$"
 
 Lanternrow_Gym_Text_SamanthaIntro:
-	.string "Your aura is so muddy. Let me\n"
-	.string "clear it up!$"
+	.string "Your aura is all soot. Everyone's\n"
+	.string "is, in this town. Let me clear\l"
+	.string "it!$"
 
 Lanternrow_Gym_Text_SamanthaDefeat:
 	.string "Your aura... got brighter.$"
@@ -414,8 +418,9 @@ Lanternrow_Gym_Text_SamanthaPost:
 	.string "city. It's all the ash.$"
 
 Lanternrow_Gym_Text_VirgilIntro:
-	.string "My mind is a locked room. Try\n"
-	.string "the door!$"
+	.string "My mind is a locked room. I\n"
+	.string "locked it the night the CORE lit\l"
+	.string "up the sky. Try the door!$"
 
 Lanternrow_Gym_Text_VirgilDefeat:
 	.string "The door's open now...$"
@@ -425,11 +430,12 @@ Lanternrow_Gym_Text_VirgilPost:
 	.string "the corner. It warps you back.$"
 
 Lanternrow_Gym_Text_HannahIntro:
-	.string "I dreamed about you last night.\n"
-	.string "You lost in the dream!$"
+	.string "I dream about the white flash\n"
+	.string "every night. Last night, you were\l"
+	.string "in it. You lost!$"
 
 Lanternrow_Gym_Text_HannahDefeat:
-	.string "Dreams lie, I guess.$"
+	.string "Dreams lie, I guess. Good.$"
 
 Lanternrow_Gym_Text_HannahPost:
 	.string "VESPER says dreams are just\n"
@@ -437,7 +443,8 @@ Lanternrow_Gym_Text_HannahPost:
 
 Lanternrow_Gym_Text_NateIntro:
 	.string "A gentleman never reads another\n"
-	.string "man's mail. Or mind. Usually.$"
+	.string "man's mail. Or mind. Unless\l"
+	.string "HALCYON is paying.$"
 
 Lanternrow_Gym_Text_NateDefeat:
 	.string "Quite right. Well played.$"
@@ -447,11 +454,12 @@ Lanternrow_Gym_Text_NatePost:
 	.string "moves hit far harder.$"
 
 Lanternrow_Gym_Text_SylviaIntro:
-	.string "Hehehe... the spirits told me\n"
-	.string "your name.$"
+	.string "Hehehe... the four hundred and\n"
+	.string "twelve told me your name.$"
 
 Lanternrow_Gym_Text_SylviaDefeat:
-	.string "The spirits went quiet...$"
+	.string "The spirits went quiet... they\n"
+	.string "like you.$"
 
 Lanternrow_Gym_Text_SylviaPost:
 	.string "Grounded POKéMON can't use\n"
@@ -459,7 +467,8 @@ Lanternrow_Gym_Text_SylviaPost:
 
 Lanternrow_Gym_Text_CliffordIntro:
 	.string "I've played cards with VESPER\n"
-	.string "for thirty years. Never won.$"
+	.string "since before the fire. Never won\l"
+	.string "once.$"
 
 Lanternrow_Gym_Text_CliffordDefeat:
 	.string "Not today either, it seems.$"
@@ -469,11 +478,12 @@ Lanternrow_Gym_Text_CliffordPost:
 	.string "moves back at you. Careful.$"
 
 Lanternrow_Gym_Text_MaceyIntro:
-	.string "You look worried. Let me take\n"
-	.string "your mind off it!$"
+	.string "You look like you carry a lot of\n"
+	.string "ash on your shoulders. Let me\l"
+	.string "take your mind off it!$"
 
 Lanternrow_Gym_Text_MaceyDefeat:
-	.string "Okay, that worked on me.$"
+	.string "Okay, that worked on me instead.$"
 
 Lanternrow_Gym_Text_MaceyPost:
 	.string "DARK, BUG and GHOST moves hit\n"
@@ -491,8 +501,9 @@ Lanternrow_Gym_Text_KathleenPost:
 	.string "always is.$"
 
 Lanternrow_Gym_Text_NicholasIntro:
-	.string "I've counted every step you took\n"
-	.string "to get here. Battle me!$"
+	.string "I counted every step you took\n"
+	.string "from the LANTERN PRESS to here.\l"
+	.string "Battle me!$"
 
 Lanternrow_Gym_Text_NicholasDefeat:
 	.string "I lost count.$"

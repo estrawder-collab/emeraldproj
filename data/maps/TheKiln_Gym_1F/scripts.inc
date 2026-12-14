@@ -267,8 +267,10 @@ TheKiln_Gym_Text_ColePost:
 	.string "challengers have to sweat.$"
 
 TheKiln_Gym_Text_GeraldIntro:
-	.string "Twenty years at the pour. This\n"
-	.string "is nothing!$"
+	.string "Twenty years at the pour. The\n"
+	.string "night of 03:12 we kept the fires\l"
+	.string "lit for the clinic. This is\l"
+	.string "nothing!$"
 
 TheKiln_Gym_Text_GeraldDefeat:
 	.string "Cracked like a bad casting.$"
@@ -290,7 +292,8 @@ TheKiln_Gym_Text_AxlePost:
 
 TheKiln_Gym_Text_DanielleIntro:
 	.string "I stoke the number two furnace.\n"
-	.string "You won't outlast me!$"
+	.string "Eight years and it hasn't gone\l"
+	.string "out once. Neither will I!$"
 
 TheKiln_Gym_Text_DanielleDefeat:
 	.string "You outlasted me.$"
@@ -300,7 +303,8 @@ TheKiln_Gym_Text_DaniellePost:
 	.string "closed the other foundries.$"
 
 TheKiln_Gym_Text_JaceIntro:
-	.string "Down here, it's my heat!$"
+	.string "Down here in the ash pit, it's my\n"
+	.string "heat!$"
 
 TheKiln_Gym_Text_JaceDefeat:
 	.string "Fizzled out.$"
@@ -321,8 +325,8 @@ TheKiln_Gym_Text_KeeganPost:
 	.string "BRAM's crew fears most.$"
 
 TheKiln_Gym_Text_JeffIntro:
-	.string "Hot pools, hot floor, hot\n"
-	.string "battle! Let's go!$"
+	.string "Hot floor, hot slag, hot battle!\n"
+	.string "BRAM hires tough!$"
 
 TheKiln_Gym_Text_JeffDefeat:
 	.string "Ow, ow, ow!$"
@@ -332,8 +336,8 @@ TheKiln_Gym_Text_JeffPost:
 	.string "harsh. Fire hits even harder.$"
 
 TheKiln_Gym_Text_EliIntro:
-	.string "I haul coal by day and battle by\n"
-	.string "night. You're next!$"
+	.string "I haul coal by day and dig out\n"
+	.string "cinders by night. You're next!$"
 
 TheKiln_Gym_Text_EliDefeat:
 	.string "Heavy loss.$"

@@ -19,10 +19,10 @@ const u8 gPichuPokedexText[] = _(
     "");
 
 const u8 gPikachuPokedexText[] = _(
-    "It stores electricity in the electric sacs\n"
-    "on its cheeks. When it releases pent-up\n"
-    "energy in a burst, the electric power is\n"
-    "equal to a lightning bolt.");
+    "VOLT, the stray of PYLON WALK, is one.\n"
+    "Pikachu chew cables wherever cables are\n"
+    "left.\n"
+    "");
 
 const u8 gMarowakAlolaPokedexText[] = _(
     "The cursed flames that light up the bone\n"
@@ -51,10 +51,10 @@ const u8 gMothimPokedexText[] = _(
     "honey collected by Combee.");
 
 const u8 gArceusPokedexText[] = _(
-    "It is told in mythology that this Pokémon\n"
-    "emerged from an egg and shaped all there\n"
-    "is in this world, before the universe\n"
-    "even existed.");
+    "The COVENANT says it shaped the world, and\n"
+    "will shape it again from the ash.\n"
+    "\n"
+    "");
 
 // Gen 5 families
 const u8 gGenesectPokedexText[] = _(
@@ -65,10 +65,10 @@ const u8 gGenesectPokedexText[] = _(
 
 // Gen 6 families
 const u8 gGreninjaPokedexText[] = _(
-    "It appears and vanishes with a ninja's\n"
-    "grace. It toys with its enemies using\n"
-    "swift movements, while slicing them with\n"
-    "throwing stars made of compressed water.");
+    "Its throwing stars of water put out spot\n"
+    "fires on the roofs. Nobody saw it come or\n"
+    "go.\n"
+    "");
 
 const u8 gScatterbugPokedexText[] = _(
     "When under attack from bird Pokémon,\n"

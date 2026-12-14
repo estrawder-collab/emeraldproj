@@ -2,6 +2,7 @@
 @ below it links Saltgate Docks to Rustline.
 
 OldRailBridge_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, OldRailBridge_OnTransitionPhoto
 	.byte 0
 
 OldRailBridge_EventScript_Kaleb::
@@ -90,10 +91,13 @@ OldRailBridge_Text_KalebPost:
 
 OldRailBridge_Text_TimmyIntro:
 	.string "I know every train that ran on\n"
-	.string "this line! All of them!$"
+	.string "this line! The last one was the\l"
+	.string "02:30 shuttle. It never came\l"
+	.string "back.$"
 
 OldRailBridge_Text_TimmyDefeat:
-	.string "Derailed...$"
+	.string "Off the rails... like everything\n"
+	.string "else.$"
 
 OldRailBridge_Text_TimmyPost:
 	.string "The last train out was the\n"
@@ -129,11 +133,13 @@ OldRailBridge_Text_EdwardPost:
 	.string "HALCYON employee.$"
 
 OldRailBridge_Text_DaleIntro:
-	.string "Nothing bites in this canal but\n"
-	.string "the water itself. Want to try?$"
+	.string "Nothing bites in this canal since\n"
+	.string "the ash came down. My POKéMON\l"
+	.string "bite, though!$"
 
 OldRailBridge_Text_DaleDefeat:
-	.string "Reeled in. By a kid.$"
+	.string "Reeled in. By a kid from the\n"
+	.string "ferry.$"
 
 OldRailBridge_Text_DalePost:
 	.string "The old timers say BARBOACH can\n"
@@ -487,3 +493,44 @@ OldRailBridge_Text_AdvocateDone:
 	.string "notebook. Thank you.$"
 
 @ <<< inquiry
+
+@ >>> photos (tools/ashen/gen_strays.py)
+OldRailBridge_OnTransitionPhoto::
+	setvar VAR_0x8004, 0
+	special AshenPhotoTest
+	goto_if_eq VAR_RESULT, FALSE, OldRailBridge_OnTransitionPhotoEnd
+	setflag FLAG_TEMP_1F
+OldRailBridge_OnTransitionPhotoEnd::
+	return
+
+OldRailBridge_EventScript_Photo::
+	lock
+	msgbox OldRailBridge_Text_PhotoOpen, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox OldRailBridge_Text_PhotoShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	special AshenPhotoSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_PHOTO_OLD_RAIL_BRIDGE
+	msgbox OldRailBridge_Text_PhotoTaken, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_Text_PhotoOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
+	.string "seams. LANTERN PRESS is stamped\l"
+	.string "on the flap. Inside, one\n"
+	.string "photograph, sealed in a sleeve.$"
+
+OldRailBridge_Text_PhotoShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The 06:10 commuter crossing the\n"
+	.string "high line, every window lit,\l"
+	.string "steam hanging over the canal.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the back, in pencil: “MORNING\n"
+	.string "SHIFT, THE HIGH LINE. INES, for\l"
+	.string "the PRESS.”$"
+
+OldRailBridge_Text_PhotoTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
+
+@ <<< photos
