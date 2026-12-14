@@ -145,6 +145,7 @@ static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y);
 extern bool8 gAshenScorchedBattle; // Ashen Requiem (ashen_scorched.c)
 bool32 AshenOweIsScorched(struct ObjectEvent *owe);
 void AshenMakeScorched(struct Pokemon *mon);
+bool32 AshenMealIs(u32 type);
 static bool32 OWE_DoesOWERoamerExist(void);
 static bool32 StartWildBattleWithOWE_CheckRoamer(enum CategoryOWE category);
 static bool32 StartWildBattleWithOWE_CheckBattleFrontier(u32 headerId);
@@ -1191,6 +1192,8 @@ static void SetNewOWESpawnCountdown(void)
         sOWESpawnCountdown = OWE_SPAWN_TIME_LURE;
     else
         sOWESpawnCountdown = OWE_SPAWN_TIME_MINIMUM + (OWE_SPAWN_TIME_PER_ACTIVE * numActive);
+    if (AshenMealIs(3)) // Ashen Requiem: PEPPER BROTH (ashen_meals.c)
+        sOWESpawnCountdown /= 2;
 }
 
 static void DoOWESpawnAnim(struct ObjectEvent *owe)

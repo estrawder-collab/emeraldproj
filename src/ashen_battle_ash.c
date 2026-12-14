@@ -18,12 +18,12 @@
 #include "constants/weather.h"
 
 #define ASH_TAG      0xD7B1
-#define MAX_PARTS    20
+#define MAX_PARTS    14
 
 enum { KIND_ASH, KIND_EMBER, KIND_RAIN, KIND_MIST, KIND_SNOW, KIND_SAND };
 enum { MODE_NONE, MODE_ASH, MODE_RAIN, MODE_FOG, MODE_SNOW, MODE_SAND };
 
-#define MAX_WX 12
+#define MAX_WX 10
 static bool8 sAshChecked;
 static u8 sWxMode;          // the snow / sand set now on screen (MODE_NONE if none)
 static u8 sWxCount;
@@ -32,7 +32,7 @@ static u8 sWxIds[MAX_WX];
 static const u16 sAshPal[16] = {
     RGB(0, 0, 0), RGB(25, 24, 23), RGB(18, 18, 17), RGB(31, 21, 7), RGB(31, 28, 17),
     RGB(22, 25, 28), RGB(15, 18, 22), RGB(27, 27, 26), RGB(23, 23, 23),
-    RGB(31, 31, 31), RGB(21, 25, 30), RGB(31, 29, 22), RGB(19, 14, 8),
+    RGB(31, 31, 31), RGB(21, 25, 30), RGB(31, 29, 22), RGB(19, 14, 8), RGB(9, 11, 16),
 };
 
 // tile 0 ash flake, 1 ember, 2 rain streak, 3 mist (dithered), 4 snowflake, 5 blown grit
@@ -54,8 +54,8 @@ static const u8 sAshPix[6][8][8] = {
         {8,0,7,0,8,0,7,0}, {0,7,0,7,0,7,0,0}, {0,0,8,0,7,0,0,0}, {0,0,0,7,0,0,0,0},
     },
     {
-        {0,0,0,0,0,0,0,0}, {0,0,0,10,0,0,0,0}, {0,10,0,9,0,10,0,0}, {0,0,9,9,9,0,0,0},
-        {10,9,9,9,9,9,10,0}, {0,0,9,9,9,0,0,0}, {0,10,0,9,0,10,0,0}, {0,0,0,10,0,0,0,0},
+        {0,0,0,13,0,0,0,0}, {0,13,13,9,13,13,0,0}, {0,13,9,9,9,13,0,0}, {13,9,9,10,9,9,13,0},
+        {0,13,9,9,9,13,0,0}, {0,13,13,9,13,13,0,0}, {0,0,0,13,0,0,0,0}, {0,0,0,0,0,0,0,0},
     },
     {
         {0,0,0,0,0,0,0,0}, {11,11,11,11,12,0,0,0}, {0,0,0,0,0,0,0,0}, {0,0,12,11,11,11,11,11},
@@ -76,6 +76,7 @@ static const struct OamData sAshOam = {
 #define sSpeed  data[4]
 
 static void SpriteCB_Ash(struct Sprite *sprite);
+static bool32 ParticleRoom(void);
 
 static const union AnimCmd sAnim0[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
 static const union AnimCmd sAnim1[] = { ANIMCMD_FRAME(1, 1), ANIMCMD_END };
@@ -221,10 +222,13 @@ static void StartParticles(u32 mode)
     if (mode == MODE_SNOW || mode == MODE_SAND)
         n = MAX_WX, sWxMode = mode, sWxCount = 0;
     else
-        n = (mode == MODE_RAIN) ? MAX_PARTS : (mode == MODE_FOG ? 16 : 12);
+        n = (mode == MODE_RAIN) ? MAX_PARTS : (mode == MODE_FOG ? 12 : 10);
     for (i = 0; i < n; i++)
     {
-        u8 id = CreateSprite(&sAshTemplate, 0, 0, 255);
+        u8 id;
+        if (!ParticleRoom())
+            break;
+        id = CreateSpriteUnchecked(&sAshTemplate, 0, 0, 255);
         u32 kind;
         if (id == MAX_SPRITES)
             continue;
@@ -250,7 +254,8 @@ static void StopWeatherParticles(void)
 {
     u32 i;
     for (i = 0; i < sWxCount; i++)
-        DestroySprite(&gSprites[sWxIds[i]]);
+        if (gSprites[sWxIds[i]].inUse && gSprites[sWxIds[i]].callback == SpriteCB_Ash)
+            DestroySprite(&gSprites[sWxIds[i]]);
     sWxCount = 0;
     sWxMode = MODE_NONE;
 }
@@ -270,10 +275,35 @@ static void FollowBattleWeather(void)
         StartParticles(want);
 }
 
+// battle animations, field effects and the HUD use CreateSprite, which stops the game when slots run out: keep 12 free
+static void KeepSpriteSlotsFree(void)
+{
+    u32 i, used = 0;
+    for (i = 0; i < MAX_SPRITES; i++)
+        used += gSprites[i].inUse;
+    for (i = 0; i < MAX_SPRITES && used > 52; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Ash)
+        {
+            DestroySprite(&gSprites[i]);
+            used--;
+        }
+    }
+}
+
+static bool32 ParticleRoom(void)
+{
+    u32 i, used = 0;
+    for (i = 0; i < MAX_SPRITES; i++)
+        used += gSprites[i].inUse;
+    return used < 44;
+}
+
 // every frame of BattleMainCB2
 void AshenBattleAshUpdate(void)
 {
     u32 mode;
+    KeepSpriteSlotsFree();
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER))
         return;
     // back from the bag / party / summary screen: those freed every sprite, so start the particles again

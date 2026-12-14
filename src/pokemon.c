@@ -1,4 +1,5 @@
 #include "global.h"
+bool32 AshenMealIs(u32 type); // Ashen Requiem (ashen_meals.c)
 #include "ashen_passwords.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -888,6 +889,8 @@ bool32 ComputePlayerShinyOdds(u32 personality, u32 value)
 
     if (LURE_STEP_COUNT != 0)
         totalRerolls += 1;
+    if (AshenMealIs(2)) // Ashen Requiem: LUCKY HONEY CAKE (ashen_meals.c)
+        totalRerolls += 4;
 
     totalRerolls += CalculateChainFishingShinyRolls();
 

@@ -8014,6 +8014,7 @@ static u32 GetBattleMonCatchRate(struct BattlePokemon *battleMon)
     return gSpeciesInfo[species].catchRate;
 }
 
+bool32 AshenMealIs(u32 type);
 static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
 {
     struct BallData ball;
@@ -8036,6 +8037,8 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
 
     odds = odds * catchRate / (battleMon->maxHP * 3);
     odds = odds * ball.multiplier / ball.divider;
+    if (AshenMealIs(4)) // Ashen Requiem: GLASS CRUMBLE (ashen_meals.c)
+        odds = odds * 3 / 2;
 
     u8 badgeCount = 0;
     for (u32 i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
@@ -9234,6 +9237,8 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
     if (IsTradedMon(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
         *expAmount = (*expAmount * 150) / 100;
     if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
+        *expAmount = (*expAmount * 150) / 100;
+    if (AshenMealIs(1)) // Ashen Requiem: EMBER STEW (ashen_meals.c)
         *expAmount = (*expAmount * 150) / 100;
     if (GetConfig(B_UNEVOLVED_EXP_MULTIPLIER) >= GEN_6 && IsMonPastEvolutionLevel(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
         *expAmount = (*expAmount * 4915) / 4096;

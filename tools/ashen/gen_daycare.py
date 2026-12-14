@@ -160,6 +160,34 @@ def main():
     ]
     for k, paras in TX:
         b += text(T + k, paras)
+    # ---- JEM, the egg move tutor (GIDEON's grandson), from badge 5 ----
+    gl.place(M, 'LOCALID_NURSERY_JEM', 'OBJ_EVENT_GFX_BOY_1', (44, 10), P + 'Jem')
+    J = P + 'Jem'
+    b += J + '::\n\tlock\n\tfaceplayer\n\tgoto_if_lt VAR_ASHEN_STORY, %d, %sEarly\n' % (OPEN_FULL, J)
+    b += '\tmsgbox %sJemAsk, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, %sBye\n' % (T, J)
+    b += J + 'Choose::\n\tsetmoverelearnerstate MOVE_RELEARNER_EGG_MOVES\n\tmsgbox %sJemWhich, MSGBOX_DEFAULT\n' % T
+    b += '\tchooseboxmon SELECT_PC_MON_MOVE_RELEARNER\n\twaitstate\n'
+    b += '\tgoto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, %sBye\n' % J
+    b += '\tspecial IsSelectedMonEgg\n\tgoto_if_eq VAR_RESULT, TRUE, %sEgg\n' % J
+    b += '\tspecial Special_HasMoveToRelearn\n\tgoto_if_eq VAR_RESULT, FALSE, %sNone\n' % J
+    b += '\tmsgbox %sJemTeach, MSGBOX_DEFAULT\n\tspecial TeachMoveRelearnerMove\n' % T
+    b += '\tmsgbox %sJemAgain, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, YES, %sChoose\n' % (T, J)
+    b += J + 'Bye::\n\tmsgbox %sJemBye, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
+    b += J + 'Egg::\n\tmsgbox %sJemEgg, MSGBOX_DEFAULT\n\tgoto %sChoose\n\tend\n\n' % (T, J)
+    b += J + 'None::\n\tmsgbox %sJemNone, MSGBOX_DEFAULT\n\tgoto %sChoose\n\tend\n\n' % (T, J)
+    b += J + 'Early::\n\tmsgbox %sJemEarly, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
+    for k, paras in [
+        ('JemEarly', ['JEM: Grandpa says I can help out once the pens are fixed. I know all the old breeding moves, every one!']),
+        ('JemAsk', ['JEM: POKéMON born on a farm know tricks the wild ones never learn. EGG MOVES, Grandpa calls them.',
+                    'I can teach them to yours. For free! Grandpa says it\'s good for business. Want to?']),
+        ('JemWhich', ['JEM: Which one?']),
+        ('JemTeach', ['JEM: Okay! Which move?']),
+        ('JemAgain', ['JEM: Another one?']),
+        ('JemBye', ['JEM: Come back any time! I\'m always here. Grandpa won\'t let me go past the gate.']),
+        ('JemEgg', ['JEM: That\'s an EGG! It can\'t learn anything yet, silly.']),
+        ('JemNone', ['JEM: Hmm... that one doesn\'t have any EGG MOVES I can teach.']),
+    ]:
+        b += text(T + k, paras)
     gs.put_block(M, b)
     print('nursery written')
 

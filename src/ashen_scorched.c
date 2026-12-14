@@ -20,6 +20,7 @@
 #define ASHEN_SCORCHED_ONE_IN 40
 #endif
 
+bool32 AshenDecorHasRoom(void); // ashen_field_embers.c
 bool8 gAshenScorchedBattle;
 static u32 sScorchedPid;
 
@@ -133,7 +134,9 @@ void AshenScorchedGlintUpdate(void)
                 return;
             UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_SCORCH));
         }
-        spriteId = CreateSprite(&sScorchTemplate, os->x + os->x2 - 8 + (s16)(Random() % 16),
+        if (!AshenDecorHasRoom())
+            return;
+        spriteId = CreateSpriteUnchecked(&sScorchTemplate, os->x + os->x2 - 8 + (s16)(Random() % 16),
                                 os->y + os->y2 - 8 + (s16)(Random() % 12), 0);
         if (spriteId == MAX_SPRITES)
             return;

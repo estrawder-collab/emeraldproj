@@ -7,6 +7,8 @@
 #include "random.h"
 #include "sprite.h"
 #include "trig.h"
+
+bool32 AshenDecorHasRoom(void);
 #include "constants/rgb.h"
 
 u8 UpdateSpritePaletteWithTime(u8 paletteNum); // overworld.c
@@ -92,7 +94,9 @@ void AshenFieldEmbersUpdate(void)
             return;
         UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_FIELD_EMBER));
     }
-    spriteId = CreateSprite(&sEmberTemplate, 0, 0, 3);
+    if (!AshenDecorHasRoom())
+        return;
+    spriteId = CreateSpriteUnchecked(&sEmberTemplate, 0, 0, 3);
     if (spriteId == MAX_SPRITES)
         return;
     s = &gSprites[spriteId];
@@ -272,7 +276,9 @@ void AshenFirefliesUpdate(void)
             return;
         UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_FIREFLY));
     }
-    spriteId = CreateSprite(&sFireflyTemplate, 0, 0, 3);
+    if (!AshenDecorHasRoom())
+        return;
+    spriteId = CreateSpriteUnchecked(&sFireflyTemplate, 0, 0, 3);
     if (spriteId == MAX_SPRITES)
         return;
     s = &gSprites[spriteId];
@@ -350,7 +356,9 @@ void AshenShinyGlintUpdate(void)
             return;
         if (IndexOfSpritePaletteTag(TAG_ASHEN_GLINT) == 0xFF && LoadSpritePalette(&sGlintPalette) == 0xFF)
             return;
-        spriteId = CreateSprite(&sGlintTemplate, os->x + os->x2 - 8 + (s16)(Random() % 16),
+        if (!AshenDecorHasRoom())
+            return;
+        spriteId = CreateSpriteUnchecked(&sGlintTemplate, os->x + os->x2 - 8 + (s16)(Random() % 16),
                                 os->y + os->y2 - 12 + (s16)(Random() % 14), 0);
         if (spriteId == MAX_SPRITES)
             return;
@@ -495,7 +503,9 @@ void AshenGeigerUpdate(void)
         {
             s16 sx = x, sy = y;
             SetSpritePosToOffsetMapCoords(&sx, &sy, 8, 8);
-            spriteId = CreateSprite(&sGeigerTemplate, sx, sy, 0xFE);
+            if (!AshenDecorHasRoom())
+                return;
+            spriteId = CreateSpriteUnchecked(&sGeigerTemplate, sx, sy, 0xFE);
         }
         if (spriteId == MAX_SPRITES)
             return;
@@ -600,7 +610,7 @@ void AshenMoonGlintsUpdate(void)
         UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_MOONGLINT));
     }
     SetSpritePosToOffsetMapCoords(&x, &y, 8, 8);
-    spriteId = CreateSprite(&sMoonGlintTemplate, x + (s16)(Random() % 10) - 5, y + (s16)(Random() % 10) - 5, 4);
+    spriteId = CreateSpriteUnchecked(&sMoonGlintTemplate, x + (s16)(Random() % 10) - 5, y + (s16)(Random() % 10) - 5, 4);
     if (spriteId == MAX_SPRITES)
         return;
     s = &gSprites[spriteId];
@@ -608,4 +618,169 @@ void AshenMoonGlintsUpdate(void)
     s->mAge = 0;
     s->mLife = 36 + Random() % 30;
     SpriteCB_MoonGlint(s);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: CHIMNEY SMOKE. Lived-in houses puff grey smoke from their roofs; shut houses light their fires as the city
+// recovers (src/data/ashen_chimneys.h by tools/ashen/gen_chimneys.py: minStory 0 / 23 / 39). Puffs grow, drift up and away
+// with the wind and fade. Called from OverworldBasic.
+struct AshenChimney { u8 mapNum, x, y, minStory; };
+#include "data/ashen_chimneys.h"
+
+#define TAG_ASHEN_SMOKE 0x1182
+#define MAX_SMOKE 14
+
+static const u32 sSmokeGfx[] = {
+    // 16x16 frames (4 tiles each): wisp, small puff, big puff, thinning puff
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x21000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000012,
+    0x32000000, 0x32000000, 0x21000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000023, 0x00000023, 0x00000012, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x10000000, 0x21100000, 0x32100000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000001, 0x00000112, 0x00000123,
+    0x33210000, 0x33210000, 0x32100000, 0x21100000, 0x10000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00001233, 0x00001233, 0x00000123, 0x00000112, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x11100000, 0x22110000, 0x22211000, 0x33221000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000111, 0x00001122, 0x00011222, 0x00012233,
+    0x33221000, 0x33221000, 0x33221000, 0x22211000, 0x22110000, 0x11100000, 0x00000000, 0x00000000,
+    0x00012233, 0x00012233, 0x00012233, 0x00011222, 0x00001122, 0x00000111, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x01000000, 0x10100000, 0x01010000, 0x10101000, 0x02010100, 0x20201010,
+    0x00000000, 0x00000000, 0x00000001, 0x00001010, 0x00010101, 0x00101010, 0x00010102, 0x00101020,
+    0x02010100, 0x20201010, 0x02010100, 0x20101000, 0x01010100, 0x10101000, 0x01010000, 0x10000000,
+    0x01010202, 0x00101020, 0x01010202, 0x00101020, 0x00010101, 0x00001010, 0x00000101, 0x00000010,
+};
+static const u16 sSmokePal[16] = {RGB(0, 0, 0), RGB(15, 14, 14), RGB(20, 19, 18), RGB(25, 24, 23)};
+static const struct SpriteSheet sSmokeSheet = {sSmokeGfx, sizeof(sSmokeGfx), TAG_ASHEN_SMOKE};
+static const struct SpritePalette sSmokePalette = {sSmokePal, TAG_ASHEN_SMOKE};
+static const struct OamData sSmokeOam = {
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 1,
+};
+static void SpriteCB_Smoke(struct Sprite *sprite);
+static const struct SpriteTemplate sSmokeTemplate = {
+    .tileTag = TAG_ASHEN_SMOKE,
+    .paletteTag = TAG_ASHEN_SMOKE,
+    .oam = &sSmokeOam,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Smoke,
+};
+#define kAge  data[0]
+#define kLife data[1]
+#define kFX   data[2] // 1/16 px offsets
+#define kFY   data[3]
+
+static u8 sSmokeTimer;
+
+static void SpriteCB_Smoke(struct Sprite *sprite)
+{
+    u32 t;
+    if (++sprite->kAge >= sprite->kLife)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->kFY -= 6;
+    sprite->kFX += 3 + (sprite->kAge > 30 ? 2 : 0);
+    sprite->x2 = sprite->kFX / 16;
+    sprite->y2 = sprite->kFY / 16;
+    t = sprite->kAge * 4 / sprite->kLife;
+    sprite->oam.tileNum = sprite->sheetTileStart + t * 4;
+}
+
+void AshenChimneySmokeUpdate(void)
+{
+    u32 i, n = 0, used = 0, story;
+    s16 px, py;
+    if (++sSmokeTimer < 20)
+        return;
+    sSmokeTimer = 0;
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS) || !MapHasNaturalLight(gMapHeader.mapType))
+        return;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse)
+        {
+            used++;
+            if (gSprites[i].callback == SpriteCB_Smoke)
+                n++;
+        }
+    }
+    if (n >= MAX_SMOKE || used > 46)
+        return;
+    story = VarGet(VAR_ASHEN_STORY);
+    px = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.x - MAP_OFFSET;
+    py = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y - MAP_OFFSET;
+    for (i = 0; i < ARRAY_COUNT(sAshenChimneys) && n < MAX_SMOKE; i++)
+    {
+        const struct AshenChimney *c = &sAshenChimneys[i];
+        s16 x, y;
+        u8 spriteId;
+        if (c->mapNum != gSaveBlock1Ptr->location.mapNum || story < c->minStory)
+            continue;
+        if (c->x < px - 9 || c->x > px + 9 || c->y < py - 7 || c->y > py + 6)
+            continue;
+        if (GetSpriteTileStartByTag(TAG_ASHEN_SMOKE) == 0xFFFF && LoadSpriteSheet(&sSmokeSheet) == 0)
+            return;
+        if (IndexOfSpritePaletteTag(TAG_ASHEN_SMOKE) == 0xFF)
+        {
+            if (LoadSpritePalette(&sSmokePalette) == 0xFF)
+                return;
+            UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_SMOKE));
+        }
+        x = c->x + MAP_OFFSET;
+        y = c->y + MAP_OFFSET;
+        SetSpritePosToOffsetMapCoords(&x, &y, 4 + (Random() % 3), 0);
+        spriteId = CreateSpriteUnchecked(&sSmokeTemplate, x, y, 2);
+        if (spriteId == MAX_SPRITES)
+            return;
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        gSprites[spriteId].kLife = 60 + Random() % 30;
+        n++;
+    }
+}
+
+// THE GLASSFIELDS DUST STORMS: VAR_RESULT = TRUE when a dust storm blows this hour (daytime only, about one hour in three)
+void AshenDustStormNow(void)
+{
+    u32 h;
+    RtcCalcLocalTime();
+    h = (u32)(gLocalTime.days * 24 + gLocalTime.hours) * 2654435761u;
+    gSpecialVar_Result = GetTimeOfDay() == TIME_DAY && ((h >> 28) % 3) == 0;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: the decor sprites above (embers, fireflies, glints, moonlight, smoke, scorch embers) never crowd the game
+// out of sprite slots: CreateSprite asserts when they run out (weather, field effects and battles use it). Spawners use
+// CreateSpriteUnchecked and spawn only with room to spare; here, every frame, when more than 50 slots are used, decor
+// sprites go first. Called from OverworldBasic before the spawners.
+static bool32 IsDecorTag(u16 tag)
+{
+    return tag >= 0x117B && tag <= 0x1182 && tag != 0x117F; // 0x117F = the Geiger marks, which mean something
+}
+
+void AshenDecorSpriteBudget(void)
+{
+    u32 i, used = 0;
+    for (i = 0; i < MAX_SPRITES; i++)
+        used += gSprites[i].inUse;
+    for (i = 0; i < MAX_SPRITES && used > 50; i++)
+    {
+        struct Sprite *sp = &gSprites[i];
+        if (sp->inUse && sp->template != NULL && IsDecorTag(sp->template->tileTag))
+        {
+            DestroySprite(sp);
+            used--;
+        }
+    }
+}
+
+bool32 AshenDecorHasRoom(void)
+{
+    u32 i, used = 0;
+    for (i = 0; i < MAX_SPRITES; i++)
+        used += gSprites[i].inUse;
+    return used <= 46;
 }

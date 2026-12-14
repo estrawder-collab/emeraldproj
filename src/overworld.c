@@ -877,6 +877,7 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 // the player is in the town, and for every town the story has already passed (saves made before the region map).
 #include "data/ashen_visited_towns.h"
 void AshenRoamerOnMapLoad(void); // ashen_roamer.c
+void AshenOutbreakOnMapLoad(void); // ashen_outbreak.c
 
 static void AshenSetVisitedTownFlags(void)
 {
@@ -920,6 +921,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
     AshenRoamerOnMapLoad();
+    AshenOutbreakOnMapLoad();
     AshenSetVisitedTownFlags();
     RunOnTransitionMapScript();
     InitMap();
@@ -994,6 +996,7 @@ static void LoadMapFromWarp(bool32 a1)
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
     AshenRoamerOnMapLoad();
+    AshenOutbreakOnMapLoad();
     AshenSetVisitedTownFlags();
     RunOnTransitionMapScript();
     UpdateLocationHistoryForRoamer();
@@ -1886,8 +1889,10 @@ u8 UpdateSpritePaletteWithTime(u8 paletteNum)
 void AshenFieldEmbersUpdate(void); // ashen_field_embers.c
 void AshenRainRipplesUpdate(void);
 void AshenFirefliesUpdate(void);
+void AshenDecorSpriteBudget(void);
 void AshenMoonGlintsUpdate(void);
 void AshenScorchedGlintUpdate(void);
+void AshenChimneySmokeUpdate(void);
 void AshenShinyGlintUpdate(void);
 void AshenGeigerUpdate(void);
 
@@ -1895,11 +1900,13 @@ static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
     RunTasks();
+    AshenDecorSpriteBudget();
     AshenFieldEmbersUpdate();
     AshenRainRipplesUpdate();
     AshenFirefliesUpdate();
     AshenMoonGlintsUpdate();
     AshenScorchedGlintUpdate();
+    AshenChimneySmokeUpdate();
     AshenShinyGlintUpdate();
     AshenGeigerUpdate();
     AnimateSprites();

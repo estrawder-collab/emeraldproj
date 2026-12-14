@@ -363,6 +363,7 @@ Glassfields_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 Glassfields_OnTransitionStray::
+	call Glassfields_OnTransitionDust
 	call Glassfields_OnTransitionWanted
 	call Glassfields_OnTransitionRoamer
 	call Glassfields_OnTransitionGlass
@@ -942,3 +943,13 @@ Glassfields_Text_WantedAfter:
 	.string "PRESS can have the receipts.$"
 
 @ <<< wanted
+
+@ >>> dust (tools/ashen/gen_strays.py)
+Glassfields_OnTransitionDust::
+	special AshenDustStormNow
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_OnTransitionDustEnd
+	setweather WEATHER_SANDSTORM
+Glassfields_OnTransitionDustEnd::
+	return
+
+@ <<< dust

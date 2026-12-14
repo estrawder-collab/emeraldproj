@@ -784,6 +784,34 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   the debug battle menu (still does when there's nothing to repeat). MEDALS 65 (CLOCKWORK, FIRST LIGHT, MOST WANTED); LEDGER
   22 clocks, 23 wanted. PROMO: Build 18 devlog (Docs) https://claude.ai/artifact/QMztHGVdakoUaVd2hHZeTZ, teaser v6
   (scratchpad vid/c_play6.py + make_video6.py).
+- Done: ROUND 20. CHIMNEY SMOKE (`gen_chimneys.py` -> src/data/ashen_chimneys.h, AshenChimneySmokeUpdate in
+  ashen_field_embers.c, tag 0x1182, 16x16 puffs that grow, drift and thin): a chimney = the top row of the building above
+  its door, one cell right; homes with a warp smoke from the start, shut houses (door-line signs) alternate story 23 / 39.
+  BATTLE SNOW is outlined (palette 13) so it shows on pale scenes. GLASSFIELDS DUST STORMS (`gen_dust.py`, special
+  AshenDustStormNow): by day (TIME_DAY) about one hour in three the map gets WEATHER_SANDSTORM on entry (it carries into
+  battle). GLASSFIELDS SAND (`gen_desert_fix.py`, re-runnable, originals in tools/ashen/desert_fix.json; then gen_seam_tiles /
+  gen_border_subst / gen_edge_extend): every cell whose metatile had General grass quadrants gets a copy with Glassfields
+  sand there (two-layer pieces keep their art; one-layer grass and rim pieces become plain sand 0x251); single tree
+  fragments (0x295, 0x290, 0x16) and the green oasis trees become whole charred bushes (0x28B on sand). Metatile slots only
+  (no tile slots left). DAILY MASS OUTBREAKS (src/ashen_outbreak.c): AshenOutbreakOnMapLoad (overworld.c, both load paths)
+  rolls one route a day (VAR_ASHEN_OUTBREAK_DAY 0x4079 = RTC day + 1) from those the story has opened (Old Rail Bridge 4 ...
+  North Reach / Mirewood 39), species = one of its wild land slots 4-11, level = the route's best + 1, 40% of grass OWEs,
+  through the engine's SaveBlock1 outbreak fields (StartMassOutbreak now in mass_outbreak.h). PRESS NEWSBOYS
+  (`gen_outbreak_news.py`, data/scripts/ashen_news.inc) in Rustline, Lanternrow, Brineworks, Skyway, the Spire read it out.
+  THE LAST LANTERN CAFE (`gen_cafe.py`, data/scripts/ashen_cafe.inc, src/ashen_meals.c): MARGO (Lanternrow 17,10) sells
+  EMBER STEW (Exp x1.5, 600 steps, ¥1200), HONEY CAKE (+4 shiny rolls, 300, ¥3000), PEPPER BROTH (OWE spawn countdown
+  halved, 400, ¥800), GLASS CRUMBLE (catch odds x1.5, 400, ¥1500); VAR_ASHEN_MEAL 0x407A (type bits 12-14, steps 0-11),
+  counted down in TryStartStepCountScript, EventScript_AshenMealWoreOff when it ends; the start menu field notes show
+  "STEW 594". EGG MOVE TUTOR: JEM (Withered Walk 44,9, from story 18) teaches egg moves free (setmoverelearnerstate
+  MOVE_RELEARNER_EGG_MOVES + chooseboxmon + TeachMoveRelearnerMove). BATTLE FIELD INFO (src/ashen_field_info.c): START in
+  the action menu (not link) shows three lines in B_WIN_MSG (FIELD weather/terrain/rooms/gravity with turns, YOU / FOE
+  screens, tailwind, safeguard, mist, hazards) by scrolling BG0 to 0, with the HP numbers; START / A / B restores the menu
+  (BG0_Y back to DISPLAY_HEIGHT). SPRITE SLOTS: CreateSprite ASSERTS when slots run out (it never returns MAX_SPRITES), and
+  smoke + ash weather + embers crashed a map load ("OUT OF SPRITE SLOTS"). Every decor spawner now uses
+  CreateSpriteUnchecked and spawns only with <= 46 slots used (AshenDecorHasRoom); AshenDecorSpriteBudget (first in
+  OverworldBasic) destroys decor sprites (tags 0x117B-0x1182 but the Geiger's 0x117F) while more than 50 are used; battle
+  particles do the same over 52 (KeepSpriteSlotsFree) and are fewer (rain 14, snow/sand 10, ash 10, mist 12). Any new
+  decorative sprite must follow this.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1301,7 +1329,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY now; 0x4079-0x407A, 0x407C-0x4081 and the vanilla "Unused Var" slots 0x406A-... are still free).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL now; 0x407C-0x4081 and the vanilla "Unused Var" slots 0x406A-... are still free).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

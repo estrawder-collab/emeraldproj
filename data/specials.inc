@@ -222,6 +222,10 @@ gSpecials::
 	def_special AshenBitSet
 	def_special AshenBitCount
 	def_special AshenBufferClockTime
+	def_special AshenDustStormNow
+	def_special AshenOutbreakBuffer
+	def_special AshenMealEat
+	def_special AshenMealStatus
 	def_special AshenBandSet
 	def_special AshenBandFound
 	def_special AshenBandNextReward

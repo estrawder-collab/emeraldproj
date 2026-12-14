@@ -467,6 +467,7 @@ static void ShowSafariBallsWindow(void)
     CopyWindowToVram(sSafariBallsWindowId, COPYWIN_GFX);
 }
 
+bool32 AshenMealShort(u8 *dest); // ashen_meals.c
 static void ShowAshenInfoWindow(void)
 {
     u32 badges = 0, i;
@@ -493,6 +494,8 @@ static void ShowAshenInfoWindow(void)
     ConvertIntToDecimalStringN(gStringVar2, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     StringExpandPlaceholders(gStringVar4, sText_AshenInfoPlayed);
     AddTextPrinterParameterized(sAshenInfoWindowId, FONT_NARROW, gStringVar4, 2, 33, TEXT_SKIP_DRAW, NULL);
+    if (AshenMealShort(gStringVar4)) // the cafe meal and its steps left
+        AddTextPrinterParameterized(sAshenInfoWindowId, FONT_SMALL_NARROW, gStringVar4, 66, 34, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(sAshenInfoWindowId, COPYWIN_GFX);
 }
 

@@ -965,4 +965,80 @@ WitheredWalk_Text_NurseryFull:
 	.string "FAY: Your party's full, dear.\n"
 	.string "Make some room first.$"
 
+WitheredWalk_EventScript_NurseryJem::
+	lock
+	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 18, WitheredWalk_EventScript_NurseryJemEarly
+	msgbox WitheredWalk_Text_NurseryJemAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, WitheredWalk_EventScript_NurseryJemBye
+WitheredWalk_EventScript_NurseryJemChoose::
+	setmoverelearnerstate MOVE_RELEARNER_EGG_MOVES
+	msgbox WitheredWalk_Text_NurseryJemWhich, MSGBOX_DEFAULT
+	chooseboxmon SELECT_PC_MON_MOVE_RELEARNER
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, WitheredWalk_EventScript_NurseryJemBye
+	special IsSelectedMonEgg
+	goto_if_eq VAR_RESULT, TRUE, WitheredWalk_EventScript_NurseryJemEgg
+	special Special_HasMoveToRelearn
+	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_EventScript_NurseryJemNone
+	msgbox WitheredWalk_Text_NurseryJemTeach, MSGBOX_DEFAULT
+	special TeachMoveRelearnerMove
+	msgbox WitheredWalk_Text_NurseryJemAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, WitheredWalk_EventScript_NurseryJemChoose
+WitheredWalk_EventScript_NurseryJemBye::
+	msgbox WitheredWalk_Text_NurseryJemBye, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_NurseryJemEgg::
+	msgbox WitheredWalk_Text_NurseryJemEgg, MSGBOX_DEFAULT
+	goto WitheredWalk_EventScript_NurseryJemChoose
+	end
+
+WitheredWalk_EventScript_NurseryJemNone::
+	msgbox WitheredWalk_Text_NurseryJemNone, MSGBOX_DEFAULT
+	goto WitheredWalk_EventScript_NurseryJemChoose
+	end
+
+WitheredWalk_EventScript_NurseryJemEarly::
+	msgbox WitheredWalk_Text_NurseryJemEarly, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_Text_NurseryJemEarly:
+	.string "JEM: Grandpa says I can help out\n"
+	.string "once the pens are fixed. I know\l"
+	.string "all the old breeding moves, every\n"
+	.string "one!$"
+
+WitheredWalk_Text_NurseryJemAsk:
+	.string "JEM: POKéMON born on a farm know\n"
+	.string "tricks the wild ones never learn.\l"
+	.string "EGG MOVES, Grandpa calls them.\p"
+	.string "I can teach them to yours. For\n"
+	.string "free! Grandpa says it's good for\l"
+	.string "business. Want to?$"
+
+WitheredWalk_Text_NurseryJemWhich:
+	.string "JEM: Which one?$"
+
+WitheredWalk_Text_NurseryJemTeach:
+	.string "JEM: Okay! Which move?$"
+
+WitheredWalk_Text_NurseryJemAgain:
+	.string "JEM: Another one?$"
+
+WitheredWalk_Text_NurseryJemBye:
+	.string "JEM: Come back any time! I'm\n"
+	.string "always here. Grandpa won't let me\l"
+	.string "go past the gate.$"
+
+WitheredWalk_Text_NurseryJemEgg:
+	.string "JEM: That's an EGG! It can't\n"
+	.string "learn anything yet, silly.$"
+
+WitheredWalk_Text_NurseryJemNone:
+	.string "JEM: Hmm... that one doesn't have\n"
+	.string "any EGG MOVES I can teach.$"
+
 @ <<< nursery

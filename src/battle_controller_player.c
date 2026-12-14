@@ -98,6 +98,8 @@ static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum Bat
 static void AshenColorMoveNames(enum BattlerId battler, u32 target);
 extern bool8 gAshenRepeatBattleItem; // Ashen Requiem (item_menu.c)
 bool32 AshenCanRepeatBattleItem(void);
+void AshenShowFieldInfo(void); // ashen_field_info.c
+static bool8 sAshenFieldInfoShown;
 
 enum
 {
@@ -248,6 +250,20 @@ static enum Item GetNextBall(enum Item ballId)
 static void HandleInputChooseAction(enum BattlerId battler)
 {
     enum Item itemId = gBattleResources->bufferA[battler][2] | (gBattleResources->bufferA[battler][3] << 8);
+    if (sAshenFieldInfoShown) // Ashen Requiem: the field info is up; START, A or B puts the menu back
+    {
+        if (JOY_NEW(START_BUTTON | A_BUTTON | B_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            SwapHpBarsWithHpText();
+            sAshenFieldInfoShown = FALSE;
+            gBattle_BG0_Y = DISPLAY_HEIGHT;
+            BattlePutTextOnWindow(gText_BattleMenu, B_WIN_ACTION_MENU);
+            BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);
+            ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
+        }
+        return;
+    }
 
     DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
     DoBounceEffect(battler, BOUNCE_MON, 7, 1);
@@ -404,6 +420,16 @@ static void HandleInputChooseAction(enum BattlerId battler)
                 ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
             }
         }
+    }
+    else if (JOY_NEW(START_BUTTON) && !(gBattleTypeFlags & BATTLE_TYPE_LINK))
+    {
+        // Ashen Requiem: START shows the field info (weather, terrain, screens, hazards) and the HP numbers
+        PlaySE(SE_SELECT);
+        SwapHpBarsWithHpText();
+        ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
+        AshenShowFieldInfo();
+        gBattle_BG0_Y = 0; // the message box half of BG0, where B_WIN_MSG lives
+        sAshenFieldInfoShown = TRUE;
     }
     else if (JOY_NEW(START_BUTTON))
     {
@@ -2107,6 +2133,7 @@ static void PlayerHandleChooseAction(enum BattlerId battler)
     s32 i;
 
     gBattlerControllerFuncs[battler] = HandleChooseActionAfterDma3;
+    sAshenFieldInfoShown = FALSE;
     BattleTv_ClearExplosionFaintCause();
     BattlePutTextOnWindow(gText_BattleMenu, B_WIN_ACTION_MENU);
 

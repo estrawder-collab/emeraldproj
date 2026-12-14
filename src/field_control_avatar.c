@@ -76,6 +76,8 @@ static bool8 TryStartCoordEventScript(struct MapPosition *);
 static bool8 TryStartWarpEventScript(struct MapPosition *, u16);
 static bool8 TryStartMiscWalkingScripts(u16);
 static bool8 TryStartStepCountScript(u16);
+bool32 AshenMealStep(void); // Ashen Requiem
+extern const u8 EventScript_AshenMealWoreOff[];
 static void UpdateFriendshipStepCounter(void);
 static void UpdateFollowerStepCounter(void);
 #if OW_POISON_DAMAGE < GEN_5
@@ -758,6 +760,12 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     if (InUnionRoom() == TRUE)
     {
         return FALSE;
+    }
+    // Ashen Requiem: the cafe meal counts down by steps (ashen_meals.c)
+    if (AshenMealStep())
+    {
+        ScriptContext_SetupScript(EventScript_AshenMealWoreOff);
+        return TRUE;
     }
 
     IncrementRematchStepCounter();
