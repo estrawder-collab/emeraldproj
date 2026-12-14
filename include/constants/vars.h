@@ -136,6 +136,7 @@
 #define VAR_ROUTE119_STATE                               0x4072
 #define VAR_ASHEN_RAID_WINS                              0x4073 // Ashen Requiem: the Core titan, clears
 #define VAR_ROUTE121_STATE                               0x4074
+#define VAR_ASHEN_REG_3                                  0x4074 // Ashen Requiem: fourth registered key item (vanilla Route 121 only)
 #define VAR_ASHEN_WANTED                                 0x4075 // Ashen Requiem: MOST WANTED board (paid 0-6, all 8)
 #define VAR_ASHEN_CLOCKS                                 0x4076 // Ashen Requiem: THE STOPPED CLOCKS (wound 0-5, paid 8-13, done 14, started 15)
 #define VAR_ASHEN_LAST_BATTLE_ITEM                       0x4077 // Ashen Requiem: the last item used in battle (repeat button)
@@ -143,12 +144,13 @@
 #define VAR_ASHEN_OUTBREAK_DAY                           0x4079 // Ashen Requiem: daily mass outbreak, RTC day it was rolled + 1
 #define VAR_ASHEN_MEAL                                   0x407A // Ashen Requiem: cafe meal (type bits 12-14, steps left 0-11)
 #define VAR_ROUTE128_STATE                               0x407B
-#define VAR_ROUTE129_STATE                               0x407C // Unused Var
-#define VAR_ROUTE130_STATE                               0x407D // Unused Var
-#define VAR_ROUTE131_STATE                               0x407E // Unused Var
-#define VAR_ROUTE132_STATE                               0x407F // Unused Var
-#define VAR_ROUTE133_STATE                               0x4080 // Unused Var
-#define VAR_ROUTE134_STATE                               0x4081 // Unused Var
+#define VAR_ASHEN_REG_2                                  0x407B // Ashen Requiem: third registered key item (vanilla Route 128 only)
+#define VAR_ASHEN_BUG                                    0x407C // Ashen Requiem: bug contest (steps left 0-9, active 15)
+#define VAR_ASHEN_BUG_SCORE                              0x407D // Ashen Requiem: bug contest, best entry's score
+#define VAR_ASHEN_BUG_SPECIES                            0x407E // Ashen Requiem: bug contest, best entry's species
+#define VAR_ASHEN_CIRCUIT_PTS                            0x407F // Ashen Requiem: Ashen Circuit points (CP)
+#define VAR_ASHEN_GHOST                                  0x4080 // Ashen Requiem: the girl in grey (seen 0-4, secret 13, done 14, started 15)
+#define VAR_ASHEN_REG_1                                  0x4081 // Ashen Requiem: second registered key item
 #define VAR_LITTLEROOT_HOUSES_STATE_MAY                  0x4082
 #define VAR_DEXNAV_STEP_COUNTER                          0x4083 // Ashen Requiem: DexNav
 #define VAR_BIRCH_LAB_STATE                              0x4084

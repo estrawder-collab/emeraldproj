@@ -83,6 +83,7 @@ HollowWood_Text_Sign2:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 HollowWood_OnTransitionStray::
+	call HollowWood_OnTransitionGhost
 	call HollowWood_OnTransitionVigil
 	call HollowWood_OnTransitionToy
 	setvar VAR_0x8004, 3
@@ -385,3 +386,247 @@ HollowWood_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> bugcontest (tools/ashen/gen_strays.py)
+HollowWood_EventScript_BugJudge::
+	lock
+	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 23, HollowWood_EventScript_BugJudgeEarly
+	special AshenBugContestStepsLeft
+	goto_if_ne VAR_RESULT, 0, HollowWood_EventScript_BugJudgeOn
+	goto_if_ne VAR_ASHEN_BUG_SCORE, 0, HollowWood_EventScript_BugJudgeJudge
+	goto_if_set FLAG_DAILY_ASHEN_BUG, HollowWood_EventScript_BugJudgeTomorrow
+	msgbox HollowWood_Text_BugJudgeIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowWood_EventScript_BugJudgeNo
+	setflag FLAG_DAILY_ASHEN_BUG
+	special AshenBugContestStart
+	playse SE_DING_DONG
+	msgbox HollowWood_Text_BugJudgeGo, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgeOn::
+	msgbox HollowWood_Text_BugJudgeOn, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowWood_EventScript_BugJudgeOnNo
+	goto_if_eq VAR_ASHEN_BUG_SCORE, 0, HollowWood_EventScript_BugJudgeOnNothing
+	goto HollowWood_EventScript_BugJudgeJudge
+
+HollowWood_EventScript_BugJudgeOnNothing::
+	setvar VAR_ASHEN_BUG, 0
+	msgbox HollowWood_Text_BugJudgeNothing, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgeOnNo::
+	msgbox HollowWood_Text_BugJudgeOnNo, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgeJudge::
+	msgbox HollowWood_Text_BugJudgeJudging, MSGBOX_DEFAULT
+	special AshenBugContestJudge
+	goto_if_eq VAR_RESULT, 0, HollowWood_EventScript_BugJudgeNone
+	copyvar VAR_0x8009, VAR_RESULT
+	msgbox HollowWood_Text_BugJudgeEntry, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8009, 1, HollowWood_EventScript_BugJudgePlace1
+	goto_if_eq VAR_0x8009, 2, HollowWood_EventScript_BugJudgePlace2
+	goto_if_eq VAR_0x8009, 3, HollowWood_EventScript_BugJudgePlace3
+	goto_if_eq VAR_0x8009, 4, HollowWood_EventScript_BugJudgePlace4
+	release
+	end
+
+HollowWood_EventScript_BugJudgePlace1::
+	playfanfare MUS_OBTAIN_TMHM
+	msgbox HollowWood_Text_BugJudgePlace1, MSGBOX_DEFAULT
+	waitfanfare
+	giveitem VAR_0x8005, VAR_0x8006
+	msgbox HollowWood_Text_BugJudgeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgePlace2::
+	msgbox HollowWood_Text_BugJudgePlace2, MSGBOX_DEFAULT
+	giveitem VAR_0x8005, VAR_0x8006
+	msgbox HollowWood_Text_BugJudgeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgePlace3::
+	msgbox HollowWood_Text_BugJudgePlace3, MSGBOX_DEFAULT
+	giveitem VAR_0x8005, VAR_0x8006
+	msgbox HollowWood_Text_BugJudgeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgePlace4::
+	msgbox HollowWood_Text_BugJudgePlace4, MSGBOX_DEFAULT
+	giveitem VAR_0x8005, VAR_0x8006
+	msgbox HollowWood_Text_BugJudgeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgeNone::
+	msgbox HollowWood_Text_BugJudgeNone, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgeTomorrow::
+	msgbox HollowWood_Text_BugJudgeTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgeNo::
+	msgbox HollowWood_Text_BugJudgeNo, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_BugJudgeEarly::
+	msgbox HollowWood_Text_BugJudgeEarly, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_Text_BugJudgeEarly:
+	.string "BARNABY: The wood's still too\n"
+	.string "quiet for a contest. Give it\l"
+	.string "time.$"
+
+HollowWood_Text_BugJudgeIntro:
+	.string "BARNABY: Ah, a fresh face! I\n"
+	.string "judge the HOLLOW WOOD BUG\l"
+	.string "CONTEST. We held it every spring\n"
+	.string "before 03:12.\p"
+	.string "The bugs came back first, you\n"
+	.string "know. They always do. So I\l"
+	.string "started it up again.\p"
+	.string "Four hundred steps. Every wild\n"
+	.string "POKeMON in the wood will be a bug\l"
+	.string "while it runs. Catch your best\n"
+	.string "one; I judge level, health,\l"
+	.string "strength and how rare it is.\p"
+	.string "One go a day. Shall I put your\n"
+	.string "name down?$"
+
+HollowWood_Text_BugJudgeGo:
+	.string "BARNABY: Your name's down. Off\n"
+	.string "you go! The whistle blows in four\l"
+	.string "hundred steps. Bring your catch\n"
+	.string "back here.$"
+
+HollowWood_Text_BugJudgeOn:
+	.string "BARNABY: You've {STR_VAR_1} steps\n"
+	.string "left. Do you want to stop now and\l"
+	.string "be judged?$"
+
+HollowWood_Text_BugJudgeOnNo:
+	.string "BARNABY: Then go on! The best\n"
+	.string "ones hide in the long grass.$"
+
+HollowWood_Text_BugJudgeNothing:
+	.string "BARNABY: Not a single bug? Never\n"
+	.string "mind. Come back tomorrow and try\l"
+	.string "again.$"
+
+HollowWood_Text_BugJudgeJudging:
+	.string "BARNABY: Let's see what you\n"
+	.string "caught...$"
+
+HollowWood_Text_BugJudgeEntry:
+	.string "BARNABY: Your entry: {STR_VAR_1}.\n"
+	.string "It scores {STR_VAR_2} points.$"
+
+HollowWood_Text_BugJudgePlace1:
+	.string "BARNABY: That beats every regular\n"
+	.string "today! FIRST PLACE goes to\l"
+	.string "{PLAYER}!$"
+
+HollowWood_Text_BugJudgePlace2:
+	.string "BARNABY: The best regular scored\n"
+	.string "{STR_VAR_3}, so you take SECOND\l"
+	.string "PLACE. Very respectable!$"
+
+HollowWood_Text_BugJudgePlace3:
+	.string "BARNABY: The best regular scored\n"
+	.string "{STR_VAR_3}. THIRD PLACE for you.\l"
+	.string "Not bad at all.$"
+
+HollowWood_Text_BugJudgePlace4:
+	.string "BARNABY: The regulars beat you\n"
+	.string "today, I'm afraid; the best\l"
+	.string "scored {STR_VAR_3}. But everyone\n"
+	.string "who enters gets something.$"
+
+HollowWood_Text_BugJudgeAfter:
+	.string "BARNABY: Keep the bug, of course.\n"
+	.string "Come back tomorrow for another\l"
+	.string "go!$"
+
+HollowWood_Text_BugJudgeNone:
+	.string "BARNABY: Not a single bug? Never\n"
+	.string "mind. Come back tomorrow and try\l"
+	.string "again.$"
+
+HollowWood_Text_BugJudgeTomorrow:
+	.string "BARNABY: One contest a day, I'm\n"
+	.string "afraid. The bugs need their rest\l"
+	.string "too.$"
+
+HollowWood_Text_BugJudgeNo:
+	.string "BARNABY: Suit yourself. I'll be\n"
+	.string "here every day.$"
+
+@ <<< bugcontest
+
+@ >>> ghost (tools/ashen/gen_strays.py)
+HollowWood_OnTransitionGhost::
+	setflag FLAG_TEMP_17
+	goto_if_lt VAR_ASHEN_STORY, 26, HollowWood_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, HollowWood_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 1
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, HollowWood_OnTransitionGhostEnd
+	special AshenIsNightNow
+	goto_if_eq VAR_RESULT, FALSE, HollowWood_OnTransitionGhostEnd
+	clearflag FLAG_TEMP_17
+HollowWood_OnTransitionGhostEnd::
+	return
+
+HollowWood_EventScript_Ghost::
+	lock
+	delay 20
+	applymovement LOCALID_GHOST_HOLLOW_WOOD, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox HollowWood_Text_Ghost, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_FAINT_ATTACK
+	applymovement LOCALID_GHOST_HOLLOW_WOOD, Common_Movement_AshenGhostFade
+	waitmovement 0
+	removeobject LOCALID_GHOST_HOLLOW_WOOD
+	setflag FLAG_TEMP_17
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 1
+	special AshenBitSet
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 5
+	special AshenBitCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox HollowWood_Text_GhostGone, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_Text_Ghost:
+	.string "GIRL: Mama brought me here for\n"
+	.string "the bugs, before. She said the\l"
+	.string "old tree was older than the CITY.\p"
+	.string "I'm LIDA. Did you know that?\n"
+	.string "Nobody wrote it down.$"
+
+HollowWood_Text_GhostGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}She was there, and then she\n"
+	.string "wasn't. Only the smell of lamp\l"
+	.string "oil stays. ({STR_VAR_1} of 5)$"
+
+@ <<< ghost

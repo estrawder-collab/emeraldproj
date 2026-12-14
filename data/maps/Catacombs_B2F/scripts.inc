@@ -2,6 +2,7 @@
 @ the Director's key. Story 24 -> 25.
 
 Catacombs_B2F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Catacombs_B2F_OnTransitionGhost
 	.byte 0
 
 Catacombs_B2F_EventScript_Zander::
@@ -144,3 +145,123 @@ Catacombs_B2F_Text_MaelisLeaves:
 	.string "you now. He's known for years,\l"
 	.string "you see.\p"
 	.string "Come, CORIN.$"
+
+@ >>> ghost (tools/ashen/gen_strays.py)
+Catacombs_B2F_OnTransitionGhost::
+	setflag FLAG_TEMP_17
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 14
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Catacombs_B2F_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 13
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, Catacombs_B2F_OnTransitionGhostEnd
+	clearflag FLAG_TEMP_17
+Catacombs_B2F_OnTransitionGhostEnd::
+	return
+
+Catacombs_B2F_EventScript_GhostName::
+	lockall
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 5
+	special AshenBitCount
+	goto_if_ne VAR_RESULT, 5, Catacombs_B2F_EventScript_GhostNameFaint
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 13
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Catacombs_B2F_EventScript_GhostNameRead
+	msgbox Catacombs_B2F_Text_GhostName, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 13
+	special AshenBitSet
+	clearflag FLAG_TEMP_17
+	addobject LOCALID_GHOST_LIDA
+	playse SE_M_FAINT_ATTACK
+	applymovement LOCALID_GHOST_LIDA, Common_Movement_AshenGhostAppear
+	waitmovement 0
+	msgbox Catacombs_B2F_Text_GhostAppear, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Catacombs_B2F_EventScript_GhostNameRead::
+	msgbox Catacombs_B2F_Text_GhostName, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Catacombs_B2F_EventScript_GhostNameFaint::
+	msgbox Catacombs_B2F_Text_GhostFaint, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Catacombs_B2F_EventScript_GhostLida::
+	lock
+	faceplayer
+	msgbox Catacombs_B2F_Text_GhostLida, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_eq VAR_RESULT, PARTY_SIZE, Catacombs_B2F_EventScript_GhostLidaFull
+	closemessage
+	playse SE_M_FAINT_ATTACK
+	applymovement LOCALID_GHOST_LIDA, Common_Movement_AshenGhostFade
+	waitmovement 0
+	removeobject LOCALID_GHOST_LIDA
+	setflag FLAG_TEMP_17
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 14
+	special AshenBitSet
+	givemon SPECIES_MIMIKYU, 40, ITEM_SPELL_TAG
+	playfanfare MUS_OBTAIN_ITEM
+	message Catacombs_B2F_Text_GhostGotMimikyu
+	waitmessage
+	waitfanfare
+	msgbox Catacombs_B2F_Text_GhostAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Catacombs_B2F_EventScript_GhostLidaFull::
+	msgbox Catacombs_B2F_Text_GhostFull, MSGBOX_DEFAULT
+	release
+	end
+
+Catacombs_B2F_Text_GhostFaint:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched low on the wall, where\n"
+	.string "a child could reach: a name, worn\l"
+	.string "too faint to make out.$"
+
+Catacombs_B2F_Text_GhostName:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched low on the wall, where\n"
+	.string "a child could reach:\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}LIDA, 9. I WAS HERE.$"
+
+Catacombs_B2F_Text_GhostAppear:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A lantern flickers by the altar.$"
+
+Catacombs_B2F_Text_GhostLida:
+	.string "LIDA: You read it. Out loud,\n"
+	.string "even. Now somebody has.\p"
+	.string "I'm not scared down here. I never\n"
+	.string "was. I just didn't want to be\l"
+	.string "nobody.\p"
+	.string "My MIMIKYU wore my old coat so it\n"
+	.string "could look like me, so Mama\l"
+	.string "wouldn't be sad. It's been\n"
+	.string "waiting with me all this time.\p"
+	.string "Will you take it out into the\n"
+	.string "light? It never liked the dark.\l"
+	.string "Thank you, {PLAYER}.$"
+
+Catacombs_B2F_Text_GhostFull:
+	.string "LIDA: Your party's full... I'll\n"
+	.string "wait. I'm good at waiting.$"
+
+Catacombs_B2F_Text_GhostGotMimikyu:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The lantern goes out. A small\n"
+	.string "grey shape is left by the altar.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}{PLAYER} received MIMIKYU!$"
+
+Catacombs_B2F_Text_GhostAfter:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It holds a SPELL TAG, the kind\n"
+	.string "the keepers tied to the Catacomb\l"
+	.string "lamps.$"
+
+@ <<< ghost

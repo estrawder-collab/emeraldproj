@@ -10,6 +10,7 @@
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
+#include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "field_player_avatar.h"
@@ -1024,7 +1025,7 @@ static void BagMenu_ItemPrintCallback(u8 windowId, u32 itemIndex, u8 y)
         else
         {
             // Print registered icon
-            if (gSaveBlock1Ptr->registeredItem != ITEM_NONE && gSaveBlock1Ptr->registeredItem == itemSlot.itemId)
+            if (itemSlot.itemId != ITEM_NONE && AshenIsRegistered(itemSlot.itemId))
                 BlitBitmapToWindow(windowId, sRegisteredSelect_Gfx, 96, y - 1, 24, 16);
         }
     }
@@ -1747,7 +1748,7 @@ static void OpenContextMenu(u8 taskId)
                 gBagMenu->contextMenuItemsPtr = gBagMenu->contextMenuItemsBuffer;
                 gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_KeyItemsPocket);
                 memcpy(&gBagMenu->contextMenuItemsBuffer, &sContextMenuItems_KeyItemsPocket, sizeof(sContextMenuItems_KeyItemsPocket));
-                if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId)
+                if (AshenIsRegistered(gSpecialVar_ItemId))
                     gBagMenu->contextMenuItemsBuffer[1] = ACTION_DESELECT;
                 if (gSpecialVar_ItemId == ITEM_MACH_BIKE || gSpecialVar_ItemId == ITEM_ACRO_BIKE || gSpecialVar_ItemId == ITEM_BICYCLE)
                 {
@@ -2059,16 +2060,84 @@ static void Task_RemoveItemFromBag(u8 taskId)
     }
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: MULTI-REGISTER. Up to four key items can be registered for SELECT: slot 0 is vanilla's registeredItem,
+// slots 1-3 are VAR_ASHEN_REG_1-3. With one registered, SELECT uses it as before; with more, SELECT opens a small menu of
+// them in the bottom right corner (Task_AshenRegisterMenu).
+static u16 GetRegSlot(u32 i)
+{
+    switch (i)
+    {
+    case 0:  return gSaveBlock1Ptr->registeredItem;
+    case 1:  return VarGet(VAR_ASHEN_REG_1);
+    case 2:  return VarGet(VAR_ASHEN_REG_2);
+    default: return VarGet(VAR_ASHEN_REG_3);
+    }
+}
+
+static void SetRegSlot(u32 i, u16 item)
+{
+    switch (i)
+    {
+    case 0:  gSaveBlock1Ptr->registeredItem = item; break;
+    case 1:  VarSet(VAR_ASHEN_REG_1, item); break;
+    case 2:  VarSet(VAR_ASHEN_REG_2, item); break;
+    default: VarSet(VAR_ASHEN_REG_3, item); break;
+    }
+}
+
+#define ASHEN_REG_SLOTS 4
+
+// drops items no longer in the bag and closes the gaps; returns how many are registered
+static u32 AshenCompactRegistered(u16 *out)
+{
+    u32 i, n = 0;
+    u16 items[ASHEN_REG_SLOTS];
+    for (i = 0; i < ASHEN_REG_SLOTS; i++)
+    {
+        u16 it = GetRegSlot(i);
+        if (it != ITEM_NONE && it < ITEMS_COUNT && CheckBagHasItem(it, 1))
+            items[n++] = it;
+    }
+    for (i = 0; i < ASHEN_REG_SLOTS; i++)
+        SetRegSlot(i, i < n ? items[i] : ITEM_NONE);
+    if (out != NULL)
+        memcpy(out, items, n * sizeof(u16));
+    return n;
+}
+
+bool32 AshenIsRegistered(u16 item)
+{
+    u32 i;
+    for (i = 0; i < ASHEN_REG_SLOTS; i++)
+        if (GetRegSlot(i) == item)
+            return TRUE;
+    return FALSE;
+}
+
+void AshenToggleRegistered(u16 item)
+{
+    u32 i, n;
+    for (i = 0; i < ASHEN_REG_SLOTS; i++)
+    {
+        if (GetRegSlot(i) == item)
+        {
+            SetRegSlot(i, ITEM_NONE);
+            AshenCompactRegistered(NULL);
+            return;
+        }
+    }
+    n = AshenCompactRegistered(NULL);
+    SetRegSlot(n < ASHEN_REG_SLOTS ? n : ASHEN_REG_SLOTS - 1, item);   // full: the newest replaces the last one
+}
+
 static void ItemMenu_Register(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u16 *scrollPos = &gBagPosition.scrollPosition[gBagPosition.pocket];
     u16 *cursorPos = &gBagPosition.cursorPosition[gBagPosition.pocket];
 
-    if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId)
-        gSaveBlock1Ptr->registeredItem = ITEM_NONE;
-    else
-        gSaveBlock1Ptr->registeredItem = gSpecialVar_ItemId;
+    AshenToggleRegistered(gSpecialVar_ItemId); // Ashen Requiem: up to four registered key items
     DestroyListMenuTask(tListTaskId, scrollPos, cursorPos);
     LoadBagItemListBuffers(gBagPosition.pocket);
     tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, *scrollPos, *cursorPos);
@@ -2196,14 +2265,86 @@ static void Task_ItemContext_GiveToPC(u8 taskId)
 
 #define tUsingRegisteredKeyItem data[3] // See usage in item_use.c
 
+#define tAshenWindow data[0]
+#define tAshenCount  data[1]
+static const u8 sText_AshenRegCancel[] = _("CANCEL");
+
+static void AshenUseRegistered(u16 item)
+{
+    u8 taskId;
+    gSpecialVar_ItemId = item;
+    taskId = CreateTask(GetItemFieldFunc(item), 8);
+    gTasks[taskId].tUsingRegisteredKeyItem = TRUE;
+}
+
+static void Task_AshenRegisterMenu(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u16 items[ASHEN_REG_SLOTS];
+    s8 input = Menu_ProcessInputNoWrap();
+    if (input == MENU_NOTHING_CHOSEN)
+        return;
+    ClearStdWindowAndFrameToTransparent(tAshenWindow, TRUE);
+    RemoveWindow(tAshenWindow);
+    DestroyTask(taskId);
+    AshenCompactRegistered(items);
+    if (input == MENU_B_PRESSED || input >= tAshenCount)
+    {
+        ScriptUnfreezeObjectEvents();
+        UnlockPlayerFieldControls();
+        return;
+    }
+    AshenUseRegistered(items[input]);
+}
+
+static void AshenOpenRegisterMenu(const u16 *items, u32 count)
+{
+    struct WindowTemplate t = {.bg = 0, .tilemapLeft = 17, .width = 12, .paletteNum = 15, .baseBlock = 0x8};
+    u32 i;
+    u8 windowId, taskId;
+    t.height = (count + 1) * 2;
+    t.tilemapTop = 19 - t.height;
+    LoadMessageBoxAndBorderGfx();
+    windowId = AddWindow(&t);
+    DrawStdWindowFrame(windowId, FALSE);
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    for (i = 0; i < count; i++)
+    {
+        CopyItemName(items[i], gStringVar4);
+        AddTextPrinterParameterized(windowId, FONT_NARROW, gStringVar4, 8, i * 16 + 1, TEXT_SKIP_DRAW, NULL);
+    }
+    AddTextPrinterParameterized(windowId, FONT_NARROW, sText_AshenRegCancel, 8, count * 16 + 1, TEXT_SKIP_DRAW, NULL);
+    InitMenuInUpperLeftCornerNormal(windowId, count + 1, 0);
+    PutWindowTilemap(windowId);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+    taskId = CreateTask(Task_AshenRegisterMenu, 8);
+    gTasks[taskId].tAshenWindow = windowId;
+    gTasks[taskId].tAshenCount = count;
+}
+#undef tAshenWindow
+#undef tAshenCount
+
 bool8 UseRegisteredKeyItemOnField(void)
 {
     u8 taskId;
+    u16 items[ASHEN_REG_SLOTS];
+    u32 count;
 
     if (InUnionRoom() == TRUE || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InBattlePike() || InMultiPartnerRoom() == TRUE)
         return FALSE;
     HideMapNamePopUpWindow();
     ChangeBgY_ScreenOff(0, 0, BG_COORD_SET);
+    count = AshenCompactRegistered(items);
+    if (count >= 2)
+    {
+        LockPlayerFieldControls();
+        FreezeObjectEvents();
+        PlayerFreeze();
+        StopPlayerAvatar();
+        PlaySE(SE_WIN_OPEN);
+        AshenOpenRegisterMenu(items, count);
+        return TRUE;
+    }
     if (gSaveBlock1Ptr->registeredItem != ITEM_NONE)
     {
         if (CheckBagHasItem(gSaveBlock1Ptr->registeredItem, 1) == TRUE)

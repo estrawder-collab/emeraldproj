@@ -223,6 +223,11 @@ gSpecials::
 	def_special AshenBitCount
 	def_special AshenBufferClockTime
 	def_special AshenDustStormNow
+	def_special AshenThunderNow
+	def_special AshenIsNightNow
+	def_special AshenBugContestStart
+	def_special AshenBugContestStepsLeft
+	def_special AshenBugContestJudge
 	def_special AshenOutbreakBuffer
 	def_special AshenMealEat
 	def_special AshenMealStatus

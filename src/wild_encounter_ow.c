@@ -146,6 +146,8 @@ extern bool8 gAshenScorchedBattle; // Ashen Requiem (ashen_scorched.c)
 bool32 AshenOweIsScorched(struct ObjectEvent *owe);
 void AshenMakeScorched(struct Pokemon *mon);
 bool32 AshenMealIs(u32 type);
+bool32 AshenBugContestActive(void);
+void AshenBugContestCreateMon(void);
 static bool32 OWE_DoesOWERoamerExist(void);
 static bool32 StartWildBattleWithOWE_CheckRoamer(enum CategoryOWE category);
 static bool32 StartWildBattleWithOWE_CheckBattleFrontier(u32 headerId);
@@ -532,6 +534,11 @@ static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y)
             if (WE_OWE_PREVENT_FEEBAS_DESPAWN)
                 info->noDespawn = TRUE;
 
+            return TRUE;
+        }
+        else if (wildArea == WILD_AREA_LAND && AshenBugContestActive())
+        {
+            AshenBugContestCreateMon(); // Ashen Requiem: the Hollow Wood bug contest (ashen_bugcontest.c)
             return TRUE;
         }
         else if (DoMassOutbreakEncounterTest() && MetatileBehavior_IsLandWildEncounter(metatileBehavior))

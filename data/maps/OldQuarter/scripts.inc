@@ -298,6 +298,7 @@ OldQuarter_Text_LetterPlain:
 
 @ >>> toys (tools/ashen/gen_strays.py)
 OldQuarter_OnTransitionToy::
+	call OldQuarter_OnTransitionGhost
 	call OldQuarter_OnTransitionBand
 	call OldQuarter_OnTransitionSiren
 	setvar VAR_0x8004, 5
@@ -1502,3 +1503,195 @@ OldQuarter_Text_ClockIvoDone:
 	.string "time.$"
 
 @ <<< clocks
+
+@ >>> ghost (tools/ashen/gen_strays.py)
+OldQuarter_OnTransitionGhost::
+	setflag FLAG_TEMP_17
+	goto_if_lt VAR_ASHEN_STORY, 26, OldQuarter_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 0
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_OnTransitionGhostEnd
+	special AshenIsNightNow
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_OnTransitionGhostEnd
+	clearflag FLAG_TEMP_17
+OldQuarter_OnTransitionGhostEnd::
+	return
+
+OldQuarter_EventScript_Ghost::
+	lock
+	delay 20
+	applymovement LOCALID_GHOST_OLD_QUARTER, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox OldQuarter_Text_Ghost, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_FAINT_ATTACK
+	applymovement LOCALID_GHOST_OLD_QUARTER, Common_Movement_AshenGhostFade
+	waitmovement 0
+	removeobject LOCALID_GHOST_OLD_QUARTER
+	setflag FLAG_TEMP_17
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 0
+	special AshenBitSet
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 5
+	special AshenBitCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox OldQuarter_Text_GhostGone, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_Ghost:
+	.string "GIRL: ...You can see me? Nobody\n"
+	.string "looks this way at night.\p"
+	.string "Have you seen my name? It isn't\n"
+	.string "on any of the graveyard stones. I\l"
+	.string "looked at every one.$"
+
+OldQuarter_Text_GhostGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}She was there, and then she\n"
+	.string "wasn't. Only the smell of lamp\l"
+	.string "oil stays. ({STR_VAR_1} of 5)$"
+
+OldQuarter_EventScript_GhostCordell::
+	lock
+	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 26, OldQuarter_EventScript_GhostCordellEarly
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 14
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_GhostCordellDone
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_GhostCordellIntro
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 5
+	special AshenBitCount
+	goto_if_eq VAR_RESULT, 5, OldQuarter_EventScript_GhostCordellAll
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox OldQuarter_Text_GhostCordellCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8006, 0, OldQuarter_EventScript_GhostCordellHint0
+	goto_if_eq VAR_0x8006, 1, OldQuarter_EventScript_GhostCordellHint1
+	goto_if_eq VAR_0x8006, 2, OldQuarter_EventScript_GhostCordellHint2
+	goto_if_eq VAR_0x8006, 3, OldQuarter_EventScript_GhostCordellHint3
+	goto_if_eq VAR_0x8006, 4, OldQuarter_EventScript_GhostCordellHint4
+	release
+	end
+
+OldQuarter_EventScript_GhostCordellHint0::
+	msgbox OldQuarter_Text_GhostCordellHint0, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_GhostCordellHint0:
+	.string "CORDELL: Folk say she's been seen\n"
+	.string "by the OLD QUARTER, outside the\l"
+	.string "cathedral, after dark.$"
+
+OldQuarter_EventScript_GhostCordellHint1::
+	msgbox OldQuarter_Text_GhostCordellHint1, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_GhostCordellHint1:
+	.string "CORDELL: Folk say she's been seen\n"
+	.string "by the dead tree in HOLLOW WOOD,\l"
+	.string "after dark.$"
+
+OldQuarter_EventScript_GhostCordellHint2::
+	msgbox OldQuarter_Text_GhostCordellHint2, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_GhostCordellHint2:
+	.string "CORDELL: Folk say she's been seen\n"
+	.string "by LANTERNROW, under the north\l"
+	.string "cliff, after dark.$"
+
+OldQuarter_EventScript_GhostCordellHint3::
+	msgbox OldQuarter_Text_GhostCordellHint3, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_GhostCordellHint3:
+	.string "CORDELL: Folk say she's been seen\n"
+	.string "by the BRINEWORKS back streets,\l"
+	.string "after dark.$"
+
+OldQuarter_EventScript_GhostCordellHint4::
+	msgbox OldQuarter_Text_GhostCordellHint4, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_GhostCordellHint4:
+	.string "CORDELL: Folk say she's been seen\n"
+	.string "by the OLD HIGHWAY, after dark.$"
+
+OldQuarter_EventScript_GhostCordellIntro::
+	msgbox OldQuarter_Text_GhostCordellIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 15
+	special AshenBitSet
+	release
+	end
+
+OldQuarter_EventScript_GhostCordellAll::
+	msgbox OldQuarter_Text_GhostCordellAll, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_GhostCordellDone::
+	msgbox OldQuarter_Text_GhostCordellDone, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_GhostCordellEarly::
+	msgbox OldQuarter_Text_GhostCordellEarly, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_GhostCordellEarly:
+	.string "CORDELL: Night watch at the\n"
+	.string "graveyard gate. Somebody has to.$"
+
+OldQuarter_Text_GhostCordellIntro:
+	.string "CORDELL: You walk about at night,\n"
+	.string "don't you? Then maybe you'll see\l"
+	.string "her too.\p"
+	.string "A girl. Grey coat, a little\n"
+	.string "lantern. Nine or ten. Five nights\l"
+	.string "now, five places.\p"
+	.string "I go to her and she's gone. But\n"
+	.string "she always says the same thing\l"
+	.string "first: “Have you seen my name?”\p"
+	.string "If you see her, listen. I'm too\n"
+	.string "old to be chasing ghosts, and too\l"
+	.string "old not to wonder.$"
+
+OldQuarter_Text_GhostCordellCount:
+	.string "CORDELL: You've seen her\n"
+	.string "{STR_VAR_1} times? Then I'm not\l"
+	.string "losing my mind. Good.$"
+
+OldQuarter_Text_GhostCordellAll:
+	.string "CORDELL: LIDA? The keeper's\n"
+	.string "girl... I remember a little one\l"
+	.string "with a lantern on the steps.\p"
+	.string "Her name on the chapel wall,\n"
+	.string "under the ossuary? Then go read\l"
+	.string "it. Somebody should.$"
+
+OldQuarter_Text_GhostCordellDone:
+	.string "CORDELL: I chalked her name up in\n"
+	.string "the gallery, after the four\l"
+	.string "hundred and twelve. LIDA. Four\n"
+	.string "hundred and thirteen.\p"
+	.string "It's quiet at the gate now. I\n"
+	.string "think she's resting.$"
+
+@ <<< ghost

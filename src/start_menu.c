@@ -167,7 +167,17 @@ static const struct WindowTemplate sWindowTemplate_AshenInfo = {
     .paletteNum = 15,
     .baseBlock = 0x8
 };
+static const struct WindowTemplate sWindowTemplate_AshenObjective = {
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 15,
+    .width = 19,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x8 + 13 * 6
+};
 EWRAM_DATA static u8 sAshenInfoWindowId = 0;
+EWRAM_DATA static u8 sAshenObjectiveWindowId = 0;
 EWRAM_DATA static bool8 sAshenInfoShown = FALSE;   // EWRAM starts zeroed, so a flag rather than WINDOW_NONE
 static const u8 sText_AshenInfoBadges[] = _("BADGES {STR_VAR_1}/10   {STR_VAR_2}");
 static const u8 sText_AshenInfoPlayed[] = _("PLAYED {STR_VAR_1}:{STR_VAR_2}");
@@ -468,6 +478,7 @@ static void ShowSafariBallsWindow(void)
 }
 
 bool32 AshenMealShort(u8 *dest); // ashen_meals.c
+static void ShowAshenObjectiveWindow(void);
 static void ShowAshenInfoWindow(void)
 {
     u32 badges = 0, i;
@@ -497,6 +508,33 @@ static void ShowAshenInfoWindow(void)
     if (AshenMealShort(gStringVar4)) // the cafe meal and its steps left
         AddTextPrinterParameterized(sAshenInfoWindowId, FONT_SMALL_NARROW, gStringVar4, 66, 34, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(sAshenInfoWindowId, COPYWIN_GFX);
+    ShowAshenObjectiveWindow();
+}
+
+// Ashen Requiem: CURRENT OBJECTIVE, a box at the bottom left under the field notes (src/data/ashen_objectives.h,
+// tools/ashen/gen_objectives.py): the next story step, then the first postgame boss still standing, then the side stories
+#include "data/ashen_objectives.h"
+static const u8 *AshenObjectiveText(void)
+{
+    u32 story = VarGet(VAR_ASHEN_STORY), i;
+    if (story < ARRAY_COUNT(sAshenObjectives))
+        return sAshenObjectives[story];
+    if (FlagGet(FLAG_ASHEN_FINALE_DONE))
+        return sAshenObjectiveDone;
+    for (i = 0; i < ARRAY_COUNT(sAshenPostObjectives); i++)
+        if (!FlagGet(sAshenPostObjectives[i].flag))
+            return sAshenPostObjectives[i].text;
+    return sAshenObjectiveFinale;
+}
+
+static void ShowAshenObjectiveWindow(void)
+{
+    sAshenObjectiveWindowId = AddWindow(&sWindowTemplate_AshenObjective);
+    PutWindowTilemap(sAshenObjectiveWindowId);
+    DrawStdWindowFrame(sAshenObjectiveWindowId, FALSE);
+    FillWindowPixelBuffer(sAshenObjectiveWindowId, PIXEL_FILL(1));
+    AddTextPrinterParameterized(sAshenObjectiveWindowId, FONT_NARROW, AshenObjectiveText(), 2, 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(sAshenObjectiveWindowId, COPYWIN_GFX);
 }
 
 static void ShowPyramidFloorWindow(void)
@@ -521,6 +559,9 @@ static void RemoveExtraStartMenuWindows(void)
         ClearStdWindowAndFrameToTransparent(sAshenInfoWindowId, FALSE);
         CopyWindowToVram(sAshenInfoWindowId, COPYWIN_GFX);
         RemoveWindow(sAshenInfoWindowId);
+        ClearStdWindowAndFrameToTransparent(sAshenObjectiveWindowId, FALSE);
+        CopyWindowToVram(sAshenObjectiveWindowId, COPYWIN_GFX);
+        RemoveWindow(sAshenObjectiveWindowId);
         sAshenInfoShown = FALSE;
     }
     if (GetSafariZoneFlag())

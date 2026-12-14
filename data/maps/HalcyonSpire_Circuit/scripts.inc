@@ -248,6 +248,7 @@ HalcyonSpire_Circuit_EventScript_After::
 	goto_if_ne VAR_TEMP_6, B_OUTCOME_WON, HalcyonSpire_Circuit_EventScript_Lost
 	addvar VAR_TEMP_2, 1
 	addvar VAR_TEMP_4, 1
+	addvar VAR_ASHEN_CIRCUIT_PTS, 1
 	goto_if_eq VAR_TEMP_7, 3, HalcyonSpire_Circuit_EventScript_GauntletWon
 	goto_if_eq VAR_TEMP_7, 2, HalcyonSpire_Circuit_EventScript_BestRental
 	goto_if_eq VAR_TEMP_7, 1, HalcyonSpire_Circuit_EventScript_BestDoubles
@@ -281,6 +282,7 @@ HalcyonSpire_Circuit_EventScript_AskRetire::
 HalcyonSpire_Circuit_EventScript_SetCleared::
 	setvar VAR_TEMP_4, 0
 	addvar VAR_TEMP_5, 1
+	addvar VAR_ASHEN_CIRCUIT_PTS, 5
 	buffernumberstring STR_VAR_1, VAR_TEMP_2
 	msgbox HalcyonSpire_Circuit_Text_SetCleared, MSGBOX_DEFAULT
 	call HalcyonSpire_Circuit_EventScript_Prize
@@ -870,6 +872,7 @@ HalcyonSpire_Circuit_EventScript_GFight11::
 
 HalcyonSpire_Circuit_EventScript_GauntletWon::
 	special AshenGauntletRecord
+	addvar VAR_ASHEN_CIRCUIT_PTS, 2
 	goto_if_ge VAR_TEMP_2, 6, HalcyonSpire_Circuit_EventScript_GauntletCleared
 	buffernumberstring STR_VAR_1, VAR_TEMP_2
 	msgbox HalcyonSpire_Circuit_Text_GauntletNoRest, MSGBOX_DEFAULT
@@ -878,6 +881,7 @@ HalcyonSpire_Circuit_EventScript_GauntletWon::
 
 HalcyonSpire_Circuit_EventScript_GauntletCleared::
 	special HealPlayerParty
+	addvar VAR_ASHEN_CIRCUIT_PTS, 10
 	playfanfare MUS_OBTAIN_BADGE
 	msgbox HalcyonSpire_Circuit_Text_GauntletCleared, MSGBOX_DEFAULT
 	waitfanfare
@@ -1021,3 +1025,570 @@ HalcyonSpire_Circuit_Text_GDefeat11:
 	.string "Grace. Yes. I'm learning.$"
 
 @ <<< circuit gauntlet
+
+@ >>> cpshop (tools/ashen/gen_strays.py)
+HalcyonSpire_Circuit_EventScript_Cp::
+	lock
+	faceplayer
+	msgbox HalcyonSpire_Circuit_Text_CpHello, MSGBOX_DEFAULT
+HalcyonSpire_Circuit_EventScript_CpMenu::
+	buffernumberstring STR_VAR_1, VAR_ASHEN_CIRCUIT_PTS
+	message HalcyonSpire_Circuit_Text_CpWhich
+	waitmessage
+	dynmultipush HalcyonSpire_Circuit_Text_CpCatHeld, 1
+	dynmultipush HalcyonSpire_Circuit_Text_CpCatMint, 2
+	dynmultipush HalcyonSpire_Circuit_Text_CpCatTutor, 3
+	dynmultipush HalcyonSpire_Circuit_Text_CpCatBye, 0
+	dynmultistack 0, 0, FALSE, 4, FALSE, 1, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 1, HalcyonSpire_Circuit_EventScript_CpHeld
+	goto_if_eq VAR_RESULT, 2, HalcyonSpire_Circuit_EventScript_CpMint
+	goto_if_eq VAR_RESULT, 3, HalcyonSpire_Circuit_EventScript_CpTutor
+HalcyonSpire_Circuit_EventScript_CpBye::
+	msgbox HalcyonSpire_Circuit_Text_CpBye, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Circuit_Text_CpCatHeld:
+	.string "HELD ITEMS$"
+
+HalcyonSpire_Circuit_Text_CpCatMint:
+	.string "MINTS (6 CP)$"
+
+HalcyonSpire_Circuit_Text_CpCatTutor:
+	.string "MOVE TUTOR (10 CP)$"
+
+HalcyonSpire_Circuit_Text_CpCatBye:
+	.string "NOTHING$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld::
+	buffernumberstring STR_VAR_1, VAR_ASHEN_CIRCUIT_PTS
+	message HalcyonSpire_Circuit_Text_CpWhichHeld
+	waitmessage
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld0, 1
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld1, 2
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld2, 3
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld3, 4
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld4, 5
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld5, 6
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld6, 7
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld7, 8
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld8, 9
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld9, 10
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld10, 11
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld11, 12
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld12, 13
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld13, 14
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld14, 15
+	dynmultipush HalcyonSpire_Circuit_Text_CpHeld15, 16
+	dynmultistack 0, 0, FALSE, 6, FALSE, 1, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HalcyonSpire_Circuit_EventScript_CpMenu
+	goto_if_eq VAR_RESULT, 0, HalcyonSpire_Circuit_EventScript_CpMenu
+	goto_if_eq VAR_RESULT, 1, HalcyonSpire_Circuit_EventScript_CpHeld0
+	goto_if_eq VAR_RESULT, 2, HalcyonSpire_Circuit_EventScript_CpHeld1
+	goto_if_eq VAR_RESULT, 3, HalcyonSpire_Circuit_EventScript_CpHeld2
+	goto_if_eq VAR_RESULT, 4, HalcyonSpire_Circuit_EventScript_CpHeld3
+	goto_if_eq VAR_RESULT, 5, HalcyonSpire_Circuit_EventScript_CpHeld4
+	goto_if_eq VAR_RESULT, 6, HalcyonSpire_Circuit_EventScript_CpHeld5
+	goto_if_eq VAR_RESULT, 7, HalcyonSpire_Circuit_EventScript_CpHeld6
+	goto_if_eq VAR_RESULT, 8, HalcyonSpire_Circuit_EventScript_CpHeld7
+	goto_if_eq VAR_RESULT, 9, HalcyonSpire_Circuit_EventScript_CpHeld8
+	goto_if_eq VAR_RESULT, 10, HalcyonSpire_Circuit_EventScript_CpHeld9
+	goto_if_eq VAR_RESULT, 11, HalcyonSpire_Circuit_EventScript_CpHeld10
+	goto_if_eq VAR_RESULT, 12, HalcyonSpire_Circuit_EventScript_CpHeld11
+	goto_if_eq VAR_RESULT, 13, HalcyonSpire_Circuit_EventScript_CpHeld12
+	goto_if_eq VAR_RESULT, 14, HalcyonSpire_Circuit_EventScript_CpHeld13
+	goto_if_eq VAR_RESULT, 15, HalcyonSpire_Circuit_EventScript_CpHeld14
+	goto_if_eq VAR_RESULT, 16, HalcyonSpire_Circuit_EventScript_CpHeld15
+	goto HalcyonSpire_Circuit_EventScript_CpMenu
+
+HalcyonSpire_Circuit_Text_CpHeld0:
+	.string "LIFE ORB  20 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld0::
+	setvar VAR_0x8008, 20
+	setvar VAR_0x8009, ITEM_LIFE_ORB
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld1:
+	.string "CHOICE BAND  24 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld1::
+	setvar VAR_0x8008, 24
+	setvar VAR_0x8009, ITEM_CHOICE_BAND
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld2:
+	.string "CHOICE SPECS  24 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld2::
+	setvar VAR_0x8008, 24
+	setvar VAR_0x8009, ITEM_CHOICE_SPECS
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld3:
+	.string "CHOICE SCARF  24 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld3::
+	setvar VAR_0x8008, 24
+	setvar VAR_0x8009, ITEM_CHOICE_SCARF
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld4:
+	.string "FOCUS SASH  16 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld4::
+	setvar VAR_0x8008, 16
+	setvar VAR_0x8009, ITEM_FOCUS_SASH
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld5:
+	.string "LEFTOVERS  16 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld5::
+	setvar VAR_0x8008, 16
+	setvar VAR_0x8009, ITEM_LEFTOVERS
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld6:
+	.string "ASSAULT VEST  20 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld6::
+	setvar VAR_0x8008, 20
+	setvar VAR_0x8009, ITEM_ASSAULT_VEST
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld7:
+	.string "ROCKY HELMET  12 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld7::
+	setvar VAR_0x8008, 12
+	setvar VAR_0x8009, ITEM_ROCKY_HELMET
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld8:
+	.string "WEAKNESS POLICY  16 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld8::
+	setvar VAR_0x8008, 16
+	setvar VAR_0x8009, ITEM_WEAKNESS_POLICY
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld9:
+	.string "EXPERT BELT  14 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld9::
+	setvar VAR_0x8008, 14
+	setvar VAR_0x8009, ITEM_EXPERT_BELT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld10:
+	.string "HEAVY DUTY BOOTS  14 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld10::
+	setvar VAR_0x8008, 14
+	setvar VAR_0x8009, ITEM_HEAVY_DUTY_BOOTS
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld11:
+	.string "LIGHT CLAY  10 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld11::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, ITEM_LIGHT_CLAY
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld12:
+	.string "EVIOLITE  16 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld12::
+	setvar VAR_0x8008, 16
+	setvar VAR_0x8009, ITEM_EVIOLITE
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld13:
+	.string "BOTTLE CAP  25 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld13::
+	setvar VAR_0x8008, 25
+	setvar VAR_0x8009, ITEM_BOTTLE_CAP
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld14:
+	.string "ABILITY CAPSULE  30 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld14::
+	setvar VAR_0x8008, 30
+	setvar VAR_0x8009, ITEM_ABILITY_CAPSULE
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpHeld15:
+	.string "ABILITY PATCH  60 CP$"
+
+HalcyonSpire_Circuit_EventScript_CpHeld15::
+	setvar VAR_0x8008, 60
+	setvar VAR_0x8009, ITEM_ABILITY_PATCH
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_EventScript_CpMint::
+	buffernumberstring STR_VAR_1, VAR_ASHEN_CIRCUIT_PTS
+	message HalcyonSpire_Circuit_Text_CpWhichMint
+	waitmessage
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint0, 1
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint1, 2
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint2, 3
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint3, 4
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint4, 5
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint5, 6
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint6, 7
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint7, 8
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint8, 9
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint9, 10
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint10, 11
+	dynmultipush HalcyonSpire_Circuit_Text_CpMint11, 12
+	dynmultistack 0, 0, FALSE, 6, FALSE, 1, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HalcyonSpire_Circuit_EventScript_CpMenu
+	goto_if_eq VAR_RESULT, 0, HalcyonSpire_Circuit_EventScript_CpMenu
+	goto_if_eq VAR_RESULT, 1, HalcyonSpire_Circuit_EventScript_CpMint0
+	goto_if_eq VAR_RESULT, 2, HalcyonSpire_Circuit_EventScript_CpMint1
+	goto_if_eq VAR_RESULT, 3, HalcyonSpire_Circuit_EventScript_CpMint2
+	goto_if_eq VAR_RESULT, 4, HalcyonSpire_Circuit_EventScript_CpMint3
+	goto_if_eq VAR_RESULT, 5, HalcyonSpire_Circuit_EventScript_CpMint4
+	goto_if_eq VAR_RESULT, 6, HalcyonSpire_Circuit_EventScript_CpMint5
+	goto_if_eq VAR_RESULT, 7, HalcyonSpire_Circuit_EventScript_CpMint6
+	goto_if_eq VAR_RESULT, 8, HalcyonSpire_Circuit_EventScript_CpMint7
+	goto_if_eq VAR_RESULT, 9, HalcyonSpire_Circuit_EventScript_CpMint8
+	goto_if_eq VAR_RESULT, 10, HalcyonSpire_Circuit_EventScript_CpMint9
+	goto_if_eq VAR_RESULT, 11, HalcyonSpire_Circuit_EventScript_CpMint10
+	goto_if_eq VAR_RESULT, 12, HalcyonSpire_Circuit_EventScript_CpMint11
+	goto HalcyonSpire_Circuit_EventScript_CpMenu
+
+HalcyonSpire_Circuit_Text_CpMint0:
+	.string "ADAMANT MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint0::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_ADAMANT_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint1:
+	.string "JOLLY MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint1::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_JOLLY_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint2:
+	.string "MODEST MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint2::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_MODEST_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint3:
+	.string "TIMID MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint3::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_TIMID_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint4:
+	.string "BOLD MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint4::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_BOLD_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint5:
+	.string "IMPISH MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint5::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_IMPISH_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint6:
+	.string "CALM MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint6::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_CALM_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint7:
+	.string "CAREFUL MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint7::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_CAREFUL_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint8:
+	.string "BRAVE MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint8::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_BRAVE_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint9:
+	.string "QUIET MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint9::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_QUIET_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint10:
+	.string "RELAXED MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint10::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_RELAXED_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_Text_CpMint11:
+	.string "SASSY MINT$"
+
+HalcyonSpire_Circuit_EventScript_CpMint11::
+	setvar VAR_0x8008, 6
+	setvar VAR_0x8009, ITEM_SASSY_MINT
+	goto HalcyonSpire_Circuit_EventScript_CpBuy
+
+HalcyonSpire_Circuit_EventScript_CpTutor::
+	buffernumberstring STR_VAR_1, VAR_ASHEN_CIRCUIT_PTS
+	message HalcyonSpire_Circuit_Text_CpWhichTutor
+	waitmessage
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor0, 1
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor1, 2
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor2, 3
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor3, 4
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor4, 5
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor5, 6
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor6, 7
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor7, 8
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor8, 9
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor9, 10
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor10, 11
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor11, 12
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor12, 13
+	dynmultipush HalcyonSpire_Circuit_Text_CpTutor13, 14
+	dynmultistack 0, 0, FALSE, 6, FALSE, 1, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HalcyonSpire_Circuit_EventScript_CpMenu
+	goto_if_eq VAR_RESULT, 0, HalcyonSpire_Circuit_EventScript_CpMenu
+	goto_if_eq VAR_RESULT, 1, HalcyonSpire_Circuit_EventScript_CpTutor0
+	goto_if_eq VAR_RESULT, 2, HalcyonSpire_Circuit_EventScript_CpTutor1
+	goto_if_eq VAR_RESULT, 3, HalcyonSpire_Circuit_EventScript_CpTutor2
+	goto_if_eq VAR_RESULT, 4, HalcyonSpire_Circuit_EventScript_CpTutor3
+	goto_if_eq VAR_RESULT, 5, HalcyonSpire_Circuit_EventScript_CpTutor4
+	goto_if_eq VAR_RESULT, 6, HalcyonSpire_Circuit_EventScript_CpTutor5
+	goto_if_eq VAR_RESULT, 7, HalcyonSpire_Circuit_EventScript_CpTutor6
+	goto_if_eq VAR_RESULT, 8, HalcyonSpire_Circuit_EventScript_CpTutor7
+	goto_if_eq VAR_RESULT, 9, HalcyonSpire_Circuit_EventScript_CpTutor8
+	goto_if_eq VAR_RESULT, 10, HalcyonSpire_Circuit_EventScript_CpTutor9
+	goto_if_eq VAR_RESULT, 11, HalcyonSpire_Circuit_EventScript_CpTutor10
+	goto_if_eq VAR_RESULT, 12, HalcyonSpire_Circuit_EventScript_CpTutor11
+	goto_if_eq VAR_RESULT, 13, HalcyonSpire_Circuit_EventScript_CpTutor12
+	goto_if_eq VAR_RESULT, 14, HalcyonSpire_Circuit_EventScript_CpTutor13
+	goto HalcyonSpire_Circuit_EventScript_CpMenu
+
+HalcyonSpire_Circuit_Text_CpTutor0:
+	.string "DRAIN PUNCH$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor0::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_DRAIN_PUNCH
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor1:
+	.string "KNOCK OFF$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor1::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_KNOCK_OFF
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor2:
+	.string "U TURN$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor2::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_U_TURN
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor3:
+	.string "EARTH POWER$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor3::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_EARTH_POWER
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor4:
+	.string "HEAT WAVE$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor4::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_HEAT_WAVE
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor5:
+	.string "SUPERPOWER$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor5::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_SUPERPOWER
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor6:
+	.string "IRON HEAD$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor6::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_IRON_HEAD
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor7:
+	.string "GUNK SHOT$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor7::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_GUNK_SHOT
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor8:
+	.string "SEED BOMB$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor8::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_SEED_BOMB
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor9:
+	.string "HYPER VOICE$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor9::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_HYPER_VOICE
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor10:
+	.string "STEALTH ROCK$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor10::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_STEALTH_ROCK
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor11:
+	.string "ICY WIND$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor11::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_ICY_WIND
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor12:
+	.string "FOUL PLAY$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor12::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_FOUL_PLAY
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_Text_CpTutor13:
+	.string "PLAY ROUGH$"
+
+HalcyonSpire_Circuit_EventScript_CpTutor13::
+	setvar VAR_0x8008, 10
+	setvar VAR_0x8009, MOVE_PLAY_ROUGH
+	goto HalcyonSpire_Circuit_EventScript_CpTeach
+
+HalcyonSpire_Circuit_EventScript_CpBuy::
+	goto_if_lt VAR_ASHEN_CIRCUIT_PTS, VAR_0x8008, HalcyonSpire_Circuit_EventScript_CpShort
+	bufferitemname STR_VAR_2, VAR_0x8009
+	buffernumberstring STR_VAR_3, VAR_0x8008
+	msgbox HalcyonSpire_Circuit_Text_CpConfirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HalcyonSpire_Circuit_EventScript_CpMenu
+	checkitemspace VAR_0x8009, 1
+	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_Circuit_EventScript_CpFull
+	subvar VAR_ASHEN_CIRCUIT_PTS, VAR_0x8008
+	playse SE_SHOP
+	giveitem VAR_0x8009
+	goto HalcyonSpire_Circuit_EventScript_CpMenu
+
+HalcyonSpire_Circuit_EventScript_CpTeach::
+	goto_if_lt VAR_ASHEN_CIRCUIT_PTS, VAR_0x8008, HalcyonSpire_Circuit_EventScript_CpShort
+	buffermovename STR_VAR_2, VAR_0x8009
+	buffernumberstring STR_VAR_3, VAR_0x8008
+	msgbox HalcyonSpire_Circuit_Text_CpTeachWho, MSGBOX_DEFAULT
+	copyvar VAR_0x8005, VAR_0x8009
+	copyvar VAR_0x800A, VAR_0x8008
+	call MoveTutor_EventScript_OpenBox
+	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_Circuit_EventScript_CpMenu
+	subvar VAR_ASHEN_CIRCUIT_PTS, VAR_0x800A
+	msgbox HalcyonSpire_Circuit_Text_CpTaught, MSGBOX_DEFAULT
+	goto HalcyonSpire_Circuit_EventScript_CpMenu
+
+HalcyonSpire_Circuit_EventScript_CpShort::
+	msgbox HalcyonSpire_Circuit_Text_CpShort, MSGBOX_DEFAULT
+	goto HalcyonSpire_Circuit_EventScript_CpMenu
+
+HalcyonSpire_Circuit_EventScript_CpFull::
+	msgbox HalcyonSpire_Circuit_Text_CpFull, MSGBOX_DEFAULT
+	goto HalcyonSpire_Circuit_EventScript_CpMenu
+
+HalcyonSpire_Circuit_Text_CpHello:
+	.string "BRAMLEY: Quartermaster of the\n"
+	.string "ASHEN CIRCUIT. Every win in that\l"
+	.string "ring earns you Circuit Points:\n"
+	.string "one a bout, five for a set of\l"
+	.string "seven, more in the GAUNTLET.\p"
+	.string "I trade them for the good stuff\n"
+	.string "HALCYON used to keep for its own\l"
+	.string "fighters.$"
+
+HalcyonSpire_Circuit_Text_CpWhich:
+	.string "You have {STR_VAR_1} CP. What'll\n"
+	.string "it be?$"
+
+HalcyonSpire_Circuit_Text_CpWhichHeld:
+	.string "{STR_VAR_1} CP. Which item?$"
+
+HalcyonSpire_Circuit_Text_CpWhichMint:
+	.string "{STR_VAR_1} CP. Mints change how\n"
+	.string "a POKeMON's nature shapes its\l"
+	.string "stats. Which?$"
+
+HalcyonSpire_Circuit_Text_CpWhichTutor:
+	.string "{STR_VAR_1} CP. I'll teach one\n"
+	.string "move for 10 CP, and only charge\l"
+	.string "if it takes. Which?$"
+
+HalcyonSpire_Circuit_Text_CpConfirm:
+	.string "{STR_VAR_2} for {STR_VAR_3} CP?$"
+
+HalcyonSpire_Circuit_Text_CpTeachWho:
+	.string "{STR_VAR_2}, {STR_VAR_3} CP.\n"
+	.string "Which POKeMON should learn it?$"
+
+HalcyonSpire_Circuit_Text_CpTaught:
+	.string "BRAMLEY: There. Points well\n"
+	.string "spent.$"
+
+HalcyonSpire_Circuit_Text_CpShort:
+	.string "BRAMLEY: You're short on CP. Win\n"
+	.string "a few more bouts and come back.$"
+
+HalcyonSpire_Circuit_Text_CpFull:
+	.string "BRAMLEY: Your BAG's full. Make\n"
+	.string "some room first.$"
+
+HalcyonSpire_Circuit_Text_CpBye:
+	.string "BRAMLEY: The ring's open whenever\n"
+	.string "you are.$"
+
+@ <<< cpshop

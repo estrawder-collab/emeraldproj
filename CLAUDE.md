@@ -553,7 +553,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   with all six gives Miracle Seed, Big Root, Rare Candy x3. State in VAR_ASHEN_LETTERS bits 8-13 (places), 14 done, 15
   started (AshenGreenState/Set). LEDGER case 14. BOUNTIES REHIRED (gen_bounties.py): once all seven bounties are paid
   (FLAG_ASHEN_BOUNTY_ALL), each assessor offers a daily rematch (AshenRematchArm, so they scale): ¥3000 + a Rare Candy,
-  FLAG_DAILY_ASHEN_BOUNTY_1-7 = 0x935-0x93B (daily flags; 0x927-0x929, 0x933, 0x93C+ still free; 0x924 weigh-in, 0x925 daily bout, 0x926 greenhouse). MEDALS: 45 (GREEN AGAIN,
+  FLAG_DAILY_ASHEN_BOUNTY_1-7 = 0x935-0x93B (daily flags; 0x929, 0x933, 0x93C+ still free; 0x927 dig, 0x928 bug contest; 0x924 weigh-in, 0x925 daily bout, 0x926 greenhouse). MEDALS: 45 (GREEN AGAIN,
   HOMESTEAD, DEEP WATER, FIELD KIT = all 8 tools (AshenMedalTools), SCRAP RIDER, GONE FISHING, ARCHIVIST 400 caught,
   OLD HAND 50 h, FULL PURSE ¥999,999). FIX: GAME SPEED hung the post-battle evolution (see Fixed below). Repel re-use
   prompt was already there (expansion's Repel / Max Repel / Cancel menu). PROMO: itch.io page draft (Docs)
@@ -812,6 +812,36 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   OverworldBasic) destroys decor sprites (tags 0x117B-0x1182 but the Geiger's 0x117F) while more than 50 are used; battle
   particles do the same over 52 (KeepSpriteSlotsFree) and are fewer (rain 14, snow/sand 10, ash 10, mist 12). Any new
   decorative sprite must follow this.
+- Done: ROUND 21. HEAT SHIMMER (ashen_field_embers.c AshenHeatShimmerUpdate, tag 0x1184): thin wavering 8x16 heat lines rise
+  off rectangles in sAshenHeat (the Kiln's foundry roof, slag yard and hot spring, the Core's molten heart, the Furnace
+  Tunnels' lava channel). FALLING LEAVES (AshenLeavesUpdate, tag 0x1183): green and brown leaves spin down on the green maps
+  (Spire Road, Hollow Wood, Old Rail Bridge, North Reach, Mirewood, Spillway, North Strand) by morning/day, not in rain.
+  IsDecorTag now covers 0x117B-0x1184. THUNDERSTORMS (`gen_storms.py`, special AshenThunderNow): about one hour in three the
+  rain on Floodgate Road and the Brineworks becomes WEATHER_RAIN_THUNDERSTORM on entry; field lightning is capped at colour map
+  15 (ASHEN_LIGHTNING_MAP, field_weather_effect.c: 19 whited the screen out); in battle (ashen_battle_ash.c UpdateLightning) a
+  strike is a hardware brightness pulse on BG3 + backdrop (BLDCNT lighten, only while no animation runs and BLDCNT is free)
+  with SE_THUNDER. THE BUG CONTEST (`gen_bugcontest.py` + src/ashen_bugcontest.c): JUDGE BARNABY (Hollow Wood 15,10, from
+  story 23), once a day (FLAG_DAILY_ASHEN_BUG 0x928): 400 steps (VAR_ASHEN_BUG 0x407C: steps 0-9, active 15) in which every
+  land OWE in Hollow Wood is from the contest pool (CreateEnemyPartyOWE hook, wild_encounter_ow.c); a caught bug is scored in
+  CB2_EndWildBattle (level, IVs/6, HP%/5, rarity 10/20/30) and the best kept (VAR_ASHEN_BUG_SCORE 0x407D / _SPECIES 0x407E);
+  leaving the wood or running out of steps ends it (step hook, EventScript_AshenBugContestTimeUp / _Left in
+  data/scripts/ashen_bugcontest.inc); three regulars score 52-95 by the day; prizes stone (by day) / Silver Powder / Sitrus x3
+  / Ultra Ball x2. THE PRESS RAFFLE (`gen_raffle.py`): TILLY (Lanternrow_Press 12,4) = the vanilla lottery corner
+  (RetrieveLotteryNumber / PickLotteryCornerTicket, FLAG_DAILY_PICKED_LOTO_TICKET, VAR_POKELOT_PRIZE_*), prizes PP Up / Bottle
+  Cap / Gold Bottle Cap / Master Ball (sLotteryPrizes). CIRCUIT POINTS (`gen_circuit_points.py`, run after the four circuit
+  generators): +1 a win, +5 a set, +2 a Gauntlet bout, +10 a cleared Gauntlet (VAR_ASHEN_CIRCUIT_PTS 0x407F);
+  QUARTERMASTER BRAMLEY (13,4) trades CP for held items, mints (6) and 14 tutor moves (10, through
+  MoveTutor_EventScript_OpenBox, paid only once taught). dynmultistack's initialSelected is an item ID, not an index.
+  THE GIRL IN GREY (`gen_ghost.py`): WATCHMAN CORDELL (Old Quarter 9,16, story 26) starts it; LIDA appears after dark
+  (special AshenIsNightNow) in five places (LOCALID_GHOST_<MAP>, FLAG_TEMP_17 on all five maps and Catacombs_B2F): Old
+  Quarter 14,10, Hollow Wood 20,18, Lanternrow 21,4, Brineworks 12,33, Old Highway 56,10; fades (Common_Movement_AshenGhostFade
+  in data/scripts/ashen_ghost.inc). With all five the name on the chapel wall (Catacombs B2F 5,12) reads, she waits at 5,14,
+  gives MIMIKYU lv 40 (Spell Tag). VAR_ASHEN_GHOST 0x4080 (seen 0-4, name 13, done 14, started 15).
+  CURRENT OBJECTIVE (`gen_objectives.py` -> src/data/ashen_objectives.h): a second start-menu box (bottom left, 19x4 tiles,
+  baseBlock after the field notes) with the next story step, after the Requiem the first of the six postgame bosses still
+  standing, then the finale / side stories. MULTI-REGISTER (item_menu.c): up to four key items registered (slot 0 =
+  registeredItem, VAR_ASHEN_REG_1-3 = 0x4081 / 0x407B / 0x4074, the last two aliasing vanilla Route 128/121 vars); SELECT
+  with 2+ opens a small menu bottom right (Task_AshenRegisterMenu); registering a fifth replaces the last.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1329,7 +1359,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL now; 0x407C-0x4081 and the vanilla "Unused Var" slots 0x406A-... are still free).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL, 0x407C-0x4081 = bug contest / circuit points / ghost / registered items, 0x407B and 0x4074 = registered items now; the vanilla Route vars 0x406F, 0x4071, 0x4072 are still free).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

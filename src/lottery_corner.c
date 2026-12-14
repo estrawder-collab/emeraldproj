@@ -11,11 +11,12 @@
 static EWRAM_DATA u16 sWinNumberDigit = 0;
 static EWRAM_DATA u16 sOtIdDigit = 0;
 
+// Ashen Requiem: the LANTERN PRESS RAFFLE (Lanternrow_Press, tools/ashen/gen_raffle.py): 2 / 3 / 4 / 5 digits
 static const u16 sLotteryPrizes[] =
 {
     ITEM_PP_UP,
-    ITEM_EXP_SHARE,
-    ITEM_MAX_REVIVE,
+    ITEM_BOTTLE_CAP,
+    ITEM_GOLD_BOTTLE_CAP,
     ITEM_MASTER_BALL,
 };
 

@@ -20,6 +20,8 @@ Brineworks_EventScript_OnLoadEnd:
 
 @ Postgame (story 39): the twins at the Purification Tower, CORIN at the pipes, WREN moves into the gym.
 Brineworks_OnTransition:
+	call Brineworks_OnTransitionGhost
+	call Brineworks_OnTransitionStorm
 	call Brineworks_OnTransitionPhoto
 	call Brineworks_OnTransitionSiren
 	call Brineworks_OnTransitionBand
@@ -1339,3 +1341,68 @@ Brineworks_Text_ClockGoing:
 	.string "{STR_VAR_1}.$"
 
 @ <<< clocks
+
+@ >>> storm (tools/ashen/gen_strays.py)
+Brineworks_OnTransitionStorm::
+	special AshenThunderNow
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_OnTransitionStormEnd
+	setweather WEATHER_RAIN_THUNDERSTORM
+Brineworks_OnTransitionStormEnd::
+	return
+
+@ <<< storm
+
+@ >>> ghost (tools/ashen/gen_strays.py)
+Brineworks_OnTransitionGhost::
+	setflag FLAG_TEMP_17
+	goto_if_lt VAR_ASHEN_STORY, 26, Brineworks_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 3
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_OnTransitionGhostEnd
+	special AshenIsNightNow
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_OnTransitionGhostEnd
+	clearflag FLAG_TEMP_17
+Brineworks_OnTransitionGhostEnd::
+	return
+
+Brineworks_EventScript_Ghost::
+	lock
+	delay 20
+	applymovement LOCALID_GHOST_BRINEWORKS, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox Brineworks_Text_Ghost, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_FAINT_ATTACK
+	applymovement LOCALID_GHOST_BRINEWORKS, Common_Movement_AshenGhostFade
+	waitmovement 0
+	removeobject LOCALID_GHOST_BRINEWORKS
+	setflag FLAG_TEMP_17
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 3
+	special AshenBitSet
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 5
+	special AshenBitCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Brineworks_Text_GhostGone, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_Ghost:
+	.string "LIDA: I was born in our kitchen.\n"
+	.string "Mama said the forms could wait.\p"
+	.string "HALCYON counted everyone with a\n"
+	.string "form. Four hundred and twelve. I\l"
+	.string "didn't have one.$"
+
+Brineworks_Text_GhostGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}She was there, and then she\n"
+	.string "wasn't. Only the smell of lamp\l"
+	.string "oil stays. ({STR_VAR_1} of 5)$"
+
+@ <<< ghost

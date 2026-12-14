@@ -14,7 +14,11 @@
 #include "random.h"
 #include "rtc.h"
 #include "sprite.h"
+#include "battle_anim.h"
+#include "gpu_regs.h"
+#include "sound.h"
 #include "constants/rgb.h"
+#include "constants/songs.h"
 #include "constants/weather.h"
 
 #define ASH_TAG      0xD7B1
@@ -28,6 +32,57 @@ static bool8 sAshChecked;
 static u8 sWxMode;          // the snow / sand set now on screen (MODE_NONE if none)
 static u8 sWxCount;
 static u8 sWxIds[MAX_WX];
+static u16 sFlashTimer;     // LIGHTNING: frames to the next strike
+static u8 sFlashStep;       // 0 none, else the step of the strike now on screen
+
+// LIGHTNING (round 21): in a thunderstorm on the map (outdoors), a strike now and then brightens the battle scene (BG3 and
+// the backdrop, by the hardware brightness effect) with a double flash and a thunderclap. Only while no animation runs
+// and nothing else uses the blend registers; it gives them back as it found them.
+#define FLASH_BLDCNT (BLDCNT_TGT1_BG3 | BLDCNT_TGT1_BD | BLDCNT_EFFECT_LIGHTEN)
+static const u8 sFlashY[] = {12, 16, 6, 2, 0, 9, 13, 11, 9, 7, 5, 4, 3, 2, 1, 1};
+
+static void UpdateLightning(void)
+{
+    if (sFlashStep != 0)
+    {
+        if (GetGpuReg(REG_OFFSET_BLDCNT) != FLASH_BLDCNT || gAnimScriptActive)
+        {
+            if (GetGpuReg(REG_OFFSET_BLDCNT) == FLASH_BLDCNT)
+            {
+                SetGpuReg(REG_OFFSET_BLDCNT, 0);
+                SetGpuReg(REG_OFFSET_BLDY, 0);
+            }
+            sFlashStep = 0;
+            return;
+        }
+        if (sFlashStep > ARRAY_COUNT(sFlashY))
+        {
+            SetGpuReg(REG_OFFSET_BLDCNT, 0);
+            SetGpuReg(REG_OFFSET_BLDY, 0);
+            sFlashStep = 0;
+            return;
+        }
+        SetGpuReg(REG_OFFSET_BLDY, sFlashY[sFlashStep - 1]);
+        sFlashStep++;
+        return;
+    }
+    if (GetCurrentWeather() != WEATHER_RAIN_THUNDERSTORM || !MapHasNaturalLight(gMapHeader.mapType))
+        return;
+    if (sFlashTimer == 0)
+        sFlashTimer = 120 + Random() % 240;
+    if (--sFlashTimer != 0)
+        return;
+    if (gAnimScriptActive || gPaletteFade.active || GetGpuReg(REG_OFFSET_BLDCNT) != 0)
+    {
+        sFlashTimer = 30;
+        return;
+    }
+    SetGpuReg(REG_OFFSET_BLDCNT, FLASH_BLDCNT);
+    SetGpuReg(REG_OFFSET_BLDY, sFlashY[0]);
+    sFlashStep = 2;
+    PlaySE((Random() & 1) ? SE_THUNDER : SE_THUNDER2);
+    sFlashTimer = 240 + Random() % 360;
+}
 
 static const u16 sAshPal[16] = {
     RGB(0, 0, 0), RGB(25, 24, 23), RGB(18, 18, 17), RGB(31, 21, 7), RGB(31, 28, 17),
@@ -172,6 +227,13 @@ void AshenBattleAshReset(void)
     sAshChecked = FALSE;
     sWxMode = MODE_NONE;
     sWxCount = 0;
+    sFlashTimer = 0;
+    if (sFlashStep != 0 && GetGpuReg(REG_OFFSET_BLDCNT) == FLASH_BLDCNT)
+    {
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDY, 0);
+    }
+    sFlashStep = 0;
 }
 
 static u32 WeatherMode(void)
@@ -319,6 +381,7 @@ void AshenBattleAshUpdate(void)
             StartParticles(mode);
     }
     FollowBattleWeather();
+    UpdateLightning();
 }
 
 // the battle scene's palettes (BG 2-4) by the time of day (and haze in fog), outdoors only

@@ -758,7 +758,7 @@ void AshenDustStormNow(void)
 // sprites go first. Called from OverworldBasic before the spawners.
 static bool32 IsDecorTag(u16 tag)
 {
-    return tag >= 0x117B && tag <= 0x1182 && tag != 0x117F; // 0x117F = the Geiger marks, which mean something
+    return tag >= 0x117B && tag <= 0x1184 && tag != 0x117F; // 0x117F = the Geiger marks, which mean something
 }
 
 void AshenDecorSpriteBudget(void)
@@ -783,4 +783,261 @@ bool32 AshenDecorHasRoom(void)
     for (i = 0; i < MAX_SPRITES; i++)
         used += gSprites[i].inUse;
     return used <= 46;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: FALLING LEAVES. By day (morning and afternoon), out of rain, leaves drift down and spin on the places that
+// stayed green: Spire Road, Hollow Wood, the Old Rail Bridge, North Reach, Mirewood, the Spillway, the North Strand. Some
+// are green, some turned brown. Called from OverworldBasic.
+#define TAG_ASHEN_LEAF 0x1183
+#define MAX_LEAVES 7
+
+static const u32 sLeafGfx[] = {
+    // green: flat, edge-on, flat (other way), end-on; then the same in brown
+    0x00000000, 0x00011000, 0x00132100, 0x00133210, 0x00013310, 0x00001100, 0x00000010, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x01122110, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00011000, 0x00123100, 0x01233100, 0x01331000, 0x00110000, 0x01000000, 0x00000000,
+    0x00001000, 0x00002000, 0x00003000, 0x00002000, 0x00001000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00044000, 0x00465400, 0x00466540, 0x00046640, 0x00004400, 0x00000040, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x04455440, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00044000, 0x00456400, 0x04566400, 0x04664000, 0x00440000, 0x04000000, 0x00000000,
+    0x00004000, 0x00005000, 0x00006000, 0x00005000, 0x00004000, 0x00000000, 0x00000000, 0x00000000,
+};
+static const u16 sLeafPal[16] = {RGB(0, 0, 0), RGB(6, 12, 4), RGB(11, 20, 6), RGB(17, 26, 9),
+                                 RGB(12, 7, 3), RGB(21, 13, 5), RGB(27, 19, 8)};
+static const struct SpriteSheet sLeafSheet = {sLeafGfx, sizeof(sLeafGfx), TAG_ASHEN_LEAF};
+static const struct SpritePalette sLeafPalette = {sLeafPal, TAG_ASHEN_LEAF};
+static void SpriteCB_Leaf(struct Sprite *sprite);
+static const struct SpriteTemplate sLeafTemplate = {
+    .tileTag = TAG_ASHEN_LEAF,
+    .paletteTag = TAG_ASHEN_LEAF,
+    .oam = &sEmberOam,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Leaf,
+};
+#define lX     data[0] // 1/16 px, world
+#define lY     data[1]
+#define lPhase data[2]
+#define lSway  data[3]
+#define lLife  data[4]
+#define lAge   data[5]
+#define lSet   data[6] // 0 green, 4 brown
+#define lFall  data[7]
+
+static u8 sLeafTimer;
+
+static void SpriteCB_Leaf(struct Sprite *sprite)
+{
+    if (++sprite->lAge >= sprite->lLife)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->lPhase = (sprite->lPhase + 3) & 0xFF;
+    sprite->lY += sprite->lFall;
+    sprite->lX += 4;   // a light wind from the west
+    sprite->x = sprite->lX / 16 + Sin(sprite->lPhase, sprite->lSway);
+    sprite->y = sprite->lY / 16;
+    sprite->oam.tileNum = sprite->sheetTileStart + sprite->lSet + ((sprite->lAge / 8) & 3);
+}
+
+static bool32 AshenLeafMap(void)
+{
+    u32 tod;
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS) || !MapHasNaturalLight(gMapHeader.mapType))
+        return FALSE;
+    tod = GetTimeOfDay();
+    if (tod != TIME_MORNING && tod != TIME_DAY)
+        return FALSE;
+    switch (gSaveBlock1Ptr->location.mapNum)
+    {
+    case MAP_NUM(MAP_SPIRE_ROAD):
+    case MAP_NUM(MAP_HOLLOW_WOOD):
+    case MAP_NUM(MAP_OLD_RAIL_BRIDGE):
+    case MAP_NUM(MAP_NORTH_REACH):
+    case MAP_NUM(MAP_MIREWOOD):
+    case MAP_NUM(MAP_SPILLWAY):
+    case MAP_NUM(MAP_HALCYON_NORTH_STRAND):
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void AshenLeavesUpdate(void)
+{
+    u32 i, n = 0;
+    u8 spriteId, w;
+    struct Sprite *s;
+    if (++sLeafTimer < 18)
+        return;
+    sLeafTimer = Random() % 12;
+    w = gWeatherPtr->currWeather;
+    if (w == WEATHER_RAIN || w == WEATHER_RAIN_THUNDERSTORM || w == WEATHER_DOWNPOUR || !AshenLeafMap())
+        return;
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Leaf)
+            n++;
+    if (n >= MAX_LEAVES)
+        return;
+    if (GetSpriteTileStartByTag(TAG_ASHEN_LEAF) == 0xFFFF && LoadSpriteSheet(&sLeafSheet) == 0)
+        return;
+    if (IndexOfSpritePaletteTag(TAG_ASHEN_LEAF) == 0xFF)
+    {
+        if (LoadSpritePalette(&sLeafPalette) == 0xFF)
+            return;
+        UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_LEAF));
+    }
+    if (!AshenDecorHasRoom())
+        return;
+    spriteId = CreateSpriteUnchecked(&sLeafTemplate, 0, 0, 3);
+    if (spriteId == MAX_SPRITES)
+        return;
+    s = &gSprites[spriteId];
+    s->coordOffsetEnabled = TRUE;
+    s->lX = (Random() % (DISPLAY_WIDTH - 16) - 24 - gSpriteCoordOffsetX) * 16;
+    s->lY = (-8 + (s16)(Random() % 72) - gSpriteCoordOffsetY) * 16;
+    s->lPhase = Random() & 0xFF;
+    s->lSway = 4 + Random() % 7;
+    s->lFall = 6 + Random() % 6;
+    s->lLife = 150 + Random() % 90;
+    s->lSet = (Random() % 3) == 0 ? 4 : 0;
+    s->lAge = 0;
+    SpriteCB_Leaf(s);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: HEAT SHIMMER. Thin wavering heat lines rise off the Kiln's foundry roof, its slag yard and its hot spring,
+// off the Core's molten heart and the Furnace Tunnels' lava channel. Called from OverworldBasic.
+#define TAG_ASHEN_SHIMMER 0x1184
+#define MAX_SHIMMER 8
+
+struct AshenHeatRect { u16 mapNum; u8 x0, y0, x1, y1; };
+static const struct AshenHeatRect sAshenHeat[] = {
+    {MAP_NUM(MAP_THE_KILN), 3, 6, 8, 9},        // Bram's foundry
+    {MAP_NUM(MAP_THE_KILN), 2, 14, 11, 21},     // the slag yard
+    {MAP_NUM(MAP_THE_KILN), 22, 3, 27, 7},      // the hot spring
+    {MAP_NUM(MAP_THE_CORE), 15, 0, 24, 7},      // the molten core
+    {MAP_NUM(MAP_FURNACE_TUNNELS), 10, 10, 25, 12},
+};
+
+static const u32 sShimmerGfx[] = {
+    // 8x16, four phases of one wavering line (top tile, bottom tile)
+    0x00030000, 0x00030000, 0x00300000, 0x00200000, 0x00000000, 0x00100000, 0x00100000, 0x00010000,
+    0x00010000, 0x00000000, 0x00000100, 0x00000200, 0x00000200, 0x00000300, 0x00000000, 0x00003000,
+    0x00300000, 0x00300000, 0x00300000, 0x00020000, 0x00000000, 0x00001000, 0x00000100, 0x00000100,
+    0x00000100, 0x00000000, 0x00000100, 0x00002000, 0x00002000, 0x00030000, 0x00000000, 0x00300000,
+    0x00030000, 0x00003000, 0x00000300, 0x00000200, 0x00000000, 0x00000100, 0x00000100, 0x00001000,
+    0x00001000, 0x00000000, 0x00100000, 0x00200000, 0x00200000, 0x00300000, 0x00000000, 0x00030000,
+    0x00000300, 0x00000300, 0x00000300, 0x00002000, 0x00000000, 0x00010000, 0x00100000, 0x00100000,
+    0x00100000, 0x00000000, 0x00100000, 0x00020000, 0x00020000, 0x00003000, 0x00000000, 0x00000300,
+};
+static const u16 sShimmerPal[16] = {RGB(0, 0, 0), L(RGB(31, 29, 22)), L(RGB(31, 24, 15)), L(RGB(25, 17, 11))};
+static const struct SpriteSheet sShimmerSheet = {sShimmerGfx, sizeof(sShimmerGfx), TAG_ASHEN_SHIMMER};
+static const struct SpritePalette sShimmerPalette = {sShimmerPal, TAG_ASHEN_SHIMMER};
+static const struct OamData sShimmerOam = {
+    .shape = SPRITE_SHAPE(8x16),
+    .size = SPRITE_SIZE(8x16),
+    .priority = 1,
+};
+static void SpriteCB_Shimmer(struct Sprite *sprite);
+static const struct SpriteTemplate sShimmerTemplate = {
+    .tileTag = TAG_ASHEN_SHIMMER,
+    .paletteTag = TAG_ASHEN_SHIMMER,
+    .oam = &sShimmerOam,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Shimmer,
+};
+#define hAge  data[0]
+#define hLife data[1]
+#define hRise data[2] // 1/16 px
+
+static u8 sShimmerTimer;
+
+static void SpriteCB_Shimmer(struct Sprite *sprite)
+{
+    if (++sprite->hAge >= sprite->hLife)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->hRise += 5;
+    sprite->y2 = -(sprite->hRise / 16);
+    sprite->oam.tileNum = sprite->sheetTileStart + ((sprite->hAge / 5) & 3) * 2;
+    // blink out now and then near the ends, so the lines come and go rather than pop
+    sprite->invisible = (sprite->hAge < 6 || sprite->hLife - sprite->hAge < 8) && (sprite->hAge & 1);
+}
+
+void AshenHeatShimmerUpdate(void)
+{
+    u32 i, n = 0, k, m, tries;
+    s16 px, py, x, y;
+    u8 spriteId;
+    if (++sShimmerTimer < 5)
+        return;
+    sShimmerTimer = Random() % 5;
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS))
+        return;
+    for (k = 0; k < ARRAY_COUNT(sAshenHeat); k++)
+        if (sAshenHeat[k].mapNum == gSaveBlock1Ptr->location.mapNum)
+            break;
+    if (k == ARRAY_COUNT(sAshenHeat))
+        return;
+    for (m = 0; k + m < ARRAY_COUNT(sAshenHeat) && sAshenHeat[k + m].mapNum == gSaveBlock1Ptr->location.mapNum; m++)
+        ;
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Shimmer)
+            n++;
+    if (n >= MAX_SHIMMER)
+        return;
+    px = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.x - MAP_OFFSET;
+    py = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y - MAP_OFFSET;
+    for (tries = 0; tries < 6; tries++)
+    {
+        const struct AshenHeatRect *r = &sAshenHeat[k + Random() % m];
+        x = r->x0 + Random() % (r->x1 - r->x0 + 1);
+        y = r->y0 + Random() % (r->y1 - r->y0 + 1);
+        if (x >= px - 7 && x <= px + 7 && y >= py - 5 && y <= py + 5)
+            break;
+    }
+    if (tries == 6)
+        return;
+    if (GetSpriteTileStartByTag(TAG_ASHEN_SHIMMER) == 0xFFFF && LoadSpriteSheet(&sShimmerSheet) == 0)
+        return;
+    if (IndexOfSpritePaletteTag(TAG_ASHEN_SHIMMER) == 0xFF)
+    {
+        if (LoadSpritePalette(&sShimmerPalette) == 0xFF)
+            return;
+        UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_SHIMMER));
+    }
+    if (!AshenDecorHasRoom())
+        return;
+    x += MAP_OFFSET;
+    y += MAP_OFFSET;
+    SetSpritePosToOffsetMapCoords(&x, &y, 2 + Random() % 12, 0);
+    spriteId = CreateSpriteUnchecked(&sShimmerTemplate, x, y, 2);
+    if (spriteId == MAX_SPRITES)
+        return;
+    gSprites[spriteId].coordOffsetEnabled = TRUE;
+    gSprites[spriteId].hLife = 40 + Random() % 30;
+}
+
+// FLOODGATE ROAD / BRINEWORKS STORMS: VAR_RESULT = TRUE when a thunderstorm rolls in this hour (about one hour in three,
+// day or night); the map's rain becomes WEATHER_RAIN_THUNDERSTORM on entry, which flashes and carries into battle.
+void AshenThunderNow(void)
+{
+    u32 h;
+    RtcCalcLocalTime();
+    h = (u32)(gLocalTime.days * 24 + gLocalTime.hours + 7) * 2246822519u;
+    gSpecialVar_Result = ((h >> 27) % 3) == 0;
+}
+
+// special: VAR_RESULT = TRUE in the evening or at night (the girl in grey only walks then)
+void AshenIsNightNow(void)
+{
+    u32 tod = GetTimeOfDay();
+    gSpecialVar_Result = tod == TIME_EVENING || tod == TIME_NIGHT;
 }

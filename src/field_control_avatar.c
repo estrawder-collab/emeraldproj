@@ -77,6 +77,9 @@ static bool8 TryStartWarpEventScript(struct MapPosition *, u16);
 static bool8 TryStartMiscWalkingScripts(u16);
 static bool8 TryStartStepCountScript(u16);
 bool32 AshenMealStep(void); // Ashen Requiem
+u32 AshenBugContestStep(void); // Ashen Requiem
+extern const u8 EventScript_AshenBugContestTimeUp[];
+extern const u8 EventScript_AshenBugContestLeft[];
 extern const u8 EventScript_AshenMealWoreOff[];
 static void UpdateFriendshipStepCounter(void);
 static void UpdateFollowerStepCounter(void);
@@ -765,6 +768,15 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     if (AshenMealStep())
     {
         ScriptContext_SetupScript(EventScript_AshenMealWoreOff);
+        return TRUE;
+    }
+    switch (AshenBugContestStep()) // Ashen Requiem: the Hollow Wood bug contest
+    {
+    case 1:
+        ScriptContext_SetupScript(EventScript_AshenBugContestTimeUp);
+        return TRUE;
+    case 2:
+        ScriptContext_SetupScript(EventScript_AshenBugContestLeft);
         return TRUE;
     }
 

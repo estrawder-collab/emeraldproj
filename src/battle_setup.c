@@ -76,6 +76,7 @@ static void DoSafariBattle(void);
 static void DoGhostBattle(void);
 static void DoStandardWildBattle(bool32 isDouble);
 static void CB2_EndWildBattle(void);
+void AshenBugContestOnBattleEnd(void); // ashen_bugcontest.c
 static void CB2_EndScriptedWildBattle(void);
 static void CB2_EndMarowakBattle(void);
 static void TryUpdateGymLeaderRematchFromWild(void);
@@ -707,6 +708,7 @@ static void CB2_EndWildBattle(void)
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
     AshenNuzlocke_OnWildBattleEnd(); // Ashen Requiem: password (nuzlocke uses up the area)
+    AshenBugContestOnBattleEnd();    // Ashen Requiem: a bug caught in the Hollow Wood contest
 
     if (IsNPCFollowerWildBattle())
     {

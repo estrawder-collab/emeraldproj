@@ -1074,6 +1074,10 @@ void Downpour_InitAll(void)
 //   (SHORT_BOLT){1,2}(LONG_BOLT)?
 //
 // Thunder only plays on the final bolt of the cycle.
+// Ashen Requiem: lightning brightens the field to colour map 15, not 19 (19 turns the screen white: too harsh, and a
+// photosensitivity risk next to the notice at power-on)
+#define ASHEN_LIGHTNING_MAP 15
+
 void Thunderstorm_Main(void)
 {
     UpdateThunderSound();
@@ -1119,7 +1123,7 @@ void Thunderstorm_Main(void)
         // fall through
     case THUNDER_STATE_SHORT_BOLT:
         // Short bolt of lightning strikes.
-        ApplyWeatherColorMapIfIdle(19);
+        ApplyWeatherColorMapIfIdle(ASHEN_LIGHTNING_MAP);
         // If final lightning bolt, enqueue thunder.
         if (!gWeatherPtr->thunderLongBolt && gWeatherPtr->thunderShortBolts == 1)
             EnqueueThunder(20);
@@ -1164,7 +1168,7 @@ void Thunderstorm_Main(void)
         {
             // Do long bolt. Enqueue thunder with a potentially longer delay.
             EnqueueThunder(100);
-            ApplyWeatherColorMapIfIdle(19);
+            ApplyWeatherColorMapIfIdle(ASHEN_LIGHTNING_MAP);
             gWeatherPtr->thunderTimer = (Random() & 0xF) + 30;
             gWeatherPtr->initStep++;
         }
@@ -1173,7 +1177,7 @@ void Thunderstorm_Main(void)
         if (--gWeatherPtr->thunderTimer == 0)
         {
             // Fade long bolt out over time.
-            ApplyWeatherColorMapIfIdle_Gradual(19, 3, 5);
+            ApplyWeatherColorMapIfIdle_Gradual(ASHEN_LIGHTNING_MAP, 3, 5);
             gWeatherPtr->initStep++;
         }
         break;

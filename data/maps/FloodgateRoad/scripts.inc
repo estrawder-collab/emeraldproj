@@ -225,6 +225,7 @@ FloodgateRoad_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 FloodgateRoad_OnTransitionStray::
+	call FloodgateRoad_OnTransitionStorm
 	call FloodgateRoad_OnTransitionRoamer
 	call FloodgateRoad_OnTransitionGlass
 	call FloodgateRoad_OnTransitionVigil
@@ -774,3 +775,13 @@ FloodgateRoad_OnTransitionRoamerEnd::
 	return
 
 @ <<< roamer
+
+@ >>> storm (tools/ashen/gen_strays.py)
+FloodgateRoad_OnTransitionStorm::
+	special AshenThunderNow
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_OnTransitionStormEnd
+	setweather WEATHER_RAIN_THUNDERSTORM
+FloodgateRoad_OnTransitionStormEnd::
+	return
+
+@ <<< storm

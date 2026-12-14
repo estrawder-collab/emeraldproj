@@ -1580,7 +1580,7 @@
 #define FLAG_DAILY_ASHEN_CHALLENGE                  (DAILY_FLAGS_START + 0x5)  // Ashen Requiem: the daily bout (gen_challenge.py)
 #define FLAG_DAILY_ASHEN_GREENHOUSE                 (DAILY_FLAGS_START + 0x6)  // Ashen Requiem: the greenhouse seed (gen_greenhouse.py)
 #define FLAG_DAILY_ASHEN_DIG                        (DAILY_FLAGS_START + 0x7)  // Ashen Requiem: Hetty's dig (gen_fossils.py)
-#define FLAG_UNUSED_0x928                           (DAILY_FLAGS_START + 0x8)  // Unused Flag
+#define FLAG_DAILY_ASHEN_BUG                        (DAILY_FLAGS_START + 0x8)  // Ashen Requiem: the Hollow Wood bug contest (gen_bugcontest.py)
 #define FLAG_UNUSED_0x929                           (DAILY_FLAGS_START + 0x9)  // Unused Flag
 #define FLAG_DAILY_PICKED_LOTO_TICKET               (DAILY_FLAGS_START + 0xA)
 #define FLAG_DAILY_ROUTE_114_RECEIVED_BERRY         (DAILY_FLAGS_START + 0xB)

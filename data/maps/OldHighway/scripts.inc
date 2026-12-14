@@ -350,6 +350,7 @@ OldHighway_Text_GaleDone:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 OldHighway_OnTransitionPhoto::
+	call OldHighway_OnTransitionGhost
 	call OldHighway_OnTransitionRoamer
 	call OldHighway_OnTransitionVigil
 	setvar VAR_0x8004, 3
@@ -707,3 +708,59 @@ OldHighway_OnTransitionRoamerEnd::
 	return
 
 @ <<< roamer
+
+@ >>> ghost (tools/ashen/gen_strays.py)
+OldHighway_OnTransitionGhost::
+	setflag FLAG_TEMP_17
+	goto_if_lt VAR_ASHEN_STORY, 26, OldHighway_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, OldHighway_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 4
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldHighway_OnTransitionGhostEnd
+	special AshenIsNightNow
+	goto_if_eq VAR_RESULT, FALSE, OldHighway_OnTransitionGhostEnd
+	clearflag FLAG_TEMP_17
+OldHighway_OnTransitionGhostEnd::
+	return
+
+OldHighway_EventScript_Ghost::
+	lock
+	delay 20
+	applymovement LOCALID_GHOST_OLD_HIGHWAY, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox OldHighway_Text_Ghost, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_FAINT_ATTACK
+	applymovement LOCALID_GHOST_OLD_HIGHWAY, Common_Movement_AshenGhostFade
+	waitmovement 0
+	removeobject LOCALID_GHOST_OLD_HIGHWAY
+	setflag FLAG_TEMP_17
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 4
+	special AshenBitSet
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 5
+	special AshenBitCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox OldHighway_Text_GhostGone, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_Text_Ghost:
+	.string "LIDA: I wrote my name, you know.\n"
+	.string "On the wall, low down, where I\l"
+	.string "could reach. In the chapel under\n"
+	.string "the ossuary.\p"
+	.string "Will you go and read it? Then\n"
+	.string "someone will have.$"
+
+OldHighway_Text_GhostGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}She was there, and then she\n"
+	.string "wasn't. Only the smell of lamp\l"
+	.string "oil stays. ({STR_VAR_1} of 5)$"
+
+@ <<< ghost

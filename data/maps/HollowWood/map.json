@@ -224,6 +224,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HollowWood_EventScript_Vigil",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_HOLLOW_WOOD_BUG_JUDGE",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 15,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HollowWood_EventScript_BugJudge",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_GHOST_HOLLOW_WOOD",
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL",
+      "x": 20,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HollowWood_EventScript_Ghost",
+      "flag": "FLAG_TEMP_17"
     }
   ],
   "warp_events": [

@@ -6,6 +6,7 @@ Lanternrow_MapScripts::
 
 @ The herald and Corin are already preaching in the square when you walk in, so they don't pop in at the trigger.
 Lanternrow_OnTransition:
+	call Lanternrow_OnTransitionGhost
 	call Lanternrow_OnTransitionToy
 	call Lanternrow_OnTransitionSiren
 	call Lanternrow_OnTransitionGlass
@@ -1846,3 +1847,59 @@ Lanternrow_Text_ClockGoing:
 	.string "ticks away. It reads {STR_VAR_1}.$"
 
 @ <<< clocks
+
+@ >>> ghost (tools/ashen/gen_strays.py)
+Lanternrow_OnTransitionGhost::
+	setflag FLAG_TEMP_17
+	goto_if_lt VAR_ASHEN_STORY, 26, Lanternrow_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_OnTransitionGhostEnd
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Lanternrow_OnTransitionGhostEnd
+	special AshenIsNightNow
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_OnTransitionGhostEnd
+	clearflag FLAG_TEMP_17
+Lanternrow_OnTransitionGhostEnd::
+	return
+
+Lanternrow_EventScript_Ghost::
+	lock
+	delay 20
+	applymovement LOCALID_GHOST_LANTERNROW, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox Lanternrow_Text_Ghost, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_FAINT_ATTACK
+	applymovement LOCALID_GHOST_LANTERNROW, Common_Movement_AshenGhostFade
+	waitmovement 0
+	removeobject LOCALID_GHOST_LANTERNROW
+	setflag FLAG_TEMP_17
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 2
+	special AshenBitSet
+	setvar VAR_0x8005, VAR_ASHEN_GHOST
+	setvar VAR_0x8004, 5
+	special AshenBitCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Lanternrow_Text_GhostGone, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_Ghost:
+	.string "LIDA: Mama kept the Catacombs.\n"
+	.string "The lamps, the keys, the names on\l"
+	.string "the walls.\p"
+	.string "That night she let me sleep down\n"
+	.string "there, where it was cool. She\l"
+	.string "went up to see the light.$"
+
+Lanternrow_Text_GhostGone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}She was there, and then she\n"
+	.string "wasn't. Only the smell of lamp\l"
+	.string "oil stays. ({STR_VAR_1} of 5)$"
+
+@ <<< ghost
