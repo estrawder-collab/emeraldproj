@@ -871,6 +871,8 @@ static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
     return BATTLE_ENVIRONMENT_PLAIN;
 }
 
+void AshenBattleTimeOfDay(void); // Ashen Requiem (ashen_battle_ash.c)
+
 // Loads the initial battle environment.
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
@@ -881,6 +883,7 @@ static void LoadBattleEnvironmentGfx(u16 environment)
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
     LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
     AshenTintBgPalettes(2, 3, TRUE); // Ashen Requiem: the map's tint (tools/ashen/gen_battle_bgs.py)
+    AshenBattleTimeOfDay(); // Ashen Requiem: evening / night on outdoor scenes
 }
 
 // Loads the entry associated with the battle environment.
@@ -1348,6 +1351,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
     case 5:
         LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
         AshenTintBgPalettes(2, 3, TRUE); // Ashen Requiem
+        AshenBattleTimeOfDay();
         break;
     case 6:
         LoadBattleMenuWindowGfx();

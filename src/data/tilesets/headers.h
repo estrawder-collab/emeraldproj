@@ -131,7 +131,7 @@ const struct Tileset gTileset_Fallarbor =
     .metatiles = gMetatiles_Fallarbor,
     .metatileAttributes = gMetatileAttributes_Fallarbor,
     .callback = InitTilesetAnim_Fallarbor,
-    .swapPalettes = 1 << 2, // lit windows (gen_window_lights.py)
+    .swapPalettes = 1 << 4, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_Fortree =

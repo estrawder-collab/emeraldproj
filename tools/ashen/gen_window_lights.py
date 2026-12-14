@@ -47,7 +47,7 @@ TOWNS = {
     'LAYOUT_OLD_QUARTER': dict(only=(0x0b, 0x13, 0x1c1, 0x1c2, 0x1c3, 0x1c4, 0x1cd, 0x20b, 0x21c)),
     'LAYOUT_SKYWAY': dict(only=(0x1c1, 0x1c2, 0x1c3, 0x1c4, 0x1cd)),
     # Halcyon Spire (gTileset_Lilycove): room made by tools/ashen/dedupe_tiles.py; the tower grids first
-    'LAYOUT_HALCYON_SPIRE': dict(normal_ok=True, only=(0x236, 0x235, 0x237, 0x266, 0x2ed, 0x2ee, 0x265, 0x267, 0x25d, 0x24a),
+    'LAYOUT_HALCYON_SPIRE': dict(normal_ok=True, lamps_first=True, only=(0x236, 0x235, 0x237, 0x266, 0x2ed, 0x2ee, 0x265, 0x267, 0x25d, 0x24a),
                                  glass=lambda c: c in ((172, 189, 246), (205, 213, 238), (115, 189, 246), (98, 172, 238))),
 }
 
@@ -203,8 +203,8 @@ def lamp_spots(lid, ed):
                 n = prev[n]
     base = bfs(ents[0]) if ents else {}
     def plain(m):
-        if ed.attr(m) & 0xFF:
-            return False                 # tall grass, water, doors...
+        if ed.attr(m) & 0xFF not in (0, 7):
+            return False                 # tall grass, water, doors... (plain ground and short grass are fine)
         pix1, _ = ed.layer_pixels(m, 1)
         return (ed.attr(m) >> 12) in (0, 1) and not any(c for r in pix1 for c in r)
     cands = []
@@ -329,7 +329,7 @@ def main():
         # otherwise take every one)
         glass_rgb.sort(key=lambda c: sum(c))
         room = len(free)
-        if len(free) - len(glass_rgb) < lamp_need and len(free) - lamp_need >= 2:
+        if len(free) - len(glass_rgb) < lamp_need and len(free) - lamp_need >= 1:
             room = len(free) - lamp_need
         if len(glass_rgb) > room:
             k = room
@@ -350,20 +350,28 @@ def main():
             nightpal[free[i]] = night(day[free[i]])
         # new metatiles
         spare = free[len(buckets):]        # for the colours of a merged bottom layer (not lights)
-        # street lamps first (their tiles and entries), so the windows can't take all the room
-        lamp_pre = None
-        pool = list(spare)
-        if len(pool) >= lamp_need:
+        # street lamps: their entries and tiles. A town with lamps_first takes them before the windows (the Spire's
+        # tileset is nearly full); the others after, from what the windows leave.
+        def reserve_lamps(pool):
+            pool = list(pool)
+            if len(pool) < lamp_need:
+                return None, None
             di = iron_reuse['d'] if iron_reuse['d'] is not None else pool.pop()
             mi = iron_reuse['m'] if iron_reuse['m'] is not None else pool.pop()
             gi = pool.pop()
             idx = {'d': di, 'm': mi, 'g': gi}
             try:
-                lamp_pre = (di, mi, gi, ed.put_layer(lamp_pixels(LAMP_HEAD, idx), [q] * 4),
-                            ed.put_layer(lamp_pixels(LAMP_POST, idx), [q] * 4))
-                spare = pool
+                return (di, mi, gi, ed.put_layer(lamp_pixels(LAMP_HEAD, idx), [q] * 4),
+                        ed.put_layer(lamp_pixels(LAMP_POST, idx), [q] * 4)), pool
             except OutOfSlots:
                 report.append('%s: no tile slots for lamps' % sec)
+                return None, None
+        lamps_first = any(TOWNS[l].get('lamps_first') for l in lids)
+        lamp_pre = None
+        if lamps_first:
+            lamp_pre, rest = reserve_lamps(spare)
+            if lamp_pre:
+                spare = rest
         plain = {}                          # rgb -> spare entry
         swap, skipped = {}, []
         count = {}
@@ -430,6 +438,8 @@ def main():
             nightpal[i] = c
         # street lamps: three more entries of q (iron x2, glass = a light)
         lamp_cells = {}
+        if not lamps_first:
+            lamp_pre, _ = reserve_lamps(spare[len(plain):])
         if lamp_pre:
             di, mi, gi, head, post = lamp_pre
             for i, c in ((di, IRON_DARK), (mi, IRON_MID), (gi, LAMP_GLASS)):

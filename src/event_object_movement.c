@@ -9878,6 +9878,10 @@ static void GetGroundEffectFlags_Tracks(struct ObjectEvent *objEvent, u32 *flags
     else if (MetatileBehavior_IsSandOrDeepSand(objEvent->previousMetatileBehavior)
              || MetatileBehavior_IsFootprints(objEvent->previousMetatileBehavior))
         *flags |= GROUND_EFFECT_FLAG_SAND;
+    // Ashen Requiem: the player leaves prints in the ash of the burn zone (plain ground and ash grass, outdoors)
+    else if (objEvent->isPlayer && MapHasNaturalLight(gMapHeader.mapType) && AshenIsBurnZoneMap()
+             && (objEvent->previousMetatileBehavior == MB_NORMAL || MetatileBehavior_IsAshGrass(objEvent->previousMetatileBehavior)))
+        *flags |= GROUND_EFFECT_FLAG_SAND;
 }
 
 static void GetGroundEffectFlags_SandHeap(struct ObjectEvent *objEvent, u32 *flags)

@@ -469,8 +469,12 @@ const u8 *const gStatusConditionStringsTable[][2] =
     {gStatusConditionString_LoveJpn, gText_Love}
 };
 
+void AshenBattleAshUpdate(void); // Ashen Requiem (ashen_battle_ash.c)
+void AshenBattleAshReset(void);
+
 void CB2_InitBattle(void)
 {
+    AshenBattleAshReset(); // Ashen Requiem
     if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
         MoveSaveBlocks_ResetHeap();
     AllocateBattleResources();
@@ -1729,6 +1733,7 @@ static void CB2_HandleStartMultiBattle(void)
 
 void BattleMainCB2(void)
 {
+    AshenBattleAshUpdate(); // Ashen Requiem: ash and embers in burn-zone battles
     AnimateSprites();
     BuildOamBuffer();
     RunTextPrinters();

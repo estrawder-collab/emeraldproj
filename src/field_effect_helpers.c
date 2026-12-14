@@ -7,6 +7,7 @@
 #include "fieldmap.h"
 #include "gpu_regs.h"
 #include "metatile_behavior.h"
+#include "overworld.h"
 #include "palette.h"
 #include "sound.h"
 #include "sprite.h"
@@ -694,6 +695,34 @@ void UpdateShortGrassFieldEffect(struct Sprite *sprite)
 #define sTimer   data[1]
 #define sFldEff  data[7]
 
+// Ashen Requiem: prints in the burn zone's ash are soot grey (a darkened copy of the field-effect palette)
+#define ASHEN_PRINTS_PAL_TAG 0x117C
+static void AshenAshPrints(struct Sprite *sprite)
+{
+    static u16 sPal[16];
+    u32 slot, g, i;
+    if (!AshenIsBurnZoneMap() || !MapHasNaturalLight(gMapHeader.mapType))
+        return;
+    slot = IndexOfSpritePaletteTag(ASHEN_PRINTS_PAL_TAG);
+    if (slot == 0xFF)
+    {
+        struct SpritePalette pal = {sPal, ASHEN_PRINTS_PAL_TAG};
+        g = IndexOfSpritePaletteTag(FLDEFF_PAL_TAG_GENERAL_0);
+        if (g == 0xFF)
+            return;
+        for (i = 0; i < 16; i++)
+        {
+            u32 c = gPlttBufferUnfaded[OBJ_PLTT_ID(g) + i];
+            u32 l = (GET_R(c) * 77 + GET_G(c) * 151 + GET_B(c) * 28) >> 8;
+            sPal[i] = RGB2(l * 2 / 5 + 2, l * 2 / 5 + 2, l * 2 / 5 + 1);
+        }
+        slot = LoadSpritePalette(&pal);
+        if (slot == 0xFF)
+            return;
+    }
+    sprite->oam.paletteNum = slot;
+}
+
 u32 FldEff_SandFootprints(void)
 {
     u8 spriteId;
@@ -707,6 +736,7 @@ u32 FldEff_SandFootprints(void)
         sprite->oam.priority = gFieldEffectArguments[3];
         sprite->sFldEff = FLDEFF_SAND_FOOTPRINTS;
         StartSpriteAnim(sprite, gFieldEffectArguments[4]);
+        AshenAshPrints(sprite);
     }
     return 0;
 }

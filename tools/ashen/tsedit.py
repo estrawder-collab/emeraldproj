@@ -111,11 +111,32 @@ class TilesetEditor:
         return self.pals[pal][ci]
 
     # --- writing
+    def _existing(self):
+        """pixels (and flipped pixels) -> (tile, flip bits) for every secondary tile some in-game metatile uses"""
+        if getattr(self, '_exist', None) is None:
+            self._exist = {}
+            free = set(self.free_tiles)
+            tw = self.simg.size[0] // 8
+            n = min(512, tw * (self.simg.size[1] // 8))
+            for t in range(1, n):
+                if t in free:
+                    continue
+                base = [[self.spx[(t % tw) * 8 + x, (t // tw) * 8 + y] & 15 for x in range(8)] for y in range(8)]
+                for hf in (0, 1):
+                    for vf in (0, 1):
+                        pix = [[base[7 - y if vf else y][7 - x if hf else x] for x in range(8)] for y in range(8)]
+                        self._exist.setdefault(tuple(tuple(r) for r in pix), (t, hf, vf))
+        return self._exist
+
     def put_tile(self, pal, pix):
         key = (pal, tuple(tuple(r) for r in pix))
         if key not in self.new_tiles:
             if not any(pix[y][x] for y in range(8) for x in range(8)):
                 return pal << 12      # tile 0 of the primary is blank
+            hit = self._existing().get(key[1])
+            if hit:                   # the same pixels are already a tile (maybe flipped): reuse it
+                t, hf, vf = hit
+                return (512 + t) | (hf << 10) | (vf << 11) | (pal << 12)
             if not self.free_tiles:
                 raise OutOfSlots(self.sec + ': out of tile slots')
             slot = self.free_tiles.pop(0)
