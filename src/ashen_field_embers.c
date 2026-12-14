@@ -106,3 +106,48 @@ void AshenFieldEmbersUpdate(void)
     s->sAge = 0;
     SpriteCB_FieldEmber(s);
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: RAIN RIPPLES. In rain, a ripple ring (the puddle-step field effect) opens now and then on a random
+// water or puddle cell on screen. Called from OverworldBasic too.
+#include "event_object_movement.h"
+#include "field_player_avatar.h"
+#include "field_effect.h"
+#include "field_weather.h"
+#include "metatile_behavior.h"
+#include "constants/field_effects.h"
+#include "constants/weather.h"
+
+static u8 sRippleTimer;
+
+void AshenRainRipplesUpdate(void)
+{
+    s16 x, y;
+    u32 behavior, i, used = 0, tries;
+    u8 w = gWeatherPtr->currWeather;
+    if (w != WEATHER_RAIN && w != WEATHER_RAIN_THUNDERSTORM && w != WEATHER_DOWNPOUR)
+        return;
+    if (++sRippleTimer < (w == WEATHER_RAIN ? 6 : 3))
+        return;
+    sRippleTimer = 0;
+    for (i = 0; i < MAX_SPRITES; i++)
+        used += gSprites[i].inUse;
+    if (used > 48)
+        return;
+    for (tries = 0; tries < 4; tries++)
+    {
+        x = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.x - 7 + (s16)(Random() % 15);
+        y = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y - 4 + (s16)(Random() % 10);
+        behavior = MapGridGetMetatileBehaviorAt(x, y);
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(behavior) || MetatileBehavior_IsPuddle(behavior))
+        {
+            SetSpritePosToOffsetMapCoords(&x, &y, 8, 8 + (s16)(Random() % 6));
+            gFieldEffectArguments[0] = x + (s16)(Random() % 8) - 4;
+            gFieldEffectArguments[1] = y;
+            gFieldEffectArguments[2] = 151;
+            gFieldEffectArguments[3] = 3;
+            FieldEffectStart(FLDEFF_RIPPLE);
+            return;
+        }
+    }
+}

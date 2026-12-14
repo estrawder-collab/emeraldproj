@@ -524,6 +524,11 @@ bool8 TryHandleLaunchBattleTableAnimation(u8 activeBattler, u8 atkBattler, u8 de
     if (tableId == B_ANIM_ILLUSION_OFF)
         gBattleStruct->illusion[activeBattler].state = ILLUSION_OFF;
 
+    // Ashen Requiem: at INSTANT text speed the stat change sparkles are skipped (the message still says it)
+    if (tableId == B_ANIM_STATS_CHANGE && gSaveBlock2Ptr->optionsTextSpeed == OPTIONS_TEXT_SPEED_INSTANT
+     && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)))
+        return TRUE;
+
     gBattleAnimAttacker = atkBattler;
     gBattleAnimTarget = defBattler;
     gBattleSpritesDataPtr->animationData->animArg = argument;

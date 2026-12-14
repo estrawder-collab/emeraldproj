@@ -155,6 +155,7 @@ const struct Tileset gTileset_Lilycove =
     .metatiles = gMetatiles_Lilycove,
     .metatileAttributes = gMetatileAttributes_Lilycove,
     .callback = InitTilesetAnim_Lilycove,
+    .swapPalettes = 1 << 0, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_Mossdeep =

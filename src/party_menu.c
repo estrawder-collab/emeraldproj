@@ -1475,8 +1475,51 @@ u8 GetPartyMenuType(void)
     return gPartyMenu.menuType;
 }
 
+// Ashen Requiem: QUICK HEAL. R in the field party menu picks the potion that heals the missing HP with the least waste
+// (else the strongest one there is) and uses it like ITEM > USE would, staying in the party menu afterwards.
+#define ASHEN_QUICK_HEAL 0x8000
+static bool8 sAshenQuickHeal;
+static const u16 sAshenQuickHealItems[][2] = {
+    {ITEM_POTION, 20}, {ITEM_BERRY_JUICE, 20}, {ITEM_FRESH_WATER, 30}, {ITEM_SODA_POP, 50}, {ITEM_SUPER_POTION, 60},
+    {ITEM_LEMONADE, 70}, {ITEM_MOOMOO_MILK, 100}, {ITEM_HYPER_POTION, 120}, {ITEM_MAX_POTION, 9999},
+    {ITEM_FULL_RESTORE, 9999},
+};
+
+static void AshenQuickHeal(u8 taskId)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    u32 hp = GetMonData(mon, MON_DATA_HP), missing = GetMonData(mon, MON_DATA_MAX_HP) - hp, i;
+    s32 best = -1, strongest = -1;
+
+    if (GetMonData(mon, MON_DATA_IS_EGG) || hp == 0 || missing == 0)
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+    for (i = 0; i < ARRAY_COUNT(sAshenQuickHealItems); i++)
+    {
+        if (!CheckBagHasItem(sAshenQuickHealItems[i][0], 1))
+            continue;
+        if (best < 0 && sAshenQuickHealItems[i][1] >= missing)
+            best = i;
+        if (strongest < 0 || sAshenQuickHealItems[i][1] > sAshenQuickHealItems[strongest][1])
+            strongest = i;
+    }
+    if (best < 0)
+        best = strongest;
+    if (best < 0)
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+    gSpecialVar_ItemId = sAshenQuickHealItems[best][0];
+    sAshenQuickHeal = TRUE;
+    ItemUseCB_Medicine(taskId, Task_ReturnToChooseMonAfterText);
+}
+
 void Task_HandleChooseMonInput(u8 taskId)
 {
+    sAshenQuickHeal = FALSE;
     if (!gPaletteFade.active && MenuHelpers_ShouldWaitForLinkRecv() != TRUE)
     {
         s8 *slotPtr = GetCurrentPartySlotPtr();
@@ -1488,6 +1531,9 @@ void Task_HandleChooseMonInput(u8 taskId)
             break;
         case B_BUTTON: // Selected Cancel / pressed B
             HandleChooseMonCancel(taskId, slotPtr);
+            break;
+        case ASHEN_QUICK_HEAL:
+            AshenQuickHeal(taskId);
             break;
         case SELECT_BUTTON: // Ashen Requiem: quick item move
             if (GetMonData(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], MON_DATA_HELD_ITEM) != ITEM_NONE
@@ -1797,6 +1843,11 @@ static u16 PartyMenuButtonHandler(s8 *slotPtr)
 
     if (JOY_NEW(START_BUTTON))
         return START_BUTTON;
+
+    // Ashen Requiem: R on a POKeMON in the field party menu uses the best potion in the bag on it
+    if (JOY_NEW(R_BUTTON) && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && gPartyMenu.layout != PARTY_LAYOUT_MULTI_FULL
+     && gPartyMenu.action == PARTY_ACTION_CHOOSE_MON && *slotPtr >= 0 && *slotPtr < gPartiesCount[B_TRAINER_PLAYER])
+        return ASHEN_QUICK_HEAL;
 
     // Ashen Requiem: SELECT on a POKeMON in the field party menu moves its held item (same as ITEM > MOVE)
     if (JOY_NEW(SELECT_BUTTON) && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD
@@ -5290,10 +5341,11 @@ static void Task_DisplayHPRestoredMessage(u8 taskId)
     DisplayPartyMenuMessage(gStringVar4, FALSE);
     ScheduleBgCopyTilemapToVram(2);
     HandleBattleLowHpMusicChange();
-    if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1))
+    if (sAshenQuickHeal || (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(gSpecialVar_ItemId, 1)))
         gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
     else
         gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+    sAshenQuickHeal = FALSE;
 }
 
 static void Task_ClosePartyMenuAfterText(u8 taskId)

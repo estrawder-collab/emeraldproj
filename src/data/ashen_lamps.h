@@ -40,4 +40,10 @@ static const struct AshenLamp sAshenLamps[] =
     {MAP_NUM(MAP_SKYWAY), 18, 16},
     {MAP_NUM(MAP_SKYWAY), 28, 19},
     {MAP_NUM(MAP_SKYWAY), 15, 12},
+    {MAP_NUM(MAP_HALCYON_SPIRE), 12, 5},
+    {MAP_NUM(MAP_HALCYON_SPIRE), 50, 10},
+    {MAP_NUM(MAP_HALCYON_SPIRE), 29, 24},
+    {MAP_NUM(MAP_HALCYON_SPIRE), 6, 32},
+    {MAP_NUM(MAP_HALCYON_SPIRE), 31, 7},
+    {MAP_NUM(MAP_HALCYON_SPIRE), 18, 18},
 };

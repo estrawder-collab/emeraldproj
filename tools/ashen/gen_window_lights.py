@@ -46,7 +46,9 @@ TOWNS = {
     'LAYOUT_BRINEWORKS': dict(only=(0x1c1, 0x1c2, 0x1c3, 0x1cd, 0x23a, 0x242)),
     'LAYOUT_OLD_QUARTER': dict(only=(0x0b, 0x13, 0x1c1, 0x1c2, 0x1c3, 0x1c4, 0x1cd, 0x20b, 0x21c)),
     'LAYOUT_SKYWAY': dict(only=(0x1c1, 0x1c2, 0x1c3, 0x1c4, 0x1cd)),
-    # Halcyon Spire (gTileset_Lilycove) has no free tile slots left: its towers stay dark.
+    # Halcyon Spire (gTileset_Lilycove): room made by tools/ashen/dedupe_tiles.py; the tower grids first
+    'LAYOUT_HALCYON_SPIRE': dict(normal_ok=True, only=(0x236, 0x235, 0x237, 0x266, 0x2ed, 0x2ee, 0x265, 0x267, 0x25d, 0x24a),
+                                 glass=lambda c: c in ((172, 189, 246), (205, 213, 238), (115, 189, 246), (98, 172, 238))),
 }
 
 
@@ -313,10 +315,24 @@ def main():
             if best is None or len(free) > len(best[1]):
                 best = (q, free)
         q, free = best
-        # fold glass colours into as many shades as there are free entries
+        # street lamps need iron (dark, mid) and a glass entry; iron reuses a close colour already in q when there is one
+        qpal = read_pal(os.path.join(pdir, '%02d.pal' % q))
+        qused = [i for i in range(1, 16) if i not in free]
+        def near(c):
+            best_i = min(qused, key=lambda i: sum((a - b) ** 2 for a, b in zip(qpal[i], c)), default=None)
+            if best_i is not None and sum((a - b) ** 2 for a, b in zip(qpal[best_i], c)) < 40 ** 2:
+                return best_i
+            return None
+        iron_reuse = {'d': near(IRON_DARK), 'm': near(IRON_MID)}
+        lamp_need = 1 + sum(1 for v in iron_reuse.values() if v is None)
+        # fold glass colours into as many shades as there are free entries (leaving the lamps theirs when glass would
+        # otherwise take every one)
         glass_rgb.sort(key=lambda c: sum(c))
-        if len(glass_rgb) > len(free):
-            k = len(free)
+        room = len(free)
+        if len(free) - len(glass_rgb) < lamp_need and len(free) - lamp_need >= 2:
+            room = len(free) - lamp_need
+        if len(glass_rgb) > room:
+            k = room
             buckets = [glass_rgb[i * len(glass_rgb) // k:(i + 1) * len(glass_rgb) // k] for i in range(k)]
         else:
             buckets = [[c] for c in glass_rgb]
@@ -334,16 +350,36 @@ def main():
             nightpal[free[i]] = night(day[free[i]])
         # new metatiles
         spare = free[len(buckets):]        # for the colours of a merged bottom layer (not lights)
+        # street lamps first (their tiles and entries), so the windows can't take all the room
+        lamp_pre = None
+        pool = list(spare)
+        if len(pool) >= lamp_need:
+            di = iron_reuse['d'] if iron_reuse['d'] is not None else pool.pop()
+            mi = iron_reuse['m'] if iron_reuse['m'] is not None else pool.pop()
+            gi = pool.pop()
+            idx = {'d': di, 'm': mi, 'g': gi}
+            try:
+                lamp_pre = (di, mi, gi, ed.put_layer(lamp_pixels(LAMP_HEAD, idx), [q] * 4),
+                            ed.put_layer(lamp_pixels(LAMP_POST, idx), [q] * 4))
+                spare = pool
+            except OutOfSlots:
+                report.append('%s: no tile slots for lamps' % sec)
         plain = {}                          # rgb -> spare entry
         swap, skipped = {}, []
-        for m, lid in sorted(wins.items()):
+        count = {}
+        for lid in lids:
+            for v in Layout(lid).a:
+                count[v & 0x3FF] = count.get(v & 0x3FF, 0) + 1
+        for m, lid in sorted(wins.items(), key=lambda kv: (-count.get(kv[0], 0), kv[0])):
             ent = list(ed.meta(m))
             attr = ed.attr(m)
             ltype = attr >> 12
             qs = quads(m)
             has_top = any(c for qv in qs for r in qv[2] for c in r)
-            if ltype == 2 or (ltype == 0 and has_top):
-                continue          # split, or art drawn over the player: leave it alone
+            keep_normal = ltype == 0 and has_top and TOWNS[lid].get('normal_ok')
+            if ltype == 2 or (ltype == 0 and has_top and not keep_normal):
+                continue          # split, or art drawn over the player: leave it alone (towers high above the
+                                  # street may keep their top layer: 'normal_ok')
             g = glass_of(lid, m)
             new, lit = list(ent), 0
             plan = []
@@ -385,7 +421,7 @@ def main():
                     else:
                         new[qd] = ed.put_tile(q, base)
                         new[4 + qd] = ed.put_tile(qs[qd][3], px)
-                swap[m] = ed.new_metatile(new, (attr & 0x0FFF) | (COVERED << 12))
+                swap[m] = ed.new_metatile(new, attr if keep_normal else (attr & 0x0FFF) | (COVERED << 12))
             except OutOfSlots:
                 skipped.append(m)
         for c, i in plain.items():
@@ -394,24 +430,18 @@ def main():
             nightpal[i] = c
         # street lamps: three more entries of q (iron x2, glass = a light)
         lamp_cells = {}
-        left = spare[len(plain):]
-        if len(left) >= 3:
-            di, mi, gi = left[:3]
+        if lamp_pre:
+            di, mi, gi, head, post = lamp_pre
             for i, c in ((di, IRON_DARK), (mi, IRON_MID), (gi, LAMP_GLASS)):
+                if i in qused:
+                    continue                 # an existing colour, kept as it is
                 orig[i] = day[i]
                 day[i] = c
                 nightpal[i] = c
             nightpal[gi] = (255, 214, 120)
             lights = [free[i] for i in range(len(buckets))] + [gi]
-            idx = {'d': di, 'm': mi, 'g': gi}
             for lid in lids:
                 L = Layout(lid)
-                try:
-                    head = ed.put_layer(lamp_pixels(LAMP_HEAD, idx), [q] * 4)
-                    post = ed.put_layer(lamp_pixels(LAMP_POST, idx), [q] * 4)
-                except OutOfSlots:
-                    report.append('%s: no tile slots for lamps' % lid)
-                    continue
                 for (x, y) in lamp_spots(lid, ed):
                     try:
                         hm, bm = L.raw(x, y - 1) & 0x3FF, L.raw(x, y) & 0x3FF
