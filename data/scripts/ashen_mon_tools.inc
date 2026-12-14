@@ -116,23 +116,9 @@ AshenMT_EventScript_Relearn::
 	special AshenMT_SetRelearnAll
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_NoMovesToRelearn
 AshenMT_EventScript_RelearnView::
-	message AshenMT_Text_ShowWhich
-	waitmessage
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_ShowAll, AshenMT_Text_ShowType, AshenMT_Text_ShowPhysical, AshenMT_Text_ShowSpecial, AshenMT_Text_ShowStatus, AshenMT_Text_ShowContact, AshenMT_Text_ShowNoContact
-	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_Moves
-	copyvar VAR_0x8008, VAR_RESULT
-	setvar VAR_0x8009, 0
-	goto_if_ne VAR_0x8008, 1, AshenMT_EventScript_RelearnOrder
-	message AshenMT_Text_WhichType
-	waitmessage
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_TypeNormal, AshenMT_Text_TypeFighting, AshenMT_Text_TypeFlying, AshenMT_Text_TypePoison, AshenMT_Text_TypeGround, AshenMT_Text_TypeRock, AshenMT_Text_TypeBug, AshenMT_Text_TypeGhost, AshenMT_Text_TypeSteel, AshenMT_Text_TypeFire, AshenMT_Text_TypeWater, AshenMT_Text_TypeGrass, AshenMT_Text_TypeElectric, AshenMT_Text_TypePsychic, AshenMT_Text_TypeIce, AshenMT_Text_TypeDragon, AshenMT_Text_TypeDark, AshenMT_Text_TypeFairy
-	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_RelearnView
-	copyvar VAR_0x8009, VAR_RESULT
-AshenMT_EventScript_RelearnOrder::
-	message AshenMT_Text_SortBy
-	waitmessage
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_SortName, AshenMT_Text_SortPower, AshenMT_Text_SortType
-	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_RelearnView
+	call AshenMT_EventScript_AskMoveView
+	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_Moves
+	copyvar VAR_RESULT, VAR_0x8007
 	special AshenMT_SetRelearnFilter
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_NoMovesMatch
 	closemessage
@@ -141,12 +127,40 @@ AshenMT_EventScript_RelearnOrder::
 AshenMT_EventScript_NoMovesMatch::
 	msgbox AshenMT_Text_NoMovesMatch, MSGBOX_DEFAULT
 	goto AshenMT_EventScript_RelearnView
+
 AshenMT_EventScript_NoMovesToRelearn::
 	msgbox AshenMT_Text_NoMovesToRelearn, MSGBOX_DEFAULT
 	goto AshenMT_EventScript_Moves
 AshenMT_EventScript_MovesEgg::
 	msgbox AshenMT_Text_Egg, MSGBOX_DEFAULT
 	goto AshenMT_EventScript_Moves
+
+@ Which moves to list and in what order (Learnable moves and Any move share it).
+@ Out: VAR_0x8008 = show, VAR_0x8009 = type menu index, VAR_0x8007 = order; VAR_RESULT = FALSE if backed out.
+AshenMT_EventScript_AskMoveView::
+	message AshenMT_Text_ShowWhich
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_ShowAll, AshenMT_Text_ShowType, AshenMT_Text_ShowPhysical, AshenMT_Text_ShowSpecial, AshenMT_Text_ShowStatus, AshenMT_Text_ShowContact, AshenMT_Text_ShowNoContact
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_AskMoveViewCancel
+	copyvar VAR_0x8008, VAR_RESULT
+	setvar VAR_0x8009, 0
+	goto_if_ne VAR_0x8008, 1, AshenMT_EventScript_AskMoveViewOrder
+	message AshenMT_Text_WhichType
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_TypeNormal, AshenMT_Text_TypeFighting, AshenMT_Text_TypeFlying, AshenMT_Text_TypePoison, AshenMT_Text_TypeGround, AshenMT_Text_TypeRock, AshenMT_Text_TypeBug, AshenMT_Text_TypeGhost, AshenMT_Text_TypeSteel, AshenMT_Text_TypeFire, AshenMT_Text_TypeWater, AshenMT_Text_TypeGrass, AshenMT_Text_TypeElectric, AshenMT_Text_TypePsychic, AshenMT_Text_TypeIce, AshenMT_Text_TypeDragon, AshenMT_Text_TypeDark, AshenMT_Text_TypeFairy
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_AskMoveView
+	copyvar VAR_0x8009, VAR_RESULT
+AshenMT_EventScript_AskMoveViewOrder::
+	message AshenMT_Text_SortBy
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_SortName, AshenMT_Text_SortPower, AshenMT_Text_SortType
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_AskMoveView
+	copyvar VAR_0x8007, VAR_RESULT
+	setvar VAR_RESULT, TRUE
+	return
+AshenMT_EventScript_AskMoveViewCancel::
+	setvar VAR_RESULT, FALSE
+	return
 
 AshenMT_EventScript_Forget::
 	chooseboxmon SELECT_PC_MON_MOVE_DELETER
@@ -201,11 +215,34 @@ AshenMT_EventScript_OtherAbility::
 AshenMT_EventScript_AnyMove::
 	call AshenMT_EventScript_PickMon
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_Main
+AshenMT_EventScript_AnyMoveHow::
+	message AshenMT_Text_FindMoveHow
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_FindByLetter, AshenMT_Text_FindBySort
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_Main
+	goto_if_eq VAR_RESULT, 1, AshenMT_EventScript_AnyMoveSorted
 	setvar VAR_0x8005, PICK_MOVE
 	call AshenMT_EventScript_PickByLetter
-	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_Main
+	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_AnyMoveHow
 	call AshenMT_EventScript_TeachPicked
 	goto AshenMT_EventScript_Main
+AshenMT_EventScript_AnyMoveSorted::
+	call AshenMT_EventScript_AskMoveView
+	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_AnyMoveHow
+	copyvar VAR_RESULT, VAR_0x8007
+	special AshenMT_PushFilteredMoves
+	goto_if_eq VAR_RESULT, 0, AshenMT_EventScript_AnyMoveNone
+	setvar VAR_0x8005, PICK_MOVE
+	message AshenMT_Text_PickOne
+	waitmessage
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_ASHEN_INFO
+	special AshenMT_TakePick
+	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_AnyMoveSorted
+	call AshenMT_EventScript_TeachPicked
+	goto AshenMT_EventScript_Main
+AshenMT_EventScript_AnyMoveNone::
+	msgbox AshenMT_Text_NoMovesAtAll, MSGBOX_DEFAULT
+	goto AshenMT_EventScript_AnyMoveSorted
 
 @ Teaches move VAR_0x8006 to party slot VAR_0x8004 (asks which move to forget when it knows four).
 AshenMT_EventScript_TeachPicked::
@@ -767,3 +804,11 @@ AshenMT_Text_TypeDark:
 	.string "DARK$"
 AshenMT_Text_TypeFairy:
 	.string "FAIRY$"
+AshenMT_Text_FindMoveHow:
+	.string "Find the move how?$"
+AshenMT_Text_FindByLetter:
+	.string "By first letter$"
+AshenMT_Text_FindBySort:
+	.string "Filter and sort$"
+AshenMT_Text_NoMovesAtAll:
+	.string "No move in the game matches that.$"

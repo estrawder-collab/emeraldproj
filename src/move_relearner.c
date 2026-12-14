@@ -1118,6 +1118,12 @@ static bool32 AshenRelearnBefore(u16 a, u16 b)
     return FALSE;
 }
 
+// Ashen Requiem: the same view for MON TOOLS "Any move" (uses gAshenRelearnFilter / Type / Order).
+u32 AshenFilterAndSortMoveList(u16 *moves, u32 numMoves)
+{
+    return AshenFilterAndSortMoves(moves, numMoves);
+}
+
 static u32 AshenFilterAndSortMoves(u16 *moves, u32 numMoves)
 {
     u32 i, j, n = 0;

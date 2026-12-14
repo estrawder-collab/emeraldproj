@@ -220,6 +220,7 @@ gSpecials::
 	def_special AshenMT_ReplaceMove
 	def_special AshenMT_SetRelearnAll
 	def_special AshenMT_SetRelearnFilter
+	def_special AshenMT_PushFilteredMoves
 	def_special AshenMT_GiveMon
 	def_special AshenMT_SetLevel
 	def_special AshenMT_ChooseLevel, waitstate=1

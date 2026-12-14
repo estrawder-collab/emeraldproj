@@ -493,6 +493,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   contact) and ORDER (name / strongest first / type then power) menus -> AshenMT_SetRelearnFilter (VAR_0x8008 show, VAR_0x8009
   type menu index, VAR_RESULT order) sets gAshenRelearnFilter/Type/Order (move_relearner.c AshenFilterAndSortMoves, stable
   insertion sort after the alphabetical one; reset on exit and in AshenMT_SetRelearnAll).
+  ANY MOVE uses the same view: "By first letter" (old path) or "Filter and sort" -> AshenMT_EventScript_AskMoveView (shared
+  subroutine; out VAR_0x8008 / _0x8009 / order in VAR_0x8007) -> AshenMT_PushFilteredMoves (every pickable move, through
+  AshenFilterAndSortMoveList) -> dynmultistack with shouldSort FALSE (TRUE re-sorts by id). Dynamic multichoice item counts
+  are u32 now (ScriptMenu_MultichoiceDynamic / DrawMultichoiceMenuDynamic took a u8, so lists over 255 were cut short) and
+  MULTICHOICE_DYNAMIC_STACK_INC is 32.
   OPTIONS: TEXT SPEED SLOW/MID/FAST/INSTANT (narrow font row, OPTIONS_TEXT_SPEED_INSTANT is expansion's), RUNNING HOLD B /
   ALWAYS (SaveBlock2 ashenAutoRun:1 at 0x14, AshenWantsToRun in field_player_avatar.c: ALWAYS inverts B except during a DexNav
   search); 11 rows now. I_REUSABLE_TMS TRUE. POKEDEX round 6: `dex_gen1_notes.py` (Kanto + Dusclops/Misdreavus/Tangela/Yanma)

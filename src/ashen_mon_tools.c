@@ -315,11 +315,40 @@ static const u8 sAshenTypeMenu[] = {
     TYPE_FIRE, TYPE_WATER, TYPE_GRASS, TYPE_ELECTRIC, TYPE_PSYCHIC, TYPE_ICE, TYPE_DRAGON, TYPE_DARK, TYPE_FAIRY,
 };
 
-void AshenMT_SetRelearnFilter(void)
+static void AshenMT_ReadMoveView(void)
 {
     gAshenRelearnFilter = gSpecialVar_0x8008 <= ASHEN_RELEARN_SHOW_NO_CONTACT ? gSpecialVar_0x8008 : ASHEN_RELEARN_SHOW_ALL;
     gAshenRelearnType = sAshenTypeMenu[gSpecialVar_0x8009 < ARRAY_COUNT(sAshenTypeMenu) ? gSpecialVar_0x8009 : 0];
     gAshenRelearnOrder = gSpecialVar_Result <= ASHEN_RELEARN_ORDER_TYPE ? gSpecialVar_Result : ASHEN_RELEARN_ORDER_NAME;
+}
+
+// "Any move" with the same view: pushes every move in the game that matches VAR_0x8008 / VAR_0x8009, in order
+// VAR_RESULT (as AshenMT_SetRelearnFilter). VAR_RESULT out = how many were pushed.
+void AshenMT_PushFilteredMoves(void)
+{
+    u16 *moves = Alloc(MOVES_COUNT * sizeof(u16));
+    u32 i, n = 0;
+
+    AshenMT_ReadMoveView();
+    if (moves != NULL)
+    {
+        for (i = 1; i < MOVES_COUNT; i++)
+        {
+            if (IsPickableMove(i))
+                moves[n++] = i;
+        }
+        n = AshenFilterAndSortMoveList(moves, n);
+        for (i = 0; i < n; i++)
+            PushEntry(GetMoveName(moves[i]), NULL, moves[i]);
+        Free(moves);
+    }
+    gAshenRelearnFilter = gAshenRelearnOrder = 0;
+    gSpecialVar_Result = n;
+}
+
+void AshenMT_SetRelearnFilter(void)
+{
+    AshenMT_ReadMoveView();
     gSpecialVar_Result = AshenCountAllLearnableMoves(GetSelectedBoxMonFromPcOrParty()) > 0;
     if (!gSpecialVar_Result)
         gAshenRelearnFilter = gAshenRelearnOrder = 0;

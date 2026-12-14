@@ -10,7 +10,7 @@
 // With increasing capacity of MULTICHOICE_DYNAMIC_STACK_INC
 
 #define MULTICHOICE_DYNAMIC_STACK_SIZE 5
-#define MULTICHOICE_DYNAMIC_STACK_INC 5
+#define MULTICHOICE_DYNAMIC_STACK_INC 32 // Ashen Requiem: was 5 (MON TOOLS lists run to ~900 moves)
 
 extern const u8 *const gStdStrings[];
 
@@ -31,7 +31,7 @@ struct ListMenuItem *MultichoiceDynamic_PopElement(void);
 struct ListMenuItem *MultichoiceDynamic_PeekElement(void);
 struct ListMenuItem *MultichoiceDynamic_PeekElementAt(u32 index);
 void MultichoiceDynamic_DestroyStack(void);
-bool8 ScriptMenu_MultichoiceDynamic(u8 left, u8 top, u8 argc, struct ListMenuItem *items, bool8 ignoreBPress, u8 maxBeforeScroll, u32 initialRow, u32 callbackSet);
+bool8 ScriptMenu_MultichoiceDynamic(u8 left, u8 top, u32 argc, struct ListMenuItem *items, bool8 ignoreBPress, u8 maxBeforeScroll, u32 initialRow, u32 callbackSet);
 bool8 ScriptMenu_Multichoice(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress);
 bool8 ScriptMenu_MultichoiceWithDefault(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress, u8 defaultChoice);
 void DrawMultichoiceMenuInternal(u8 left, u8 top, u8 multichoiceId, bool8 ignoreBPress, u8 cursorPos, const struct MenuAction *actions, int count);
