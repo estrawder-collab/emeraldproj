@@ -1263,6 +1263,9 @@
     "CoolingStack_Top",
     "Grotto_WitheredWalk",
     "Grotto_HollowWood",
-    "Grotto_SpireRoad"
+    "Grotto_SpireRoad",
+    "Grotto_FloodgateRoad",
+    "Grotto_HollowRoad",
+    "Grotto_PylonWalk"
   ]
 }

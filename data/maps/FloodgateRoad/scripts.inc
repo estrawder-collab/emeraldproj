@@ -225,6 +225,7 @@ FloodgateRoad_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 FloodgateRoad_OnTransitionStray::
+	call FloodgateRoad_OnTransitionGlass
 	call FloodgateRoad_OnTransitionVigil
 	call FloodgateRoad_OnTransitionToy
 	setvar VAR_0x8004, 2
@@ -534,3 +535,230 @@ FloodgateRoad_Text_VigilLit:
 	.string "at the sluice steps.$"
 
 @ <<< vigil
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+FloodgateRoad_EventScript_GrottoGap::
+	lockall
+	msgbox FloodgateRoad_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox FloodgateRoad_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FloodgateRoad_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 24
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_FLOODGATE_ROAD, 7, 11
+	waitstate
+FloodgateRoad_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+FloodgateRoad_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Water trickles out from under the\n"
+	.string "roots of this tree. There's a gap\l"
+	.string "big enough to crawl through.$"
+
+FloodgateRoad_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto
+
+@ >>> glass (tools/ashen/gen_strays.py)
+FloodgateRoad_OnTransitionGlass::
+	setvar VAR_0x8004, 3
+	special AshenGlassTest
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_OnTransitionGlassEnd
+	setflag FLAG_TEMP_1F
+FloodgateRoad_OnTransitionGlassEnd::
+	return
+
+FloodgateRoad_EventScript_Glass::
+	lock
+	msgbox FloodgateRoad_Text_GlassOpen, MSGBOX_DEFAULT
+	playse SE_M_ICY_WIND
+	msgbox FloodgateRoad_Text_GlassShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 3
+	special AshenGlassSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_GLASS_FLOODGATE_ROAD
+	msgbox FloodgateRoad_Text_GlassTaken, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_Text_GlassOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A padded crate, nailed shut,\n"
+	.string "stencilled CATHEDRAL - FRAGILE.\l"
+	.string "You pry the lid up.$"
+
+FloodgateRoad_Text_GlassShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
+	.string "of stained glass: a canal lock\l"
+	.string "with the gates open, blue glass\n"
+	.string "water pouring through in a long\l"
+	.string "silver curl.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
+	.string "TIDE. O.”$"
+
+FloodgateRoad_Text_GlassTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You wrap the panel up again and\n"
+	.string "carry it with you.$"
+
+@ <<< glass
+
+@ >>> fishing (tools/ashen/gen_strays.py)
+FloodgateRoad_EventScript_Weighmaster::
+	lock
+	faceplayer
+	special AshenFishToday
+	goto_if_set FLAG_DAILY_ASHEN_FISH, FloodgateRoad_EventScript_WeighmasterDone
+	msgbox FloodgateRoad_Text_WeighmasterToday, MSGBOX_DEFAULT
+	special AshenFishRecord
+	call_if_ne VAR_RESULT, 0, FloodgateRoad_EventScript_WeighmasterShowRecord
+	msgbox FloodgateRoad_Text_WeighmasterAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FloodgateRoad_EventScript_WeighmasterBye
+	msgbox FloodgateRoad_Text_WeighmasterPick, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, FloodgateRoad_EventScript_WeighmasterBye
+	special AshenFishToday
+	special AshenFishWeigh
+	goto_if_eq VAR_RESULT, 0, FloodgateRoad_EventScript_WeighmasterEgg
+	goto_if_eq VAR_RESULT, 1, FloodgateRoad_EventScript_WeighmasterWrong
+	playse SE_BALL_TRAY_EXIT
+	waitse
+	msgbox FloodgateRoad_Text_WeighmasterScale, MSGBOX_DEFAULT
+	goto_if_eq VAR_RESULT, 2, FloodgateRoad_EventScript_WeighmasterLight
+	playfanfare MUS_LEVEL_UP
+	waitfanfare
+	setflag FLAG_DAILY_ASHEN_FISH
+	msgbox FloodgateRoad_Text_WeighmasterWin, MSGBOX_DEFAULT
+	call_if_eq VAR_0x8005, TRUE, FloodgateRoad_EventScript_WeighmasterNewRecord
+	special AshenFishPrize
+	goto_if_eq VAR_RESULT, 0, FloodgateRoad_EventScript_WeighmasterPrize0
+	goto_if_eq VAR_RESULT, 1, FloodgateRoad_EventScript_WeighmasterPrize1
+	goto_if_eq VAR_RESULT, 2, FloodgateRoad_EventScript_WeighmasterPrize2
+	goto_if_eq VAR_RESULT, 3, FloodgateRoad_EventScript_WeighmasterPrize3
+	goto_if_eq VAR_RESULT, 4, FloodgateRoad_EventScript_WeighmasterPrize4
+	goto_if_eq VAR_RESULT, 5, FloodgateRoad_EventScript_WeighmasterPrize5
+	goto_if_eq VAR_RESULT, 6, FloodgateRoad_EventScript_WeighmasterPrize6
+	goto_if_eq VAR_RESULT, 7, FloodgateRoad_EventScript_WeighmasterPrize7
+	goto FloodgateRoad_EventScript_WeighmasterPrize0
+
+FloodgateRoad_EventScript_WeighmasterPrize0::
+	giveitem ITEM_NET_BALL, 3
+	goto FloodgateRoad_EventScript_WeighmasterBye
+
+FloodgateRoad_EventScript_WeighmasterPrize1::
+	giveitem ITEM_DIVE_BALL, 3
+	goto FloodgateRoad_EventScript_WeighmasterBye
+
+FloodgateRoad_EventScript_WeighmasterPrize2::
+	giveitem ITEM_LURE_BALL, 3
+	goto FloodgateRoad_EventScript_WeighmasterBye
+
+FloodgateRoad_EventScript_WeighmasterPrize3::
+	giveitem ITEM_BIG_PEARL
+	goto FloodgateRoad_EventScript_WeighmasterBye
+
+FloodgateRoad_EventScript_WeighmasterPrize4::
+	giveitem ITEM_MYSTIC_WATER
+	goto FloodgateRoad_EventScript_WeighmasterBye
+
+FloodgateRoad_EventScript_WeighmasterPrize5::
+	giveitem ITEM_PEARL_STRING
+	goto FloodgateRoad_EventScript_WeighmasterBye
+
+FloodgateRoad_EventScript_WeighmasterPrize6::
+	giveitem ITEM_RARE_CANDY
+	goto FloodgateRoad_EventScript_WeighmasterBye
+
+FloodgateRoad_EventScript_WeighmasterPrize7::
+	giveitem ITEM_HEART_SCALE, 2
+	goto FloodgateRoad_EventScript_WeighmasterBye
+
+FloodgateRoad_EventScript_WeighmasterShowRecord::
+	msgbox FloodgateRoad_Text_WeighmasterRecord, MSGBOX_DEFAULT
+	return
+
+FloodgateRoad_EventScript_WeighmasterNewRecord::
+	msgbox FloodgateRoad_Text_WeighmasterNewRecord, MSGBOX_DEFAULT
+	return
+
+FloodgateRoad_EventScript_WeighmasterEgg::
+	msgbox FloodgateRoad_Text_WeighmasterEgg, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_WeighmasterWrong::
+	msgbox FloodgateRoad_Text_WeighmasterWrong, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_WeighmasterLight::
+	msgbox FloodgateRoad_Text_WeighmasterLight, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_WeighmasterDone::
+	msgbox FloodgateRoad_Text_WeighmasterDone, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_WeighmasterBye::
+	msgbox FloodgateRoad_Text_WeighmasterBye, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_Text_WeighmasterToday:
+	.string "BRISBY: Weigh-in's open! The\n"
+	.string "canal anglers have kept this\l"
+	.string "scale since before the\n"
+	.string "floodgates.\p"
+	.string "Today's fish is {STR_VAR_1}. The\n"
+	.string "one to beat weighs {STR_VAR_2}.$"
+
+FloodgateRoad_Text_WeighmasterRecord:
+	.string "BRISBY: Your best winner so far:\n"
+	.string "{STR_VAR_3}.$"
+
+FloodgateRoad_Text_WeighmasterAsk:
+	.string "Got a {STR_VAR_1} for the scale?$"
+
+FloodgateRoad_Text_WeighmasterPick:
+	.string "BRISBY: Let's see it, then.$"
+
+FloodgateRoad_Text_WeighmasterEgg:
+	.string "BRISBY: I don't weigh eggs. They\n"
+	.string "roll off.$"
+
+FloodgateRoad_Text_WeighmasterWrong:
+	.string "BRISBY: That's no {STR_VAR_1}.\n"
+	.string "Rules are rules, even now.$"
+
+FloodgateRoad_Text_WeighmasterScale:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The needle swings round and\n"
+	.string "settles. {STR_VAR_2}.$"
+
+FloodgateRoad_Text_WeighmasterLight:
+	.string "BRISBY: {STR_VAR_2}. Close, but\n"
+	.string "the canal's had bigger today. Try\l"
+	.string "your rod again.$"
+
+FloodgateRoad_Text_WeighmasterWin:
+	.string "BRISBY: {STR_VAR_2}! That beats\n"
+	.string "the day! Write it on the board!\p"
+	.string "Here's the prize. The anglers\n"
+	.string "chip in for it.$"
+
+FloodgateRoad_Text_WeighmasterNewRecord:
+	.string "BRISBY: That's your heaviest\n"
+	.string "winner yet. I'll chalk it up.$"
+
+FloodgateRoad_Text_WeighmasterDone:
+	.string "BRISBY: You've won today already.\n"
+	.string "Tomorrow's fish is a different\l"
+	.string "one. Come back.$"
+
+FloodgateRoad_Text_WeighmasterBye:
+	.string "BRISBY: Tight lines.$"
+
+@ <<< fishing

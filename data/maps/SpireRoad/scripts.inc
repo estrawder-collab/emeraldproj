@@ -192,6 +192,7 @@ SpireRoad_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 SpireRoad_OnTransitionStray::
+	call SpireRoad_OnTransitionGlass
 	setvar VAR_0x8004, 5
 	special AshenStrayTest
 	goto_if_eq VAR_RESULT, FALSE, SpireRoad_OnTransitionStrayEnd
@@ -422,3 +423,44 @@ SpireRoad_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> glass (tools/ashen/gen_strays.py)
+SpireRoad_OnTransitionGlass::
+	setvar VAR_0x8004, 5
+	special AshenGlassTest
+	goto_if_eq VAR_RESULT, FALSE, SpireRoad_OnTransitionGlassEnd
+	setflag FLAG_TEMP_1F
+SpireRoad_OnTransitionGlassEnd::
+	return
+
+SpireRoad_EventScript_Glass::
+	lock
+	msgbox SpireRoad_Text_GlassOpen, MSGBOX_DEFAULT
+	playse SE_M_ICY_WIND
+	msgbox SpireRoad_Text_GlassShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenGlassSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_GLASS_SPIRE_ROAD
+	msgbox SpireRoad_Text_GlassTaken, MSGBOX_DEFAULT
+	release
+	end
+
+SpireRoad_Text_GlassOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A padded crate, nailed shut,\n"
+	.string "stencilled CATHEDRAL - FRAGILE.\l"
+	.string "You pry the lid up.$"
+
+SpireRoad_Text_GlassShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
+	.string "of stained glass: the Spire as it\l"
+	.string "was planned, a white tower on a\n"
+	.string "hill, with no smoke anywhere.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
+	.string "HEIGHTS. O.”$"
+
+SpireRoad_Text_GlassTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You wrap the panel up again and\n"
+	.string "carry it with you.$"
+
+@ <<< glass

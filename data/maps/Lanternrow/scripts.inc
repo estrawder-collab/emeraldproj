@@ -1418,3 +1418,45 @@ Lanternrow_Text_SirenOn:
 	.string "waiting.$"
 
 @ <<< sirens
+
+@ >>> glass (tools/ashen/gen_strays.py)
+Lanternrow_OnTransitionGlass::
+	setvar VAR_0x8004, 2
+	special AshenGlassTest
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_OnTransitionGlassEnd
+	setflag FLAG_TEMP_1F
+Lanternrow_OnTransitionGlassEnd::
+	return
+
+Lanternrow_EventScript_Glass::
+	lock
+	msgbox Lanternrow_Text_GlassOpen, MSGBOX_DEFAULT
+	playse SE_M_ICY_WIND
+	msgbox Lanternrow_Text_GlassShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 2
+	special AshenGlassSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_GLASS_LANTERNROW
+	msgbox Lanternrow_Text_GlassTaken, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_GlassOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A padded crate, nailed shut,\n"
+	.string "stencilled CATHEDRAL - FRAGILE.\l"
+	.string "You pry the lid up.$"
+
+Lanternrow_Text_GlassShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
+	.string "of stained glass: a printing\l"
+	.string "press with lanterns hung from its\n"
+	.string "frame, the paper coming off white\l"
+	.string "as milk.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
+	.string "PRESS. O.”$"
+
+Lanternrow_Text_GlassTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You wrap the panel up again and\n"
+	.string "carry it with you.$"
+
+@ <<< glass

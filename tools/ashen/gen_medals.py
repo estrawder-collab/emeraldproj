@@ -63,6 +63,11 @@ MEDALS = [
     ('ALL CLEAR', 'Bring all six of TAMSIN\'s sirens back.', '(VarGet(VAR_ASHEN_SIRENS) >> 14) & 1'),
     ('BORROWED FISTS', 'Win 7 in a row with CIRCUIT rentals.', 'VarGet(VAR_CIRCUIT_BEST_RENTAL) >= 7'),
     ('GREEN HOLLOWS', 'Find all three hidden grottos.', '((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) == 7'),
+    # round 16
+    ('DEEP ROOTS', 'Find all six hidden grottos.', 'AshenGrottoFoundMask() == 0x3F'),
+    ('ROSE WINDOW', 'Bring ODILE all six window panels.', '(VarGet(VAR_ASHEN_GLASS) >> 14) & 1'),
+    ('BIG CATCH', 'Win BRISBY\'s weigh-in on FLOODGATE ROAD.', '(VarGet(VAR_ASHEN_FISH) >> 15) & 1'),
+    ('THE GAUNTLET', 'Beat the CIRCUIT\'s GAUNTLET.', '(VarGet(VAR_ASHEN_GAUNTLET) >> 4) & 1'),
 ]
 
 
@@ -77,6 +82,8 @@ def c_source():
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/vars.h"
+
+u32 AshenGrottoFoundMask(void);
 
 #define ASHEN_MEDAL_COUNT %d
 

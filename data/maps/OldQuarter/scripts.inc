@@ -842,3 +842,274 @@ OldQuarter_Text_SirenOn:
 	.string "waiting.$"
 
 @ <<< sirens
+
+@ >>> glass (tools/ashen/gen_strays.py)
+OldQuarter_EventScript_Odile::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 14
+	special AshenGlassTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_OdileDone
+OldQuarter_EventScript_OdileLoop::
+	special AshenGlassNextReward
+	goto_if_eq VAR_RESULT, 6, OldQuarter_EventScript_OdileCount
+	copyvar VAR_0x8009, VAR_0x8005   @ giveitem uses 0x8006 and 0x8007
+	goto_if_eq VAR_RESULT, 0, OldQuarter_EventScript_OdileThank0
+	goto_if_eq VAR_RESULT, 1, OldQuarter_EventScript_OdileThank1
+	goto_if_eq VAR_RESULT, 2, OldQuarter_EventScript_OdileThank2
+	goto_if_eq VAR_RESULT, 3, OldQuarter_EventScript_OdileThank3
+	goto_if_eq VAR_RESULT, 4, OldQuarter_EventScript_OdileThank4
+	goto_if_eq VAR_RESULT, 5, OldQuarter_EventScript_OdileThank5
+	end
+
+OldQuarter_EventScript_OdileThank0::
+	msgbox OldQuarter_Text_OdileThank0, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_OdilePay
+
+OldQuarter_EventScript_OdileThank1::
+	msgbox OldQuarter_Text_OdileThank1, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_OdilePay
+
+OldQuarter_EventScript_OdileThank2::
+	msgbox OldQuarter_Text_OdileThank2, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_OdilePay
+
+OldQuarter_EventScript_OdileThank3::
+	msgbox OldQuarter_Text_OdileThank3, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_OdilePay
+
+OldQuarter_EventScript_OdileThank4::
+	msgbox OldQuarter_Text_OdileThank4, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_OdilePay
+
+OldQuarter_EventScript_OdileThank5::
+	msgbox OldQuarter_Text_OdileThank5, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_OdilePay
+
+OldQuarter_EventScript_OdilePay::
+	goto_if_eq VAR_0x8009, 1, OldQuarter_EventScript_OdilePay1
+	goto_if_eq VAR_0x8009, 2, OldQuarter_EventScript_OdilePay2
+	goto_if_eq VAR_0x8009, 3, OldQuarter_EventScript_OdilePay3
+	goto_if_eq VAR_0x8009, 4, OldQuarter_EventScript_OdilePay4
+	goto_if_eq VAR_0x8009, 5, OldQuarter_EventScript_OdilePay5
+	goto_if_eq VAR_0x8009, 6, OldQuarter_EventScript_OdilePay6
+	end
+
+OldQuarter_EventScript_OdilePay1::
+	giveitem ITEM_RARE_CANDY, 2
+	goto OldQuarter_EventScript_OdileLoop
+
+OldQuarter_EventScript_OdilePay2::
+	giveitem ITEM_PP_UP
+	goto OldQuarter_EventScript_OdileLoop
+
+OldQuarter_EventScript_OdilePay3::
+	giveitem ITEM_HEART_SCALE, 3
+	goto OldQuarter_EventScript_OdileLoop
+
+OldQuarter_EventScript_OdilePay4::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto OldQuarter_EventScript_OdileLoop
+
+OldQuarter_EventScript_OdilePay5::
+	giveitem ITEM_STAR_PIECE, 2
+	goto OldQuarter_EventScript_OdileLoop
+
+OldQuarter_EventScript_OdilePay6::
+	giveitem ITEM_BOTTLE_CAP
+	goto OldQuarter_EventScript_OdileFinal
+
+OldQuarter_EventScript_OdileFinal::
+	msgbox OldQuarter_Text_OdileFinal, MSGBOX_DEFAULT
+	givemon SPECIES_CARBINK, 35
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, OldQuarter_EventScript_OdileNoRoom
+	setvar VAR_0x8004, 14
+	special AshenGlassSet
+	playfanfare MUS_OBTAIN_ITEM
+	message OldQuarter_Text_OdileGotCarbink
+	waitmessage
+	waitfanfare
+	msgbox OldQuarter_Text_OdileBye, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_OdileNoRoom::
+	msgbox OldQuarter_Text_OdileNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_OdileCount::
+	goto_if_eq VAR_0x8005, 6, OldQuarter_EventScript_OdileFinal
+	special AshenGlassFound
+	goto_if_eq VAR_RESULT, 0, OldQuarter_EventScript_OdileIntro
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox OldQuarter_Text_OdileCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, OldQuarter_EventScript_OdileHint0
+	goto_if_eq VAR_0x8005, 1, OldQuarter_EventScript_OdileHint1
+	goto_if_eq VAR_0x8005, 2, OldQuarter_EventScript_OdileHint2
+	goto_if_eq VAR_0x8005, 3, OldQuarter_EventScript_OdileHint3
+	goto_if_eq VAR_0x8005, 4, OldQuarter_EventScript_OdileHint4
+	goto_if_eq VAR_0x8005, 5, OldQuarter_EventScript_OdileHint5
+	release
+	end
+
+OldQuarter_EventScript_OdileIntro::
+	msgbox OldQuarter_Text_OdileIntro, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_OdileHint0::
+	msgbox OldQuarter_Text_OdileHint0, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_OdileHint1::
+	msgbox OldQuarter_Text_OdileHint1, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_OdileHint2::
+	msgbox OldQuarter_Text_OdileHint2, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_OdileHint3::
+	msgbox OldQuarter_Text_OdileHint3, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_OdileHint4::
+	msgbox OldQuarter_Text_OdileHint4, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_OdileHint5::
+	msgbox OldQuarter_Text_OdileHint5, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_OdileDone::
+	msgbox OldQuarter_Text_OdileDone, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_OdileIntro:
+	.string "ODILE: That window up there is\n"
+	.string "boarded because it's empty. I\l"
+	.string "kept the glass in it for thirty\n"
+	.string "years.\p"
+	.string "A month before 03:12 I took the\n"
+	.string "six panels down to re-lead them.\l"
+	.string "Too much work for one pair of\n"
+	.string "hands, so I sent them out to the\l"
+	.string "city's workshops.\p"
+	.string "Then the fire. Nobody fetched\n"
+	.string "anything back.\p"
+	.string "The crates are stencilled\n"
+	.string "CATHEDRAL. If you find one, bring\l"
+	.string "me the panel. I'll pay what I\n"
+	.string "can.$"
+
+OldQuarter_Text_OdileThank0:
+	.string "ODILE: THE ENGINE. The rail men\n"
+	.string "paid for that one. They argued\l"
+	.string "for a week about the colour of\n"
+	.string "the smoke.\p"
+	.string "ODILE: Here. For the walk.$"
+
+OldQuarter_Text_OdileThank1:
+	.string "ODILE: THE SAND. Made with sand\n"
+	.string "from the GLASSFIELDS, back when\l"
+	.string "it was only sand.\p"
+	.string "ODILE: Here. For the walk.$"
+
+OldQuarter_Text_OdileThank2:
+	.string "ODILE: THE PRESS. The editor\n"
+	.string "wanted his own face on it. I gave\l"
+	.string "him a lantern instead.\p"
+	.string "ODILE: Here. For the walk.$"
+
+OldQuarter_Text_OdileThank3:
+	.string "ODILE: THE TIDE. Not a crack in\n"
+	.string "it. The canal was always kind to\l"
+	.string "glass.\p"
+	.string "ODILE: Here. For the walk.$"
+
+OldQuarter_Text_OdileThank4:
+	.string "ODILE: THE WOOD. That white bird\n"
+	.string "is in the HOLLOW WOOD still, they\l"
+	.string "say. I hope so.\p"
+	.string "ODILE: Here. For the walk.$"
+
+OldQuarter_Text_OdileThank5:
+	.string "ODILE: THE HEIGHTS. Halcyon paid\n"
+	.string "for this one. I put it at the\l"
+	.string "top, where the light comes in\n"
+	.string "last.\p"
+	.string "ODILE: Here. For the walk.$"
+
+OldQuarter_Text_OdileCount:
+	.string "ODILE: {STR_VAR_1} of the six\n"
+	.string "panels are back on my bench.$"
+
+OldQuarter_Text_OdileHint0:
+	.string "ODILE: One of my crates went to a\n"
+	.string "workshop in RUSTLINE. It may\l"
+	.string "still be there.$"
+
+OldQuarter_Text_OdileHint1:
+	.string "ODILE: One of my crates went to a\n"
+	.string "workshop out in the GLASSFIELDS.\l"
+	.string "It may still be there.$"
+
+OldQuarter_Text_OdileHint2:
+	.string "ODILE: One of my crates went to a\n"
+	.string "workshop in LANTERNROW. It may\l"
+	.string "still be there.$"
+
+OldQuarter_Text_OdileHint3:
+	.string "ODILE: One of my crates went to a\n"
+	.string "workshop on FLOODGATE ROAD. It\l"
+	.string "may still be there.$"
+
+OldQuarter_Text_OdileHint4:
+	.string "ODILE: One of my crates went to a\n"
+	.string "workshop on HOLLOW ROAD. It may\l"
+	.string "still be there.$"
+
+OldQuarter_Text_OdileHint5:
+	.string "ODILE: One of my crates went to a\n"
+	.string "workshop on SPIRE ROAD. It may\l"
+	.string "still be there.$"
+
+OldQuarter_Text_OdileFinal:
+	.string "ODILE: All six. I'll have the\n"
+	.string "window up again by the next\l"
+	.string "service. Come and see the light\n"
+	.string "come through.\p"
+	.string "One more thing. Down in the\n"
+	.string "crypt, where the broken glass\l"
+	.string "fell, something started to grow.\n"
+	.string "A little stone that shines.\p"
+	.string "It follows me about the bench. I\n"
+	.string "think it would rather follow you.$"
+
+OldQuarter_Text_OdileGotCarbink:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The CARBINK from the crypt joined\n"
+	.string "you!$"
+
+OldQuarter_Text_OdileBye:
+	.string "ODILE: Keep it out of the rain.\n"
+	.string "It sulks.$"
+
+OldQuarter_Text_OdileNoRoom:
+	.string "ODILE: You've no room for it.\n"
+	.string "Make some, and come back.$"
+
+OldQuarter_Text_OdileDone:
+	.string "ODILE: At evensong the window\n"
+	.string "throws colours all down the\l"
+	.string "aisle. The acolytes stand in them\n"
+	.string "on purpose.$"
+
+@ <<< glass

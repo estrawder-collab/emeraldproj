@@ -553,7 +553,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   with all six gives Miracle Seed, Big Root, Rare Candy x3. State in VAR_ASHEN_LETTERS bits 8-13 (places), 14 done, 15
   started (AshenGreenState/Set). LEDGER case 14. BOUNTIES REHIRED (gen_bounties.py): once all seven bounties are paid
   (FLAG_ASHEN_BOUNTY_ALL), each assessor offers a daily rematch (AshenRematchArm, so they scale): ¥3000 + a Rare Candy,
-  FLAG_DAILY_ASHEN_BOUNTY_1-7 = 0x935-0x93B (daily flags; 0x924-0x929, 0x933, 0x93C+ still free). MEDALS: 45 (GREEN AGAIN,
+  FLAG_DAILY_ASHEN_BOUNTY_1-7 = 0x935-0x93B (daily flags; 0x925-0x929, 0x933, 0x93C+ still free; 0x924 = the weigh-in). MEDALS: 45 (GREEN AGAIN,
   HOMESTEAD, DEEP WATER, FIELD KIT = all 8 tools (AshenMedalTools), SCRAP RIDER, GONE FISHING, ARCHIVIST 400 caught,
   OLD HAND 50 h, FULL PURSE ¥999,999). FIX: GAME SPEED hung the post-battle evolution (see Fixed below). Repel re-use
   prompt was already there (expansion's Repel / Max Repel / Cancel menu). PROMO: itch.io page draft (Docs)
@@ -628,6 +628,40 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   starts ITEM > MOVE. SUMMARY moves page: with no move picked, the description box lists each move's power, accuracy,
   category, contact and priority (AshenPrintMovesOverview). PROMO: Build 14 devlog (Docs)
   https://claude.ai/artifact/Yc5V3oEX2NAeu8toYZJrf5, teaser v4 (night clips).
+- Done: ROUND 16. LIGHT THE SPIRE (gen_window_lights.py): LAYOUT_HALCYON_SPIRE in TOWNS with `normal_ok` (NORMAL metatiles
+  with a top layer may keep type 0); window metatiles are lit most-used first; lamps now get their palette entries and tiles
+  BEFORE the windows (iron reuses a close colour already in q; glass folds into fewer shades if the lamps would otherwise
+  get none). gTileset_Lilycove was full: `tools/ashen/dedupe_tiles.py` folds duplicate / flipped / blank tiles of a
+  secondary tileset and repoints metatiles (21 freed, renders pixel-identical). Spire: 7 window metatiles + 6 lamps.
+  RAIN RIPPLES (ashen_field_embers.c AshenRainRipplesUpdate, from OverworldBasic): in rain / downpour / thunderstorm a
+  FLDEFF_RIPPLE pops on a random surfable or puddle cell near the player (every 6 / 3 frames, skipped over 48 sprites).
+  INTERIOR NIGHT (fieldmap.c GetAshenTint): indoor maps of our group get ASHEN_TINT_LAMPLIT (warm) at night (256) and in
+  the evening (128). STAT STAGES ON THE HUD (src/ashen_stat_stages.c, called from battle_interface.c after the indicator):
+  two 32x8 sprites per battler show up to three changed stats ("AT^2" green / red, biggest first); the player's strip sits
+  above its box, the foe's under its box, right-aligned (the R last-ball tab is on the left). QUICK HEAL (party_menu.c):
+  R on a POKeMON in the field party menu uses the smallest potion that covers the missing HP (else the strongest) and stays
+  in the menu. BATTLE SPEED-UPS at TEXT SPEED INSTANT: HP / EXP bars jump (MoveBattleBar), the stat-change animation is
+  skipped (battle_gfx_sfx_util.c; not in link battles).
+  HIDDEN GROTTOS 4-6 (gen_grottos.py): LAYOUT_ASHEN_GROTTO_B (pond west, grass east); Floodgate Road 50,3 GOOMY 40 + Damp Rock,
+  Hollow Road 29,45 SINISTEA 45 + Reaper Cloth, Pylon Walk 38,3 TOGEDEMARU 50 + Electric Seed. Grottos 3-5 keep the same bits
+  in VAR_ASHEN_GROTTOS2 (0x405B, was VAR_FORTREE_CITY_STATE), addressed as bit + 16; AshenGrottoFoundMask().
+  THE ROSE WINDOW, side quest (`gen_glass.py`, after gen_photos.py; built from it): GLAZIER ODILE (Old Quarter 17,10) sent the
+  cathedral window's six panels to workshops; six CATHEDRAL crates (OBJ_EVENT_GFX_MOVING_BOX, LOCALID_GLASS_<MAP>, FLAG_TEMP_1F)
+  in Rustline 36,12, Glassfields 16,30, Lanternrow 28,10, Floodgate Road 60,8, Hollow Road 24,63, Spire Road 20,30; she pays
+  per panel (Rare Candy x2, PP Up, Heart Scale x3, Ability Capsule, Star Piece x2, Bottle Cap), all six = CARBINK lv 35.
+  VAR_ASHEN_GLASS 0x4055 (was VAR_VERDANTURF_TOWN_STATE): found 0-5, paid 8-13, done 14.
+  THE WEIGH-IN, daily fishing contest (`gen_fishing.py` + src/ashen_fishing.c): WEIGHMASTER BRISBY (Floodgate Road 47,10).
+  Fish of the day = RTC day % 8 over the canal's fishing list (any form), weight to beat = species weight x (1050 + day*37 %
+  101)/1000; a fish's weight = species weight x Emerald's Lotad-contest size roll (personality + IVs, 0.29-1.7). A win pays
+  the day's prize (8 rotate) once a day (FLAG_DAILY_ASHEN_FISH 0x924). VAR_ASHEN_FISH 0x4059 (was VAR_MAUVILLE_CITY_STATE):
+  record hg 0-14, won 15. Headless trick: poke localTimeOffset.days (SB2+0x98, s16, SUBTRACTED) to pick the day.
+  THE GAUNTLET, Circuit boss rush (`gen_circuit_gauntlet.py` + src/ashen_gauntlet.c, run after gen_circuit_rentals.py):
+  LIORA's fourth mode once FLAG_ASHEN_FINALE_DONE; VAR_TEMP_7 = 3; your ending's six bosses (Calloway, Maelis/Voss,
+  Embry/Pell, Kindle/Hask, Varn/Rein, Aurel) back to back, healed only at the start (AfterHeal skips the heal on a won bout);
+  first clear Ability Patch x2 + Gold Bottle Cap x3 + Molten Ash Candy x5, later a Gold Bottle Cap. VAR_ASHEN_GAUNTLET 0x405C
+  (was VAR_LILYCOVE_CITY_STATE): best 0-3, cleared 4, clears 8-15. MEDALS 54 (DEEP ROOTS, ROSE WINDOW, BIG CATCH, THE
+  GAUNTLET); LEDGER 17 grottos /6, 18 rose window, + weigh-in record and gauntlet best rows.
+  New .c files with no EWRAM data may sort before ashen_harness.c (ashen_fishing.c, ashen_gauntlet.c); any EWRAM_DATA must not.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1145,7 +1179,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL now; 0x407F and the other vanilla "Unused Var" slots (0x4055, 0x4059, 0x405B, 0x405C, 0x4064-...) are still free).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET now; 0x407F and the vanilla "Unused Var" slots 0x4064-... are still free).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

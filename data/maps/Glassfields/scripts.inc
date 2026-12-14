@@ -363,6 +363,7 @@ Glassfields_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 Glassfields_OnTransitionStray::
+	call Glassfields_OnTransitionGlass
 	call Glassfields_OnTransitionVigil
 	call Glassfields_OnTransitionToy
 	setvar VAR_0x8004, 1
@@ -665,3 +666,45 @@ Glassfields_Text_GirlSeal2:
 	.string "back! With a roof and everything!$"
 
 @ <<< requiem towns 2
+
+@ >>> glass (tools/ashen/gen_strays.py)
+Glassfields_OnTransitionGlass::
+	setvar VAR_0x8004, 1
+	special AshenGlassTest
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_OnTransitionGlassEnd
+	setflag FLAG_TEMP_1F
+Glassfields_OnTransitionGlassEnd::
+	return
+
+Glassfields_EventScript_Glass::
+	lock
+	msgbox Glassfields_Text_GlassOpen, MSGBOX_DEFAULT
+	playse SE_M_ICY_WIND
+	msgbox Glassfields_Text_GlassShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 1
+	special AshenGlassSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_GLASS_GLASSFIELDS
+	msgbox Glassfields_Text_GlassTaken, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_Text_GlassOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A padded crate, nailed shut,\n"
+	.string "stencilled CATHEDRAL - FRAGILE.\l"
+	.string "You pry the lid up.$"
+
+Glassfields_Text_GlassShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
+	.string "of stained glass: a dune at noon,\l"
+	.string "every grain a fleck of gold\n"
+	.string "glass, a lizard sleeping in the\l"
+	.string "sun.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
+	.string "SAND. O.”$"
+
+Glassfields_Text_GlassTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You wrap the panel up again and\n"
+	.string "carry it with you.$"
+
+@ <<< glass

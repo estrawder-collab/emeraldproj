@@ -397,6 +397,7 @@ HollowRoad_Text_BountyEarly:
 
 @ >>> vigil (tools/ashen/gen_strays.py)
 HollowRoad_OnTransitionVigil::
+	call HollowRoad_OnTransitionGlass
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT
 	setvar VAR_0x8004, 4
 	special AshenVigilTest
@@ -504,3 +505,70 @@ HollowRoad_Text_PilgrimSeal2:
 	.string "new.$"
 
 @ <<< requiem towns 2
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+HollowRoad_EventScript_GrottoGap::
+	lockall
+	msgbox HollowRoad_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox HollowRoad_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowRoad_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 25
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_HOLLOW_ROAD, 7, 11
+	waitstate
+HollowRoad_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+HollowRoad_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Someone has left a chipped teacup\n"
+	.string "on the roots of this tree. Behind\l"
+	.string "it, a gap.$"
+
+HollowRoad_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto
+
+@ >>> glass (tools/ashen/gen_strays.py)
+HollowRoad_OnTransitionGlass::
+	setvar VAR_0x8004, 4
+	special AshenGlassTest
+	goto_if_eq VAR_RESULT, FALSE, HollowRoad_OnTransitionGlassEnd
+	setflag FLAG_TEMP_1F
+HollowRoad_OnTransitionGlassEnd::
+	return
+
+HollowRoad_EventScript_Glass::
+	lock
+	msgbox HollowRoad_Text_GlassOpen, MSGBOX_DEFAULT
+	playse SE_M_ICY_WIND
+	msgbox HollowRoad_Text_GlassShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 4
+	special AshenGlassSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_GLASS_HOLLOW_ROAD
+	msgbox HollowRoad_Text_GlassTaken, MSGBOX_DEFAULT
+	release
+	end
+
+HollowRoad_Text_GlassOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A padded crate, nailed shut,\n"
+	.string "stencilled CATHEDRAL - FRAGILE.\l"
+	.string "You pry the lid up.$"
+
+HollowRoad_Text_GlassShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
+	.string "of stained glass: a ring of green\l"
+	.string "trees around a well, a white bird\n"
+	.string "drinking at the rim.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
+	.string "WOOD. O.”$"
+
+HollowRoad_Text_GlassTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You wrap the panel up again and\n"
+	.string "carry it with you.$"
+
+@ <<< glass

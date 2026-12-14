@@ -453,3 +453,29 @@ PylonWalk_Text_KidSeal2:
 	.string "SKYWAY. Grandpa says trains next!$"
 
 @ <<< requiem towns 2
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+PylonWalk_EventScript_GrottoGap::
+	lockall
+	msgbox PylonWalk_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox PylonWalk_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PylonWalk_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 26
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_PYLON_WALK, 7, 11
+	waitstate
+PylonWalk_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+PylonWalk_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A loose wire runs down into the\n"
+	.string "roots of this tree and disappears\l"
+	.string "through a gap. The air hums.$"
+
+PylonWalk_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto

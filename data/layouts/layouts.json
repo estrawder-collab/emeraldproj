@@ -10302,6 +10302,17 @@
       "border_filepath": "data/layouts/AshenGrotto/border.bin",
       "blockdata_filepath": "data/layouts/AshenGrotto/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ASHEN_GROTTO_B",
+      "name": "AshenGrottoB_Layout",
+      "width": 16,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/AshenGrottoB/border.bin",
+      "blockdata_filepath": "data/layouts/AshenGrottoB/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

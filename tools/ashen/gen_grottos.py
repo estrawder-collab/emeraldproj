@@ -5,12 +5,16 @@ the roots on a route: read the tree (a bg sign, player facing north) and squeeze
   WITHERED WALK  -> Grotto_WitheredWalk : COMFEY lv 25, SHINY STONE
   HOLLOW WOOD    -> Grotto_HollowWood   : ZORUA lv 45, DUSK STONE
   SPIRE ROAD     -> Grotto_SpireRoad    : LARVESTA lv 55, BIG NUGGET
+  FLOODGATE ROAD -> Grotto_FloodgateRoad: GOOMY lv 40, DAMP ROCK           (round 16, layout B)
+  HOLLOW ROAD    -> Grotto_HollowRoad   : SINISTEA lv 45, REAPER CLOTH     (round 16, layout B)
+  PYLON WALK     -> Grotto_PylonWalk    : TOGEDEMARU lv 50, ELECTRIC SEED  (round 16, layout B)
 
 All three share LAYOUT_ASHEN_GROTTO (16x14, General primary pieces only: a ring of whole 2x2 trees, a grass clearing,
 a pond, tall grass, flowers; the way out is the gap in the bottom edge, a coord event on row 13). The POKeMON is met
 once (caught or not); the item is taken once. State: VAR_ASHEN_GROTTOS (0x4061, the unused vanilla VAR_ROUTE102_STATE):
-bits 0-2 POKeMON met, 4-6 item taken, 8-10 grotto found (specials AshenGrottoTest / Set / Count in
-src/ashen_letters.c). Hide flags FLAG_TEMP_11 (POKeMON) / FLAG_TEMP_12 (item), set on transition.
+bits 0-2 POKeMON met, 4-6 item taken, 8-10 grotto found; grottos 3-5 the same bits of VAR_ASHEN_GROTTOS2 (0x405B, the
+unused VAR_FORTREE_CITY_STATE), addressed as bit + 16 (specials AshenGrottoTest / Set / Found in src/ashen_letters.c).
+Layout B (LAYOUT_ASHEN_GROTTO_B) has the pond on the west side and the grass on the east. Hide flags FLAG_TEMP_11 (POKeMON) / FLAG_TEMP_12 (item), set on transition.
 """
 import json, os, re, struct, sys
 sys.path.insert(0, 'tools/ashen')
@@ -21,9 +25,9 @@ W, H = 16, 14
 TREE = (0x1D4, 0x1D5, 0x1DC, 0x1DD)
 GRASS, TALL, FLOWER, SHORE = 0x001, 0x00D, 0x004, 0x002
 POND_TOP, POND_MID = (0xB0, 0xB1, 0xB1, 0xB2), (0xB8, 0xA1, 0xA1, 0xBA)
-LID = 'LAYOUT_ASHEN_GROTTO'
+LIDS = {'A': 'LAYOUT_ASHEN_GROTTO', 'B': 'LAYOUT_ASHEN_GROTTO_B'}
 ENTRY = (7, 11)                  # where you arrive, facing up
-MON_AT, ITEM_AT = (6, 5), (12, 9)
+MON_ITEM = {'A': ((6, 5), (12, 9)), 'B': ((9, 6), (3, 9))}
 GROTTOS = [
     # i, route map, target cell for the root gap, map name, species, level, item, mapsec, music, the gap, the hollow
     (0, 'WitheredWalk', (18, 17), 'Grotto_WitheredWalk', 'COMFEY', 25, 'ITEM_SHINY_STONE', 'MAPSEC_WITHERED_WALK',
@@ -38,11 +42,26 @@ GROTTOS = [
      'MUS_ASHEN_MEMORIAL',
      'The roots of this tree arch up over a dark gap. It\'s warm in there, like a hearth.',
      'A sunlit hollow. Something has made a nest of warm ash by the pond.'),
+    (3, 'FloodgateRoad', (50, 6), 'Grotto_FloodgateRoad', 'GOOMY', 40, 'ITEM_DAMP_ROCK', 'MAPSEC_FLOODGATE_ROAD',
+     'MUS_ASHEN_MEMORIAL',
+     'Water trickles out from under the roots of this tree. There\'s a gap big enough to crawl through.',
+     'A dripping hollow. The canal seeps in here and the moss is a hand deep.'),
+    (4, 'HollowRoad', (16, 58), 'Grotto_HollowRoad', 'SINISTEA', 45, 'ITEM_REAPER_CLOTH', 'MAPSEC_HOLLOW_ROAD',
+     'MUS_ASHEN_MEMORIAL',
+     'Someone has left a chipped teacup on the roots of this tree. Behind it, a gap.',
+     'A quiet hollow. Old crockery is set out on a flat stone, as if for guests.'),
+    (5, 'PylonWalk', (30, 15), 'Grotto_PylonWalk', 'TOGEDEMARU', 50, 'ITEM_ELECTRIC_SEED', 'MAPSEC_PYLON_WALK',
+     'MUS_ASHEN_MEMORIAL',
+     'A loose wire runs down into the roots of this tree and disappears through a gap. The air hums.',
+     'A hollow under a fallen cable. The grass stands on end.'),
 ]
-FLOWERS = [(3, 3), (5, 3), (4, 5), (11, 10), (13, 7), (2, 6)]
+VARIANT = {0: 'A', 1: 'A', 2: 'A', 3: 'B', 4: 'B', 5: 'B'}
+FLOWERS = {'A': [(3, 3), (5, 3), (4, 5), (11, 10), (13, 7), (2, 6)],
+           'B': [(12, 3), (10, 3), (11, 5), (4, 11), (2, 7), (13, 6)]}
 
 
-def build():
+def build(v):
+    LID = LIDS[v]
     g = [[0] * W for _ in range(H)]
     for y in range(H):
         for x in range(W):
@@ -56,19 +75,20 @@ def build():
     for y in (12, 13):
         for x in range(6, 10):
             put(x, y, GRASS)
-    for i, m in enumerate(POND_TOP): put(9 + i, 3, m, 0, 1)
-    for i, m in enumerate(POND_MID): put(9 + i, 4, m, 0, 1)
-    for i in range(4): put(9 + i, 5, SHORE)
+    px, tx = (9, 2) if v == 'A' else (3, 10)
+    for i, m in enumerate(POND_TOP): put(px + i, 3, m, 0, 1)
+    for i, m in enumerate(POND_MID): put(px + i, 4, m, 0, 1)
+    for i in range(4): put(px + i, 5, SHORE)
     for y in range(8, 11):
-        for x in range(2, 6):
+        for x in range(tx, tx + 4):
             put(x, y, TALL)
-    for x, y in FLOWERS: put(x, y, FLOWER)
-    d = 'data/layouts/AshenGrotto'
+    for x, y in FLOWERS[v]: put(x, y, FLOWER)
+    d = 'data/layouts/AshenGrotto' + ('' if v == 'A' else 'B')
     os.makedirs(d, exist_ok=True)
     open(d + '/map.bin', 'wb').write(struct.pack('<%dH' % (W * H), *[v for r in g for v in r]))
     open(d + '/border.bin', 'wb').write(struct.pack('<4H', *[m | (1 << 10) | (3 << 12) for m in TREE]))
     LJ = json.load(open('data/layouts/layouts.json'))
-    e = {'id': LID, 'name': 'AshenGrotto_Layout', 'width': W, 'height': H, 'primary_tileset': 'gTileset_General',
+    e = {'id': LID, 'name': 'AshenGrotto%s_Layout' % ('' if v == 'A' else 'B'), 'width': W, 'height': H, 'primary_tileset': 'gTileset_General',
          'secondary_tileset': 'gTileset_Petalburg', 'border_filepath': d + '/border.bin',
          'blockdata_filepath': d + '/map.bin', 'layout_version': 'emerald'}
     for i, l in enumerate(LJ['layouts']):
@@ -83,25 +103,36 @@ def build():
 C = '''
 // ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: HIDDEN GROTTOS (tools/ashen/gen_grottos.py). VAR_ASHEN_GROTTOS: bits 0-2 POKeMON met, 4-6 item taken,
-// 8-10 grotto found.
+// 8-10 grotto found; grottos 3-5 the same bits of VAR_ASHEN_GROTTOS2, addressed as bit + 16.
 
 // VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
 void AshenGrottoTest(void)
 {
-    gSpecialVar_Result = (VarGet(VAR_ASHEN_GROTTOS) >> gSpecialVar_0x8004) & 1;
+    u32 b = gSpecialVar_0x8004;
+    gSpecialVar_Result = (VarGet(b >= 16 ? VAR_ASHEN_GROTTOS2 : VAR_ASHEN_GROTTOS) >> (b & 15)) & 1;
 }
 
 // VAR_0x8004 = bit -> sets it
 void AshenGrottoSet(void)
 {
-    VarSet(VAR_ASHEN_GROTTOS, VarGet(VAR_ASHEN_GROTTOS) | (1 << gSpecialVar_0x8004));
+    u32 b = gSpecialVar_0x8004;
+    u16 var = b >= 16 ? VAR_ASHEN_GROTTOS2 : VAR_ASHEN_GROTTOS;
+    VarSet(var, VarGet(var) | (1 << (b & 15)));
+}
+
+// the six found bits as one number (grotto i = bit i)
+u32 AshenGrottoFoundMask(void)
+{
+    return ((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) | (((VarGet(VAR_ASHEN_GROTTOS2) >> 8) & 7) << 3);
 }
 
 // VAR_RESULT = grottos found
 void AshenGrottoFound(void)
 {
-    u32 v = VarGet(VAR_ASHEN_GROTTOS) >> 8;
-    gSpecialVar_Result = (v & 1) + ((v >> 1) & 1) + ((v >> 2) & 1);
+    u32 v = AshenGrottoFoundMask(), n = 0;
+    for (; v; v >>= 1)
+        n += v & 1;
+    gSpecialVar_Result = n;
 }
 '''
 
@@ -110,7 +141,9 @@ def plumbing():
     p = 'include/constants/vars.h'; s = open(p).read()
     s = re.sub(r'#define VAR_ROUTE102_STATE\s+0x4061 // Unused Var',
                '#define VAR_ASHEN_GROTTOS                                0x4061 // Ashen Requiem: HIDDEN GROTTOS (met 0-2, item 4-6, found 8-10)', s)
-    assert 'VAR_ASHEN_GROTTOS' in s; open(p, 'w').write(s)
+    s = re.sub(r'#define VAR_FORTREE_CITY_STATE\s+0x405B // Unused Var',
+               '#define VAR_ASHEN_GROTTOS2                               0x405B // Ashen Requiem: HIDDEN GROTTOS 4-6 (same bits)', s)
+    assert 'VAR_ASHEN_GROTTOS' in s and 'VAR_ASHEN_GROTTOS2' in s; open(p, 'w').write(s)
     p = 'src/ashen_letters.c'; s = open(p).read()
     s = re.sub(r'\n// -+\n// Ashen Requiem: HIDDEN GROTTOS .*?(?=\n// -+\n// Ashen Requiem: |\Z)', '', s, flags=re.S)
     open(p, 'w').write(s.rstrip('\n') + '\n' + C)
@@ -122,6 +155,10 @@ def plumbing():
                       '\tdef_special AshenGrottoTest\n\tdef_special AshenGrottoSet\n\tdef_special AshenGrottoFound\n', 1)
         assert 'AshenGrottoTest' in s
     open(p, 'w').write(s)
+
+
+def gbit(i, off):
+    return off + i if i < 3 else 16 + off + i - 3
 
 
 def bit(b, op='Test'):
@@ -155,7 +192,8 @@ def root_gap(m, target):
 
 
 def main():
-    build()
+    build('A')
+    build('B')
     plumbing()
     mg = json.load(open('data/maps/map_groups.json'))
     es = rd('data/event_scripts.s')
@@ -183,7 +221,7 @@ def main():
 	releaseall
 	end
 
-''' % {'S': S, 'T': '%s_Text_GrottoGap' % route, 'MID': mid, 'ex': ENTRY[0], 'ey': ENTRY[1], 'found': bit(8 + i, 'Set')}
+''' % {'S': S, 'T': '%s_Text_GrottoGap' % route, 'MID': mid, 'ex': ENTRY[0], 'ey': ENTRY[1], 'found': bit(gbit(i, 8), 'Set')}
         blk += textblock('%s_Text_GrottoGap' % route, BLUE + gaptext)
         blk += textblock('%s_Text_GrottoGapAsk' % route, 'Squeeze through the roots?')
         p = 'data/maps/%s/scripts.inc' % route
@@ -193,6 +231,8 @@ def main():
         open(p, 'w').write(s)
         # ---- the grotto map
         P = name
+        LID = LIDS[VARIANT[i]]
+        MON_AT, ITEM_AT = MON_ITEM[VARIANT[i]]
         objs = [
             {'local_id': 'LOCALID_GROTTO_MON', 'graphics_id': 'OBJ_EVENT_GFX_SPECIES(%s)' % sp, 'x': MON_AT[0], 'y': MON_AT[1],
              'elevation': 3, 'movement_type': 'MOVEMENT_TYPE_LOOK_AROUND', 'movement_range_x': 0, 'movement_range_y': 0,
@@ -290,7 +330,7 @@ def main():
 	end
 
 ''' % {'P': P, 'ROUTE': re.sub(r'(?<!^)([A-Z])', r'_\1', route).upper(), 'rx': gx, 'ry': gy + 1,
-       'met': bit(i), 'took': bit(4 + i), 'settook': bit(4 + i, 'Set'), 'setmet': bit(i, 'Set'),
+       'met': bit(gbit(i, 0)), 'took': bit(gbit(i, 4)), 'settook': bit(gbit(i, 4), 'Set'), 'setmet': bit(gbit(i, 0), 'Set'),
        'item': item, 'sp': sp, 'lv': lv}
         sc += textblock(P + '_Text_Hollow', BLUE + hollowtext)
         sc += textblock(P + '_Text_Mon', BLUE + 'The %s lifts its head. It has never seen a person before.' % sp)

@@ -104,14 +104,14 @@
 #define VAR_ASHEN_VIGIL                                  0x4052 // Ashen Requiem: THE VIGIL (lit 0-5, paid 8-13, done 14, started 15)
 #define VAR_LAVARIDGE_TOWN_STATE                         0x4053
 #define VAR_CURRENT_SECRET_BASE                          0x4054 // was probably allocated for VAR_FALLARBOR_TOWN_STATE at one point
-#define VAR_VERDANTURF_TOWN_STATE                        0x4055 // Unused Var
+#define VAR_ASHEN_GLASS                                  0x4055 // Ashen Requiem: THE ROSE WINDOW (panels 0-5, paid 8-13, done 14)
 #define VAR_CIRCUIT_BEST_DOUBLES                         0x4056 // Ashen Requiem: best Ashen Circuit doubles streak
 #define VAR_PETALBURG_CITY_STATE                         0x4057
 #define VAR_SLATEPORT_CITY_STATE                         0x4058
-#define VAR_MAUVILLE_CITY_STATE                          0x4059 // Unused Var
+#define VAR_ASHEN_FISH                                   0x4059 // Ashen Requiem: THE WEIGH-IN (record hg 0-14, won 15)
 #define VAR_RUSTBORO_CITY_STATE                          0x405A
-#define VAR_FORTREE_CITY_STATE                           0x405B // Unused Var
-#define VAR_LILYCOVE_CITY_STATE                          0x405C // Unused Var
+#define VAR_ASHEN_GROTTOS2                               0x405B // Ashen Requiem: HIDDEN GROTTOS 4-6 (same bits)
+#define VAR_ASHEN_GAUNTLET                               0x405C // Ashen Requiem: THE GAUNTLET (best 0-3, cleared 4, clears 8-15)
 #define VAR_MOSSDEEP_CITY_STATE                          0x405D
 #define VAR_SOOTOPOLIS_CITY_STATE                        0x405E
 #define VAR_ASHEN_SIRENS                                 0x405F // Ashen Requiem: THE SIRENS (spliced 0-5, paid 8-13, done 14, started 15)

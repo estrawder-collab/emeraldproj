@@ -533,8 +533,95 @@ void AshenSirenNextReward(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: HIDDEN GROTTOS (tools/ashen/gen_grottos.py). VAR_ASHEN_GROTTOS: bits 0-2 POKeMON met, 4-6 item taken,
+// 8-10 grotto found; grottos 3-5 the same bits of VAR_ASHEN_GROTTOS2, addressed as bit + 16.
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenGrottoTest(void)
+{
+    u32 b = gSpecialVar_0x8004;
+    gSpecialVar_Result = (VarGet(b >= 16 ? VAR_ASHEN_GROTTOS2 : VAR_ASHEN_GROTTOS) >> (b & 15)) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenGrottoSet(void)
+{
+    u32 b = gSpecialVar_0x8004;
+    u16 var = b >= 16 ? VAR_ASHEN_GROTTOS2 : VAR_ASHEN_GROTTOS;
+    VarSet(var, VarGet(var) | (1 << (b & 15)));
+}
+
+// the six found bits as one number (grotto i = bit i)
+u32 AshenGrottoFoundMask(void)
+{
+    return ((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) | (((VarGet(VAR_ASHEN_GROTTOS2) >> 8) & 7) << 3);
+}
+
+// VAR_RESULT = grottos found
+void AshenGrottoFound(void)
+{
+    u32 v = AshenGrottoFoundMask(), n = 0;
+    for (; v; v >>= 1)
+        n += v & 1;
+    gSpecialVar_Result = n;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE ROSE WINDOW (tools/ashen/gen_glass.py). VAR_ASHEN_GLASS: bits 0-5 panels found, 8-13 paid for, 14 done.
+#define ASHEN_GLASS_COUNT 6
+
+static u32 CountGlass(u32 v, u32 shift)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ASHEN_GLASS_COUNT; i++)
+        n += (v >> (i + shift)) & 1;
+    return n;
+}
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenGlassTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_GLASS) >> gSpecialVar_0x8004) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenGlassSet(void)
+{
+    VarSet(VAR_ASHEN_GLASS, VarGet(VAR_ASHEN_GLASS) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = prints found, VAR_0x8005 = the first one still out (ASHEN_GLASS_COUNT if none)
+void AshenGlassFound(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_GLASS);
+    gSpecialVar_Result = CountGlass(v, 0);
+    for (i = 0; i < ASHEN_GLASS_COUNT && ((v >> i) & 1); i++)
+        ;
+    gSpecialVar_0x8005 = i;
+}
+
+// VAR_RESULT = the first print found but not paid for (marked paid now), ASHEN_GLASS_COUNT if none;
+// VAR_0x8005 = how many are paid for after this
+void AshenGlassNextReward(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_GLASS);
+    for (i = 0; i < ASHEN_GLASS_COUNT; i++)
+    {
+        if (((v >> i) & 1) && !((v >> (i + 8)) & 1))
+        {
+            v |= 1 << (i + 8);
+            VarSet(VAR_ASHEN_GLASS, v);
+            break;
+        }
+    }
+    gSpecialVar_Result = i;
+    gSpecialVar_0x8005 = CountGlass(v, 8);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
 void AshenReturnCaught(void);
+u32 AshenGrottoFoundMask(void);
 
 static u32 AshenLedgerBits(u32 v, u32 n)
 {
@@ -574,30 +661,8 @@ void AshenLedgerCount(void)
     case 14: r = AshenLedgerBits(VarGet(VAR_ASHEN_LETTERS) >> 8, 6); break;
     case 15: r = AshenLedgerBits(VarGet(VAR_ASHEN_VIGIL), 6); break;
     case 16: r = AshenLedgerBits(VarGet(VAR_ASHEN_SIRENS), 6); break;
-    case 17: r = AshenLedgerBits(VarGet(VAR_ASHEN_GROTTOS) >> 8, 3); break;
+    case 17: r = AshenLedgerBits(AshenGrottoFoundMask(), 6); break;
+    case 18: r = AshenLedgerBits(VarGet(VAR_ASHEN_GLASS), 6); break;
     }
     gSpecialVar_Result = r;
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
-// Ashen Requiem: HIDDEN GROTTOS (tools/ashen/gen_grottos.py). VAR_ASHEN_GROTTOS: bits 0-2 POKeMON met, 4-6 item taken,
-// 8-10 grotto found.
-
-// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
-void AshenGrottoTest(void)
-{
-    gSpecialVar_Result = (VarGet(VAR_ASHEN_GROTTOS) >> gSpecialVar_0x8004) & 1;
-}
-
-// VAR_0x8004 = bit -> sets it
-void AshenGrottoSet(void)
-{
-    VarSet(VAR_ASHEN_GROTTOS, VarGet(VAR_ASHEN_GROTTOS) | (1 << gSpecialVar_0x8004));
-}
-
-// VAR_RESULT = grottos found
-void AshenGrottoFound(void)
-{
-    u32 v = VarGet(VAR_ASHEN_GROTTOS) >> 8;
-    gSpecialVar_Result = (v & 1) + ((v >> 1) & 1) + ((v >> 2) & 1);
 }

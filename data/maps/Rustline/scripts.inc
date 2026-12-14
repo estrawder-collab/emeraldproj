@@ -859,6 +859,7 @@ Rustline_Text_OdalysDone:
 
 @ >>> toys (tools/ashen/gen_strays.py)
 Rustline_OnTransitionToy::
+	call Rustline_OnTransitionGlass
 	call Rustline_OnTransitionSiren
 	setvar VAR_0x8004, 0
 	special AshenToyTest
@@ -1178,3 +1179,44 @@ Rustline_Text_SirenOn:
 	.string "over the rail yard. It's waiting.$"
 
 @ <<< sirens
+
+@ >>> glass (tools/ashen/gen_strays.py)
+Rustline_OnTransitionGlass::
+	setvar VAR_0x8004, 0
+	special AshenGlassTest
+	goto_if_eq VAR_RESULT, FALSE, Rustline_OnTransitionGlassEnd
+	setflag FLAG_TEMP_1F
+Rustline_OnTransitionGlassEnd::
+	return
+
+Rustline_EventScript_Glass::
+	lock
+	msgbox Rustline_Text_GlassOpen, MSGBOX_DEFAULT
+	playse SE_M_ICY_WIND
+	msgbox Rustline_Text_GlassShows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	special AshenGlassSet
+	setflag FLAG_TEMP_1F
+	removeobject LOCALID_GLASS_RUSTLINE
+	msgbox Rustline_Text_GlassTaken, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Text_GlassOpen:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A padded crate, nailed shut,\n"
+	.string "stencilled CATHEDRAL - FRAGILE.\l"
+	.string "You pry the lid up.$"
+
+Rustline_Text_GlassShows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
+	.string "of stained glass: a locomotive in\l"
+	.string "lead and amber, its firebox a\n"
+	.string "single red pane.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
+	.string "ENGINE. O.”$"
+
+Rustline_Text_GlassTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You wrap the panel up again and\n"
+	.string "carry it with you.$"
+
+@ <<< glass

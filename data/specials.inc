@@ -183,6 +183,10 @@ gSpecials::
 	def_special AshenCircuitRentalIn
 	def_special AshenCircuitRentalOut
 	def_special AshenCircuitRentalClear
+	def_special AshenGauntletPrepare
+	def_special AshenGauntletRecord
+	def_special AshenGauntletCleared
+	def_special AshenGauntletBest
 	def_special AshenLetterTest
 	def_special AshenLetterMark
 	def_special AshenLetterCount
@@ -205,6 +209,14 @@ gSpecials::
 	def_special AshenPhotoSet
 	def_special AshenPhotoFound
 	def_special AshenPhotoNextReward
+	def_special AshenGlassTest
+	def_special AshenGlassSet
+	def_special AshenGlassFound
+	def_special AshenGlassNextReward
+	def_special AshenFishToday
+	def_special AshenFishWeigh
+	def_special AshenFishRecord
+	def_special AshenFishPrize
 	def_special AshenToyTest
 	def_special AshenToySet
 	def_special AshenToyFound
