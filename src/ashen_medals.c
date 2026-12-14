@@ -1,0 +1,67 @@
+// Ashen Requiem: MEDALS (tools/ashen/gen_medals.py). Worked out from state the game already keeps.
+#include "global.h"
+#include "event_data.h"
+#include "money.h"
+#include "pokedex.h"
+#include "constants/flags.h"
+#include "constants/vars.h"
+
+#define ASHEN_MEDAL_COUNT 27
+
+static u32 AshenMedalFlags(u32 first, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        c += FlagGet(first + i) ? 1 : 0;
+    return c;
+}
+
+static bool32 AshenMedalEarned(u32 i)
+{
+    switch (i)
+    {
+    case 0: return VarGet(VAR_ASHEN_STORY) >= 2;
+    case 1: return FlagGet(FLAG_BADGE01_GET);
+    case 2: return FlagGet(FLAG_BADGE05_GET);
+    case 3: return FlagGet(FLAG_BADGE10_GET);
+    case 4: return VarGet(VAR_ASHEN_STORY) >= 37;
+    case 5: return VarGet(VAR_ASHEN_STORY) >= 39;
+    case 6: return FlagGet(FLAG_ASHEN_FINALE_DONE);
+    case 7: return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 50;
+    case 8: return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 150;
+    case 9: return GetNationalPokedexCount(FLAG_GET_SEEN) >= 300;
+    case 10: return FlagGet(FLAG_ASHEN_LETTERS_DONE);
+    case 11: return (VarGet(VAR_ASHEN_STRAYS) >> 14) & 1;
+    case 12: return (VarGet(VAR_ASHEN_INQUIRY) >> 14) & 1;
+    case 13: return (VarGet(VAR_ASHEN_PHOTOS) >> 14) & 1;
+    case 14: return (VarGet(VAR_ASHEN_RETURN) >> 14) & 1;
+    case 15: return (VarGet(VAR_ASHEN_TOYS) >> 14) & 1;
+    case 16: return VarGet(VAR_ASHEN_BARTER) >= 7;
+    case 17: return (VarGet(VAR_ASHEN_RETURN) >> 12) & 1;
+    case 18: return FlagGet(FLAG_ASHEN_BOUNTY_ALL);
+    case 19: return AshenMedalFlags(FLAG_ASHEN_NAMES_1, 12) == 12;
+    case 20: return FlagGet(FLAG_ASHEN_HOME_LETTER);
+    case 21: return FlagGet(FLAG_ASHEN_SHUTTLE_DONE);
+    case 22: return VarGet(VAR_CIRCUIT_BEST) >= 7;
+    case 23: return VarGet(VAR_CIRCUIT_BEST) >= 21;
+    case 24: return VarGet(VAR_ASHEN_STORY) >= 37 && FlagGet(FLAG_ASHEN_PW_NUZLOCKE);
+    case 25: return GetMoney(&gSaveBlock1Ptr->money) >= 500000;
+    case 26: return gSaveBlock2Ptr->playTimeHours >= 20;
+    }
+    return FALSE;
+}
+
+// VAR_0x8004 = medal -> VAR_RESULT = earned
+void AshenMedalTest(void)
+{
+    gSpecialVar_Result = AshenMedalEarned(gSpecialVar_0x8004) ? TRUE : FALSE;
+}
+
+// VAR_RESULT = medals earned
+void AshenMedalCount(void)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ASHEN_MEDAL_COUNT; i++)
+        n += AshenMedalEarned(i) ? 1 : 0;
+    gSpecialVar_Result = n;
+}

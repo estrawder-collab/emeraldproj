@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Ashen Requiem: MEDALS (Reborn style), the FIELD JOURNAL's seventh chapter (re-runnable; run gen_journal.py after it).
+
+Every medal is worked out from state the game already keeps (story, badges, POKeDEX counts, side-quest vars, flags,
+money, play time), so nothing new is saved and old saves earn what they've already done. The journal lists all of them:
+earned ones by name, locked ones as "??? (locked)" with a hint. Writes src/ashen_medals.c (AshenMedalTest: VAR_0x8004 =
+medal -> VAR_RESULT; AshenMedalCount: VAR_RESULT = medals earned) and the specials.
+"""
+import re
+
+# (name, how to earn it, C condition)
+MEDALS = [
+    ('FIRST PARTNER', 'Choose a POKéMON on the pier.', 'VarGet(VAR_ASHEN_STORY) >= 2'),
+    ('TIDE TURNED', 'Win your first badge.', 'FlagGet(FLAG_BADGE01_GET)'),
+    ('HALFWAY ROUND', 'Hold five badges.', 'FlagGet(FLAG_BADGE05_GET)'),
+    ('ASH BADGE', 'Hold all ten badges.', 'FlagGet(FLAG_BADGE10_GET)'),
+    ('CHAMPION', 'Win at the LEAGUE.', 'VarGet(VAR_ASHEN_STORY) >= 37'),
+    ('REQUIEM', 'Make the choice at the CORE.', 'VarGet(VAR_ASHEN_STORY) >= 39'),
+    ('LAST EDITION', 'See the PRESS print its last edition.', 'FlagGet(FLAG_ASHEN_FINALE_DONE)'),
+    ('FIELD NOTES', 'Catch 50 kinds of POKéMON.', 'GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 50'),
+    ('CENSUS TAKER', 'Catch 150 kinds of POKéMON.', 'GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 150'),
+    ('WIDE EYES', 'See 300 kinds of POKéMON.', 'GetNationalPokedexCount(FLAG_GET_SEEN) >= 300'),
+    ('LETTER CARRIER', 'Deliver every letter in HAL\'s satchel.', 'FlagGet(FLAG_ASHEN_LETTERS_DONE)'),
+    ('KENNEL HAND', 'Bring all of BRIGID\'s strays home.', '(VarGet(VAR_ASHEN_STRAYS) >> 14) & 1'),
+    ('WITNESS', 'Close SOLANGE\'s inquiry.', '(VarGet(VAR_ASHEN_INQUIRY) >> 14) & 1'),
+    ('BEFORE', 'Find all of INES\'s prints.', '(VarGet(VAR_ASHEN_PHOTOS) >> 14) & 1'),
+    ('THE RETURN', 'Catch every kind on ODALYS\'s census.', '(VarGet(VAR_ASHEN_RETURN) >> 14) & 1'),
+    ('TOY BOX', 'Find all of TEACHER HARTE\'s dolls.', '(VarGet(VAR_ASHEN_TOYS) >> 14) & 1'),
+    ('LONG TRADER', 'Finish the trade that starts with CULL.', 'VarGet(VAR_ASHEN_BARTER) >= 7'),
+    ('ON AIR', 'Help CROFT build a radio.', '(VarGet(VAR_ASHEN_RETURN) >> 12) & 1'),
+    ('BOUNTY HUNTER', 'Collect every HALCYON bounty.', 'FlagGet(FLAG_ASHEN_BOUNTY_ALL)'),
+    ('KEEPER OF NAMES', 'Copy all twelve chalk lists.', 'AshenMedalFlags(FLAG_ASHEN_NAMES_1, 12) == 12'),
+    ('HOMECOMING', 'Read the letter on the desk at home.', 'FlagGet(FLAG_ASHEN_HOME_LETTER)'),
+    ('LINE RESTORED', 'Repair every CORE SHUTTLE stop.', 'FlagGet(FLAG_ASHEN_SHUTTLE_DONE)'),
+    ('RINGSIDE', 'Win seven in a row in the ASHEN CIRCUIT.', 'VarGet(VAR_CIRCUIT_BEST) >= 7'),
+    ('UNBROKEN', 'Win 21 in a row in the ASHEN CIRCUIT.', 'VarGet(VAR_CIRCUIT_BEST) >= 21'),
+    ('IRON WILL', 'Become CHAMPION with the nuzlocke password on.', 'VarGet(VAR_ASHEN_STORY) >= 37 && FlagGet(FLAG_ASHEN_PW_NUZLOCKE)'),
+    ('WELL OFF', 'Save up ¥500,000.', 'GetMoney(&gSaveBlock1Ptr->money) >= 500000'),
+    ('LONG ROAD', 'Play for 20 hours.', 'gSaveBlock2Ptr->playTimeHours >= 20'),
+]
+
+
+def c_source():
+    cases = ''.join('    case %d: return %s;\n' % (i, cond) for i, (_, _, cond) in enumerate(MEDALS))
+    return '''// Ashen Requiem: MEDALS (tools/ashen/gen_medals.py). Worked out from state the game already keeps.
+#include "global.h"
+#include "event_data.h"
+#include "money.h"
+#include "pokedex.h"
+#include "constants/flags.h"
+#include "constants/vars.h"
+
+#define ASHEN_MEDAL_COUNT %d
+
+static u32 AshenMedalFlags(u32 first, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        c += FlagGet(first + i) ? 1 : 0;
+    return c;
+}
+
+static bool32 AshenMedalEarned(u32 i)
+{
+    switch (i)
+    {
+%s    }
+    return FALSE;
+}
+
+// VAR_0x8004 = medal -> VAR_RESULT = earned
+void AshenMedalTest(void)
+{
+    gSpecialVar_Result = AshenMedalEarned(gSpecialVar_0x8004) ? TRUE : FALSE;
+}
+
+// VAR_RESULT = medals earned
+void AshenMedalCount(void)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ASHEN_MEDAL_COUNT; i++)
+        n += AshenMedalEarned(i) ? 1 : 0;
+    gSpecialVar_Result = n;
+}
+''' % (len(MEDALS), cases)
+
+
+def main():
+    open('src/ashen_medals.c', 'w').write(c_source())
+    p = 'data/specials.inc'; s = open(p).read()
+    if 'AshenMedalTest' not in s:
+        s = s.replace('\tdef_special AshenLedgerCount\n', '\tdef_special AshenLedgerCount\n\tdef_special AshenMedalTest\n\tdef_special AshenMedalCount\n', 1)
+        assert 'AshenMedalTest' in s; open(p, 'w').write(s)
+    print('medals:', len(MEDALS))
+
+
+if __name__ == '__main__':
+    main()

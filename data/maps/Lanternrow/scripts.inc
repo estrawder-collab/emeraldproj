@@ -1081,3 +1081,76 @@ Lanternrow_Text_BarterSorelFull:
 	.string "and come back.$"
 
 @ <<< barter
+
+@ >>> radio (tools/ashen/gen_strays.py)
+Lanternrow_EventScript_RadioWyn::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 9
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, TRUE, Lanternrow_EventScript_RadioWynDone
+	setvar VAR_0x8004, 6
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_RadioWynIdle
+	msgbox Lanternrow_Text_RadioWynPitch, MSGBOX_DEFAULT
+	setvar VAR_0x8004, TYPE_ELECTRIC
+	special AshenPartyHasType
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_RadioWynWant
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Lanternrow_Text_RadioWynGot, MSGBOX_DEFAULT
+	waitfanfare
+	setvar VAR_0x8004, 9
+	special AshenReturnSet
+	msgbox Lanternrow_Text_RadioWynAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_RadioWynDone::
+	msgbox Lanternrow_Text_RadioWynDone, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_RadioWynIdle::
+	msgbox Lanternrow_Text_RadioWynIdle, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_RadioWynWant::
+	msgbox Lanternrow_Text_RadioWynWant, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_RadioWynPitch:
+	.string "WYN: I've got a dial, glass face\n"
+	.string "and all. But I want something\l"
+	.string "first. Show me an ELECTRIC\n"
+	.string "POKéMON. I haven't seen a spark\l"
+	.string "that wasn't a fire in eight\n"
+	.string "years.$"
+
+Lanternrow_Text_RadioWynAfter:
+	.string "WYN: Tell CROFT I want to hear\n"
+	.string "LANTERN 88 again before I die. No\l"
+	.string "pressure.$"
+
+Lanternrow_Text_RadioWynDone:
+	.string "WYN: CROFT's set working yet? The\n"
+	.string "PRESS needs every ear it can get.$"
+
+Lanternrow_Text_RadioWynIdle:
+	.string "WYN: I fix things. Clocks, lamps.\n"
+	.string "Not much left that's worth\l"
+	.string "fixing.$"
+
+Lanternrow_Text_RadioWynWant:
+	.string "WYN: No ELECTRIC POKéMON with\n"
+	.string "you? Then no dial. Bring one by.\l"
+	.string "I just want to look.$"
+
+Lanternrow_Text_RadioWynGot:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}WYN watches your POKéMON spark\n"
+	.string "for a long moment.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You got the DIAL for CROFT's\n"
+	.string "radio!$"
+
+@ <<< radio

@@ -1634,6 +1634,29 @@ void ItemUseOutOfBattle_FieldJournal(u8 taskId)
     }
 }
 
+// Ashen Requiem: the PIRATE RADIO plays LANTERN 88's latest broadcast (data/scripts/ashen_radio.inc).
+static void ItemUseOnFieldCB_PirateRadio(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_AshenRadio);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_PirateRadio(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_PirateRadio;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gTasks[taskId].func = ItemUseOnFieldCB_PirateRadio;
+    }
+}
+
 // Ashen Requiem: the SIGNAL FLARE opens the fly map (Fly without a POKeMON; see ashen_field_tools.c).
 static const u8 sText_AshenFlareNoSky[] = _("There's no open sky here for a\ncourier to find you.");
 

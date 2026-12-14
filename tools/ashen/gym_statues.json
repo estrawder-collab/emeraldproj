@@ -1,0 +1,30 @@
+{
+ "LAYOUT_BRINEWORKS_GYM": {
+  "542": 512,
+  "550": 539
+ },
+ "LAYOUT_GARDENSHADE_GYM": {
+  "551": 512,
+  "559": 520
+ },
+ "LAYOUT_LANTERNROW_GYM": {
+  "516": 540,
+  "524": 541
+ },
+ "LAYOUT_OLD_QUARTER_GYM": {
+  "543": 512,
+  "551": 516
+ },
+ "LAYOUT_RUSTLINE_GYM": {
+  "534": 512,
+  "542": 513
+ },
+ "LAYOUT_SKYWAY_GYM": {
+  "576": 519,
+  "584": 527
+ },
+ "LAYOUT_THE_KILN_GYM_1F": {
+  "533": 512,
+  "543": 515
+ }
+}

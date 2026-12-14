@@ -452,3 +452,60 @@ Skyway_Text_Tf2LaundressSeal:
 	.string "holding a sheet like a fool.$"
 
 @ <<< townsfolk2
+
+@ >>> radio (tools/ashen/gen_strays.py)
+Skyway_EventScript_RadioTeo::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 11
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, TRUE, Skyway_EventScript_RadioTeoDone
+	setvar VAR_0x8004, 6
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, FALSE, Skyway_EventScript_RadioTeoIdle
+	msgbox Skyway_Text_RadioTeoPitch, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Skyway_Text_RadioTeoGot, MSGBOX_DEFAULT
+	waitfanfare
+	setvar VAR_0x8004, 11
+	special AshenReturnSet
+	msgbox Skyway_Text_RadioTeoAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_RadioTeoDone::
+	msgbox Skyway_Text_RadioTeoDone, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_RadioTeoIdle::
+	msgbox Skyway_Text_RadioTeoIdle, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_Text_RadioTeoPitch:
+	.string "TEO: An aerial? The pylon by the\n"
+	.string "lookout still has one. Hold on.\l"
+	.string "...There. It's bent, but it'll\n"
+	.string "pull in LANTERN 88 from the top\l"
+	.string "of the CORE.$"
+
+Skyway_Text_RadioTeoGot:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You got the AERIAL for CROFT's\n"
+	.string "radio!$"
+
+Skyway_Text_RadioTeoAfter:
+	.string "TEO: Tell CROFT I want to hear\n"
+	.string "LANTERN 88 again before I die. No\l"
+	.string "pressure.$"
+
+Skyway_Text_RadioTeoDone:
+	.string "TEO: CROFT's set working yet? The\n"
+	.string "PRESS needs every ear it can get.$"
+
+Skyway_Text_RadioTeoIdle:
+	.string "TEO: Radio parts? Nobody's asked\n"
+	.string "me for those since the PRESS went\l"
+	.string "quiet.$"
+
+@ <<< radio

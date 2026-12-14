@@ -197,7 +197,10 @@ gSpecials::
 	def_special AshenReturnSet
 	def_special AshenReturnCaught
 	def_special AshenReturnNextReward
+	def_special AshenRadioParts
 	def_special AshenLedgerCount
+	def_special AshenMedalTest
+	def_special AshenMedalCount
 	def_special AshenInquiryTest
 	def_special AshenInquirySet
 	def_special AshenInquiryCount
@@ -216,6 +219,7 @@ gSpecials::
 	def_special AshenMT_ChooseMoveToReplace
 	def_special AshenMT_ReplaceMove
 	def_special AshenMT_SetRelearnAll
+	def_special AshenMT_SetRelearnFilter
 	def_special AshenMT_GiveMon
 	def_special AshenMT_SetLevel
 	def_special AshenMT_ChooseLevel, waitstate=1

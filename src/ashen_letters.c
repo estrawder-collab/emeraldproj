@@ -283,45 +283,6 @@ void AshenReturnNextReward(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
-void AshenReturnCaught(void);
-
-static u32 AshenLedgerBits(u32 v, u32 n)
-{
-    u32 i, c = 0;
-    for (i = 0; i < n; i++)
-        c += (v >> i) & 1;
-    return c;
-}
-
-static u32 AshenLedgerFlags(u32 first, u32 n)
-{
-    u32 i, c = 0;
-    for (i = 0; i < n; i++)
-        c += FlagGet(first + i) ? 1 : 0;
-    return c;
-}
-
-void AshenLedgerCount(void)
-{
-    u32 r = 0;
-    switch (gSpecialVar_0x8004)
-    {
-    case 0: r = AshenLedgerBits(VarGet(VAR_ASHEN_LETTERS), 7); break;
-    case 1: r = AshenLedgerBits(VarGet(VAR_ASHEN_STRAYS), 6); break;
-    case 2: r = AshenLedgerBits(VarGet(VAR_ASHEN_INQUIRY), 6); break;
-    case 3: r = AshenLedgerBits(VarGet(VAR_ASHEN_PHOTOS), 6); break;
-    case 4: AshenReturnCaught(); r = gSpecialVar_Result; break;
-    case 5: r = AshenLedgerFlags(FLAG_ASHEN_NAMES_1, 12); break;
-    case 6: r = AshenLedgerFlags(FLAG_ASHEN_BOUNTY_1, 7); break;
-    case 7: r = AshenLedgerFlags(FLAG_ASHEN_PAGE_1, 4); break;
-    case 8: r = AshenLedgerFlags(FLAG_ASHEN_SHUTTLE_SALTGATE, 6) + (FlagGet(FLAG_ASHEN_SHUTTLE_HALCYON_SPIRE) ? 1 : 0); break;
-    case 9: r = VarGet(VAR_CIRCUIT_BEST); break;
-    }
-    gSpecialVar_Result = r;
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: THE TOY BOX (tools/ashen/gen_toys.py). VAR_ASHEN_TOYS: bits 0-5 dolls found, 8-13 paid for, 14 done.
 #define ASHEN_TOY_COUNT 6
 
@@ -371,4 +332,63 @@ void AshenToyNextReward(void)
     }
     gSpecialVar_Result = i;
     gSpecialVar_0x8005 = CountToys(v, 8);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE PIRATE SET (tools/ashen/gen_radio.py). VAR_ASHEN_RETURN bits 7-11 = radio parts.
+// VAR_RESULT = parts found, VAR_0x8005 = first missing part (5 if none).
+void AshenRadioParts(void)
+{
+    u32 i, n = 0, v = VarGet(VAR_ASHEN_RETURN), first = 5;
+    for (i = 0; i < 5; i++)
+    {
+        if ((v >> (7 + i)) & 1)
+            n++;
+        else if (first == 5)
+            first = i;
+    }
+    gSpecialVar_Result = n;
+    gSpecialVar_0x8005 = first;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
+void AshenReturnCaught(void);
+
+static u32 AshenLedgerBits(u32 v, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        c += (v >> i) & 1;
+    return c;
+}
+
+static u32 AshenLedgerFlags(u32 first, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        c += FlagGet(first + i) ? 1 : 0;
+    return c;
+}
+
+void AshenLedgerCount(void)
+{
+    u32 r = 0;
+    switch (gSpecialVar_0x8004)
+    {
+    case 0: r = AshenLedgerBits(VarGet(VAR_ASHEN_LETTERS), 7); break;
+    case 1: r = AshenLedgerBits(VarGet(VAR_ASHEN_STRAYS), 6); break;
+    case 2: r = AshenLedgerBits(VarGet(VAR_ASHEN_INQUIRY), 6); break;
+    case 3: r = AshenLedgerBits(VarGet(VAR_ASHEN_PHOTOS), 6); break;
+    case 4: AshenReturnCaught(); r = gSpecialVar_Result; break;
+    case 5: r = AshenLedgerFlags(FLAG_ASHEN_NAMES_1, 12); break;
+    case 6: r = AshenLedgerFlags(FLAG_ASHEN_BOUNTY_1, 7); break;
+    case 7: r = AshenLedgerFlags(FLAG_ASHEN_PAGE_1, 4); break;
+    case 8: r = AshenLedgerFlags(FLAG_ASHEN_SHUTTLE_SALTGATE, 6) + (FlagGet(FLAG_ASHEN_SHUTTLE_HALCYON_SPIRE) ? 1 : 0); break;
+    case 9: r = VarGet(VAR_CIRCUIT_BEST); break;
+    case 10: r = AshenLedgerBits(VarGet(VAR_ASHEN_RETURN) >> 7, 5); break;
+    case 11: r = AshenLedgerBits(VarGet(VAR_ASHEN_TOYS), 6); break;
+    case 12: r = VarGet(VAR_ASHEN_BARTER); break;
+    }
+    gSpecialVar_Result = r;
 }

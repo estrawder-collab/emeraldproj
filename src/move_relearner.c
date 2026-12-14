@@ -85,6 +85,10 @@ EWRAM_DATA enum RelearnMode gRelearnMode = RELEARN_MODE_NONE;
 // POKeMON can learn (all level-up moves at any level incl. pre-evolutions, egg moves, every compatible TM/HM
 // whether or not it's in the bag, tutor moves). Cleared when the relearner closes.
 EWRAM_DATA bool8 gAshenRelearnAll = FALSE;
+// Ashen Requiem: MON TOOLS "Learnable moves" view (set by AshenMT_SetRelearnFilter): which moves, and in what order
+EWRAM_DATA u8 gAshenRelearnFilter = 0;  // ASHEN_RELEARN_SHOW_*
+EWRAM_DATA u8 gAshenRelearnType = 0;    // enum Type, for ASHEN_RELEARN_SHOW_TYPE
+EWRAM_DATA u8 gAshenRelearnOrder = 0;   // ASHEN_RELEARN_ORDER_*
 
 static const u16 sUI_Pal[] = INCGFX_U16("graphics/interface/ui_learn_move.png", ".gbapal");
 
@@ -278,6 +282,7 @@ static void Task_MoveRelearner_HandleInput(u8 taskId);
 static void Task_MoveRelearner_LearnMove(u8 taskId);
 static void Task_MoveRelearner_Quit(u8 taskId);
 static void SortMovesAlphabetically(u16 *moves, u32 numMoves);
+static u32 AshenFilterAndSortMoves(u16 *moves, u32 numMoves);
 static void QuickSortMoves(u16 *moves, s32 left, s32 right);
 
 static const struct RelearnType sRelearnTypes[MOVE_RELEARNER_COUNT] =
@@ -585,6 +590,7 @@ static void Task_MoveRelearner_Quit(u8 taskId)
     FreeMoveRelearnerResources();
     gRelearnMode = RELEARN_MODE_NONE;
     gAshenRelearnAll = FALSE;
+    gAshenRelearnFilter = gAshenRelearnOrder = 0;
     DestroyTask(taskId);
 }
 
@@ -799,7 +805,9 @@ static void CreateLearnableMovesList(void)
     else if (gRelearnMode == RELEARN_MODE_SCRIPT || sRelearnTypes[gMoveRelearnerState].isActive())
         sMoveRelearnerStruct->numMenuChoices = sRelearnTypes[gMoveRelearnerState].getMoves(boxmon, sMoveRelearnerStruct->movesToLearn);
 
-    if (P_SORT_MOVES)
+    if (gAshenRelearnAll)
+        sMoveRelearnerStruct->numMenuChoices = AshenFilterAndSortMoves(sMoveRelearnerStruct->movesToLearn, sMoveRelearnerStruct->numMenuChoices);
+    else if (P_SORT_MOVES)
         SortMovesAlphabetically(sMoveRelearnerStruct->movesToLearn, sMoveRelearnerStruct->numMenuChoices);
 
     for (i = 0; i < sMoveRelearnerStruct->numMenuChoices; i++)
@@ -1080,9 +1088,57 @@ u32 AshenCountAllLearnableMoves(struct BoxPokemon *boxMon)
 
     if (moves == NULL)
         return 0;
-    count = GetAshenAllLearnableMoves(boxMon, moves);
+    count = AshenFilterAndSortMoves(moves, GetAshenAllLearnableMoves(boxMon, moves));
     Free(moves);
     return count;
+}
+
+// Ashen Requiem: the Learnable moves view. Filter by type / category / contact, then order by name, power or type
+// (ties stay alphabetical).
+static bool32 AshenRelearnMoveShown(u16 move)
+{
+    switch (gAshenRelearnFilter)
+    {
+    case ASHEN_RELEARN_SHOW_TYPE:       return GetMoveType(move) == gAshenRelearnType;
+    case ASHEN_RELEARN_SHOW_PHYSICAL:   return GetMoveCategory(move) == DAMAGE_CATEGORY_PHYSICAL;
+    case ASHEN_RELEARN_SHOW_SPECIAL:    return GetMoveCategory(move) == DAMAGE_CATEGORY_SPECIAL;
+    case ASHEN_RELEARN_SHOW_STATUS:     return GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS;
+    case ASHEN_RELEARN_SHOW_CONTACT:    return MoveMakesContact(move);
+    case ASHEN_RELEARN_SHOW_NO_CONTACT: return !MoveMakesContact(move);
+    default:                            return TRUE;
+    }
+}
+
+static bool32 AshenRelearnBefore(u16 a, u16 b)
+{
+    if (gAshenRelearnOrder == ASHEN_RELEARN_ORDER_TYPE && GetMoveType(a) != GetMoveType(b))
+        return GetMoveType(a) < GetMoveType(b);
+    if (gAshenRelearnOrder != ASHEN_RELEARN_ORDER_NAME && GetMovePower(a) != GetMovePower(b))
+        return GetMovePower(a) > GetMovePower(b);
+    return FALSE;
+}
+
+static u32 AshenFilterAndSortMoves(u16 *moves, u32 numMoves)
+{
+    u32 i, j, n = 0;
+
+    for (i = 0; i < numMoves; i++)
+    {
+        if (AshenRelearnMoveShown(moves[i]))
+            moves[n++] = moves[i];
+    }
+    SortMovesAlphabetically(moves, n);
+    if (gAshenRelearnOrder != ASHEN_RELEARN_ORDER_NAME)
+    {
+        for (i = 1; i < n; i++)             // stable insertion sort keeps the alphabetical order for ties
+        {
+            u16 m = moves[i];
+            for (j = i; j > 0 && AshenRelearnBefore(m, moves[j - 1]); j--)
+                moves[j] = moves[j - 1];
+            moves[j] = m;
+        }
+    }
+    return n;
 }
 
 void Special_HasMoveToRelearn(void)

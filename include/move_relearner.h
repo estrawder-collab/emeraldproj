@@ -13,6 +13,10 @@ bool32 HasMoveToRelearn(struct BoxPokemon *boxMon, enum MoveRelearnerStates stat
 extern enum MoveRelearnerStates gMoveRelearnerState;
 extern enum RelearnMode gRelearnMode;
 extern bool8 gAshenRelearnAll;
+extern u8 gAshenRelearnFilter, gAshenRelearnType, gAshenRelearnOrder;
+enum { ASHEN_RELEARN_SHOW_ALL, ASHEN_RELEARN_SHOW_TYPE, ASHEN_RELEARN_SHOW_PHYSICAL, ASHEN_RELEARN_SHOW_SPECIAL,
+       ASHEN_RELEARN_SHOW_STATUS, ASHEN_RELEARN_SHOW_CONTACT, ASHEN_RELEARN_SHOW_NO_CONTACT };
+enum { ASHEN_RELEARN_ORDER_NAME, ASHEN_RELEARN_ORDER_POWER, ASHEN_RELEARN_ORDER_TYPE };
 u32 AshenCountAllLearnableMoves(struct BoxPokemon *boxMon);
 
 #endif //GUARD_MOVE_RELEARNER_H

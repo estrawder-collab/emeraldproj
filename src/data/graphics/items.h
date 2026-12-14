@@ -2166,3 +2166,7 @@ const u16 gItemIconPalette_AshenSignalFlare[] = INCGFX_U16("graphics/items/icon_
 // Ashen Requiem: our own item icons (tools/ashen/gen_item_icons.py)
 const u32 gItemIcon_AshenScrapBike[] = INCGFX_U32("graphics/items/icons/ashen_scrap_bike.png", ".4bpp.smol");
 const u16 gItemIconPalette_AshenScrapBike[] = INCGFX_U16("graphics/items/icon_palettes/ashen_scrap_bike.pal", ".gbapal");
+
+// Ashen Requiem: our own item icons (tools/ashen/gen_item_icons.py)
+const u32 gItemIcon_AshenPirateRadio[] = INCGFX_U32("graphics/items/icons/ashen_pirate_radio.png", ".4bpp.smol");
+const u16 gItemIconPalette_AshenPirateRadio[] = INCGFX_U16("graphics/items/icon_palettes/ashen_pirate_radio.pal", ".gbapal");

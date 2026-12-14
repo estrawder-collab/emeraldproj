@@ -601,3 +601,61 @@ OldRailBridge_Text_Tf2AnglerSeal:
 	.string "nearly cried.$"
 
 @ <<< townsfolk2
+
+@ >>> radio (tools/ashen/gen_strays.py)
+OldRailBridge_EventScript_RadioRoss::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 7
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, TRUE, OldRailBridge_EventScript_RadioRossDone
+	setvar VAR_0x8004, 6
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, FALSE, OldRailBridge_EventScript_RadioRossIdle
+	msgbox OldRailBridge_Text_RadioRossPitch, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox OldRailBridge_Text_RadioRossGot, MSGBOX_DEFAULT
+	waitfanfare
+	setvar VAR_0x8004, 7
+	special AshenReturnSet
+	msgbox OldRailBridge_Text_RadioRossAfter, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_RadioRossDone::
+	msgbox OldRailBridge_Text_RadioRossDone, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_EventScript_RadioRossIdle::
+	msgbox OldRailBridge_Text_RadioRossIdle, MSGBOX_DEFAULT
+	release
+	end
+
+OldRailBridge_Text_RadioRossPitch:
+	.string "ROSS: A radio valve? CROFT's set\n"
+	.string "died again? Here, this came off\l"
+	.string "SIGNAL BOX 3. The signals don't\n"
+	.string "need it. Nothing runs on this\l"
+	.string "line now.$"
+
+OldRailBridge_Text_RadioRossGot:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You got the VALVE for CROFT's\n"
+	.string "radio!$"
+
+OldRailBridge_Text_RadioRossAfter:
+	.string "ROSS: Tell CROFT I want to hear\n"
+	.string "LANTERN 88 again before I die. No\l"
+	.string "pressure.$"
+
+OldRailBridge_Text_RadioRossDone:
+	.string "ROSS: CROFT's set working yet?\n"
+	.string "The PRESS needs every ear it can\l"
+	.string "get.$"
+
+OldRailBridge_Text_RadioRossIdle:
+	.string "ROSS: Radio parts? Nobody's asked\n"
+	.string "me for those since the PRESS went\l"
+	.string "quiet.$"
+
+@ <<< radio

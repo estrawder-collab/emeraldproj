@@ -233,12 +233,25 @@ def scrap_bike():
     return i
 
 
+def pirate_radio():
+    i = Icon(); i.material(1, *LEATHER); i.material(2, *DARK); i.material(3, *STEEL); i.material(4, *RUST)
+    i.rect(3, 9, 20, 20, 1)                                             # wooden cabinet
+    i.rect(5, 11, 12, 18, 2)                                            # speaker cloth
+    i.ellipse(14, 11, 18, 15, 4)                                        # tuning dial
+    i.rect(14, 17, 18, 18, 3)                                           # knobs
+    i.line([(17, 9), (21, 2)], 3, 1)                                    # bent aerial
+    i.px(21, 1, (255, 214, 120))                                        # signal spark
+    for y in (12, 14, 16):
+        i.line([(6, y), (11, y)], 1, 1)                                 # grille slats
+    return i
+
+
 ITEMS = {  # item constant -> (icon key, builder)
     'MACHETE': ('machete', machete), 'SLEDGEHAMMER': ('sledgehammer', sledgehammer), 'HAUL_GLOVES': ('haul_gloves', haul_gloves),
     'RAFT': ('raft', raft), 'MON_TOOLS': ('mon_tools', mon_tools), 'GRAPPLE_WINCH': ('grapple_winch', grapple_winch),
     'REBREATHER': ('rebreather', rebreather), 'STORM_LANTERN': ('storm_lantern', storm_lantern),
     'FIELD_JOURNAL': ('field_journal', field_journal), 'SIGNAL_FLARE': ('signal_flare', signal_flare),
-    'MACH_BIKE': ('scrap_bike', scrap_bike),
+    'MACH_BIKE': ('scrap_bike', scrap_bike), 'PIRATE_RADIO': ('pirate_radio', pirate_radio),
 }
 for t in ('dim', 'glowing', 'molten'):
     T = t.upper()

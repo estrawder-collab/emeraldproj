@@ -20,6 +20,11 @@
 #if DEBUG_OVERWORLD_MENU == TRUE
 EWRAM_DATA struct AshenHarness gAshenHarness = {0};
 
+extern const u8 EventScript_AshenMonTools[];
+extern const u8 EventScript_AshenJournal[];
+extern const u8 EventScript_AshenRadio[];
+static const u8 *const sAshenHarnessScripts[] = { EventScript_AshenMonTools, EventScript_AshenJournal, EventScript_AshenRadio };
+
 void AshenHarness_Poll(void)
 {
     struct AshenHarness *h = &gAshenHarness;
@@ -66,6 +71,13 @@ void AshenHarness_Poll(void)
     }
     case ASHEN_HARNESS_PLAYBGM:
         PlayNewMapMusic(h->species);
+        break;
+    case ASHEN_HARNESS_SCRIPT:
+        if (h->item < ARRAY_COUNT(sAshenHarnessScripts))
+        {
+            LockPlayerFieldControls();
+            ScriptContext_SetupScript(sAshenHarnessScripts[h->item]);
+        }
         break;
     case ASHEN_HARNESS_CREDITS:
         SetMainCallback2(CB2_StartCreditsSequence);

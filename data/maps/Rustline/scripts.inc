@@ -964,3 +964,147 @@ Rustline_Text_BarterNixFull:
 	.string "and come back.$"
 
 @ <<< barter
+
+@ >>> radio (tools/ashen/gen_strays.py)
+Rustline_EventScript_RadioCroft::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 12
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, TRUE, Rustline_EventScript_RadioCroftDone
+	setvar VAR_0x8004, 6
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, FALSE, Rustline_EventScript_RadioCroftIntro
+	special AshenRadioParts
+	goto_if_lt VAR_RESULT, 5, Rustline_EventScript_RadioCroftHint
+	msgbox Rustline_Text_RadioCroftBuild, MSGBOX_DEFAULT
+	giveitem ITEM_PIRATE_RADIO
+	goto_if_eq VAR_RESULT, FALSE, Rustline_EventScript_RadioCroftFull
+	setvar VAR_0x8004, 12
+	special AshenReturnSet
+	giveitem ITEM_PP_UP, 2
+	msgbox Rustline_Text_RadioCroftBuilt, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_RadioCroftIntro::
+	msgbox Rustline_Text_RadioCroftIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 6
+	special AshenReturnSet
+	release
+	end
+
+Rustline_EventScript_RadioCroftHint::
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	goto_if_eq VAR_0x8005, 0, Rustline_EventScript_RadioCroftHint0
+	goto_if_eq VAR_0x8005, 1, Rustline_EventScript_RadioCroftHint1
+	goto_if_eq VAR_0x8005, 2, Rustline_EventScript_RadioCroftHint2
+	goto_if_eq VAR_0x8005, 3, Rustline_EventScript_RadioCroftHint3
+	goto_if_eq VAR_0x8005, 4, Rustline_EventScript_RadioCroftHint4
+	release
+	end
+
+Rustline_EventScript_RadioCroftHint0::
+	msgbox Rustline_Text_RadioCroftHint0, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_RadioCroftHint1::
+	msgbox Rustline_Text_RadioCroftHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_RadioCroftHint2::
+	msgbox Rustline_Text_RadioCroftHint2, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_RadioCroftHint3::
+	msgbox Rustline_Text_RadioCroftHint3, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_RadioCroftHint4::
+	msgbox Rustline_Text_RadioCroftHint4, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_RadioCroftDone::
+	msgbox Rustline_Text_RadioCroftDone, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_RadioCroftFull::
+	msgbox Rustline_Text_RadioCroftFull, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Text_RadioCroftIntro:
+	.string "CROFT: Hear that? Nothing. That's\n"
+	.string "LANTERN 88, the PRESS's pirate\l"
+	.string "station, coming through a dead\n"
+	.string "set.\p"
+	.string "Valve's cracked, coil's burnt,\n"
+	.string "dial's gone, battery's flat, and\l"
+	.string "some fool used my aerial as a\n"
+	.string "washing line.\p"
+	.string "Bring me a VALVE, a COIL, a DIAL,\n"
+	.string "a BATTERY and an AERIAL, and I'll\l"
+	.string "build you a set of your own.\p"
+	.string "Folks along the road have bits.\n"
+	.string "Ask around RUSTLINE's neighbours.\l"
+	.string "Start at the OLD RAIL BRIDGE.$"
+
+Rustline_Text_RadioCroftHint0:
+	.string "CROFT: {STR_VAR_1} of the 5 parts\n"
+	.string "so far. LINEMAN ROSS on the OLD\l"
+	.string "RAIL BRIDGE has a VALVE.$"
+
+Rustline_Text_RadioCroftHint1:
+	.string "CROFT: {STR_VAR_1} of the 5 parts\n"
+	.string "so far. WINDER ESME in THE KILN\l"
+	.string "winds coils.$"
+
+Rustline_Text_RadioCroftHint2:
+	.string "CROFT: {STR_VAR_1} of the 5 parts\n"
+	.string "so far. TINKER WYN in LANTERNROW\l"
+	.string "keeps dials.$"
+
+Rustline_Text_RadioCroftHint3:
+	.string "CROFT: {STR_VAR_1} of the 5 parts\n"
+	.string "so far. DOCKHAND BRUNO in the\l"
+	.string "BRINEWORKS had a dry cell.$"
+
+Rustline_Text_RadioCroftHint4:
+	.string "CROFT: {STR_VAR_1} of the 5 parts\n"
+	.string "so far. SIGNALMAN TEO on the\l"
+	.string "SKYWAY can get an AERIAL.$"
+
+Rustline_Text_RadioCroftBuild:
+	.string "CROFT: All five! Give me a\n"
+	.string "minute. ...Solder. ...Hush.\l"
+	.string "...There.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}CROFT turns the dial. A voice\n"
+	.string "comes through the hiss:\l"
+	.string "“...LANTERN 88...”\p"
+	.string "CROFT: Ha! She lives! That one's\n"
+	.string "yours. I've still got my old\l"
+	.string "cabinet set.$"
+
+Rustline_Text_RadioCroftBuilt:
+	.string "CROFT: Keep it tuned. LANTERN 88\n"
+	.string "changes its tune as things change\l"
+	.string "out there. They always know\n"
+	.string "first.$"
+
+Rustline_Text_RadioCroftDone:
+	.string "CROFT: Heard tonight's broadcast?\n"
+	.string "The PRESS never sleeps. Neither\l"
+	.string "do I, these days.$"
+
+Rustline_Text_RadioCroftFull:
+	.string "CROFT: No room in your bag for\n"
+	.string "it. Make some space and come\l"
+	.string "back.$"
+
+@ <<< radio

@@ -16442,6 +16442,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_AshenSignalFlare,
         .iconPalette = gItemIconPalette_AshenSignalFlare,
     },
+
+    [ITEM_PIRATE_RADIO] =
+    {
+        .name = ITEM_NAME("Pirate Radio"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "CROFT's rebuilt set.\n"
+            "Tunes in LANTERN 88,\n"
+            "the PRESS's station."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_PirateRadio,
+        .iconPic = gItemIcon_AshenPirateRadio,
+        .iconPalette = gItemIconPalette_AshenPirateRadio,
+    },
 };
 
 #undef ITEM_NAME

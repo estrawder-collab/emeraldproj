@@ -475,3 +475,86 @@ TheKiln_Text_BarterTegFull:
 	.string "and come back.$"
 
 @ <<< barter
+
+@ >>> radio (tools/ashen/gen_strays.py)
+TheKiln_EventScript_RadioEsme::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 8
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, TRUE, TheKiln_EventScript_RadioEsmeDone
+	setvar VAR_0x8004, 6
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, FALSE, TheKiln_EventScript_RadioEsmeIdle
+	msgbox TheKiln_Text_RadioEsmePitch, MSGBOX_DEFAULT
+	checkmoney 1500
+	goto_if_eq VAR_RESULT, FALSE, TheKiln_EventScript_RadioEsmeWant
+	msgbox TheKiln_Text_RadioEsmeAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, TheKiln_EventScript_RadioEsmeNo
+	removemoney 1500
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox TheKiln_Text_RadioEsmeGot, MSGBOX_DEFAULT
+	waitfanfare
+	setvar VAR_0x8004, 8
+	special AshenReturnSet
+	msgbox TheKiln_Text_RadioEsmeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_RadioEsmeDone::
+	msgbox TheKiln_Text_RadioEsmeDone, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_RadioEsmeIdle::
+	msgbox TheKiln_Text_RadioEsmeIdle, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_RadioEsmeWant::
+	msgbox TheKiln_Text_RadioEsmeWant, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_EventScript_RadioEsmeNo::
+	msgbox TheKiln_Text_RadioEsmeNo, MSGBOX_DEFAULT
+	release
+	end
+
+TheKiln_Text_RadioEsmePitch:
+	.string "ESME: A tuning coil, wound by\n"
+	.string "hand. Copper's dear since HALCYON\l"
+	.string "took the yards. ¥1500 and it's\n"
+	.string "yours.$"
+
+TheKiln_Text_RadioEsmeGot:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You got the COIL for CROFT's\n"
+	.string "radio!$"
+
+TheKiln_Text_RadioEsmeAfter:
+	.string "ESME: Tell CROFT I want to hear\n"
+	.string "LANTERN 88 again before I die. No\l"
+	.string "pressure.$"
+
+TheKiln_Text_RadioEsmeDone:
+	.string "ESME: CROFT's set working yet?\n"
+	.string "The PRESS needs every ear it can\l"
+	.string "get.$"
+
+TheKiln_Text_RadioEsmeIdle:
+	.string "ESME: Copper wire, hand wound.\n"
+	.string "Nobody buys it now. Nobody's\l"
+	.string "building anything.$"
+
+TheKiln_Text_RadioEsmeAsk:
+	.string "Pay ¥1500 for the COIL?$"
+
+TheKiln_Text_RadioEsmeWant:
+	.string "ESME: ¥1500. Not a coin less.\n"
+	.string "Come back when you have it.$"
+
+TheKiln_Text_RadioEsmeNo:
+	.string "ESME: Suit yourself. It's not\n"
+	.string "going anywhere. Neither am I.$"
+
+@ <<< radio

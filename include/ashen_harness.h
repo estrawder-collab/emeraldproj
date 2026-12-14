@@ -15,6 +15,7 @@ enum AshenHarnessCmd
     ASHEN_HARNESS_SAVE,      // write the save (result = TrySavingData's status)
     ASHEN_HARNESS_COUNTITEM, // result = how many of .item are in the bag (255 max)
     ASHEN_HARNESS_PLAYBGM,   // play song .species as the BGM (music previews)
+    ASHEN_HARNESS_SCRIPT,    // run script .item of sAshenHarnessScripts (0 MON TOOLS, 1 FIELD JOURNAL, 2 RADIO)
 };
 
 // Layout is read by tools/ashen/ashen_test.lua: keep the offsets.

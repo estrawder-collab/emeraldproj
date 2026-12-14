@@ -74,6 +74,9 @@ CHAPTERS = [
         ('THE FAMILY HOME', story(39), ['{STR_VAR_1} of your parent\'s 4 notebook pages found.'], 'setvar VAR_0x8004, 7\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE CORE SHUTTLE', flag('FLAG_ASHEN_SHUTTLE_QUEST'), ['{STR_VAR_1} of the 7 shuttle stops repaired.'], 'setvar VAR_0x8004, 8\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('ASHEN CIRCUIT', story(39), ['Best winning streak in the ring: {STR_VAR_1}.'], 'setvar VAR_0x8004, 9\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE PIRATE SET', 'setvar VAR_0x8004, 6\n\tspecial AshenReturnTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of CROFT\'s 5 radio parts found.'], 'setvar VAR_0x8004, 10\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE TOY BOX', 'goto_if_eq VAR_ASHEN_TOYS, 0,', ['{STR_VAR_1} of TEACHER HARTE\'s 6 dolls found.'], 'setvar VAR_0x8004, 11\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE LONG TRADE', 'goto_if_eq VAR_ASHEN_BARTER, 0,', ['{STR_VAR_1} of the 7 trades made.'], 'setvar VAR_0x8004, 12\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
     ]),
 ]
 
@@ -114,6 +117,9 @@ void AshenLedgerCount(void)
     case 7: r = AshenLedgerFlags(FLAG_ASHEN_PAGE_1, 4); break;
     case 8: r = AshenLedgerFlags(FLAG_ASHEN_SHUTTLE_SALTGATE, 6) + (FlagGet(FLAG_ASHEN_SHUTTLE_HALCYON_SPIRE) ? 1 : 0); break;
     case 9: r = VarGet(VAR_CIRCUIT_BEST); break;
+    case 10: r = AshenLedgerBits(VarGet(VAR_ASHEN_RETURN) >> 7, 5); break;
+    case 11: r = AshenLedgerBits(VarGet(VAR_ASHEN_TOYS), 6); break;
+    case 12: r = VarGet(VAR_ASHEN_BARTER); break;
     }
     gSpecialVar_Result = r;
 }
@@ -138,10 +144,12 @@ def main():
     s += '\tmessage %s_Text_Open\n\twaitmessage\n' % P
     for k, (name, entries) in enumerate(CHAPTERS):
         s += '\tdynmultipush %s_Text_Ch%d, %d\n' % (P, k, k)
+    s += '\tdynmultipush %s_Text_ChMedals, %d\n' % (P, len(CHAPTERS))
     s += '\tdynmultipush %s_Text_Close, 99\n' % P
     s += '\tdynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE\n'
     for k in range(len(CHAPTERS)):
         s += '\tgoto_if_eq VAR_RESULT, %d, %s_Ch%d\n' % (k, P, k)
+    s += '\tgoto_if_eq VAR_RESULT, %d, %s_Medals\n' % (len(CHAPTERS), P)
     s += '\tcloseMessage\n\treleaseall\n\tend\n\n'.replace('closeMessage', 'closemessage')
     body = ''
     for k, (name, entries) in enumerate(CHAPTERS):
@@ -167,6 +175,27 @@ def main():
             body += text('%s_Text_Ch%dN%d' % (P, k, e), note)
         body += '%s_Text_Ch%d:\n\t.string "%s$"\n\n' % (P, k, name)
     s += '%s_Empty::\n\tmsgbox %s_Text_Empty, MSGBOX_DEFAULT\n\tgoto %s_Chapters\n\n' % (P, P, P)
+    # MEDALS (tools/ashen/gen_medals.py): every medal listed, locked ones as ??? with a hint
+    import gen_medals
+    M = gen_medals.MEDALS
+    s += '%s_Medals::\n\tspecial AshenMedalCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT\n' % P
+    s += '\tmessage %s_Text_MedalsOpen\n\twaitmessage\n' % P
+    for i in range(len(M)):
+        s += '\tsetvar VAR_0x8004, %d\n\tspecial AshenMedalTest\n\tgoto_if_eq VAR_RESULT, FALSE, %s_MedalLock%d\n' % (i, P, i)
+        s += '\tdynmultipush %s_Text_Medal%d, %d\n\tgoto %s_MedalNext%d\n' % (P, i, i, P, i)
+        s += '%s_MedalLock%d:\n\tdynmultipush %s_Text_MedalLocked, %d\n%s_MedalNext%d:\n' % (P, i, P, 100 + i, P, i)
+    s += '\tdynmultipush %s_Text_Back, 99\n\tdynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE\n' % P
+    for i in range(len(M)):
+        s += '\tgoto_if_eq VAR_RESULT, %d, %s_MedalRead%d\n\tgoto_if_eq VAR_RESULT, %d, %s_MedalHint%d\n' % (i, P, i, 100 + i, P, i)
+    s += '\tgoto %s_Chapters\n\n' % P
+    for i, (name, hint, _c) in enumerate(M):
+        s += '%s_MedalRead%d::\n\tmsgbox %s_Text_MedalN%d, MSGBOX_DEFAULT\n\tgoto %s_Medals\n' % (P, i, P, i, P)
+        s += '%s_MedalHint%d::\n\tmsgbox %s_Text_MedalH%d, MSGBOX_DEFAULT\n\tgoto %s_Medals\n\n' % (P, i, P, i, P)
+        body += '%s_Text_Medal%d:\n\t.string "%s$"\n\n' % (P, i, name)
+        body += text('%s_Text_MedalN%d' % (P, i), ['%s. %s Earned.' % (name, hint)])
+        body += text('%s_Text_MedalH%d' % (P, i), ['Not yet earned. %s' % hint])
+    body += '%s_Text_MedalLocked:\n\t.string "??? (locked)$"\n\n%s_Text_ChMedals:\n\t.string "MEDALS$"\n\n' % (P, P)
+    body += text('%s_Text_MedalsOpen' % P, ['MEDALS: {STR_VAR_1} of %d earned.' % len(M)])
     s += body
     s += '%s_Text_Close:\n\t.string "CLOSE$"\n\n%s_Text_Back:\n\t.string "BACK$"\n\n' % (P, P)
     s += text('%s_Text_Open' % P, ['The FIELD JOURNAL. Which chapter?'])

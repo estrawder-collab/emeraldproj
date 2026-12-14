@@ -1840,6 +1840,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/ashen_passwords.inc"
 	.include "data/scripts/ashen_letters.inc"
 	.include "data/scripts/ashen_journal.inc"
+	.include "data/scripts/ashen_radio.inc"
 	.include "data/scripts/ashen_names412.inc"
 	.include "data/scripts/ashen_bounties.inc"
 	.include "data/scripts/ashen_shuttle.inc"

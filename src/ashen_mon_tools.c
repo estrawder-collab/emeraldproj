@@ -303,8 +303,26 @@ void AshenMT_ChooseMoveToReplace(void)
 // Uses the POKeMON picked by chooseboxmon. VAR_RESULT = TRUE if there is anything to learn.
 void AshenMT_SetRelearnAll(void)
 {
+    gAshenRelearnFilter = gAshenRelearnOrder = 0;
     gSpecialVar_Result = AshenCountAllLearnableMoves(GetSelectedBoxMonFromPcOrParty()) > 0;
     gAshenRelearnAll = gSpecialVar_Result;
+}
+
+// Learnable moves view: VAR_0x8008 = what to show (ASHEN_RELEARN_SHOW_*), VAR_0x8009 = type menu index (0-17),
+// VAR_RESULT in = order (ASHEN_RELEARN_ORDER_*). VAR_RESULT out = TRUE if any move matches.
+static const u8 sAshenTypeMenu[] = {
+    TYPE_NORMAL, TYPE_FIGHTING, TYPE_FLYING, TYPE_POISON, TYPE_GROUND, TYPE_ROCK, TYPE_BUG, TYPE_GHOST, TYPE_STEEL,
+    TYPE_FIRE, TYPE_WATER, TYPE_GRASS, TYPE_ELECTRIC, TYPE_PSYCHIC, TYPE_ICE, TYPE_DRAGON, TYPE_DARK, TYPE_FAIRY,
+};
+
+void AshenMT_SetRelearnFilter(void)
+{
+    gAshenRelearnFilter = gSpecialVar_0x8008 <= ASHEN_RELEARN_SHOW_NO_CONTACT ? gSpecialVar_0x8008 : ASHEN_RELEARN_SHOW_ALL;
+    gAshenRelearnType = sAshenTypeMenu[gSpecialVar_0x8009 < ARRAY_COUNT(sAshenTypeMenu) ? gSpecialVar_0x8009 : 0];
+    gAshenRelearnOrder = gSpecialVar_Result <= ASHEN_RELEARN_ORDER_TYPE ? gSpecialVar_Result : ASHEN_RELEARN_ORDER_NAME;
+    gSpecialVar_Result = AshenCountAllLearnableMoves(GetSelectedBoxMonFromPcOrParty()) > 0;
+    if (!gSpecialVar_Result)
+        gAshenRelearnFilter = gAshenRelearnOrder = 0;
 }
 
 // Replaces move slot VAR_0x8005 with VAR_0x8006.

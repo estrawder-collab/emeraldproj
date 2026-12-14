@@ -517,6 +517,9 @@ extern const u16 gItemIconPalette_YellowMint[];
 // Candy
 extern const u32 gItemIcon_RareCandy[];
 // Ashen Requiem (tools/ashen/gen_item_icons.py)
+extern const u32 gItemIcon_AshenPirateRadio[];
+extern const u16 gItemIconPalette_AshenPirateRadio[];
+// Ashen Requiem (tools/ashen/gen_item_icons.py)
 extern const u32 gItemIcon_AshenScrapBike[];
 extern const u16 gItemIconPalette_AshenScrapBike[];
 // Ashen Requiem (tools/ashen/gen_item_icons.py)

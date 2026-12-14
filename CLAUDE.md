@@ -470,6 +470,35 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   wraps too. Headless: options scroll/wrap/hold, music RMS halves at 50, bag pockets wrap with scrolling.
   PROMO: teaser v2 (82 s), thumbnail 1920x1080 + poster 1080x1350 (scratchpad vid/make_poster.py: gen_title's background +
   logo, framed captures). Tester guide got a Handy features section.
+- Done: ROUND 11. SCRAP BIKE sprite (`gen_bike_sprite.py`, from REV): the Mach Bike frames' red frame (indices 12/13, rows
+  21+) repainted as rust tubes with grey patches. GYM + LEAGUE BATTLE SCENES (gen_battle_bgs.py SCENES): gym/leader warm ash
+  with soot / ember rings, Sable night-steel + siren red, Moira morgue grey, Vera frosted glass, Varrick slate, Aurel charcoal +
+  Halcyon teal, aqua = Halcyon teal, magma = Covenant embers, frontier/link ash. GYM EXTERIORS (`gen_gym_exterior.py`, after
+  gen_house_weather.py): General primary gym tiles (roof 153-177/0ca/186/187, emblem 156; gym-only, asserted) slate roof +
+  flame emblem; the Kiln's round GYM sign (Lavaridge 29f/2a7) gets the flame as new metatiles (tools/ashen/gym_sign.json).
+  GYM STATUES (`gen_gym_statues.py`, run AFTER the gym generators, which restamp layouts / reset gym tilesets): each gym's
+  entrance statue becomes an iron brazier with a flame on the plinth, plaque instead of the League emblem; new metatiles via
+  tsedit (bottom layer = the floor cell in front, top layer = the statue, floor-coloured pixels transparent; each quadrant takes
+  whichever of the 13 palettes draws it best), state in tools/ashen/gym_statues.json. CLINIC MACHINE (`gen_clinic_machine.py`):
+  PokemonCenter tiles 300-331 (machine-only) brass/copper with a teal cross.
+  THE PIRATE SET (`gen_radio.py`, after gen_barter.py, then gen_item_icons.py): RADIO HAM CROFT (Rustline) + five part holders
+  (ROSS Old Rail Bridge gives the VALVE, ESME the Kiln ¥1500 COIL, WYN Lanternrow shows-an-ELECTRIC DIAL, BRUNO Brineworks 2
+  SUPER POTIONS BATTERY, TEO Skyway AERIAL); all five = ITEM_PIRATE_RADIO (896, key item, ItemUseOutOfBattle_PirateRadio ->
+  EventScript_AshenRadio in data/scripts/ashen_radio.inc: LANTERN 88's broadcast by VAR_ASHEN_STORY tier + Burn/Seal) + PP Up x2.
+  State in VAR_ASHEN_RETURN's free bits (6 started, 7-11 parts, 12 built; AshenReturnTest/Set, AshenRadioParts).
+  MEDALS (`gen_medals.py` -> src/ashen_medals.c AshenMedalTest/Count, then gen_journal.py): 27 medals worked out from existing
+  state (story, badges, dex counts, quest vars/flags, Circuit streak, nuzlocke, money, play time), the journal's MEDALS chapter
+  lists all (locked = "??? (locked)" + hint). LEDGER cases 10-12 = pirate set / toy box / long trade.
+  MON TOOLS LEARNABLE MOVES VIEW: after the mon is picked, SHOW (all / one type / physical / special / status / contact / no
+  contact) and ORDER (name / strongest first / type then power) menus -> AshenMT_SetRelearnFilter (VAR_0x8008 show, VAR_0x8009
+  type menu index, VAR_RESULT order) sets gAshenRelearnFilter/Type/Order (move_relearner.c AshenFilterAndSortMoves, stable
+  insertion sort after the alphabetical one; reset on exit and in AshenMT_SetRelearnAll).
+  OPTIONS: TEXT SPEED SLOW/MID/FAST/INSTANT (narrow font row, OPTIONS_TEXT_SPEED_INSTANT is expansion's), RUNNING HOLD B /
+  ALWAYS (SaveBlock2 ashenAutoRun:1 at 0x14, AshenWantsToRun in field_player_avatar.c: ALWAYS inverts B except during a DexNav
+  search); 11 rows now. I_REUSABLE_TMS TRUE. POKEDEX round 6: `dex_gen1_notes.py` (Kanto + Dusclops/Misdreavus/Tangela/Yanma)
+  -> 520 entries. Harness: hl `script N` (mailbox 10, ASHEN_HARNESS_SCRIPT: 0 MON TOOLS, 1 FIELD JOURNAL, 2 RADIO).
+  PROMO: vertical 9:16 teaser (vid/make_vertical.py), CHANGELOG Docs page https://claude.ai/artifact/8tDKVX2ZeBToFjVTdefCou
+  (add a section per build; the tester guide links it).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),

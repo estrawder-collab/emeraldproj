@@ -264,6 +264,7 @@ int main(int argc, char **argv)
         else if (!strcmp(op, "heal")) { mailbox(3); printf("heal\n"); }
         else if (!strcmp(op, "bgm")) { w16(HARN + 12, atoi(a)); mailbox(9); printf("bgm %s\n", a); }
         else if (!strcmp(op, "count")) { w16(HARN + 14, atoi(a)); mailbox(8); printf("count %s = %d\n", a, r8(HARN + 18)); }
+        else if (!strcmp(op, "script")) { w16(HARN + 14, atoi(a)); mailbox(10); printf("script %s\n", a); }
         else if (!strcmp(op, "save")) { mailbox(7); run(60); printf("save %d\n", r8(HARN + 18)); }
         else if (!strcmp(op, "give")) { w16(HARN + 12, atoi(a)); w8(HARN + 7, atoi(b)); w16(HARN + 14, 0); mailbox(2); printf("give %s %s\n", a, b); }
         else if (!strcmp(op, "wild")) { core->busWrite32(core, HARN, 0x41534854); w16(HARN + 12, strtol(a, NULL, 0)); w8(HARN + 7, atoi(b)); w16(HARN + 14, c[0] ? atoi(c) : 0); mailbox(6); printf("wild %s %s\n", a, b); }

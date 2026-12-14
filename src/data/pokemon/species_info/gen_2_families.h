@@ -3268,10 +3268,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 12,
         .weight = 380,
         .description = COMPOUND_STRING(
-            "It can see 360 degrees without moving\n"
-            "its eyes. It is a great flier capable of\n"
-            "making sudden stops and turning midair to\n"
-            "quickly chase down targeted prey."),
+            "Its wingbeats can shatter glass. Common\n"
+            "over the GLASSFIELDS, where there is\n"
+            "plenty left to shatter.\n"
+            ""),
         .pokemonScale = 274,
         .pokemonOffset = -1,
         .trainerScale = 256,
@@ -3913,10 +3913,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 7,
         .weight = 10,
         .description = COMPOUND_STRING(
-            "A Misdreavus frightens people with a\n"
-            "creepy, sobbing cry. It apparently uses\n"
-            "its red spheres to absorb the fear of foes\n"
-            "as its nutrition."),
+            "Its wailing was taken for the sirens that\n"
+            "never sounded. It still cries over the OLD\n"
+            "QUARTER at 03:12.\n"
+            ""),
         .pokemonScale = 407,
         .pokemonOffset = -8,
         .trainerScale = 256,

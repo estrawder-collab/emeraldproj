@@ -115,8 +115,32 @@ AshenMT_EventScript_Relearn::
 	goto_if_eq VAR_RESULT, TRUE, AshenMT_EventScript_MovesEgg
 	special AshenMT_SetRelearnAll
 	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_NoMovesToRelearn
+AshenMT_EventScript_RelearnView::
+	message AshenMT_Text_ShowWhich
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_ShowAll, AshenMT_Text_ShowType, AshenMT_Text_ShowPhysical, AshenMT_Text_ShowSpecial, AshenMT_Text_ShowStatus, AshenMT_Text_ShowContact, AshenMT_Text_ShowNoContact
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_Moves
+	copyvar VAR_0x8008, VAR_RESULT
+	setvar VAR_0x8009, 0
+	goto_if_ne VAR_0x8008, 1, AshenMT_EventScript_RelearnOrder
+	message AshenMT_Text_WhichType
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_TypeNormal, AshenMT_Text_TypeFighting, AshenMT_Text_TypeFlying, AshenMT_Text_TypePoison, AshenMT_Text_TypeGround, AshenMT_Text_TypeRock, AshenMT_Text_TypeBug, AshenMT_Text_TypeGhost, AshenMT_Text_TypeSteel, AshenMT_Text_TypeFire, AshenMT_Text_TypeWater, AshenMT_Text_TypeGrass, AshenMT_Text_TypeElectric, AshenMT_Text_TypePsychic, AshenMT_Text_TypeIce, AshenMT_Text_TypeDragon, AshenMT_Text_TypeDark, AshenMT_Text_TypeFairy
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_RelearnView
+	copyvar VAR_0x8009, VAR_RESULT
+AshenMT_EventScript_RelearnOrder::
+	message AshenMT_Text_SortBy
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_SortName, AshenMT_Text_SortPower, AshenMT_Text_SortType
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_RelearnView
+	special AshenMT_SetRelearnFilter
+	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_NoMovesMatch
+	closemessage
 	special TeachMoveRelearnerMove
 	goto AshenMT_EventScript_Main
+AshenMT_EventScript_NoMovesMatch::
+	msgbox AshenMT_Text_NoMovesMatch, MSGBOX_DEFAULT
+	goto AshenMT_EventScript_RelearnView
 AshenMT_EventScript_NoMovesToRelearn::
 	msgbox AshenMT_Text_NoMovesToRelearn, MSGBOX_DEFAULT
 	goto AshenMT_EventScript_Moves
@@ -677,3 +701,69 @@ AshenMT_Text_LetterY:
 	.string "Y$"
 AshenMT_Text_LetterZ:
 	.string "Z$"
+
+@ Learnable moves view (MON TOOLS > Moves > Relearn)
+AshenMT_Text_ShowWhich:
+	.string "Which moves should the list show?$"
+AshenMT_Text_WhichType:
+	.string "Moves of which type?$"
+AshenMT_Text_SortBy:
+	.string "How should the list be ordered?$"
+AshenMT_Text_NoMovesMatch:
+	.string "None of the moves it can learn\nmatch that.$"
+AshenMT_Text_ShowAll:
+	.string "All moves$"
+AshenMT_Text_ShowType:
+	.string "One type…$"
+AshenMT_Text_ShowPhysical:
+	.string "Physical$"
+AshenMT_Text_ShowSpecial:
+	.string "Special$"
+AshenMT_Text_ShowStatus:
+	.string "Status$"
+AshenMT_Text_ShowContact:
+	.string "Contact$"
+AshenMT_Text_ShowNoContact:
+	.string "No contact$"
+AshenMT_Text_SortName:
+	.string "By name$"
+AshenMT_Text_SortPower:
+	.string "Strongest first$"
+AshenMT_Text_SortType:
+	.string "By type, then power$"
+AshenMT_Text_TypeNormal:
+	.string "NORMAL$"
+AshenMT_Text_TypeFighting:
+	.string "FIGHTING$"
+AshenMT_Text_TypeFlying:
+	.string "FLYING$"
+AshenMT_Text_TypePoison:
+	.string "POISON$"
+AshenMT_Text_TypeGround:
+	.string "GROUND$"
+AshenMT_Text_TypeRock:
+	.string "ROCK$"
+AshenMT_Text_TypeBug:
+	.string "BUG$"
+AshenMT_Text_TypeGhost:
+	.string "GHOST$"
+AshenMT_Text_TypeSteel:
+	.string "STEEL$"
+AshenMT_Text_TypeFire:
+	.string "FIRE$"
+AshenMT_Text_TypeWater:
+	.string "WATER$"
+AshenMT_Text_TypeGrass:
+	.string "GRASS$"
+AshenMT_Text_TypeElectric:
+	.string "ELECTRIC$"
+AshenMT_Text_TypePsychic:
+	.string "PSYCHIC$"
+AshenMT_Text_TypeIce:
+	.string "ICE$"
+AshenMT_Text_TypeDragon:
+	.string "DRAGON$"
+AshenMT_Text_TypeDark:
+	.string "DARK$"
+AshenMT_Text_TypeFairy:
+	.string "FAIRY$"

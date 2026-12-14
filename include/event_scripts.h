@@ -579,6 +579,7 @@ extern const u8 Route110_TrickHousePuzzle_EventScript_Door[];
 extern const u8 EventScript_RegionMap[];
 extern const u8 EventScript_AshenMonTools[];
 extern const u8 EventScript_AshenJournal[];
+extern const u8 EventScript_AshenRadio[];
 extern const u8 EventScript_RunningShoesManual[];
 extern const u8 EventScript_PictureBookShelf[];
 extern const u8 EventScript_BookShelf[];

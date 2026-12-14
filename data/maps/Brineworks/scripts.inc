@@ -778,3 +778,86 @@ Brineworks_Text_BarterIdaFull:
 	.string "and come back.$"
 
 @ <<< barter
+
+@ >>> radio (tools/ashen/gen_strays.py)
+Brineworks_EventScript_RadioBruno::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 10
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_EventScript_RadioBrunoDone
+	setvar VAR_0x8004, 6
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_EventScript_RadioBrunoIdle
+	msgbox Brineworks_Text_RadioBrunoPitch, MSGBOX_DEFAULT
+	checkitem ITEM_SUPER_POTION, 2
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_EventScript_RadioBrunoWant
+	msgbox Brineworks_Text_RadioBrunoAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Brineworks_EventScript_RadioBrunoNo
+	removeitem ITEM_SUPER_POTION, 2
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Brineworks_Text_RadioBrunoGot, MSGBOX_DEFAULT
+	waitfanfare
+	setvar VAR_0x8004, 10
+	special AshenReturnSet
+	msgbox Brineworks_Text_RadioBrunoAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_RadioBrunoDone::
+	msgbox Brineworks_Text_RadioBrunoDone, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_RadioBrunoIdle::
+	msgbox Brineworks_Text_RadioBrunoIdle, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_RadioBrunoWant::
+	msgbox Brineworks_Text_RadioBrunoWant, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_RadioBrunoNo::
+	msgbox Brineworks_Text_RadioBrunoNo, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_RadioBrunoPitch:
+	.string "BRUNO: A dry cell, still charged.\n"
+	.string "I'll swap it. My crew keeps\l"
+	.string "getting burned on the pipes. Two\n"
+	.string "SUPER POTIONS.$"
+
+Brineworks_Text_RadioBrunoGot:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You got the BATTERY for CROFT's\n"
+	.string "radio!$"
+
+Brineworks_Text_RadioBrunoAfter:
+	.string "BRUNO: Tell CROFT I want to hear\n"
+	.string "LANTERN 88 again before I die. No\l"
+	.string "pressure.$"
+
+Brineworks_Text_RadioBrunoDone:
+	.string "BRUNO: CROFT's set working yet?\n"
+	.string "The PRESS needs every ear it can\l"
+	.string "get.$"
+
+Brineworks_Text_RadioBrunoIdle:
+	.string "BRUNO: The pipes burn the crew's\n"
+	.string "hands raw. We get by.$"
+
+Brineworks_Text_RadioBrunoAsk:
+	.string "Hand over two SUPER POTIONS for\n"
+	.string "the BATTERY?$"
+
+Brineworks_Text_RadioBrunoWant:
+	.string "BRUNO: Two SUPER POTIONS and the\n"
+	.string "cell's yours. The MART up the\l"
+	.string "road has them.$"
+
+Brineworks_Text_RadioBrunoNo:
+	.string "BRUNO: Fair enough. Offer stands.$"
+
+@ <<< radio

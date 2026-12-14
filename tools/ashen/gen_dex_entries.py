@@ -186,6 +186,8 @@ def main():
     from dex_more_notes import MORE     # round 7: gifts, trade evolutions, legendaries, Wonder Trade favourites
     from dex_evo_notes import EVO       # round 10: the evolved forms of the wild POKeMON
     MORE = dict(MORE, **{k: v for k, v in EVO.items() if k not in MORE})
+    from dex_gen1_notes import GEN1     # round 11: Kanto species (WONDER TRADE / MON TOOLS) + the wild-family gaps
+    MORE = dict(MORE, **{k: v for k, v in GEN1.items() if k not in MORE})
     for sp, note in MORE.items():
         if sp in DEX: continue
         lines = wrap(note)

@@ -6,7 +6,8 @@ environment's palette is remapped in HSV: the sky turns to a hazy amber-grey, li
 water to murky teal, sand to pale ash glass, rock and cave darker and warmer. battle_bg.c then puts the map's own
 withered/ash tint on top (AshenTintBgPalettes on BG palettes 2-4), so a battle in the burn zone matches the map you
 were standing on and one in a clean town (Saltgate, the Spire) only carries the base remap.
-The gym/leader and the League (stadium) palettes are left alone.
+Round 11: the gym/leader and League (stadium) scenes get their own looks too (SCENES below): each colour keeps its
+brightness and takes the scene's hue/saturation, one pair for the pale backdrop and one for the ring.
 """
 import colorsys, subprocess
 
@@ -63,7 +64,38 @@ def remap(c, rule):
     return c
 
 
+# file -> (backdrop (hue, sat, brightness scale), ring (hue, sat, brightness scale))
+SCENES = {
+    'building/gym.pal':              ((0.08, 0.10, 0.88), (0.07, 0.42, 0.80)),   # warm ash hall, soot-brown ring
+    'building/leader.pal':           ((0.08, 0.12, 0.86), (0.07, 0.72, 0.95)),   # ember ring for the leaders
+    'stadium/sidney.pal':            ((0.62, 0.18, 0.62), (0.98, 0.55, 0.78)),   # SABLE: night-steel, siren red
+    'stadium/phoebe.pal':            ((0.40, 0.08, 0.70), (0.75, 0.18, 0.80)),   # MOIRA: morgue grey, pale lilac
+    'stadium/glacia.pal':            ((0.52, 0.10, 0.86), (0.53, 0.38, 0.86)),   # VERA: frosted glass
+    'stadium/drake.pal':             ((0.60, 0.12, 0.72), (0.50, 0.40, 0.70)),   # VARRICK: slate air base
+    'stadium/wallace.pal':           ((0.08, 0.06, 0.50), (0.48, 0.55, 0.78)),   # AUREL: charcoal, Halcyon teal
+    'stadium/aqua.pal':              ((0.58, 0.10, 0.70), (0.52, 0.45, 0.75)),   # Halcyon teal
+    'stadium/magma.pal':             ((0.06, 0.12, 0.62), (0.05, 0.80, 0.92)),   # Covenant embers
+    'stadium/battle_frontier.pal':   ((0.08, 0.08, 0.80), (0.09, 0.22, 0.75)),   # the Circuit / link: plain ash
+}
+
+
+def scene(c, bg, ring):
+    if c == (0, 0, 0): return c
+    h, s, v = hsv(c)
+    if s < 0.08 and v < 0.25: return c                    # near-black marks stay
+    hh, ss, vs = bg if s < 0.25 else ring
+    return rgb(hh, min(1, ss * (0.6 + s)), v * vs)
+
+
 def run():
+    for f, (bg, ring) in SCENES.items():
+        src = subprocess.run(['git', 'show', '%s:%s%s' % (REV, ROOT, f)], capture_output=True, text=True, check=True).stdout
+        lines = src.replace('\r', '').split('\n')
+        n = int(lines[2])
+        cols = [tuple(int(x) for x in lines[3 + i].split()) for i in range(n)]
+        out = [scene(c, bg, ring) for c in cols]
+        open(ROOT + f, 'w', newline='\r\n').write('JASC-PAL\n0100\n%d\n' % n + ''.join('%d %d %d\n' % c for c in out))
+        print('wrote', f)
     for f, rule in FILES.items():
         src = subprocess.run(['git', 'show', '%s:%s%s' % (REV, ROOT, f)], capture_output=True, text=True, check=True).stdout
         lines = src.replace('\r', '').split('\n')
