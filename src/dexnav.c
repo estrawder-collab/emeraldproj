@@ -2224,8 +2224,18 @@ static void PrintCurrentSpeciesInfo(void)
     PutWindowTilemap(WINDOW_INFO);
 }
 
+bool32 AshenRoamerHint(u8 *dst); // ashen_roamer.c
+
 static void PrintMapName(void)
 {
+    // Ashen Requiem: while the legend roams, the bar says where it is instead of this map's name
+    if (AshenRoamerHint(gStringVar3) && GetStringWidth(FONT_SMALL_NARROW, gStringVar3, 0) <= 124)
+    {
+        AddTextPrinterParameterized3(WINDOW_REGISTERED, FONT_SMALL_NARROW, 206 - GetStringWidth(FONT_SMALL_NARROW, gStringVar3, 0),
+                                     2, sFontColor_White, 0, gStringVar3);
+        CopyWindowToVram(WINDOW_REGISTERED, 3);
+        return;
+    }
     GetMapName(gStringVar3, GetCurrentRegionMapSectionId(), 0);
     AddTextPrinterParameterized3(WINDOW_REGISTERED, FONT_NORMAL, 108 +
                                  GetStringRightAlignXOffset(1, gStringVar3, MAP_NAME_LENGTH * GetFontAttribute(1, FONTATTR_MAX_LETTER_WIDTH)),

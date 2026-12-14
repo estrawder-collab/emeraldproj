@@ -349,6 +349,7 @@ Skyway_Text_LetterPlain:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 Skyway_OnTransitionPhoto::
+	call Skyway_OnTransitionExhibit3
 	setvar VAR_0x8004, 5
 	special AshenPhotoTest
 	goto_if_eq VAR_RESULT, FALSE, Skyway_OnTransitionPhotoEnd
@@ -833,3 +834,42 @@ Skyway_Text_TamsinDone:
 	.string "listen. Some of them cry.$"
 
 @ <<< sirens
+
+@ >>> exhibits (tools/ashen/gen_strays.py)
+Skyway_OnTransitionExhibit3::
+	setvar VAR_0x8004, 3
+	special AshenExhibitTest
+	goto_if_eq VAR_RESULT, FALSE, Skyway_OnTransitionExhibit3End
+	setflag FLAG_TEMP_1A
+Skyway_OnTransitionExhibit3End::
+	return
+
+Skyway_EventScript_Exhibit3::
+	lock
+	msgbox Skyway_Text_Exhibit3Open, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox Skyway_Text_Exhibit3Shows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 3
+	special AshenExhibitSet
+	removeobject LOCALID_EXHIBIT_3_SKYWAY
+	msgbox Skyway_Text_Exhibit3Taken, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_Text_Exhibit3Open:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
+	.string "museum tag tied to the strap:\l"
+	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "miner's carbide lamp, the kind\l"
+	.string "the first pylon crews wore on the\n"
+	.string "cliffs.$"
+
+Skyway_Text_Exhibit3Shows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The tag says “THE MINER'S LAMP”.\n"
+	.string "Somebody wrote under it: “NOT FOR\l"
+	.string "THE SKIP. T.”$"
+
+Skyway_Text_Exhibit3Taken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You pack it carefully away.$"
+
+@ <<< exhibits

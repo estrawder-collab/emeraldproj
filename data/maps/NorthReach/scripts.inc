@@ -409,3 +409,14 @@ NorthReach_Text_CelebiAppears:
 NorthReach_Text_CelebiStays:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}CELEBI drifts back to the youngest\n"
 	.string "tree and hums to it.$"
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+NorthReach_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, NorthReach_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+NorthReach_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer

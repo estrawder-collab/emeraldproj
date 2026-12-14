@@ -84,6 +84,8 @@ CHAPTERS = [
         ('THE ROSE WINDOW', 'goto_if_eq VAR_ASHEN_GLASS, 0,', ['{STR_VAR_1} of ODILE\'s 6 window panels found.'], 'setvar VAR_0x8004, 18\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE WEIGH-IN', 'goto_if_eq VAR_ASHEN_FISH, 0,', ['Your heaviest winner on BRISBY\'s scale: {STR_VAR_3}.'], 'special AshenFishRecord'),
         ('THE GAUNTLET', 'goto_if_eq VAR_ASHEN_GAUNTLET, 0,', ['Most bosses beaten in one GAUNTLET: {STR_VAR_1} of 6.'], 'special AshenGauntletBest\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE LOST EXHIBITS', 'goto_if_eq VAR_ASHEN_EXHIBITS, 0,', ['{STR_VAR_1} of TOMAS\'s 6 exhibits found.'], 'setvar VAR_0x8004, 19\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE DAILY BOUT', 'goto_if_eq VAR_ASHEN_CHALLENGE_WINS, 0,', ['ORLEN\'s daily bouts won: {STR_VAR_1}.'], 'buffernumberstring STR_VAR_1, VAR_ASHEN_CHALLENGE_WINS'),
         ('THE LONG TRADE', 'goto_if_eq VAR_ASHEN_BARTER, 0,', ['{STR_VAR_1} of the 7 trades made.'], 'setvar VAR_0x8004, 12\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
     ]),
 ]
@@ -135,6 +137,7 @@ void AshenLedgerCount(void)
     case 16: r = AshenLedgerBits(VarGet(VAR_ASHEN_SIRENS), 6); break;
     case 17: r = AshenLedgerBits(AshenGrottoFoundMask(), 6); break;
     case 18: r = AshenLedgerBits(VarGet(VAR_ASHEN_GLASS), 6); break;
+    case 19: r = AshenLedgerBits(VarGet(VAR_ASHEN_EXHIBITS), 6); break;
     }
     gSpecialVar_Result = r;
 }

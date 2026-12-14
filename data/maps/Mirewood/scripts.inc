@@ -418,3 +418,14 @@ Mirewood_Text_PecharuntAppears:
 Mirewood_Text_PecharuntStays:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}PECHARUNT giggles and sinks back\n"
 	.string "into its shell.$"
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+Mirewood_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, Mirewood_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+Mirewood_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer

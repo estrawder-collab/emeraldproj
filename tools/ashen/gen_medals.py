@@ -68,6 +68,11 @@ MEDALS = [
     ('ROSE WINDOW', 'Bring ODILE all six window panels.', '(VarGet(VAR_ASHEN_GLASS) >> 14) & 1'),
     ('BIG CATCH', 'Win BRISBY\'s weigh-in on FLOODGATE ROAD.', '(VarGet(VAR_ASHEN_FISH) >> 15) & 1'),
     ('THE GAUNTLET', 'Beat the CIRCUIT\'s GAUNTLET.', '(VarGet(VAR_ASHEN_GAUNTLET) >> 4) & 1'),
+    # round 17
+    ('CURATOR', 'Bring TOMAS all six lost exhibits.', '(VarGet(VAR_ASHEN_EXHIBITS) >> 14) & 1'),
+    ('LEGEND ON THE ROAD', 'Catch the roaming legend.', '(VarGet(VAR_ASHEN_ROAMER) >> 5) & 1'),
+    ('BY THE RULES', 'Win seven of ORLEN\'s daily bouts.', 'VarGet(VAR_ASHEN_CHALLENGE_WINS) >= 7'),
+    ('GREEN THUMB', 'Turn over WILLA\'s greenhouse beds.', 'VarGet(VAR_ASHEN_GREENHOUSE) & 1'),
 ]
 
 

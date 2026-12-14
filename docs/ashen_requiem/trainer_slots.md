@@ -237,3 +237,7 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_WARREN | TRAINER_STACK_RENA | Cooling Stack (SEAL: Halcyon site engineer) |
 | TRAINER_KEIRA | TRAINER_STACK_MAGDA | Cooling Stack (BURN: Stoker Magda) |
 | TRAINER_JENNIFER | TRAINER_STACK_TARRANT | Cooling Stack (SEAL: Chief Engineer Tarrant) |
+| TRAINER_GARRET | TRAINER_CHALLENGE_A | Brineworks, the daily bout (ORLEN) |
+| TRAINER_LUIS | TRAINER_CHALLENGE_B | Brineworks, the daily bout (ORLEN) |
+| TRAINER_SPENCER | TRAINER_CHALLENGE_C | Brineworks, the daily bout (ORLEN) |
+| TRAINER_ROLAND | TRAINER_CHALLENGE_D | Brineworks, the daily bout (ORLEN) |

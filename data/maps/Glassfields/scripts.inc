@@ -363,6 +363,7 @@ Glassfields_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 Glassfields_OnTransitionStray::
+	call Glassfields_OnTransitionRoamer
 	call Glassfields_OnTransitionGlass
 	call Glassfields_OnTransitionVigil
 	call Glassfields_OnTransitionToy
@@ -708,3 +709,14 @@ Glassfields_Text_GlassTaken:
 	.string "carry it with you.$"
 
 @ <<< glass
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+Glassfields_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+Glassfields_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer

@@ -205,6 +205,7 @@ WitheredWalk_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 WitheredWalk_OnTransitionStray::
+	call WitheredWalk_OnTransitionRoamer
 	call WitheredWalk_OnTransitionVigil
 	setvar VAR_0x8004, 0
 	special AshenStrayTest
@@ -497,3 +498,14 @@ WitheredWalk_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+WitheredWalk_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+WitheredWalk_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer

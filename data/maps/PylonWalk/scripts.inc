@@ -161,6 +161,7 @@ PylonWalk_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 PylonWalk_OnTransitionStray::
+	call PylonWalk_OnTransitionRoamer
 	setvar VAR_0x8004, 4
 	special AshenStrayTest
 	goto_if_eq VAR_RESULT, FALSE, PylonWalk_OnTransitionStrayEnd
@@ -479,3 +480,14 @@ PylonWalk_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+PylonWalk_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, PylonWalk_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+PylonWalk_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer

@@ -619,6 +619,58 @@ void AshenGlassNextReward(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE LOST EXHIBITS (tools/ashen/gen_exhibits.py). VAR_ASHEN_EXHIBITS: bits 0-5 found, 8-13 paid for, 14 done.
+#define ASHEN_EXHIBIT_COUNT 6
+
+static u32 CountExhibits(u32 v, u32 shift)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ASHEN_EXHIBIT_COUNT; i++)
+        n += (v >> (i + shift)) & 1;
+    return n;
+}
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenExhibitTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_EXHIBITS) >> gSpecialVar_0x8004) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenExhibitSet(void)
+{
+    VarSet(VAR_ASHEN_EXHIBITS, VarGet(VAR_ASHEN_EXHIBITS) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = prints found, VAR_0x8005 = the first one still out (ASHEN_EXHIBIT_COUNT if none)
+void AshenExhibitFound(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_EXHIBITS);
+    gSpecialVar_Result = CountExhibits(v, 0);
+    for (i = 0; i < ASHEN_EXHIBIT_COUNT && ((v >> i) & 1); i++)
+        ;
+    gSpecialVar_0x8005 = i;
+}
+
+// VAR_RESULT = the first print found but not paid for (marked paid now), ASHEN_EXHIBIT_COUNT if none;
+// VAR_0x8005 = how many are paid for after this
+void AshenExhibitNextReward(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_EXHIBITS);
+    for (i = 0; i < ASHEN_EXHIBIT_COUNT; i++)
+    {
+        if (((v >> i) & 1) && !((v >> (i + 8)) & 1))
+        {
+            v |= 1 << (i + 8);
+            VarSet(VAR_ASHEN_EXHIBITS, v);
+            break;
+        }
+    }
+    gSpecialVar_Result = i;
+    gSpecialVar_0x8005 = CountExhibits(v, 8);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
 void AshenReturnCaught(void);
 u32 AshenGrottoFoundMask(void);
@@ -663,6 +715,7 @@ void AshenLedgerCount(void)
     case 16: r = AshenLedgerBits(VarGet(VAR_ASHEN_SIRENS), 6); break;
     case 17: r = AshenLedgerBits(AshenGrottoFoundMask(), 6); break;
     case 18: r = AshenLedgerBits(VarGet(VAR_ASHEN_GLASS), 6); break;
+    case 19: r = AshenLedgerBits(VarGet(VAR_ASHEN_EXHIBITS), 6); break;
     }
     gSpecialVar_Result = r;
 }

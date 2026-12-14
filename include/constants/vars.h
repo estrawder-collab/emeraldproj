@@ -119,11 +119,11 @@
 #define VAR_ASHEN_GROTTOS                                0x4061 // Ashen Requiem: HIDDEN GROTTOS (met 0-2, item 4-6, found 8-10)
 #define VAR_CIRCUIT_BEST_RENTAL                          0x4062 // Ashen Requiem: best Ashen Circuit rental streak
 #define VAR_ROUTE104_STATE                               0x4063
-#define VAR_ROUTE105_STATE                               0x4064 // Unused Var
-#define VAR_ROUTE106_STATE                               0x4065 // Unused Var
-#define VAR_ROUTE107_STATE                               0x4066 // Unused Var
-#define VAR_ROUTE108_STATE                               0x4067 // Unused Var
-#define VAR_ROUTE109_STATE                               0x4068 // Unused Var
+#define VAR_ASHEN_ROAMER                                 0x4064 // Ashen Requiem: roaming legend (route 0-3, placed 4, caught 5, visited 6)
+#define VAR_ASHEN_NO_BAG                                 0x4065 // Ashen Requiem: B_VAR_NO_BAG_USE (the daily bout)
+#define VAR_ASHEN_CHALLENGE_WINS                         0x4066 // Ashen Requiem: daily bouts won
+#define VAR_ASHEN_GREENHOUSE                             0x4067 // Ashen Requiem: the greenhouse (restored 0, seeds 8-15)
+#define VAR_ASHEN_EXHIBITS                               0x4068 // Ashen Requiem: THE LOST EXHIBITS (found 0-5, paid 8-13, done 14)
 #define VAR_ROUTE110_STATE                               0x4069
 #define VAR_ROUTE111_STATE                               0x406A // Unused Var
 #define VAR_ROUTE112_STATE                               0x406B // Unused Var

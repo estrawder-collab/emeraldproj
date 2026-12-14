@@ -213,10 +213,22 @@ gSpecials::
 	def_special AshenGlassSet
 	def_special AshenGlassFound
 	def_special AshenGlassNextReward
+	def_special AshenExhibitTest
+	def_special AshenExhibitSet
+	def_special AshenExhibitFound
+	def_special AshenExhibitNextReward
 	def_special AshenFishToday
 	def_special AshenFishWeigh
 	def_special AshenFishRecord
 	def_special AshenFishPrize
+	def_special AshenRoamerHere
+	def_special AshenRoamerFled
+	def_special AshenRoamerCaught
+	def_special AshenChallengeToday
+	def_special AshenChallengeCheck
+	def_special AshenChallengeArm
+	def_special AshenChallengePrize
+	def_special AshenGreenhouseSeed
 	def_special AshenToyTest
 	def_special AshenToySet
 	def_special AshenToyFound

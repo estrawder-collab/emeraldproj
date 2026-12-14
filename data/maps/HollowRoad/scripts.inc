@@ -397,6 +397,7 @@ HollowRoad_Text_BountyEarly:
 
 @ >>> vigil (tools/ashen/gen_strays.py)
 HollowRoad_OnTransitionVigil::
+	call HollowRoad_OnTransitionRoamer
 	call HollowRoad_OnTransitionGlass
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT
 	setvar VAR_0x8004, 4
@@ -572,3 +573,14 @@ HollowRoad_Text_GlassTaken:
 	.string "carry it with you.$"
 
 @ <<< glass
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+HollowRoad_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, HollowRoad_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+HollowRoad_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer

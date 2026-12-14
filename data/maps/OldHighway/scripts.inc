@@ -350,6 +350,7 @@ OldHighway_Text_GaleDone:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 OldHighway_OnTransitionPhoto::
+	call OldHighway_OnTransitionRoamer
 	call OldHighway_OnTransitionVigil
 	setvar VAR_0x8004, 3
 	special AshenPhotoTest
@@ -695,3 +696,14 @@ OldHighway_Text_KidSeal2:
 	.string "forever.$"
 
 @ <<< requiem towns 2
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+OldHighway_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, OldHighway_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+OldHighway_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer

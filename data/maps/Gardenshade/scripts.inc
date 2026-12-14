@@ -8,6 +8,7 @@ Gardenshade_MapScripts::
 
 @ postgame: Fern's crew has broken the concrete off the tunnel (8,1); its warp leads to MIREWOOD (gen_postgame_mire.py)
 Gardenshade_OnLoad:
+	call Gardenshade_OnLoadGreenhouse
 	goto_if_lt VAR_ASHEN_STORY, 39, Gardenshade_OnLoadEnd
 	setmetatile 8, 1, METATILE_General_CaveEntrance_Bottom, FALSE
 Gardenshade_OnLoadEnd:
@@ -407,6 +408,7 @@ Gardenshade_Text_LetterPlain:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 Gardenshade_OnTransitionPhoto::
+	call Gardenshade_OnTransitionGreenhouse
 	call Gardenshade_OnTransitionSiren
 	setvar VAR_0x8004, 1
 	special AshenPhotoTest
@@ -1140,3 +1142,202 @@ Gardenshade_Text_SirenOn:
 	.string "waiting.$"
 
 @ <<< sirens
+
+@ >>> greenhouse (tools/ashen/gen_strays.py)
+Gardenshade_OnLoadGreenhouse::
+	call Gardenshade_GreenhouseTest
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_OnLoadGreenhouseEnd
+	setmetatile 3, 5, 0x14b, TRUE
+	setmetatile 4, 5, 0x14c, TRUE
+	setmetatile 5, 5, 0x14c, TRUE
+	setmetatile 6, 5, 0x14c, TRUE
+	setmetatile 7, 5, 0x14d, TRUE
+	setmetatile 3, 7, 0x14b, TRUE
+	setmetatile 4, 7, 0x14c, TRUE
+	setmetatile 5, 7, 0x14c, TRUE
+	setmetatile 6, 7, 0x14c, TRUE
+	setmetatile 7, 7, 0x14d, TRUE
+Gardenshade_OnLoadGreenhouseEnd::
+	return
+
+Gardenshade_OnTransitionGreenhouse::
+	setflag FLAG_TEMP_1B
+	call Gardenshade_GreenhouseTest
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_OnTransitionGreenhouseEnd
+	clearflag FLAG_TEMP_1B
+Gardenshade_OnTransitionGreenhouseEnd::
+	return
+
+@ VAR_RESULT = TRUE once the beds are turned over (bit 0 of VAR_ASHEN_GREENHOUSE; the var is only ever 0 or odd)
+Gardenshade_GreenhouseTest::
+	setvar VAR_RESULT, FALSE
+	goto_if_eq VAR_ASHEN_GREENHOUSE, 0, Gardenshade_GreenhouseTestEnd
+	setvar VAR_RESULT, TRUE
+Gardenshade_GreenhouseTestEnd::
+	return
+
+Gardenshade_EventScript_Willa::
+	lock
+	faceplayer
+	call Gardenshade_GreenhouseTest
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_EventScript_WillaSeed
+	goto_if_ge VAR_ASHEN_STORY, 11, Gardenshade_EventScript_WillaAsk
+	msgbox Gardenshade_Text_WillaBefore, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_WillaAsk::
+	msgbox Gardenshade_Text_WillaAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Gardenshade_EventScript_WillaLater
+	msgbox Gardenshade_Text_WillaWork, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setvar VAR_ASHEN_GREENHOUSE, 1
+	setmetatile 3, 5, 0x14b, TRUE
+	setmetatile 4, 5, 0x14c, TRUE
+	setmetatile 5, 5, 0x14c, TRUE
+	setmetatile 6, 5, 0x14c, TRUE
+	setmetatile 7, 5, 0x14d, TRUE
+	setmetatile 3, 7, 0x14b, TRUE
+	setmetatile 4, 7, 0x14c, TRUE
+	setmetatile 5, 7, 0x14c, TRUE
+	setmetatile 6, 7, 0x14c, TRUE
+	setmetatile 7, 7, 0x14d, TRUE
+	special DrawWholeMapView
+	clearflag FLAG_TEMP_1B
+	addobject LOCALID_GREENHOUSE_TREE_1
+	addobject LOCALID_GREENHOUSE_TREE_2
+	addobject LOCALID_GREENHOUSE_TREE_3
+	addobject LOCALID_GREENHOUSE_TREE_4
+	addobject LOCALID_GREENHOUSE_TREE_5
+	addobject LOCALID_GREENHOUSE_TREE_6
+	playse SE_M_DIG
+	waitse
+	fadescreen FADE_FROM_BLACK
+	msgbox Gardenshade_Text_WillaDone, MSGBOX_DEFAULT
+	goto Gardenshade_EventScript_WillaSeed
+	end
+
+Gardenshade_EventScript_WillaLater::
+	msgbox Gardenshade_Text_WillaLater, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_WillaSeed::
+	goto_if_set FLAG_DAILY_ASHEN_GREENHOUSE, Gardenshade_EventScript_WillaTomorrow
+	msgbox Gardenshade_Text_WillaSeedIntro, MSGBOX_DEFAULT
+	special AshenGreenhouseSeed
+	goto_if_eq VAR_RESULT, 0, Gardenshade_EventScript_WillaSeed0
+	goto_if_eq VAR_RESULT, 1, Gardenshade_EventScript_WillaSeed1
+	goto_if_eq VAR_RESULT, 2, Gardenshade_EventScript_WillaSeed2
+	goto_if_eq VAR_RESULT, 3, Gardenshade_EventScript_WillaSeed3
+	goto_if_eq VAR_RESULT, 4, Gardenshade_EventScript_WillaSeed4
+	goto_if_eq VAR_RESULT, 5, Gardenshade_EventScript_WillaSeed5
+	goto_if_eq VAR_RESULT, 6, Gardenshade_EventScript_WillaSeed6
+	goto_if_eq VAR_RESULT, 7, Gardenshade_EventScript_WillaSeed7
+	goto Gardenshade_EventScript_WillaSeed0
+
+Gardenshade_EventScript_WillaSeed0::
+	giveitem ITEM_LUM_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_WillaFull
+	goto Gardenshade_EventScript_WillaGot
+
+Gardenshade_EventScript_WillaSeed1::
+	giveitem ITEM_SITRUS_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_WillaFull
+	goto Gardenshade_EventScript_WillaGot
+
+Gardenshade_EventScript_WillaSeed2::
+	giveitem ITEM_LIECHI_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_WillaFull
+	goto Gardenshade_EventScript_WillaGot
+
+Gardenshade_EventScript_WillaSeed3::
+	giveitem ITEM_GANLON_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_WillaFull
+	goto Gardenshade_EventScript_WillaGot
+
+Gardenshade_EventScript_WillaSeed4::
+	giveitem ITEM_SALAC_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_WillaFull
+	goto Gardenshade_EventScript_WillaGot
+
+Gardenshade_EventScript_WillaSeed5::
+	giveitem ITEM_PETAYA_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_WillaFull
+	goto Gardenshade_EventScript_WillaGot
+
+Gardenshade_EventScript_WillaSeed6::
+	giveitem ITEM_APICOT_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_WillaFull
+	goto Gardenshade_EventScript_WillaGot
+
+Gardenshade_EventScript_WillaSeed7::
+	giveitem ITEM_STARF_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_WillaFull
+	goto Gardenshade_EventScript_WillaGot
+
+Gardenshade_EventScript_WillaGot::
+	setflag FLAG_DAILY_ASHEN_GREENHOUSE
+	addvar VAR_ASHEN_GREENHOUSE, 256
+	msgbox Gardenshade_Text_WillaPlant, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_WillaFull::
+	release
+	end
+
+Gardenshade_EventScript_WillaTomorrow::
+	msgbox Gardenshade_Text_WillaTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Text_WillaBefore:
+	.string "WILLA: This was the CINDERHALL\n"
+	.string "GREENHOUSE. Sixty years of\l"
+	.string "seedlings, and the glass came\n"
+	.string "down in one night.\p"
+	.string "Nobody will let me plant until we\n"
+	.string "know what's in the soil. FERN's\l"
+	.string "testing it now.$"
+
+Gardenshade_Text_WillaAsk:
+	.string "WILLA: FERN's report is out! The\n"
+	.string "poison's in the dust, not the\l"
+	.string "soil underneath.\p"
+	.string "If we turn the beds over, they'll\n"
+	.string "grow again. Will you lend me your\l"
+	.string "back for an hour?$"
+
+Gardenshade_Text_WillaWork:
+	.string "WILLA: Grab a spade! Top layer\n"
+	.string "off, into the sacks, good earth\l"
+	.string "up.$"
+
+Gardenshade_Text_WillaDone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The two beds are dark, wet soil\n"
+	.string "again.\p"
+	.string "WILLA: Look at that. Plant\n"
+	.string "anything you like here. I'll keep\l"
+	.string "the weeds off.$"
+
+Gardenshade_Text_WillaLater:
+	.string "WILLA: When you've the time,\n"
+	.string "then.$"
+
+Gardenshade_Text_WillaSeedIntro:
+	.string "WILLA: I saved seeds from the old\n"
+	.string "greenhouse. One a day, and\l"
+	.string "they're the rare ones.$"
+
+Gardenshade_Text_WillaPlant:
+	.string "WILLA: Plant it in my beds and\n"
+	.string "it'll come up strong.$"
+
+Gardenshade_Text_WillaTomorrow:
+	.string "WILLA: That's today's seed gone.\n"
+	.string "The beds are yours, though. Water\l"
+	.string "them!$"
+
+@ <<< greenhouse

@@ -143,6 +143,14 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_ROUTE_123_SITRUS   88
 #define BERRY_TREE_ROUTE_123_RAWST    89
 
+// Ashen Requiem: the Gardenshade greenhouse (gen_greenhouse.py)
+#define BERRY_TREE_ASHEN_GREENHOUSE_1 100
+#define BERRY_TREE_ASHEN_GREENHOUSE_2 101
+#define BERRY_TREE_ASHEN_GREENHOUSE_3 102
+#define BERRY_TREE_ASHEN_GREENHOUSE_4 103
+#define BERRY_TREE_ASHEN_GREENHOUSE_5 104
+#define BERRY_TREE_ASHEN_GREENHOUSE_6 105
+
 // Remainder are unused
 
 #define BERRY_TREES_COUNT 128

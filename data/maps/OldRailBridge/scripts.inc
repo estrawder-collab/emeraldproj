@@ -498,6 +498,7 @@ OldRailBridge_Text_AdvocateDone:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 OldRailBridge_OnTransitionPhoto::
+	call OldRailBridge_OnTransitionRoamer
 	setvar VAR_0x8004, 0
 	special AshenPhotoTest
 	goto_if_eq VAR_RESULT, FALSE, OldRailBridge_OnTransitionPhotoEnd
@@ -685,3 +686,14 @@ OldRailBridge_Text_ScavengerSeal2:
 	.string "them, just in case.$"
 
 @ <<< requiem towns 2
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+OldRailBridge_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, OldRailBridge_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+OldRailBridge_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer

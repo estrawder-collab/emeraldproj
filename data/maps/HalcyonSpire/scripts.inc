@@ -1051,3 +1051,114 @@ HalcyonSpire_Text_DockerSeal2:
 	.string "lemons.$"
 
 @ <<< requiem towns 2
+
+@ >>> exhibits (tools/ashen/gen_strays.py)
+HalcyonSpire_OnTransitionExhibit0::
+	setvar VAR_0x8004, 0
+	special AshenExhibitTest
+	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_OnTransitionExhibit0End
+	setflag FLAG_TEMP_1A
+HalcyonSpire_OnTransitionExhibit0End::
+	return
+
+HalcyonSpire_EventScript_Exhibit0::
+	lock
+	msgbox HalcyonSpire_Text_Exhibit0Open, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox HalcyonSpire_Text_Exhibit0Shows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	special AshenExhibitSet
+	removeobject LOCALID_EXHIBIT_0_HALCYON_SPIRE
+	msgbox HalcyonSpire_Text_Exhibit0Taken, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Text_Exhibit0Open:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
+	.string "museum tag tied to the strap:\l"
+	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "brass lantern with a cracked\l"
+	.string "green chimney. The label: the\n"
+	.string "first gas lamp lit in CINDERHALL.$"
+
+HalcyonSpire_Text_Exhibit0Shows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The tag says “THE FIRST LANTERN”.\n"
+	.string "Somebody wrote under it: “NOT FOR\l"
+	.string "THE SKIP. T.”$"
+
+HalcyonSpire_Text_Exhibit0Taken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You pack it carefully away.$"
+
+HalcyonSpire_OnTransitionExhibit1::
+	setvar VAR_0x8004, 1
+	special AshenExhibitTest
+	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_OnTransitionExhibit1End
+	setflag FLAG_TEMP_1B
+HalcyonSpire_OnTransitionExhibit1End::
+	return
+
+HalcyonSpire_EventScript_Exhibit1::
+	lock
+	msgbox HalcyonSpire_Text_Exhibit1Open, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox HalcyonSpire_Text_Exhibit1Shows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 1
+	special AshenExhibitSet
+	removeobject LOCALID_EXHIBIT_1_HALCYON_SPIRE
+	msgbox HalcyonSpire_Text_Exhibit1Taken, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Text_Exhibit1Open:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
+	.string "museum tag tied to the strap:\l"
+	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "ship's bell, green with age, the\l"
+	.string "ferry's name still raised on the\n"
+	.string "rim.$"
+
+HalcyonSpire_Text_Exhibit1Shows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The tag says “THE FERRY BELL”.\n"
+	.string "Somebody wrote under it: “NOT FOR\l"
+	.string "THE SKIP. T.”$"
+
+HalcyonSpire_Text_Exhibit1Taken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You pack it carefully away.$"
+
+HalcyonSpire_OnTransitionExhibit5::
+	setvar VAR_0x8004, 5
+	special AshenExhibitTest
+	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_OnTransitionExhibit5End
+	setflag FLAG_TEMP_1C
+HalcyonSpire_OnTransitionExhibit5End::
+	return
+
+HalcyonSpire_EventScript_Exhibit5::
+	lock
+	msgbox HalcyonSpire_Text_Exhibit5Open, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox HalcyonSpire_Text_Exhibit5Shows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenExhibitSet
+	removeobject LOCALID_EXHIBIT_5_HALCYON_SPIRE
+	msgbox HalcyonSpire_Text_Exhibit5Taken, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Text_Exhibit5Open:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
+	.string "museum tag tied to the strap:\l"
+	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "framed photograph of forty\l"
+	.string "families on a bare hill,\n"
+	.string "squinting into the sun.$"
+
+HalcyonSpire_Text_Exhibit5Shows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The tag says “THE FOUNDERS'\n"
+	.string "PHOTOGRAPH”. Somebody wrote under\l"
+	.string "it: “NOT FOR THE SKIP. T.”$"
+
+HalcyonSpire_Text_Exhibit5Taken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You pack it carefully away.$"
+
+@ <<< exhibits

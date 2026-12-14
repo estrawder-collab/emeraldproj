@@ -1114,4 +1114,8 @@
 #endif
 #define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
 
+#define TRAINER_CHALLENGE_A TRAINER_GARRET // Ashen Requiem: the daily bout
+#define TRAINER_CHALLENGE_B TRAINER_LUIS // Ashen Requiem: the daily bout
+#define TRAINER_CHALLENGE_C TRAINER_SPENCER // Ashen Requiem: the daily bout
+#define TRAINER_CHALLENGE_D TRAINER_ROLAND // Ashen Requiem: the daily bout
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

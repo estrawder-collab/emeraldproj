@@ -255,3 +255,280 @@ HalcyonSpire_Museum_Text_SurvivorSeal2:
 	.string "word.$"
 
 @ <<< requiem towns 2
+
+@ >>> exhibits (tools/ashen/gen_strays.py)
+HalcyonSpire_Museum_EventScript_Tomas::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 14
+	special AshenExhibitTest
+	goto_if_eq VAR_RESULT, TRUE, HalcyonSpire_Museum_EventScript_TomasDone
+HalcyonSpire_Museum_EventScript_TomasLoop::
+	special AshenExhibitNextReward
+	goto_if_eq VAR_RESULT, 6, HalcyonSpire_Museum_EventScript_TomasCount
+	copyvar VAR_0x8009, VAR_0x8005   @ giveitem uses 0x8006 and 0x8007
+	goto_if_eq VAR_RESULT, 0, HalcyonSpire_Museum_EventScript_TomasThank0
+	goto_if_eq VAR_RESULT, 1, HalcyonSpire_Museum_EventScript_TomasThank1
+	goto_if_eq VAR_RESULT, 2, HalcyonSpire_Museum_EventScript_TomasThank2
+	goto_if_eq VAR_RESULT, 3, HalcyonSpire_Museum_EventScript_TomasThank3
+	goto_if_eq VAR_RESULT, 4, HalcyonSpire_Museum_EventScript_TomasThank4
+	goto_if_eq VAR_RESULT, 5, HalcyonSpire_Museum_EventScript_TomasThank5
+	end
+
+HalcyonSpire_Museum_EventScript_TomasThank0::
+	msgbox HalcyonSpire_Museum_Text_TomasThank0, MSGBOX_DEFAULT
+	goto HalcyonSpire_Museum_EventScript_TomasPay
+
+HalcyonSpire_Museum_EventScript_TomasThank1::
+	msgbox HalcyonSpire_Museum_Text_TomasThank1, MSGBOX_DEFAULT
+	goto HalcyonSpire_Museum_EventScript_TomasPay
+
+HalcyonSpire_Museum_EventScript_TomasThank2::
+	msgbox HalcyonSpire_Museum_Text_TomasThank2, MSGBOX_DEFAULT
+	goto HalcyonSpire_Museum_EventScript_TomasPay
+
+HalcyonSpire_Museum_EventScript_TomasThank3::
+	msgbox HalcyonSpire_Museum_Text_TomasThank3, MSGBOX_DEFAULT
+	goto HalcyonSpire_Museum_EventScript_TomasPay
+
+HalcyonSpire_Museum_EventScript_TomasThank4::
+	msgbox HalcyonSpire_Museum_Text_TomasThank4, MSGBOX_DEFAULT
+	goto HalcyonSpire_Museum_EventScript_TomasPay
+
+HalcyonSpire_Museum_EventScript_TomasThank5::
+	msgbox HalcyonSpire_Museum_Text_TomasThank5, MSGBOX_DEFAULT
+	goto HalcyonSpire_Museum_EventScript_TomasPay
+
+HalcyonSpire_Museum_EventScript_TomasPay::
+	goto_if_eq VAR_0x8009, 1, HalcyonSpire_Museum_EventScript_TomasPay1
+	goto_if_eq VAR_0x8009, 2, HalcyonSpire_Museum_EventScript_TomasPay2
+	goto_if_eq VAR_0x8009, 3, HalcyonSpire_Museum_EventScript_TomasPay3
+	goto_if_eq VAR_0x8009, 4, HalcyonSpire_Museum_EventScript_TomasPay4
+	goto_if_eq VAR_0x8009, 5, HalcyonSpire_Museum_EventScript_TomasPay5
+	goto_if_eq VAR_0x8009, 6, HalcyonSpire_Museum_EventScript_TomasPay6
+	end
+
+HalcyonSpire_Museum_EventScript_TomasPay1::
+	giveitem ITEM_NUGGET
+	goto HalcyonSpire_Museum_EventScript_TomasLoop
+
+HalcyonSpire_Museum_EventScript_TomasPay2::
+	giveitem ITEM_RARE_CANDY, 2
+	goto HalcyonSpire_Museum_EventScript_TomasLoop
+
+HalcyonSpire_Museum_EventScript_TomasPay3::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto HalcyonSpire_Museum_EventScript_TomasLoop
+
+HalcyonSpire_Museum_EventScript_TomasPay4::
+	giveitem ITEM_BIG_PEARL
+	goto HalcyonSpire_Museum_EventScript_TomasLoop
+
+HalcyonSpire_Museum_EventScript_TomasPay5::
+	giveitem ITEM_PP_UP, 2
+	goto HalcyonSpire_Museum_EventScript_TomasLoop
+
+HalcyonSpire_Museum_EventScript_TomasPay6::
+	giveitem ITEM_STAR_PIECE
+	goto HalcyonSpire_Museum_EventScript_TomasFinal
+
+HalcyonSpire_Museum_EventScript_TomasFinal::
+	msgbox HalcyonSpire_Museum_Text_TomasFinal, MSGBOX_DEFAULT
+	givemon SPECIES_BRONZONG, 45
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HalcyonSpire_Museum_EventScript_TomasNoRoom
+	setvar VAR_0x8004, 14
+	special AshenExhibitSet
+	playfanfare MUS_OBTAIN_ITEM
+	message HalcyonSpire_Museum_Text_TomasGotBronzong
+	waitmessage
+	waitfanfare
+	msgbox HalcyonSpire_Museum_Text_TomasBye, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasNoRoom::
+	msgbox HalcyonSpire_Museum_Text_TomasNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasCount::
+	goto_if_eq VAR_0x8005, 6, HalcyonSpire_Museum_EventScript_TomasFinal
+	special AshenExhibitFound
+	goto_if_eq VAR_RESULT, 0, HalcyonSpire_Museum_EventScript_TomasIntro
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox HalcyonSpire_Museum_Text_TomasCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, HalcyonSpire_Museum_EventScript_TomasHint0
+	goto_if_eq VAR_0x8005, 1, HalcyonSpire_Museum_EventScript_TomasHint1
+	goto_if_eq VAR_0x8005, 2, HalcyonSpire_Museum_EventScript_TomasHint2
+	goto_if_eq VAR_0x8005, 3, HalcyonSpire_Museum_EventScript_TomasHint3
+	goto_if_eq VAR_0x8005, 4, HalcyonSpire_Museum_EventScript_TomasHint4
+	goto_if_eq VAR_0x8005, 5, HalcyonSpire_Museum_EventScript_TomasHint5
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasIntro::
+	msgbox HalcyonSpire_Museum_Text_TomasIntro, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasHint0::
+	msgbox HalcyonSpire_Museum_Text_TomasHint0, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasHint1::
+	msgbox HalcyonSpire_Museum_Text_TomasHint1, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasHint2::
+	msgbox HalcyonSpire_Museum_Text_TomasHint2, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasHint3::
+	msgbox HalcyonSpire_Museum_Text_TomasHint3, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasHint4::
+	msgbox HalcyonSpire_Museum_Text_TomasHint4, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasHint5::
+	msgbox HalcyonSpire_Museum_Text_TomasHint5, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_EventScript_TomasDone::
+	msgbox HalcyonSpire_Museum_Text_TomasDone, MSGBOX_DEFAULT
+	release
+	end
+
+HalcyonSpire_Museum_Text_TomasIntro:
+	.string "TOMAS: Shh. I'm the archivist. I\n"
+	.string "was, before this place got\l"
+	.string "'renewed'.\p"
+	.string "They told me to skip the old\n"
+	.string "exhibits. The lantern, the\l"
+	.string "charter, the ferry bell. Our\n"
+	.string "whole city, in a skip.\p"
+	.string "I hid them instead, one at a\n"
+	.string "time, on my lunch breaks. In\l"
+	.string "satchels. Where nobody from\n"
+	.string "HALCYON would look.\p"
+	.string "If you find one, bring it here.\n"
+	.string "Quietly.$"
+
+HalcyonSpire_Museum_Text_TomasThank0:
+	.string "TOMAS: The first lantern. They\n"
+	.string "lit it the night the city got its\l"
+	.string "name.\p"
+	.string "TOMAS: Take this. From the\n"
+	.string "gift-shop till, which is the only\l"
+	.string "honest thing in here.$"
+
+HalcyonSpire_Museum_Text_TomasThank1:
+	.string "TOMAS: The ferry bell! Every\n"
+	.string "child in CINDERHALL rang it once\l"
+	.string "on a school trip.\p"
+	.string "TOMAS: Take this. From the\n"
+	.string "gift-shop till, which is the only\l"
+	.string "honest thing in here.$"
+
+HalcyonSpire_Museum_Text_TomasThank2:
+	.string "TOMAS: The charter. Forty\n"
+	.string "families, forty signatures.\l"
+	.string "Nobody owned the hill. They all\n"
+	.string "did.\p"
+	.string "TOMAS: Take this. From the\n"
+	.string "gift-shop till, which is the only\l"
+	.string "honest thing in here.$"
+
+HalcyonSpire_Museum_Text_TomasThank3:
+	.string "TOMAS: The miner's lamp. The\n"
+	.string "pylon crews climbed the cliffs\l"
+	.string "with these before there was a\n"
+	.string "road.\p"
+	.string "TOMAS: Take this. From the\n"
+	.string "gift-shop till, which is the only\l"
+	.string "honest thing in here.$"
+
+HalcyonSpire_Museum_Text_TomasThank4:
+	.string "TOMAS: The school flag. I know\n"
+	.string "three of those names. I carried\l"
+	.string "one of them out myself.\p"
+	.string "TOMAS: Take this. From the\n"
+	.string "gift-shop till, which is the only\l"
+	.string "honest thing in here.$"
+
+HalcyonSpire_Museum_Text_TomasThank5:
+	.string "TOMAS: The founders. Look at them\n"
+	.string "squinting. They had no idea what\l"
+	.string "they were starting.\p"
+	.string "TOMAS: Take this. From the\n"
+	.string "gift-shop till, which is the only\l"
+	.string "honest thing in here.$"
+
+HalcyonSpire_Museum_Text_TomasCount:
+	.string "TOMAS: {STR_VAR_1} of the six are\n"
+	.string "back in my cupboard.$"
+
+HalcyonSpire_Museum_Text_TomasHint0:
+	.string "TOMAS: I hid one somewhere in the\n"
+	.string "SPIRE district. Satchel with a\l"
+	.string "museum tag.$"
+
+HalcyonSpire_Museum_Text_TomasHint1:
+	.string "TOMAS: I hid one down by the\n"
+	.string "SPIRE's harbour. Satchel with a\l"
+	.string "museum tag.$"
+
+HalcyonSpire_Museum_Text_TomasHint2:
+	.string "TOMAS: I hid one along SPIRE\n"
+	.string "ROAD. Satchel with a museum tag.$"
+
+HalcyonSpire_Museum_Text_TomasHint3:
+	.string "TOMAS: I hid one up on the\n"
+	.string "SKYWAY. Satchel with a museum\l"
+	.string "tag.$"
+
+HalcyonSpire_Museum_Text_TomasHint4:
+	.string "TOMAS: I hid one deep down SPIRE\n"
+	.string "ROAD, by the old tomb. Satchel\l"
+	.string "with a museum tag.$"
+
+HalcyonSpire_Museum_Text_TomasHint5:
+	.string "TOMAS: I hid one on the SPIRE\n"
+	.string "district's east side. Satchel\l"
+	.string "with a museum tag.$"
+
+HalcyonSpire_Museum_Text_TomasFinal:
+	.string "TOMAS: All six. When the signs\n"
+	.string "come down, they go back in the\l"
+	.string "cases where they belong.\p"
+	.string "One more thing. The old museum\n"
+	.string "had a bell in the tower. When\l"
+	.string "they melted it down, something\n"
+	.string "stayed behind.\p"
+	.string "It hums when nobody's here. It's\n"
+	.string "been waiting for someone worth\l"
+	.string "following.$"
+
+HalcyonSpire_Museum_Text_TomasGotBronzong:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The museum's BRONZONG joined you!$"
+
+HalcyonSpire_Museum_Text_TomasBye:
+	.string "TOMAS: It rings at the right\n"
+	.string "moments. You'll see.$"
+
+HalcyonSpire_Museum_Text_TomasNoRoom:
+	.string "TOMAS: You've no room for it.\n"
+	.string "Make some, and come back.$"
+
+HalcyonSpire_Museum_Text_TomasDone:
+	.string "TOMAS: The cupboard's full and\n"
+	.string "the cases are waiting. Soon.$"
+
+@ <<< exhibits

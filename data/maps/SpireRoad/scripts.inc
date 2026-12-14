@@ -192,6 +192,9 @@ SpireRoad_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 SpireRoad_OnTransitionStray::
+	call SpireRoad_OnTransitionExhibit4
+	call SpireRoad_OnTransitionExhibit2
+	call SpireRoad_OnTransitionRoamer
 	call SpireRoad_OnTransitionGlass
 	setvar VAR_0x8004, 5
 	special AshenStrayTest
@@ -464,3 +467,89 @@ SpireRoad_Text_GlassTaken:
 	.string "carry it with you.$"
 
 @ <<< glass
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+SpireRoad_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, SpireRoad_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+SpireRoad_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer
+
+@ >>> exhibits (tools/ashen/gen_strays.py)
+SpireRoad_OnTransitionExhibit2::
+	setvar VAR_0x8004, 2
+	special AshenExhibitTest
+	goto_if_eq VAR_RESULT, FALSE, SpireRoad_OnTransitionExhibit2End
+	setflag FLAG_TEMP_1A
+SpireRoad_OnTransitionExhibit2End::
+	return
+
+SpireRoad_EventScript_Exhibit2::
+	lock
+	msgbox SpireRoad_Text_Exhibit2Open, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox SpireRoad_Text_Exhibit2Shows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 2
+	special AshenExhibitSet
+	removeobject LOCALID_EXHIBIT_2_SPIRE_ROAD
+	msgbox SpireRoad_Text_Exhibit2Taken, MSGBOX_DEFAULT
+	release
+	end
+
+SpireRoad_Text_Exhibit2Open:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
+	.string "museum tag tied to the strap:\l"
+	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "rolled parchment in a tin tube:\l"
+	.string "the city charter, signed by forty\n"
+	.string "founding families.$"
+
+SpireRoad_Text_Exhibit2Shows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The tag says “THE CITY CHARTER”.\n"
+	.string "Somebody wrote under it: “NOT FOR\l"
+	.string "THE SKIP. T.”$"
+
+SpireRoad_Text_Exhibit2Taken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You pack it carefully away.$"
+
+SpireRoad_OnTransitionExhibit4::
+	setvar VAR_0x8004, 4
+	special AshenExhibitTest
+	goto_if_eq VAR_RESULT, FALSE, SpireRoad_OnTransitionExhibit4End
+	setflag FLAG_TEMP_1B
+SpireRoad_OnTransitionExhibit4End::
+	return
+
+SpireRoad_EventScript_Exhibit4::
+	lock
+	msgbox SpireRoad_Text_Exhibit4Open, MSGBOX_DEFAULT
+	playse SE_DEX_PAGE
+	msgbox SpireRoad_Text_Exhibit4Shows, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 4
+	special AshenExhibitSet
+	removeobject LOCALID_EXHIBIT_4_SPIRE_ROAD
+	msgbox SpireRoad_Text_Exhibit4Taken, MSGBOX_DEFAULT
+	release
+	end
+
+SpireRoad_Text_Exhibit4Open:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
+	.string "museum tag tied to the strap:\l"
+	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "faded school flag with a flame\l"
+	.string "stitched in the corner, signed by\n"
+	.string "a whole class.$"
+
+SpireRoad_Text_Exhibit4Shows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The tag says “THE SCHOOL FLAG”.\n"
+	.string "Somebody wrote under it: “NOT FOR\l"
+	.string "THE SKIP. T.”$"
+
+SpireRoad_Text_Exhibit4Taken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You pack it carefully away.$"
+
+@ <<< exhibits

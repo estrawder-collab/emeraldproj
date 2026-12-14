@@ -876,6 +876,8 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 // Ashen Requiem: our towns' fly flags (reused Hoenn FLAG_VISITED_*, table from tools/ashen/gen_region_map.py): set when
 // the player is in the town, and for every town the story has already passed (saves made before the region map).
 #include "data/ashen_visited_towns.h"
+void AshenRoamerOnMapLoad(void); // ashen_roamer.c
+
 static void AshenSetVisitedTownFlags(void)
 {
     u32 i;
@@ -917,6 +919,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ChooseAmbientCrySpecies();
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
+    AshenRoamerOnMapLoad();
     AshenSetVisitedTownFlags();
     RunOnTransitionMapScript();
     InitMap();
@@ -990,6 +993,7 @@ static void LoadMapFromWarp(bool32 a1)
         FlagClear(FLAG_SYS_USE_FLASH);
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
+    AshenRoamerOnMapLoad();
     AshenSetVisitedTownFlags();
     RunOnTransitionMapScript();
     UpdateLocationHistoryForRoamer();

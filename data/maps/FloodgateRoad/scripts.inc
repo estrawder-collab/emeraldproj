@@ -225,6 +225,7 @@ FloodgateRoad_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 FloodgateRoad_OnTransitionStray::
+	call FloodgateRoad_OnTransitionRoamer
 	call FloodgateRoad_OnTransitionGlass
 	call FloodgateRoad_OnTransitionVigil
 	call FloodgateRoad_OnTransitionToy
@@ -762,3 +763,14 @@ FloodgateRoad_Text_WeighmasterBye:
 	.string "BRISBY: Tight lines.$"
 
 @ <<< fishing
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+FloodgateRoad_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+FloodgateRoad_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer

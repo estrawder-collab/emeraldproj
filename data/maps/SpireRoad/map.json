@@ -431,6 +431,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SpireRoad_EventScript_Glass",
       "flag": "FLAG_TEMP_1F"
+    },
+    {
+      "local_id": "LOCALID_ROAMER_SPIRE_ROAD",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_D",
+      "x": 25,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenRoamer",
+      "flag": "FLAG_TEMP_1C"
+    },
+    {
+      "local_id": "LOCALID_EXHIBIT_2_SPIRE_ROAD",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 19,
+      "y": 60,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SpireRoad_EventScript_Exhibit2",
+      "flag": "FLAG_TEMP_1A"
+    },
+    {
+      "local_id": "LOCALID_EXHIBIT_4_SPIRE_ROAD",
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 20,
+      "y": 88,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SpireRoad_EventScript_Exhibit4",
+      "flag": "FLAG_TEMP_1B"
     }
   ],
   "warp_events": [],

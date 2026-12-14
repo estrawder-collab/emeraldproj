@@ -1055,3 +1055,168 @@ Brineworks_Text_SirenOn:
 	.string "waiting.$"
 
 @ <<< sirens
+
+@ >>> challenge (tools/ashen/gen_strays.py)
+Brineworks_EventScript_Orlen::
+	lock
+	faceplayer
+	special AshenChallengeToday
+	goto_if_set FLAG_DAILY_ASHEN_CHALLENGE, Brineworks_EventScript_OrlenDone
+	msgbox Brineworks_Text_OrlenToday, MSGBOX_DEFAULT
+	msgbox Brineworks_Text_OrlenAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Brineworks_EventScript_OrlenBye
+	special AshenChallengeCheck
+	goto_if_ne VAR_RESULT, 0, Brineworks_EventScript_OrlenBroken
+	msgbox Brineworks_Text_OrlenGo, MSGBOX_DEFAULT
+	closemessage
+	special HealPlayerParty
+	special AshenChallengeToday
+	call_if_eq VAR_0x8005, TRUE, Brineworks_EventScript_OrlenShutBag
+	setflag FLAG_ASHEN_CIRCUIT_NO_WHITEOUT
+	special AshenChallengeArm
+	switch VAR_RESULT
+	case 0, Brineworks_EventScript_OrlenTeam0
+	case 1, Brineworks_EventScript_OrlenTeam1
+	case 2, Brineworks_EventScript_OrlenTeam2
+	case 3, Brineworks_EventScript_OrlenTeam3
+	end
+
+Brineworks_EventScript_OrlenTeam0::
+	cleartrainerflag TRAINER_CHALLENGE_A
+	trainerbattle_no_intro TRAINER_CHALLENGE_A, Brineworks_Text_OrlenLost
+	goto Brineworks_EventScript_OrlenAfter
+	end
+
+Brineworks_EventScript_OrlenTeam1::
+	cleartrainerflag TRAINER_CHALLENGE_B
+	trainerbattle_no_intro TRAINER_CHALLENGE_B, Brineworks_Text_OrlenLost
+	goto Brineworks_EventScript_OrlenAfter
+	end
+
+Brineworks_EventScript_OrlenTeam2::
+	cleartrainerflag TRAINER_CHALLENGE_C
+	trainerbattle_no_intro TRAINER_CHALLENGE_C, Brineworks_Text_OrlenLost
+	goto Brineworks_EventScript_OrlenAfter
+	end
+
+Brineworks_EventScript_OrlenTeam3::
+	cleartrainerflag TRAINER_CHALLENGE_D
+	trainerbattle_no_intro TRAINER_CHALLENGE_D, Brineworks_Text_OrlenLost
+	goto Brineworks_EventScript_OrlenAfter
+	end
+
+Brineworks_EventScript_OrlenShutBag::
+	setvar VAR_ASHEN_NO_BAG, 1
+	return
+
+Brineworks_EventScript_OrlenAfter::
+	setvar VAR_ASHEN_NO_BAG, 0
+	clearflag FLAG_ASHEN_CIRCUIT_NO_WHITEOUT
+	specialvar VAR_RESULT, GetBattleOutcome
+	special HealPlayerParty
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Brineworks_EventScript_OrlenLoss
+	setflag FLAG_DAILY_ASHEN_CHALLENGE
+	addvar VAR_ASHEN_CHALLENGE_WINS, 1
+	msgbox Brineworks_Text_OrlenWin, MSGBOX_DEFAULT
+	special AshenChallengePrize
+	goto_if_eq VAR_RESULT, 0, Brineworks_EventScript_OrlenPrize0
+	goto_if_eq VAR_RESULT, 1, Brineworks_EventScript_OrlenPrize1
+	goto_if_eq VAR_RESULT, 2, Brineworks_EventScript_OrlenPrize2
+	goto_if_eq VAR_RESULT, 3, Brineworks_EventScript_OrlenPrize3
+	goto_if_eq VAR_RESULT, 4, Brineworks_EventScript_OrlenPrize4
+	goto_if_eq VAR_RESULT, 5, Brineworks_EventScript_OrlenPrize5
+	goto_if_eq VAR_RESULT, 6, Brineworks_EventScript_OrlenPrize6
+	goto_if_eq VAR_RESULT, 7, Brineworks_EventScript_OrlenPrize7
+	goto Brineworks_EventScript_OrlenPrize0
+
+Brineworks_EventScript_OrlenPrize0::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto Brineworks_EventScript_OrlenBye
+
+Brineworks_EventScript_OrlenPrize1::
+	giveitem ITEM_BOTTLE_CAP
+	goto Brineworks_EventScript_OrlenBye
+
+Brineworks_EventScript_OrlenPrize2::
+	giveitem ITEM_PP_UP, 2
+	goto Brineworks_EventScript_OrlenBye
+
+Brineworks_EventScript_OrlenPrize3::
+	giveitem ITEM_RARE_CANDY, 3
+	goto Brineworks_EventScript_OrlenBye
+
+Brineworks_EventScript_OrlenPrize4::
+	giveitem ITEM_HEART_SCALE, 3
+	goto Brineworks_EventScript_OrlenBye
+
+Brineworks_EventScript_OrlenPrize5::
+	giveitem ITEM_BIG_NUGGET
+	goto Brineworks_EventScript_OrlenBye
+
+Brineworks_EventScript_OrlenPrize6::
+	giveitem ITEM_STAR_PIECE, 2
+	goto Brineworks_EventScript_OrlenBye
+
+Brineworks_EventScript_OrlenPrize7::
+	giveitem ITEM_NUGGET, 2
+	goto Brineworks_EventScript_OrlenBye
+
+Brineworks_EventScript_OrlenLoss::
+	msgbox Brineworks_Text_OrlenLoss, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_OrlenBroken::
+	msgbox Brineworks_Text_OrlenBroken, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_OrlenDone::
+	msgbox Brineworks_Text_OrlenDone, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_OrlenBye::
+	msgbox Brineworks_Text_OrlenBye, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_OrlenToday:
+	.string "ORLEN: Daily bout! The board says\n"
+	.string "today's rule is: {STR_VAR_1}.\p"
+	.string "Keep the rule, beat me, and the\n"
+	.string "prize is yours. One win a day.$"
+
+Brineworks_Text_OrlenAsk:
+	.string "Step into the ring?$"
+
+Brineworks_Text_OrlenBroken:
+	.string "ORLEN: Not with {STR_VAR_2} you\n"
+	.string "don't. Read the board:\l"
+	.string "{STR_VAR_1}.$"
+
+Brineworks_Text_OrlenGo:
+	.string "ORLEN: Rules are rules. I'll\n"
+	.string "patch your team up first.\l"
+	.string "Ready... fight!$"
+
+Brineworks_Text_OrlenLost:
+	.string "That's the bout. Well fought.$"
+
+Brineworks_Text_OrlenWin:
+	.string "ORLEN: Clean win, by the rules!\n"
+	.string "Here's today's prize.$"
+
+Brineworks_Text_OrlenLoss:
+	.string "ORLEN: Not today. Your team's\n"
+	.string "patched up; come back and try\l"
+	.string "again.$"
+
+Brineworks_Text_OrlenDone:
+	.string "ORLEN: You've had your bout\n"
+	.string "today. New rule tomorrow.$"
+
+Brineworks_Text_OrlenBye:
+	.string "ORLEN: Board changes at midnight.$"
+
+@ <<< challenge
