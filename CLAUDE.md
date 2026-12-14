@@ -723,7 +723,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   GARDENSHADE (playtest, gen_art_fixes.py tail): the lab roof's middle row was gen_ruins' dark hole metatiles 256-258 (now
   390/391, this tileset's 392 was redrawn); the lab's shelf foot strips (220/221) and the open left wall-shadow column are
   floor; the dome gym's metatiles (12-16, 3-8) had rock / dark ground as their bottom layer (a square of rock behind the
-  dome): now Gardenshade's ground, top row walkable; the gym guide stands at 7,22 (was in front of the right brazier). FIX: gen_strays.add_transition only matched `Label::`, so maps whose ON_TRANSITION label had one colon never ran the
+  dome): now Gardenshade's ground, top row walkable; the gym guide stands at 7,22 (was in front of the right brazier); the three cottages' top roof rows are solid now (people
+  stood behind them showing only their heads: Alba 2,15, Grandma 12,16, Maren 18,16, Beekeeper 26,16). Same sweep
+  (objects whose cell's top layer covers the sprite): Lanternrow's dome top row drew over the cliff rock (Fallarbor 34a-34e
+  bottom layer = ground 0x279 now), Old Quarter gym niches (DewfordGym 222/223) are layer type COVERED, the four Relay item
+  satchels moved one row up, the Glassfields roamer spawn 21,38. FIX: gen_strays.add_transition only matched `Label::`, so maps whose ON_TRANSITION label had one colon never ran the
   added transitions (Lanternrow toy/siren/glass, Brineworks photo/siren, three Spire exhibits, the roamer on North Reach and
   Mirewood); calls inserted, and add_transition handles both now.
   THE BRASS BAND (`gen_band.py`): MAESTRO PIM (Lanternrow 33,6) asks you to find six players (OLA Saltgate, RUSS Rustline, KIT

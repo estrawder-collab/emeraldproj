@@ -75,3 +75,21 @@ for y in range(3, 9):
 open(_p, 'wb').write(_m)
 for x in range(12, 17): L.set(x, 3, L.get(x, 3)[0], 0, L.get(x, 2)[2])
 L.save()
+# The three cottages' top roof row was walkable (vanilla Verdanturf's houses stand against cliffs, so nobody reached it);
+# here open ground lies behind them, and people placed there showed only their heads over the roof. Solid now.
+L = Layout('LAYOUT_GARDENSHADE')
+for _y, _xs in ((14, range(3, 7)), (15, range(13, 18)), (16, range(22, 26))):
+    for _x in _xs: L.set(_x, _y, L.get(_x, _y)[0], 1)
+L.save()
+# LANTERNROW's dome (15-19, 3-7) had the cliff's rock as its top row's bottom layer, so its top corners looked cut out of
+# the rock wall; the Fallarbor dome row 34a-34e draws over Fallarbor's ground (0x279) now. Saltgate's dome was fine.
+_p = 'data/tilesets/secondary/fallarbor/metatiles.bin'; _m = bytearray(open(_p, 'rb').read())
+_g = _st.unpack_from('<4H', _m, (0x279 - 0x200) * 16)
+for _mt in range(0x34A, 0x34F): _st.pack_into('<4H', _m, (_mt - 0x200) * 16, *_g)
+open(_p, 'wb').write(_m)
+# OLD QUARTER GYM: the acolytes' niche floors (DewfordGym 222/223) had their wall lip on the top layer, so the trainers in
+# them showed only their heads; the lip now draws under sprites (layer type COVERED).
+_p = 'data/tilesets/secondary/dewford_gym/metatile_attributes.bin'; _a = bytearray(open(_p, 'rb').read())
+for _mt in (0x222, 0x223):
+    _i = (_mt - 0x200) * 2; _st.pack_into('<H', _a, _i, (_st.unpack_from('<H', _a, _i)[0] & 0x0FFF) | 0x1000)
+open(_p, 'wb').write(_a)
