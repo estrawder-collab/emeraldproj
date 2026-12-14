@@ -190,6 +190,10 @@ def main():
     MORE = dict(MORE, **{k: v for k, v in GEN1.items() if k not in MORE})
     from dex_gen23_notes import GEN23   # round 12: Johto + Hoenn species that still had vanilla text
     MORE = dict(MORE, **{k: v for k, v in GEN23.items() if k not in MORE})
+    from dex_gen456_notes import GEN456  # round 13: Sinnoh, Unova, Kalos
+    from dex_gen789_notes import GEN789  # round 13: Alola, Galar, Paldea
+    MORE = dict(MORE, **{k: v for k, v in GEN456.items() if k not in MORE})
+    MORE = dict(MORE, **{k: v for k, v in GEN789.items() if k not in MORE})
     for sp, note in MORE.items():
         if sp in DEX: continue
         lines = wrap(note)
@@ -197,7 +201,28 @@ def main():
         DEX[sp] = (lines + [''] * 4)[:4]
     files = sorted(glob.glob('src/data/pokemon/species_info/*.h'))
     srcs = {f: open(f).read() for f in files if not f.endswith('shared_dex_text.h')}
+    # species whose forms take their text through a macro (g##form##PokedexText): every form's shared text gets the note
+    SHARED_ALL = {
+        'SILVALLY': ['gSilvallyNormalPokedexText', 'gSilvallyMemoryPokedexText'],
+        'MINIOR': ['gMiniorMeteorPokedexText', 'gMiniorCorePokedexText'],
+        'ALCREMIE': ['gAlcremie%sPokedexText' % c for c in ('VanillaCream', 'RubyCream', 'MatchaCream', 'MintCream',
+                     'LemonCream', 'SaltedCream', 'RubySwirl', 'CaramelSwirl', 'RainbowSwirl')],
+        'OGERPON': ['gOgerpon%sMaskPokedexText' % c for c in ('Teal', 'Wellspring', 'Hearthflame', 'Cornerstone')],
+    }
     for sp, lines in DEX.items():
+        if sp in SHARED_ALL:
+            body = '\n'.join('    "%s%s"' % (l.replace('"', '\\"'), '\\n' if k < 3 else '') for k, l in enumerate(lines))
+            sh = 'src/data/pokemon/species_info/shared_dex_text.h'
+            t = srcs.get(sh) or open(sh).read()
+            for name in SHARED_ALL[sp]:
+                dd = re.search(r'const u8 %s\[\] = _\(\n.*?\);' % name, t, re.S)
+                assert dd, name
+                t = t[:dd.start()] + 'const u8 %s[] = _(\n' % name + body + ');' + t[dd.end():]
+            srcs[sh] = t
+            continue
+    for sp, lines in DEX.items():
+        if sp in SHARED_ALL:
+            continue
         assert len(lines) == 4 and all(len(l) <= 42 for l in lines), (sp, [len(l) for l in lines])
         body = '\n'.join('            "%s%s"' % (l.replace('"', '\\"'), '\\n' if k < 3 else '') for k, l in enumerate(lines))
         done = False
@@ -212,7 +237,7 @@ def main():
                 srcs[f] = s[:d.start()] + '.description = COMPOUND_STRING(\n' + body + '),' + s[d.end():]
             else:  # a shared text (e.g. Genesect's macro): edit its definition
                 g = re.search(r'g\w+PokedexText', s[m.end():end]) or re.search(r'%s_SPECIES_INFO' % sp, s[m.end():end])
-                name = 'g%sPokedexText' % sp.title().replace('_', '')
+                name = g.group(0) if g and g.group(0).endswith('PokedexText') else 'g%sPokedexText' % sp.title().replace('_', '')
                 sh = 'src/data/pokemon/species_info/shared_dex_text.h'
                 t = srcs.get(sh) or open(sh).read()
                 dd = re.search(r'const u8 %s\[\] = _\(\n.*?\);' % name, t, re.S)

@@ -47,6 +47,16 @@ MEDALS = [
     ('THE GROVE', 'Catch the legend in NORTH REACH\'s grove.', 'FlagGet(FLAG_ASHEN_HO_OH_CAUGHT) || FlagGet(FLAG_ASHEN_CELEBI_CAUGHT)'),
     ('HOUSE CALL', 'Bring the family ARCANINE home with you.', 'FlagGet(FLAG_ASHEN_HOME_ARCANINE)'),
     ('THE FOUNDER', 'Meet the man behind HALCYON NET\'s back doors.', 'FlagGet(FLAG_ASHEN_RELAY_ROTOM)'),
+    # round 13
+    ('GREEN AGAIN', 'Grow a SITRUS in all six of ALBA\'s places.', '(VarGet(VAR_ASHEN_LETTERS) >> 14) & 1'),
+    ('HOMESTEAD', 'Open the door of the family home.', 'FlagGet(FLAG_ASHEN_HOME_OPEN)'),
+    ('DEEP WATER', 'Find what HALCYON sank in the bay.', 'FlagGet(FLAG_ASHEN_FOUND_RECORDER)'),
+    ('FIELD KIT', 'Carry all eight field tools.', 'AshenMedalTools()'),
+    ('SCRAP RIDER', 'Get the SCRAP BIKE from WREN\'s uncle.', 'CheckBagHasItem(ITEM_MACH_BIKE, 1)'),
+    ('GONE FISHING', 'Own the SUPER ROD.', 'CheckBagHasItem(ITEM_SUPER_ROD, 1)'),
+    ('ARCHIVIST', 'Catch 400 kinds of POKéMON.', 'GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 400'),
+    ('OLD HAND', 'Play for 50 hours.', 'gSaveBlock2Ptr->playTimeHours >= 50'),
+    ('FULL PURSE', 'Save up ¥999,999.', 'GetMoney(&gSaveBlock1Ptr->money) >= 999999'),
 ]
 
 
@@ -57,10 +67,23 @@ def c_source():
 #include "event_data.h"
 #include "money.h"
 #include "pokedex.h"
+#include "item.h"
 #include "constants/flags.h"
+#include "constants/items.h"
 #include "constants/vars.h"
 
 #define ASHEN_MEDAL_COUNT %d
+
+static bool32 AshenMedalTools(void)
+{
+    static const u16 sTools[] = {ITEM_MACHETE, ITEM_SLEDGEHAMMER, ITEM_HAUL_GLOVES, ITEM_RAFT, ITEM_GRAPPLE_WINCH,
+                                 ITEM_REBREATHER, ITEM_STORM_LANTERN, ITEM_SIGNAL_FLARE};
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sTools); i++)
+        if (!CheckBagHasItem(sTools[i], 1))
+            return FALSE;
+    return TRUE;
+}
 
 static u32 AshenMedalFlags(u32 first, u32 n)
 {

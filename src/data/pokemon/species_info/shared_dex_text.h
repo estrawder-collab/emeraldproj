@@ -45,10 +45,10 @@ const u8 gUnownPokedexText[] = _(
 
 // Gen 4 families
 const u8 gMothimPokedexText[] = _(
-    "It does not keep a nest. While it\n"
-    "loves floral honey, it won't gather\n"
-    "any itself. Instead, it plots to steal\n"
-    "honey collected by Combee.");
+    "It steals honey from COMBEE. It is drawn\n"
+    "to the lanterns in LANTERNROW.\n"
+    "\n"
+    "");
 
 const u8 gArceusPokedexText[] = _(
     "The COVENANT says it shaped the world, and\n"
@@ -71,34 +71,34 @@ const u8 gGreninjaPokedexText[] = _(
     "");
 
 const u8 gScatterbugPokedexText[] = _(
-    "When under attack from bird Pokémon,\n"
-    "it spews a poisonous black powder that\n"
-    "causes paralysis on contact. Scatterbug\n"
-    "can live in any region or climate.");
+    "The powder on its body protects it. Its\n"
+    "wing pattern depends on where it grew up.\n"
+    "\n"
+    "");
 
 const u8 gSpewpaPokedexText[] = _(
-    "It lives hidden within thicket shadows.\n"
-    "When predators attack, it quickly bristles\n"
-    "the fur covering its body in an effort to\n"
-    "threaten them.");
+    "It hides in its hard fur. It is waiting\n"
+    "for better weather. So is everyone.\n"
+    "\n"
+    "");
 
 const u8 gFurfrouPokedexText[] = _(
-    "Trimming its fluffy fur not only makes\n"
-    "it more elegant but also increases the\n"
-    "swiftness of its movements. These\n"
-    "Pokémon were the guardians of kings.");
+    "Its fur can be trimmed into styles. The\n"
+    "SPIRE district loved it before.\n"
+    "\n"
+    "");
 
 const u8 gXerneasPokedexText[] = _(
-    "Legends say that when the horns on\n"
-    "its head shine in seven colors, it is\n"
-    "sharing everlasting life. It slept for a\n"
-    "thousand years in the form of a tree");
+    "Said to share eternal life. CINDERHALL's\n"
+    "survivors would settle for a good harvest.\n"
+    "\n"
+    "");
 
 const u8 gZygarde50PokedexText[] = _(
-    "It's said to be monitoring the ecosystem\n"
-    "from deep in the caves where it lives.\n"
-    "There are rumors that even greater power\n"
-    "lies hidden within its cells.");
+    "It watches over the ecosystem. If it is\n"
+    "watching CINDERHALL, it has not stepped\n"
+    "in.\n"
+    "");
 
 const u8 gZygarde10PokedexText[] = _(
     "This is Zygarde when about 10% of\n"
@@ -108,16 +108,16 @@ const u8 gZygarde10PokedexText[] = _(
 
 // Gen 7 families
 const u8 gGumshoosPokedexText[] = _(
-    "When it finds a trace of its prey, it\n"
-    "patiently stakes out the location...\n"
-    "but as it's diurnal, it's always snoozing\n"
-    "by nightfall.");
+    "It waits in one place until its target\n"
+    "appears. The PRESS hired one for a\n"
+    "stakeout.\n"
+    "");
 
 const u8 gVikavoltPokedexText[] = _(
-    "It concentrates electrical energy within\n"
-    "its large jaws and uses it to zap its foes.\n"
-    "It overwhelms bird Pokémon with shocking\n"
-    "beams of electrical energy.");
+    "It fires electric beams from its jaws. It\n"
+    "patrols the RELAY roof.\n"
+    "\n"
+    "");
 
 const u8 gRibombeePokedexText[] = _(
     "Makes pollen puffs from the few flowers\n"
@@ -126,10 +126,10 @@ const u8 gRibombeePokedexText[] = _(
     "");
 
 const u8 gRockruffPokedexText[] = _(
-    "This Pokémon has lived with people since\n"
-    "times long ago. It can sense when its\n"
-    "Trainer is in the dumps and will stick\n"
-    "close by its Trainer's side.");
+    "It is loyal and has a good nose. It finds\n"
+    "survivors' belongings in the rubble.\n"
+    "\n"
+    "");
 
 const u8 gAraquanidPokedexText[] = _(
     "Carries clean water in its bubble.\n"
@@ -150,28 +150,28 @@ const u8 gSalazzlePokedexText[] = _(
     "");
 
 const u8 gSilvallyNormalPokedexText[] = _(
-    "Its trust in its partner awakens it.\n"
-    "This Pokémon is capable of changing its\n"
-    "type by equipping special memories, a\n"
-    "trait that is well displayed in battle.");
+    "It changes type with a memory disc. It\n"
+    "broke free of the mask that held it back.\n"
+    "\n"
+    "");
 
 const u8 gSilvallyMemoryPokedexText[] = _(
-    "Upon awakening, its RKS System is\n"
-    "activated. By employing specific\n"
-    "memories, this Pokémon can adapt its\n"
-    "type to confound its enemies.");
+    "It changes type with a memory disc. It\n"
+    "broke free of the mask that held it back.\n"
+    "\n"
+    "");
 
 const u8 gMiniorMeteorPokedexText[] = _(
-    "Originally making its home in the ozone\n"
-    "layer, it hurtles to the ground when the\n"
-    "shell encasing its body grows too heavy.\n"
-    "It was born from mutated nanoparticles.");
+    "Born from the ozone layer, it falls when\n"
+    "its shell gets heavy. Some fell on the\n"
+    "night of 03:12.\n"
+    "");
 
 const u8 gMiniorCorePokedexText[] = _(
-    "If its core stays exposed, it will\n"
-    "soon die off. It's possible that it\n"
-    "may survive if it's put into a Poké Ball\n"
-    "quickly enough.");
+    "Born from the ozone layer, it falls when\n"
+    "its shell gets heavy. Some fell on the\n"
+    "night of 03:12.\n"
+    "");
 
 const u8 gTogedemaruPokedexText[] = _(
     "Collects static on its spines. It runs up\n"
@@ -180,10 +180,10 @@ const u8 gTogedemaruPokedexText[] = _(
     "");
 
 const u8 gMimikyuDisguisedPokedexText[] = _(
-    "A lonely Pokémon, it hides its terrifying\n"
-    "appearance beneath an old rag so it can\n"
-    "get closer to people and other Pokémon.\n"
-    "Its actual appearance is unknown.");
+    "Wears a rag of a costume. Nobody has seen\n"
+    "what is under it and kept their nerve.\n"
+    "Found on HOLLOW ROAD and HOLLOW WOOD.\n"
+    "");
 
 const u8 gMimikyuBustedPokedexText[] = _(
     "After going to all the effort of\n"
@@ -192,65 +192,65 @@ const u8 gMimikyuBustedPokedexText[] = _(
     "unharmed, but it's still feeling sad.");
 
 const u8 gKommoOPokedexText[] = _(
-    "Its rigid scales function as offense and\n"
-    "defense. In the past, its scales were\n"
-    "processed and used to make weapons\n"
-    "and other valuable commodities.");
+    "Its scales ring when it moves. It is\n"
+    "respected by every trainer who has met\n"
+    "one.\n"
+    "");
 
 // Gen 8 families
 const u8 gAlcremieVanillaCreamPokedexText[] = _(
-    "If Alcremie is content, the secreted cream\n"
-    "from its hands becomes sweeter and richer.\n"
-    "When it trusts a Trainer, it will treat\n"
-    "them to berries it's decorated with cream.");
+    "It decorates its cream. It brightens the\n"
+    "Lantern Press on print nights.\n"
+    "\n"
+    "");
 
 const u8 gAlcremieRubyCreamPokedexText[] = _(
-    "The moment it evolved, it took on a\n"
-    "sweet and tart flavor. This is\n"
-    "because of the way its cells\n"
-    "spontaneously shifted during evolution.");
+    "It decorates its cream. It brightens the\n"
+    "Lantern Press on print nights.\n"
+    "\n"
+    "");
 
 const u8 gAlcremieMatchaCreamPokedexText[] = _(
-    "The moment it evolved, it took on\n"
-    "an aromatic flavor. This is because\n"
-    "of the way its cells spontaneously\n"
-    "shifted during evolution.");
+    "It decorates its cream. It brightens the\n"
+    "Lantern Press on print nights.\n"
+    "\n"
+    "");
 
 const u8 gAlcremieMintCreamPokedexText[] = _(
-    "The moment it evolved, it took on a\n"
-    "refreshing flavor. This is because\n"
-    "of the way its cells spontaneously\n"
-    "shifted during evolution.");
+    "It decorates its cream. It brightens the\n"
+    "Lantern Press on print nights.\n"
+    "\n"
+    "");
 
 const u8 gAlcremieLemonCreamPokedexText[] = _(
-    "The moment it evolved, it took on a\n"
-    "sour flavor. This is because of the\n"
-    "way its cells spontaneously shifted\n"
-    "during evolution.");
+    "It decorates its cream. It brightens the\n"
+    "Lantern Press on print nights.\n"
+    "\n"
+    "");
 
 const u8 gAlcremieSaltedCreamPokedexText[] = _(
-    "The moment it evolved, it took on a\n"
-    "salty flavor. This is because of the\n"
-    "way its cells spontaneously shifted\n"
-    "during evolution.");
+    "It decorates its cream. It brightens the\n"
+    "Lantern Press on print nights.\n"
+    "\n"
+    "");
 
 const u8 gAlcremieRubySwirlPokedexText[] = _(
-    "The moment it evolved, it took on a\n"
-    "mixed flavor. This is because of the\n"
-    "way its cells spontaneously shifted\n"
-    "during evolution.");
+    "It decorates its cream. It brightens the\n"
+    "Lantern Press on print nights.\n"
+    "\n"
+    "");
 
 const u8 gAlcremieCaramelSwirlPokedexText[] = _(
-    "The moment it evolved, it took on a\n"
-    "bitter flavor. This is because of\n"
-    "the way its cells spontaneously\n"
-    "shifted during evolution.");
+    "It decorates its cream. It brightens the\n"
+    "Lantern Press on print nights.\n"
+    "\n"
+    "");
 
 const u8 gAlcremieRainbowSwirlPokedexText[] = _(
-    "The moment it evolved, it took on a\n"
-    "complex flavor. This is because of\n"
-    "the way its cells spontaneously\n"
-    "shifted during evolution.");
+    "It decorates its cream. It brightens the\n"
+    "Lantern Press on print nights.\n"
+    "\n"
+    "");
 
 const u8 gToxtricityGigantamaxPokedexText[] = _(
     "Out of control after its own\n"
@@ -260,23 +260,25 @@ const u8 gToxtricityGigantamaxPokedexText[] = _(
 
 // Gen 9 families
 const u8 gOgerponTealMaskPokedexText[] = _(
-    "This Pokémon's type changes based on\n"
-    "which mask it's wearing. It confounds\n"
-    "its enemies with nimble movements\n"
-    "and kicks.");
+    "It wears masks. It came down from the\n"
+    "mountain to see what the fire was.\n"
+    "\n"
+    "");
 
 const u8 gOgerponWellspringMaskPokedexText[] = _(
-    "This form excels in both attack\n"
-    "and defense. It ceaselessly unleashes\n"
-    "moves like a spring gushes water.");
+    "It wears masks. It came down from the\n"
+    "mountain to see what the fire was.\n"
+    "\n"
+    "");
 
 const u8 gOgerponHearthflameMaskPokedexText[] = _(
-    "This form is the most aggressive,\n"
-    "bombarding enemies with the intensity\n"
-    "of flames blazing within a hearth.");
+    "It wears masks. It came down from the\n"
+    "mountain to see what the fire was.\n"
+    "\n"
+    "");
 
 const u8 gOgerponCornerstoneMaskPokedexText[] = _(
-    "In this form, it draws on the power\n"
-    "of stone. Its body is rock-solid,\n"
-    "protecting it from all manner of\n"
-    "attacks.");
+    "It wears masks. It came down from the\n"
+    "mountain to see what the fire was.\n"
+    "\n"
+    "");

@@ -189,38 +189,6 @@ SpireRoad_Text_Static:
 
 @ <<< static
 
-@ >>> bounty
-SpireRoad_EventScript_Bounty::
-	goto_if_lt VAR_ASHEN_STORY, 17, SpireRoad_EventScript_BountyEarly
-	trainerbattle_single TRAINER_BOUNTY_QUILL, SpireRoad_Text_BountyIntro, SpireRoad_Text_BountyDefeat
-	msgbox SpireRoad_Text_BountyAfter, MSGBOX_AUTOCLOSE
-	end
-
-SpireRoad_EventScript_BountyEarly::
-	msgbox SpireRoad_Text_BountyEarly, MSGBOX_NPC
-	end
-
-SpireRoad_Text_BountyIntro:
-	.string "I signed the first demolition\n"
-	.string "order in CINDERHALL. Eight years\l"
-	.string "ago, three days after.\p"
-	.string "I'm the senior assessor. I don't\n"
-	.string "lose to children with a PRESS\l"
-	.string "pass.$"
-
-SpireRoad_Text_BountyDefeat:
-	.string "Senior assessor... retired.$"
-
-SpireRoad_Text_BountyAfter:
-	.string "Seven notices down. Go and\n"
-	.string "collect. The PRESS pays better\l"
-	.string "than Halcyon ever did.$"
-
-SpireRoad_Text_BountyEarly:
-	.string "Senior assessor. The road ahead\n"
-	.string "is Halcyon property.$"
-
-@ <<< bounty
 
 @ >>> strays (tools/ashen/gen_strays.py)
 SpireRoad_OnTransitionStray::
@@ -335,3 +303,96 @@ SpireRoad_Text_Stake6Done:
 	.string "copied it down.$"
 
 @ <<< stakes
+
+@ >>> bounty
+SpireRoad_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, SpireRoad_EventScript_BountyEarly
+	goto_if_set FLAG_ASHEN_BOUNTY_ALL, SpireRoad_EventScript_BountyRehired
+	trainerbattle_single TRAINER_BOUNTY_QUILL, SpireRoad_Text_BountyIntro, SpireRoad_Text_BountyDefeat
+	msgbox SpireRoad_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+SpireRoad_EventScript_BountyRehired::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_ASHEN_BOUNTY_7, SpireRoad_EventScript_BountyTomorrow
+	msgbox SpireRoad_Text_BountyRehired, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SpireRoad_EventScript_BountyNotToday
+	special AshenRematchArm
+	cleartrainerflag TRAINER_BOUNTY_QUILL
+	trainerbattle_single TRAINER_BOUNTY_QUILL, SpireRoad_Text_BountyRehiredIntro, SpireRoad_Text_BountyRehiredDefeat, SpireRoad_EventScript_BountyRehiredWon
+	release
+	end
+
+SpireRoad_EventScript_BountyRehiredWon::
+	setflag FLAG_DAILY_ASHEN_BOUNTY_7
+	msgbox SpireRoad_Text_BountyRunner, MSGBOX_DEFAULT
+	addmoney 3000
+	playse SE_SHOP
+	waitse
+	giveitem ITEM_RARE_CANDY
+	release
+	end
+
+SpireRoad_EventScript_BountyNotToday::
+	msgbox SpireRoad_Text_BountyNotToday, MSGBOX_DEFAULT
+	release
+	end
+
+SpireRoad_EventScript_BountyTomorrow::
+	msgbox SpireRoad_Text_BountyTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+SpireRoad_Text_BountyRehired:
+	.string "Halcyon took me back. New\n"
+	.string "contract, new team, same notices.\p"
+	.string "The PRESS reposted me this\n"
+	.string "morning, I hear. Want to collect?$"
+
+SpireRoad_Text_BountyRehiredIntro:
+	.string "Then let's see if you're still\n"
+	.string "worth the bounty.$"
+
+SpireRoad_Text_BountyRehiredDefeat:
+	.string "Fired twice in one week...$"
+
+SpireRoad_Text_BountyRunner:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A PRESS runner who was watching\n"
+	.string "from the road hands over today's\l"
+	.string "bounty: ¥3000.$"
+
+SpireRoad_Text_BountyNotToday:
+	.string "Suit yourself. I'll be marking\n"
+	.string "doors.$"
+
+SpireRoad_Text_BountyTomorrow:
+	.string "Twice in a day? Come back\n"
+	.string "tomorrow. Halcyon rehires us\l"
+	.string "every morning.$"
+
+SpireRoad_EventScript_BountyEarly::
+	msgbox SpireRoad_Text_BountyEarly, MSGBOX_NPC
+	end
+
+SpireRoad_Text_BountyIntro:
+	.string "I signed the first demolition\n"
+	.string "order in CINDERHALL. Eight years\l"
+	.string "ago, three days after.\p"
+	.string "I'm the senior assessor. I don't\n"
+	.string "lose to children with a PRESS\l"
+	.string "pass.$"
+
+SpireRoad_Text_BountyDefeat:
+	.string "Senior assessor... retired.$"
+
+SpireRoad_Text_BountyAfter:
+	.string "Seven notices down. Go and\n"
+	.string "collect. The PRESS pays better\l"
+	.string "than Halcyon ever did.$"
+
+SpireRoad_Text_BountyEarly:
+	.string "Senior assessor. The road ahead\n"
+	.string "is Halcyon property.$"
+
+@ <<< bounty

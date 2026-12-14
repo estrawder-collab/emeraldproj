@@ -851,3 +851,195 @@ Gardenshade_Text_BarterMarenWant:
 	.string "it worth your while.$"
 
 @ <<< barter
+
+@ >>> green (tools/ashen/gen_strays.py)
+Gardenshade_EventScript_GreenAlba::
+	lock
+	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 11, Gardenshade_EventScript_GreenAlbaEarly
+	special AshenGreenState
+	goto_if_eq VAR_RESULT, 2, Gardenshade_EventScript_GreenAlbaDone
+	goto_if_eq VAR_RESULT, 0, Gardenshade_EventScript_GreenAlbaIntro
+	special AshenGreenSurvey
+	goto_if_eq VAR_RESULT, 6, Gardenshade_EventScript_GreenAlbaPay
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	goto_if_eq VAR_0x8005, 0, Gardenshade_EventScript_GreenAlbaNothingNew
+	playse SE_RG_CARD_FLIP
+	msgbox Gardenshade_Text_GreenAlbaLogged, MSGBOX_DEFAULT
+	goto Gardenshade_EventScript_GreenAlbaHint
+
+Gardenshade_EventScript_GreenAlbaNothingNew::
+	msgbox Gardenshade_Text_GreenAlbaCount, MSGBOX_DEFAULT
+Gardenshade_EventScript_GreenAlbaHint::
+	checkitem ITEM_SITRUS_BERRY
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_EventScript_GreenAlbaMoreSeeds
+Gardenshade_EventScript_GreenAlbaHintPlace::
+	goto_if_eq VAR_0x8006, 0, Gardenshade_EventScript_GreenAlbaHint0
+	goto_if_eq VAR_0x8006, 1, Gardenshade_EventScript_GreenAlbaHint1
+	goto_if_eq VAR_0x8006, 2, Gardenshade_EventScript_GreenAlbaHint2
+	goto_if_eq VAR_0x8006, 3, Gardenshade_EventScript_GreenAlbaHint3
+	goto_if_eq VAR_0x8006, 4, Gardenshade_EventScript_GreenAlbaHint4
+	goto_if_eq VAR_0x8006, 5, Gardenshade_EventScript_GreenAlbaHint5
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaHint0::
+	msgbox Gardenshade_Text_GreenAlbaHint0, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaHint1::
+	msgbox Gardenshade_Text_GreenAlbaHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaHint2::
+	msgbox Gardenshade_Text_GreenAlbaHint2, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaHint3::
+	msgbox Gardenshade_Text_GreenAlbaHint3, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaHint4::
+	msgbox Gardenshade_Text_GreenAlbaHint4, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaHint5::
+	msgbox Gardenshade_Text_GreenAlbaHint5, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaMoreSeeds::
+	msgbox Gardenshade_Text_GreenAlbaMoreSeeds, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY, 3
+	goto Gardenshade_EventScript_GreenAlbaHintPlace
+
+Gardenshade_EventScript_GreenAlbaEarly::
+	msgbox Gardenshade_Text_GreenAlbaEarly, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaIntro::
+	msgbox Gardenshade_Text_GreenAlbaIntro, MSGBOX_DEFAULT
+	giveitem ITEM_SITRUS_BERRY, 6
+	setvar VAR_0x8004, 1
+	special AshenGreenSet
+	msgbox Gardenshade_Text_GreenAlbaPlaces, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaPay::
+	msgbox Gardenshade_Text_GreenAlbaPay, MSGBOX_DEFAULT
+	giveitem ITEM_MIRACLE_SEED
+	giveitem ITEM_BIG_ROOT
+	giveitem ITEM_RARE_CANDY, 3
+	setvar VAR_0x8004, 2
+	special AshenGreenSet
+	msgbox Gardenshade_Text_GreenAlbaPaid, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_GreenAlbaDone::
+	msgbox Gardenshade_Text_GreenAlbaDone, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Text_GreenAlbaEarly:
+	.string "ALBA: I keep the seed bank for\n"
+	.string "the lab. Nothing to plant in yet.\l"
+	.string "The soil isn't ready, or we\n"
+	.string "aren't.$"
+
+Gardenshade_Text_GreenAlbaIntro:
+	.string "ALBA: You brought FERN the soil\n"
+	.string "report. So you know: it was never\l"
+	.string "the fire that killed the ground.\n"
+	.string "It was what came after.\p"
+	.string "I kept OKONKWO's seed bank\n"
+	.string "through all of it. SITRUS. Hardy,\l"
+	.string "and nothing out there grows it\n"
+	.string "now.\p"
+	.string "Plant one in the soil beds of six\n"
+	.string "places for me. When you visit,\l"
+	.string "I'll log every place where a\n"
+	.string "SITRUS is growing. If you pick it\l"
+	.string "later, it still counts.$"
+
+Gardenshade_Text_GreenAlbaPlaces:
+	.string "ALBA: WITHERED WALK, the berry\n"
+	.string "planter by the dead grove; the\l"
+	.string "GLASSFIELDS, the soil by the rest\n"
+	.string "stop; FLOODGATE ROAD, the two\l"
+	.string "berry rows by the levee; HOLLOW\n"
+	.string "ROAD, the village beds or the\l"
+	.string "dead lake shore; PYLON WALK, the\n"
+	.string "soil by the pond; SPIRE ROAD, the\l"
+	.string "pilgrims' pond or the sealed\n"
+	.string "tomb.\p"
+	.string "Talk to soft soil to plant a\n"
+	.string "berry from your BAG.$"
+
+Gardenshade_Text_GreenAlbaLogged:
+	.string "ALBA: You've been planting! I've\n"
+	.string "logged it. {STR_VAR_1} of 6\l"
+	.string "places are green again.$"
+
+Gardenshade_Text_GreenAlbaCount:
+	.string "ALBA: {STR_VAR_1} of 6 places\n"
+	.string "logged so far. Nothing new is\l"
+	.string "growing since you were last here.$"
+
+Gardenshade_Text_GreenAlbaHint0:
+	.string "ALBA: Next, try WITHERED WALK:\n"
+	.string "the berry planter by the dead\l"
+	.string "grove.$"
+
+Gardenshade_Text_GreenAlbaHint1:
+	.string "ALBA: Next, try the GLASSFIELDS:\n"
+	.string "the soil by the rest stop.$"
+
+Gardenshade_Text_GreenAlbaHint2:
+	.string "ALBA: Next, try FLOODGATE ROAD:\n"
+	.string "the two berry rows by the levee.$"
+
+Gardenshade_Text_GreenAlbaHint3:
+	.string "ALBA: Next, try HOLLOW ROAD: the\n"
+	.string "village beds or the dead lake\l"
+	.string "shore.$"
+
+Gardenshade_Text_GreenAlbaHint4:
+	.string "ALBA: Next, try PYLON WALK: the\n"
+	.string "soil by the pond.$"
+
+Gardenshade_Text_GreenAlbaHint5:
+	.string "ALBA: Next, try SPIRE ROAD: the\n"
+	.string "pilgrims' pond or the sealed\l"
+	.string "tomb.$"
+
+Gardenshade_Text_GreenAlbaMoreSeeds:
+	.string "ALBA: Out of seeds? Here, the\n"
+	.string "bank can spare a few more.$"
+
+Gardenshade_Text_GreenAlbaPay:
+	.string "ALBA: All six. Six places with\n"
+	.string "something green that wasn't\l"
+	.string "planted by HALCYON.\p"
+	.string "I'll plant the last of the bank\n"
+	.string "here in GARDENSHADE. Take these.\l"
+	.string "They grow things.$"
+
+Gardenshade_Text_GreenAlbaPaid:
+	.string "ALBA: When it rains, go and look\n"
+	.string "at them. It's the best thing in\l"
+	.string "CINDERHALL.$"
+
+Gardenshade_Text_GreenAlbaDone:
+	.string "ALBA: The SITRUS out on the roads\n"
+	.string "are spreading. Birds carry the\l"
+	.string "seeds now. That's how it starts.$"
+
+@ <<< green

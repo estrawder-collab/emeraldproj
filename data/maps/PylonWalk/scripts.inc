@@ -156,35 +156,6 @@ PylonWalk_Text_Static:
 
 @ <<< static
 
-@ >>> bounty
-PylonWalk_EventScript_Bounty::
-	goto_if_lt VAR_ASHEN_STORY, 17, PylonWalk_EventScript_BountyEarly
-	trainerbattle_single TRAINER_BOUNTY_MERRIT, PylonWalk_Text_BountyIntro, PylonWalk_Text_BountyDefeat
-	msgbox PylonWalk_Text_BountyAfter, MSGBOX_AUTOCLOSE
-	end
-
-PylonWalk_EventScript_BountyEarly::
-	msgbox PylonWalk_Text_BountyEarly, MSGBOX_NPC
-	end
-
-PylonWalk_Text_BountyIntro:
-	.string "These pylons still carry the\n"
-	.string "Core's old line. I'm here to cut\l"
-	.string "the record of where it ran.\p"
-	.string "No line, no lawsuit. Simple.$"
-
-PylonWalk_Text_BountyDefeat:
-	.string "Short circuit.$"
-
-PylonWalk_Text_BountyAfter:
-	.string "The record stays. I'll send a\n"
-	.string "copy to the PRESS myself.$"
-
-PylonWalk_Text_BountyEarly:
-	.string "Line inspection. Stay off the\n"
-	.string "wires.$"
-
-@ <<< bounty
 
 @ >>> strays (tools/ashen/gen_strays.py)
 PylonWalk_OnTransitionStray::
@@ -367,3 +338,93 @@ PylonWalk_Text_Stake5Done:
 	.string "copied it down.$"
 
 @ <<< stakes
+
+@ >>> bounty
+PylonWalk_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, PylonWalk_EventScript_BountyEarly
+	goto_if_set FLAG_ASHEN_BOUNTY_ALL, PylonWalk_EventScript_BountyRehired
+	trainerbattle_single TRAINER_BOUNTY_MERRIT, PylonWalk_Text_BountyIntro, PylonWalk_Text_BountyDefeat
+	msgbox PylonWalk_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+PylonWalk_EventScript_BountyRehired::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_ASHEN_BOUNTY_6, PylonWalk_EventScript_BountyTomorrow
+	msgbox PylonWalk_Text_BountyRehired, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PylonWalk_EventScript_BountyNotToday
+	special AshenRematchArm
+	cleartrainerflag TRAINER_BOUNTY_MERRIT
+	trainerbattle_single TRAINER_BOUNTY_MERRIT, PylonWalk_Text_BountyRehiredIntro, PylonWalk_Text_BountyRehiredDefeat, PylonWalk_EventScript_BountyRehiredWon
+	release
+	end
+
+PylonWalk_EventScript_BountyRehiredWon::
+	setflag FLAG_DAILY_ASHEN_BOUNTY_6
+	msgbox PylonWalk_Text_BountyRunner, MSGBOX_DEFAULT
+	addmoney 3000
+	playse SE_SHOP
+	waitse
+	giveitem ITEM_RARE_CANDY
+	release
+	end
+
+PylonWalk_EventScript_BountyNotToday::
+	msgbox PylonWalk_Text_BountyNotToday, MSGBOX_DEFAULT
+	release
+	end
+
+PylonWalk_EventScript_BountyTomorrow::
+	msgbox PylonWalk_Text_BountyTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+PylonWalk_Text_BountyRehired:
+	.string "Halcyon took me back. New\n"
+	.string "contract, new team, same notices.\p"
+	.string "The PRESS reposted me this\n"
+	.string "morning, I hear. Want to collect?$"
+
+PylonWalk_Text_BountyRehiredIntro:
+	.string "Then let's see if you're still\n"
+	.string "worth the bounty.$"
+
+PylonWalk_Text_BountyRehiredDefeat:
+	.string "Fired twice in one week...$"
+
+PylonWalk_Text_BountyRunner:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A PRESS runner who was watching\n"
+	.string "from the road hands over today's\l"
+	.string "bounty: ¥3000.$"
+
+PylonWalk_Text_BountyNotToday:
+	.string "Suit yourself. I'll be marking\n"
+	.string "doors.$"
+
+PylonWalk_Text_BountyTomorrow:
+	.string "Twice in a day? Come back\n"
+	.string "tomorrow. Halcyon rehires us\l"
+	.string "every morning.$"
+
+PylonWalk_EventScript_BountyEarly::
+	msgbox PylonWalk_Text_BountyEarly, MSGBOX_NPC
+	end
+
+PylonWalk_Text_BountyIntro:
+	.string "These pylons still carry the\n"
+	.string "Core's old line. I'm here to cut\l"
+	.string "the record of where it ran.\p"
+	.string "No line, no lawsuit. Simple.$"
+
+PylonWalk_Text_BountyDefeat:
+	.string "Short circuit.$"
+
+PylonWalk_Text_BountyAfter:
+	.string "The record stays. I'll send a\n"
+	.string "copy to the PRESS myself.$"
+
+PylonWalk_Text_BountyEarly:
+	.string "Line inspection. Stay off the\n"
+	.string "wires.$"
+
+@ <<< bounty

@@ -365,6 +365,69 @@ void AshenStakeSet(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: GREEN AGAIN (tools/ashen/gen_green.py). VAR_ASHEN_LETTERS bits 8-13 = places logged, 14 done, 15 started.
+#include "berry.h"
+#include "item.h"
+#include "constants/berry.h"
+#include "constants/items.h"
+#include "data/ashen_green.h"
+
+#define GREEN_SHIFT 8
+#define GREEN_DONE  (1 << 14)
+#define GREEN_START (1 << 15)
+
+// VAR_RESULT = 0 not started, 1 started, 2 done
+void AshenGreenState(void)
+{
+    u16 v = VarGet(VAR_ASHEN_LETTERS);
+    gSpecialVar_Result = (v & GREEN_DONE) ? 2 : ((v & GREEN_START) ? 1 : 0);
+}
+
+// VAR_0x8004 = 1 start, 2 done
+void AshenGreenSet(void)
+{
+    VarSet(VAR_ASHEN_LETTERS, VarGet(VAR_ASHEN_LETTERS) | (gSpecialVar_0x8004 == 2 ? GREEN_DONE : GREEN_START));
+}
+
+static bool32 AshenGreenGrowing(u32 area)
+{
+    u32 i, berry = ItemIdToBerryType(ITEM_SITRUS_BERRY);
+    for (i = 0; sAshenGreenTrees[area][i] != BERRY_TREE_NONE; i++)
+    {
+        u32 id = sAshenGreenTrees[area][i], stage = GetStageByBerryTreeId(id);
+        if (GetBerryTypeByBerryTreeId(id) == berry && stage != BERRY_STAGE_NO_BERRY)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Logs every place with a Sitrus growing now. VAR_RESULT = places logged in all, VAR_0x8005 = newly logged this visit,
+// VAR_0x8006 = the first place still missing (6 if none).
+void AshenGreenSurvey(void)
+{
+    u32 i, n = 0, fresh = 0, v = VarGet(VAR_ASHEN_LETTERS);
+    for (i = 0; i < ARRAY_COUNT(sAshenGreenTrees); i++)
+    {
+        if (!((v >> (GREEN_SHIFT + i)) & 1) && AshenGreenGrowing(i))
+        {
+            v |= 1 << (GREEN_SHIFT + i);
+            fresh++;
+        }
+    }
+    VarSet(VAR_ASHEN_LETTERS, v);
+    gSpecialVar_0x8006 = ARRAY_COUNT(sAshenGreenTrees);
+    for (i = 0; i < ARRAY_COUNT(sAshenGreenTrees); i++)
+    {
+        if ((v >> (GREEN_SHIFT + i)) & 1)
+            n++;
+        else if (gSpecialVar_0x8006 == ARRAY_COUNT(sAshenGreenTrees))
+            gSpecialVar_0x8006 = i;
+    }
+    gSpecialVar_Result = n;
+    gSpecialVar_0x8005 = fresh;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
 void AshenReturnCaught(void);
 
@@ -403,6 +466,7 @@ void AshenLedgerCount(void)
     case 11: r = AshenLedgerBits(VarGet(VAR_ASHEN_TOYS), 6); break;
     case 12: r = VarGet(VAR_ASHEN_BARTER); break;
     case 13: { u32 st = (VarGet(VAR_ASHEN_INQUIRY) >> 8) & 0xF; r = st == 0 ? 0 : (st > 7 ? 6 : st - 1); break; }
+    case 14: r = AshenLedgerBits(VarGet(VAR_ASHEN_LETTERS) >> 8, 6); break;
     }
     gSpecialVar_Result = r;
 }

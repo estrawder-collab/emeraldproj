@@ -198,37 +198,6 @@ WitheredWalk_Text_Static:
 
 @ <<< static
 
-@ >>> bounty
-WitheredWalk_EventScript_Bounty::
-	goto_if_lt VAR_ASHEN_STORY, 17, WitheredWalk_EventScript_BountyEarly
-	trainerbattle_single TRAINER_BOUNTY_KELL, WitheredWalk_Text_BountyIntro, WitheredWalk_Text_BountyDefeat
-	msgbox WitheredWalk_Text_BountyAfter, MSGBOX_AUTOCLOSE
-	end
-
-WitheredWalk_EventScript_BountyEarly::
-	msgbox WitheredWalk_Text_BountyEarly, MSGBOX_NPC
-	end
-
-WitheredWalk_Text_BountyIntro:
-	.string "Halcyon Renewal survey. This\n"
-	.string "orchard is condemned, and so is\l"
-	.string "the farmhouse.\p"
-	.string "Who sent you? The PRESS? Then the\n"
-	.string "PRESS can pay for your POKéMON\l"
-	.string "CENTER bill.$"
-
-WitheredWalk_Text_BountyDefeat:
-	.string "The survey... can wait.$"
-
-WitheredWalk_Text_BountyAfter:
-	.string "Fine. Tell the PRESS this lot\n"
-	.string "stays on the map. For now.$"
-
-WitheredWalk_Text_BountyEarly:
-	.string "Halcyon Renewal survey. Stay\n"
-	.string "behind the line, please.$"
-
-@ <<< bounty
 
 @ >>> strays (tools/ashen/gen_strays.py)
 WitheredWalk_OnTransitionStray::
@@ -290,3 +259,95 @@ WitheredWalk_Text_StrayNoTags:
 	.string "need a way to get it there.$"
 
 @ <<< strays
+
+@ >>> bounty
+WitheredWalk_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, WitheredWalk_EventScript_BountyEarly
+	goto_if_set FLAG_ASHEN_BOUNTY_ALL, WitheredWalk_EventScript_BountyRehired
+	trainerbattle_single TRAINER_BOUNTY_KELL, WitheredWalk_Text_BountyIntro, WitheredWalk_Text_BountyDefeat
+	msgbox WitheredWalk_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+WitheredWalk_EventScript_BountyRehired::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_ASHEN_BOUNTY_1, WitheredWalk_EventScript_BountyTomorrow
+	msgbox WitheredWalk_Text_BountyRehired, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, WitheredWalk_EventScript_BountyNotToday
+	special AshenRematchArm
+	cleartrainerflag TRAINER_BOUNTY_KELL
+	trainerbattle_single TRAINER_BOUNTY_KELL, WitheredWalk_Text_BountyRehiredIntro, WitheredWalk_Text_BountyRehiredDefeat, WitheredWalk_EventScript_BountyRehiredWon
+	release
+	end
+
+WitheredWalk_EventScript_BountyRehiredWon::
+	setflag FLAG_DAILY_ASHEN_BOUNTY_1
+	msgbox WitheredWalk_Text_BountyRunner, MSGBOX_DEFAULT
+	addmoney 3000
+	playse SE_SHOP
+	waitse
+	giveitem ITEM_RARE_CANDY
+	release
+	end
+
+WitheredWalk_EventScript_BountyNotToday::
+	msgbox WitheredWalk_Text_BountyNotToday, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_BountyTomorrow::
+	msgbox WitheredWalk_Text_BountyTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_Text_BountyRehired:
+	.string "Halcyon took me back. New\n"
+	.string "contract, new team, same notices.\p"
+	.string "The PRESS reposted me this\n"
+	.string "morning, I hear. Want to collect?$"
+
+WitheredWalk_Text_BountyRehiredIntro:
+	.string "Then let's see if you're still\n"
+	.string "worth the bounty.$"
+
+WitheredWalk_Text_BountyRehiredDefeat:
+	.string "Fired twice in one week...$"
+
+WitheredWalk_Text_BountyRunner:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A PRESS runner who was watching\n"
+	.string "from the road hands over today's\l"
+	.string "bounty: ¥3000.$"
+
+WitheredWalk_Text_BountyNotToday:
+	.string "Suit yourself. I'll be marking\n"
+	.string "doors.$"
+
+WitheredWalk_Text_BountyTomorrow:
+	.string "Twice in a day? Come back\n"
+	.string "tomorrow. Halcyon rehires us\l"
+	.string "every morning.$"
+
+WitheredWalk_EventScript_BountyEarly::
+	msgbox WitheredWalk_Text_BountyEarly, MSGBOX_NPC
+	end
+
+WitheredWalk_Text_BountyIntro:
+	.string "Halcyon Renewal survey. This\n"
+	.string "orchard is condemned, and so is\l"
+	.string "the farmhouse.\p"
+	.string "Who sent you? The PRESS? Then the\n"
+	.string "PRESS can pay for your POKéMON\l"
+	.string "CENTER bill.$"
+
+WitheredWalk_Text_BountyDefeat:
+	.string "The survey... can wait.$"
+
+WitheredWalk_Text_BountyAfter:
+	.string "Fine. Tell the PRESS this lot\n"
+	.string "stays on the map. For now.$"
+
+WitheredWalk_Text_BountyEarly:
+	.string "Halcyon Renewal survey. Stay\n"
+	.string "behind the line, please.$"
+
+@ <<< bounty

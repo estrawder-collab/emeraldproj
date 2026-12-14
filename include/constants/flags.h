@@ -1594,13 +1594,13 @@
 #define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
 
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
-#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
-#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
-#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
-#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
-#define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
-#define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
+#define FLAG_DAILY_ASHEN_BOUNTY_1 (DAILY_FLAGS_START + 0x15) // Ashen Requiem: a rehired assessor beaten today
+#define FLAG_DAILY_ASHEN_BOUNTY_2 (DAILY_FLAGS_START + 0x16) // Ashen Requiem: a rehired assessor beaten today
+#define FLAG_DAILY_ASHEN_BOUNTY_3 (DAILY_FLAGS_START + 0x17) // Ashen Requiem: a rehired assessor beaten today
+#define FLAG_DAILY_ASHEN_BOUNTY_4 (DAILY_FLAGS_START + 0x18) // Ashen Requiem: a rehired assessor beaten today
+#define FLAG_DAILY_ASHEN_BOUNTY_5 (DAILY_FLAGS_START + 0x19) // Ashen Requiem: a rehired assessor beaten today
+#define FLAG_DAILY_ASHEN_BOUNTY_6 (DAILY_FLAGS_START + 0x1A) // Ashen Requiem: a rehired assessor beaten today
+#define FLAG_DAILY_ASHEN_BOUNTY_7 (DAILY_FLAGS_START + 0x1B) // Ashen Requiem: a rehired assessor beaten today
 #define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
 #define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
 #define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag

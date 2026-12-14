@@ -77,6 +77,7 @@ CHAPTERS = [
         ('THE PIRATE SET', 'setvar VAR_0x8004, 6\n\tspecial AshenReturnTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of CROFT\'s 5 radio parts found.'], 'setvar VAR_0x8004, 10\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE TOY BOX', 'goto_if_eq VAR_ASHEN_TOYS, 0,', ['{STR_VAR_1} of TEACHER HARTE\'s 6 dolls found.'], 'setvar VAR_0x8004, 11\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE SURVEY STAKES', 'special AshenStakeGet\n\tgoto_if_eq VAR_RESULT, 0,', ['{STR_VAR_1} of RAINE\'s 6 survey stakes copied.'], 'setvar VAR_0x8004, 13\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('GREEN AGAIN', 'special AshenGreenState\n\tgoto_if_eq VAR_RESULT, 0,', ['{STR_VAR_1} of ALBA\'s 6 places green again.'], 'setvar VAR_0x8004, 14\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE LONG TRADE', 'goto_if_eq VAR_ASHEN_BARTER, 0,', ['{STR_VAR_1} of the 7 trades made.'], 'setvar VAR_0x8004, 12\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
     ]),
 ]
@@ -122,6 +123,7 @@ void AshenLedgerCount(void)
     case 11: r = AshenLedgerBits(VarGet(VAR_ASHEN_TOYS), 6); break;
     case 12: r = VarGet(VAR_ASHEN_BARTER); break;
     case 13: { u32 st = (VarGet(VAR_ASHEN_INQUIRY) >> 8) & 0xF; r = st == 0 ? 0 : (st > 7 ? 6 : st - 1); break; }
+    case 14: r = AshenLedgerBits(VarGet(VAR_ASHEN_LETTERS) >> 8, 6); break;
     }
     gSpecialVar_Result = r;
 }

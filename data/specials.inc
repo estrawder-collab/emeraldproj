@@ -200,6 +200,9 @@ gSpecials::
 	def_special AshenRadioParts
 	def_special AshenStakeGet
 	def_special AshenStakeSet
+	def_special AshenGreenState
+	def_special AshenGreenSet
+	def_special AshenGreenSurvey
 	def_special AshenLedgerCount
 	def_special AshenMedalTest
 	def_special AshenMedalCount

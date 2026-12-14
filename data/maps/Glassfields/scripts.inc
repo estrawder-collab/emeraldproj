@@ -356,37 +356,6 @@ Glassfields_Text_Static:
 
 @ <<< static
 
-@ >>> bounty
-Glassfields_EventScript_Bounty::
-	goto_if_lt VAR_ASHEN_STORY, 17, Glassfields_EventScript_BountyEarly
-	trainerbattle_single TRAINER_BOUNTY_ODA, Glassfields_Text_BountyIntro, Glassfields_Text_BountyDefeat
-	msgbox Glassfields_Text_BountyAfter, MSGBOX_AUTOCLOSE
-	end
-
-Glassfields_EventScript_BountyEarly::
-	msgbox Glassfields_Text_BountyEarly, MSGBOX_NPC
-	end
-
-Glassfields_Text_BountyIntro:
-	.string "Every house in this valley is\n"
-	.string "“unsound”. I write it down, the\l"
-	.string "crews come, and the sand takes\l"
-	.string "the rest.\p"
-	.string "Your face is on the PRESS board,\n"
-	.string "too, you know.$"
-
-Glassfields_Text_BountyDefeat:
-	.string "Unsound. Very unsound.$"
-
-Glassfields_Text_BountyAfter:
-	.string "Take my notice down if you want.\n"
-	.string "The sand will still be here.$"
-
-Glassfields_Text_BountyEarly:
-	.string "Halcyon survey. The ground here\n"
-	.string "is unsound. Keep walking.$"
-
-@ <<< bounty
 
 @ >>> strays (tools/ashen/gen_strays.py)
 Glassfields_OnTransitionStray::
@@ -488,3 +457,95 @@ Glassfields_Text_ToyTaken:
 	.string "your bag.$"
 
 @ <<< toys
+
+@ >>> bounty
+Glassfields_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, Glassfields_EventScript_BountyEarly
+	goto_if_set FLAG_ASHEN_BOUNTY_ALL, Glassfields_EventScript_BountyRehired
+	trainerbattle_single TRAINER_BOUNTY_ODA, Glassfields_Text_BountyIntro, Glassfields_Text_BountyDefeat
+	msgbox Glassfields_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+Glassfields_EventScript_BountyRehired::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_ASHEN_BOUNTY_2, Glassfields_EventScript_BountyTomorrow
+	msgbox Glassfields_Text_BountyRehired, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Glassfields_EventScript_BountyNotToday
+	special AshenRematchArm
+	cleartrainerflag TRAINER_BOUNTY_ODA
+	trainerbattle_single TRAINER_BOUNTY_ODA, Glassfields_Text_BountyRehiredIntro, Glassfields_Text_BountyRehiredDefeat, Glassfields_EventScript_BountyRehiredWon
+	release
+	end
+
+Glassfields_EventScript_BountyRehiredWon::
+	setflag FLAG_DAILY_ASHEN_BOUNTY_2
+	msgbox Glassfields_Text_BountyRunner, MSGBOX_DEFAULT
+	addmoney 3000
+	playse SE_SHOP
+	waitse
+	giveitem ITEM_RARE_CANDY
+	release
+	end
+
+Glassfields_EventScript_BountyNotToday::
+	msgbox Glassfields_Text_BountyNotToday, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_EventScript_BountyTomorrow::
+	msgbox Glassfields_Text_BountyTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_Text_BountyRehired:
+	.string "Halcyon took me back. New\n"
+	.string "contract, new team, same notices.\p"
+	.string "The PRESS reposted me this\n"
+	.string "morning, I hear. Want to collect?$"
+
+Glassfields_Text_BountyRehiredIntro:
+	.string "Then let's see if you're still\n"
+	.string "worth the bounty.$"
+
+Glassfields_Text_BountyRehiredDefeat:
+	.string "Fired twice in one week...$"
+
+Glassfields_Text_BountyRunner:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A PRESS runner who was watching\n"
+	.string "from the road hands over today's\l"
+	.string "bounty: ¥3000.$"
+
+Glassfields_Text_BountyNotToday:
+	.string "Suit yourself. I'll be marking\n"
+	.string "doors.$"
+
+Glassfields_Text_BountyTomorrow:
+	.string "Twice in a day? Come back\n"
+	.string "tomorrow. Halcyon rehires us\l"
+	.string "every morning.$"
+
+Glassfields_EventScript_BountyEarly::
+	msgbox Glassfields_Text_BountyEarly, MSGBOX_NPC
+	end
+
+Glassfields_Text_BountyIntro:
+	.string "Every house in this valley is\n"
+	.string "“unsound”. I write it down, the\l"
+	.string "crews come, and the sand takes\l"
+	.string "the rest.\p"
+	.string "Your face is on the PRESS board,\n"
+	.string "too, you know.$"
+
+Glassfields_Text_BountyDefeat:
+	.string "Unsound. Very unsound.$"
+
+Glassfields_Text_BountyAfter:
+	.string "Take my notice down if you want.\n"
+	.string "The sand will still be here.$"
+
+Glassfields_Text_BountyEarly:
+	.string "Halcyon survey. The ground here\n"
+	.string "is unsound. Keep walking.$"
+
+@ <<< bounty

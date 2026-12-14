@@ -537,6 +537,30 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   PROMO: forum post draft (Docs) https://claude.ai/artifact/SRY9QjNSzWP6mEFSNxNYXR; screenshot pack (12 shots at 3x +
   contact sheet, scratchpad shotpack/). Saltgate's market stalls still look like Slateport's (an art item for later).
   Harness lesson: advw writes PP 30 into the lead's battle moves, which sticks in the save (`heal` before a screenshot).
+- Done: ROUND 13. SALTGATE: `gen_saltgate_colors.py` (from REV fdb68c19) remaps gTileset_Slateport palettes 06-11 (blue/grey
+  stone -> warm sandstone, glass -> grey-teal, the market stalls' blues -> rust/ochre) and Saltgate gets ASHEN_TINT_SALT
+  (fieldmap.c, light 90/256 sea-salt wash). DOMES: gen_dome_gyms.py also does Saltgate's dome (slateport 13,9, palette
+  index 8 kept), checks tile sharing only against OUR layouts, skips primary cells, and UNBOARD clears the planks drawn on
+  Gardenshade's gym door (metatile 0x24d's top layer at 14,7). GENDER + STAT COLOURS: the ember remap had made the male
+  symbol and the lowered-stat (nature) colour orange; gen_ui_theme.py PNG_POST puts blue back in the summary (tiles.png
+  6,7/6,8/6,11/6,12) and party (bg.png 3,11/3,12), gen_battle_hud.py BOX entry 11 = slate blue (male symbol + EXP bar),
+  gen_box_wallpapers.py UI_KEEP_COOL (scrolling_bg*.pal 4/5). SHOP money box parchment (shop/menu.png 0,1-3). DEX
+  PAPER (gen_dex_screens.py paper()): the dex info/size pages' near-white is parchment. POKEDEX round 8: `dex_gen456_notes.py`
+  + `dex_gen789_notes.py` -> 1012 entries (gen_dex_entries writes macro forms for SILVALLY / MINIOR / ALCREMIE / OGERPON
+  via SHARED_ALL). GREEN AGAIN, side quest (`gen_green.py`, re-runnable): SEEDKEEPER ALBA (Gardenshade 3,14, from story 11)
+  gives Sitrus x6 (3 more if the bag has none); plant one in any berry soil on Withered Walk, Glassfields, Floodgate Road,
+  Hollow Road, Pylon Walk, Spire Road (src/data/ashen_green.h = their berry tree ids); she surveys (AshenGreenSurvey) and
+  with all six gives Miracle Seed, Big Root, Rare Candy x3. State in VAR_ASHEN_LETTERS bits 8-13 (places), 14 done, 15
+  started (AshenGreenState/Set). LEDGER case 14. BOUNTIES REHIRED (gen_bounties.py): once all seven bounties are paid
+  (FLAG_ASHEN_BOUNTY_ALL), each assessor offers a daily rematch (AshenRematchArm, so they scale): ¥3000 + a Rare Candy,
+  FLAG_DAILY_ASHEN_BOUNTY_1-7 = 0x935-0x93B (daily flags; 0x924-0x929, 0x933, 0x93C+ still free). MEDALS: 45 (GREEN AGAIN,
+  HOMESTEAD, DEEP WATER, FIELD KIT = all 8 tools (AshenMedalTools), SCRAP RIDER, GONE FISHING, ARCHIVIST 400 caught,
+  OLD HAND 50 h, FULL PURSE ¥999,999). FIX: GAME SPEED hung the post-battle evolution (see Fixed below). Repel re-use
+  prompt was already there (expansion's Repel / Max Repel / Cancel menu). PROMO: itch.io page draft (Docs)
+  https://claude.ai/artifact/6hJj52orMuKvuWQCRKkwrd; teaser v3 (82 s, scratchpad vid/make_video3.py; captures by
+  vid/c_play2.py). Harness lessons: the bag list wraps now, so open a pocket and press Up once to reach CLOSE BAG (25
+  Downs wrap round); Spire girl 11,16 wanders rows 15-17 (walk row 14); d.answer(True) instead of clear() at berry soil
+  (clear's A presses plant Oran berries).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),

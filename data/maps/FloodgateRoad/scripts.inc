@@ -222,36 +222,6 @@ FloodgateRoad_Text_Static:
 
 @ <<< static
 
-@ >>> bounty
-FloodgateRoad_EventScript_Bounty::
-	goto_if_lt VAR_ASHEN_STORY, 17, FloodgateRoad_EventScript_BountyEarly
-	trainerbattle_single TRAINER_BOUNTY_LYSANDRA, FloodgateRoad_Text_BountyIntro, FloodgateRoad_Text_BountyDefeat
-	msgbox FloodgateRoad_Text_BountyAfter, MSGBOX_AUTOCLOSE
-	end
-
-FloodgateRoad_EventScript_BountyEarly::
-	msgbox FloodgateRoad_Text_BountyEarly, MSGBOX_NPC
-	end
-
-FloodgateRoad_Text_BountyIntro:
-	.string "When the gates open, this road\n"
-	.string "floods. When it floods, the\l"
-	.string "houses are “uninhabitable”. I\l"
-	.string "just open the gates.\p"
-	.string "Step aside, or get wet.$"
-
-FloodgateRoad_Text_BountyDefeat:
-	.string "Soaked. Wonderful.$"
-
-FloodgateRoad_Text_BountyAfter:
-	.string "The gates stay shut. You can tell\n"
-	.string "the BRINEWORKS who shut them.$"
-
-FloodgateRoad_Text_BountyEarly:
-	.string "Floodgate maintenance. Nothing to\n"
-	.string "see.$"
-
-@ <<< bounty
 
 @ >>> strays (tools/ashen/gen_strays.py)
 FloodgateRoad_OnTransitionStray::
@@ -404,3 +374,94 @@ FloodgateRoad_Text_Stake2Done:
 	.string "copied it down.$"
 
 @ <<< stakes
+
+@ >>> bounty
+FloodgateRoad_EventScript_Bounty::
+	goto_if_lt VAR_ASHEN_STORY, 17, FloodgateRoad_EventScript_BountyEarly
+	goto_if_set FLAG_ASHEN_BOUNTY_ALL, FloodgateRoad_EventScript_BountyRehired
+	trainerbattle_single TRAINER_BOUNTY_LYSANDRA, FloodgateRoad_Text_BountyIntro, FloodgateRoad_Text_BountyDefeat
+	msgbox FloodgateRoad_Text_BountyAfter, MSGBOX_AUTOCLOSE
+	end
+
+FloodgateRoad_EventScript_BountyRehired::
+	lock
+	faceplayer
+	goto_if_set FLAG_DAILY_ASHEN_BOUNTY_4, FloodgateRoad_EventScript_BountyTomorrow
+	msgbox FloodgateRoad_Text_BountyRehired, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FloodgateRoad_EventScript_BountyNotToday
+	special AshenRematchArm
+	cleartrainerflag TRAINER_BOUNTY_LYSANDRA
+	trainerbattle_single TRAINER_BOUNTY_LYSANDRA, FloodgateRoad_Text_BountyRehiredIntro, FloodgateRoad_Text_BountyRehiredDefeat, FloodgateRoad_EventScript_BountyRehiredWon
+	release
+	end
+
+FloodgateRoad_EventScript_BountyRehiredWon::
+	setflag FLAG_DAILY_ASHEN_BOUNTY_4
+	msgbox FloodgateRoad_Text_BountyRunner, MSGBOX_DEFAULT
+	addmoney 3000
+	playse SE_SHOP
+	waitse
+	giveitem ITEM_RARE_CANDY
+	release
+	end
+
+FloodgateRoad_EventScript_BountyNotToday::
+	msgbox FloodgateRoad_Text_BountyNotToday, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_BountyTomorrow::
+	msgbox FloodgateRoad_Text_BountyTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_Text_BountyRehired:
+	.string "Halcyon took me back. New\n"
+	.string "contract, new team, same notices.\p"
+	.string "The PRESS reposted me this\n"
+	.string "morning, I hear. Want to collect?$"
+
+FloodgateRoad_Text_BountyRehiredIntro:
+	.string "Then let's see if you're still\n"
+	.string "worth the bounty.$"
+
+FloodgateRoad_Text_BountyRehiredDefeat:
+	.string "Fired twice in one week...$"
+
+FloodgateRoad_Text_BountyRunner:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A PRESS runner who was watching\n"
+	.string "from the road hands over today's\l"
+	.string "bounty: ¥3000.$"
+
+FloodgateRoad_Text_BountyNotToday:
+	.string "Suit yourself. I'll be marking\n"
+	.string "doors.$"
+
+FloodgateRoad_Text_BountyTomorrow:
+	.string "Twice in a day? Come back\n"
+	.string "tomorrow. Halcyon rehires us\l"
+	.string "every morning.$"
+
+FloodgateRoad_EventScript_BountyEarly::
+	msgbox FloodgateRoad_Text_BountyEarly, MSGBOX_NPC
+	end
+
+FloodgateRoad_Text_BountyIntro:
+	.string "When the gates open, this road\n"
+	.string "floods. When it floods, the\l"
+	.string "houses are “uninhabitable”. I\l"
+	.string "just open the gates.\p"
+	.string "Step aside, or get wet.$"
+
+FloodgateRoad_Text_BountyDefeat:
+	.string "Soaked. Wonderful.$"
+
+FloodgateRoad_Text_BountyAfter:
+	.string "The gates stay shut. You can tell\n"
+	.string "the BRINEWORKS who shut them.$"
+
+FloodgateRoad_Text_BountyEarly:
+	.string "Floodgate maintenance. Nothing to\n"
+	.string "see.$"
+
+@ <<< bounty

@@ -3,10 +3,23 @@
 #include "event_data.h"
 #include "money.h"
 #include "pokedex.h"
+#include "item.h"
 #include "constants/flags.h"
+#include "constants/items.h"
 #include "constants/vars.h"
 
-#define ASHEN_MEDAL_COUNT 36
+#define ASHEN_MEDAL_COUNT 45
+
+static bool32 AshenMedalTools(void)
+{
+    static const u16 sTools[] = {ITEM_MACHETE, ITEM_SLEDGEHAMMER, ITEM_HAUL_GLOVES, ITEM_RAFT, ITEM_GRAPPLE_WINCH,
+                                 ITEM_REBREATHER, ITEM_STORM_LANTERN, ITEM_SIGNAL_FLARE};
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sTools); i++)
+        if (!CheckBagHasItem(sTools[i], 1))
+            return FALSE;
+    return TRUE;
+}
 
 static u32 AshenMedalFlags(u32 first, u32 n)
 {
@@ -56,6 +69,15 @@ static bool32 AshenMedalEarned(u32 i)
     case 33: return FlagGet(FLAG_ASHEN_HO_OH_CAUGHT) || FlagGet(FLAG_ASHEN_CELEBI_CAUGHT);
     case 34: return FlagGet(FLAG_ASHEN_HOME_ARCANINE);
     case 35: return FlagGet(FLAG_ASHEN_RELAY_ROTOM);
+    case 36: return (VarGet(VAR_ASHEN_LETTERS) >> 14) & 1;
+    case 37: return FlagGet(FLAG_ASHEN_HOME_OPEN);
+    case 38: return FlagGet(FLAG_ASHEN_FOUND_RECORDER);
+    case 39: return AshenMedalTools();
+    case 40: return CheckBagHasItem(ITEM_MACH_BIKE, 1);
+    case 41: return CheckBagHasItem(ITEM_SUPER_ROD, 1);
+    case 42: return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 400;
+    case 43: return gSaveBlock2Ptr->playTimeHours >= 50;
+    case 44: return GetMoney(&gSaveBlock1Ptr->money) >= 999999;
     }
     return FALSE;
 }

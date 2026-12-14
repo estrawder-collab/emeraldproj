@@ -4,6 +4,8 @@
 From story 17 (the Press has the burn manifest) the board on the Press's back wall posts seven Halcyon ASSESSORS who are
 back in the burn zone marking homes for demolition. Each stands off the road on a route (talk to battle; before story 17
 they only wave you off). Beat one and the board pays when you next read it: money + an item. All seven: an Amulet Coin.
+Round 13: once the board is cleared, Halcyon rehires them: each assessor offers one rematch a day, scaled to the player like
+the mid-game rematches (AshenRematchArm), and a PRESS runner pays on the spot (FLAG_DAILY_ASHEN_BOUNTY_1-7 = daily 0x935-0x93B).
 
 Re-runnable: recycled trainer slots are rewritten, the assessors are LOCALID_BOUNTY_<MAP> objects (placed automatically on
 open reachable floor near a target spot), map scripts sit between `@ >>> bounty` / `@ <<< bounty`, the board's scripts
@@ -76,6 +78,15 @@ B = [
 FLAGS = {'FLAG_ASHEN_BOUNTY_%d' % (i + 1): 0x8FB + i for i in range(7)}
 FLAGS['FLAG_ASHEN_BOUNTY_ALL'] = 0x902
 claim_flags(FLAGS, 'bounty board')
+fh = rd('include/constants/flags.h')
+for i in range(7):
+    v = 0x935 + i
+    fh = re.sub(r'#define FLAG_UNUSED_0x%X\s+\(DAILY_FLAGS_START \+ 0x%X\) // Unused Flag' % (v, v - 0x920),
+                '#define FLAG_DAILY_ASHEN_BOUNTY_%d (DAILY_FLAGS_START + 0x%X) // Ashen Requiem: a rehired assessor beaten today'
+                % (i + 1, v - 0x920), fh)
+    assert 'FLAG_DAILY_ASHEN_BOUNTY_%d ' % (i + 1) in fh
+open('include/constants/flags.h', 'w').write(fh)
+REHIRED_PAY = 3000
 
 # ---------------- trainers (recycled unused vanilla slots: Victory Road, unreachable) ----------------
 tp = rd('src/data/trainers.party')
@@ -105,6 +116,9 @@ open('docs/ashen_requiem/trainer_slots.md', 'w').write(doc)
 # ---------------- the assessors on their routes ----------------
 def place(m, target, lid):
     j = cr.map_json(m)
+    old = [o for o in j['object_events'] if o.get('local_id') == lid]
+    if old:                      # re-runs keep the assessor where the tester guide / checklist say it is
+        return j, old[0]['x'], old[0]['y']
     j['object_events'] = [o for o in j['object_events'] if o.get('local_id') != lid]
     cr._maps[m] = j
     cr.check(m)
@@ -148,12 +162,32 @@ def place(m, target, lid):
 for (m, target, const, alias, name, gfx, pic, gender, where, money, item, qty, team, intro, defeat, after, early) in B:
     lid = 'LOCALID_BOUNTY_' + re.sub(r'(?<!^)([A-Z])', r'_\1', m).upper()
     j, x, y = place(m, target, lid)
-    j['object_events'][-1]['graphics_id'] = gfx
+    [o for o in j['object_events'] if o.get('local_id') == lid][0]['graphics_id'] = gfx
     wj('data/maps/%s/map.json' % m, j)
     s = '%s_EventScript_Bounty::\n' % m
     s += '\tgoto_if_lt VAR_ASHEN_STORY, %d, %s_EventScript_BountyEarly\n' % (STORY_OPEN, m)
+    s += '\tgoto_if_set FLAG_ASHEN_BOUNTY_ALL, %s_EventScript_BountyRehired\n' % m
     s += '\ttrainerbattle_single %s, %s_Text_BountyIntro, %s_Text_BountyDefeat\n' % (alias, m, m)
     s += '\tmsgbox %s_Text_BountyAfter, MSGBOX_AUTOCLOSE\n\tend\n\n' % m
+    n = [b[3] for b in B].index(alias) + 1
+    s += '%s_EventScript_BountyRehired::\n\tlock\n\tfaceplayer\n' % m
+    s += '\tgoto_if_set FLAG_DAILY_ASHEN_BOUNTY_%d, %s_EventScript_BountyTomorrow\n' % (n, m)
+    s += '\tmsgbox %s_Text_BountyRehired, MSGBOX_YESNO\n' % m
+    s += '\tgoto_if_eq VAR_RESULT, NO, %s_EventScript_BountyNotToday\n' % m
+    s += '\tspecial AshenRematchArm\n\tcleartrainerflag %s\n' % alias
+    s += '\ttrainerbattle_single %s, %s_Text_BountyRehiredIntro, %s_Text_BountyRehiredDefeat, %s_EventScript_BountyRehiredWon\n' % (alias, m, m, m)
+    s += '\trelease\n\tend\n\n'
+    s += '%s_EventScript_BountyRehiredWon::\n\tsetflag FLAG_DAILY_ASHEN_BOUNTY_%d\n' % (m, n)
+    s += '\tmsgbox %s_Text_BountyRunner, MSGBOX_DEFAULT\n\taddmoney %d\n\tplayse SE_SHOP\n\twaitse\n' % (m, REHIRED_PAY)
+    s += '\tgiveitem ITEM_RARE_CANDY\n\trelease\n\tend\n\n'
+    s += '%s_EventScript_BountyNotToday::\n\tmsgbox %s_Text_BountyNotToday, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (m, m)
+    s += '%s_EventScript_BountyTomorrow::\n\tmsgbox %s_Text_BountyTomorrow, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (m, m)
+    s += textblock('%s_Text_BountyRehired' % m, 'Halcyon took me back. New contract, new team, same notices.|The PRESS reposted me this morning, I hear. Want to collect?')
+    s += textblock('%s_Text_BountyRehiredIntro' % m, 'Then let\'s see if you\'re still worth the bounty.')
+    s += textblock('%s_Text_BountyRehiredDefeat' % m, 'Fired twice in one week...')
+    s += textblock('%s_Text_BountyRunner' % m, BLUE + 'A PRESS runner who was watching from the road hands over today\'s bounty: ¥%d.' % REHIRED_PAY)
+    s += textblock('%s_Text_BountyNotToday' % m, 'Suit yourself. I\'ll be marking doors.')
+    s += textblock('%s_Text_BountyTomorrow' % m, 'Twice in a day? Come back tomorrow. Halcyon rehires us every morning.')
     s += '%s_EventScript_BountyEarly::\n\tmsgbox %s_Text_BountyEarly, MSGBOX_NPC\n\tend\n\n' % (m, m)
     s += textblock('%s_Text_BountyIntro' % m, intro)
     s += textblock('%s_Text_BountyDefeat' % m, defeat)
