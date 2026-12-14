@@ -18,6 +18,7 @@
 #include "agb_flash.h"
 #include "sound.h"
 #include "battle.h"
+#include "battle_main.h"
 #include "battle_controllers.h"
 #include "text.h"
 #include "intro.h"
@@ -199,7 +200,10 @@ static u32 AshenGameSpeedExtraPasses(void)
         return 0;
     if (gMain.inBattle && (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED)))
         return 0;
-    if (!gMain.inBattle && gMain.callback2 != CB2_Overworld)
+    // Only the overworld and the battle itself: gMain.inBattle is still set while the evolution scene and the
+    // move-learning screens run after a battle, and the evolution's fade back from white needs a VBlank between
+    // passes (at 2x / 3x the new POKeMON stayed a white silhouette).
+    if (gMain.callback2 != CB2_Overworld && gMain.callback2 != BattleMainCB2)
         return 0;
     // Every frame must run an ODD number of passes: some effects flip a buffer once per pass and expect the
     // VBlank between passes to see each side (Night Shade's background froze at an even count). So 2x runs

@@ -574,6 +574,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   19,7 -> Expert Belt, LATIOS 22,7. SEAL (fog): SOREN 13,27 / NELL 20,17, HARBORMASTER QUENT -> Assault Vest, LATIAS 22,7.
   Flags 0x90E-0x917; trainers recycle DOMINIK, DOUGLAS, DARRIN, JEROME, MATTHEW, DAVID. Headless at 3x: both bosses, both
   legendaries, raft back south into the Spire.
+- Fixed: GAME SPEED sped up the post-battle EVOLUTION scene (gMain.inBattle stays set there): its fade back from white needs a
+  VBlank between passes, so at 2x/3x the new POKeMON stayed a white silhouette (Nickit -> Thievul, playtest). Extra passes now
+  run only while callback2 is CB2_Overworld or BattleMainCB2 (AshenGameSpeedExtraPasses, main.c).
 - Fixed: GAME SPEED lost sprites' frame uploads (the extra passes cleared the sprite copy queue; a legendary showed only its
   shadow at 3x). Now every pass's copies are kept, the newest per VRAM destination (`AddSpriteCopyRequest`, sprite.c).
 - POSTGAME AT 3x (Dec 2026, both endings, headless): Calloway, Maelis/Voss, Embry/Pell, Kindle/Hask, Aurel (roof), Varn/Rein,
