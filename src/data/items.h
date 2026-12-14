@@ -57,7 +57,7 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Poké Ball"),
         .price = 200,
         .description = COMPOUND_STRING(
-            "A battered BALL from\n"
+            "A worn BALL from\n"
             "the clinic stall.\n"
             "Catches POKéMON."),
         .pocket = POCKET_POKE_BALLS,
@@ -73,9 +73,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Great Ball"),
         .price = 600,
         .description = COMPOUND_STRING(
-            "A better BALL. More\n"
-            "likely to catch than\n"
-            "a POKé BALL."),
+            "A better BALL. Odds\n"
+            "are better than a\n"
+            "POKé BALL's."),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
         .battleUsage = EFFECT_ITEM_THROW_BALL,
@@ -853,7 +853,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = 250,
     #endif
         .description = COMPOUND_STRING(
-            "A cooling salve that\n"
+            "A cool salve that\n"
             "heals a burn. Every\n"
             "house keeps one."),
         .pocket = POCKET_ITEMS,
@@ -1394,7 +1394,7 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("PP Maxes"),
         .price = (I_PRICE >= GEN_7) ? 10000 : 9800,
         .description = COMPOUND_STRING(
-            "Raises the PP of one\n"
+            "Raises the PP of a\n"
             "move to its maximum."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
@@ -2584,8 +2584,8 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_9) ? 60000 : 10000,
         .description = COMPOUND_STRING(
             "A gold cap. Trade\n"
-            "it for perfect stats\n"
-            "in every way."),
+            "it for perfect\n"
+            "stats in every way."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_SELLABLE,
         .type = ITEM_USE_BAG_MENU,
@@ -4054,8 +4054,8 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 3000 : 2100,
         .description = COMPOUND_STRING(
             "A stone that glows\n"
-            "like an ember. Makes\n"
-            "some POKéMON evolve."),
+            "like an ember. Some\n"
+            "POKéMON evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_STONE,
         .type = ITEM_USE_PARTY_MENU,
@@ -4367,7 +4367,7 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Upgrade"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
-            "A HALCYON data chip.\n"
+            "A HALCYON chip.\n"
             "Use it to evolve\n"
             "PORYGON."),
         .pocket = POCKET_ITEMS,
@@ -4456,8 +4456,8 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
             "A cloth from the\n"
-            "catacombs. Use it to\n"
-            "evolve DUSCLOPS."),
+            "catacombs. Use it\n"
+            "to evolve DUSCLOPS."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -8995,9 +8995,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Held: ELECTRIC moves\n"
-            "hit harder. Pulled\n"
-            "from a dead pylon."),
+            "Held: ELECTRIC\n"
+            "moves hit harder.\n"
+            "Pulled off a pylon."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -9292,7 +9292,7 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_CHOICE_BAND,
         .description = COMPOUND_STRING(
             "Held: raises ATTACK\n"
-            "but locks the holder\n"
+            "but locks the user\n"
             "into one move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
@@ -9317,7 +9317,7 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_CHOICE_SPECS,
         .description = COMPOUND_STRING(
             "Held: raises SP.ATK\n"
-            "but locks the holder\n"
+            "but locks the user\n"
             "into one move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
@@ -9342,7 +9342,7 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_CHOICE_SCARF,
         .description = COMPOUND_STRING(
             "Held: raises SPEED\n"
-            "but locks the holder\n"
+            "but locks the user\n"
             "into one move."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
@@ -9632,9 +9632,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_CELL_BATTERY,
         .holdEffectParam = 0,
         .description = COMPOUND_STRING(
-            "Held: a hit by an\n"
-            "ELECTRIC move raises\n"
-            "ATTACK."),
+            "Held: being hit by\n"
+            "an ELECTRIC move\n"
+            "raises ATTACK."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10153,9 +10153,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_EXPERT_BELT,
         .holdEffectParam = 20,
         .description = COMPOUND_STRING(
-            "Held: moves that are\n"
-            "super effective hit\n"
-            "harder."),
+            "Held: moves that\n"
+            "are super effective\n"
+            "hit harder."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10202,8 +10202,8 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_LIFE_ORB,
         .description = COMPOUND_STRING(
             "Held: moves hit\n"
-            "harder, but each one\n"
-            "costs some HP."),
+            "harder, but each\n"
+            "one costs some HP."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10620,8 +10620,8 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffectParam = 0,
         .description = COMPOUND_STRING(
             "Held: a foe that\n"
-            "makes contact takes\n"
-            "damage too."),
+            "makes contact is\n"
+            "hurt too."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -10763,9 +10763,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_WEAKNESS_POLICY,
         .holdEffectParam = 0,
         .description = COMPOUND_STRING(
-            "Held: if hit super-\n"
-            "effectively, sharply\n"
-            "raises ATK, SP.ATK."),
+            "Held: if hit super\n"
+            "effectively, ATK\n"
+            "and SP.ATK soar."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -14068,7 +14068,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "The LANDLADY's old\n"
             "map of CINDERHALL.\n"
-            "Shows where you are."),
+            "Where you are, now."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -15456,8 +15456,8 @@ const struct ItemInfo gItemsInfo[] =
         .price = 8000,
         .description = COMPOUND_STRING(
             "A cable from the\n"
-            "old rail line. Lets\n"
-            "some POKéMON evolve."),
+            "old rail line. Some\n"
+            "POKéMON evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
@@ -16425,6 +16425,22 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_FieldJournal,
         .iconPic = gItemIcon_AshenFieldJournal,
         .iconPalette = gItemIconPalette_AshenFieldJournal,
+    },
+
+    [ITEM_SIGNAL_FLARE] =
+    {
+        .name = ITEM_NAME("Signal Flare"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "SKYE's couriers fly\n"
+            "you to any town\n"
+            "you've been to."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_SignalFlare,
+        .iconPic = gItemIcon_AshenSignalFlare,
+        .iconPalette = gItemIconPalette_AshenSignalFlare,
     },
 };
 

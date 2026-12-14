@@ -420,6 +420,33 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   with sizeof(), which overwrote BG palette 14 and made the starter label black on dark brown. It is 32 colours again.
   Any PNG whose .gbapal is loaded with sizeof() must keep its vanilla palette length.
   FIX: the Town Map's title window (field_region_map.c, 7 tiles = 56 px) cut CINDERHALL's last L; it prints in FONT_NARROW now.
+- Done: ROUND 9. RAFT (`gen_raft_sprite.py`): the surf blob is a lashed-log raft on its own palette (OBJ_EVENT_PAL_TAG_ASHEN_RAFT
+  0x1178, loaded in FldEff_SurfBlob instead of the player's). EMOTES (`gen_emotes.py`, from REV): the trainer ! / ? / heart /
+  !! / X bubbles are parchment with an ember glyph, own palette OBJ_EVENT_PAL_TAG_ASHEN_EMOTE 0x1179 (trainer_see.c's two
+  templates). FISHING (`gen_fishing_art.py`): the rod is a wooden pole with an ember lure (rod pixels found by fitting the
+  rod's line per frame). SHADOWS: fog.pal entry 9 is the blended shadow colour (vanilla black, now soot brown); round 8 had
+  put an ember there, so every shadow was orange (gen_weather_fx.py now uses 10/11 for the ash embers). BERRY TREES
+  (`gen_berry_trees.py`): withered-leaf speckle; FIX: SetBerryTreeGraphicsById indexed sObjectEventSpritePalettes by
+  "slot - 2", which picked Wren's / Corin's palettes once ours were inserted after NPC_1; it looks the NPC tag up now (and
+  goes through AshenObjectPalette, so burn-zone trees get the ash colours). HALCYON'S MARK (`gen_halcyon_logo.py`, after
+  gen_clinic_mart.py): sun over waves in a ring replaces the Poke Ball emblem on every clinic and mart roof (General primary
+  tiles 0x134 / 0x144, mirrored), the clinic sign reads CARE (tiles 0x147 / 0x148), and a seal is inlaid in the clinic floor
+  (6-7,6-7) and the mart floor (5-6,6-7). SIGNAL FLARE (ITEM_SIGNAL_FLARE 895, key item): Fly with no POKeMON; SKYE gives it
+  after her badge (checkitem, no flag; saves past 30 get it on the next talk). From the bag or SELECT it opens the fly map
+  (CB2_AshenOpenFlyMapWithFlare, gAshenFlyTool in src/ashen_field_tools.c, IWRAM: the harness mailbox must stay the first
+  EWRAM symbol), Task_UseFly passes mon slot PARTY_SIZE (no cut-in), backing out returns to the field. THE TOY BOX
+  (`gen_toys.py`): TEACHER HARTE (Gardenshade) and six class dolls (Rustline, Glassfields, Lanternrow, Floodgate Road,
+  Hollow Wood, Old Quarter), VAR_ASHEN_TOYS 0x40FF (found 0-5, paid 8-13, done 14), dolls hide with FLAG_TEMP_1D, rewards
+  then TOGEPI lv 25. TOWNSFOLK 2 (`gen_townsfolk2.py`): 16 new people on the emptiest maps, each with story/Burn/Seal lines.
+  ANIMATIONS (`gen_anim_colors.py`): impact spark and orbs ember, shiny stars white-hot ember, sleep Zs ash, confusion
+  ducks ash birds (type colours left alone). TEXT (`gen_text_tint.py`, after gen_ui_theme.py): DARK_GRAY ink and its shadow
+  are warm charcoal / warm ash in message_box.png and std_menu.pal. 48 more move sounds reworked (gen_music.py SFX).
+  POKeNAV: never given in our game (FLAG_SYS_POKENAV_GET is only set in Rustboro's Devon Corp), so nothing to reskin.
+  FIX: Saltgate's two open-water boats were missing their hull's bottom row (Slateport 348-34a; gen_saltgate.py adds it).
+  FIX: item descriptions are checked in pixels (`check_desc_width.py`, the shop window is 112 px: <= 104 per line);
+  gen_item_descs.py asserts it. hl.c: `vrec FILE` / `vrecstop` dump raw RGB24 frames (pipe them into ffmpeg), `poke ADDR V`
+  writes a byte (the teaser set gSaveBlock2Ptr->localTimeOffset.hours, +0x9A, for daylight), SB1PTR comes from the map.
+  TEASER: 62 s spoiler-free trailer built from headless captures (scratchpad vid/make_video.py).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -934,7 +961,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE are taken now).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

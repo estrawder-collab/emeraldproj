@@ -146,6 +146,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Gardenshade_EventScript_Photo",
       "flag": "FLAG_TEMP_1F"
+    },
+    {
+      "local_id": "LOCALID_TOY_HARTE",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Gardenshade_EventScript_Harte",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TF2_GARDENSHADE_BEEKEEPER",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 24,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Gardenshade_EventScript_Tf2Beekeeper",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TF2_GARDENSHADE_GRANDMA",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 13,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Gardenshade_EventScript_Tf2Grandma",
+      "flag": "0"
     }
   ],
   "warp_events": [

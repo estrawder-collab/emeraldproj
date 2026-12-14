@@ -246,3 +246,70 @@ PylonWalk_Text_StrayNoTags:
 	.string "need a way to get it there.$"
 
 @ <<< strays
+
+@ >>> townsfolk2 (tools/ashen/gen_strays.py)
+PylonWalk_EventScript_Tf2Lineworker::
+	goto_if_set FLAG_REQUIEM_BURN, PylonWalk_EventScript_Tf2LineworkerBurn
+	goto_if_set FLAG_REQUIEM_SEAL, PylonWalk_EventScript_Tf2LineworkerSeal
+	msgbox PylonWalk_Text_Tf2Lineworker, MSGBOX_NPC
+	end
+
+PylonWalk_EventScript_Tf2LineworkerBurn::
+	msgbox PylonWalk_Text_Tf2LineworkerBurn, MSGBOX_NPC
+	end
+
+PylonWalk_EventScript_Tf2LineworkerSeal::
+	msgbox PylonWalk_Text_Tf2LineworkerSeal, MSGBOX_NPC
+	end
+
+PylonWalk_Text_Tf2Lineworker:
+	.string "LINEWORKER: These pylons still\n"
+	.string "carry power. To the SPIRE. Only\l"
+	.string "to the SPIRE.\p"
+	.string "The towns they cross get none of\n"
+	.string "it. We string it right over their\l"
+	.string "roofs.$"
+
+PylonWalk_Text_Tf2LineworkerBurn:
+	.string "LINEWORKER: The SPIRE's dark half\n"
+	.string "the night now. The COVENANT cut a\l"
+	.string "line. I didn't see who. Honest.$"
+
+PylonWalk_Text_Tf2LineworkerSeal:
+	.string "LINEWORKER: We're running taps\n"
+	.string "down to the towns. First house\l"
+	.string "lit up last week. Whole street\n"
+	.string "came out to look.$"
+
+PylonWalk_EventScript_Tf2KiteGirl::
+	goto_if_set FLAG_REQUIEM_BURN, PylonWalk_EventScript_Tf2KiteGirlBurn
+	goto_if_set FLAG_REQUIEM_SEAL, PylonWalk_EventScript_Tf2KiteGirlSeal
+	msgbox PylonWalk_Text_Tf2KiteGirl, MSGBOX_NPC
+	end
+
+PylonWalk_EventScript_Tf2KiteGirlBurn::
+	msgbox PylonWalk_Text_Tf2KiteGirlBurn, MSGBOX_NPC
+	end
+
+PylonWalk_EventScript_Tf2KiteGirlSeal::
+	msgbox PylonWalk_Text_Tf2KiteGirlSeal, MSGBOX_NPC
+	end
+
+PylonWalk_Text_Tf2KiteGirl:
+	.string "GIRL: I fly my kite between the\n"
+	.string "pylons. Mom says not to, because\l"
+	.string "of the wires.\p"
+	.string "But up there the wind's clean.\n"
+	.string "You can feel it on the string.$"
+
+PylonWalk_Text_Tf2KiteGirlBurn:
+	.string "GIRL: The wind smells like a\n"
+	.string "campfire every day now. My kite's\l"
+	.string "gone grey.$"
+
+PylonWalk_Text_Tf2KiteGirlSeal:
+	.string "GIRL: I made a new kite! It's\n"
+	.string "blue. Like the sky is now. Did\l"
+	.string "you know the sky is blue?$"
+
+@ <<< townsfolk2

@@ -1,11 +1,11 @@
 // Headless harness for Ashen Requiem (libmgba, no emulator window): HL_MAP=pokeemerald.map ./hl ROM SAVE SCRIPT > log
 // Build: gcc -O1 tools/ashen/hl.c -lmgba -o hl (apt libmgba-dev). Screenshots go to shots/NAME.ppm (make the dir first).
-// Battle/party addresses are read from pokeemerald.map ($HL_MAP); SB1PTR/HARN are fixed (IWRAM / first EWRAM symbol).
+// Battle/party addresses are read from pokeemerald.map ($HL_MAP); HARN is fixed (first EWRAM symbol); SB1PTR comes from the map too.
 // Script lines: boot | warp G N X Y | setflag ID | clearflag ID | getflag ID | setvar ID V | getvar ID | tap KEY [N]
 //   | press KEY FRAMES | face KEY (checked) | talk KEY (face + A, checked) | follow 0/1 | wait N | shot NAME | pos | walk U3,L2 | adv [N] | advw [N] (weakens foes, the lead
 //   can't faint and uses NIGHT SHADE) | lead N | untilfree [N] | heal | save | give SPECIES LV | item ID [QTY] | wild SPECIES LV [1 = shiny]
 //   | peek NAME N (screenshot + A, N times) | type TEXT (naming screen: starts on upper case, flips to lower after
-//   the first letter, like the game; then OK) | partyhp SLOT [HP] | rec FILE.wav | recstop | frames | bgm SONG
+//   the first letter, like the game; then OK) | partyhp SLOT [HP] | rec FILE.wav | recstop | vrec FILE.rgb | vrecstop (raw RGB24 frames) | frames | bgm SONG
 // KEY: A B SELECT START RIGHT LEFT UP DOWN (or U D), RR = R button, LL = L button.
 #include <mgba/core/core.h>
 #include <mgba/core/serialize.h>
@@ -18,7 +18,7 @@
 #define W 240
 #define H 160
 #define HARN 0x02000004
-#define SB1PTR 0x030051c4
+static uint32_t SB1PTR = 0x030051c4;   // gSaveBlock1Ptr, read from the map file too (an IWRAM variable moves it)
 #define OFF_FLAGS 4720
 #define OFF_VARS 5020
 static uint32_t BMONS = 0x02000514, PARTIES = 0x0203260c, CB2 = 0x030066c4, BATTLECB2 = 0x080859b1, ACTCUR = 0x0200026c, MOVECUR = 0x02000270;
@@ -70,7 +70,15 @@ static void wavhdr(FILE *f, unsigned n)
     v = 16; fwrite(&v, 4, 1, f); s16 = 1; fwrite(&s16, 2, 1, f); s16 = 2; fwrite(&s16, 2, 1, f); fwrite(&rate, 4, 1, f);
     v = rate * 4; fwrite(&v, 4, 1, f); s16 = 4; fwrite(&s16, 2, 1, f); s16 = 16; fwrite(&s16, 2, 1, f); fwrite("data", 1, 4, f); fwrite(&bytes, 4, 1, f);
 }
-static void run(int n) { while (n-- > 0) { core->setKeys(core, keys); core->runFrame(core); frame++; recdrain(); } }
+// Video recording (vrec FILE.rgb / vrecstop): every frame as raw RGB24 240x160 (ffmpeg -f rawvideo -pix_fmt rgb24 -s 240x160 -r 59.7275)
+static FILE *vrecf; static unsigned vrecn;
+static void vrecframe(void)
+{
+    static unsigned char row[W * H * 3];
+    for (int i = 0; i < W * H; i++) { uint32_t c = fb[i]; row[i * 3] = c & 0xFF; row[i * 3 + 1] = (c >> 8) & 0xFF; row[i * 3 + 2] = (c >> 16) & 0xFF; }
+    fwrite(row, 1, sizeof row, vrecf); vrecn++;
+}
+static void run(int n) { while (n-- > 0) { core->setKeys(core, keys); core->runFrame(core); frame++; recdrain(); if (vrecf) vrecframe(); } }
 static void tap(unsigned k, int hold, int after) { keys = k; run(hold); keys = 0; run(after); }
 static uint32_t r32(uint32_t a) { return core->busRead32(core, a); }
 static unsigned r16(uint32_t a) { return core->busRead16(core, a); }
@@ -177,6 +185,7 @@ int main(int argc, char **argv)
     BMONS = mapsym("gBattleMons", BMONS); PARTIES = mapsym("gParties", PARTIES); CB2 = mapsym("gMain", CB2 - 4) + 4;
     BATTLECB2 = mapsym("BattleMainCB2", BATTLECB2 - 1) | 1; ACTCUR = mapsym("gActionSelectionCursor", ACTCUR);
     MOVECUR = mapsym("gMoveSelectionCursor", MOVECUR); mapobj("src/party_menu.o");
+    SB1PTR = mapsym("gSaveBlock1Ptr", SB1PTR);
     PARTYIDX = mapsym("gBattlerPartyIndexes", PARTYIDX); AVATAR = mapsym("gPlayerAvatar", AVATAR); OBJS = mapsym("gObjectEvents", OBJS);
     core = mCoreFind(argv[1]); core->init(core); mCoreInitConfig(core, NULL);
     core->setVideoBuffer(core, fb, W); mCoreLoadFile(core, argv[1]);
@@ -267,6 +276,9 @@ int main(int argc, char **argv)
         else if (!strcmp(op, "tap")) { int n = b[0] ? atoi(b) : 1; for (int i = 0; i < n; i++) tap(key(a), 6, 10); }
         else if (!strcmp(op, "rec")) { recdrain(); recf = fopen(a, "wb"); recn = 0; wavhdr(recf, 0); printf("rec %s\n", a); }
         else if (!strcmp(op, "recstop")) { if (recf) { wavhdr(recf, recn); fclose(recf); recf = NULL; printf("recstop %u samples\n", recn); } }
+        else if (!strcmp(op, "poke")) { w8(strtoul(a, NULL, 0), strtoul(b, NULL, 0)); printf("poke %s %s\n", a, b); }
+        else if (!strcmp(op, "vrec")) { if (vrecf) fclose(vrecf); vrecf = fopen(a, "wb"); vrecn = 0; printf("vrec %s\n", a); }
+        else if (!strcmp(op, "vrecstop")) { if (vrecf) { fclose(vrecf); vrecf = NULL; printf("vrecstop %u frames\n", vrecn); } }
         else if (!strcmp(op, "frames")) { printf("frame %u\n", frame); }
         else if (!strcmp(op, "press")) { keys = key(a); run(atoi(b)); keys = 0; run(1); }
         else if (!strcmp(op, "face")) { int ok = face(key(a)); printf("face %s %s\n", a, ok ? "ok" : "FAILED"); }

@@ -2,6 +2,7 @@
 @ Story 23 -> 24 on arrival (Father Osric).
 
 OldQuarter_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, OldQuarter_OnTransitionToy
 	.byte 0
 
 OldQuarter_EventScript_ArrivalScene::
@@ -292,3 +293,108 @@ OldQuarter_Text_LetterPlain:
 	.string "still check, out of habit.$"
 
 @ <<< last post
+
+@ >>> toys (tools/ashen/gen_strays.py)
+OldQuarter_OnTransitionToy::
+	setvar VAR_0x8004, 5
+	special AshenToyTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_OnTransitionToyEnd
+	setflag FLAG_TEMP_1D
+OldQuarter_OnTransitionToyEnd::
+	return
+
+OldQuarter_EventScript_Toy::
+	lock
+	msgbox OldQuarter_Text_ToyLook, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 5
+	special AshenToySet
+	setflag FLAG_TEMP_1D
+	playse SE_CLICK
+	removeobject LOCALID_TOY_OLD_QUARTER
+	msgbox OldQuarter_Text_ToyTaken, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_ToyLook:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A TORCHIC doll, half buried. It\n"
+	.string "was left at the foot of a grave,\l"
+	.string "propped up carefully, facing the\n"
+	.string "cathedral.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A name tag is sewn on its foot:\n"
+	.string "“LILY. INFANT CLASS. If found,\l"
+	.string "please return to MISS HARTE.”$"
+
+OldQuarter_Text_ToyTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tuck LILY's TORCHIC doll into\n"
+	.string "your bag.$"
+
+@ <<< toys
+
+@ >>> townsfolk2 (tools/ashen/gen_strays.py)
+OldQuarter_EventScript_Tf2Bellringer::
+	goto_if_set FLAG_REQUIEM_BURN, OldQuarter_EventScript_Tf2BellringerBurn
+	goto_if_set FLAG_REQUIEM_SEAL, OldQuarter_EventScript_Tf2BellringerSeal
+	msgbox OldQuarter_Text_Tf2Bellringer, MSGBOX_NPC
+	end
+
+OldQuarter_EventScript_Tf2BellringerBurn::
+	msgbox OldQuarter_Text_Tf2BellringerBurn, MSGBOX_NPC
+	end
+
+OldQuarter_EventScript_Tf2BellringerSeal::
+	msgbox OldQuarter_Text_Tf2BellringerSeal, MSGBOX_NPC
+	end
+
+OldQuarter_Text_Tf2Bellringer:
+	.string "BELL-RINGER: I rang the cathedral\n"
+	.string "bells at 03:15 that night. Nobody\l"
+	.string "had told us to.\p"
+	.string "We just knew. I ring them at\n"
+	.string "03:12 every year now. Some people\l"
+	.string "come out and stand in the street.$"
+
+OldQuarter_Text_Tf2BellringerBurn:
+	.string "BELL-RINGER: The COVENANT wants\n"
+	.string "the bells rung every hour now. My\l"
+	.string "arms aren't what they were.$"
+
+OldQuarter_Text_Tf2BellringerSeal:
+	.string "BELL-RINGER: They asked me to\n"
+	.string "ring for the memorial. Four\l"
+	.string "hundred and twelve times. I did\n"
+	.string "all of them.$"
+
+OldQuarter_EventScript_Tf2Novice::
+	goto_if_set FLAG_REQUIEM_BURN, OldQuarter_EventScript_Tf2NoviceBurn
+	goto_if_set FLAG_REQUIEM_SEAL, OldQuarter_EventScript_Tf2NoviceSeal
+	msgbox OldQuarter_Text_Tf2Novice, MSGBOX_NPC
+	end
+
+OldQuarter_EventScript_Tf2NoviceBurn::
+	msgbox OldQuarter_Text_Tf2NoviceBurn, MSGBOX_NPC
+	end
+
+OldQuarter_EventScript_Tf2NoviceSeal::
+	msgbox OldQuarter_Text_Tf2NoviceSeal, MSGBOX_NPC
+	end
+
+OldQuarter_Text_Tf2Novice:
+	.string "NOVICE: I joined the COVENANT for\n"
+	.string "the soup. I stayed for the\l"
+	.string "singing.\p"
+	.string "I don't really believe the fire\n"
+	.string "is holy. Don't tell OSRIC. Or do.\l"
+	.string "I think he knows.$"
+
+OldQuarter_Text_Tf2NoviceBurn:
+	.string "NOVICE: They say the fire was a\n"
+	.string "blessing. I watched my street\l"
+	.string "burn. I sing anyway. It helps.$"
+
+OldQuarter_Text_Tf2NoviceSeal:
+	.string "NOVICE: OSRIC says we can believe\n"
+	.string "what we like now, as long as we\l"
+	.string "feed people. I'm still here. The\n"
+	.string "soup's still good.$"
+
+@ <<< townsfolk2

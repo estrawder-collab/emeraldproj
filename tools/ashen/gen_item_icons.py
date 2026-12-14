@@ -212,11 +212,22 @@ def field_journal():
     return i
 
 
+def signal_flare():
+    i = Icon(); i.material(1, *RED); i.material(2, *DARK); i.material(3, *GLASS)
+    i.poly([(5, 17), (14, 8), (17, 11), (8, 20)], 1)                   # flare tube, held at an angle
+    i.poly([(4, 19), (6, 17), (9, 20), (7, 22)], 2)                    # grip cap
+    i.poly([(14, 8), (16, 6), (19, 9), (17, 11)], 2)                   # nozzle
+    i.ellipse(16, 2, 21, 7, 3)                                          # the spark
+    i.px(18, 4, (255, 255, 240)); i.px(21, 2, (255, 214, 120)); i.px(15, 2, (255, 214, 120)); i.px(21, 7, (246, 150, 70))
+    i.line([(8, 15), (11, 18)], 2, 1)                                   # band
+    return i
+
+
 ITEMS = {  # item constant -> (icon key, builder)
     'MACHETE': ('machete', machete), 'SLEDGEHAMMER': ('sledgehammer', sledgehammer), 'HAUL_GLOVES': ('haul_gloves', haul_gloves),
     'RAFT': ('raft', raft), 'MON_TOOLS': ('mon_tools', mon_tools), 'GRAPPLE_WINCH': ('grapple_winch', grapple_winch),
     'REBREATHER': ('rebreather', rebreather), 'STORM_LANTERN': ('storm_lantern', storm_lantern),
-    'FIELD_JOURNAL': ('field_journal', field_journal),
+    'FIELD_JOURNAL': ('field_journal', field_journal), 'SIGNAL_FLARE': ('signal_flare', signal_flare),
 }
 for t in ('dim', 'glowing', 'molten'):
     T = t.upper()

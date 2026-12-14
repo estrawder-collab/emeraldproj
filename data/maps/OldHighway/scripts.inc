@@ -416,3 +416,71 @@ OldHighway_Text_PhotoTaken:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
 
 @ <<< photos
+
+@ >>> townsfolk2 (tools/ashen/gen_strays.py)
+OldHighway_EventScript_Tf2Hitcher::
+	goto_if_set FLAG_REQUIEM_BURN, OldHighway_EventScript_Tf2HitcherBurn
+	goto_if_set FLAG_REQUIEM_SEAL, OldHighway_EventScript_Tf2HitcherSeal
+	msgbox OldHighway_Text_Tf2Hitcher, MSGBOX_NPC
+	end
+
+OldHighway_EventScript_Tf2HitcherBurn::
+	msgbox OldHighway_Text_Tf2HitcherBurn, MSGBOX_NPC
+	end
+
+OldHighway_EventScript_Tf2HitcherSeal::
+	msgbox OldHighway_Text_Tf2HitcherSeal, MSGBOX_NPC
+	end
+
+OldHighway_Text_Tf2Hitcher:
+	.string "HITCHER: Been waiting for a ride\n"
+	.string "north since spring.\p"
+	.string "Only trucks on this road are\n"
+	.string "HALCYON's, and they don't stop\l"
+	.string "for anybody.$"
+
+OldHighway_Text_Tf2HitcherBurn:
+	.string "HITCHER: The COVENANT convoys\n"
+	.string "stop. They want you to walk the\l"
+	.string "rest of the way, though. Penance.$"
+
+OldHighway_Text_Tf2HitcherSeal:
+	.string "HITCHER: Got a ride yesterday,\n"
+	.string "first in a year. Nice fellow. I\l"
+	.string "got out here to wait for another,\n"
+	.string "just to feel it again.$"
+
+OldHighway_EventScript_Tf2Signpainter::
+	goto_if_set FLAG_REQUIEM_BURN, OldHighway_EventScript_Tf2SignpainterBurn
+	goto_if_set FLAG_REQUIEM_SEAL, OldHighway_EventScript_Tf2SignpainterSeal
+	msgbox OldHighway_Text_Tf2Signpainter, MSGBOX_NPC
+	end
+
+OldHighway_EventScript_Tf2SignpainterBurn::
+	msgbox OldHighway_Text_Tf2SignpainterBurn, MSGBOX_NPC
+	end
+
+OldHighway_EventScript_Tf2SignpainterSeal::
+	msgbox OldHighway_Text_Tf2SignpainterSeal, MSGBOX_NPC
+	end
+
+OldHighway_Text_Tf2Signpainter:
+	.string "SIGN PAINTER: I painted every\n"
+	.string "road sign in CINDERHALL. Every\l"
+	.string "one.\p"
+	.string "Now they're all pointing at towns\n"
+	.string "that aren't there. I keep meaning\l"
+	.string "to paint them over.$"
+
+OldHighway_Text_Tf2SignpainterBurn:
+	.string "SIGN PAINTER: The COVENANT asked\n"
+	.string "me to paint “NORTH” on\l"
+	.string "everything. Just “NORTH”. I did\n"
+	.string "it. It pays.$"
+
+OldHighway_Text_Tf2SignpainterSeal:
+	.string "SIGN PAINTER: New signs! Real\n"
+	.string "names, real distances. My hands\l"
+	.string "shook doing the first one.$"
+
+@ <<< townsfolk2

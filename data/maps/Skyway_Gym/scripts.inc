@@ -306,6 +306,7 @@ Skyway_Gym_EventScript_DoorLocked::
 	end
 
 Skyway_Gym_EventScript_Skye::
+	call_if_ge VAR_ASHEN_STORY, 30, Skyway_Gym_EventScript_TryGiveFlare
 	goto_if_ge VAR_ASHEN_STORY, 39, Skyway_Gym_EventScript_SkyePostgame
 	lock
 	faceplayer
@@ -353,9 +354,35 @@ Skyway_Gym_EventScript_GiveAerialAce::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE_SKYE
 	msgbox Skyway_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
+	call Skyway_Gym_EventScript_TryGiveFlare
 	msgbox Skyway_Gym_Text_SkyePostBattle, MSGBOX_DEFAULT
 	release
 	end
+
+@ Ashen Requiem: the SIGNAL FLARE (Fly without a POKeMON). Given after the badge; saves past it get it on the next talk.
+Skyway_Gym_EventScript_TryGiveFlare::
+	checkitem ITEM_SIGNAL_FLARE
+	goto_if_eq VAR_RESULT, TRUE, Skyway_Gym_EventScript_FlareDone
+	lock
+	faceplayer
+	msgbox Skyway_Gym_Text_FlareIntro, MSGBOX_DEFAULT
+	giveitem ITEM_SIGNAL_FLARE
+	msgbox Skyway_Gym_Text_FlareExplain, MSGBOX_DEFAULT
+	release
+Skyway_Gym_EventScript_FlareDone::
+	return
+
+Skyway_Gym_Text_FlareIntro:
+	.string "SKYE: One more thing. My couriers\n"
+	.string "still fly, whatever HALCYON says.\p"
+	.string "Fire this anywhere under open sky\n"
+	.string "and one of them will find you.$"
+
+Skyway_Gym_Text_FlareExplain:
+	.string "SKYE: The SIGNAL FLARE. Pick a town\n"
+	.string "you've been to and they'll take you.\p"
+	.string "No POKéMON needs to know FLY.\n"
+	.string "Register it to SELECT if you like.$"
 
 Skyway_Gym_EventScript_Guide::
 	lock

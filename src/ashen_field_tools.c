@@ -9,6 +9,25 @@
 #include "event_data.h"
 #include "item.h"
 #include "constants/items.h"
+#include "follower_npc.h"
+#include "overworld.h"
+#include "region_map.h"
+#include "main.h"
+
+// SIGNAL FLARE (Fly): the bag (or SELECT) opens the fly map with this set; Task_UseFly then passes mon slot PARTY_SIZE
+// to the fly-out effect (no POKeMON cut-in), and backing out of the map returns to the field.
+COMMON_DATA bool8 gAshenFlyTool = 0;   // not EWRAM: the harness mailbox must stay the first EWRAM symbol (0x02000004)
+
+bool32 AshenCanUseSignalFlare(void)
+{
+    return CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE) && Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType);
+}
+
+void CB2_AshenOpenFlyMapWithFlare(void)
+{
+    gAshenFlyTool = TRUE;
+    SetMainCallback2(CB2_OpenFlyMap);
+}
 
 bool32 AshenHasWaterfallTool(void)
 {

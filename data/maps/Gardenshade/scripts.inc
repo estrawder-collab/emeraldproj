@@ -443,3 +443,349 @@ Gardenshade_Text_PhotoTaken:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
 
 @ <<< photos
+
+@ >>> toys (tools/ashen/gen_strays.py)
+Gardenshade_EventScript_Harte::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 14
+	special AshenToyTest
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_EventScript_HarteDone
+Gardenshade_EventScript_HarteLoop::
+	special AshenToyNextReward
+	goto_if_eq VAR_RESULT, 6, Gardenshade_EventScript_HarteCount
+	copyvar VAR_0x8009, VAR_0x8005   @ giveitem uses 0x8006 and 0x8007
+	goto_if_eq VAR_RESULT, 0, Gardenshade_EventScript_HarteThank0
+	goto_if_eq VAR_RESULT, 1, Gardenshade_EventScript_HarteThank1
+	goto_if_eq VAR_RESULT, 2, Gardenshade_EventScript_HarteThank2
+	goto_if_eq VAR_RESULT, 3, Gardenshade_EventScript_HarteThank3
+	goto_if_eq VAR_RESULT, 4, Gardenshade_EventScript_HarteThank4
+	goto_if_eq VAR_RESULT, 5, Gardenshade_EventScript_HarteThank5
+	end
+
+Gardenshade_EventScript_HarteThank0::
+	msgbox Gardenshade_Text_HarteThank0, MSGBOX_DEFAULT
+	goto Gardenshade_EventScript_HartePay
+
+Gardenshade_EventScript_HarteThank1::
+	msgbox Gardenshade_Text_HarteThank1, MSGBOX_DEFAULT
+	goto Gardenshade_EventScript_HartePay
+
+Gardenshade_EventScript_HarteThank2::
+	msgbox Gardenshade_Text_HarteThank2, MSGBOX_DEFAULT
+	goto Gardenshade_EventScript_HartePay
+
+Gardenshade_EventScript_HarteThank3::
+	msgbox Gardenshade_Text_HarteThank3, MSGBOX_DEFAULT
+	goto Gardenshade_EventScript_HartePay
+
+Gardenshade_EventScript_HarteThank4::
+	msgbox Gardenshade_Text_HarteThank4, MSGBOX_DEFAULT
+	goto Gardenshade_EventScript_HartePay
+
+Gardenshade_EventScript_HarteThank5::
+	msgbox Gardenshade_Text_HarteThank5, MSGBOX_DEFAULT
+	goto Gardenshade_EventScript_HartePay
+
+Gardenshade_EventScript_HartePay::
+	goto_if_eq VAR_0x8009, 1, Gardenshade_EventScript_HartePay1
+	goto_if_eq VAR_0x8009, 2, Gardenshade_EventScript_HartePay2
+	goto_if_eq VAR_0x8009, 3, Gardenshade_EventScript_HartePay3
+	goto_if_eq VAR_0x8009, 4, Gardenshade_EventScript_HartePay4
+	goto_if_eq VAR_0x8009, 5, Gardenshade_EventScript_HartePay5
+	goto_if_eq VAR_0x8009, 6, Gardenshade_EventScript_HartePay6
+	end
+
+Gardenshade_EventScript_HartePay1::
+	giveitem ITEM_SOOTHE_BELL
+	goto Gardenshade_EventScript_HarteLoop
+
+Gardenshade_EventScript_HartePay2::
+	giveitem ITEM_PP_UP, 2
+	goto Gardenshade_EventScript_HarteLoop
+
+Gardenshade_EventScript_HartePay3::
+	giveitem ITEM_RARE_CANDY, 3
+	goto Gardenshade_EventScript_HarteLoop
+
+Gardenshade_EventScript_HartePay4::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto Gardenshade_EventScript_HarteLoop
+
+Gardenshade_EventScript_HartePay5::
+	giveitem ITEM_NUGGET, 2
+	goto Gardenshade_EventScript_HarteLoop
+
+Gardenshade_EventScript_HartePay6::
+	giveitem ITEM_BOTTLE_CAP
+	goto Gardenshade_EventScript_HarteFinal
+
+Gardenshade_EventScript_HarteFinal::
+	msgbox Gardenshade_Text_HarteFinal, MSGBOX_DEFAULT
+	givemon SPECIES_TOGEPI, 25
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gardenshade_EventScript_HarteNoRoom
+	setvar VAR_0x8004, 14
+	special AshenToySet
+	playfanfare MUS_OBTAIN_ITEM
+	message Gardenshade_Text_HarteGotTogepi
+	waitmessage
+	waitfanfare
+	msgbox Gardenshade_Text_HarteBye, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_HarteNoRoom::
+	msgbox Gardenshade_Text_HarteNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_HarteCount::
+	goto_if_eq VAR_0x8005, 6, Gardenshade_EventScript_HarteFinal
+	special AshenToyFound
+	goto_if_eq VAR_RESULT, 0, Gardenshade_EventScript_HarteIntro
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Gardenshade_Text_HarteCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, Gardenshade_EventScript_HarteHint0
+	goto_if_eq VAR_0x8005, 1, Gardenshade_EventScript_HarteHint1
+	goto_if_eq VAR_0x8005, 2, Gardenshade_EventScript_HarteHint2
+	goto_if_eq VAR_0x8005, 3, Gardenshade_EventScript_HarteHint3
+	goto_if_eq VAR_0x8005, 4, Gardenshade_EventScript_HarteHint4
+	goto_if_eq VAR_0x8005, 5, Gardenshade_EventScript_HarteHint5
+	release
+	end
+
+Gardenshade_EventScript_HarteIntro::
+	msgbox Gardenshade_Text_HarteIntro, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_HarteHint0::
+	msgbox Gardenshade_Text_HarteHint0, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_HarteHint1::
+	msgbox Gardenshade_Text_HarteHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_HarteHint2::
+	msgbox Gardenshade_Text_HarteHint2, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_HarteHint3::
+	msgbox Gardenshade_Text_HarteHint3, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_HarteHint4::
+	msgbox Gardenshade_Text_HarteHint4, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_HarteHint5::
+	msgbox Gardenshade_Text_HarteHint5, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_EventScript_HarteDone::
+	msgbox Gardenshade_Text_HarteDone, MSGBOX_DEFAULT
+	release
+	end
+
+Gardenshade_Text_HarteIntro:
+	.string "HARTE: I taught the infant class\n"
+	.string "at the school. Twenty-two little\l"
+	.string "ones.\p"
+	.string "We sheltered there that night.\n"
+	.string "Everyone got out before the\l"
+	.string "playroom roof came down.\n"
+	.string "Everyone.\p"
+	.string "But HALCYON's trucks cleared the\n"
+	.string "rubble and tipped it along the\l"
+	.string "roads, and our toy box went with\n"
+	.string "it.\p"
+	.string "Every child had a doll with a\n"
+	.string "name tag. They're grown now,\l"
+	.string "scattered all over. Some still\n"
+	.string "ask.\p"
+	.string "If you see one of our dolls out\n"
+	.string "there, would you bring it to me?\l"
+	.string "I'll send it home.$"
+
+Gardenshade_Text_HarteThank0:
+	.string "HARTE: ROSA's PIKACHU! She's an\n"
+	.string "engineer's apprentice in RUSTLINE\l"
+	.string "now. She'll pretend she doesn't\n"
+	.string "want it.\p"
+	.string "HARTE: Here. The school fund\n"
+	.string "would want you to have something.$"
+
+Gardenshade_Text_HarteThank1:
+	.string "HARTE: BENJI's SKITTY. He cried\n"
+	.string "for a week. He drives a water\l"
+	.string "truck now, out the north road.\p"
+	.string "HARTE: Here. The school fund\n"
+	.string "would want you to have something.$"
+
+Gardenshade_Text_HarteThank2:
+	.string "HARTE: AMARA's SWABLU. She sewed\n"
+	.string "that heart on herself, aged five.\l"
+	.string "Crooked as anything.\p"
+	.string "HARTE: Here. The school fund\n"
+	.string "would want you to have something.$"
+
+Gardenshade_Text_HarteThank3:
+	.string "HARTE: TEO's MARILL. Still\n"
+	.string "squeaks! He's at sea with the\l"
+	.string "BRINEWORKS boats.\p"
+	.string "HARTE: Here. The school fund\n"
+	.string "would want you to have something.$"
+
+Gardenshade_Text_HarteThank4:
+	.string "HARTE: ODIN's DUSKULL. Nobody\n"
+	.string "else would hold it. He's studying\l"
+	.string "at the cathedral. Of course he\n"
+	.string "is.\p"
+	.string "HARTE: Here. The school fund\n"
+	.string "would want you to have something.$"
+
+Gardenshade_Text_HarteThank5:
+	.string "HARTE: LILY's TORCHIC... at a\n"
+	.string "grave? Oh. That's where her\l"
+	.string "grandfather is. She must have\n"
+	.string "left it with him.\p"
+	.string "HARTE: Here. The school fund\n"
+	.string "would want you to have something.$"
+
+Gardenshade_Text_HarteCount:
+	.string "HARTE: {STR_VAR_1} of our six\n"
+	.string "dolls are home.$"
+
+Gardenshade_Text_HarteHint0:
+	.string "HARTE: The trucks went in\n"
+	.string "RUSTLINE too. There might be one\l"
+	.string "of ours there.$"
+
+Gardenshade_Text_HarteHint1:
+	.string "HARTE: The trucks went out in the\n"
+	.string "GLASSFIELDS too. There might be\l"
+	.string "one of ours there.$"
+
+Gardenshade_Text_HarteHint2:
+	.string "HARTE: The trucks went in\n"
+	.string "LANTERNROW too. There might be\l"
+	.string "one of ours there.$"
+
+Gardenshade_Text_HarteHint3:
+	.string "HARTE: The trucks went along\n"
+	.string "FLOODGATE ROAD too. There might\l"
+	.string "be one of ours there.$"
+
+Gardenshade_Text_HarteHint4:
+	.string "HARTE: The trucks went in HOLLOW\n"
+	.string "WOOD too. There might be one of\l"
+	.string "ours there.$"
+
+Gardenshade_Text_HarteHint5:
+	.string "HARTE: The trucks went in the OLD\n"
+	.string "QUARTER too. There might be one\l"
+	.string "of ours there.$"
+
+Gardenshade_Text_HarteFinal:
+	.string "HARTE: All six. The toy box is\n"
+	.string "empty again, in the good way.\p"
+	.string "Our class pet hatched the week\n"
+	.string "before 03:12. It never knew the\l"
+	.string "school, only my flat.\p"
+	.string "It should see the world. Take our\n"
+	.string "TOGEPI. Tell it about the\l"
+	.string "children sometimes.$"
+
+Gardenshade_Text_HarteGotTogepi:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}MISS HARTE's TOGEPI joined you!$"
+
+Gardenshade_Text_HarteBye:
+	.string "HARTE: Every one of them got out.\n"
+	.string "I like to say it out loud now and\l"
+	.string "then.$"
+
+Gardenshade_Text_HarteNoRoom:
+	.string "HARTE: You've no room for our\n"
+	.string "TOGEPI. Make some, and come back.$"
+
+Gardenshade_Text_HarteDone:
+	.string "HARTE: ROSA wrote to me. She\n"
+	.string "sleeps with that PIKACHU on the\l"
+	.string "shelf above her bed. Twenty-two\n"
+	.string "years old.$"
+
+@ <<< toys
+
+@ >>> townsfolk2 (tools/ashen/gen_strays.py)
+Gardenshade_EventScript_Tf2Beekeeper::
+	goto_if_set FLAG_REQUIEM_BURN, Gardenshade_EventScript_Tf2BeekeeperBurn
+	goto_if_set FLAG_REQUIEM_SEAL, Gardenshade_EventScript_Tf2BeekeeperSeal
+	msgbox Gardenshade_Text_Tf2Beekeeper, MSGBOX_NPC
+	end
+
+Gardenshade_EventScript_Tf2BeekeeperBurn::
+	msgbox Gardenshade_Text_Tf2BeekeeperBurn, MSGBOX_NPC
+	end
+
+Gardenshade_EventScript_Tf2BeekeeperSeal::
+	msgbox Gardenshade_Text_Tf2BeekeeperSeal, MSGBOX_NPC
+	end
+
+Gardenshade_Text_Tf2Beekeeper:
+	.string "BEEKEEPER: My COMBEE hives died\n"
+	.string "the first summer.\p"
+	.string "I keep the boxes painted anyway.\n"
+	.string "If anything ever comes back, it\l"
+	.string "should have somewhere to live.$"
+
+Gardenshade_Text_Tf2BeekeeperBurn:
+	.string "BEEKEEPER: Still no bees. The\n"
+	.string "boxes are grey with ash now. I\l"
+	.string "paint them again every Sunday.$"
+
+Gardenshade_Text_Tf2BeekeeperSeal:
+	.string "BEEKEEPER: A COMBEE moved into\n"
+	.string "box three! Just one. I've named\l"
+	.string "her HOPE, which is embarrassing.$"
+
+Gardenshade_EventScript_Tf2Grandma::
+	goto_if_set FLAG_REQUIEM_BURN, Gardenshade_EventScript_Tf2GrandmaBurn
+	goto_if_set FLAG_REQUIEM_SEAL, Gardenshade_EventScript_Tf2GrandmaSeal
+	msgbox Gardenshade_Text_Tf2Grandma, MSGBOX_NPC
+	end
+
+Gardenshade_EventScript_Tf2GrandmaBurn::
+	msgbox Gardenshade_Text_Tf2GrandmaBurn, MSGBOX_NPC
+	end
+
+Gardenshade_EventScript_Tf2GrandmaSeal::
+	msgbox Gardenshade_Text_Tf2GrandmaSeal, MSGBOX_NPC
+	end
+
+Gardenshade_Text_Tf2Grandma:
+	.string "GRANDMA: My grandson sends me\n"
+	.string "pictures from the SPIRE. Green\l"
+	.string "lawns, blue water.\p"
+	.string "I tell him the garden's doing\n"
+	.string "lovely. He doesn't need to know.$"
+
+Gardenshade_Text_Tf2GrandmaBurn:
+	.string "GRANDMA: He wrote that the\n"
+	.string "SPIRE's emptying out. He wants to\l"
+	.string "come home. I told him the\n"
+	.string "garden's lovely.$"
+
+Gardenshade_Text_Tf2GrandmaSeal:
+	.string "GRANDMA: He's coming home next\n"
+	.string "month. I planted his old bed with\l"
+	.string "FERN's seedlings. It really is\n"
+	.string "lovely now.$"
+
+@ <<< townsfolk2

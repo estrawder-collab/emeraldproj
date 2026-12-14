@@ -507,6 +507,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_AshenAurel, OBJ_EVENT_PAL_TAG_ASHEN_AUREL},
     {gObjectEventPal_AshenClerk, OBJ_EVENT_PAL_TAG_ASHEN_CLERK},
     {gObjectEventPal_AshenNurse, OBJ_EVENT_PAL_TAG_ASHEN_NURSE},
+    {gObjectEventPal_AshenEmote, OBJ_EVENT_PAL_TAG_ASHEN_EMOTE},
+    {gObjectEventPal_AshenRaft, OBJ_EVENT_PAL_TAG_ASHEN_RAFT},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
     {gObjectEventPal_Npc4,                  OBJ_EVENT_PAL_TAG_NPC_4},
@@ -3272,7 +3274,11 @@ static void SetBerryTreeGraphicsById(struct ObjectEvent *objectEvent, u8 berryId
     const u16 graphicsId = gBerryTreeObjectEventGraphicsIdTable[berryStage];
     const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     struct Sprite *sprite = &gSprites[objectEvent->spriteId];
-    UpdateSpritePalette(&sObjectEventSpritePalettes[gBerries[berryId].berryTreePaletteSlotTable[berryStage] - 2], sprite);
+    // Ashen Requiem: slots 2-5 are the NPC_1-4 palettes. Looked up by tag (our palettes sit after NPC_1 in the table, so
+    // "slot - 2" picked Wren's / Corin's), and through AshenObjectPalette, so burn-zone trees get the ash versions.
+    u32 berryPal = FindObjectEventPaletteIndexByTag(OBJ_EVENT_PAL_TAG_NPC_1 + gBerries[berryId].berryTreePaletteSlotTable[berryStage] - 2);
+    if (berryPal != 0xFF)
+        UpdateSpritePalette(AshenObjectPalette(berryPal), sprite);
     sprite->oam.shape = graphicsInfo->oam->shape;
     sprite->oam.size = graphicsInfo->oam->size;
     sprite->images = gBerries[berryId].berryTreePicTable;

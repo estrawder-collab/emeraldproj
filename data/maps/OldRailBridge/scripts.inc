@@ -534,3 +534,70 @@ OldRailBridge_Text_PhotoTaken:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
 
 @ <<< photos
+
+@ >>> townsfolk2 (tools/ashen/gen_strays.py)
+OldRailBridge_EventScript_Tf2Linesman::
+	goto_if_set FLAG_REQUIEM_BURN, OldRailBridge_EventScript_Tf2LinesmanBurn
+	goto_if_set FLAG_REQUIEM_SEAL, OldRailBridge_EventScript_Tf2LinesmanSeal
+	msgbox OldRailBridge_Text_Tf2Linesman, MSGBOX_NPC
+	end
+
+OldRailBridge_EventScript_Tf2LinesmanBurn::
+	msgbox OldRailBridge_Text_Tf2LinesmanBurn, MSGBOX_NPC
+	end
+
+OldRailBridge_EventScript_Tf2LinesmanSeal::
+	msgbox OldRailBridge_Text_Tf2LinesmanSeal, MSGBOX_NPC
+	end
+
+OldRailBridge_Text_Tf2Linesman:
+	.string "LINESMAN: I walked this bridge\n"
+	.string "twice a day for thirty years,\l"
+	.string "checking bolts.\p"
+	.string "Nobody pays me now. I still check\n"
+	.string "them. Somebody ought to know if\l"
+	.string "it's going to fall.$"
+
+OldRailBridge_Text_Tf2LinesmanBurn:
+	.string "LINESMAN: The COVENANT wants the\n"
+	.string "high line for their pilgrims. I\l"
+	.string "told them the bolts are fine.\n"
+	.string "They are.$"
+
+OldRailBridge_Text_Tf2LinesmanSeal:
+	.string "LINESMAN: The city hired me back!\n"
+	.string "Same bolts, same walk. They even\l"
+	.string "gave me a hat.$"
+
+OldRailBridge_EventScript_Tf2Angler::
+	goto_if_set FLAG_REQUIEM_BURN, OldRailBridge_EventScript_Tf2AnglerBurn
+	goto_if_set FLAG_REQUIEM_SEAL, OldRailBridge_EventScript_Tf2AnglerSeal
+	msgbox OldRailBridge_Text_Tf2Angler, MSGBOX_NPC
+	end
+
+OldRailBridge_EventScript_Tf2AnglerBurn::
+	msgbox OldRailBridge_Text_Tf2AnglerBurn, MSGBOX_NPC
+	end
+
+OldRailBridge_EventScript_Tf2AnglerSeal::
+	msgbox OldRailBridge_Text_Tf2AnglerSeal, MSGBOX_NPC
+	end
+
+OldRailBridge_Text_Tf2Angler:
+	.string "ANGLER: Fish in the canal glow a\n"
+	.string "little at night. I throw those\l"
+	.string "back.\p"
+	.string "The ones that don't glow, I throw\n"
+	.string "back too. Can't be too careful.$"
+
+OldRailBridge_Text_Tf2AnglerBurn:
+	.string "ANGLER: More of them glow now.\n"
+	.string "Pretty, in a way. Still throwing\l"
+	.string "them back.$"
+
+OldRailBridge_Text_Tf2AnglerSeal:
+	.string "ANGLER: Caught one today with\n"
+	.string "nothing wrong with it at all. I\l"
+	.string "nearly cried.$"
+
+@ <<< townsfolk2

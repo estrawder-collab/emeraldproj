@@ -1081,6 +1081,7 @@ enum __attribute__((packed)) Item
     ITEM_GLOWING_ASH_CANDY = 892,
     ITEM_MOLTEN_ASH_CANDY = 893,
     ITEM_FIELD_JOURNAL = 894, // Ashen Requiem: lore journal (tools/ashen/gen_journal.py)
+    ITEM_SIGNAL_FLARE = 895, // Ashen Requiem: Fly without a POKeMON (ashen_field_tools.c)
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

@@ -971,3 +971,39 @@ Lanternrow_Text_InesDone:
 	.string "my street.”$"
 
 @ <<< photos
+
+@ >>> toys (tools/ashen/gen_strays.py)
+Lanternrow_OnTransitionToy::
+	setvar VAR_0x8004, 2
+	special AshenToyTest
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_OnTransitionToyEnd
+	setflag FLAG_TEMP_1D
+Lanternrow_OnTransitionToyEnd::
+	return
+
+Lanternrow_EventScript_Toy::
+	lock
+	msgbox Lanternrow_Text_ToyLook, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 2
+	special AshenToySet
+	setflag FLAG_TEMP_1D
+	playse SE_CLICK
+	removeobject LOCALID_TOY_LANTERNROW
+	msgbox Lanternrow_Text_ToyTaken, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_ToyLook:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A SWABLU doll, half buried. Its\n"
+	.string "cotton wings are grey with ash.\l"
+	.string "Somebody sewed a little heart on\n"
+	.string "its chest.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A name tag is sewn on its foot:\n"
+	.string "“AMARA. INFANT CLASS. If found,\l"
+	.string "please return to MISS HARTE.”$"
+
+Lanternrow_Text_ToyTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tuck AMARA's SWABLU doll into\n"
+	.string "your bag.$"
+
+@ <<< toys

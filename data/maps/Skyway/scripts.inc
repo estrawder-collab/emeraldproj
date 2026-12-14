@@ -385,3 +385,70 @@ Skyway_Text_PhotoTaken:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
 
 @ <<< photos
+
+@ >>> townsfolk2 (tools/ashen/gen_strays.py)
+Skyway_EventScript_Tf2Conductor::
+	goto_if_set FLAG_REQUIEM_BURN, Skyway_EventScript_Tf2ConductorBurn
+	goto_if_set FLAG_REQUIEM_SEAL, Skyway_EventScript_Tf2ConductorSeal
+	msgbox Skyway_Text_Tf2Conductor, MSGBOX_NPC
+	end
+
+Skyway_EventScript_Tf2ConductorBurn::
+	msgbox Skyway_Text_Tf2ConductorBurn, MSGBOX_NPC
+	end
+
+Skyway_EventScript_Tf2ConductorSeal::
+	msgbox Skyway_Text_Tf2ConductorSeal, MSGBOX_NPC
+	end
+
+Skyway_Text_Tf2Conductor:
+	.string "RETIRED CONDUCTOR: I punched\n"
+	.string "tickets on the express for twenty\l"
+	.string "years. Never missed a stop.\p"
+	.string "The cars are still up there on\n"
+	.string "the line. Nobody's told them\l"
+	.string "they're not going anywhere.$"
+
+Skyway_Text_Tf2ConductorBurn:
+	.string "RETIRED CONDUCTOR: They're\n"
+	.string "scrapping the line for the\l"
+	.string "COVENANT forges. I go and watch.\n"
+	.string "Somebody should.$"
+
+Skyway_Text_Tf2ConductorSeal:
+	.string "RETIRED CONDUCTOR: SKYE wants me\n"
+	.string "to train the new crews. Me! I've\l"
+	.string "bought new shoes.$"
+
+Skyway_EventScript_Tf2Laundress::
+	goto_if_set FLAG_REQUIEM_BURN, Skyway_EventScript_Tf2LaundressBurn
+	goto_if_set FLAG_REQUIEM_SEAL, Skyway_EventScript_Tf2LaundressSeal
+	msgbox Skyway_Text_Tf2Laundress, MSGBOX_NPC
+	end
+
+Skyway_EventScript_Tf2LaundressBurn::
+	msgbox Skyway_Text_Tf2LaundressBurn, MSGBOX_NPC
+	end
+
+Skyway_EventScript_Tf2LaundressSeal::
+	msgbox Skyway_Text_Tf2LaundressSeal, MSGBOX_NPC
+	end
+
+Skyway_Text_Tf2Laundress:
+	.string "LAUNDRESS: I hang the washing out\n"
+	.string "at dawn and fetch it in grey by\l"
+	.string "noon.\p"
+	.string "Everyone up here wears grey now.\n"
+	.string "Saves arguing about colours.$"
+
+Skyway_Text_Tf2LaundressBurn:
+	.string "LAUNDRESS: Grey by ten now. I've\n"
+	.string "stopped hanging it out. We dry it\l"
+	.string "indoors by the stove.$"
+
+Skyway_Text_Tf2LaundressSeal:
+	.string "LAUNDRESS: Washing came in WHITE\n"
+	.string "today. White! I stood there\l"
+	.string "holding a sheet like a fool.$"
+
+@ <<< townsfolk2

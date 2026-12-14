@@ -1,6 +1,7 @@
 @ Ashen Requiem: Rustline, the rail-yard district (Mauville layout). Badge 2 town.
 
 Rustline_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Rustline_OnTransitionToy
 	.byte 0
 
 @ ---------------- arrival: the eviction (VAR_ASHEN_STORY 4 -> 5) ----------------
@@ -855,3 +856,38 @@ Rustline_Text_OdalysDone:
 	.string "them all down.$"
 
 @ <<< return
+
+@ >>> toys (tools/ashen/gen_strays.py)
+Rustline_OnTransitionToy::
+	setvar VAR_0x8004, 0
+	special AshenToyTest
+	goto_if_eq VAR_RESULT, FALSE, Rustline_OnTransitionToyEnd
+	setflag FLAG_TEMP_1D
+Rustline_OnTransitionToyEnd::
+	return
+
+Rustline_EventScript_Toy::
+	lock
+	msgbox Rustline_Text_ToyLook, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 0
+	special AshenToySet
+	setflag FLAG_TEMP_1D
+	playse SE_CLICK
+	removeobject LOCALID_TOY_RUSTLINE
+	msgbox Rustline_Text_ToyTaken, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Text_ToyLook:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A PIKACHU doll, half buried. It's\n"
+	.string "been chewed on by something. Its\l"
+	.string "ears are scorched at the tips.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A name tag is sewn on its foot:\n"
+	.string "“ROSA. INFANT CLASS. If found,\l"
+	.string "please return to MISS HARTE.”$"
+
+Rustline_Text_ToyTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tuck ROSA's PIKACHU doll into\n"
+	.string "your bag.$"
+
+@ <<< toys

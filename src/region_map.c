@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_field_tools.h"
 #include "main.h"
 #include "text.h"
 #include "menu.h"
@@ -2482,6 +2483,11 @@ static void CB_ExitFlyMap(void)
 
                 SetFlyDestination(tempRegionMap);
                 ReturnToFieldFromFlyMapSelect();
+            }
+            else if (gAshenFlyTool)    // Ashen Requiem: backed out of the SIGNAL FLARE's map
+            {
+                gAshenFlyTool = FALSE;
+                SetMainCallback2(CB2_ReturnToField);
             }
             else
             {

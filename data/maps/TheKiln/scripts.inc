@@ -333,3 +333,72 @@ TheKiln_Text_PhotoTaken:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You put the print away carefully.$"
 
 @ <<< photos
+
+@ >>> townsfolk2 (tools/ashen/gen_strays.py)
+TheKiln_EventScript_Tf2Glassblower::
+	goto_if_set FLAG_REQUIEM_BURN, TheKiln_EventScript_Tf2GlassblowerBurn
+	goto_if_set FLAG_REQUIEM_SEAL, TheKiln_EventScript_Tf2GlassblowerSeal
+	msgbox TheKiln_Text_Tf2Glassblower, MSGBOX_NPC
+	end
+
+TheKiln_EventScript_Tf2GlassblowerBurn::
+	msgbox TheKiln_Text_Tf2GlassblowerBurn, MSGBOX_NPC
+	end
+
+TheKiln_EventScript_Tf2GlassblowerSeal::
+	msgbox TheKiln_Text_Tf2GlassblowerSeal, MSGBOX_NPC
+	end
+
+TheKiln_Text_Tf2Glassblower:
+	.string "GLASSBLOWER: Sand from the\n"
+	.string "GLASSFIELDS melts at half the\l"
+	.string "heat it used to.\p"
+	.string "Something cooked it first. The\n"
+	.string "glass comes out faintly green.\l"
+	.string "Sells like mad at the SPIRE.$"
+
+TheKiln_Text_Tf2GlassblowerBurn:
+	.string "GLASSBLOWER: The COVENANT wants\n"
+	.string "green glass for their lanterns. I\l"
+	.string "make them by the crate.$"
+
+TheKiln_Text_Tf2GlassblowerSeal:
+	.string "GLASSBLOWER: FERN tested my\n"
+	.string "glass. Too hot to sell! I'm\l"
+	.string "making clear glass from shipped\n"
+	.string "sand now. It's dull. I love it.$"
+
+TheKiln_EventScript_Tf2FoundryKid::
+	goto_if_set FLAG_REQUIEM_BURN, TheKiln_EventScript_Tf2FoundryKidBurn
+	goto_if_set FLAG_REQUIEM_SEAL, TheKiln_EventScript_Tf2FoundryKidSeal
+	msgbox TheKiln_Text_Tf2FoundryKid, MSGBOX_NPC
+	end
+
+TheKiln_EventScript_Tf2FoundryKidBurn::
+	msgbox TheKiln_Text_Tf2FoundryKidBurn, MSGBOX_NPC
+	end
+
+TheKiln_EventScript_Tf2FoundryKidSeal::
+	msgbox TheKiln_Text_Tf2FoundryKidSeal, MSGBOX_NPC
+	end
+
+TheKiln_Text_Tf2FoundryKid:
+	.string "BOY: My dad works the night\n"
+	.string "furnace. He comes home smelling\l"
+	.string "like burnt pennies.\p"
+	.string "BRAM says I can be a smith when\n"
+	.string "I'm big. I'm practising on\l"
+	.string "spoons.$"
+
+TheKiln_Text_Tf2FoundryKidBurn:
+	.string "BOY: Dad works days now, at the\n"
+	.string "COVENANT forge. He still smells\l"
+	.string "like pennies.$"
+
+TheKiln_Text_Tf2FoundryKidSeal:
+	.string "BOY: The night furnace is shut\n"
+	.string "for good! Dad's home for dinner\l"
+	.string "every day. It's weird. Good\n"
+	.string "weird.$"
+
+@ <<< townsfolk2

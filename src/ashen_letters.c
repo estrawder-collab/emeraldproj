@@ -320,3 +320,55 @@ void AshenLedgerCount(void)
     }
     gSpecialVar_Result = r;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE TOY BOX (tools/ashen/gen_toys.py). VAR_ASHEN_TOYS: bits 0-5 dolls found, 8-13 paid for, 14 done.
+#define ASHEN_TOY_COUNT 6
+
+static u32 CountToys(u32 v, u32 shift)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ASHEN_TOY_COUNT; i++)
+        n += (v >> (i + shift)) & 1;
+    return n;
+}
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenToyTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_TOYS) >> gSpecialVar_0x8004) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenToySet(void)
+{
+    VarSet(VAR_ASHEN_TOYS, VarGet(VAR_ASHEN_TOYS) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = dolls found, VAR_0x8005 = the first one still out (ASHEN_TOY_COUNT if none)
+void AshenToyFound(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_TOYS);
+    gSpecialVar_Result = CountToys(v, 0);
+    for (i = 0; i < ASHEN_TOY_COUNT && ((v >> i) & 1); i++)
+        ;
+    gSpecialVar_0x8005 = i;
+}
+
+// VAR_RESULT = the first doll found but not paid for (marked paid now), ASHEN_TOY_COUNT if none;
+// VAR_0x8005 = how many are paid for after this
+void AshenToyNextReward(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_TOYS);
+    for (i = 0; i < ASHEN_TOY_COUNT; i++)
+    {
+        if (((v >> i) & 1) && !((v >> (i + 8)) & 1))
+        {
+            v |= 1 << (i + 8);
+            VarSet(VAR_ASHEN_TOYS, v);
+            break;
+        }
+    }
+    gSpecialVar_Result = i;
+    gSpecialVar_0x8005 = CountToys(v, 8);
+}

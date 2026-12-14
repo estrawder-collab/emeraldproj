@@ -390,6 +390,7 @@ Glassfields_Text_BountyEarly:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 Glassfields_OnTransitionStray::
+	call Glassfields_OnTransitionToy
 	setvar VAR_0x8004, 1
 	special AshenStrayTest
 	goto_if_eq VAR_RESULT, FALSE, Glassfields_OnTransitionStrayEnd
@@ -452,3 +453,38 @@ Glassfields_Text_CoolingStackHatch:
 	.string "forced open. Warm air breathes\l"
 	.string "out of it. Climb inside?$"
 
+@ >>> toys (tools/ashen/gen_strays.py)
+Glassfields_OnTransitionToy::
+	setvar VAR_0x8004, 1
+	special AshenToyTest
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_OnTransitionToyEnd
+	setflag FLAG_TEMP_1D
+Glassfields_OnTransitionToyEnd::
+	return
+
+Glassfields_EventScript_Toy::
+	lock
+	msgbox Glassfields_Text_ToyLook, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 1
+	special AshenToySet
+	setflag FLAG_TEMP_1D
+	playse SE_CLICK
+	removeobject LOCALID_TOY_GLASSFIELDS
+	msgbox Glassfields_Text_ToyTaken, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_Text_ToyLook:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A SKITTY doll, half buried. Sand\n"
+	.string "has got into the stitching. One\l"
+	.string "button eye is melted to a bead of\n"
+	.string "glass.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A name tag is sewn on its foot:\n"
+	.string "“BENJI. INFANT CLASS. If found,\l"
+	.string "please return to MISS HARTE.”$"
+
+Glassfields_Text_ToyTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tuck BENJI's SKITTY doll into\n"
+	.string "your bag.$"
+
+@ <<< toys

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_field_tools.h"
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -1532,6 +1533,11 @@ static void Task_UseFly(u8 taskId)
             gFieldEffectArguments[0] = GetCursorSelectionMonId();
             if ((int)gFieldEffectArguments[0] > PARTY_SIZE - 1)
                 gFieldEffectArguments[0] = 0;
+            if (gAshenFlyTool)    // Ashen Requiem: SIGNAL FLARE, no POKeMON
+            {
+                gFieldEffectArguments[0] = PARTY_SIZE;
+                gAshenFlyTool = FALSE;
+            }
 
             FieldEffectStart(FLDEFF_USE_FLY);
             fieldEffectStarted = TRUE;
@@ -3576,7 +3582,7 @@ static void FlyOutFieldEffect_ShowMon(struct Task *task)
     {
         task->tState++;
         gFieldEffectArguments[0] = task->tMonId;
-        if (!gSkipShowMonAnim)
+        if (!gSkipShowMonAnim && task->tMonId != PARTY_SIZE)    // Ashen Requiem: PARTY_SIZE = SIGNAL FLARE
             FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
     }
 }

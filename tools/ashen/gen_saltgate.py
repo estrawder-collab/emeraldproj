@@ -127,6 +127,11 @@ for (ox, oy, w, h), (nx, ny) in STAMPS:
     for j in range(h):
         for i in range(w):
             out[ny + j][nx + i] = ov(ox + i, oy + j)
+# boats out in open water need their hull's bottom row (Slateport 348-34a); moored ones hide it behind the quay
+for (ox, oy, w, h), (nx, ny) in STAMPS:
+    if (w, h) == (3, 2) and all(out[ny + 2][nx + i] & 0x3FF == 0x170 for i in range(3)):
+        for i in range(3):
+            out[ny + 2][nx + i] = (out[ny + 2][nx + i] & ~0x3FF) | (0x348 + i)
 
 # ---------------- write the layout ----------------
 open('data/layouts/SaltgateDocks/map.bin', 'wb').write(struct.pack('<%dH' % (W * H), *[v for row in out for v in row]))

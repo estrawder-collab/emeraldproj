@@ -255,6 +255,7 @@ FloodgateRoad_Text_BountyEarly:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 FloodgateRoad_OnTransitionStray::
+	call FloodgateRoad_OnTransitionToy
 	setvar VAR_0x8004, 2
 	special AshenStrayTest
 	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_OnTransitionStrayEnd
@@ -313,3 +314,39 @@ FloodgateRoad_Text_StrayNoTags:
 	.string "need a way to get it there.$"
 
 @ <<< strays
+
+@ >>> toys (tools/ashen/gen_strays.py)
+FloodgateRoad_OnTransitionToy::
+	setvar VAR_0x8004, 3
+	special AshenToyTest
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_OnTransitionToyEnd
+	setflag FLAG_TEMP_1D
+FloodgateRoad_OnTransitionToyEnd::
+	return
+
+FloodgateRoad_EventScript_Toy::
+	lock
+	msgbox FloodgateRoad_Text_ToyLook, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 3
+	special AshenToySet
+	setflag FLAG_TEMP_1D
+	playse SE_CLICK
+	removeobject LOCALID_TOY_FLOODGATE_ROAD
+	msgbox FloodgateRoad_Text_ToyTaken, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_Text_ToyLook:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A MARILL doll, half buried.\n"
+	.string "Waterlogged and dried out again\l"
+	.string "many times. It squeaks when you\n"
+	.string "squeeze it, faintly.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A name tag is sewn on its foot:\n"
+	.string "“TEO. INFANT CLASS. If found,\l"
+	.string "please return to MISS HARTE.”$"
+
+FloodgateRoad_Text_ToyTaken:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tuck TEO's MARILL doll into\n"
+	.string "your bag.$"
+
+@ <<< toys

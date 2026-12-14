@@ -618,6 +618,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_ASHEN_AUREL    0x1175 // Ashen Requiem (gen_cast_sprites.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_CLERK    0x1177 // Ashen Requiem (gen_clinic_people.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_NURSE    0x1176 // Ashen Requiem (gen_clinic_people.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_RAFT     0x1178 // Ashen Requiem (gen_raft_sprite.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_EMOTE    0x1179 // Ashen Requiem (gen_emotes.py)
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001

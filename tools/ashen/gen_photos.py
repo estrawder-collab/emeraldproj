@@ -106,7 +106,7 @@ def plumbing():
                '#define VAR_ASHEN_PHOTOS                                 0x40FD // Ashen Requiem: BEFORE (prints 0-5, paid 8-13, done 14)', s)
     assert 'VAR_ASHEN_PHOTOS' in s; open(p, 'w').write(s)
     p = 'src/ashen_letters.c'; s = open(p).read()
-    s = re.sub(r'\n// -+\n// Ashen Requiem: BEFORE .*', '', s, flags=re.S)
+    s = re.sub(r'\n// -+\n// Ashen Requiem: BEFORE .*?(?=\n// -+\n// Ashen Requiem: |\Z)', '', s, flags=re.S)
     open(p, 'w').write(s.rstrip('\n') + '\n' + C)
     p = 'data/specials.inc'; s = open(p).read()
     if 'AshenPhotoTest' not in s:

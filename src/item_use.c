@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_field_tools.h"
 #include "ashen_passwords.h"
 #include "item_use.h"
 #include "battle.h"
@@ -1630,6 +1631,38 @@ void ItemUseOutOfBattle_FieldJournal(u8 taskId)
     else
     {
         gTasks[taskId].func = ItemUseOnFieldCB_FieldJournal;
+    }
+}
+
+// Ashen Requiem: the SIGNAL FLARE opens the fly map (Fly without a POKeMON; see ashen_field_tools.c).
+static const u8 sText_AshenFlareNoSky[] = _("There's no open sky here for a\ncourier to find you.");
+
+static void Task_AshenFlareFromField(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        SetMainCallback2(CB2_AshenOpenFlyMapWithFlare);
+        DestroyTask(taskId);
+    }
+}
+
+void ItemUseOutOfBattle_SignalFlare(u8 taskId)
+{
+    if (!AshenCanUseSignalFlare())
+    {
+        DisplayCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem, sText_AshenFlareNoSky);
+    }
+    else if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        gBagMenu->newScreenCallback = CB2_AshenOpenFlyMapWithFlare;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        LockPlayerFieldControls();
+        FadeScreen(FADE_TO_BLACK, 0);
+        gTasks[taskId].func = Task_AshenFlareFromField;
     }
 }
 

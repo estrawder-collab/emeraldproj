@@ -274,7 +274,7 @@
 #define VAR_ASHEN_INQUIRY                                0x40FC // Ashen Requiem: THE INQUIRY (witnesses 0-5, done 14, started 15)
 #define VAR_ASHEN_PHOTOS                                 0x40FD // Ashen Requiem: BEFORE (prints 0-5, paid 8-13, done 14)
 #define VAR_ASHEN_RETURN                                 0x40FE // Ashen Requiem: THE RETURN (paid 0-5, done 14, started 15)
-#define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
+#define VAR_ASHEN_TOYS                                   0x40FF // Ashen Requiem: THE TOY BOX (dolls 0-5, paid 8-13, done 14)
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
