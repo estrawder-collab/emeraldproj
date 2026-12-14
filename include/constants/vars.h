@@ -114,10 +114,10 @@
 #define VAR_LILYCOVE_CITY_STATE                          0x405C // Unused Var
 #define VAR_MOSSDEEP_CITY_STATE                          0x405D
 #define VAR_SOOTOPOLIS_CITY_STATE                        0x405E
-#define VAR_EVER_GRANDE_CITY_STATE                       0x405F // Unused Var
+#define VAR_ASHEN_SIRENS                                 0x405F // Ashen Requiem: THE SIRENS (spliced 0-5, paid 8-13, done 14, started 15)
 #define VAR_ROUTE101_STATE                               0x4060
-#define VAR_ROUTE102_STATE                               0x4061 // Unused Var
-#define VAR_ROUTE103_STATE                               0x4062 // Unused Var
+#define VAR_ASHEN_GROTTOS                                0x4061 // Ashen Requiem: HIDDEN GROTTOS (met 0-2, item 4-6, found 8-10)
+#define VAR_CIRCUIT_BEST_RENTAL                          0x4062 // Ashen Requiem: best Ashen Circuit rental streak
 #define VAR_ROUTE104_STATE                               0x4063
 #define VAR_ROUTE105_STATE                               0x4064 // Unused Var
 #define VAR_ROUTE106_STATE                               0x4065 // Unused Var

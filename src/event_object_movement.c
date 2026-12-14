@@ -2891,12 +2891,28 @@ static bool32 AshenMapHasPorchLights(void)
     return TRUE;
 }
 
+struct AshenLamp
+{
+    u8 mapNum;
+    u8 x, y;
+};
+#include "data/ashen_lamps.h"
+
 static void AshenSpawnPorchLights(s16 camX, s16 camY, s16 left, s16 right, s16 top, s16 bottom)
 {
     u32 i;
     const struct MapEvents *events = gMapHeader.events;
     if (!AshenMapHasPorchLights())
         return;
+    // street lamps (gen_window_lights.py): a glow on each lamp head
+    for (i = 0; i < ARRAY_COUNT(sAshenLamps); i++)
+    {
+        s16 x = sAshenLamps[i].x + MAP_OFFSET;
+        s16 y = sAshenLamps[i].y + MAP_OFFSET;
+        if (sAshenLamps[i].mapNum != gSaveBlock1Ptr->location.mapNum || x < left || x > right || y < top || y > bottom)
+            continue;
+        SpawnLightSprite(x, y, camX, camY, LIGHT_TYPE_BALL);
+    }
     for (i = 0; i < events->warpCount; i++)
     {
         s16 x = events->warps[i].x + MAP_OFFSET;

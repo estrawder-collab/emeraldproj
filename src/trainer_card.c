@@ -1256,9 +1256,14 @@ static void AshenRecordRow(u8 row, const u8 *label, u32 have, u32 total)
     PrintStatOnBackOfCard(row, label, gStringVar4, sTrainerCardStatColors);
 }
 
+u32 AshenMedalsEarned(void); // ashen_medals.c
+u32 AshenMedalsTotal(void);
+
 static void AshenPrintRecordsOnCard(void)
 {
     u32 i, names = 0;
+    if (!sData->hasHofResult)   // the top row is the HALL OF FAME debut once there is one
+        AshenRecordRow(0, COMPOUND_STRING("MEDALS EARNED"), AshenMedalsEarned(), AshenMedalsTotal());
     for (i = 0; i < 12; i++)
         names += FlagGet(FLAG_ASHEN_NAMES_1 + i);
     AshenRecordRow(1, COMPOUND_STRING("NAMES COPIED"), names, 12);

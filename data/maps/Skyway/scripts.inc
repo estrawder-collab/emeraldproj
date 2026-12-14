@@ -533,3 +533,303 @@ Skyway_Text_KidSeal2:
 	.string "birds now.$"
 
 @ <<< requiem towns 2
+
+@ >>> sirens (tools/ashen/gen_strays.py)
+Skyway_EventScript_Tamsin::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 14
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, TRUE, Skyway_EventScript_TamsinDone
+	setvar VAR_0x8004, 15
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, FALSE, Skyway_EventScript_TamsinIntro
+Skyway_EventScript_TamsinLoop::
+	special AshenSirenNextReward
+	goto_if_eq VAR_RESULT, 6, Skyway_EventScript_TamsinCount
+	copyvar VAR_0x8009, VAR_0x8005   @ giveitem uses 0x8006 and 0x8007
+	goto_if_eq VAR_RESULT, 0, Skyway_EventScript_TamsinThank0
+	goto_if_eq VAR_RESULT, 1, Skyway_EventScript_TamsinThank1
+	goto_if_eq VAR_RESULT, 2, Skyway_EventScript_TamsinThank2
+	goto_if_eq VAR_RESULT, 3, Skyway_EventScript_TamsinThank3
+	goto_if_eq VAR_RESULT, 4, Skyway_EventScript_TamsinThank4
+	goto_if_eq VAR_RESULT, 5, Skyway_EventScript_TamsinThank5
+	end
+
+Skyway_EventScript_TamsinThank0::
+	msgbox Skyway_Text_TamsinThank0, MSGBOX_DEFAULT
+	goto Skyway_EventScript_TamsinPay
+
+Skyway_EventScript_TamsinThank1::
+	msgbox Skyway_Text_TamsinThank1, MSGBOX_DEFAULT
+	goto Skyway_EventScript_TamsinPay
+
+Skyway_EventScript_TamsinThank2::
+	msgbox Skyway_Text_TamsinThank2, MSGBOX_DEFAULT
+	goto Skyway_EventScript_TamsinPay
+
+Skyway_EventScript_TamsinThank3::
+	msgbox Skyway_Text_TamsinThank3, MSGBOX_DEFAULT
+	goto Skyway_EventScript_TamsinPay
+
+Skyway_EventScript_TamsinThank4::
+	msgbox Skyway_Text_TamsinThank4, MSGBOX_DEFAULT
+	goto Skyway_EventScript_TamsinPay
+
+Skyway_EventScript_TamsinThank5::
+	msgbox Skyway_Text_TamsinThank5, MSGBOX_DEFAULT
+	goto Skyway_EventScript_TamsinPay
+
+Skyway_EventScript_TamsinPay::
+	goto_if_eq VAR_0x8009, 1, Skyway_EventScript_TamsinPay1
+	goto_if_eq VAR_0x8009, 2, Skyway_EventScript_TamsinPay2
+	goto_if_eq VAR_0x8009, 3, Skyway_EventScript_TamsinPay3
+	goto_if_eq VAR_0x8009, 4, Skyway_EventScript_TamsinPay4
+	goto_if_eq VAR_0x8009, 5, Skyway_EventScript_TamsinPay5
+	goto_if_eq VAR_0x8009, 6, Skyway_EventScript_TamsinPay6
+	end
+
+Skyway_EventScript_TamsinPay1::
+	giveitem ITEM_CELL_BATTERY
+	goto Skyway_EventScript_TamsinLoop
+
+Skyway_EventScript_TamsinPay2::
+	giveitem ITEM_MAGNET
+	goto Skyway_EventScript_TamsinLoop
+
+Skyway_EventScript_TamsinPay3::
+	giveitem ITEM_PP_UP
+	goto Skyway_EventScript_TamsinLoop
+
+Skyway_EventScript_TamsinPay4::
+	giveitem ITEM_MAX_ELIXIR, 2
+	goto Skyway_EventScript_TamsinLoop
+
+Skyway_EventScript_TamsinPay5::
+	giveitem ITEM_THUNDER_STONE
+	goto Skyway_EventScript_TamsinLoop
+
+Skyway_EventScript_TamsinPay6::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto Skyway_EventScript_TamsinFinal
+
+Skyway_EventScript_TamsinIntro::
+	goto_if_lt VAR_ASHEN_STORY, 27, Skyway_EventScript_TamsinEarly
+	msgbox Skyway_Text_TamsinIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenSirenSet
+	playfanfare MUS_OBTAIN_ITEM
+	message Skyway_Text_TamsinGotCable
+	waitmessage
+	waitfanfare
+	msgbox Skyway_Text_TamsinIntro2, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_TamsinEarly::
+	msgbox Skyway_Text_TamsinEarly, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_TamsinFinal::
+	msgbox Skyway_Text_TamsinFinal, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_SCREECH
+	delay 20
+	waitse
+	playse SE_M_SCREECH
+	waitse
+	delay 30
+	msgbox Skyway_Text_TamsinAfterSound, MSGBOX_DEFAULT
+	giveitem ITEM_LIGHT_CLAY
+	giveitem ITEM_RARE_CANDY, 3
+	setvar VAR_0x8004, 14
+	special AshenSirenSet
+	msgbox Skyway_Text_TamsinBye, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_TamsinCount::
+	goto_if_eq VAR_0x8005, 6, Skyway_EventScript_TamsinFinal
+	special AshenSirenFound
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Skyway_Text_TamsinCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, Skyway_EventScript_TamsinHint0
+	goto_if_eq VAR_0x8005, 1, Skyway_EventScript_TamsinHint1
+	goto_if_eq VAR_0x8005, 2, Skyway_EventScript_TamsinHint2
+	goto_if_eq VAR_0x8005, 3, Skyway_EventScript_TamsinHint3
+	goto_if_eq VAR_0x8005, 4, Skyway_EventScript_TamsinHint4
+	goto_if_eq VAR_0x8005, 5, Skyway_EventScript_TamsinHint5
+	release
+	end
+
+Skyway_EventScript_TamsinHint0::
+	msgbox Skyway_Text_TamsinHint0, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_TamsinHint1::
+	msgbox Skyway_Text_TamsinHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_TamsinHint2::
+	msgbox Skyway_Text_TamsinHint2, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_TamsinHint3::
+	msgbox Skyway_Text_TamsinHint3, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_TamsinHint4::
+	msgbox Skyway_Text_TamsinHint4, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_TamsinHint5::
+	msgbox Skyway_Text_TamsinHint5, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_EventScript_TamsinDone::
+	msgbox Skyway_Text_TamsinDone, MSGBOX_DEFAULT
+	release
+	end
+
+Skyway_Text_TamsinEarly:
+	.string "A woman with a coil of cable over\n"
+	.string "one shoulder is watching the\l"
+	.string "pylons.\p"
+	.string "Sorry. Not in the mood to talk.\n"
+	.string "Come back when you've seen a bit\l"
+	.string "more of what HALCYON did.$"
+
+Skyway_Text_TamsinIntro:
+	.string "SIRENWRIGHT TAMSIN. I kept\n"
+	.string "CINDERHALL's warning sirens for\l"
+	.string "HALCYON. Every one of them, every\n"
+	.string "week, for eleven years.\p"
+	.string "The night of 03:12 I was told to\n"
+	.string "take the evening off. “Routine\l"
+	.string "maintenance.” The sirens never\n"
+	.string "sounded.\p"
+	.string "I went round after. Every\n"
+	.string "junction box cut. Neatly. Bolt\l"
+	.string "cutters. Someone made sure.\p"
+	.string "I can't face the towns. Not yet.\n"
+	.string "But you can. Take this cable. Six\l"
+	.string "sirens. Splice them back in.$"
+
+Skyway_Text_TamsinGotCable:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You received a coil of siren\n"
+	.string "cable!$"
+
+Skyway_Text_TamsinIntro2:
+	.string "SIRENWRIGHT TAMSIN: RUSTLINE,\n"
+	.string "GARDENSHADE, THE KILN,\l"
+	.string "LANTERNROW, the BRINEWORKS, the\n"
+	.string "OLD QUARTER. Come back and tell\l"
+	.string "me.$"
+
+Skyway_Text_TamsinThank0:
+	.string "SIRENWRIGHT TAMSIN: RUSTLINE. The\n"
+	.string "rail yard had the loudest horn in\l"
+	.string "the city. You could hear it in\n"
+	.string "SALTGATE.\p"
+	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
+	.string "parts, mostly. Take them.$"
+
+Skyway_Text_TamsinThank1:
+	.string "SIRENWRIGHT TAMSIN: GARDENSHADE.\n"
+	.string "The gardeners used to set their\l"
+	.string "watches by its Monday test.\p"
+	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
+	.string "parts, mostly. Take them.$"
+
+Skyway_Text_TamsinThank2:
+	.string "SIRENWRIGHT TAMSIN: THE KILN. The\n"
+	.string "foundry shift was right under it.\l"
+	.string "Sixty people.\p"
+	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
+	.string "parts, mostly. Take them.$"
+
+Skyway_Text_TamsinThank3:
+	.string "SIRENWRIGHT TAMSIN: LANTERNROW.\n"
+	.string "The PRESS printed the siren\l"
+	.string "timetable every week. Nobody\n"
+	.string "printed the last one.\p"
+	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
+	.string "parts, mostly. Take them.$"
+
+Skyway_Text_TamsinThank4:
+	.string "SIRENWRIGHT TAMSIN: The\n"
+	.string "BRINEWORKS. The harbour crews\l"
+	.string "would have had time to get the\n"
+	.string "boats out.\p"
+	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
+	.string "parts, mostly. Take them.$"
+
+Skyway_Text_TamsinThank5:
+	.string "SIRENWRIGHT TAMSIN: The OLD\n"
+	.string "QUARTER. The cathedral bells rang\l"
+	.string "instead. Somebody had the sense\n"
+	.string "to.\p"
+	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
+	.string "parts, mostly. Take them.$"
+
+Skyway_Text_TamsinCount:
+	.string "SIRENWRIGHT TAMSIN: {STR_VAR_1}\n"
+	.string "of the six are live again.$"
+
+Skyway_Text_TamsinHint0:
+	.string "SIRENWRIGHT TAMSIN: The one in\n"
+	.string "RUSTLINE is still dead.$"
+
+Skyway_Text_TamsinHint1:
+	.string "SIRENWRIGHT TAMSIN: The one in\n"
+	.string "GARDENSHADE is still dead.$"
+
+Skyway_Text_TamsinHint2:
+	.string "SIRENWRIGHT TAMSIN: The one in\n"
+	.string "THE KILN is still dead.$"
+
+Skyway_Text_TamsinHint3:
+	.string "SIRENWRIGHT TAMSIN: The one in\n"
+	.string "LANTERNROW is still dead.$"
+
+Skyway_Text_TamsinHint4:
+	.string "SIRENWRIGHT TAMSIN: The one in\n"
+	.string "the BRINEWORKS is still dead.$"
+
+Skyway_Text_TamsinHint5:
+	.string "SIRENWRIGHT TAMSIN: The one in\n"
+	.string "the OLD QUARTER is still dead.$"
+
+Skyway_Text_TamsinFinal:
+	.string "SIRENWRIGHT TAMSIN: All six live.\n"
+	.string "Then they get to do what they\l"
+	.string "were built for. Once.\p"
+	.string "Eight years late. For the four\n"
+	.string "hundred and twelve.$"
+
+Skyway_Text_TamsinAfterSound:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}All across CINDERHALL the sirens\n"
+	.string "wail together, rising and\l"
+	.string "falling, for a full minute. Then\n"
+	.string "silence.\p"
+	.string "SIRENWRIGHT TAMSIN: ...There. Now\n"
+	.string "everybody heard it.$"
+
+Skyway_Text_TamsinBye:
+	.string "SIRENWRIGHT TAMSIN: The clay's\n"
+	.string "from the junction boxes. It holds\l"
+	.string "a charge for ages. Use it.$"
+
+Skyway_Text_TamsinDone:
+	.string "SIRENWRIGHT TAMSIN: I test them\n"
+	.string "every Monday again. Folk stop and\l"
+	.string "listen. Some of them cry.$"
+
+@ <<< sirens

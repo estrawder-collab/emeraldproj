@@ -589,6 +589,45 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   PAGE-TEXT.txt; scratchpad itch/). Harness lessons: hl's `boot` then `d.fight()` before warps (ch7/ch8 saves start next
   to an OWE); `setflag 0x26E` (FLAG_ASHEN_NO_WILD) stops overworld battles in tests; localTimeOffset.hours (SB2+0x9A) is
   ADDED to the RTC hour (keep the sum under 24); goto can't cross maps (warp first); advw plays doubles too.
+- Done: ROUND 15. LIT WINDOWS (`gen_window_lights.py`, re-runnable; cells it changed in tools/ashen/window_lights.json are put
+  back first; run after the town/art generators, before gen_seam_tiles): DNS blends every colour with bit 15 (a `.pla`
+  next to the `.pal`) towards a warm light instead of darkening it, and a secondary palette q (6-12) can have a night
+  version in file (q + 9) % 16 (Tileset.swapPalettes; files 0-5 / 15 of a secondary are never loaded otherwise). Glass
+  shares indices with water/sky/trims, so each town's window metatiles (explicit `only` lists per town) get COVERED copies
+  whose second layer repaints just the glass pixels in palette q (free entries, same colours by day, amber in the night
+  file); a quadrant whose layer 1 is opaque moves down, a see-through one is merged (glass + layer-0 colours in a q tile
+  below, layer 1 minus glass on top). AshenTintBgPalettes keeps bit 15 now (it used to drop it). gTileset_Lilycove has no
+  tile slots: the Spire's towers stay dark; Rustline's wrecked cars too. STREET LAMPS (same script): an iron lamp post
+  (head = NORMAL top layer over the player, post = COVERED + solid) on up to 6 cells per town beside the walking routes
+  (shortest paths between warps/edges; a spot is refused if blocking it cuts anything off), lantern glass is a light
+  colour of q, and AshenSpawnPorchLights also spawns a LIGHT_TYPE_BALL on each head (src/data/ashen_lamps.h). Gardenshade
+  got no lamps (no palette room). Headless night: offset hours = (RTC hour - wanted) mod 24, because RtcCalcLocalTime
+  SUBTRACTS localTimeOffset; and gSaveBlock2Ptr moves on every warp, so read it again right before a poke.
+  EMBERS (src/ashen_field_embers.c, called from OverworldBasic): up to 8 world-anchored ember sprites drift up in the
+  burn zone (AshenIsBurnZoneMap, outdoors), palette tag 0x117B, colours are DNS lights so they glow at night.
+  PARTY BG (`gen_party_bg.py`, originals in tools/ashen/party_bg_orig/): the khaki pinstripe (tile 14 pal 1, 488 cells) is a
+  32x32 charred-ash pattern with embers (tiles 62-77: 0x4F on is the window frame; new palette 11, party_menu.c loads 12),
+  palette 1's khaki = scorched leather. CARD BACK (gen_card_front.py now does both sides; tiles.png grows to 192 tiles =
+  the 0x1800 LoadBgTiles): the flame-in-a-ring engraved at 0.72 scale right of centre; row 0 shows MEDALS EARNED n/50 until
+  there's a Hall of Fame debut (AshenMedalsEarned/Total in ashen_medals.c).
+  THE SIRENS (`gen_sirens.py`, after gen_vigil/gen_window_lights): SIRENWRIGHT TAMSIN (Skyway, from story 27) gives cable;
+  six dead sirens (OBJ_EVENT_GFX_ASHEN_SIREN 16x32, _ON = blinking beacon; flame palette; OBJ_EVENT_GFX_VAR_C set on
+  transition) in Rustline, Gardenshade, the Kiln, Lanternrow, Brineworks, Old Quarter; pays per siren, all six = the
+  sirens sound once + Light Clay + Rare Candy x3. VAR_ASHEN_SIRENS 0x405F (was VAR_EVER_GRANDE_CITY_STATE): bits 0-5,
+  paid 8-13, done 14, started 15. CIRCUIT RENTALS (`gen_circuit_rentals.py`, run after gen_circuit_doubles.py): LIORA's
+  third mode; three lv 85 rentals drawn per run (src/ashen_rentals.c, pool of 42 + held items), the party is swapped only
+  around each battle (In before trainerbattle, Out first in _After, Clear at the end), no Exp (BattleTypeAllowsExp);
+  VAR_CIRCUIT_BEST_RENTAL 0x4062 (was VAR_ROUTE103_STATE). The file is ashen_rentals.c, NOT ashen_circuit_rentals.c: EWRAM
+  data links in file order and gAshenHarness must stay the first EWRAM symbol (hl froze on text otherwise).
+  HIDDEN GROTTOS (`gen_grottos.py`): three maps on LAYOUT_ASHEN_GROTTO (16x14, General pieces: 2x2 tree ring, clearing,
+  pond, tall grass, flowers = metatile 4) reached by a root gap (bg sign) on Withered Walk 18,15, Hollow Wood 12,26, Spire
+  Road 16,38; COMFEY 25 + Shiny Stone, ZORUA 45 + Dusk Stone, LARVESTA 55 + Big Nugget, each once; leave by the gap
+  (coord events row 13). VAR_ASHEN_GROTTOS 0x4061 (was VAR_ROUTE102_STATE): met 0-2, item 4-6, found 8-10; hide flags
+  FLAG_TEMP_11/12. Std_FindItem leaves VAR_RESULT = BufferTMHMMoveName: test VAR_0x8007 for "it fit". MEDALS 50 (ALL
+  CLEAR, BORROWED FISTS, GREEN HOLLOWS); LEDGER cases 16 sirens, 17 grottos. PARTY: SELECT on a POKeMON holding an item
+  starts ITEM > MOVE. SUMMARY moves page: with no move picked, the description box lists each move's power, accuracy,
+  category, contact and priority (AshenPrintMovesOverview). PROMO: Build 14 devlog (Docs)
+  https://claude.ai/artifact/Yc5V3oEX2NAeu8toYZJrf5, teaser v4 (night clips).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1106,7 +1145,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F / 0x407F are still free).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL now; 0x407F and the other vanilla "Unused Var" slots (0x4055, 0x4059, 0x405B, 0x405C, 0x4064-...) are still free).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

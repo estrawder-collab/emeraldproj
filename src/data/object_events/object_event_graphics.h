@@ -67,6 +67,7 @@ const u16 gObjectEventPal_AshenAurel[] = INCGFX_U16("graphics/object_events/pale
 const u16 gObjectEventPal_AshenRaft[] = INCGFX_U16("graphics/object_events/palettes/ashen_raft.pal", ".gbapal");
 const u16 gObjectEventPal_AshenFlame[] = INCGFX_U16("graphics/object_events/palettes/ashen_flame.pal", ".gbapal");
 const u32 gObjectEventPic_AshenCandle[] = INCGFX_U32("graphics/object_events/pics/misc/ashen_candle.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u32 gObjectEventPic_AshenSiren[] = INCGFX_U32("graphics/object_events/pics/misc/ashen_siren.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_AshenFlame[] = INCGFX_U32("graphics/object_events/pics/misc/ashen_flame.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPal_AshenEmote[] = INCGFX_U16("graphics/object_events/palettes/ashen_emote.pal", ".gbapal");
 const u16 gObjectEventPal_AshenClerk[] = INCGFX_U16("graphics/object_events/palettes/ashen_clerk.pal", ".gbapal");

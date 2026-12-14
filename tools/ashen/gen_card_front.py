@@ -36,15 +36,19 @@ def _flame(dx, y, top, mid, r, sway_amp):
     return False
 
 
-def emblem(x, y):
-    """True where the engraving is."""
-    dx, dy = x + 0.5 - CX, y + 0.5 - CY
+def emblem(x, y, cx=CX, cy=CY, k=1.0):
+    """True where the engraving is (k scales it about its centre)."""
+    dx, dy = (x + 0.5 - cx) / k, (y + 0.5 - cy) / k
     if 25.0 <= math.hypot(dx, dy) <= 31.6:                # the ring
         return True
-    yy = y + 0.5
+    yy = dy + CY
     if _flame(dx, yy, 51.5, 82.0, 13.0, 3.0):
         return not _flame(dx + 1.0, yy, 67.0, 85.5, 6.2, -1.5)   # the inner tongue shows the stripes
     return False
+
+
+# the card's BACK carries a smaller copy of the mark behind the records, right of centre
+BCX, BCY, BK = 178.5, 99.5, 0.72
 
 
 def main():
@@ -106,7 +110,40 @@ def main():
         for (tx, ty), e in new.items():
             m[ty * 30 + tx] = e
         open(D + f, 'wb').write(struct.pack('<%dH' % len(m), *m))
-    out = Image.new('P', tiles.size)
+    # --- the back: the same mark, smaller, engraved into the stripes (LoadBgTiles loads 192 tiles: room to grow)
+    while len(T) < 192:
+        free.append(len(T))
+        T.append([[0] * 8 for _ in range(8)])
+    bm = maps['back.bin']
+    bx0, bx1 = int((BCX - 24) // 8), int((BCX + 24) // 8) + 1
+    by0, by1 = int((BCY - 24) // 8), int((BCY + 24) // 8) + 1
+    for ty in range(by0, by1):
+        for tx in range(bx0, bx1):
+            e = bm[ty * 30 + tx]
+            if (e & 0x3FF) not in (1, 61):
+                continue                    # only the plain striped field
+            t = get(e)
+            blk = []
+            for y in range(8):
+                row = []
+                for x in range(8):
+                    c = t[y][x]
+                    if c in (1, 2) and emblem(tx * 8 + x, ty * 8 + y, BCX, BCY, BK):
+                        c = 10 if c == 1 else 11
+                    row.append(c)
+                blk.append(tuple(row))
+            blk = tuple(blk)
+            ne = index.get(blk)
+            if ne is None:
+                i = free.pop(0)
+                T[i] = [list(r) for r in blk]
+                for flip in (0, 0x400, 0x800, 0xC00):
+                    index.setdefault(tuple(tuple(r) for r in get(i | flip)), i | flip)
+                ne = i
+            bm[ty * 30 + tx] = ne | (e & 0xF000)
+    open(D + 'back.bin', 'wb').write(struct.pack('<%dH' % len(bm), *bm))
+    ntiles = len(T)
+    out = Image.new('P', (128, (ntiles // 16) * 8))
     out.putpalette(pal)
     op = out.load()
     for i in range(ntiles):
@@ -125,7 +162,7 @@ def main():
         img = Image.new('P', (240, 160)); img.putpalette(pal); ip = img.load()
         for ty in range(20):
             for tx in range(30):
-                t = get(maps['front.bin'][ty * 30 + tx])
+                t = get(maps['back.bin' if '--back' in sys.argv else 'front.bin'][ty * 30 + tx])
                 for y in range(8):
                     for x in range(8):
                         ip[tx * 8 + x, ty * 8 + y] = t[y][x]

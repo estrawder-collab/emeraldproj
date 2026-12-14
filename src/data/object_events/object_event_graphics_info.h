@@ -7389,3 +7389,41 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCandleUnlit =
     .anims = sAnimTable_AshenUnlit,
     .images = sPicTable_AshenCandle,
 };
+
+// Ashen Requiem: the sirens (tools/ashen/gen_sirens.py)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenSiren = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_FLAME,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_AshenSiren,
+    .images = sPicTable_AshenSiren,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenSirenOn = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_FLAME,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_AshenSirenOn,
+    .images = sPicTable_AshenSiren,
+};
+

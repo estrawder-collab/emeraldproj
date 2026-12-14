@@ -922,7 +922,7 @@ static bool8 AllocPartyMenuBgGfx(void)
         }
         break;
     case 2:
-        LoadPalette(gPartyMenuBg_Pal, BG_PLTT_ID(0), 11 * PLTT_SIZE_4BPP);
+        LoadPalette(gPartyMenuBg_Pal, BG_PLTT_ID(0), 12 * PLTT_SIZE_4BPP); // 11 = ash (gen_party_bg.py)
         CpuCopy16(gPlttBufferUnfaded, sPartyMenuInternal->palBuffer, 11 * PLTT_SIZE_4BPP);
         sPartyMenuInternal->data[0]++;
         break;
@@ -1489,6 +1489,13 @@ void Task_HandleChooseMonInput(u8 taskId)
         case B_BUTTON: // Selected Cancel / pressed B
             HandleChooseMonCancel(taskId, slotPtr);
             break;
+        case SELECT_BUTTON: // Ashen Requiem: quick item move
+            if (GetMonData(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], MON_DATA_HELD_ITEM) != ITEM_NONE
+             && !GetMonData(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], MON_DATA_IS_EGG))
+                CursorCb_MoveItem(taskId);
+            else
+                PlaySE(SE_FAILURE);
+            break;
         case START_BUTTON:
             if (sPartyMenuInternal->chooseHalf)
             {
@@ -1790,6 +1797,11 @@ static u16 PartyMenuButtonHandler(s8 *slotPtr)
 
     if (JOY_NEW(START_BUTTON))
         return START_BUTTON;
+
+    // Ashen Requiem: SELECT on a POKeMON in the field party menu moves its held item (same as ITEM > MOVE)
+    if (JOY_NEW(SELECT_BUTTON) && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD
+     && gPartyMenu.action == PARTY_ACTION_CHOOSE_MON && *slotPtr >= 0 && *slotPtr < gPartiesCount[B_TRAINER_PLAYER])
+        return SELECT_BUTTON;
 
     // Cycling player and party teams for in-battle party menu in full-team multis
     if ((gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL || gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_PARTNER)

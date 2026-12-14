@@ -396,3 +396,29 @@ SpireRoad_Text_BountyEarly:
 	.string "is Halcyon property.$"
 
 @ <<< bounty
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+SpireRoad_EventScript_GrottoGap::
+	lockall
+	msgbox SpireRoad_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox SpireRoad_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SpireRoad_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 10
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_SPIRE_ROAD, 7, 11
+	waitstate
+SpireRoad_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+SpireRoad_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The roots of this tree arch up\n"
+	.string "over a dark gap. It's warm in\l"
+	.string "there, like a hearth.$"
+
+SpireRoad_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto

@@ -8,7 +8,7 @@
 #include "constants/items.h"
 #include "constants/vars.h"
 
-#define ASHEN_MEDAL_COUNT 47
+#define ASHEN_MEDAL_COUNT 50
 
 static bool32 AshenMedalTools(void)
 {
@@ -80,6 +80,9 @@ static bool32 AshenMedalEarned(u32 i)
     case 44: return GetMoney(&gSaveBlock1Ptr->money) >= 999999;
     case 45: return (VarGet(VAR_ASHEN_VIGIL) >> 14) & 1;
     case 46: return VarGet(VAR_CIRCUIT_BEST_DOUBLES) >= 21;
+    case 47: return (VarGet(VAR_ASHEN_SIRENS) >> 14) & 1;
+    case 48: return VarGet(VAR_CIRCUIT_BEST_RENTAL) >= 7;
+    case 49: return ((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) == 7;
     }
     return FALSE;
 }
@@ -90,11 +93,22 @@ void AshenMedalTest(void)
     gSpecialVar_Result = AshenMedalEarned(gSpecialVar_0x8004) ? TRUE : FALSE;
 }
 
-// VAR_RESULT = medals earned
-void AshenMedalCount(void)
+// medals earned (the trainer card's back shows it too)
+u32 AshenMedalsEarned(void)
 {
     u32 i, n = 0;
     for (i = 0; i < ASHEN_MEDAL_COUNT; i++)
         n += AshenMedalEarned(i) ? 1 : 0;
-    gSpecialVar_Result = n;
+    return n;
+}
+
+u32 AshenMedalsTotal(void)
+{
+    return ASHEN_MEDAL_COUNT;
+}
+
+// VAR_RESULT = medals earned
+void AshenMedalCount(void)
+{
+    gSpecialVar_Result = AshenMedalsEarned();
 }

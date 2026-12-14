@@ -2097,8 +2097,12 @@ static void Cmd_jumpbasedontype(void)
 
 FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag);
 
+bool32 AshenCircuitRentalActive(void); // ashen_rentals.c
+
 static bool32 BattleTypeAllowsExp(void)
 {
+    if (AshenCircuitRentalActive()) // Ashen Requiem: rental POKeMON in the CIRCUIT don't gain Exp.
+        return FALSE;
     if (RECORDED_WILD_BATTLE)
         return TRUE;
     else if (gBattleTypeFlags &

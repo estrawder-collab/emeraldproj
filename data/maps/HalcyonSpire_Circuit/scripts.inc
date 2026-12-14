@@ -84,6 +84,7 @@ HalcyonSpire_Circuit_EventScript_Fight0::
 	msgbox HalcyonSpire_Circuit_Text_Intro0, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_DEX_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_DEX_REMATCH, HalcyonSpire_Circuit_Text_Defeat0
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -92,6 +93,7 @@ HalcyonSpire_Circuit_EventScript_Fight1::
 	msgbox HalcyonSpire_Circuit_Text_Intro1, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_NADIA_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_NADIA_REMATCH, HalcyonSpire_Circuit_Text_Defeat1
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -100,6 +102,7 @@ HalcyonSpire_Circuit_EventScript_Fight2::
 	msgbox HalcyonSpire_Circuit_Text_Intro2, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_FERN_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_FERN_REMATCH, HalcyonSpire_Circuit_Text_Defeat2
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -108,6 +111,7 @@ HalcyonSpire_Circuit_EventScript_Fight3::
 	msgbox HalcyonSpire_Circuit_Text_Intro3, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_BRAM_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_BRAM_REMATCH, HalcyonSpire_Circuit_Text_Defeat3
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -116,6 +120,7 @@ HalcyonSpire_Circuit_EventScript_Fight4::
 	msgbox HalcyonSpire_Circuit_Text_Intro4, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_VESPER_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_VESPER_REMATCH, HalcyonSpire_Circuit_Text_Defeat4
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -124,6 +129,7 @@ HalcyonSpire_Circuit_EventScript_Fight5::
 	msgbox HalcyonSpire_Circuit_Text_Intro5, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_OSRIC_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_OSRIC_REMATCH, HalcyonSpire_Circuit_Text_Defeat5
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -132,6 +138,7 @@ HalcyonSpire_Circuit_EventScript_Fight6::
 	msgbox HalcyonSpire_Circuit_Text_Intro6, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_SKYE_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_SKYE_REMATCH, HalcyonSpire_Circuit_Text_Defeat6
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -140,6 +147,7 @@ HalcyonSpire_Circuit_EventScript_Fight7::
 	msgbox HalcyonSpire_Circuit_Text_Intro7, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MARA_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MARA_REMATCH, HalcyonSpire_Circuit_Text_Defeat7
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -148,6 +156,7 @@ HalcyonSpire_Circuit_EventScript_Fight8::
 	msgbox HalcyonSpire_Circuit_Text_Intro8, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_ILSE_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_ILSE_REMATCH, HalcyonSpire_Circuit_Text_Defeat8
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -157,12 +166,14 @@ HalcyonSpire_Circuit_EventScript_Fight9::
 	closemessage
 	goto_if_ne VAR_STARTER_MON, 0, HalcyonSpire_Circuit_EventScript_Fight9B
 	cleartrainerflag TRAINER_CORIN_TINKATON_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_CORIN_TINKATON_REMATCH, HalcyonSpire_Circuit_Text_Defeat9
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
 
 HalcyonSpire_Circuit_EventScript_Fight9B::
 	cleartrainerflag TRAINER_CORIN_CHANDELURE_REMATCH
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_CORIN_CHANDELURE_REMATCH, HalcyonSpire_Circuit_Text_Defeat9
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -171,6 +182,7 @@ HalcyonSpire_Circuit_EventScript_Fight10::
 	msgbox HalcyonSpire_Circuit_Text_Intro10, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_WREN_1
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_WREN_1, HalcyonSpire_Circuit_Text_Defeat10
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -179,6 +191,7 @@ HalcyonSpire_Circuit_EventScript_Fight11::
 	msgbox HalcyonSpire_Circuit_Text_Intro11, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MERIDIAN_SABLE
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MERIDIAN_SABLE, HalcyonSpire_Circuit_Text_Defeat11
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -187,6 +200,7 @@ HalcyonSpire_Circuit_EventScript_Fight12::
 	msgbox HalcyonSpire_Circuit_Text_Intro12, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MERIDIAN_MOIRA
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MERIDIAN_MOIRA, HalcyonSpire_Circuit_Text_Defeat12
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -195,6 +209,7 @@ HalcyonSpire_Circuit_EventScript_Fight13::
 	msgbox HalcyonSpire_Circuit_Text_Intro13, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MERIDIAN_VERA
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MERIDIAN_VERA, HalcyonSpire_Circuit_Text_Defeat13
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -203,6 +218,7 @@ HalcyonSpire_Circuit_EventScript_Fight14::
 	msgbox HalcyonSpire_Circuit_Text_Intro14, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MERIDIAN_VARRICK
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MERIDIAN_VARRICK, HalcyonSpire_Circuit_Text_Defeat14
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -211,6 +227,7 @@ HalcyonSpire_Circuit_EventScript_Fight15::
 	msgbox HalcyonSpire_Circuit_Text_Intro15, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_CIRCUIT_LIORA
+	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_CIRCUIT_LIORA, HalcyonSpire_Circuit_Text_Defeat15
 	goto HalcyonSpire_Circuit_EventScript_After
 	end
@@ -220,6 +237,7 @@ HalcyonSpire_Circuit_EventScript_HostLeavesDesk::
 	return
 
 HalcyonSpire_Circuit_EventScript_After::
+	special AshenCircuitRentalOut
 	specialvar VAR_RESULT, GetBattleOutcome
 	copyvar VAR_TEMP_6, VAR_RESULT
 	removeobject LOCALID_CIRCUIT_FOE
@@ -229,6 +247,7 @@ HalcyonSpire_Circuit_EventScript_After::
 	goto_if_ne VAR_TEMP_6, B_OUTCOME_WON, HalcyonSpire_Circuit_EventScript_Lost
 	addvar VAR_TEMP_2, 1
 	addvar VAR_TEMP_4, 1
+	goto_if_eq VAR_TEMP_7, 2, HalcyonSpire_Circuit_EventScript_BestRental
 	goto_if_eq VAR_TEMP_7, 1, HalcyonSpire_Circuit_EventScript_BestDoubles
 	goto_if_le VAR_TEMP_2, VAR_CIRCUIT_BEST, HalcyonSpire_Circuit_EventScript_AfterBest
 	copyvar VAR_CIRCUIT_BEST, VAR_TEMP_2
@@ -328,6 +347,8 @@ HalcyonSpire_Circuit_EventScript_End::
 	buffernumberstring STR_VAR_1, VAR_TEMP_2
 	buffernumberstring STR_VAR_2, VAR_CIRCUIT_BEST
 	call_if_eq VAR_TEMP_7, 1, HalcyonSpire_Circuit_EventScript_BufferBestDoubles
+	call_if_eq VAR_TEMP_7, 2, HalcyonSpire_Circuit_EventScript_BufferBestRental
+	special AshenCircuitRentalClear
 	setvar VAR_TEMP_7, 0
 	msgbox HalcyonSpire_Circuit_Text_End, MSGBOX_DEFAULT
 	closemessage
@@ -622,13 +643,16 @@ HalcyonSpire_Circuit_Text_Defeat15:
 @ >>> circuit doubles (tools/ashen/gen_circuit_doubles.py)
 HalcyonSpire_Circuit_EventScript_Mode::
 	setvar VAR_TEMP_7, 0
+	special AshenCircuitRentalClear
 	message HalcyonSpire_Circuit_Text_Mode
 	waitmessage
 	dynmultipush HalcyonSpire_Circuit_Text_Singles, 0
 	dynmultipush HalcyonSpire_Circuit_Text_Doubles, 1
-	dynmultistack 0, 0, FALSE, 2, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultipush HalcyonSpire_Circuit_Text_Rental, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HalcyonSpire_Circuit_EventScript_ModeEnd
 	goto_if_eq VAR_RESULT, 0, HalcyonSpire_Circuit_EventScript_ModeEnd
+	goto_if_eq VAR_RESULT, 2, HalcyonSpire_Circuit_EventScript_Rental
 	special AshenCircuitCanDouble
 	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_Circuit_EventScript_NeedTwo
 	setvar VAR_TEMP_7, 1
@@ -664,3 +688,36 @@ HalcyonSpire_Circuit_Text_NeedTwo:
 	.string "who can stand. Come back with a\l"
 	.string "fuller team.$"
 @ <<< circuit doubles
+
+@ >>> circuit rentals (tools/ashen/gen_circuit_rentals.py)
+HalcyonSpire_Circuit_EventScript_Rental::
+	setvar VAR_TEMP_7, 2
+	special AshenCircuitRentalDraw
+	msgbox HalcyonSpire_Circuit_Text_RentalOn, MSGBOX_DEFAULT
+	buffernumberstring STR_VAR_1, VAR_CIRCUIT_BEST_RENTAL
+	msgbox HalcyonSpire_Circuit_Text_RentalBest, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2
+	return
+
+HalcyonSpire_Circuit_EventScript_BestRental::
+	goto_if_le VAR_TEMP_2, VAR_CIRCUIT_BEST_RENTAL, HalcyonSpire_Circuit_EventScript_AfterBest
+	copyvar VAR_CIRCUIT_BEST_RENTAL, VAR_TEMP_2
+	goto HalcyonSpire_Circuit_EventScript_AfterBest
+
+HalcyonSpire_Circuit_EventScript_BufferBestRental::
+	buffernumberstring STR_VAR_2, VAR_CIRCUIT_BEST_RENTAL
+	return
+
+HalcyonSpire_Circuit_Text_Rental:
+	.string "RENTAL$"
+
+HalcyonSpire_Circuit_Text_RentalOn:
+	.string "LIORA: Rentals! Your own team sits\n"
+	.string "this one out. Tonight you fight with\l"
+	.string "{STR_VAR_1}, {STR_VAR_2} and {STR_VAR_3}.$"
+
+HalcyonSpire_Circuit_Text_RentalBest:
+	.string "LIORA: Best rental streak so far:\n"
+	.string "{STR_VAR_1}. Borrowed fists, real crowd.$"
+
+@ <<< circuit rentals

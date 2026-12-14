@@ -288,6 +288,7 @@ static void PrintContestMoves(void);
 static void Task_PrintContestMoves(u8);
 static void PrintContestMoveDescription(u8);
 static void PrintMoveDetails(enum Move move);
+static void AshenPrintMovesOverview(void);
 static void PrintNewMoveDetailsOrCancelText(void);
 static void AddAndFillMoveNamesWindow(void);
 static void SwapMovesNamesPP(u8, u8);
@@ -2442,6 +2443,7 @@ static void CloseMoveSelectMode(u8 taskId)
 
     ShowUtilityPrompt(SUMMARY_MODE_NORMAL);
     PrintMoveDetails(0);
+    AshenPrintMovesOverview();
     TilemapFiveMovesDisplay(sMonSummaryScreen->bgTilemapBuffers[PSS_PAGE_BATTLE_MOVES][0], 3, TRUE);
     TilemapFiveMovesDisplay(sMonSummaryScreen->bgTilemapBuffers[PSS_PAGE_CONTEST_MOVES][0], 1, TRUE);
     AddAndFillMoveNamesWindow(); // This function seems to have no effect.
@@ -3999,6 +4001,73 @@ static void PrintExpPointsNextLevel(void)
     PrintTextOnWindow(windowId, gStringVar1, x, 17, 0, 0);
 }
 
+// Ashen Requiem: the battle moves page lists every move's power, accuracy, category, contact and priority under
+// DESCRIPTION, one line per move in the list's order, until you pick a move with A (which shows its full details).
+static const u8 sText_AshenPow[] = _(" pow  ");
+static const u8 sText_AshenAcc[] = _(" acc  ");
+static const u8 sText_AshenNoAcc[] = _("never misses  ");
+static const u8 sText_AshenPhysical[] = _("physical");
+static const u8 sText_AshenSpecial[] = _("special");
+static const u8 sText_AshenStatus[] = _("status  ");
+static const u8 sText_AshenContact[] = _(", contact");
+static const u8 sText_AshenPriority[] = _(", priority ");
+
+static void AshenPrintMovesOverview(void)
+{
+    u32 i;
+    u8 windowId;
+    if (sMonSummaryScreen->currPageIndex != PSS_PAGE_BATTLE_MOVES || sMonSummaryScreen->mode == SUMMARY_MODE_SELECT_MOVE
+     || sMonSummaryScreen->summary.isEgg)
+        return;
+    windowId = AddWindowFromTemplateList(sPageMovesTemplate, PSS_DATA_WINDOW_MOVE_DESCRIPTION);
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = sMonSummaryScreen->summary.moves[i];
+        u8 *s = gStringVar4;
+        s32 prio;
+        if (move == MOVE_NONE)
+            continue;
+        if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+        {
+            s = StringCopy(s, sText_AshenStatus);
+        }
+        else
+        {
+            if (GetMovePower(move) < 2)
+                s = StringCopy(s, gText_ThreeDashes);
+            else
+                s = ConvertIntToDecimalStringN(s, GetMovePower(move), STR_CONV_MODE_LEFT_ALIGN, 3);
+            s = StringCopy(s, sText_AshenPow);
+        }
+        if (GetMoveAccuracy(move) == 0)
+        {
+            s = StringCopy(s, sText_AshenNoAcc);
+        }
+        else
+        {
+            s = ConvertIntToDecimalStringN(s, GetMoveAccuracy(move), STR_CONV_MODE_LEFT_ALIGN, 3);
+            s = StringCopy(s, sText_AshenAcc);
+        }
+        if (GetMoveCategory(move) == DAMAGE_CATEGORY_PHYSICAL)
+            s = StringCopy(s, sText_AshenPhysical);
+        else if (GetMoveCategory(move) == DAMAGE_CATEGORY_SPECIAL)
+            s = StringCopy(s, sText_AshenSpecial);
+        if (MoveMakesContact(move))
+            s = StringCopy(s, sText_AshenContact);
+        prio = GetMovePriority(move);
+        if (prio != 0)
+        {
+            s = StringCopy(s, sText_AshenPriority);
+            *s++ = (prio > 0) ? CHAR_PLUS : CHAR_HYPHEN;
+            s = ConvertIntToDecimalStringN(s, prio > 0 ? prio : -prio, STR_CONV_MODE_LEFT_ALIGN, 1);
+        }
+        *s = EOS;
+        PrintTextOnWindowWithFont(windowId, gStringVar4, 6, i * 7, 0, 0, FONT_SMALL_NARROW);
+    }
+    PutWindowTilemap(windowId);
+}
+
 static void PrintBattleMoves(void)
 {
     PrintMoveNameAndPP(0);
@@ -4017,6 +4086,10 @@ static void PrintBattleMoves(void)
         {
             PrintMoveDetails(sMonSummaryScreen->summary.moves[sMonSummaryScreen->firstMoveIndex]);
         }
+    }
+    else
+    {
+        AshenPrintMovesOverview();
     }
 }
 
@@ -4056,6 +4129,10 @@ static void Task_PrintBattleMoves(u8 taskId)
         {
             if (sMonSummaryScreen->newMove != MOVE_NONE || sMonSummaryScreen->firstMoveIndex != MAX_MON_MOVES)
                 PrintMoveDetails(data[1]);
+        }
+        else
+        {
+            AshenPrintMovesOverview();
         }
         break;
     case 8:

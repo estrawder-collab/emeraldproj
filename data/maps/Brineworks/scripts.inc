@@ -985,3 +985,73 @@ Brineworks_Text_BoySeal2:
 	.string "it.$"
 
 @ <<< requiem towns 2
+
+@ >>> sirens (tools/ashen/gen_strays.py)
+Brineworks_OnTransitionSiren::
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_ASHEN_SIREN
+	setvar VAR_0x8004, 4
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_OnTransitionSirenEnd
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_ASHEN_SIREN_ON
+Brineworks_OnTransitionSirenEnd::
+	return
+
+Brineworks_EventScript_Siren::
+	lock
+	setvar VAR_0x8004, 4
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_EventScript_SirenOn
+	msgbox Brineworks_Text_SirenDead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_EventScript_SirenNoCable
+	msgbox Brineworks_Text_SirenAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Brineworks_EventScript_SirenEnd
+	setvar VAR_0x8004, 4
+	special AshenSirenSet
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_ASHEN_SIREN_ON
+	removeobject LOCALID_SIREN_BRINEWORKS
+	addobject LOCALID_SIREN_BRINEWORKS
+	playse SE_PIN
+	waitse
+	msgbox Brineworks_Text_SirenSpliced, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_SirenNoCable::
+	msgbox Brineworks_Text_SirenNoCable, MSGBOX_DEFAULT
+Brineworks_EventScript_SirenEnd::
+	release
+	end
+
+Brineworks_EventScript_SirenOn::
+	msgbox Brineworks_Text_SirenOn, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_SirenDead:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON civil-defence siren on\n"
+	.string "a rusted pole. Its junction box\l"
+	.string "hangs open. Someone cut the\n"
+	.string "cables, neatly, with bolt\l"
+	.string "cutters.$"
+
+Brineworks_Text_SirenNoCable:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You'd need cable to fix it.$"
+
+Brineworks_Text_SirenAsk:
+	.string "Splice TAMSIN's cable into the\n"
+	.string "junction box?$"
+
+Brineworks_Text_SirenSpliced:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You twist the new cable onto the\n"
+	.string "old terminals and shut the box.\l"
+	.string "Up on the horn, the red beacon\n"
+	.string "starts to blink.$"
+
+Brineworks_Text_SirenOn:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The siren's beacon blinks red\n"
+	.string "over the harbour wall. It's\l"
+	.string "waiting.$"
+
+@ <<< sirens

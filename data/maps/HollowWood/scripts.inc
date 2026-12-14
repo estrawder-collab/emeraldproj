@@ -358,3 +358,30 @@ HollowWood_Text_BoySeal2:
 	.string "them.$"
 
 @ <<< requiem towns 2
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+HollowWood_EventScript_GrottoGap::
+	lockall
+	msgbox HollowWood_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox HollowWood_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowWood_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 9
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_HOLLOW_WOOD, 7, 11
+	waitstate
+HollowWood_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+HollowWood_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Between two charred trunks\n"
+	.string "there's a gap in the roots.\l"
+	.string "Something rustles on the other\l"
+	.string "side.$"
+
+HollowWood_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto

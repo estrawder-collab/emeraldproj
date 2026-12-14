@@ -480,6 +480,59 @@ void AshenVigilNextReward(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE SIRENS (tools/ashen/gen_sirens.py). VAR_ASHEN_SIRENS: bits 0-5 spliced, 8-13 paid, 14 done,
+// 15 started.
+#define ASHEN_SIREN_COUNT 6
+
+static u32 CountSirens(u32 v, u32 shift)
+{
+    u32 i, n = 0;
+    for (i = 0; i < ASHEN_SIREN_COUNT; i++)
+        n += (v >> (i + shift)) & 1;
+    return n;
+}
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenSirenTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_SIRENS) >> gSpecialVar_0x8004) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenSirenSet(void)
+{
+    VarSet(VAR_ASHEN_SIRENS, VarGet(VAR_ASHEN_SIRENS) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = sirens spliced, VAR_0x8005 = the first one still dead (ASHEN_SIREN_COUNT if none)
+void AshenSirenFound(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_SIRENS);
+    gSpecialVar_Result = CountSirens(v, 0);
+    for (i = 0; i < ASHEN_SIREN_COUNT && ((v >> i) & 1); i++)
+        ;
+    gSpecialVar_0x8005 = i;
+}
+
+// VAR_RESULT = the first siren spliced but not paid for (marked paid now), ASHEN_SIREN_COUNT if none;
+// VAR_0x8005 = how many are paid for after this
+void AshenSirenNextReward(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_SIRENS);
+    for (i = 0; i < ASHEN_SIREN_COUNT; i++)
+    {
+        if (((v >> i) & 1) && !((v >> (i + 8)) & 1))
+        {
+            v |= 1 << (i + 8);
+            VarSet(VAR_ASHEN_SIRENS, v);
+            break;
+        }
+    }
+    gSpecialVar_Result = i;
+    gSpecialVar_0x8005 = CountSirens(v, 8);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
 void AshenReturnCaught(void);
 
@@ -520,6 +573,31 @@ void AshenLedgerCount(void)
     case 13: { u32 st = (VarGet(VAR_ASHEN_INQUIRY) >> 8) & 0xF; r = st == 0 ? 0 : (st > 7 ? 6 : st - 1); break; }
     case 14: r = AshenLedgerBits(VarGet(VAR_ASHEN_LETTERS) >> 8, 6); break;
     case 15: r = AshenLedgerBits(VarGet(VAR_ASHEN_VIGIL), 6); break;
+    case 16: r = AshenLedgerBits(VarGet(VAR_ASHEN_SIRENS), 6); break;
+    case 17: r = AshenLedgerBits(VarGet(VAR_ASHEN_GROTTOS) >> 8, 3); break;
     }
     gSpecialVar_Result = r;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: HIDDEN GROTTOS (tools/ashen/gen_grottos.py). VAR_ASHEN_GROTTOS: bits 0-2 POKeMON met, 4-6 item taken,
+// 8-10 grotto found.
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenGrottoTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_GROTTOS) >> gSpecialVar_0x8004) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenGrottoSet(void)
+{
+    VarSet(VAR_ASHEN_GROTTOS, VarGet(VAR_ASHEN_GROTTOS) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = grottos found
+void AshenGrottoFound(void)
+{
+    u32 v = VarGet(VAR_ASHEN_GROTTOS) >> 8;
+    gSpecialVar_Result = (v & 1) + ((v >> 1) & 1) + ((v >> 2) & 1);
 }

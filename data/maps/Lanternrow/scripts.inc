@@ -1348,3 +1348,73 @@ Lanternrow_Text_GentlemanSeal2:
 	.string "said the cards owed us one.$"
 
 @ <<< requiem towns 2
+
+@ >>> sirens (tools/ashen/gen_strays.py)
+Lanternrow_OnTransitionSiren::
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_ASHEN_SIREN
+	setvar VAR_0x8004, 3
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_OnTransitionSirenEnd
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_ASHEN_SIREN_ON
+Lanternrow_OnTransitionSirenEnd::
+	return
+
+Lanternrow_EventScript_Siren::
+	lock
+	setvar VAR_0x8004, 3
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, TRUE, Lanternrow_EventScript_SirenOn
+	msgbox Lanternrow_Text_SirenDead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_EventScript_SirenNoCable
+	msgbox Lanternrow_Text_SirenAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Lanternrow_EventScript_SirenEnd
+	setvar VAR_0x8004, 3
+	special AshenSirenSet
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_ASHEN_SIREN_ON
+	removeobject LOCALID_SIREN_LANTERNROW
+	addobject LOCALID_SIREN_LANTERNROW
+	playse SE_PIN
+	waitse
+	msgbox Lanternrow_Text_SirenSpliced, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_EventScript_SirenNoCable::
+	msgbox Lanternrow_Text_SirenNoCable, MSGBOX_DEFAULT
+Lanternrow_EventScript_SirenEnd::
+	release
+	end
+
+Lanternrow_EventScript_SirenOn::
+	msgbox Lanternrow_Text_SirenOn, MSGBOX_DEFAULT
+	release
+	end
+
+Lanternrow_Text_SirenDead:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON civil-defence siren on\n"
+	.string "a rusted pole. Its junction box\l"
+	.string "hangs open. Someone cut the\n"
+	.string "cables, neatly, with bolt\l"
+	.string "cutters.$"
+
+Lanternrow_Text_SirenNoCable:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You'd need cable to fix it.$"
+
+Lanternrow_Text_SirenAsk:
+	.string "Splice TAMSIN's cable into the\n"
+	.string "junction box?$"
+
+Lanternrow_Text_SirenSpliced:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You twist the new cable onto the\n"
+	.string "old terminals and shut the box.\l"
+	.string "Up on the horn, the red beacon\n"
+	.string "starts to blink.$"
+
+Lanternrow_Text_SirenOn:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The siren's beacon blinks red\n"
+	.string "over the high street. It's\l"
+	.string "waiting.$"
+
+@ <<< sirens

@@ -470,3 +470,30 @@ WitheredWalk_Text_GirlSeal2:
 	.string "water's well.$"
 
 @ <<< requiem towns 2
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+WitheredWalk_EventScript_GrottoGap::
+	lockall
+	msgbox WitheredWalk_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox WitheredWalk_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, WitheredWalk_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 8
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_WITHERED_WALK, 7, 11
+	waitstate
+WitheredWalk_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+WitheredWalk_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Behind the dead hedge the roots\n"
+	.string "of an old tree have split apart.\l"
+	.string "Green light shows through the\l"
+	.string "gap.$"
+
+WitheredWalk_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto

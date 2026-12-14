@@ -50,6 +50,7 @@ const struct Tileset gTileset_Petalburg =
     .metatiles = gMetatiles_Petalburg,
     .metatileAttributes = gMetatileAttributes_Petalburg,
     .callback = InitTilesetAnim_Petalburg,
+    .swapPalettes = 1 << 0, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_Rustboro =
@@ -83,6 +84,7 @@ const struct Tileset gTileset_Slateport =
     .metatiles = gMetatiles_Slateport,
     .metatileAttributes = gMetatileAttributes_Slateport,
     .callback = InitTilesetAnim_Slateport,
+    .swapPalettes = 1 << 5, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_Mauville =
@@ -105,6 +107,7 @@ const struct Tileset gTileset_Rustline =
     .metatiles = gMetatiles_Rustline,
     .metatileAttributes = gMetatileAttributes_Rustline,
     .callback = InitTilesetAnim_Mauville, // same flower animation slots
+    .swapPalettes = 1 << 1, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_Lavaridge =
@@ -116,6 +119,7 @@ const struct Tileset gTileset_Lavaridge =
     .metatiles = gMetatiles_Lavaridge,
     .metatileAttributes = gMetatileAttributes_Lavaridge,
     .callback = InitTilesetAnim_Lavaridge,
+    .swapPalettes = 1 << 3, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_Fallarbor =
@@ -127,6 +131,7 @@ const struct Tileset gTileset_Fallarbor =
     .metatiles = gMetatiles_Fallarbor,
     .metatileAttributes = gMetatileAttributes_Fallarbor,
     .callback = InitTilesetAnim_Fallarbor,
+    .swapPalettes = 1 << 2, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_Fortree =
@@ -138,6 +143,7 @@ const struct Tileset gTileset_Fortree =
     .metatiles = gMetatiles_Fortree,
     .metatileAttributes = gMetatileAttributes_Fortree,
     .callback = InitTilesetAnim_Fortree,
+    .swapPalettes = 1 << 0, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_Lilycove =
@@ -1584,6 +1590,7 @@ const struct Tileset gTileset_Gardenshade =
     .metatiles = gMetatiles_Gardenshade,
     .metatileAttributes = gMetatileAttributes_Gardenshade,
     .callback = InitTilesetAnim_Mauville, // copy of gTileset_Mauville
+    .swapPalettes = 1 << 1, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_Glassfields =
@@ -1606,6 +1613,7 @@ const struct Tileset gTileset_Brineworks =
     .metatiles = gMetatiles_Brineworks,
     .metatileAttributes = gMetatileAttributes_Brineworks,
     .callback = InitTilesetAnim_Rustboro, // copy of gTileset_Rustboro
+    .swapPalettes = 1 << 0, // lit windows (gen_window_lights.py)
 };
 
 const struct Tileset gTileset_HollowRoad =

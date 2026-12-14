@@ -1879,10 +1879,13 @@ u8 UpdateSpritePaletteWithTime(u8 paletteNum)
     return paletteNum;
 }
 
+void AshenFieldEmbersUpdate(void); // ashen_field_embers.c
+
 static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
     RunTasks();
+    AshenFieldEmbersUpdate();
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();

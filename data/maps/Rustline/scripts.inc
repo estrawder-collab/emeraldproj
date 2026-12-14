@@ -859,6 +859,7 @@ Rustline_Text_OdalysDone:
 
 @ >>> toys (tools/ashen/gen_strays.py)
 Rustline_OnTransitionToy::
+	call Rustline_OnTransitionSiren
 	setvar VAR_0x8004, 0
 	special AshenToyTest
 	goto_if_eq VAR_RESULT, FALSE, Rustline_OnTransitionToyEnd
@@ -1108,3 +1109,72 @@ Rustline_Text_RadioCroftFull:
 	.string "back.$"
 
 @ <<< radio
+
+@ >>> sirens (tools/ashen/gen_strays.py)
+Rustline_OnTransitionSiren::
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_ASHEN_SIREN
+	setvar VAR_0x8004, 0
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, FALSE, Rustline_OnTransitionSirenEnd
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_ASHEN_SIREN_ON
+Rustline_OnTransitionSirenEnd::
+	return
+
+Rustline_EventScript_Siren::
+	lock
+	setvar VAR_0x8004, 0
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, TRUE, Rustline_EventScript_SirenOn
+	msgbox Rustline_Text_SirenDead, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenSirenTest
+	goto_if_eq VAR_RESULT, FALSE, Rustline_EventScript_SirenNoCable
+	msgbox Rustline_Text_SirenAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Rustline_EventScript_SirenEnd
+	setvar VAR_0x8004, 0
+	special AshenSirenSet
+	setvar VAR_OBJ_GFX_ID_C, OBJ_EVENT_GFX_ASHEN_SIREN_ON
+	removeobject LOCALID_SIREN_RUSTLINE
+	addobject LOCALID_SIREN_RUSTLINE
+	playse SE_PIN
+	waitse
+	msgbox Rustline_Text_SirenSpliced, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_SirenNoCable::
+	msgbox Rustline_Text_SirenNoCable, MSGBOX_DEFAULT
+Rustline_EventScript_SirenEnd::
+	release
+	end
+
+Rustline_EventScript_SirenOn::
+	msgbox Rustline_Text_SirenOn, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Text_SirenDead:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON civil-defence siren on\n"
+	.string "a rusted pole. Its junction box\l"
+	.string "hangs open. Someone cut the\n"
+	.string "cables, neatly, with bolt\l"
+	.string "cutters.$"
+
+Rustline_Text_SirenNoCable:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You'd need cable to fix it.$"
+
+Rustline_Text_SirenAsk:
+	.string "Splice TAMSIN's cable into the\n"
+	.string "junction box?$"
+
+Rustline_Text_SirenSpliced:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You twist the new cable onto the\n"
+	.string "old terminals and shut the box.\l"
+	.string "Up on the horn, the red beacon\n"
+	.string "starts to blink.$"
+
+Rustline_Text_SirenOn:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The siren's beacon blinks red\n"
+	.string "over the rail yard. It's waiting.$"
+
+@ <<< sirens

@@ -1260,6 +1260,9 @@
     "HalcyonBreakwater",
     "HalcyonNorthStrand",
     "CoolingStack_Base",
-    "CoolingStack_Top"
+    "CoolingStack_Top",
+    "Grotto_WitheredWalk",
+    "Grotto_HollowWood",
+    "Grotto_SpireRoad"
   ]
 }

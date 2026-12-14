@@ -1234,6 +1234,28 @@ static const union AnimCmd *const sAnimTable_AshenFlame[] = {
     sAnim_AshenFlameB,
 };
 
+// Ashen Requiem: the sirens (tools/ashen/gen_sirens.py): dead, then a blinking beacon
+static const union AnimCmd sAnim_AshenSirenDead[] =
+{
+    ANIMCMD_FRAME(0, 32),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_AshenSirenOn[] =
+{
+    ANIMCMD_FRAME(1, 24),
+    ANIMCMD_FRAME(2, 24),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_AshenSiren[] = {
+    sAnim_AshenSirenDead,
+};
+
+static const union AnimCmd *const sAnimTable_AshenSirenOn[] = {
+    sAnim_AshenSirenOn,
+};
+
 static const union AnimCmd *const sAnimTable_Inanimate[] = {
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };

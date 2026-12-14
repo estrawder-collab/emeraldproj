@@ -179,6 +179,10 @@ gSpecials::
 	def_special OpenAshenStatEditor, waitstate=1
 	def_special AshenCircuitPrepare
 	def_special AshenCircuitCanDouble
+	def_special AshenCircuitRentalDraw
+	def_special AshenCircuitRentalIn
+	def_special AshenCircuitRentalOut
+	def_special AshenCircuitRentalClear
 	def_special AshenLetterTest
 	def_special AshenLetterMark
 	def_special AshenLetterCount
@@ -190,6 +194,13 @@ gSpecials::
 	def_special AshenVigilSet
 	def_special AshenVigilFound
 	def_special AshenVigilNextReward
+	def_special AshenGrottoTest
+	def_special AshenGrottoSet
+	def_special AshenGrottoFound
+	def_special AshenSirenTest
+	def_special AshenSirenSet
+	def_special AshenSirenFound
+	def_special AshenSirenNextReward
 	def_special AshenPhotoTest
 	def_special AshenPhotoSet
 	def_special AshenPhotoFound

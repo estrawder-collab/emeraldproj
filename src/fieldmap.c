@@ -1331,7 +1331,8 @@ void AshenTintBgPalettes(u32 startPal, u32 numPals, bool32 alsoFaded)
         u32 color = gPlttBufferUnfaded[i];
         s32 r = GET_R(color), g = GET_G(color), b = GET_B(color);
         s32 luma = (r * 77 + g * 151 + b * 28) >> 8;
-        gPlttBufferUnfaded[i] = RGB2(AshenTintChannel(r, luma, tint->sat, tint->r),
+        // Keep bit 15: it marks a DNS light colour (a lit window), see gen_window_lights.py.
+        gPlttBufferUnfaded[i] = (color & RGB_ALPHA) | RGB2(AshenTintChannel(r, luma, tint->sat, tint->r),
                                      AshenTintChannel(g, luma, tint->sat, tint->g),
                                      AshenTintChannel(b, luma, tint->sat, tint->b));
         if (alsoFaded)

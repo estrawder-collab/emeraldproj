@@ -343,6 +343,10 @@ static const struct SpriteFrameImage sPicTable_AshenFlame[] = {
     overworld_ascending_frames(gObjectEventPic_AshenFlame, 2, 2),
 };
 
+static const struct SpriteFrameImage sPicTable_AshenSiren[] = {
+    overworld_ascending_frames(gObjectEventPic_AshenSiren, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_CuttableTree[] = {
     overworld_ascending_frames(gObjectEventPic_CuttableTree, 2, 2),
 };

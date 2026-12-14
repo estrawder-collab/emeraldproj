@@ -60,6 +60,9 @@ MEDALS = [
     # round 14
     ('VIGIL', 'Light all six of MERE\'s vigil candles.', '(VarGet(VAR_ASHEN_VIGIL) >> 14) & 1'),
     ('DOUBLE TIME', 'Win 21 in a row in CIRCUIT doubles.', 'VarGet(VAR_CIRCUIT_BEST_DOUBLES) >= 21'),
+    ('ALL CLEAR', 'Bring all six of TAMSIN\'s sirens back.', '(VarGet(VAR_ASHEN_SIRENS) >> 14) & 1'),
+    ('BORROWED FISTS', 'Win 7 in a row with CIRCUIT rentals.', 'VarGet(VAR_CIRCUIT_BEST_RENTAL) >= 7'),
+    ('GREEN HOLLOWS', 'Find all three hidden grottos.', '((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) == 7'),
 ]
 
 
@@ -110,13 +113,24 @@ void AshenMedalTest(void)
     gSpecialVar_Result = AshenMedalEarned(gSpecialVar_0x8004) ? TRUE : FALSE;
 }
 
-// VAR_RESULT = medals earned
-void AshenMedalCount(void)
+// medals earned (the trainer card's back shows it too)
+u32 AshenMedalsEarned(void)
 {
     u32 i, n = 0;
     for (i = 0; i < ASHEN_MEDAL_COUNT; i++)
         n += AshenMedalEarned(i) ? 1 : 0;
-    gSpecialVar_Result = n;
+    return n;
+}
+
+u32 AshenMedalsTotal(void)
+{
+    return ASHEN_MEDAL_COUNT;
+}
+
+// VAR_RESULT = medals earned
+void AshenMedalCount(void)
+{
+    gSpecialVar_Result = AshenMedalsEarned();
 }
 ''' % (len(MEDALS), cases)
 

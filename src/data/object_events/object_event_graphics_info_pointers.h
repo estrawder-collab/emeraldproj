@@ -410,6 +410,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenAurel;
 
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCandle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenFlame;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenSiren;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenSirenOn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCandleUnlit;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
@@ -430,6 +432,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ASHEN_AUREL] = &gObjectEventGraphicsInfo_AshenAurel,
     [OBJ_EVENT_GFX_ASHEN_CANDLE] = &gObjectEventGraphicsInfo_AshenCandle,
     [OBJ_EVENT_GFX_ASHEN_FLAME] = &gObjectEventGraphicsInfo_AshenFlame,
+    [OBJ_EVENT_GFX_ASHEN_SIREN] = &gObjectEventGraphicsInfo_AshenSiren,
+    [OBJ_EVENT_GFX_ASHEN_SIREN_ON] = &gObjectEventGraphicsInfo_AshenSirenOn,
     [OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT] = &gObjectEventGraphicsInfo_AshenCandleUnlit,
     [OBJ_EVENT_GFX_BOY_2] =                    &gObjectEventGraphicsInfo_Boy2,
     [OBJ_EVENT_GFX_GIRL_2] =                   &gObjectEventGraphicsInfo_Girl2,
