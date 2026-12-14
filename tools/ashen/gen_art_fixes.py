@@ -60,3 +60,18 @@ for x in (0, 1, 12, 13): L.set(x, 2, 0x202, 0, 3)
 for y in range(3, 11):
     if L.get(0, y)[0] == 0x204: L.set(0, y, 0x202, 0, 3)
 L.save()
+# The dome gym (12-16, 3-8) stood on a square of rock: its top rows' bottom layer was rock (palette 3) and the sides' was
+# the dark plain ground. Their bottom layer is Gardenshade's own ground (0x204) now; the top row is walkable ground.
+import struct as _st
+L = Layout('LAYOUT_GARDENSHADE')
+_p = 'data/tilesets/secondary/gardenshade/metatiles.bin'; _m = bytearray(open(_p, 'rb').read())
+_g = _st.unpack('<4H', _m[(0x204 - 0x200) * 16:(0x204 - 0x200) * 16 + 8])
+for y in range(3, 9):
+    for x in range(12, 17):
+        _o = (L.get(x, y)[0] - 0x200) * 16
+        _e = _st.unpack('<4H', _m[_o:_o + 8])
+        if y <= 4 or all((t & 0x3FF) in (2, 3) and t >> 12 == 2 for t in _e) or _e == _g:
+            _m[_o:_o + 8] = _st.pack('<4H', *_g)
+open(_p, 'wb').write(_m)
+for x in range(12, 17): L.set(x, 3, L.get(x, 3)[0], 0, L.get(x, 2)[2])
+L.save()

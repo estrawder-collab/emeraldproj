@@ -25,7 +25,7 @@ VSEG = {(0, 0), (0, 2), (0, 3), (0, 4), (1, 0), (1, 1), (1, 2), (1, 4), (2, 0), 
         (4, 1), (4, 3), (4, 4), (5, 1), (5, 3), (6, 1), (6, 2), (6, 3), (6, 4)}
 GATES = [(1, 11, 'L3', 1), (7, 8, 'L3', 0), (8, 16, 'T2', 3), (11, 7, 'L2', 2), (13, 10, 'L1', 0), (16, 7, 'L2', 1),
          (16, 14, 'L1', 3)]
-FERN, GUIDE = (10, 2), (11, 22)
+FERN, GUIDE = (10, 2), (7, 22)   # guide beside the left brazier, not in front of one
 DOOR = [(9, 24), (10, 24)]
 STATUE_SIGNS = [(8, 21), (11, 21)]
 TRAINERS = {'LOCALID_GARDENSHADE_GYM_JARED': (4, 4, 'MOVEMENT_TYPE_FACE_DOWN', '3'),
@@ -133,7 +133,7 @@ open('src/data/ashen_gardenshade_gates.h', 'w').write(
 p = 'data/maps/Gardenshade_Gym/map.json'; m = json.load(open(p)); m['layout'] = e['id']
 pos = dict(TRAINERS)
 pos['LOCALID_GARDENSHADE_GYM_FERN'] = FERN + ('MOVEMENT_TYPE_FACE_DOWN', None)
-pos['LOCALID_GARDENSHADE_GYM_GUIDE'] = GUIDE + ('MOVEMENT_TYPE_FACE_DOWN', None)
+pos['LOCALID_GARDENSHADE_GYM_GUIDE'] = GUIDE + ('MOVEMENT_TYPE_FACE_RIGHT', None)
 for o in m['object_events']:
     if o['local_id'] in pos:
         x, y, mv, sight = pos[o['local_id']]; o['x'], o['y'], o['movement_type'] = x, y, mv

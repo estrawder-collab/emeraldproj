@@ -722,7 +722,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   palette 5 (ink 13, shadow 15, fill 14; src | 0x5000 in Action/MoveSelectionCreateCursorAt) instead of palette 0's white.
   GARDENSHADE (playtest, gen_art_fixes.py tail): the lab roof's middle row was gen_ruins' dark hole metatiles 256-258 (now
   390/391, this tileset's 392 was redrawn); the lab's shelf foot strips (220/221) and the open left wall-shadow column are
-  floor. FIX: gen_strays.add_transition only matched `Label::`, so maps whose ON_TRANSITION label had one colon never ran the
+  floor; the dome gym's metatiles (12-16, 3-8) had rock / dark ground as their bottom layer (a square of rock behind the
+  dome): now Gardenshade's ground, top row walkable; the gym guide stands at 7,22 (was in front of the right brazier). FIX: gen_strays.add_transition only matched `Label::`, so maps whose ON_TRANSITION label had one colon never ran the
   added transitions (Lanternrow toy/siren/glass, Brineworks photo/siren, three Spire exhibits, the roamer on North Reach and
   Mirewood); calls inserted, and add_transition handles both now.
   THE BRASS BAND (`gen_band.py`): MAESTRO PIM (Lanternrow 33,6) asks you to find six players (OLA Saltgate, RUSS Rustline, KIT
