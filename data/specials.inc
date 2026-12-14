@@ -178,6 +178,7 @@ gSpecials::
 	def_special ChooseStarterNoBattle, waitstate=1
 	def_special OpenAshenStatEditor, waitstate=1
 	def_special AshenCircuitPrepare
+	def_special AshenCircuitCanDouble
 	def_special AshenLetterTest
 	def_special AshenLetterMark
 	def_special AshenLetterCount
@@ -185,6 +186,10 @@ gSpecials::
 	def_special AshenStraySet
 	def_special AshenStrayFound
 	def_special AshenStrayNextReward
+	def_special AshenVigilTest
+	def_special AshenVigilSet
+	def_special AshenVigilFound
+	def_special AshenVigilNextReward
 	def_special AshenPhotoTest
 	def_special AshenPhotoSet
 	def_special AshenPhotoFound

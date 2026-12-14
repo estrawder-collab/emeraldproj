@@ -120,14 +120,20 @@ HalcyonSpire_EventScript_RichBoy::
 	end
 
 HalcyonSpire_EventScript_Girl::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_Girl_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_Girl_Seal2  @ requiem2
 	msgbox HalcyonSpire_Text_Girl, MSGBOX_NPC
 	end
 
 HalcyonSpire_EventScript_Man::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_Man_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_Man_Seal2  @ requiem2
 	msgbox HalcyonSpire_Text_Man, MSGBOX_NPC
 	end
 
 HalcyonSpire_EventScript_Jogger::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_Jogger_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_Jogger_Seal2  @ requiem2
 	msgbox HalcyonSpire_Text_Jogger, MSGBOX_NPC
 	end
 
@@ -153,6 +159,8 @@ HalcyonSpire_EventScript_OldCoupleF::
 	end
 
 HalcyonSpire_EventScript_Painter::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_Painter_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_Painter_Seal2  @ requiem2
 	msgbox HalcyonSpire_Text_Painter, MSGBOX_NPC
 	end
 
@@ -161,10 +169,14 @@ HalcyonSpire_EventScript_Gentleman::
 	end
 
 HalcyonSpire_EventScript_Kid::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_Kid_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_Kid_Seal2  @ requiem2
 	msgbox HalcyonSpire_Text_Kid, MSGBOX_NPC
 	end
 
 HalcyonSpire_EventScript_Docker::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_EventScript_Docker_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_EventScript_Docker_Seal2  @ requiem2
 	msgbox HalcyonSpire_Text_Docker, MSGBOX_NPC
 	end
 
@@ -916,3 +928,126 @@ HalcyonSpire_Text_WitnessPlain:
 	.string "notebook, I'd tell them.$"
 
 @ <<< inquiry
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+HalcyonSpire_EventScript_Girl_Burn2::
+	msgbox HalcyonSpire_Text_GirlBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Girl_Seal2::
+	msgbox HalcyonSpire_Text_GirlSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_GirlBurn2:
+	.string "Dad doesn't work on the fourth\n"
+	.string "floor anymore. Nobody does. He\l"
+	.string "says the DIRECTOR lied about\l"
+	.string "everything.$"
+
+HalcyonSpire_Text_GirlSeal2:
+	.string "Dad testified at the inquiry. He\n"
+	.string "was so scared. I held his hand\l"
+	.string "the whole time.$"
+
+
+HalcyonSpire_EventScript_Man_Burn2::
+	msgbox HalcyonSpire_Text_ManBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Man_Seal2::
+	msgbox HalcyonSpire_Text_ManSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_ManBurn2:
+	.string "There was no ceremony. There was\n"
+	.string "a fire instead. I watched it from\l"
+	.string "my balcony all night.$"
+
+HalcyonSpire_Text_ManSeal2:
+	.string "They sealed it, but not how\n"
+	.string "HALCYON wanted. There's a stone\l"
+	.string "with names on it.\p"
+	.string "I went. I didn't know any of\n"
+	.string "them. I stayed an hour anyway.$"
+
+
+HalcyonSpire_EventScript_Jogger_Burn2::
+	msgbox HalcyonSpire_Text_JoggerBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Jogger_Seal2::
+	msgbox HalcyonSpire_Text_JoggerSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_JoggerBurn2:
+	.string "The air tastes of smoke now, even\n"
+	.string "here. I run anyway. I run toward\l"
+	.string "it, mostly.$"
+
+HalcyonSpire_Text_JoggerSeal2:
+	.string "I run out to the KILN now and\n"
+	.string "back. Twenty miles. I never went\l"
+	.string "past the boulevard before.$"
+
+
+HalcyonSpire_EventScript_Painter_Burn2::
+	msgbox HalcyonSpire_Text_PainterBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Painter_Seal2::
+	msgbox HalcyonSpire_Text_PainterSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_PainterBurn2:
+	.string "HALCYON stopped paying. So I\n"
+	.string "paint what's there now. Turns out\l"
+	.string "it's beautiful.$"
+
+HalcyonSpire_Text_PainterSeal2:
+	.string "The museum bought my painting of\n"
+	.string "the BRINEWORKS sea wall. The real\l"
+	.string "one, not the brochure one.$"
+
+
+HalcyonSpire_EventScript_Kid_Burn2::
+	msgbox HalcyonSpire_Text_KidBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Kid_Seal2::
+	msgbox HalcyonSpire_Text_KidSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_KidBurn2:
+	.string "Our teacher tore the CORE page\n"
+	.string "out of the textbook. Then she\l"
+	.string "told us the real story. Some kids\l"
+	.string "cried.$"
+
+HalcyonSpire_Text_KidSeal2:
+	.string "We learned about the CORE again\n"
+	.string "at school. A new book. The\l"
+	.string "DIRECTOR isn't the hero in it.$"
+
+
+HalcyonSpire_EventScript_Docker_Burn2::
+	msgbox HalcyonSpire_Text_DockerBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_EventScript_Docker_Seal2::
+	msgbox HalcyonSpire_Text_DockerSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_DockerBurn2:
+	.string "No more cement boats. Covenant\n"
+	.string "barges come in empty and go out\l"
+	.string "full of ash.$"
+
+HalcyonSpire_Text_DockerSeal2:
+	.string "The harbor's open to everyone\n"
+	.string "now. Fishing boats, ferries, a\l"
+	.string "man with a rowboat full of\l"
+	.string "lemons.$"
+
+@ <<< requiem towns 2

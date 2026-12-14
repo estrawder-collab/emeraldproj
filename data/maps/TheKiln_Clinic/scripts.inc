@@ -80,6 +80,8 @@ TheKiln_Clinic_EventScript_PatientAfter::
 	end
 
 TheKiln_Clinic_EventScript_Worker::
+	goto_if_set FLAG_REQUIEM_BURN, TheKiln_Clinic_EventScript_Worker_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, TheKiln_Clinic_EventScript_Worker_Seal2  @ requiem2
 	msgbox TheKiln_Clinic_Text_Worker, MSGBOX_NPC
 	end
 
@@ -158,3 +160,26 @@ TheKiln_Clinic_Text_Worker:
 	.string "asked for volunteers.\p"
 	.string "These aren't heat burns. I've\n"
 	.string "seen heat burns.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+TheKiln_Clinic_EventScript_Worker_Burn2::
+	msgbox TheKiln_Clinic_Text_WorkerBurn2, MSGBOX_NPC
+	end
+
+TheKiln_Clinic_EventScript_Worker_Seal2::
+	msgbox TheKiln_Clinic_Text_WorkerSeal2, MSGBOX_NPC
+	end
+
+TheKiln_Clinic_Text_WorkerBurn2:
+	.string "I'm staying on. The burns are\n"
+	.string "healing now that nobody feeds the\l"
+	.string "furnace. Slowly.$"
+
+TheKiln_Clinic_Text_WorkerSeal2:
+	.string "My report went into the city's\n"
+	.string "inquiry. Page forty. Somebody\l"
+	.string "finally read it.$"
+
+@ <<< requiem towns 2

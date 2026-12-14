@@ -21,6 +21,7 @@
 #include "scanline_effect.h"
 #include "gpu_regs.h"
 #include "trig.h"
+#include "random.h"
 #include "graphics.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -355,6 +356,96 @@ static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
 };
 
 // Task data for the main title screen tasks (Task_TitleScreenPhase#)
+
+// Ashen Requiem: embers drifting up over the burnt city (tiles: big bright, small bright, dim, ash)
+#define TAG_ASHEN_EMBER 1010
+#define ASHEN_EMBER_COUNT 20
+static const u32 sAshenEmberGfx[] = {
+    0x00000000, 0x00000000, 0x00003000, 0x00031300, 0x00003000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00001000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00003000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00005000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+static const u16 sAshenEmberPal[16] = {RGB(0, 0, 0), RGB(31, 30, 22), RGB(31, 21, 8), RGB(27, 12, 4), RGB(18, 7, 3), RGB(16, 15, 14), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0)};
+static const struct SpriteSheet sAshenEmberSheet = {sAshenEmberGfx, sizeof(sAshenEmberGfx), TAG_ASHEN_EMBER};
+static const struct SpritePalette sAshenEmberPalette = {sAshenEmberPal, TAG_ASHEN_EMBER};
+static const struct OamData sAshenEmberOam = {
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .priority = 2, // over the city and the smoke, under the logo
+};
+static void SpriteCB_AshenEmber(struct Sprite *sprite);
+static const struct SpriteTemplate sAshenEmberTemplate = {
+    .tileTag = TAG_ASHEN_EMBER,
+    .paletteTag = TAG_ASHEN_EMBER,
+    .oam = &sAshenEmberOam,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_AshenEmber,
+};
+#define sEmberY     data[0] // 1/16 px
+#define sEmberSpeed data[1]
+#define sEmberPhase data[2]
+#define sEmberX     data[3]
+#define sEmberBig   data[4]
+#define sEmberSway  data[5]
+
+static void AshenEmberRespawn(struct Sprite *sprite, bool32 anywhere)
+{
+    sprite->sEmberX = 8 + Random() % (DISPLAY_WIDTH - 16);
+    sprite->sEmberY = (anywhere ? 24 + Random() % (DISPLAY_HEIGHT - 16) : DISPLAY_HEIGHT + 4 + Random() % 12) * 16;
+    sprite->sEmberSpeed = 5 + Random() % 10;
+    sprite->sEmberPhase = Random() & 0xFF;
+    sprite->sEmberSway = 3 + Random() % 6;
+    sprite->sEmberBig = (Random() % 2 == 0);
+}
+
+static void SpriteCB_AshenEmber(struct Sprite *sprite)
+{
+    u32 tile;
+    sprite->sEmberY -= sprite->sEmberSpeed;
+    sprite->sEmberPhase = (sprite->sEmberPhase + 2) & 0xFF;
+    sprite->x = sprite->sEmberX + Sin(sprite->sEmberPhase, sprite->sEmberSway);
+    sprite->y = sprite->sEmberY / 16;
+    if (sprite->y < -4)
+    {
+        AshenEmberRespawn(sprite, FALSE);
+        sprite->y = sprite->sEmberY / 16;
+    }
+    // bright near the ground, dimming to orange, then to grey ash as it climbs; a big ember sometimes flares
+    if (sprite->y > 110)
+        tile = sprite->sEmberBig ? 0 : 1;
+    else if (sprite->y > 60)
+        tile = (sprite->sEmberBig && (sprite->sEmberPhase & 0x18) == 0) ? 0 : 2;
+    else
+        tile = 3;
+    sprite->oam.tileNum = sprite->sheetTileStart + tile;
+}
+
+static void CreateAshenEmbers(void)
+{
+    u32 i;
+    LoadSpriteSheet(&sAshenEmberSheet);
+    LoadSpritePalette(&sAshenEmberPalette);
+    for (i = 0; i < ASHEN_EMBER_COUNT; i++)
+    {
+        u8 spriteId = CreateSprite(&sAshenEmberTemplate, 0, 0, 10);
+        if (spriteId == MAX_SPRITES)
+            break;
+        AshenEmberRespawn(&gSprites[spriteId], TRUE);
+        gSprites[spriteId].callback(&gSprites[spriteId]);
+    }
+}
+#undef sEmberY
+#undef sEmberSpeed
+#undef sEmberPhase
+#undef sEmberX
+#undef sEmberBig
+#undef sEmberSway
+
 #define tCounter    data[0]
 #define tSkipToNext data[1]
 #define tPointless  data[2] // Incremented but never used to do anything.
@@ -757,6 +848,7 @@ static void Task_TitleScreenPhase2(u8 taskId)
                                     | DISPCNT_OBJ_ON);
         CreatePressStartBanner(START_BANNER_X, 108);
         CreateCopyrightBanner(START_BANNER_X, 148);
+        CreateAshenEmbers();
         if (QUICKSTART && QUICKSTART_HUD)
             CreateQuickstartHud();
         gTasks[taskId].tBg1Y = 0;

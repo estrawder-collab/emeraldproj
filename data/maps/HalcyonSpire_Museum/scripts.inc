@@ -44,14 +44,20 @@ HalcyonSpire_Museum_EventScript_CuratorSeal::
 	end
 
 HalcyonSpire_Museum_EventScript_Kid::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_Museum_EventScript_Kid_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_Museum_EventScript_Kid_Seal2  @ requiem2
 	msgbox HalcyonSpire_Museum_Text_Kid, MSGBOX_NPC
 	end
 
 HalcyonSpire_Museum_EventScript_Teacher::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_Museum_EventScript_Teacher_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_Museum_EventScript_Teacher_Seal2  @ requiem2
 	msgbox HalcyonSpire_Museum_Text_Teacher, MSGBOX_NPC
 	end
 
 HalcyonSpire_Museum_EventScript_Survivor::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_Museum_EventScript_Survivor_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_Museum_EventScript_Survivor_Seal2  @ requiem2
 	msgbox HalcyonSpire_Museum_Text_Survivor, MSGBOX_NPC
 	end
 
@@ -184,3 +190,68 @@ HalcyonSpire_Museum_Text_Model:
 	.string "A scale model of the new\n"
 	.string "Cinderhall. Every building wears\l"
 	.string "the HALCYON logo.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+HalcyonSpire_Museum_EventScript_Kid_Burn2::
+	msgbox HalcyonSpire_Museum_Text_KidBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Museum_EventScript_Kid_Seal2::
+	msgbox HalcyonSpire_Museum_Text_KidSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Museum_Text_KidBurn2:
+	.string "The CORE model doesn't light up\n"
+	.string "anymore. Somebody pulled the\l"
+	.string "plug. Mom says good.$"
+
+HalcyonSpire_Museum_Text_KidSeal2:
+	.string "The CORE model has a new button!\n"
+	.string "It shows the night as it really\l"
+	.string "was. Then four hundred and twelve\l"
+	.string "lights.$"
+
+
+HalcyonSpire_Museum_EventScript_Teacher_Burn2::
+	msgbox HalcyonSpire_Museum_Text_TeacherBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Museum_EventScript_Teacher_Seal2::
+	msgbox HalcyonSpire_Museum_Text_TeacherSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Museum_Text_TeacherBurn2:
+	.string "Children, gather round. Today we\n"
+	.string "are here to learn the right\l"
+	.string "questions.$"
+
+HalcyonSpire_Museum_Text_TeacherSeal2:
+	.string "Children, gather round. Today we\n"
+	.string "read the names. All of them. Take\l"
+	.string "your time.$"
+
+
+HalcyonSpire_Museum_EventScript_Survivor_Burn2::
+	msgbox HalcyonSpire_Museum_Text_SurvivorBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Museum_EventScript_Survivor_Seal2::
+	msgbox HalcyonSpire_Museum_Text_SurvivorSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Museum_Text_SurvivorBurn2:
+	.string "The painting's gone. Burned, with\n"
+	.string "half the museum's lies. I came to\l"
+	.string "see the empty wall.\p"
+	.string "It's the truest thing in here.$"
+
+HalcyonSpire_Museum_Text_SurvivorSeal2:
+	.string "They asked me to tell what I saw\n"
+	.string "that night, for the new exhibit.\l"
+	.string "White. Then silence.\p"
+	.string "This time they wrote down every\n"
+	.string "word.$"
+
+@ <<< requiem towns 2

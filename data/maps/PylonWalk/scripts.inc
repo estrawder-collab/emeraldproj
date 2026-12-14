@@ -26,6 +26,8 @@ PylonWalk_EventScript_Maris::
 	end
 
 PylonWalk_EventScript_Kid::
+	goto_if_set FLAG_REQUIEM_BURN, PylonWalk_EventScript_Kid_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, PylonWalk_EventScript_Kid_Seal2  @ requiem2
 	msgbox PylonWalk_Text_Kid, MSGBOX_NPC
 	end
 
@@ -428,3 +430,26 @@ PylonWalk_Text_BountyEarly:
 	.string "wires.$"
 
 @ <<< bounty
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+PylonWalk_EventScript_Kid_Burn2::
+	msgbox PylonWalk_Text_KidBurn2, MSGBOX_NPC
+	end
+
+PylonWalk_EventScript_Kid_Seal2::
+	msgbox PylonWalk_Text_KidSeal2, MSGBOX_NPC
+	end
+
+PylonWalk_Text_KidBurn2:
+	.string "The rail doesn't hum anymore.\n"
+	.string "Grandpa says the wires came down\l"
+	.string "in the burn. I miss the humming.$"
+
+PylonWalk_Text_KidSeal2:
+	.string "The rail hums all day now!\n"
+	.string "They're running power back to the\l"
+	.string "SKYWAY. Grandpa says trains next!$"
+
+@ <<< requiem towns 2

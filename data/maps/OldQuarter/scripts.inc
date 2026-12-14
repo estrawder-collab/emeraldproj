@@ -35,6 +35,8 @@ OldQuarter_EventScript_Nun::
 	end
 
 OldQuarter_EventScript_Boy::
+	goto_if_set FLAG_REQUIEM_BURN, OldQuarter_EventScript_Boy_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, OldQuarter_EventScript_Boy_Seal2  @ requiem2
 	msgbox OldQuarter_Text_Boy, MSGBOX_NPC
 	end
 
@@ -473,3 +475,299 @@ OldQuarter_Text_BarterVanceFull:
 	.string "and come back.$"
 
 @ <<< barter
+
+@ >>> vigil (tools/ashen/gen_strays.py)
+OldQuarter_EventScript_Mere::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 14
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_MereDone
+	setvar VAR_0x8004, 15
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_EventScript_MereIntro
+OldQuarter_EventScript_MereLoop::
+	special AshenVigilNextReward
+	goto_if_eq VAR_RESULT, 6, OldQuarter_EventScript_MereCount
+	copyvar VAR_0x8009, VAR_0x8005   @ giveitem uses 0x8006 and 0x8007
+	goto_if_eq VAR_RESULT, 0, OldQuarter_EventScript_MereThank0
+	goto_if_eq VAR_RESULT, 1, OldQuarter_EventScript_MereThank1
+	goto_if_eq VAR_RESULT, 2, OldQuarter_EventScript_MereThank2
+	goto_if_eq VAR_RESULT, 3, OldQuarter_EventScript_MereThank3
+	goto_if_eq VAR_RESULT, 4, OldQuarter_EventScript_MereThank4
+	goto_if_eq VAR_RESULT, 5, OldQuarter_EventScript_MereThank5
+	end
+
+OldQuarter_EventScript_MereThank0::
+	msgbox OldQuarter_Text_MereThank0, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_MerePay
+
+OldQuarter_EventScript_MereThank1::
+	msgbox OldQuarter_Text_MereThank1, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_MerePay
+
+OldQuarter_EventScript_MereThank2::
+	msgbox OldQuarter_Text_MereThank2, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_MerePay
+
+OldQuarter_EventScript_MereThank3::
+	msgbox OldQuarter_Text_MereThank3, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_MerePay
+
+OldQuarter_EventScript_MereThank4::
+	msgbox OldQuarter_Text_MereThank4, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_MerePay
+
+OldQuarter_EventScript_MereThank5::
+	msgbox OldQuarter_Text_MereThank5, MSGBOX_DEFAULT
+	goto OldQuarter_EventScript_MerePay
+
+OldQuarter_EventScript_MerePay::
+	goto_if_eq VAR_0x8009, 1, OldQuarter_EventScript_MerePay1
+	goto_if_eq VAR_0x8009, 2, OldQuarter_EventScript_MerePay2
+	goto_if_eq VAR_0x8009, 3, OldQuarter_EventScript_MerePay3
+	goto_if_eq VAR_0x8009, 4, OldQuarter_EventScript_MerePay4
+	goto_if_eq VAR_0x8009, 5, OldQuarter_EventScript_MerePay5
+	goto_if_eq VAR_0x8009, 6, OldQuarter_EventScript_MerePay6
+	end
+
+OldQuarter_EventScript_MerePay1::
+	giveitem ITEM_REVIVE, 2
+	goto OldQuarter_EventScript_MereLoop
+
+OldQuarter_EventScript_MerePay2::
+	giveitem ITEM_FULL_HEAL, 3
+	goto OldQuarter_EventScript_MereLoop
+
+OldQuarter_EventScript_MerePay3::
+	giveitem ITEM_RARE_CANDY, 2
+	goto OldQuarter_EventScript_MereLoop
+
+OldQuarter_EventScript_MerePay4::
+	giveitem ITEM_PP_UP
+	goto OldQuarter_EventScript_MereLoop
+
+OldQuarter_EventScript_MerePay5::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto OldQuarter_EventScript_MereLoop
+
+OldQuarter_EventScript_MerePay6::
+	giveitem ITEM_SPELL_TAG
+	goto OldQuarter_EventScript_MereFinal
+
+OldQuarter_EventScript_MereIntro::
+	msgbox OldQuarter_Text_MereIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenVigilSet
+	playfanfare MUS_OBTAIN_ITEM
+	message OldQuarter_Text_MereGotCandles
+	waitmessage
+	waitfanfare
+	msgbox OldQuarter_Text_MereIntro2, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_MereFinal::
+	msgbox OldQuarter_Text_MereFinal, MSGBOX_DEFAULT
+	giveitem ITEM_EVIOLITE
+	giveitem ITEM_RARE_CANDY, 3
+	setvar VAR_0x8004, 14
+	special AshenVigilSet
+	msgbox OldQuarter_Text_MereBye, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_MereCount::
+	goto_if_eq VAR_0x8005, 6, OldQuarter_EventScript_MereFinal
+	special AshenVigilFound
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox OldQuarter_Text_MereCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, OldQuarter_EventScript_MereHint0
+	goto_if_eq VAR_0x8005, 1, OldQuarter_EventScript_MereHint1
+	goto_if_eq VAR_0x8005, 2, OldQuarter_EventScript_MereHint2
+	goto_if_eq VAR_0x8005, 3, OldQuarter_EventScript_MereHint3
+	goto_if_eq VAR_0x8005, 4, OldQuarter_EventScript_MereHint4
+	goto_if_eq VAR_0x8005, 5, OldQuarter_EventScript_MereHint5
+	release
+	end
+
+OldQuarter_EventScript_MereHint0::
+	msgbox OldQuarter_Text_MereHint0, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_MereHint1::
+	msgbox OldQuarter_Text_MereHint1, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_MereHint2::
+	msgbox OldQuarter_Text_MereHint2, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_MereHint3::
+	msgbox OldQuarter_Text_MereHint3, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_MereHint4::
+	msgbox OldQuarter_Text_MereHint4, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_MereHint5::
+	msgbox OldQuarter_Text_MereHint5, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_EventScript_MereDone::
+	msgbox OldQuarter_Text_MereDone, MSGBOX_DEFAULT
+	release
+	end
+
+OldQuarter_Text_MereIntro:
+	.string "SEXTON MERE: I keep the candles.\n"
+	.string "One for every name on the lists.\l"
+	.string "Four hundred and twelve.\p"
+	.string "But the lists only hold the\n"
+	.string "people someone missed. Some died\l"
+	.string "where nobody saw, and nobody\n"
+	.string "wrote them down.\p"
+	.string "Folk have set out holders at\n"
+	.string "those places. Burnt things,\l"
+	.string "pushed into the ash. There's\n"
+	.string "never been a candle in them.\p"
+	.string "Take these. Light one wherever\n"
+	.string "you find an empty holder. I'm too\l"
+	.string "old for the roads now.$"
+
+OldQuarter_Text_MereGotCandles:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You received a bundle of vigil\n"
+	.string "candles!$"
+
+OldQuarter_Text_MereIntro2:
+	.string "SEXTON MERE: Six places that I\n"
+	.string "know of. Come and tell me when\l"
+	.string "one of them is lit.$"
+
+OldQuarter_Text_MereThank0:
+	.string "SEXTON MERE: The farm well. His\n"
+	.string "mother waited at the top of it\l"
+	.string "for two days.\p"
+	.string "SEXTON MERE: Thank you. Take\n"
+	.string "this, for the walk.$"
+
+OldQuarter_Text_MereThank1:
+	.string "SEXTON MERE: The bus shelter. The\n"
+	.string "03:30 came at 04:10. There was no\l"
+	.string "one left to get on.\p"
+	.string "SEXTON MERE: Thank you. Take\n"
+	.string "this, for the walk.$"
+
+OldQuarter_Text_MereThank2:
+	.string "SEXTON MERE: The toll booth. He\n"
+	.string "let them all through. Every one\l"
+	.string "of those drivers lived.\p"
+	.string "SEXTON MERE: Thank you. Take\n"
+	.string "this, for the walk.$"
+
+OldQuarter_Text_MereThank3:
+	.string "SEXTON MERE: The sluice. The\n"
+	.string "fires stopped at the canal that\l"
+	.string "night. Now we know why.\p"
+	.string "SEXTON MERE: Thank you. Take\n"
+	.string "this, for the walk.$"
+
+OldQuarter_Text_MereThank4:
+	.string "SEXTON MERE: The chapel step. I\n"
+	.string "was christened in that chapel.\p"
+	.string "SEXTON MERE: Thank you. Take\n"
+	.string "this, for the walk.$"
+
+OldQuarter_Text_MereThank5:
+	.string "SEXTON MERE: The great tree. Two\n"
+	.string "little ones nobody counted. Now\l"
+	.string "somebody has.\p"
+	.string "SEXTON MERE: Thank you. Take\n"
+	.string "this, for the walk.$"
+
+OldQuarter_Text_MereCount:
+	.string "SEXTON MERE: {STR_VAR_1} of the\n"
+	.string "six places have a candle now.$"
+
+OldQuarter_Text_MereHint0:
+	.string "SEXTON MERE: There's an empty\n"
+	.string "holder on WITHERED WALK. Look for\l"
+	.string "it.$"
+
+OldQuarter_Text_MereHint1:
+	.string "SEXTON MERE: There's an empty\n"
+	.string "holder in the GLASSFIELDS. Look\l"
+	.string "for it.$"
+
+OldQuarter_Text_MereHint2:
+	.string "SEXTON MERE: There's an empty\n"
+	.string "holder on the OLD HIGHWAY. Look\l"
+	.string "for it.$"
+
+OldQuarter_Text_MereHint3:
+	.string "SEXTON MERE: There's an empty\n"
+	.string "holder on FLOODGATE ROAD. Look\l"
+	.string "for it.$"
+
+OldQuarter_Text_MereHint4:
+	.string "SEXTON MERE: There's an empty\n"
+	.string "holder on HOLLOW ROAD. Look for\l"
+	.string "it.$"
+
+OldQuarter_Text_MereHint5:
+	.string "SEXTON MERE: There's an empty\n"
+	.string "holder in HOLLOW WOOD. Look for\l"
+	.string "it.$"
+
+OldQuarter_Text_MereFinal:
+	.string "SEXTON MERE: All six. Every place\n"
+	.string "where someone was forgotten has a\l"
+	.string "light in it tonight.\p"
+	.string "My husband used to say a candle\n"
+	.string "is a promise you can see. Here.\l"
+	.string "He'd want this used.$"
+
+OldQuarter_Text_MereBye:
+	.string "SEXTON MERE: I'll add the six\n"
+	.string "places to the evening prayers.\l"
+	.string "You go on. You've done the hard\n"
+	.string "part.$"
+
+OldQuarter_Text_MereDone:
+	.string "SEXTON MERE: Folk have started\n"
+	.string "bringing their own candles to\l"
+	.string "those places. The lights don't go\n"
+	.string "out now.$"
+
+@ <<< vigil
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+OldQuarter_EventScript_Boy_Burn2::
+	msgbox OldQuarter_Text_BoyBurn2, MSGBOX_NPC
+	end
+
+OldQuarter_EventScript_Boy_Seal2::
+	msgbox OldQuarter_Text_BoySeal2, MSGBOX_NPC
+	end
+
+OldQuarter_Text_BoyBurn2:
+	.string "The COVENANT moved their soup\n"
+	.string "kitchen north. The cathedral took\l"
+	.string "over. The soup's worse. Don't\l"
+	.string "tell OSRIC.$"
+
+OldQuarter_Text_BoySeal2:
+	.string "The city runs the soup kitchen\n"
+	.string "now, with the Covenant's old\l"
+	.string "pots. Same soup. More bread.$"
+
+@ <<< requiem towns 2

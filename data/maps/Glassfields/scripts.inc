@@ -38,6 +38,8 @@ Glassfields_EventScript_Branden::
 
 @ ---------------- people ----------------
 Glassfields_EventScript_Scavenger::
+	goto_if_set FLAG_REQUIEM_BURN, Glassfields_EventScript_Scavenger_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Glassfields_EventScript_Scavenger_Seal2  @ requiem2
 	msgbox Glassfields_Text_Scavenger, MSGBOX_NPC
 	end
 
@@ -52,6 +54,8 @@ Glassfields_EventScript_Hiker::
 	end
 
 Glassfields_EventScript_Girl::
+	goto_if_set FLAG_REQUIEM_BURN, Glassfields_EventScript_Girl_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Glassfields_EventScript_Girl_Seal2  @ requiem2
 	msgbox Glassfields_Text_Girl, MSGBOX_NPC
 	end
 
@@ -359,6 +363,7 @@ Glassfields_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 Glassfields_OnTransitionStray::
+	call Glassfields_OnTransitionVigil
 	call Glassfields_OnTransitionToy
 	setvar VAR_0x8004, 1
 	special AshenStrayTest
@@ -549,3 +554,114 @@ Glassfields_Text_BountyEarly:
 	.string "is unsound. Keep walking.$"
 
 @ <<< bounty
+
+@ >>> vigil (tools/ashen/gen_strays.py)
+Glassfields_OnTransitionVigil::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT
+	setvar VAR_0x8004, 1
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_OnTransitionVigilEnd
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+Glassfields_OnTransitionVigilEnd::
+	return
+
+Glassfields_EventScript_Vigil::
+	lock
+	setvar VAR_0x8004, 1
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, TRUE, Glassfields_EventScript_VigilLit
+	msgbox Glassfields_Text_VigilHolder, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_EventScript_VigilNoCandle
+	msgbox Glassfields_Text_VigilAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Glassfields_EventScript_VigilEnd
+	setvar VAR_0x8004, 1
+	special AshenVigilSet
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+	removeobject LOCALID_VIGIL_GLASSFIELDS
+	addobject LOCALID_VIGIL_GLASSFIELDS
+	playse SE_M_EMBER
+	waitse
+	msgbox Glassfields_Text_VigilLighting, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_EventScript_VigilNoCandle::
+	msgbox Glassfields_Text_VigilNoCandle, MSGBOX_DEFAULT
+Glassfields_EventScript_VigilEnd::
+	release
+	end
+
+Glassfields_EventScript_VigilLit::
+	msgbox Glassfields_Text_VigilLit, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_Text_VigilHolder:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
+	.string "into the ground at the bus\l"
+	.string "shelter. The candle in it was\n"
+	.string "never lit.$"
+
+Glassfields_Text_VigilNoCandle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's nothing to light it with.$"
+
+Glassfields_Text_VigilAsk:
+	.string "Light a vigil candle here?$"
+
+Glassfields_Text_VigilLighting:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The wick takes. The flame leans,\n"
+	.string "then stands up straight.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Eleven people waited here for the\n"
+	.string "03:30 evacuation bus. The shelter\l"
+	.string "melted into the sand around them.$"
+
+Glassfields_Text_VigilLit:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The vigil candle is still burning\n"
+	.string "at the bus shelter.$"
+
+@ <<< vigil
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Glassfields_EventScript_Scavenger_Burn2::
+	msgbox Glassfields_Text_ScavengerBurn2, MSGBOX_NPC
+	end
+
+Glassfields_EventScript_Scavenger_Seal2::
+	msgbox Glassfields_Text_ScavengerSeal2, MSGBOX_NPC
+	end
+
+Glassfields_Text_ScavengerBurn2:
+	.string "The Covenant hauls the glass\n"
+	.string "north and melts it into windows.\l"
+	.string "Our sky, in their houses.$"
+
+Glassfields_Text_ScavengerSeal2:
+	.string "The PRESS printed what made the\n"
+	.string "glass. Now people come out here\l"
+	.string "and just stand.\p"
+	.string "I sell them water. Seems wrong to\n"
+	.string "charge.$"
+
+
+Glassfields_EventScript_Girl_Burn2::
+	msgbox Glassfields_Text_GirlBurn2, MSGBOX_NPC
+	end
+
+Glassfields_EventScript_Girl_Seal2::
+	msgbox Glassfields_Text_GirlSeal2, MSGBOX_NPC
+	end
+
+Glassfields_Text_GirlBurn2:
+	.string "The berries came up red this\n"
+	.string "year, not purple. Grandma says\l"
+	.string "that's the ash talking.$"
+
+Glassfields_Text_GirlSeal2:
+	.string "They're putting the rest stop\n"
+	.string "back! With a roof and everything!$"
+
+@ <<< requiem towns 2

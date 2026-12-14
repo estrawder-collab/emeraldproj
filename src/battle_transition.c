@@ -4035,6 +4035,9 @@ void Task_BattleTransition_Intro(u8 taskId)
     while (sTransitionIntroFuncs[gTasks[taskId].tState](&gTasks[taskId]));
 }
 
+// Ashen Requiem: the two pulses before every battle go to a warm ember-ash, not grey
+#define ASHEN_INTRO_FLASH_COLOR RGB(15, 8, 5)
+
 static bool8 TransitionIntro_FadeToGray(struct Task *task)
 {
     u8 paletteNum = IndexOfSpritePaletteTag(TAG_WEATHER_START);
@@ -4047,7 +4050,7 @@ static bool8 TransitionIntro_FadeToGray(struct Task *task)
             task->tBlend = 16;
         if (paletteNum < 16)
             task->tShadowColor = gPlttBufferFaded[index];
-        BlendPalettes(PALETTES_ALL, task->tBlend, RGB(11, 11, 11));
+        BlendPalettes(PALETTES_ALL, task->tBlend, ASHEN_INTRO_FLASH_COLOR);
         if (paletteNum < 16)
             gPlttBufferFaded[index] = task->tShadowColor;
     }
@@ -4058,7 +4061,7 @@ static bool8 TransitionIntro_FadeToGray(struct Task *task)
         task->tBldCntSaved = GetGpuReg(REG_OFFSET_BLDCNT);
         SetGpuReg(REG_OFFSET_BLDCNT, task->tBldCntSaved & ~BLDCNT_TGT2_BG_ALL);
         if (paletteNum < 16)
-            gPlttBufferFaded[index] = RGB(11, 11, 11);
+            gPlttBufferFaded[index] = ASHEN_INTRO_FLASH_COLOR;
         task->tState++;
         task->tDelayTimer = task->tFadeFromGrayDelay;
     }
@@ -4074,7 +4077,7 @@ static bool8 TransitionIntro_FadeFromGray(struct Task *task)
         task->tBlend -= task->tFadeFromGrayIncrement;
         if (task->tBlend < 0)
             task->tBlend = 0;
-        BlendPalettes(PALETTES_ALL, task->tBlend, RGB(11, 11, 11));
+        BlendPalettes(PALETTES_ALL, task->tBlend, ASHEN_INTRO_FLASH_COLOR);
         // Restore BLDCNT
         SetGpuReg(REG_OFFSET_BLDCNT, task->tBldCntSaved);
         if (paletteNum < 16)

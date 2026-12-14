@@ -334,6 +334,15 @@ static const struct SpriteFrameImage sPicTable_UnusedPorygon2Doll[] = {
     obj_frame_tiles(gObjectEventPic_UnusedPorygon2Doll),
 };
 
+// Ashen Requiem: flames (tools/ashen/gen_flames.py)
+static const struct SpriteFrameImage sPicTable_AshenCandle[] = {
+    overworld_ascending_frames(gObjectEventPic_AshenCandle, 2, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_AshenFlame[] = {
+    overworld_ascending_frames(gObjectEventPic_AshenFlame, 2, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_CuttableTree[] = {
     overworld_ascending_frames(gObjectEventPic_CuttableTree, 2, 2),
 };

@@ -225,6 +225,7 @@ FloodgateRoad_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 FloodgateRoad_OnTransitionStray::
+	call FloodgateRoad_OnTransitionVigil
 	call FloodgateRoad_OnTransitionToy
 	setvar VAR_0x8004, 2
 	special AshenStrayTest
@@ -465,3 +466,71 @@ FloodgateRoad_Text_BountyEarly:
 	.string "see.$"
 
 @ <<< bounty
+
+@ >>> vigil (tools/ashen/gen_strays.py)
+FloodgateRoad_OnTransitionVigil::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT
+	setvar VAR_0x8004, 3
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_OnTransitionVigilEnd
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+FloodgateRoad_OnTransitionVigilEnd::
+	return
+
+FloodgateRoad_EventScript_Vigil::
+	lock
+	setvar VAR_0x8004, 3
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, TRUE, FloodgateRoad_EventScript_VigilLit
+	msgbox FloodgateRoad_Text_VigilHolder, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_EventScript_VigilNoCandle
+	msgbox FloodgateRoad_Text_VigilAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FloodgateRoad_EventScript_VigilEnd
+	setvar VAR_0x8004, 3
+	special AshenVigilSet
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+	removeobject LOCALID_VIGIL_FLOODGATE_ROAD
+	addobject LOCALID_VIGIL_FLOODGATE_ROAD
+	playse SE_M_EMBER
+	waitse
+	msgbox FloodgateRoad_Text_VigilLighting, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_VigilNoCandle::
+	msgbox FloodgateRoad_Text_VigilNoCandle, MSGBOX_DEFAULT
+FloodgateRoad_EventScript_VigilEnd::
+	release
+	end
+
+FloodgateRoad_EventScript_VigilLit::
+	msgbox FloodgateRoad_Text_VigilLit, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_Text_VigilHolder:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
+	.string "into the ground at the sluice\l"
+	.string "steps. The candle in it was never\n"
+	.string "lit.$"
+
+FloodgateRoad_Text_VigilNoCandle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's nothing to light it with.$"
+
+FloodgateRoad_Text_VigilAsk:
+	.string "Light a vigil candle here?$"
+
+FloodgateRoad_Text_VigilLighting:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The wick takes. The flame leans,\n"
+	.string "then stands up straight.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The lock keeper opened every gate\n"
+	.string "by hand to send water toward the\l"
+	.string "fires. Nobody saw him leave.$"
+
+FloodgateRoad_Text_VigilLit:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The vigil candle is still burning\n"
+	.string "at the sluice steps.$"
+
+@ <<< vigil

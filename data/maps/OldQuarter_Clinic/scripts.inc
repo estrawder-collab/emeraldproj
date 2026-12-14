@@ -17,6 +17,8 @@ OldQuarter_Clinic_EventScript_Nurse::
 	end
 
 OldQuarter_Clinic_EventScript_Widow::
+	goto_if_set FLAG_REQUIEM_BURN, OldQuarter_Clinic_EventScript_Widow_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, OldQuarter_Clinic_EventScript_Widow_Seal2  @ requiem2
 	msgbox OldQuarter_Clinic_Text_Widow, MSGBOX_NPC
 	end
 
@@ -26,3 +28,27 @@ OldQuarter_Clinic_Text_Widow:
 	.string "“human error.”\p"
 	.string "He never made an error in his\n"
 	.string "life. Not one.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+OldQuarter_Clinic_EventScript_Widow_Burn2::
+	msgbox OldQuarter_Clinic_Text_WidowBurn2, MSGBOX_NPC
+	end
+
+OldQuarter_Clinic_EventScript_Widow_Seal2::
+	msgbox OldQuarter_Clinic_Text_WidowSeal2, MSGBOX_NPC
+	end
+
+OldQuarter_Clinic_Text_WidowBurn2:
+	.string "Human error, they wrote. The fire\n"
+	.string "took the letter. I didn't try to\l"
+	.string "save it.$"
+
+OldQuarter_Clinic_Text_WidowSeal2:
+	.string "The PRESS printed the control\n"
+	.string "log. It wasn't human error. It\l"
+	.string "was one human.\p"
+	.string "I framed the page.$"
+
+@ <<< requiem towns 2

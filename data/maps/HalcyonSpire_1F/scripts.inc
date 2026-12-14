@@ -71,10 +71,14 @@ HalcyonSpire_1F_EventScript_Guard::
 	end
 
 HalcyonSpire_1F_EventScript_Visitor::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_1F_EventScript_Visitor_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_1F_EventScript_Visitor_Seal2  @ requiem2
 	msgbox HalcyonSpire_1F_Text_Visitor, MSGBOX_NPC
 	end
 
 HalcyonSpire_1F_EventScript_Clerk::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_1F_EventScript_Clerk_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_1F_EventScript_Clerk_Seal2  @ requiem2
 	msgbox HalcyonSpire_1F_Text_Clerk, MSGBOX_NPC
 	end
 
@@ -131,3 +135,45 @@ HalcyonSpire_1F_Text_Clerk:
 HalcyonSpire_1F_Text_Elevator:
 	.string "EXECUTIVE ELEVATOR\n"
 	.string "KEYCARD ONLY.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+HalcyonSpire_1F_EventScript_Visitor_Burn2::
+	msgbox HalcyonSpire_1F_Text_VisitorBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_1F_EventScript_Visitor_Seal2::
+	msgbox HalcyonSpire_1F_Text_VisitorSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_1F_Text_VisitorBurn2:
+	.string "I came to sell my land. There's\n"
+	.string "nobody to buy it. So I'm going\l"
+	.string "home to live on it.$"
+
+HalcyonSpire_1F_Text_VisitorSeal2:
+	.string "The city's giving the land back.\n"
+	.string "I came to sign for it. Same desk,\l"
+	.string "different paper.$"
+
+
+HalcyonSpire_1F_EventScript_Clerk_Burn2::
+	msgbox HalcyonSpire_1F_Text_ClerkBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_1F_EventScript_Clerk_Seal2::
+	msgbox HalcyonSpire_1F_Text_ClerkSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_1F_Text_ClerkBurn2:
+	.string "Welcome to... I don't know what\n"
+	.string "we are now. The lobby's a shelter\l"
+	.string "for the burnt-out families.$"
+
+HalcyonSpire_1F_Text_ClerkSeal2:
+	.string "Welcome to the CINDERHALL RECORDS\n"
+	.string "OFFICE! ...Nobody makes me say\l"
+	.string "that. I just like it.$"
+
+@ <<< requiem towns 2

@@ -419,6 +419,9 @@ enum
     OBJ_EVENT_GFX_ASHEN_MARA,
     OBJ_EVENT_GFX_ASHEN_MAELIS,
     OBJ_EVENT_GFX_ASHEN_AUREL,
+    OBJ_EVENT_GFX_ASHEN_CANDLE,
+    OBJ_EVENT_GFX_ASHEN_FLAME,
+    OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -620,6 +623,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_ASHEN_NURSE    0x1176 // Ashen Requiem (gen_clinic_people.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_RAFT     0x1178 // Ashen Requiem (gen_raft_sprite.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_EMOTE    0x1179 // Ashen Requiem (gen_emotes.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_FLAME    0x117A // Ashen Requiem (gen_flames.py)
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001

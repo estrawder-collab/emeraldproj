@@ -6,6 +6,7 @@ OldQuarter_Gym_MapScripts::
 	.byte 0
 
 OldQuarter_Gym_OnTransition:
+	call OldQuarter_Gym_EventScript_SetCandles
 	call OldQuarter_Gym_EventScript_SetFlashLevel
 	end
 
@@ -138,6 +139,7 @@ OldQuarter_Gym_EventScript_Takao::
 	end
 
 OldQuarter_Gym_EventScript_TakaoLit::
+	call OldQuarter_Gym_EventScript_LightCandle1
 	call OldQuarter_Gym_EventScript_BrightenRoom
 	release
 	end
@@ -148,6 +150,7 @@ OldQuarter_Gym_EventScript_Jocelyn::
 	end
 
 OldQuarter_Gym_EventScript_JocelynLit::
+	call OldQuarter_Gym_EventScript_LightCandle2
 	call OldQuarter_Gym_EventScript_BrightenRoom
 	release
 	end
@@ -158,6 +161,7 @@ OldQuarter_Gym_EventScript_Laura::
 	end
 
 OldQuarter_Gym_EventScript_LauraLit::
+	call OldQuarter_Gym_EventScript_LightCandle3
 	call OldQuarter_Gym_EventScript_BrightenRoom
 	release
 	end
@@ -168,6 +172,7 @@ OldQuarter_Gym_EventScript_Cristian::
 	end
 
 OldQuarter_Gym_EventScript_CristianLit::
+	call OldQuarter_Gym_EventScript_LightCandle4
 	call OldQuarter_Gym_EventScript_BrightenRoom
 	release
 	end
@@ -178,6 +183,7 @@ OldQuarter_Gym_EventScript_Lilith::
 	end
 
 OldQuarter_Gym_EventScript_LilithLit::
+	call OldQuarter_Gym_EventScript_LightCandle5
 	call OldQuarter_Gym_EventScript_BrightenRoom
 	release
 	end
@@ -188,6 +194,7 @@ OldQuarter_Gym_EventScript_Brenden::
 	end
 
 OldQuarter_Gym_EventScript_BrendenLit::
+	call OldQuarter_Gym_EventScript_LightCandle6
 	call OldQuarter_Gym_EventScript_BrightenRoom
 	release
 	end
@@ -476,3 +483,71 @@ OldQuarter_Gym_Text_OsricPostgameSeal:
 	.string "OSRIC: Sealed, but not forgotten.\pEvery year, we will read all four\nhundred and twelve names aloud.$"
 
 @ <<< postgame rematch
+
+@ >>> flames
+OldQuarter_Gym_EventScript_SetCandles::
+	setflag FLAG_TEMP_11
+	goto_if_not_defeated TRAINER_OLDQ_GYM_TAKAO, OldQuarter_Gym_EventScript_CandleSet1
+	clearflag FLAG_TEMP_11
+OldQuarter_Gym_EventScript_CandleSet1::
+	setflag FLAG_TEMP_12
+	goto_if_not_defeated TRAINER_OLDQ_GYM_JOCELYN, OldQuarter_Gym_EventScript_CandleSet2
+	clearflag FLAG_TEMP_12
+OldQuarter_Gym_EventScript_CandleSet2::
+	setflag FLAG_TEMP_13
+	goto_if_not_defeated TRAINER_OLDQ_GYM_LAURA, OldQuarter_Gym_EventScript_CandleSet3
+	clearflag FLAG_TEMP_13
+OldQuarter_Gym_EventScript_CandleSet3::
+	setflag FLAG_TEMP_14
+	goto_if_not_defeated TRAINER_OLDQ_GYM_CRISTIAN, OldQuarter_Gym_EventScript_CandleSet4
+	clearflag FLAG_TEMP_14
+OldQuarter_Gym_EventScript_CandleSet4::
+	setflag FLAG_TEMP_15
+	goto_if_not_defeated TRAINER_OLDQ_GYM_LILITH, OldQuarter_Gym_EventScript_CandleSet5
+	clearflag FLAG_TEMP_15
+OldQuarter_Gym_EventScript_CandleSet5::
+	setflag FLAG_TEMP_16
+	goto_if_not_defeated TRAINER_OLDQ_GYM_BRENDEN, OldQuarter_Gym_EventScript_CandleSet6
+	clearflag FLAG_TEMP_16
+OldQuarter_Gym_EventScript_CandleSet6::
+	return
+
+OldQuarter_Gym_EventScript_LightCandle1::
+	goto_if_unset FLAG_TEMP_11, OldQuarter_Gym_EventScript_CandleLit
+	clearflag FLAG_TEMP_11
+	addobject LOCALID_OLDQ_GYM_CANDLE_1
+	return
+
+OldQuarter_Gym_EventScript_LightCandle2::
+	goto_if_unset FLAG_TEMP_12, OldQuarter_Gym_EventScript_CandleLit
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_OLDQ_GYM_CANDLE_2
+	return
+
+OldQuarter_Gym_EventScript_LightCandle3::
+	goto_if_unset FLAG_TEMP_13, OldQuarter_Gym_EventScript_CandleLit
+	clearflag FLAG_TEMP_13
+	addobject LOCALID_OLDQ_GYM_CANDLE_3
+	return
+
+OldQuarter_Gym_EventScript_LightCandle4::
+	goto_if_unset FLAG_TEMP_14, OldQuarter_Gym_EventScript_CandleLit
+	clearflag FLAG_TEMP_14
+	addobject LOCALID_OLDQ_GYM_CANDLE_4
+	return
+
+OldQuarter_Gym_EventScript_LightCandle5::
+	goto_if_unset FLAG_TEMP_15, OldQuarter_Gym_EventScript_CandleLit
+	clearflag FLAG_TEMP_15
+	addobject LOCALID_OLDQ_GYM_CANDLE_5
+	return
+
+OldQuarter_Gym_EventScript_LightCandle6::
+	goto_if_unset FLAG_TEMP_16, OldQuarter_Gym_EventScript_CandleLit
+	clearflag FLAG_TEMP_16
+	addobject LOCALID_OLDQ_GYM_CANDLE_6
+	return
+
+OldQuarter_Gym_EventScript_CandleLit::
+	return
+@ <<< flames

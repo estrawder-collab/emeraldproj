@@ -33,10 +33,14 @@ WitheredWalk_EventScript_Gardener::
 	end
 
 WitheredWalk_EventScript_OldMan::
+	goto_if_set FLAG_REQUIEM_BURN, WitheredWalk_EventScript_OldMan_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, WitheredWalk_EventScript_OldMan_Seal2  @ requiem2
 	msgbox WitheredWalk_Text_OldMan, MSGBOX_NPC
 	end
 
 WitheredWalk_EventScript_Girl::
+	goto_if_set FLAG_REQUIEM_BURN, WitheredWalk_EventScript_Girl_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, WitheredWalk_EventScript_Girl_Seal2  @ requiem2
 	msgbox WitheredWalk_Text_Girl, MSGBOX_NPC
 	end
 
@@ -201,6 +205,7 @@ WitheredWalk_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 WitheredWalk_OnTransitionStray::
+	call WitheredWalk_OnTransitionVigil
 	setvar VAR_0x8004, 0
 	special AshenStrayTest
 	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_OnTransitionStrayEnd
@@ -351,3 +356,117 @@ WitheredWalk_Text_BountyEarly:
 	.string "behind the line, please.$"
 
 @ <<< bounty
+
+@ >>> vigil (tools/ashen/gen_strays.py)
+WitheredWalk_OnTransitionVigil::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT
+	setvar VAR_0x8004, 0
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_OnTransitionVigilEnd
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+WitheredWalk_OnTransitionVigilEnd::
+	return
+
+WitheredWalk_EventScript_Vigil::
+	lock
+	setvar VAR_0x8004, 0
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, TRUE, WitheredWalk_EventScript_VigilLit
+	msgbox WitheredWalk_Text_VigilHolder, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_EventScript_VigilNoCandle
+	msgbox WitheredWalk_Text_VigilAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, WitheredWalk_EventScript_VigilEnd
+	setvar VAR_0x8004, 0
+	special AshenVigilSet
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+	removeobject LOCALID_VIGIL_WITHERED_WALK
+	addobject LOCALID_VIGIL_WITHERED_WALK
+	playse SE_M_EMBER
+	waitse
+	msgbox WitheredWalk_Text_VigilLighting, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_VigilNoCandle::
+	msgbox WitheredWalk_Text_VigilNoCandle, MSGBOX_DEFAULT
+WitheredWalk_EventScript_VigilEnd::
+	release
+	end
+
+WitheredWalk_EventScript_VigilLit::
+	msgbox WitheredWalk_Text_VigilLit, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_Text_VigilHolder:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
+	.string "into the ground at the farm well.\l"
+	.string "The candle in it was never lit.$"
+
+WitheredWalk_Text_VigilNoCandle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's nothing to light it with.$"
+
+WitheredWalk_Text_VigilAsk:
+	.string "Light a vigil candle here?$"
+
+WitheredWalk_Text_VigilLighting:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The wick takes. The flame leans,\n"
+	.string "then stands up straight.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A farmhand went down the well for\n"
+	.string "water when the sirens didn't\l"
+	.string "sound. The ash came down before\n"
+	.string "he came up.$"
+
+WitheredWalk_Text_VigilLit:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The vigil candle is still burning\n"
+	.string "at the farm well.$"
+
+@ <<< vigil
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+WitheredWalk_EventScript_OldMan_Burn2::
+	msgbox WitheredWalk_Text_OldManBurn2, MSGBOX_NPC
+	end
+
+WitheredWalk_EventScript_OldMan_Seal2::
+	msgbox WitheredWalk_Text_OldManSeal2, MSGBOX_NPC
+	end
+
+WitheredWalk_Text_OldManBurn2:
+	.string "After the burn I opened the doors\n"
+	.string "again. Ash, and an egg on the\l"
+	.string "hearth. Warm.\p"
+	.string "I haven't decided what to make of\n"
+	.string "it.$"
+
+WitheredWalk_Text_OldManSeal2:
+	.string "An egg hatched in the old house\n"
+	.string "this spring. First one in eight\l"
+	.string "years.\p"
+	.string "I sat on the step and laughed\n"
+	.string "like a fool.$"
+
+
+WitheredWalk_EventScript_Girl_Burn2::
+	msgbox WitheredWalk_Text_GirlBurn2, MSGBOX_NPC
+	end
+
+WitheredWalk_EventScript_Girl_Seal2::
+	msgbox WitheredWalk_Text_GirlSeal2, MSGBOX_NPC
+	end
+
+WitheredWalk_Text_GirlBurn2:
+	.string "The pond's grey on top now, like\n"
+	.string "a lid. The POKéMON still come up\l"
+	.string "for air.$"
+
+WitheredWalk_Text_GirlSeal2:
+	.string "There are frogs in the pond! Real\n"
+	.string "ones! FERN says that means the\l"
+	.string "water's well.$"
+
+@ <<< requiem towns 2

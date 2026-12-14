@@ -508,6 +508,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_AshenClerk, OBJ_EVENT_PAL_TAG_ASHEN_CLERK},
     {gObjectEventPal_AshenNurse, OBJ_EVENT_PAL_TAG_ASHEN_NURSE},
     {gObjectEventPal_AshenEmote, OBJ_EVENT_PAL_TAG_ASHEN_EMOTE},
+    {gObjectEventPal_AshenFlame, OBJ_EVENT_PAL_TAG_ASHEN_FLAME},
     {gObjectEventPal_AshenRaft, OBJ_EVENT_PAL_TAG_ASHEN_RAFT},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
@@ -1906,6 +1907,8 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
     objectEvent->inanimate = graphicsInfo->inanimate;
     if (!objectEvent->inanimate)
         StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
+    else if (graphicsInfo->anims == sAnimTable_AshenFlame) // Ashen Requiem: flames, out of step
+        StartSpriteAnim(sprite, (objectEvent->initialCoords.x ^ objectEvent->initialCoords.y) & 1);
 
     SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);
     UpdateObjectEventVisibility(objectEvent, sprite);
@@ -2788,7 +2791,7 @@ void UpdateLightSprite(struct Sprite *sprite)
         return;
     }
 
-    if (gTimeOfDay != TIME_NIGHT)
+    if (gTimeOfDay != TIME_NIGHT && gTimeOfDay != TIME_EVENING) // Ashen Requiem: lamps are lit from dusk
     {
         sprite->invisible = TRUE;
         return;
@@ -2873,6 +2876,40 @@ static void SpawnLightSprite(s16 x, s16 y, s16 camX, s16 camY, u32 lightType)
 #undef sLightXPos
 #undef sLightYPos
 
+// Ashen Requiem: porch lights. In the evening and at night every door of an inhabited outdoor map of ours glows
+// (a LIGHT_TYPE_BALL sprite on the door cell, so no map needs light objects). Old Cinderhall and the Core stay dark.
+static bool32 AshenMapHasPorchLights(void)
+{
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SALTGATE_DOCKS) || !MapHasNaturalLight(gMapHeader.mapType))
+        return FALSE;
+    switch (gSaveBlock1Ptr->location.mapNum)
+    {
+    case MAP_NUM(MAP_OLD_CINDERHALL):
+    case MAP_NUM(MAP_THE_CORE):
+        return FALSE;
+    }
+    return TRUE;
+}
+
+static void AshenSpawnPorchLights(s16 camX, s16 camY, s16 left, s16 right, s16 top, s16 bottom)
+{
+    u32 i;
+    const struct MapEvents *events = gMapHeader.events;
+    if (!AshenMapHasPorchLights())
+        return;
+    for (i = 0; i < events->warpCount; i++)
+    {
+        s16 x = events->warps[i].x + MAP_OFFSET;
+        s16 y = events->warps[i].y + MAP_OFFSET;
+        u32 behavior;
+        if (x < left || x > right || y < top || y > bottom)
+            continue;
+        behavior = MapGridGetMetatileBehaviorAt(x, y);
+        if (MetatileBehavior_IsDoor(behavior) || MetatileBehavior_IsNonAnimDoor(behavior))
+            SpawnLightSprite(x, y, camX, camY, LIGHT_TYPE_BALL);
+    }
+}
+
 void TrySpawnLightSprites(s16 camX, s16 camY)
 {
     u32 i;
@@ -2902,6 +2939,7 @@ void TrySpawnLightSprites(s16 camX, s16 camY)
          && template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE)  // event is light sprite instead
             SpawnLightSprite(npcX, npcY, camX, camY, template->trainerRange_berryTreeId);
     }
+    AshenSpawnPorchLights(camX, camY, left, right, top, bottom);
 }
 
 void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
@@ -2937,6 +2975,7 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
                     TrySpawnObjectEventTemplate(template, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, cameraX, cameraY);
             }
         }
+        AshenSpawnPorchLights(cameraX, cameraY, left, right, top, bottom);
     }
     AshenSpawnNeighbourObjectEvents(cameraX, cameraY);
 }
@@ -3156,6 +3195,8 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
         objectEvent->spriteId = i;
         if (!objectEvent->inanimate && objectEvent->movementType != MOVEMENT_TYPE_PLAYER)
             StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
+        else if (GetObjectEventGraphicsInfo(objectEvent->graphicsId)->anims == sAnimTable_AshenFlame) // Ashen Requiem: flames
+            StartSpriteAnim(sprite, (objectEvent->initialCoords.x ^ objectEvent->initialCoords.y) & 1);
 
         ResetObjectEventFldEffData(objectEvent);
         SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);

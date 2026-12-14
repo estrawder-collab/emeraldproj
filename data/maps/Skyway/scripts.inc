@@ -89,6 +89,8 @@ Skyway_EventScript_OldManAfter::
 	end
 
 Skyway_EventScript_Kid::
+	goto_if_set FLAG_REQUIEM_BURN, Skyway_EventScript_Kid_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Skyway_EventScript_Kid_Seal2  @ requiem2
 	msgbox Skyway_Text_Kid, MSGBOX_NPC
 	end
 
@@ -509,3 +511,25 @@ Skyway_Text_RadioTeoIdle:
 	.string "quiet.$"
 
 @ <<< radio
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Skyway_EventScript_Kid_Burn2::
+	msgbox Skyway_Text_KidBurn2, MSGBOX_NPC
+	end
+
+Skyway_EventScript_Kid_Seal2::
+	msgbox Skyway_Text_KidSeal2, MSGBOX_NPC
+	end
+
+Skyway_Text_KidBurn2:
+	.string "My flying game's harder now. The\n"
+	.string "ash falls faster!$"
+
+Skyway_Text_KidSeal2:
+	.string "I made a new flying game. You\n"
+	.string "dodge the birds! There's SO many\l"
+	.string "birds now.$"
+
+@ <<< requiem towns 2

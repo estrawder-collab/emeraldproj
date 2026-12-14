@@ -39,10 +39,14 @@ TheKiln_EventScript_WrenAfterBadge::
 	end
 
 TheKiln_EventScript_Soaker1::
+	goto_if_set FLAG_REQUIEM_BURN, TheKiln_EventScript_Soaker1_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, TheKiln_EventScript_Soaker1_Seal2  @ requiem2
 	msgbox TheKiln_Text_Soaker1, MSGBOX_NPC
 	end
 
 TheKiln_EventScript_Soaker2::
+	goto_if_set FLAG_REQUIEM_BURN, TheKiln_EventScript_Soaker2_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, TheKiln_EventScript_Soaker2_Seal2  @ requiem2
 	msgbox TheKiln_Text_Soaker2, MSGBOX_NPC
 	end
 
@@ -66,6 +70,8 @@ TheKiln_EventScript_OldMan::
 	end
 
 TheKiln_EventScript_Kid::
+	goto_if_set FLAG_REQUIEM_BURN, TheKiln_EventScript_Kid_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, TheKiln_EventScript_Kid_Seal2  @ requiem2
 	msgbox TheKiln_Text_Kid, MSGBOX_NPC
 	end
 
@@ -558,3 +564,68 @@ TheKiln_Text_RadioEsmeNo:
 	.string "going anywhere. Neither am I.$"
 
 @ <<< radio
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+TheKiln_EventScript_Soaker1_Burn2::
+	msgbox TheKiln_Text_Soaker1Burn2, MSGBOX_NPC
+	end
+
+TheKiln_EventScript_Soaker1_Seal2::
+	msgbox TheKiln_Text_Soaker1Seal2, MSGBOX_NPC
+	end
+
+TheKiln_Text_Soaker1Burn2:
+	.string "Forty years at the furnace, and\n"
+	.string "now the whole crater's one. The\l"
+	.string "pool's still the only thing that\l"
+	.string "helps.$"
+
+TheKiln_Text_Soaker1Seal2:
+	.string "The city doctor came to the\n"
+	.string "springs and LOOKED at my burns.\l"
+	.string "Wrote it down, too.\p"
+	.string "First time anyone did.$"
+
+
+TheKiln_EventScript_Soaker2_Burn2::
+	msgbox TheKiln_Text_Soaker2Burn2, MSGBOX_NPC
+	end
+
+TheKiln_EventScript_Soaker2_Seal2::
+	msgbox TheKiln_Text_Soaker2Seal2, MSGBOX_NPC
+	end
+
+TheKiln_Text_Soaker2Burn2:
+	.string "My husband tore up the pledge and\n"
+	.string "fed it to the furnace. Best fire\l"
+	.string "I ever saw.$"
+
+TheKiln_Text_Soaker2Seal2:
+	.string "He finally told me what they\n"
+	.string "burned down there. Then he told\l"
+	.string "the PRESS.\p"
+	.string "I've never been prouder of that\n"
+	.string "stubborn man.$"
+
+
+TheKiln_EventScript_Kid_Burn2::
+	msgbox TheKiln_Text_KidBurn2, MSGBOX_NPC
+	end
+
+TheKiln_EventScript_Kid_Seal2::
+	msgbox TheKiln_Text_KidSeal2, MSGBOX_NPC
+	end
+
+TheKiln_Text_KidBurn2:
+	.string "Papa took me to the furnace door\n"
+	.string "again! It's just a door now. The\l"
+	.string "fire went somewhere else.$"
+
+TheKiln_Text_KidSeal2:
+	.string "The furnace is shut for good.\n"
+	.string "Papa's going to teach me to cast\l"
+	.string "bells instead!$"
+
+@ <<< requiem towns 2

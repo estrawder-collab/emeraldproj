@@ -57,6 +57,9 @@ MEDALS = [
     ('ARCHIVIST', 'Catch 400 kinds of POKéMON.', 'GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 400'),
     ('OLD HAND', 'Play for 50 hours.', 'gSaveBlock2Ptr->playTimeHours >= 50'),
     ('FULL PURSE', 'Save up ¥999,999.', 'GetMoney(&gSaveBlock1Ptr->money) >= 999999'),
+    # round 14
+    ('VIGIL', 'Light all six of MERE\'s vigil candles.', '(VarGet(VAR_ASHEN_VIGIL) >> 14) & 1'),
+    ('DOUBLE TIME', 'Win 21 in a row in CIRCUIT doubles.', 'VarGet(VAR_CIRCUIT_BEST_DOUBLES) >= 21'),
 ]
 
 

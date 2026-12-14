@@ -3533,10 +3533,29 @@ static enum Ability GetSummaryAbility(void)
     return GetAbilityBySpecies(sMonSummaryScreen->summary.species, sMonSummaryScreen->summary.abilityNum);
 }
 
+// Ashen Requiem: a POKeMON with its hidden ability says so after the name (not for a MON TOOLS "any ability")
+static const u8 sText_AshenHiddenAbility[] = _("(Hidden)");
+
+static bool32 SummaryAbilityIsHidden(void)
+{
+    struct PokeSummary *sum = &sMonSummaryScreen->summary;
+    enum Ability hidden;
+    if (sum->ashenAbility != ABILITY_NONE && sum->ashenAbility < ABILITIES_COUNT)
+        return FALSE;
+    if (sum->abilityNum != 2)
+        return FALSE;
+    hidden = GetAbilityBySpecies(sum->species, 2);
+    return hidden != ABILITY_NONE && hidden != GetAbilityBySpecies(sum->species, 0) && hidden != GetAbilityBySpecies(sum->species, 1);
+}
+
 static void PrintMonAbilityName(void)
 {
     enum Ability ability = GetSummaryAbility();
-    PrintTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), gAbilitiesInfo[ability].name, 0, 1, 0, 1);
+    u8 windowId = AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY);
+    PrintTextOnWindow(windowId, gAbilitiesInfo[ability].name, 0, 1, 0, 1);
+    if (SummaryAbilityIsHidden())
+        PrintTextOnWindowWithFont(windowId, sText_AshenHiddenAbility,
+                                  GetStringWidth(FONT_NORMAL, gAbilitiesInfo[ability].name, 0) + 4, 3, 0, 1, FONT_SMALL);
 }
 
 static void PrintMonAbilityDescription(void)

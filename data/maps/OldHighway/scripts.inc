@@ -43,6 +43,8 @@ OldHighway_EventScript_Drifter::
 	end
 
 OldHighway_EventScript_Kid::
+	goto_if_set FLAG_REQUIEM_BURN, OldHighway_EventScript_Kid_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, OldHighway_EventScript_Kid_Seal2  @ requiem2
 	msgbox OldHighway_Text_Kid, MSGBOX_NPC
 	end
 
@@ -348,6 +350,7 @@ OldHighway_Text_GaleDone:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 OldHighway_OnTransitionPhoto::
+	call OldHighway_OnTransitionVigil
 	setvar VAR_0x8004, 3
 	special AshenPhotoTest
 	goto_if_eq VAR_RESULT, FALSE, OldHighway_OnTransitionPhotoEnd
@@ -599,3 +602,96 @@ OldHighway_Text_BountyEarly:
 	.string "cars.$"
 
 @ <<< bounty
+
+@ >>> vigil (tools/ashen/gen_strays.py)
+OldHighway_OnTransitionVigil::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT
+	setvar VAR_0x8004, 2
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, OldHighway_OnTransitionVigilEnd
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+OldHighway_OnTransitionVigilEnd::
+	return
+
+OldHighway_EventScript_Vigil::
+	lock
+	setvar VAR_0x8004, 2
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, TRUE, OldHighway_EventScript_VigilLit
+	msgbox OldHighway_Text_VigilHolder, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, OldHighway_EventScript_VigilNoCandle
+	msgbox OldHighway_Text_VigilAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldHighway_EventScript_VigilEnd
+	setvar VAR_0x8004, 2
+	special AshenVigilSet
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+	removeobject LOCALID_VIGIL_OLD_HIGHWAY
+	addobject LOCALID_VIGIL_OLD_HIGHWAY
+	playse SE_M_EMBER
+	waitse
+	msgbox OldHighway_Text_VigilLighting, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_VigilNoCandle::
+	msgbox OldHighway_Text_VigilNoCandle, MSGBOX_DEFAULT
+OldHighway_EventScript_VigilEnd::
+	release
+	end
+
+OldHighway_EventScript_VigilLit::
+	msgbox OldHighway_Text_VigilLit, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_Text_VigilHolder:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
+	.string "into the ground at the toll\l"
+	.string "booth. The candle in it was never\n"
+	.string "lit.$"
+
+OldHighway_Text_VigilNoCandle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's nothing to light it with.$"
+
+OldHighway_Text_VigilAsk:
+	.string "Light a vigil candle here?$"
+
+OldHighway_Text_VigilLighting:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The wick takes. The flame leans,\n"
+	.string "then stands up straight.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The night attendant kept the\n"
+	.string "barrier up and waved every car\l"
+	.string "through without a ticket. Then\n"
+	.string "the road burned.$"
+
+OldHighway_Text_VigilLit:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The vigil candle is still burning\n"
+	.string "at the toll booth.$"
+
+@ <<< vigil
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+OldHighway_EventScript_Kid_Burn2::
+	msgbox OldHighway_Text_KidBurn2, MSGBOX_NPC
+	end
+
+OldHighway_EventScript_Kid_Seal2::
+	msgbox OldHighway_Text_KidSeal2, MSGBOX_NPC
+	end
+
+OldHighway_Text_KidBurn2:
+	.string "I found another HALCYON badge in\n"
+	.string "the ash! Mom let me throw it in\l"
+	.string "the Covenant fire. It went POP.$"
+
+OldHighway_Text_KidSeal2:
+	.string "I found a coin with the old city\n"
+	.string "on it! The PRESS lady said it's\l"
+	.string "from before. I'm keeping it\l"
+	.string "forever.$"
+
+@ <<< requiem towns 2

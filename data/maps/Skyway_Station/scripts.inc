@@ -63,6 +63,8 @@ Skyway_Station_EventScript_Calloway::
 	end
 
 Skyway_Station_EventScript_Sweeper::
+	goto_if_set FLAG_REQUIEM_BURN, Skyway_Station_EventScript_Sweeper_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Skyway_Station_EventScript_Sweeper_Seal2  @ requiem2
 	msgbox Skyway_Station_Text_Sweeper, MSGBOX_NPC
 	end
 
@@ -107,3 +109,26 @@ Skyway_Station_Text_Sweeper:
 	.string "platform. Nobody comes.\p"
 	.string "But the DIRECTOR's car gets\n"
 	.string "polished every single week.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Skyway_Station_EventScript_Sweeper_Burn2::
+	msgbox Skyway_Station_Text_SweeperBurn2, MSGBOX_NPC
+	end
+
+Skyway_Station_EventScript_Sweeper_Seal2::
+	msgbox Skyway_Station_Text_SweeperSeal2, MSGBOX_NPC
+	end
+
+Skyway_Station_Text_SweeperBurn2:
+	.string "Nobody polishes the DIRECTOR's\n"
+	.string "car now. I swept it out and left\l"
+	.string "the door open for the birds.$"
+
+Skyway_Station_Text_SweeperSeal2:
+	.string "They're turning the DIRECTOR's\n"
+	.string "car into a reading room. I'm to\l"
+	.string "keep it swept. Happily.$"
+
+@ <<< requiem towns 2

@@ -7335,3 +7335,57 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenAurel = {
     .images = sPicTable_DevonEmployee,
 };
 
+// Ashen Requiem: flames (tools/ashen/gen_flames.py)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCandle = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_FLAME,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_AshenFlame,
+    .images = sPicTable_AshenCandle,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenFlame = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_FLAME,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_AshenFlame,
+    .images = sPicTable_AshenFlame,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCandleUnlit = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_FLAME,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_AshenUnlit,
+    .images = sPicTable_AshenCandle,
+};

@@ -561,6 +561,34 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   vid/c_play2.py). Harness lessons: the bag list wraps now, so open a pocket and press Up once to reach CLOSE BAG (25
   Downs wrap round); Spire girl 11,16 wanders rows 15-17 (walk row 14); d.answer(True) instead of clear() at berry soil
   (clear's A presses plant Oran berries).
+- Done: ROUND 14. PORCH LIGHTS (event_object_movement.c AshenSpawnPorchLights): in the evening and at night every door
+  (animated or step-in) of an outdoor map of ours glows with expansion's LIGHT_TYPE_BALL sprite, spawned from the map's
+  warps (no light objects in map.json); Old Cinderhall and the Core stay dark; UpdateLightSprite shows lights from
+  TIME_EVENING. light.pal / light2.pal = ember-amber ramps. (Window glow by .pla palettes was tried: our glass colours share
+  indices with water, sky and trims, so it would light the wrong things.) FLAMES (`gen_flames.py`, re-runnable):
+  OBJ_EVENT_GFX_ASHEN_CANDLE (candle + 4 flicker frames), _FLAME (brazier flame matching gen_gym_statues' painted one) and
+  _CANDLE_UNLIT on palette tag OBJ_EVENT_PAL_TAG_ASHEN_FLAME 0x117A, inanimate with sAnimTable_AshenFlame (two uneven
+  loops; spawn starts loop (x ^ y) & 1). Placed on every gym brazier (gym_statues.json tops), six cathedral candles
+  (LOCALID_OLDQ_GYM_CANDLE_1-6, FLAG_TEMP_11-16, lit when that acolyte is beaten: SetCandles on transition, LightCandleN in
+  each XLit script), candles among the Catacombs graves. check_maps allows these on blocked cells. TITLE EMBERS
+  (title_screen.c CreateAshenEmbers, 20 sprites, priority 2: over the city, under the logo). TRAINER CARD
+  (`gen_card_front.py`, keeps the original in tools/ashen/card_front_orig/): the engraved POKe BALL is a flame in a ring,
+  stripes warm parchment (green.pal / bronze.pal). BATTLE INTRO pulses blend to ember-ash RGB(15,8,5)
+  (ASHEN_INTRO_FLASH_COLOR, battle_transition.c). THE VIGIL, side quest (`gen_vigil.py`): SEXTON MERE (Old Quarter 27,10)
+  gives vigil candles; six empty holders (OBJ_EVENT_GFX_VAR_0, unlit/lit set on transition) on Withered Walk, Glassfields,
+  Old Highway, Floodgate Road, Hollow Road, Hollow Wood; she pays per lit place, all six = Eviolite + Rare Candy x3.
+  VAR_ASHEN_VIGIL 0x4052 (was the unused VAR_DEWFORD_TOWN_STATE): lit 0-5, paid 8-13, done 14, started 15. LEDGER case 15.
+  CIRCUIT DOUBLES (`gen_circuit_doubles.py`, run AFTER gen_postgame_circuit.py): LIORA asks SINGLES / DOUBLES; doubles =
+  VAR_TEMP_7 1 on the Circuit map, GetTrainerBattleType (include/data.h) returns DOUBLES via AshenCircuitForceDoubles
+  (src/ashen_circuit_doubles.c); best streak VAR_CIRCUIT_BEST_DOUBLES 0x4056 (was VAR_PACIFIDLOG_TOWN_STATE). TOWNSFOLK 3
+  (`gen_postgame_towns2.py`): 46 more people with Burn/Seal lines ('@ requiem2'). WONDER TRADE by badge tier
+  (ashen_mon_tools.c): only first stages are drawn and evolved for the level; before the League no legendary / mythical /
+  UB / paradox and BST <= 330 + 40 per badge. SUMMARY: "(Hidden)" after a hidden ability. PC: MOVE POKeMON opens in quick
+  mode (A grabs, hold A for a block, SELECT toggles; description says so). MEDALS 47 (VIGIL, DOUBLE TIME). PROMO: devlog
+  draft (Docs) https://claude.ai/artifact/Q3aX31DoSbB4YqXsh3Cshb; itch.io upload pack (cover 630x500, banner, 12 shots,
+  PAGE-TEXT.txt; scratchpad itch/). Harness lessons: hl's `boot` then `d.fight()` before warps (ch7/ch8 saves start next
+  to an OWE); `setflag 0x26E` (FLAG_ASHEN_NO_WILD) stops overworld battles in tests; localTimeOffset.hours (SB2+0x9A) is
+  ADDED to the RTC hour (keep the sum under 24); goto can't cross maps (warp first); advw plays doubles too.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1078,7 +1106,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F / 0x407F are still free).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

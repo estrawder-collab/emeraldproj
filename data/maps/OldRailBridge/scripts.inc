@@ -37,6 +37,8 @@ OldRailBridge_EventScript_OldWorker::
 	end
 
 OldRailBridge_EventScript_Scavenger::
+	goto_if_set FLAG_REQUIEM_BURN, OldRailBridge_EventScript_Scavenger_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, OldRailBridge_EventScript_Scavenger_Seal2  @ requiem2
 	msgbox OldRailBridge_Text_Scavenger, MSGBOX_NPC
 	end
 
@@ -659,3 +661,27 @@ OldRailBridge_Text_RadioRossIdle:
 	.string "quiet.$"
 
 @ <<< radio
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+OldRailBridge_EventScript_Scavenger_Burn2::
+	msgbox OldRailBridge_Text_ScavengerBurn2, MSGBOX_NPC
+	end
+
+OldRailBridge_EventScript_Scavenger_Seal2::
+	msgbox OldRailBridge_Text_ScavengerSeal2, MSGBOX_NPC
+	end
+
+OldRailBridge_Text_ScavengerBurn2:
+	.string "Covenant crews pulled the high\n"
+	.string "line's rivets for their furnaces.\l"
+	.string "It's coming down by the yard now.$"
+
+OldRailBridge_Text_ScavengerSeal2:
+	.string "They're bolting the high line\n"
+	.string "back together. I gave them my\l"
+	.string "spare rivets. I'd been keeping\l"
+	.string "them, just in case.$"
+
+@ <<< requiem towns 2

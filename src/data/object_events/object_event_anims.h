@@ -1193,6 +1193,47 @@ static const union AnimCmd sAnim_HoOhStayStill[] =
     ANIMCMD_JUMP(0),
 };
 
+// Ashen Requiem: flames (tools/ashen/gen_flames.py): two loops of uneven lengths
+static const union AnimCmd sAnim_AshenFlameA[] =
+{
+    ANIMCMD_FRAME(0, 9),
+    ANIMCMD_FRAME(1, 6),
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_FRAME(3, 4),
+    ANIMCMD_FRAME(0, 7),
+    ANIMCMD_FRAME(2, 5),
+    ANIMCMD_FRAME(1, 9),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_AshenFlameB[] =
+{
+    ANIMCMD_FRAME(2, 7),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(3, 5),
+    ANIMCMD_FRAME(1, 6),
+    ANIMCMD_FRAME(0, 10),
+    ANIMCMD_FRAME(2, 4),
+    ANIMCMD_FRAME(1, 7),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_AshenUnlit[] =
+{
+    ANIMCMD_FRAME(4, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_AshenUnlit[] = {
+    sAnim_AshenUnlit,
+};
+
+static const union AnimCmd *const sAnimTable_AshenFlame[] = {
+    sAnim_AshenFlameA,
+    sAnim_AshenFlameB,
+};
+
 static const union AnimCmd *const sAnimTable_Inanimate[] = {
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };

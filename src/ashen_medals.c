@@ -8,7 +8,7 @@
 #include "constants/items.h"
 #include "constants/vars.h"
 
-#define ASHEN_MEDAL_COUNT 45
+#define ASHEN_MEDAL_COUNT 47
 
 static bool32 AshenMedalTools(void)
 {
@@ -78,6 +78,8 @@ static bool32 AshenMedalEarned(u32 i)
     case 42: return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= 400;
     case 43: return gSaveBlock2Ptr->playTimeHours >= 50;
     case 44: return GetMoney(&gSaveBlock1Ptr->money) >= 999999;
+    case 45: return (VarGet(VAR_ASHEN_VIGIL) >> 14) & 1;
+    case 46: return VarGet(VAR_CIRCUIT_BEST_DOUBLES) >= 21;
     }
     return FALSE;
 }

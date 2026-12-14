@@ -86,10 +86,14 @@ Lanternrow_EventScript_LanternSeller::
 	end
 
 Lanternrow_EventScript_Trader::
+	goto_if_set FLAG_REQUIEM_BURN, Lanternrow_EventScript_Trader_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Lanternrow_EventScript_Trader_Seal2  @ requiem2
 	msgbox Lanternrow_Text_Trader, MSGBOX_NPC
 	end
 
 Lanternrow_EventScript_Gentleman::
+	goto_if_set FLAG_REQUIEM_BURN, Lanternrow_EventScript_Gentleman_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Lanternrow_EventScript_Gentleman_Seal2  @ requiem2
 	msgbox Lanternrow_Text_Gentleman, MSGBOX_NPC
 	end
 
@@ -1300,3 +1304,47 @@ Lanternrow_Text_StakeRaineDone:
 	.string "said a word. That says plenty.$"
 
 @ <<< stakes
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Lanternrow_EventScript_Trader_Burn2::
+	msgbox Lanternrow_Text_TraderBurn2, MSGBOX_NPC
+	end
+
+Lanternrow_EventScript_Trader_Seal2::
+	msgbox Lanternrow_Text_TraderSeal2, MSGBOX_NPC
+	end
+
+Lanternrow_Text_TraderBurn2:
+	.string "The TUTOR's busier than ever.\n"
+	.string "Everyone wants their POKéMON to\l"
+	.string "remember things.\p"
+	.string "Funny, after a fire.$"
+
+Lanternrow_Text_TraderSeal2:
+	.string "HALCYON's shops shut. Now\n"
+	.string "everyone buys from us. I don't\l"
+	.string "know what to do with honest\l"
+	.string "customers.$"
+
+
+Lanternrow_EventScript_Gentleman_Burn2::
+	msgbox Lanternrow_Text_GentlemanBurn2, MSGBOX_NPC
+	end
+
+Lanternrow_EventScript_Gentleman_Seal2::
+	msgbox Lanternrow_Text_GentlemanSeal2, MSGBOX_NPC
+	end
+
+Lanternrow_Text_GentlemanBurn2:
+	.string "VESPER says the cards came up\n"
+	.string "fire for a week. Then she stopped\l"
+	.string "drawing.$"
+
+Lanternrow_Text_GentlemanSeal2:
+	.string "VESPER read for the whole street\n"
+	.string "at the lantern night. Free. She\l"
+	.string "said the cards owed us one.$"
+
+@ <<< requiem towns 2

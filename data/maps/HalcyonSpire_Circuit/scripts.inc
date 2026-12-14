@@ -19,8 +19,11 @@ HalcyonSpire_Circuit_EventScript_Host::
 	msgbox HalcyonSpire_Circuit_Text_Rules, MSGBOX_DEFAULT
 HalcyonSpire_Circuit_EventScript_HostAsk::
 	buffernumberstring STR_VAR_1, VAR_CIRCUIT_BEST
+	buffernumberstring STR_VAR_2, VAR_CIRCUIT_BEST_DOUBLES
 	msgbox HalcyonSpire_Circuit_Text_Ask, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HalcyonSpire_Circuit_EventScript_Declined
+	call HalcyonSpire_Circuit_EventScript_Mode
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HalcyonSpire_Circuit_EventScript_Declined
 	msgbox HalcyonSpire_Circuit_Text_Begin, MSGBOX_DEFAULT
 	closemessage
 	special HealPlayerParty
@@ -226,8 +229,13 @@ HalcyonSpire_Circuit_EventScript_After::
 	goto_if_ne VAR_TEMP_6, B_OUTCOME_WON, HalcyonSpire_Circuit_EventScript_Lost
 	addvar VAR_TEMP_2, 1
 	addvar VAR_TEMP_4, 1
+	goto_if_eq VAR_TEMP_7, 1, HalcyonSpire_Circuit_EventScript_BestDoubles
 	goto_if_le VAR_TEMP_2, VAR_CIRCUIT_BEST, HalcyonSpire_Circuit_EventScript_AfterBest
 	copyvar VAR_CIRCUIT_BEST, VAR_TEMP_2
+	goto HalcyonSpire_Circuit_EventScript_AfterBest
+HalcyonSpire_Circuit_EventScript_BestDoubles::
+	goto_if_le VAR_TEMP_2, VAR_CIRCUIT_BEST_DOUBLES, HalcyonSpire_Circuit_EventScript_AfterBest
+	copyvar VAR_CIRCUIT_BEST_DOUBLES, VAR_TEMP_2
 HalcyonSpire_Circuit_EventScript_AfterBest::
 	goto_if_eq VAR_TEMP_4, 7, HalcyonSpire_Circuit_EventScript_SetCleared
 	copyvar VAR_0x8004, VAR_TEMP_2
@@ -319,6 +327,8 @@ HalcyonSpire_Circuit_EventScript_End::
 	clearflag FLAG_ASHEN_CIRCUIT_NO_WHITEOUT
 	buffernumberstring STR_VAR_1, VAR_TEMP_2
 	buffernumberstring STR_VAR_2, VAR_CIRCUIT_BEST
+	call_if_eq VAR_TEMP_7, 1, HalcyonSpire_Circuit_EventScript_BufferBestDoubles
+	setvar VAR_TEMP_7, 0
 	msgbox HalcyonSpire_Circuit_Text_End, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, HalcyonSpire_Circuit_Movement_FromRing
@@ -350,6 +360,7 @@ HalcyonSpire_Circuit_Movement_FromRing:
 
 HalcyonSpire_Circuit_EventScript_Scoreboard::
 	buffernumberstring STR_VAR_1, VAR_CIRCUIT_BEST
+	buffernumberstring STR_VAR_2, VAR_CIRCUIT_BEST_DOUBLES
 	msgbox HalcyonSpire_Circuit_Text_Scoreboard, MSGBOX_SIGN
 	end
 
@@ -402,8 +413,9 @@ HalcyonSpire_Circuit_Text_Rules:
 	.string "clear pays a prize.$"
 
 HalcyonSpire_Circuit_Text_Ask:
-	.string "Your best streak is {STR_VAR_1}. Step\n"
-	.string "into the ring?$"
+	.string "Best streaks: {STR_VAR_1} in singles,\n"
+	.string "{STR_VAR_2} in doubles. Step into the\l"
+	.string "ring?$"
 
 HalcyonSpire_Circuit_Text_Declined:
 	.string "The ring will be here. So will I.$"
@@ -442,8 +454,9 @@ HalcyonSpire_Circuit_Text_End:
 	.string "time.$"
 
 HalcyonSpire_Circuit_Text_Scoreboard:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE ASHEN CIRCUIT. Best streak on\n"
-	.string "the board: {STR_VAR_1}.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE ASHEN CIRCUIT. Best streaks\n"
+	.string "on the board: {STR_VAR_1} singles,\l"
+	.string "{STR_VAR_2} doubles.$"
 
 HalcyonSpire_Circuit_Text_Fan1Burn:
 	.string "The COVENANT folks cheer every\n"
@@ -606,3 +619,48 @@ HalcyonSpire_Circuit_Text_Defeat15:
 	.string "The ring changes hands! Take a\n"
 	.string "bow, CHAMPION.$"
 
+@ >>> circuit doubles (tools/ashen/gen_circuit_doubles.py)
+HalcyonSpire_Circuit_EventScript_Mode::
+	setvar VAR_TEMP_7, 0
+	message HalcyonSpire_Circuit_Text_Mode
+	waitmessage
+	dynmultipush HalcyonSpire_Circuit_Text_Singles, 0
+	dynmultipush HalcyonSpire_Circuit_Text_Doubles, 1
+	dynmultistack 0, 0, FALSE, 2, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HalcyonSpire_Circuit_EventScript_ModeEnd
+	goto_if_eq VAR_RESULT, 0, HalcyonSpire_Circuit_EventScript_ModeEnd
+	special AshenCircuitCanDouble
+	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_Circuit_EventScript_NeedTwo
+	setvar VAR_TEMP_7, 1
+	msgbox HalcyonSpire_Circuit_Text_DoublesOn, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 1
+HalcyonSpire_Circuit_EventScript_ModeEnd::
+	return
+
+HalcyonSpire_Circuit_EventScript_NeedTwo::
+	msgbox HalcyonSpire_Circuit_Text_NeedTwo, MSGBOX_DEFAULT
+	setvar VAR_RESULT, MULTI_B_PRESSED
+	return
+
+HalcyonSpire_Circuit_EventScript_BufferBestDoubles::
+	buffernumberstring STR_VAR_2, VAR_CIRCUIT_BEST_DOUBLES
+	return
+
+HalcyonSpire_Circuit_Text_Mode:
+	.string "LIORA: Singles or doubles tonight?$"
+
+HalcyonSpire_Circuit_Text_Singles:
+	.string "SINGLES$"
+
+HalcyonSpire_Circuit_Text_Doubles:
+	.string "DOUBLES$"
+
+HalcyonSpire_Circuit_Text_DoublesOn:
+	.string "LIORA: Doubles! Two at a time, every\n"
+	.string "fight. The crowd loves a mess.$"
+
+HalcyonSpire_Circuit_Text_NeedTwo:
+	.string "LIORA: Doubles takes two fighters\n"
+	.string "who can stand. Come back with a\l"
+	.string "fuller team.$"
+@ <<< circuit doubles

@@ -15,10 +15,14 @@ HollowWood_EventScript_Scout::
 	end
 
 HollowWood_EventScript_Hermit::
+	goto_if_set FLAG_REQUIEM_BURN, HollowWood_EventScript_Hermit_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HollowWood_EventScript_Hermit_Seal2  @ requiem2
 	msgbox HollowWood_Text_Hermit, MSGBOX_NPC
 	end
 
 HollowWood_EventScript_Boy::
+	goto_if_set FLAG_REQUIEM_BURN, HollowWood_EventScript_Boy_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HollowWood_EventScript_Boy_Seal2  @ requiem2
 	msgbox HollowWood_Text_Boy, MSGBOX_NPC
 	end
 
@@ -79,6 +83,7 @@ HollowWood_Text_Sign2:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 HollowWood_OnTransitionStray::
+	call HollowWood_OnTransitionVigil
 	call HollowWood_OnTransitionToy
 	setvar VAR_0x8004, 3
 	special AshenStrayTest
@@ -238,3 +243,118 @@ HollowWood_Text_Tf2BirderSeal:
 	.string "down.$"
 
 @ <<< townsfolk2
+
+@ >>> vigil (tools/ashen/gen_strays.py)
+HollowWood_OnTransitionVigil::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT
+	setvar VAR_0x8004, 5
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, HollowWood_OnTransitionVigilEnd
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+HollowWood_OnTransitionVigilEnd::
+	return
+
+HollowWood_EventScript_Vigil::
+	lock
+	setvar VAR_0x8004, 5
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, TRUE, HollowWood_EventScript_VigilLit
+	msgbox HollowWood_Text_VigilHolder, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenVigilTest
+	goto_if_eq VAR_RESULT, FALSE, HollowWood_EventScript_VigilNoCandle
+	msgbox HollowWood_Text_VigilAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowWood_EventScript_VigilEnd
+	setvar VAR_0x8004, 5
+	special AshenVigilSet
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE
+	removeobject LOCALID_VIGIL_HOLLOW_WOOD
+	addobject LOCALID_VIGIL_HOLLOW_WOOD
+	playse SE_M_EMBER
+	waitse
+	msgbox HollowWood_Text_VigilLighting, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_VigilNoCandle::
+	msgbox HollowWood_Text_VigilNoCandle, MSGBOX_DEFAULT
+HollowWood_EventScript_VigilEnd::
+	release
+	end
+
+HollowWood_EventScript_VigilLit::
+	msgbox HollowWood_Text_VigilLit, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_Text_VigilHolder:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
+	.string "into the ground at the dead\l"
+	.string "giant. The candle in it was never\n"
+	.string "lit.$"
+
+HollowWood_Text_VigilNoCandle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's nothing to light it with.$"
+
+HollowWood_Text_VigilAsk:
+	.string "Light a vigil candle here?$"
+
+HollowWood_Text_VigilLighting:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The wick takes. The flame leans,\n"
+	.string "then stands up straight.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Two children hid in the hollow of\n"
+	.string "the great tree. Their names were\l"
+	.string "never on the school lists,\n"
+	.string "because they never went.$"
+
+HollowWood_Text_VigilLit:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The vigil candle is still burning\n"
+	.string "at the dead giant.$"
+
+@ <<< vigil
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+HollowWood_EventScript_Hermit_Burn2::
+	msgbox HollowWood_Text_HermitBurn2, MSGBOX_NPC
+	end
+
+HollowWood_EventScript_Hermit_Seal2::
+	msgbox HollowWood_Text_HermitSeal2, MSGBOX_NPC
+	end
+
+HollowWood_Text_HermitBurn2:
+	.string "Fifty years in this wood. The\n"
+	.string "fire came back for what it\l"
+	.string "missed.\p"
+	.string "There's a green shoot in the\n"
+	.string "giant's ashes. I'm watching it\l"
+	.string "every morning.$"
+
+HollowWood_Text_HermitSeal2:
+	.string "The leaves came back. Small ones.\n"
+	.string "Pale. Fifty years, and I've never\l"
+	.string "been so glad to rake.$"
+
+
+HollowWood_EventScript_Boy_Burn2::
+	msgbox HollowWood_Text_BoyBurn2, MSGBOX_NPC
+	end
+
+HollowWood_EventScript_Boy_Seal2::
+	msgbox HollowWood_Text_BoySeal2, MSGBOX_NPC
+	end
+
+HollowWood_Text_BoyBurn2:
+	.string "The COVENANT lady came back for\n"
+	.string "me. She asked if I wanted to go\l"
+	.string "north. I said ask my mom.$"
+
+HollowWood_Text_BoySeal2:
+	.string "I don't get lost in here anymore.\n"
+	.string "Someone tied ribbons on the trees\l"
+	.string "for every name. You just follow\l"
+	.string "them.$"
+
+@ <<< requiem towns 2

@@ -17,6 +17,8 @@ Lanternrow_Clinic_EventScript_Nurse::
 	end
 
 Lanternrow_Clinic_EventScript_Patron::
+	goto_if_set FLAG_REQUIEM_BURN, Lanternrow_Clinic_EventScript_Patron_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Lanternrow_Clinic_EventScript_Patron_Seal2  @ requiem2
 	msgbox Lanternrow_Clinic_Text_Patron, MSGBOX_NPC
 	end
 
@@ -25,3 +27,26 @@ Lanternrow_Clinic_Text_Patron:
 	.string "night. Smoke's hard on the voice.\p"
 	.string "The nurse here doesn't ask who\n"
 	.string "you work for. That's rare.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Lanternrow_Clinic_EventScript_Patron_Burn2::
+	msgbox Lanternrow_Clinic_Text_PatronBurn2, MSGBOX_NPC
+	end
+
+Lanternrow_Clinic_EventScript_Patron_Seal2::
+	msgbox Lanternrow_Clinic_Text_PatronSeal2, MSGBOX_NPC
+	end
+
+Lanternrow_Clinic_Text_PatronBurn2:
+	.string "The lantern hall sings fire songs\n"
+	.string "now. Hard on the voice. Good for\l"
+	.string "the heart.$"
+
+Lanternrow_Clinic_Text_PatronSeal2:
+	.string "We sang the four hundred and\n"
+	.string "twelve names at the lantern hall.\l"
+	.string "It took all night. Nobody left.$"
+
+@ <<< requiem towns 2

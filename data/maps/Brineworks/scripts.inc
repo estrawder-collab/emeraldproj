@@ -149,6 +149,8 @@ Brineworks_EventScript_WrenAfterRaft:
 	end
 
 Brineworks_EventScript_Woman::
+	goto_if_set FLAG_REQUIEM_BURN, Brineworks_EventScript_Woman_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Brineworks_EventScript_Woman_Seal2  @ requiem2
 	msgbox Brineworks_Text_Woman, MSGBOX_NPC
 	end
 
@@ -161,6 +163,8 @@ Brineworks_EventScript_Kid::
 	end
 
 Brineworks_EventScript_OldHand::
+	goto_if_set FLAG_REQUIEM_BURN, Brineworks_EventScript_OldHand_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Brineworks_EventScript_OldHand_Seal2  @ requiem2
 	msgbox Brineworks_Text_OldHand, MSGBOX_NPC
 	end
 
@@ -178,6 +182,8 @@ Brineworks_EventScript_PlantWorkerAfter::
 	end
 
 Brineworks_EventScript_Boy::
+	goto_if_set FLAG_REQUIEM_BURN, Brineworks_EventScript_Boy_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Brineworks_EventScript_Boy_Seal2  @ requiem2
 	msgbox Brineworks_Text_Boy, MSGBOX_NPC
 	end
 
@@ -915,3 +921,67 @@ Brineworks_Text_Stake3Done:
 	.string "copied it down.$"
 
 @ <<< stakes
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Brineworks_EventScript_Woman_Burn2::
+	msgbox Brineworks_Text_WomanBurn2, MSGBOX_NPC
+	end
+
+Brineworks_EventScript_Woman_Seal2::
+	msgbox Brineworks_Text_WomanSeal2, MSGBOX_NPC
+	end
+
+Brineworks_Text_WomanBurn2:
+	.string "No more rations. The Covenant\n"
+	.string "opened new wells and handed out\l"
+	.string "buckets. Nobody asks where\l"
+	.string "they're from.$"
+
+Brineworks_Text_WomanSeal2:
+	.string "Water from the tap. Clean. I've\n"
+	.string "filled every pot in the house\l"
+	.string "twice just to watch it run.$"
+
+
+Brineworks_EventScript_OldHand_Burn2::
+	msgbox Brineworks_Text_OldHandBurn2, MSGBOX_NPC
+	end
+
+Brineworks_EventScript_OldHand_Seal2::
+	msgbox Brineworks_Text_OldHandSeal2, MSGBOX_NPC
+	end
+
+Brineworks_Text_OldHandBurn2:
+	.string "The filters run cold now.\n"
+	.string "Whatever was in them burned off\l"
+	.string "with the CORE.$"
+
+Brineworks_Text_OldHandSeal2:
+	.string "The city put me back on the plant\n"
+	.string "as a tester. Forty years in, and\l"
+	.string "finally someone wants my numbers.$"
+
+
+Brineworks_EventScript_Boy_Burn2::
+	msgbox Brineworks_Text_BoyBurn2, MSGBOX_NPC
+	end
+
+Brineworks_EventScript_Boy_Seal2::
+	msgbox Brineworks_Text_BoySeal2, MSGBOX_NPC
+	end
+
+Brineworks_Text_BoyBurn2:
+	.string "The Tide Rats and Pipe Kings made\n"
+	.string "peace. Now they fight the\l"
+	.string "Covenant carts for scrap.\l"
+	.string "Together.$"
+
+Brineworks_Text_BoySeal2:
+	.string "The gangs are fixing pipes for\n"
+	.string "the city now. My sister wears a\l"
+	.string "hard hat! She hates it. She loves\l"
+	.string "it.$"
+
+@ <<< requiem towns 2

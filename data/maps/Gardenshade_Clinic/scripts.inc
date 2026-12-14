@@ -17,6 +17,8 @@ Gardenshade_Clinic_EventScript_Nurse::
 	end
 
 Gardenshade_Clinic_EventScript_Patient::
+	goto_if_set FLAG_REQUIEM_BURN, Gardenshade_Clinic_EventScript_Patient_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Gardenshade_Clinic_EventScript_Patient_Seal2  @ requiem2
 	msgbox Gardenshade_Clinic_Text_Patient, MSGBOX_NPC
 	end
 
@@ -27,3 +29,29 @@ Gardenshade_Clinic_Text_Patient:
 	.string "clumps ever since.\p"
 	.string "HALCYON's doctor says it's\n"
 	.string "stress.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Gardenshade_Clinic_EventScript_Patient_Burn2::
+	msgbox Gardenshade_Clinic_Text_PatientBurn2, MSGBOX_NPC
+	end
+
+Gardenshade_Clinic_EventScript_Patient_Seal2::
+	msgbox Gardenshade_Clinic_Text_PatientSeal2, MSGBOX_NPC
+	end
+
+Gardenshade_Clinic_Text_PatientBurn2:
+	.string "The HALCYON doctor's gone. The\n"
+	.string "Covenant medic says it was never\l"
+	.string "stress.\p"
+	.string "At least somebody said it.$"
+
+Gardenshade_Clinic_Text_PatientSeal2:
+	.string "They found my shift on the\n"
+	.string "soil-truck logs. The city's\l"
+	.string "paying for my treatment.\p"
+	.string "My hair's coming back grey. I'll\n"
+	.string "take grey.$"
+
+@ <<< requiem towns 2

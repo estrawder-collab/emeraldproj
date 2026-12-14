@@ -17,6 +17,8 @@ HalcyonSpire_Clinic_EventScript_Nurse::
 	end
 
 HalcyonSpire_Clinic_EventScript_Patient::
+	goto_if_set FLAG_REQUIEM_BURN, HalcyonSpire_Clinic_EventScript_Patient_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, HalcyonSpire_Clinic_EventScript_Patient_Seal2  @ requiem2
 	msgbox HalcyonSpire_Clinic_Text_Patient, MSGBOX_NPC
 	end
 
@@ -34,3 +36,27 @@ HalcyonSpire_Clinic_Text_Aide:
 	.string "We treat anyone with a HALCYON\n"
 	.string "resident card. Oh, you don't have\l"
 	.string "one? ...I'll pretend I didn't see.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+HalcyonSpire_Clinic_EventScript_Patient_Burn2::
+	msgbox HalcyonSpire_Clinic_Text_PatientBurn2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Clinic_EventScript_Patient_Seal2::
+	msgbox HalcyonSpire_Clinic_Text_PatientSeal2, MSGBOX_NPC
+	end
+
+HalcyonSpire_Clinic_Text_PatientBurn2:
+	.string "They sent half the medicine to\n"
+	.string "the KILN. Took the shelves with\l"
+	.string "it. I'm not complaining.$"
+
+HalcyonSpire_Clinic_Text_PatientSeal2:
+	.string "Every clinic gets the same\n"
+	.string "medicine now. The KILN got\l"
+	.string "bandages AND prayers, plus\l"
+	.string "everything we have.$"
+
+@ <<< requiem towns 2

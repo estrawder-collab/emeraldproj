@@ -673,6 +673,78 @@ void AshenMT_CheckWonderTrade(void)
     gSpecialVar_Result = (others > 0);
 }
 
+// Ashen Requiem: Wonder Trade by badge tier (round 14). Only first-stage species are drawn and they are evolved as far
+// as the traded POKeMON's level allows (level evolutions at their level, stones / trade / others from 36), so a
+// level 12 trade never hands over a GARCHOMP. Before the League: no legendary, mythical, Ultra Beast or Paradox
+// POKeMON, and the base stat total is capped by badges (330 with none, +40 a badge). After it, anything goes.
+static u32 WonderTradeBadges(void)
+{
+    u32 i, n = 0;
+    for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
+        n += FlagGet(i);
+    n += FlagGet(FLAG_BADGE09_GET) + FlagGet(FLAG_BADGE10_GET);
+    return n;
+}
+
+static void MarkEvolutionTargets(u8 *evolved)
+{
+    u32 s, i;
+    for (s = 1; s < NUM_SPECIES; s++)
+    {
+        const struct Evolution *evo;
+        if (!IsSpeciesEnabled(s))
+            continue;
+        evo = GetSpeciesEvolutions(s);
+        if (evo == NULL)
+            continue;
+        for (i = 0; evo[i].method != EVOLUTIONS_END; i++)
+        {
+            u32 t = evo[i].targetSpecies;
+            if (t != SPECIES_NONE && t < NUM_SPECIES && evo[i].method != EVO_NONE)
+                evolved[t / 8] |= 1 << (t % 8);
+        }
+    }
+}
+
+static enum Species WonderTradeEvolve(enum Species species, u32 level)
+{
+    u32 step, i;
+    for (step = 0; step < 3; step++)
+    {
+        const struct Evolution *evo = GetSpeciesEvolutions(species);
+        enum Species next = SPECIES_NONE;
+        if (evo == NULL)
+            break;
+        for (i = 0; evo[i].method != EVOLUTIONS_END; i++)
+        {
+            bool32 ok = FALSE;
+            if (evo[i].method == EVO_LEVEL)
+                ok = (evo[i].param != 0) ? (level >= evo[i].param) : (level >= 36);
+            else if (evo[i].method == EVO_ITEM || evo[i].method == EVO_TRADE)
+                ok = (level >= 36);
+            if (ok && evo[i].targetSpecies != SPECIES_NONE && IsSpeciesEnabled(evo[i].targetSpecies))
+            {
+                next = evo[i].targetSpecies;
+                break;
+            }
+        }
+        if (next == SPECIES_NONE)
+            break;
+        species = next;
+    }
+    return species;
+}
+
+static bool32 WonderTradeFitsTier(enum Species species, u32 badges, bool32 champion)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+    if (champion)
+        return TRUE;
+    if (info->isRestrictedLegendary || info->isSubLegendary || info->isMythical || info->isUltraBeast || info->isParadox)
+        return FALSE;
+    return GetSpeciesBaseStatTotal(species) <= 330 + 40 * badges;
+}
+
 // Swaps the selected POKéMON for a random one at the same level. STR_VAR_2 = what you got.
 void AshenMT_DoWonderTrade(void)
 {
@@ -682,18 +754,29 @@ void AshenMT_DoWonderTrade(void)
     enum Species species = SPECIES_NONE;
     u32 tries;
 
-    for (tries = 0; tries < 2000; tries++)
+    u8 *evolved = AllocZeroed(NUM_SPECIES / 8 + 1);
+    u32 badges = WonderTradeBadges();
+    bool32 champion = FlagGet(FLAG_IS_CHAMPION);
+
+    MarkEvolutionTargets(evolved);
+    for (tries = 0; tries < 3000; tries++)
     {
         enum Species candidate = 1 + Random() % (NUM_SPECIES - 1);
         u32 mono = AshenPW_MonoType(); // Ashen Requiem: password mono<type>
-        if (mono != TYPE_NONE && tries < 1990 && GetSpeciesType(candidate, 0) != mono && GetSpeciesType(candidate, 1) != mono)
+        bool32 loose = (tries >= 2900); // give up on the tier rules rather than loop forever
+        if (!IsPickableSpecies(candidate))
             continue;
-        if (IsPickableSpecies(candidate))
-        {
-            species = candidate;
-            break;
-        }
+        if (!loose && (evolved[candidate / 8] & (1 << (candidate % 8))))
+            continue; // only first stages are drawn; they grow into what the level allows
+        candidate = WonderTradeEvolve(candidate, level);
+        if (mono != TYPE_NONE && tries < 2990 && GetSpeciesType(candidate, 0) != mono && GetSpeciesType(candidate, 1) != mono)
+            continue;
+        if (!loose && !WonderTradeFitsTier(candidate, badges, champion))
+            continue;
+        species = candidate;
+        break;
     }
+    Free(evolved);
     if (species == SPECIES_NONE)
         species = SPECIES_ZIGZAGOON;
 

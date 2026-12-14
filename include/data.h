@@ -322,8 +322,12 @@ static inline const struct StartingStatuses GetTrainerStartingStatusFromId(u16 t
     return GetTrainerStructFromId(trainerId)->startingStatus;
 }
 
+bool32 AshenCircuitForceDoubles(void); // Ashen Requiem: CIRCUIT DOUBLES
+
 static inline const enum TrainerBattleType GetTrainerBattleType(u16 trainerId)
 {
+    if (AshenCircuitForceDoubles() && GetTrainerStructFromId(trainerId)->partySize >= 2)
+        return TRAINER_BATTLE_TYPE_DOUBLES;
     return GetTrainerStructFromId(trainerId)->battleType;
 }
 

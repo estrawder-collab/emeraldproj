@@ -81,6 +81,8 @@ Gardenshade_EventScript_Gardener::
 	end
 
 Gardenshade_EventScript_Twin::
+	goto_if_set FLAG_REQUIEM_BURN, Gardenshade_EventScript_Twin_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Gardenshade_EventScript_Twin_Seal2  @ requiem2
 	msgbox Gardenshade_Text_Twin, MSGBOX_NPC
 	end
 
@@ -1043,3 +1045,27 @@ Gardenshade_Text_GreenAlbaDone:
 	.string "seeds now. That's how it starts.$"
 
 @ <<< green
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Gardenshade_EventScript_Twin_Burn2::
+	msgbox Gardenshade_Text_TwinBurn2, MSGBOX_NPC
+	end
+
+Gardenshade_EventScript_Twin_Seal2::
+	msgbox Gardenshade_Text_TwinSeal2, MSGBOX_NPC
+	end
+
+Gardenshade_Text_TwinBurn2:
+	.string "Mama says the flowers woke up and\n"
+	.string "went north with the Covenant.\p"
+	.string "I don't think that's how flowers\n"
+	.string "work.$"
+
+Gardenshade_Text_TwinSeal2:
+	.string "The flowers woke up! Mama cried.\n"
+	.string "Then I cried. Then we picked\l"
+	.string "some.$"
+
+@ <<< requiem towns 2

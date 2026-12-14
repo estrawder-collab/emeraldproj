@@ -29,6 +29,8 @@ Gardenshade_Mart_Items:
 	pokemartlistend
 
 Gardenshade_Mart_EventScript_Shopper::
+	goto_if_set FLAG_REQUIEM_BURN, Gardenshade_Mart_EventScript_Shopper_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Gardenshade_Mart_EventScript_Shopper_Seal2  @ requiem2
 	msgbox Gardenshade_Mart_Text_Shopper, MSGBOX_NPC
 	end
 
@@ -37,3 +39,25 @@ Gardenshade_Mart_Text_Shopper:
 	.string "stocking them.\p"
 	.string "Nothing planted here comes up\n"
 	.string "anymore.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Gardenshade_Mart_EventScript_Shopper_Burn2::
+	msgbox Gardenshade_Mart_Text_ShopperBurn2, MSGBOX_NPC
+	end
+
+Gardenshade_Mart_EventScript_Shopper_Seal2::
+	msgbox Gardenshade_Mart_Text_ShopperSeal2, MSGBOX_NPC
+	end
+
+Gardenshade_Mart_Text_ShopperBurn2:
+	.string "Still no seed packets. The\n"
+	.string "Covenant says plant in ash, and\l"
+	.string "wait.$"
+
+Gardenshade_Mart_Text_ShopperSeal2:
+	.string "SEED PACKETS! A whole rack! I\n"
+	.string "bought one of everything.$"
+
+@ <<< requiem towns 2

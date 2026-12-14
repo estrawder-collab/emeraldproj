@@ -17,6 +17,8 @@ Skyway_Clinic_EventScript_Nurse::
 	end
 
 Skyway_Clinic_EventScript_OldPilot::
+	goto_if_set FLAG_REQUIEM_BURN, Skyway_Clinic_EventScript_OldPilot_Burn2  @ requiem2
+	goto_if_set FLAG_REQUIEM_SEAL, Skyway_Clinic_EventScript_OldPilot_Seal2  @ requiem2
 	msgbox Skyway_Clinic_Text_OldPilot, MSGBOX_NPC
 	end
 
@@ -37,3 +39,26 @@ Skyway_Clinic_Text_Girl:
 	.string "feel better. The doctor says\l"
 	.string "that's just in my head.\p"
 	.string "I'll take it anyway.$"
+
+@ >>> requiem towns 2
+@ Burn/Seal lines for townsfolk (tools/ashen/gen_postgame_towns2.py)
+
+Skyway_Clinic_EventScript_OldPilot_Burn2::
+	msgbox Skyway_Clinic_Text_OldPilotBurn2, MSGBOX_NPC
+	end
+
+Skyway_Clinic_EventScript_OldPilot_Seal2::
+	msgbox Skyway_Clinic_Text_OldPilotSeal2, MSGBOX_NPC
+	end
+
+Skyway_Clinic_Text_OldPilotBurn2:
+	.string "SKYE took her plane up the day\n"
+	.string "the CORE burned. Flew right over\l"
+	.string "it. Said she had to see it go.$"
+
+Skyway_Clinic_Text_OldPilotSeal2:
+	.string "SKYE's flying again. Mail runs,\n"
+	.string "every morning. She says it's the\l"
+	.string "first job she ever chose.$"
+
+@ <<< requiem towns 2
