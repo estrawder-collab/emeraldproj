@@ -236,6 +236,18 @@ static bool32 AshenReturnLineCaught(u32 i)
 }
 
 // VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+// Ashen Requiem: the quest markers ask whether Odalys has a caught line to pay for (round 23)
+bool32 AshenReturnHasUnpaid(void)
+{
+    u32 i, v = VarGet(VAR_ASHEN_RETURN);
+    if (!(v & 0x8000) || (v & 0x4000))
+        return FALSE;
+    for (i = 0; i < ASHEN_RETURN_COUNT; i++)
+        if (AshenReturnLineCaught(i) && !((v >> i) & 1))
+            return TRUE;
+    return FALSE;
+}
+
 void AshenReturnTest(void)
 {
     gSpecialVar_Result = (VarGet(VAR_ASHEN_RETURN) >> gSpecialVar_0x8004) & 1;

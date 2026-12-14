@@ -24,6 +24,7 @@
 #include "fishing.h"
 #include "fldeff.h"
 #include "follower_npc.h"
+#include "wild_encounter_ow.h"
 #include "item.h"
 #include "item_menu.h"
 #include "item_use.h"
@@ -291,6 +292,31 @@ void ItemUseOutOfBattle_GeigerToggle(u8 taskId)
     {
         PlaySE(SE_PC_OFF);
         text = sText_GeigerOff;
+    }
+    if (!gTasks[taskId].data[2]) // pressed SELECT in the overworld
+        DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
+    else
+        DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
+}
+
+// Ashen Requiem: REPEL CENSER (round 23). An endless repel: while lit (VAR_ASHEN_TOGGLES bit 1) no overworld POKeMON spawn
+// and the ones about scatter; fishing, Rock Smash, DexNav searches and scripted battles still work.
+void ItemUseOutOfBattle_RepelCenser(u8 taskId)
+{
+    static const u8 sText_CenserOn[] = _("The REPEL CENSER smoulders.\nWild POKéMON keep their distance.{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_CenserOff[] = _("The REPEL CENSER goes out.{PAUSE_UNTIL_PRESS}");
+    const u8 *text;
+    VarSet(VAR_ASHEN_TOGGLES, VarGet(VAR_ASHEN_TOGGLES) ^ 2);
+    if (VarGet(VAR_ASHEN_TOGGLES) & 2)
+    {
+        PlaySE(SE_REPEL);
+        DespawnAllOverworldWildEncounters(OWE_GENERATED, 0);
+        text = sText_CenserOn;
+    }
+    else
+    {
+        PlaySE(SE_PC_OFF);
+        text = sText_CenserOff;
     }
     if (!gTasks[taskId].data[2]) // pressed SELECT in the overworld
         DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);

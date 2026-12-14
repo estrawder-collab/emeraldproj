@@ -758,7 +758,7 @@ void AshenDustStormNow(void)
 // sprites go first. Called from OverworldBasic before the spawners.
 static bool32 IsDecorTag(u16 tag)
 {
-    return tag >= 0x117B && tag <= 0x1185 && tag != 0x117F; // 0x117F = the Geiger marks, which mean something
+    return tag >= 0x117B && tag <= 0x1185 && tag != 0x117F; // 0x117F = the Geiger marks, which mean something (and 0x1186, the quest marks)
 }
 
 void AshenDecorSpriteBudget(void)

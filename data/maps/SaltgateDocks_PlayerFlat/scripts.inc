@@ -14,6 +14,10 @@ SaltgateDocks_PlayerFlat_EventScript_Landlady::
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateTownMap
 	checkitem ITEM_FIELD_JOURNAL
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateJournal
+	goto_if_lt VAR_ASHEN_STORY, 4, SaltgateDocks_PlayerFlat_EventScript_Rest
+	checkitem ITEM_REPEL_CENSER
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_Censer
+SaltgateDocks_PlayerFlat_EventScript_Rest::
 	msgbox SaltgateDocks_PlayerFlat_Text_Rest, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
@@ -25,6 +29,14 @@ SaltgateDocks_PlayerFlat_EventScript_Landlady::
 SaltgateDocks_PlayerFlat_EventScript_LateTownMap::
 	msgbox SaltgateDocks_PlayerFlat_Text_LateTownMap, MSGBOX_DEFAULT
 	giveitem ITEM_TOWN_MAP
+	release
+	end
+
+@ Ashen Requiem: the REPEL CENSER (round 23), from the first badge on.
+SaltgateDocks_PlayerFlat_EventScript_Censer::
+	msgbox SaltgateDocks_PlayerFlat_Text_Censer, MSGBOX_DEFAULT
+	giveitem ITEM_REPEL_CENSER
+	msgbox SaltgateDocks_PlayerFlat_Text_CenserHow, MSGBOX_DEFAULT
 	release
 	end
 
@@ -367,3 +379,15 @@ SaltgateDocks_PlayerFlat_Text_DecorBack:
 	.string "BACK$"
 
 @ <<< decor
+
+SaltgateDocks_PlayerFlat_Text_Censer:
+	.string "Before you head out again, take my\n"
+	.string "old censer. We burned bitter ash\l"
+	.string "in it to keep the strays off the\l"
+	.string "washing.$"
+
+SaltgateDocks_PlayerFlat_Text_CenserHow:
+	.string "Light it from your BAG, or SELECT,\n"
+	.string "and no wild POKéMON come near.\p"
+	.string "Put it out again when you want to\n"
+	.string "find some. It never burns down.$"

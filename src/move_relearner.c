@@ -81,6 +81,7 @@ static EWRAM_DATA struct {
 
 EWRAM_DATA enum MoveRelearnerStates gMoveRelearnerState = MOVE_RELEARNER_LEVEL_UP_MOVES;
 EWRAM_DATA enum RelearnMode gRelearnMode = RELEARN_MODE_NONE;
+EWRAM_DATA bool8 gAshenRelearnFromParty = FALSE; // Ashen Requiem: opened from the party menu's RELEARN
 // Ashen Requiem: set by Mon Tools (AshenMT_SetRelearnAll) for one relearner visit: the list holds every move the
 // POKeMON can learn (all level-up moves at any level incl. pre-evolutions, egg moves, every compatible TM/HM
 // whether or not it's in the bag, tutor moves). Cleared when the relearner closes.
@@ -575,7 +576,12 @@ static void Task_MoveRelearner_Quit(u8 taskId)
     if (gPaletteFade.active)
         return;
 
-    if (gInitialSummaryScreenCallback != NULL)
+    if (gAshenRelearnFromParty)
+    {
+        gAshenRelearnFromParty = FALSE;
+        SetMainCallback2(CB2_ReturnToPartyMenuFromSummaryScreen);
+    }
+    else if (gInitialSummaryScreenCallback != NULL)
     {
         if (gRelearnMode == RELEARN_MODE_PSS_PAGE_CONTEST_MOVES)
             ShowPokemonSummaryScreen(SUMMARY_MODE_RELEARNER_CONTEST, gParties[B_TRAINER_PLAYER], gTasks[taskId].tPartyIndex, gPartiesCount[B_TRAINER_PLAYER] - 1, gInitialSummaryScreenCallback);

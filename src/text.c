@@ -1341,7 +1341,8 @@ static u16 RenderText(struct TextPrinter *textPrinter)
         if (textPrinter->delayCounter && textPrinter->textSpeed)
         {
             textPrinter->delayCounter--;
-            if (gTextFlags.canABSpeedUpPrint && (JOY_NEW(A_BUTTON | B_BUTTON)))
+            // Ashen Requiem: in battle, holding B prints at full speed too (round 23)
+            if (gTextFlags.canABSpeedUpPrint && (JOY_NEW(A_BUTTON | B_BUTTON) || (gMain.inBattle && JOY_HELD(B_BUTTON))))
             {
                 textPrinter->hasPrintBeenSpedUp = TRUE;
                 textPrinter->delayCounter = 0;

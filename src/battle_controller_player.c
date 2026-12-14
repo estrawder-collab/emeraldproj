@@ -1859,9 +1859,40 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
         struct Pokemon *mon = GetBattlerMon(battler);
         type = CheckDynamicMoveType(mon, move, battler, MON_IN_BATTLE);
     }
+    // Ashen Requiem: MOVE POWER PREVIEW (round 23). The type box reads "FIRE    PW 135": the type, then the move's power
+    // with same-type bonus (x1.5, x2 with Adaptability) already in. Status and variable-power moves show "--".
+    txtPtr = gDisplayedStringBattle;
     end = StringCopy(txtPtr, gTypesInfo[type].name);
-
-    PrependFontIdToFit(txtPtr, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE) - 25);
+    end = PrependFontIdToFit(txtPtr, end, FONT_NORMAL, 30);
+    {
+        u32 pwr = GetMovePower(move);
+        *end++ = EXT_CTRL_CODE_BEGIN;
+        *end++ = EXT_CTRL_CODE_CLEAR_TO;
+        *end++ = 31;
+        *end++ = EXT_CTRL_CODE_BEGIN;
+        *end++ = EXT_CTRL_CODE_FONT;
+        *end++ = FONT_SMALL_NARROW;
+        *end++ = CHAR_P;
+        *end++ = CHAR_W;
+        *end++ = EXT_CTRL_CODE_BEGIN;
+        *end++ = EXT_CTRL_CODE_FONT;
+        *end++ = FONT_NORMAL;
+        *end++ = EXT_CTRL_CODE_BEGIN;
+        *end++ = EXT_CTRL_CODE_CLEAR_TO;
+        *end++ = 41;
+        if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS || pwr <= 1)
+        {
+            *end++ = CHAR_HYPHEN;
+            *end++ = CHAR_HYPHEN;
+            *end = EOS;
+        }
+        else
+        {
+            if (type != TYPE_MYSTERY && IS_BATTLER_OF_TYPE(battler, type))
+                pwr = GetBattlerAbility(battler) == ABILITY_ADAPTABILITY ? pwr * 2 : pwr * 3 / 2;
+            end = ConvertIntToDecimalStringN(end, pwr, STR_CONV_MODE_LEFT_ALIGN, 3);
+        }
+    }
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
 }
 

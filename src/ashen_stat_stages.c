@@ -13,6 +13,8 @@
 #include "constants/rgb.h"
 #include "constants/items.h"
 #include "item.h"
+#include "pokedex.h"
+#include "pokemon.h"
 
 #define TAG_STAT_STAGE_TILES 0xD7A0 // + battler
 #define TAG_STAT_STAGE_PAL   0xD7AF
@@ -23,6 +25,7 @@ enum { C_CLEAR, C_BOX, C_UP, C_DOWN, C_EDGE };
 
 static const u16 sStatStagePal[16] = {
     RGB(0, 0, 0), RGB(6, 4, 4), RGB(14, 28, 13), RGB(31, 14, 11), RGB(13, 10, 9), RGB(31, 25, 10),
+    RGB(30, 28, 22), RGB(29, 9, 6), RGB(4, 3, 3),
 };
 
 // 3x5 glyphs, rows top to bottom, bit 2 = left column
@@ -228,28 +231,53 @@ extern u16 gBallToDisplay;
 #define sCatchPct data[3]
 #define sCatchTimer data[4]
 
-static void DrawCatch(struct Sprite *sprite, u32 pct)
+// CAUGHT MARKER (round 23): a small ember-and-parchment ball after the plate when this species is already caught,
+// shown even without a ball in the bag. 'O' outline, 'R' ember top, 'W' parchment bottom.
+static const char sOwnedBall[7][8] = {
+    "..OOO..", ".ORRRO.", "ORRRRRO", "OOOWOOO", "OWWWWWO", ".OWWWO.", "..OOO..",
+};
+
+#define C_WHITE 6
+#define C_BALL  7
+#define C_DARK  8
+#define NO_PCT  0xFF
+
+static void DrawCatch(struct Sprite *sprite, u32 pct, bool32 owned)
 {
     u8 pix[8 * STRIP_W];
     u8 tiles[8 * 32] ALIGNED(4);
-    u32 i, j, x, w;
+    u32 i, j, x, w = 0;
     u8 col = pct >= 50 ? C_UP : (pct >= 15 ? C_EDGE + 1 : C_DOWN);
     memset(pix, C_CLEAR, sizeof(pix));
-    w = 4 * 5 + 3 + (pct >= 100 ? 3 : pct >= 10 ? 2 : 1) * 4 + 4 + 3;
-    for (j = 0; j < 8; j++)
-        for (i = 0; i < w; i++)
-            if (!((j == 0 || j == 7) && (i == 0 || i == w - 1)))
-                pix[j * STRIP_W + i] = (j == 0 || j == 7 || i == 0 || i == w - 1) ? C_EDGE : C_BOX;
-    x = 2;
-    PutGlyph(pix, x, sGlyphs['C' - 'A'], col); x += 4;
-    PutGlyph(pix, x, sGlyphs['A' - 'A'], col); x += 4;
-    PutGlyph(pix, x, sGlyphs['T' - 'A'], col); x += 4;
-    PutGlyph(pix, x, sGlyphs['C' - 'A'], col); x += 4;
-    PutGlyph(pix, x, sGlyphH, col); x += 7;
-    if (pct >= 100) { PutGlyph(pix, x, sNum[1], col); x += 4; }
-    if (pct >= 10) { PutGlyph(pix, x, sNum[(pct / 10) % 10], col); x += 4; }
-    PutGlyph(pix, x, sNum[pct % 10], col); x += 4;
-    PutGlyph(pix, x, sPercent, col);
+    if (pct != NO_PCT)
+    {
+        w = 4 * 5 + 3 + (pct >= 100 ? 3 : pct >= 10 ? 2 : 1) * 4 + 4 + 3;
+        for (j = 0; j < 8; j++)
+            for (i = 0; i < w; i++)
+                if (!((j == 0 || j == 7) && (i == 0 || i == w - 1)))
+                    pix[j * STRIP_W + i] = (j == 0 || j == 7 || i == 0 || i == w - 1) ? C_EDGE : C_BOX;
+        x = 2;
+        PutGlyph(pix, x, sGlyphs['C' - 'A'], col); x += 4;
+        PutGlyph(pix, x, sGlyphs['A' - 'A'], col); x += 4;
+        PutGlyph(pix, x, sGlyphs['T' - 'A'], col); x += 4;
+        PutGlyph(pix, x, sGlyphs['C' - 'A'], col); x += 4;
+        PutGlyph(pix, x, sGlyphH, col); x += 7;
+        if (pct >= 100) { PutGlyph(pix, x, sNum[1], col); x += 4; }
+        if (pct >= 10) { PutGlyph(pix, x, sNum[(pct / 10) % 10], col); x += 4; }
+        PutGlyph(pix, x, sNum[pct % 10], col); x += 4;
+        PutGlyph(pix, x, sPercent, col);
+        w += 2;
+    }
+    if (owned)
+    {
+        for (j = 0; j < 7; j++)
+            for (i = 0; i < 7; i++)
+            {
+                char c = sOwnedBall[j][i];
+                if (c != '.')
+                    pix[(j + 1) * STRIP_W + w + i] = c == 'O' ? C_DARK : c == 'R' ? C_BALL : C_WHITE;
+            }
+    }
     for (i = 0; i < 8; i++)
         for (j = 0; j < 8; j++)
             for (x = 0; x < 4; x++)
@@ -262,22 +290,28 @@ static void SpriteCB_Catch(struct Sprite *sprite)
     struct Sprite *hb = &gSprites[sprite->sHealthbox];
     struct Sprite *partner = &gSprites[sprite->sPartner];
     u32 battler = sprite->sBattler;
-    bool32 show = IsBattlerAlive(battler) && gBallToDisplay != ITEM_NONE && CheckBagHasItem(gBallToDisplay, 1);
+    bool32 alive = IsBattlerAlive(battler);
+    bool32 show = alive && gBallToDisplay != ITEM_NONE && CheckBagHasItem(gBallToDisplay, 1);
 
-    if (show && (sprite->sCatchTimer++ & 7) == 0)
+    if ((sprite->sCatchTimer++ & 7) == 0)
     {
-        u32 pct = AshenCatchChance(battler, gBallToDisplay);
-        if (pct != (u16)sprite->sCatchPct)
+        u32 pct = show ? AshenCatchChance(battler, gBallToDisplay) : NO_PCT;
+        bool32 owned = alive && GetSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[battler].species), FLAG_GET_CAUGHT);
+        u32 key;
+        if (pct > 100)
+            pct = NO_PCT;
+        key = pct | (owned << 8);
+        if (key != (u16)sprite->sCatchPct)
         {
-            sprite->sCatchPct = pct;
-            DrawCatch(sprite, pct);
+            sprite->sCatchPct = key;
+            DrawCatch(sprite, pct, owned);
         }
     }
     sprite->x = hb->x - 32 + 16 + 24;   // clear of the R ball tab, under the stat tags
     sprite->y = hb->y + 16 + 5 + 9;
     sprite->x2 = hb->x2;
     sprite->y2 = hb->y2;
-    sprite->invisible = hb->invisible || !show || (u16)sprite->sCatchPct > 100;
+    sprite->invisible = hb->invisible || !alive || (u16)sprite->sCatchPct == NO_PCT || (u16)sprite->sCatchPct == 0xFFFF;
     partner->x = sprite->x + 32;
     partner->y = sprite->y;
     partner->x2 = sprite->x2;

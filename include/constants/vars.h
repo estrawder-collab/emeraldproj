@@ -103,6 +103,7 @@
 #define VAR_OLDALE_TOWN_STATE                            0x4051
 #define VAR_ASHEN_VIGIL                                  0x4052 // Ashen Requiem: THE VIGIL (lit 0-5, paid 8-13, done 14, started 15)
 #define VAR_LAVARIDGE_TOWN_STATE                         0x4053
+#define VAR_ASHEN_BAG_LAST                               0x4053 // Ashen Requiem: the bag item last picked (round 23)
 #define VAR_CURRENT_SECRET_BASE                          0x4054 // was probably allocated for VAR_FALLARBOR_TOWN_STATE at one point
 #define VAR_ASHEN_GLASS                                  0x4055 // Ashen Requiem: THE ROSE WINDOW (panels 0-5, paid 8-13, done 14)
 #define VAR_CIRCUIT_BEST_DOUBLES                         0x4056 // Ashen Requiem: best Ashen Circuit doubles streak

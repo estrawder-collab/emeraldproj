@@ -1084,6 +1084,7 @@ enum __attribute__((packed)) Item
     ITEM_SIGNAL_FLARE = 895, // Ashen Requiem: Fly without a POKeMON (ashen_field_tools.c)
     ITEM_PIRATE_RADIO = 896, // Ashen Requiem: LANTERN 88 broadcasts (tools/ashen/gen_radio.py)
     ITEM_PRESS_CAMERA = 897, // Ashen Requiem: the photo safari (tools/ashen/gen_safari.py)
+    ITEM_REPEL_CENSER = 898, // Ashen Requiem: endless repel toggle (round 23, VAR_ASHEN_TOGGLES bit 1)
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

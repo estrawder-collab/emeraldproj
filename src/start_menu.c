@@ -176,7 +176,17 @@ static const struct WindowTemplate sWindowTemplate_AshenObjective = {
     .paletteNum = 15,
     .baseBlock = 0x8 + 13 * 6
 };
+static const struct WindowTemplate sWindowTemplate_AshenDaily = {
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 9,
+    .width = 13,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x8 + 13 * 6 + 19 * 4
+};
 EWRAM_DATA static u8 sAshenInfoWindowId = 0;
+EWRAM_DATA static u8 sAshenDailyWindowId = 0;
 EWRAM_DATA static u8 sAshenObjectiveWindowId = 0;
 EWRAM_DATA static bool8 sAshenInfoShown = FALSE;   // EWRAM starts zeroed, so a flag rather than WINDOW_NONE
 static const u8 sText_AshenInfoBadges[] = _("BADGES {STR_VAR_1}/10   {STR_VAR_2}");
@@ -527,6 +537,48 @@ static const u8 *AshenObjectiveText(void)
     return sAshenObjectiveFinale;
 }
 
+// Ashen Requiem: DAILY CHECKLIST (round 23). A box between the field notes and the objective lists the daily things the
+// story has opened, three columns of three: still to do in dark ink, done today in light grey.
+struct AshenDaily { const u8 *name; u16 flag; u8 story; };
+static const struct AshenDaily sAshenDailies[] = {
+    {COMPOUND_STRING("CODE"),   FLAG_DAILY_ASHEN_CODE,          5},
+    {COMPOUND_STRING("DIG"),    FLAG_DAILY_ASHEN_DIG,          12},
+    {COMPOUND_STRING("SEED"),   FLAG_DAILY_ASHEN_GREENHOUSE,   11},
+    {COMPOUND_STRING("RAFFLE"), FLAG_DAILY_PICKED_LOTO_TICKET, 15},
+    {COMPOUND_STRING("JOB"),    FLAG_DAILY_ASHEN_JOB,          17},
+    {COMPOUND_STRING("WEIGH"),  FLAG_DAILY_ASHEN_FISH,        20},
+    {COMPOUND_STRING("BOUT"),   FLAG_DAILY_ASHEN_CHALLENGE,    21},
+    {COMPOUND_STRING("BUGS"),   FLAG_DAILY_ASHEN_BUG,          23},
+};
+
+static void ShowAshenDailyWindow(void)
+{
+    static const u8 sOpen[3] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+    static const u8 sDone[3] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE};
+    u32 story = VarGet(VAR_ASHEN_STORY), i, n = 0;
+
+    sAshenDailyWindowId = WINDOW_NONE;
+    for (i = 0; i < ARRAY_COUNT(sAshenDailies); i++)
+    {
+        if (story < sAshenDailies[i].story)
+            continue;
+        if (sAshenDailies[i].flag == FLAG_DAILY_ASHEN_GREENHOUSE && !(VarGet(VAR_ASHEN_GREENHOUSE) & 1))
+            continue;
+        if (n == 0)
+        {
+            sAshenDailyWindowId = AddWindow(&sWindowTemplate_AshenDaily);
+            PutWindowTilemap(sAshenDailyWindowId);
+            DrawStdWindowFrame(sAshenDailyWindowId, FALSE);
+            FillWindowPixelBuffer(sAshenDailyWindowId, PIXEL_FILL(1));
+        }
+        AddTextPrinterParameterized3(sAshenDailyWindowId, FONT_SMALL_NARROW, 2 + (n / 3) * 34, 1 + (n % 3) * 10,
+                                     FlagGet(sAshenDailies[i].flag) ? sDone : sOpen, TEXT_SKIP_DRAW, sAshenDailies[i].name);
+        n++;
+    }
+    if (sAshenDailyWindowId != WINDOW_NONE)
+        CopyWindowToVram(sAshenDailyWindowId, COPYWIN_GFX);
+}
+
 static void ShowAshenObjectiveWindow(void)
 {
     sAshenObjectiveWindowId = AddWindow(&sWindowTemplate_AshenObjective);
@@ -535,6 +587,7 @@ static void ShowAshenObjectiveWindow(void)
     FillWindowPixelBuffer(sAshenObjectiveWindowId, PIXEL_FILL(1));
     AddTextPrinterParameterized(sAshenObjectiveWindowId, FONT_NARROW, AshenObjectiveText(), 2, 1, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(sAshenObjectiveWindowId, COPYWIN_GFX);
+    ShowAshenDailyWindow();
 }
 
 static void ShowPyramidFloorWindow(void)
@@ -557,11 +610,18 @@ static void RemoveExtraStartMenuWindows(void)
     if (sAshenInfoShown)
     {
         ClearStdWindowAndFrameToTransparent(sAshenInfoWindowId, FALSE);
-        CopyWindowToVram(sAshenInfoWindowId, COPYWIN_GFX);
+        CopyWindowToVram(sAshenInfoWindowId, COPYWIN_FULL);
         RemoveWindow(sAshenInfoWindowId);
         ClearStdWindowAndFrameToTransparent(sAshenObjectiveWindowId, FALSE);
-        CopyWindowToVram(sAshenObjectiveWindowId, COPYWIN_GFX);
+        CopyWindowToVram(sAshenObjectiveWindowId, COPYWIN_FULL);
         RemoveWindow(sAshenObjectiveWindowId);
+        if (sAshenDailyWindowId != WINDOW_NONE)
+        {
+            ClearStdWindowAndFrameToTransparent(sAshenDailyWindowId, FALSE);
+            CopyWindowToVram(sAshenDailyWindowId, COPYWIN_FULL);
+            RemoveWindow(sAshenDailyWindowId);
+            sAshenDailyWindowId = WINDOW_NONE;
+        }
         sAshenInfoShown = FALSE;
     }
     if (GetSafariZoneFlag())
@@ -1136,6 +1196,9 @@ static u8 SaveConfirmSaveCallback(void)
 {
     ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
     RemoveStartMenuWindow();
+    // Ashen Requiem: the field notes, objective and daily boxes go too (the save info box only covered part of them)
+    if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
+        RemoveExtraStartMenuWindows();
     ShowSaveInfoWindow();
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)

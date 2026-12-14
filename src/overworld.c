@@ -1899,6 +1899,7 @@ void AshenGeigerUpdate(void);
 void AshenLeavesUpdate(void);
 void AshenHeatShimmerUpdate(void);
 void AshenNeonUpdate(void);
+void AshenQuestMarksUpdate(void);
 
 static void OverworldBasic(void)
 {
@@ -1916,6 +1917,7 @@ static void OverworldBasic(void)
     AshenLeavesUpdate();
     AshenHeatShimmerUpdate();
     AshenNeonUpdate();
+    AshenQuestMarksUpdate();
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();

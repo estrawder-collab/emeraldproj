@@ -325,5 +325,6 @@ int main(int argc, char **argv)
         else printf("unknown %s\n", op);
         fflush(stdout);
     }
+    core->deinit(core);   // writes the save data back to the .sav file
     return 0;
 }

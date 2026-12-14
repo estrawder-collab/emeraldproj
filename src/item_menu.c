@@ -656,6 +656,50 @@ void QuizLadyOpenBagMenu(void)
     gSpecialVar_Result = FALSE;
 }
 
+// Ashen Requiem: REMEMBER BAG SPOT (round 23). Within a session the bag already keeps each pocket's cursor; the item last
+// picked is kept in VAR_ASHEN_BAG_LAST (saved), so the first bag of a session (field or battle) opens on that pocket with
+// the cursor on that item, wherever sorting or use has moved it.
+static bool8 sAshenBagRestored;
+static bool8 sAshenBagPocketForced;
+
+static void AshenRestoreBagSpot(void)
+{
+    enum Item item = VarGet(VAR_ASHEN_BAG_LAST);
+    u32 pocket, i, rows;
+
+    if (sAshenBagRestored)
+        return;
+    if (gBagPosition.location != ITEMMENULOCATION_FIELD && gBagPosition.location != ITEMMENULOCATION_BATTLE)
+        return;
+    sAshenBagRestored = TRUE;
+    if (item == ITEM_NONE || item >= ITEMS_COUNT || !CheckBagHasItem(item, 1))
+        return;
+    pocket = GetItemPocket(item);
+    if (pocket >= POCKETS_COUNT)
+        return;
+    if (sAshenBagPocketForced && pocket != gBagPosition.pocket)
+        return;
+    for (i = 0; i < gBagMenu->numItemStacks[pocket]; i++)
+    {
+        if (GetBagItemIdAndQuantity(pocket, i).itemId == item)
+        {
+            rows = gBagMenu->numShownItems[pocket];
+            gBagPosition.pocket = pocket;
+            if (rows == 0 || i < rows)
+            {
+                gBagPosition.scrollPosition[pocket] = 0;
+                gBagPosition.cursorPosition[pocket] = i;
+            }
+            else
+            {
+                gBagPosition.scrollPosition[pocket] = i - rows + 1;
+                gBagPosition.cursorPosition[pocket] = rows - 1;
+            }
+            return;
+        }
+    }
+}
+
 void GoToBagMenu(u8 location, u8 pocket, MainCallback exitCallback)
 {
     gBagMenu = AllocZeroed(sizeof(*gBagMenu));
@@ -672,6 +716,7 @@ void GoToBagMenu(u8 location, u8 pocket, MainCallback exitCallback)
             gBagPosition.exitCallback = exitCallback;
         if (pocket < POCKETS_COUNT)
             gBagPosition.pocket = pocket;
+        sAshenBagPocketForced = (pocket < POCKETS_COUNT);
         if (gBagPosition.location == ITEMMENULOCATION_BERRY_TREE
          || gBagPosition.location == ITEMMENULOCATION_BERRY_BLENDER_CRUSH
          || gBagPosition.location == ITEMMENULOCATION_BERRY_TREE_MULCH
@@ -771,6 +816,7 @@ static bool8 SetupBagMenu(void)
         break;
     case 10:
         UpdatePocketItemLists();
+        AshenRestoreBagSpot();
         InitPocketListPositions();
         InitPocketScrollPositions();
         gMain.state++;
@@ -1389,6 +1435,8 @@ static void Task_BagMenu_HandleInput(u8 taskId)
                 tListPosition = listPosition;
                 gSpecialVar_ItemId = itemSlot.itemId;
                 tQuantity = itemSlot.quantity;
+                if (gBagPosition.location == ITEMMENULOCATION_FIELD || gBagPosition.location == ITEMMENULOCATION_BATTLE)
+                    VarSet(VAR_ASHEN_BAG_LAST, itemSlot.itemId);
                 sContextMenuFuncs[gBagPosition.location](taskId);
             }
             break;

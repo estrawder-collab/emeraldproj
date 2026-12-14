@@ -1500,6 +1500,13 @@ static void Cmd_printselectionstring(void)
     gBattleCommunication[MSG_DISPLAY] = MSG_DISPLAY_WAIT;
 }
 
+// Ashen Requiem: FASTER BATTLE TEXT (round 23). Holding B skips the pause after each battle message and the script's
+// fixed pauses (not in link or recorded battles).
+static bool32 AshenBattleSkipHeld(void)
+{
+    return JOY_HELD(B_BUTTON) && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED));
+}
+
 static void Cmd_waitmessage(void)
 {
     CMD_ARGS(u16 time);
@@ -1513,7 +1520,7 @@ static void Cmd_waitmessage(void)
         else
         {
             u16 toWait = cmd->time;
-            if (gTestRunnerHeadless)
+            if (gTestRunnerHeadless || AshenBattleSkipHeld())
                 gPauseCounterBattle = toWait;
             if (++gPauseCounterBattle >= toWait)
             {
@@ -2940,7 +2947,7 @@ static void Cmd_pause(void)
     if (gBattleControllerExecFlags == 0)
     {
         u16 value = cmd->frames;
-        if (gTestRunnerHeadless)
+        if (gTestRunnerHeadless || AshenBattleSkipHeld())
             gPauseCounterBattle = value;
         if (++gPauseCounterBattle >= value)
         {

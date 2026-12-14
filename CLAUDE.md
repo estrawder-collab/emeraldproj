@@ -873,6 +873,29 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   still full, the dummy slot gSprites[MAX_SPRITES] is returned (a crowded Burn Old Cinderhall crashed a map load).
   Harness lessons: give a species that learns the field move by level (`give 72 40` = Tentacool with Surf) to test cut-ins;
   byte-poking an encrypted party mon makes a Bad Egg (the game reads it between pokes); the start menu wraps (SAVE = 5 Downs).
+- Done: ROUND 23 (QoL only). CAUGHT MARKER (ashen_stat_stages.c DrawCatch): the catch strip under a wild foe's box adds an
+  ember-and-parchment ball when the species is caught, shown even with no ball in the bag. MOVE POWER PREVIEW
+  (MoveSelectionDisplayMoveType, battle_controller_player.c): the type box reads "Flying PW135" = power with STAB (x2 with
+  Adaptability), "--" for status / variable power. FASTER BATTLE TEXT: holding B prints battle text at full speed (text.c, in
+  battle) and skips waitmessage / pause (AshenBattleSkipHeld, battle_script_commands.c; not link/recorded). FONT FIX:
+  FONT_NARROWER's 'm' was 3 px and read as 'n' ("Hyper Bean"): redrawn 5 px wide, width 6 (latin_narrower.png, fonts.c).
+  RELEARN in the field party menu (MENU_RELEARN, shown when HasMoveToRelearn level-up): opens the relearner
+  (RELEARN_MODE_PSS_PAGE_BATTLE_MOVES) and comes back to the party menu (gAshenRelearnFromParty, move_relearner.c quit);
+  actions[] is 10 now and field moves are capped so the menu stays <= 9 rows. EVOLUTION INFO (pokemon_summary_screen.c
+  AshenAppendEvolutionLine): FIELD NOTES join nature + met level on one line when it fits and add "Evolves at Lv30." /
+  "Evolves with <item>" / "Evolves when it trusts you." / "Evolves with a LINKING CORD." / several ways / "Fully evolved."
+  REMEMBER BAG SPOT (item_menu.c AshenRestoreBagSpot): the item last picked (VAR_ASHEN_BAG_LAST 0x4053, was
+  VAR_LAVARIDGE_TOWN_STATE) puts the first bag of a session (field or battle) on its pocket and row. DAILY CHECKLIST
+  (start_menu.c ShowAshenDailyWindow, rows 9-12 between the field notes and the objective): CODE / DIG / SEED (once the
+  greenhouse is restored) / RAFFLE / JOB / WEIGH / BOUT / BUGS by story, dark = to do, light grey = done today. The save
+  path now removes the start-menu boxes too (SaveConfirmSaveCallback; the save info box only covered part of them).
+  QUEST MARKERS (src/ashen_quest_marks.c, tag 0x1186, NOT a decor tag, spawned while <= 58 sprites): a parchment "!" bobs
+  over Brigid, Ines (prints + safari), Pim, Odile, Mere, Ivo, Harte, Tamsin, Tomas when a find is unpaid or a finished
+  round's prize is waiting, and over Odalys when a caught line is unreported (AshenReturnHasUnpaid). REPEL CENSER
+  (ITEM_REPEL_CENSER 898, key item, ItemUseOutOfBattle_RepelCenser): VAR_ASHEN_TOGGLES bit 1 stops OWE spawns
+  (wild_encounter_ow.c) and scatters the ones about; fishing / Rock Smash / DexNav / scripted battles still work; the
+  LANDLADY gives it from story 4 on the next talk. "DAD's advice..." (gText_DadsAdvice) reworded.
+  hl.c now calls core->deinit at the end so in-game saves reach the .sav file (only the `save` mailbox did before).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1390,7 +1413,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL, 0x407C-0x4081 = bug contest / circuit points / ghost / registered items, 0x407B and 0x4074 = registered items now; 0x406F = VAR_ASHEN_REBUILD, 0x4071 / 0x4072 = safari, 0x4069 = VAR_ASHEN_TREASURE).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL, 0x407C-0x4081 = bug contest / circuit points / ghost / registered items, 0x407B and 0x4074 = registered items now; 0x406F = VAR_ASHEN_REBUILD, 0x4071 / 0x4072 = safari, 0x4069 = VAR_ASHEN_TREASURE, 0x4053 = VAR_ASHEN_BAG_LAST).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

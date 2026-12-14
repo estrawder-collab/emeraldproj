@@ -114,6 +114,7 @@ enum {
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
     MENU_NICKNAME, // Ashen Requiem: rename from the party menu
+    MENU_RELEARN,  // Ashen Requiem: relearn forgotten level-up moves (round 23)
     MENU_FIELD_MOVES
 };
 
@@ -189,7 +190,7 @@ struct PartyMenuInternal
     u32 spriteIdCancelPokeball:7;
     u32 messageId:14;
     u8 windowId[3];
-    u8 actions[8];
+    u8 actions[10];
     u8 numActions;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
@@ -460,6 +461,7 @@ static void BlitBitmapToPartyWindow_LeftColumn(u8, u8, u8, u8, u8, bool8);
 static void BlitBitmapToPartyWindow_RightColumn(u8, u8, u8, u8, u8, bool8);
 static void CursorCb_Summary(u8);
 static void CursorCb_Nickname(u8);
+static void CursorCb_Relearn(u8);
 static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
 static void CursorCb_Item(u8);
@@ -3050,9 +3052,12 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
     if (!InBattlePike())
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_NICKNAME);
+    if (!InBattlePike() && !GetMonData(&mons[slotId], MON_DATA_IS_EGG)
+     && HasMoveToRelearn(&mons[slotId].box, MOVE_RELEARNER_LEVEL_UP_MOVES))
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_RELEARN);
 
-    // Add field moves to action list
-    for (i = 0; i < MAX_MON_MOVES; i++)
+    // Add field moves to action list (Ashen Requiem: at most as many as still fit a 9-row menu with SWITCH/ITEM/CANCEL)
+    for (i = 0; i < MAX_MON_MOVES && sPartyMenuInternal->numActions < 6; i++)
     {
         for (j = 0; j != FIELD_MOVES_COUNT; j++)
         {
@@ -3245,6 +3250,27 @@ static void CursorCb_Nickname(u8 taskId)
 {
     PlaySE(SE_SELECT);
     sPartyMenuInternal->exitCallback = CB2_PartyNickname;
+    Task_ClosePartyMenu(taskId);
+}
+
+// Ashen Requiem: RELEARN (round 23) opens the move relearner for this POKeMON's forgotten level-up moves and comes back
+// to the party menu (gAshenRelearnFromParty, read in move_relearner.c's quit).
+extern bool8 gAshenRelearnFromParty;
+
+static void CB2_PartyRelearn(void)
+{
+    gSpecialVar_0x8004 = gPartyMenu.slotId;
+    gLastViewedMonIndex = gPartyMenu.slotId;
+    gMoveRelearnerState = MOVE_RELEARNER_LEVEL_UP_MOVES;
+    gRelearnMode = RELEARN_MODE_PSS_PAGE_BATTLE_MOVES;
+    gAshenRelearnFromParty = TRUE;
+    SetMainCallback2(CB2_InitLearnMove);
+}
+
+static void CursorCb_Relearn(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    sPartyMenuInternal->exitCallback = CB2_PartyRelearn;
     Task_ClosePartyMenu(taskId);
 }
 

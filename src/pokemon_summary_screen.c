@@ -3566,6 +3566,106 @@ static void PrintMonAbilityDescription(void)
     PrintTextOnWindowToFit(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), gAbilitiesInfo[ability].description, 0, 17, 0, 0);
 }
 
+// Ashen Requiem: EVOLUTION INFO (round 23). The FIELD NOTES join the nature and the met level on one line (when it fits)
+// and add a third line saying how this species evolves: a level, an item, trust, a Linking Cord, several ways, or that it
+// is fully evolved.
+static bool32 AshenEvoHasCondition(const struct Evolution *evo, u16 condition, u16 *arg)
+{
+    u32 i;
+    if (evo->params == NULL)
+        return FALSE;
+    for (i = 0; evo->params[i].condition != CONDITIONS_END; i++)
+    {
+        if (evo->params[i].condition == condition)
+        {
+            if (arg != NULL)
+                *arg = evo->params[i].arg1;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static void AshenAppendEvolutionLine(u8 *str, enum Species species)
+{
+    const struct Evolution *evos = GetSpeciesEvolutions(species);
+    const struct Evolution *first = NULL;
+    u32 i, count = 0, lines = 0;
+    u8 *nl = NULL, *p, *end;
+    u16 arg;
+
+    for (p = str; *p != EOS; p++)
+    {
+        if (*p == CHAR_NEWLINE)
+        {
+            if (nl == NULL)
+                nl = p;
+            lines++;
+        }
+    }
+    if (lines != 2 || nl == NULL)
+        return;
+    // join the first two lines if the result still fits the window (18 tiles, a little margin)
+    {
+        u8 *second = StringCopy(gStringVar3, str);
+        (void)second;
+        for (p = gStringVar3; *p != EOS && *p != CHAR_NEWLINE; p++)
+            ;
+        *p = CHAR_SPACE;
+        for (p++; *p != EOS && *p != CHAR_NEWLINE; p++)
+            ;
+        *p = EOS;
+        if (GetStringWidth(FONT_NORMAL, gStringVar3, 0) > 140)
+            return;
+        *nl = CHAR_SPACE;
+    }
+
+    if (evos != NULL)
+    {
+        for (i = 0; evos[i].method != EVOLUTIONS_END; i++)
+        {
+            if (evos[i].method == EVO_NONE || evos[i].method == EVO_SPLIT_FROM_EVO)
+                continue;
+            if (first == NULL)
+            {
+                first = &evos[i];
+                count = 1;
+            }
+            else if (evos[i].method != first->method || evos[i].param != first->param)
+            {
+                count++;
+            }
+        }
+    }
+    end = str + StringLength(str);
+    *end++ = CHAR_NEWLINE;
+    if (first == NULL)
+        StringCopy(end, COMPOUND_STRING("Fully evolved."));
+    else if (count > 1)
+        StringCopy(end, COMPOUND_STRING("Evolves in several ways."));
+    else if (first->method == EVO_ITEM)
+        StringAppend(StringCopy(end, COMPOUND_STRING("Evolves with ")), GetItemName(first->param));
+    else if (first->method == EVO_TRADE)
+        StringCopy(end, COMPOUND_STRING("Evolves with a LINKING CORD."));
+    else if (first->method == EVO_LEVEL || first->method == EVO_LEVEL_BATTLE_ONLY)
+    {
+        if (AshenEvoHasCondition(first, IF_MIN_FRIENDSHIP, NULL))
+            StringCopy(end, COMPOUND_STRING("Evolves when it trusts you."));
+        else if (AshenEvoHasCondition(first, IF_HOLD_ITEM, &arg))
+            StringAppend(StringCopy(end, COMPOUND_STRING("Level up holding ")), GetItemName(arg));
+        else if (first->param > 1)
+        {
+            p = StringCopy(end, COMPOUND_STRING("Evolves at Lv"));
+            p = ConvertIntToDecimalStringN(p, first->param, STR_CONV_MODE_LEFT_ALIGN, 3);
+            StringCopy(p, first->params != NULL ? COMPOUND_STRING(" (+ a condition).") : COMPOUND_STRING("."));
+        }
+        else
+            StringCopy(end, COMPOUND_STRING("Evolves in a special way."));
+    }
+    else
+        StringCopy(end, COMPOUND_STRING("Evolves in a special way."));
+}
+
 static void BufferMonTrainerMemo(void)
 {
     struct PokeSummary *sum = &sMonSummaryScreen->summary;
@@ -3615,6 +3715,7 @@ static void BufferMonTrainerMemo(void)
         DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, text);
         Free(metLevelString);
         Free(metLocationString);
+        AshenAppendEvolutionLine(gStringVar4, sum->species);
     }
 }
 

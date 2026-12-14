@@ -16474,6 +16474,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_DevonScope,
         .iconPalette = gItemIconPalette_DevonScope,
     },
+
+    [ITEM_REPEL_CENSER] =
+    {
+        .name = ITEM_NAME("Repel Censer"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Burns bitter ash.\n"
+            "While lit, no wild\n"
+            "POKéMON come near."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_RepelCenser,
+        .iconPic = gItemIcon_Repel,
+        .iconPalette = gItemIconPalette_MaxRepel,
+    },
 };
 
 #undef ITEM_NAME
