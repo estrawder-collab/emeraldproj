@@ -146,14 +146,15 @@ SaltgateDocks_Gym_Text_OttoPost:
 	.string "through water. Just saying.$"
 
 SaltgateDocks_Gym_Text_Statue:
-	.string "SALTGATE DOCKS POKéMON GYM\n"
-	.string "LEADER: DEX HARROW$"
+	.string "SALTGATE DOCKS POKéMON GYM\p"
+	.string "LEADER: DEX HARROW. “We stayed\n"
+	.string "when the ferries stopped.”$"
 
 SaltgateDocks_Gym_Text_StatueBeaten:
-	.string "SALTGATE DOCKS POKéMON GYM\n"
+	.string "SALTGATE DOCKS POKéMON GYM\p"
 	.string "LEADER: DEX HARROW\p"
-	.string "CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "Scratched under it with a knife:\n"
+	.string "{PLAYER} BEAT DEX. RAINING.$"
 
 @ >>> postgame rematch (gen_postgame_rematch.py)
 SaltgateDocks_Gym_EventScript_DexPostgame::

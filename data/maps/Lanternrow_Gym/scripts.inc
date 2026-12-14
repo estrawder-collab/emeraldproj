@@ -362,12 +362,15 @@ Lanternrow_Gym_Text_GymGuideAfter:
 	.string "is lighting lanterns for you.$"
 
 Lanternrow_Gym_Text_Statue:
-	.string "LANTERNROW POKéMON GYM$"
+	.string "LANTERNROW POKéMON GYM\p"
+	.string "A lantern burns in the statue's\n"
+	.string "hands. It has never gone out.$"
 
 Lanternrow_Gym_Text_StatueCertified:
 	.string "LANTERNROW POKéMON GYM\p"
-	.string "VESPER'S CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "A card is tucked under the\n"
+	.string "lantern. VESPER's writing: “{PLAYER}. I\l"
+	.string "saw it coming.”$"
 
 Lanternrow_Gym_Text_PrestonIntro:
 	.string "The lanterns showed me you'd\n"

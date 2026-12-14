@@ -157,6 +157,7 @@ static void BufferLinkPokeblocksNum(void);
 static void BufferLinkContestNum(void);
 static void BufferBattleFacilityStats(void);
 static void PrintStatOnBackOfCard(u8 top, const u8 *str1, u8 *str2, const u8 *color);
+static void AshenPrintRecordsOnCard(void);
 static void LoadStickerGfx(void);
 static u8 SetCardBgsAndPals(void);
 static void DrawCardBackStats(void);
@@ -979,21 +980,34 @@ static bool8 PrintAllOnCardBack(void)
         PrintHofDebutTimeOnCard();
         break;
     case 2:
+        if (!sData->isLink && sData->cardType != CARD_TYPE_FRLG)   // Ashen Requiem: the record book instead of link stats
+        {
+            AshenPrintRecordsOnCard();
+            break;
+        }
         PrintLinkBattleResultsOnCard();
         break;
     case 3:
+        if (!sData->isLink && sData->cardType != CARD_TYPE_FRLG)
+            break;
         PrintTradesStringOnCard();
         break;
     case 4:
+        if (!sData->isLink && sData->cardType != CARD_TYPE_FRLG)
+            break;
         PrintBerryCrushStringOnCard();
         PrintPokeblockStringOnCard();
         break;
     case 5:
+        if (!sData->isLink && sData->cardType != CARD_TYPE_FRLG)
+            break;
         PrintUnionStringOnCard();
         PrintContestStringOnCard();
         break;
     case 6:
         PrintPokemonIconsOnCard();
+        if (!sData->isLink && sData->cardType != CARD_TYPE_FRLG)
+            break;
         PrintBattleFacilityStringOnCard();
         break;
     case 7:
@@ -1220,6 +1234,38 @@ static void PrintStatOnBackOfCard(u8 top, const u8 *statName, u8 *stat, const u8
 
     AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, xOffsets[sData->isHoenn], top * 16 + 33, sTrainerCardTextColors, TEXT_SKIP_DRAW, statName);
     AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, stat, widths[sData->isHoenn]), top * 16 + 33, color, TEXT_SKIP_DRAW, stat);
+}
+
+// Ashen Requiem: the back of your own card is a record book of the side quests (hand-written)
+static u32 AshenCountBits(u32 v, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        c += (v >> i) & 1;
+    return c;
+}
+
+static void AshenRecordRow(u8 row, const u8 *label, u32 have, u32 total)
+{
+    u8 *p = ConvertIntToDecimalStringN(gStringVar4, have, STR_CONV_MODE_LEFT_ALIGN, 3);
+    if (total)
+    {
+        *p++ = CHAR_SLASH;
+        ConvertIntToDecimalStringN(p, total, STR_CONV_MODE_LEFT_ALIGN, 3);
+    }
+    PrintStatOnBackOfCard(row, label, gStringVar4, sTrainerCardStatColors);
+}
+
+static void AshenPrintRecordsOnCard(void)
+{
+    u32 i, names = 0;
+    for (i = 0; i < 12; i++)
+        names += FlagGet(FLAG_ASHEN_NAMES_1 + i);
+    AshenRecordRow(1, COMPOUND_STRING("NAMES COPIED"), names, 12);
+    AshenRecordRow(2, COMPOUND_STRING("LETTERS DELIVERED"), AshenCountBits(VarGet(VAR_ASHEN_LETTERS), 7), 7);
+    AshenRecordRow(3, COMPOUND_STRING("STRAYS BROUGHT HOME"), AshenCountBits(VarGet(VAR_ASHEN_STRAYS), 6), 6);
+    AshenRecordRow(4, COMPOUND_STRING("PRINTS RECOVERED"), AshenCountBits(VarGet(VAR_ASHEN_PHOTOS), 6), 6);
+    AshenRecordRow(5, COMPOUND_STRING("CIRCUIT BEST STREAK"), VarGet(VAR_CIRCUIT_BEST), 0);
 }
 
 static void PrintHofDebutTimeOnCard(void)

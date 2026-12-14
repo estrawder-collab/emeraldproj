@@ -137,7 +137,8 @@ EventScript_UseSpray::
 
 
 Text_SprayWoreOff::
-	.string "{STR_VAR_1}'s effect wore off…$"
+	.string "The {STR_VAR_1} has worn off. The wild ones\n"
+	.string "can smell you again...$"
 
 Text_SprayWoreOffAskUseAnother::
 	.string "{STR_VAR_1}'s effect wore off!\n"

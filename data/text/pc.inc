@@ -1,11 +1,15 @@
 Text_BootUpPC:
-	.string "{PLAYER} booted up the PC.$"
+	.string "{PLAYER} booted up the PC. HALCYON NET,\n"
+	.string "the screen says. It always says\l"
+	.string "that.$"
 
 gText_WhichPCShouldBeAccessed::
-	.string "Which PC should be accessed?$"
+	.string "HALCYON NET. Which account?$"
 
 gText_AccessedSomeonesPC::
-	.string "Accessed SOMEONE'S PC.$"
+	.string "Accessed the POKéMON STORAGE\n"
+	.string "account. Nobody remembers whose\l"
+	.string "it was.$"
 
 gText_StorageSystemOpened::
 	.string "POKéMON Storage System opened.$"

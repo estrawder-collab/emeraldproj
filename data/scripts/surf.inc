@@ -27,11 +27,11 @@ EventScript_UseRaft::
 	end
 
 Text_WantToUseRaft:
-	.string "The water is calm.\n"
+	.string "The water is grey and still.\n"
 	.string "Would you like to use the RAFT?$"
 
 Text_PlayerUsedRaft:
-	.string "{PLAYER} pushed off on the RAFT!$"
+	.string "{PLAYER} pushed off on WREN's RAFT!$"
 
 EventScript_CurrentTooFast::
 	lockall

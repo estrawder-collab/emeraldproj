@@ -605,3 +605,253 @@ Rustline_Text_LetterPlain:
 	.string "still check, out of habit.$"
 
 @ <<< last post
+
+@ >>> return (tools/ashen/gen_strays.py)
+Rustline_EventScript_Odalys::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 15
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, FALSE, Rustline_EventScript_OdalysIntro
+	setvar VAR_0x8004, 14
+	special AshenReturnTest
+	goto_if_eq VAR_RESULT, TRUE, Rustline_EventScript_OdalysDone
+Rustline_EventScript_OdalysLoop::
+	special AshenReturnNextReward
+	goto_if_eq VAR_RESULT, 6, Rustline_EventScript_OdalysCount
+	copyvar VAR_0x8009, VAR_0x8005   @ giveitem uses 0x8006 and 0x8007
+	goto_if_eq VAR_RESULT, 0, Rustline_EventScript_OdalysThank0
+	goto_if_eq VAR_RESULT, 1, Rustline_EventScript_OdalysThank1
+	goto_if_eq VAR_RESULT, 2, Rustline_EventScript_OdalysThank2
+	goto_if_eq VAR_RESULT, 3, Rustline_EventScript_OdalysThank3
+	goto_if_eq VAR_RESULT, 4, Rustline_EventScript_OdalysThank4
+	goto_if_eq VAR_RESULT, 5, Rustline_EventScript_OdalysThank5
+	end
+
+Rustline_EventScript_OdalysThank0::
+	msgbox Rustline_Text_OdalysThank0, MSGBOX_DEFAULT
+	goto Rustline_EventScript_OdalysPay
+
+Rustline_EventScript_OdalysThank1::
+	msgbox Rustline_Text_OdalysThank1, MSGBOX_DEFAULT
+	goto Rustline_EventScript_OdalysPay
+
+Rustline_EventScript_OdalysThank2::
+	msgbox Rustline_Text_OdalysThank2, MSGBOX_DEFAULT
+	goto Rustline_EventScript_OdalysPay
+
+Rustline_EventScript_OdalysThank3::
+	msgbox Rustline_Text_OdalysThank3, MSGBOX_DEFAULT
+	goto Rustline_EventScript_OdalysPay
+
+Rustline_EventScript_OdalysThank4::
+	msgbox Rustline_Text_OdalysThank4, MSGBOX_DEFAULT
+	goto Rustline_EventScript_OdalysPay
+
+Rustline_EventScript_OdalysThank5::
+	msgbox Rustline_Text_OdalysThank5, MSGBOX_DEFAULT
+	goto Rustline_EventScript_OdalysPay
+
+Rustline_EventScript_OdalysPay::
+	goto_if_eq VAR_0x8009, 1, Rustline_EventScript_OdalysPay1
+	goto_if_eq VAR_0x8009, 2, Rustline_EventScript_OdalysPay2
+	goto_if_eq VAR_0x8009, 3, Rustline_EventScript_OdalysPay3
+	goto_if_eq VAR_0x8009, 4, Rustline_EventScript_OdalysPay4
+	goto_if_eq VAR_0x8009, 5, Rustline_EventScript_OdalysPay5
+	goto_if_eq VAR_0x8009, 6, Rustline_EventScript_OdalysPay6
+	end
+
+Rustline_EventScript_OdalysPay1::
+	giveitem ITEM_GREAT_BALL, 5
+	goto Rustline_EventScript_OdalysLoop
+
+Rustline_EventScript_OdalysPay2::
+	giveitem ITEM_REVIVE, 2
+	goto Rustline_EventScript_OdalysLoop
+
+Rustline_EventScript_OdalysPay3::
+	giveitem ITEM_RARE_CANDY, 2
+	goto Rustline_EventScript_OdalysLoop
+
+Rustline_EventScript_OdalysPay4::
+	giveitem ITEM_ULTRA_BALL, 5
+	goto Rustline_EventScript_OdalysLoop
+
+Rustline_EventScript_OdalysPay5::
+	giveitem ITEM_PP_UP
+	goto Rustline_EventScript_OdalysLoop
+
+Rustline_EventScript_OdalysPay6::
+	giveitem ITEM_ABILITY_CAPSULE
+	goto Rustline_EventScript_OdalysFinal
+
+Rustline_EventScript_OdalysFinal::
+	msgbox Rustline_Text_OdalysFinal, MSGBOX_DEFAULT
+	giveitem ITEM_CATCHING_CHARM
+	setvar VAR_0x8004, 14
+	special AshenReturnSet
+	msgbox Rustline_Text_OdalysBye, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_OdalysIntro::
+	msgbox Rustline_Text_OdalysIntro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, 15
+	special AshenReturnSet
+	release
+	end
+
+Rustline_EventScript_OdalysCount::
+	goto_if_eq VAR_0x8005, 6, Rustline_EventScript_OdalysFinal
+	special AshenReturnCaught
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Rustline_Text_OdalysCount, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8005, 0, Rustline_EventScript_OdalysHint0
+	goto_if_eq VAR_0x8005, 1, Rustline_EventScript_OdalysHint1
+	goto_if_eq VAR_0x8005, 2, Rustline_EventScript_OdalysHint2
+	goto_if_eq VAR_0x8005, 3, Rustline_EventScript_OdalysHint3
+	goto_if_eq VAR_0x8005, 4, Rustline_EventScript_OdalysHint4
+	goto_if_eq VAR_0x8005, 5, Rustline_EventScript_OdalysHint5
+	release
+	end
+
+Rustline_EventScript_OdalysHint0::
+	msgbox Rustline_Text_OdalysHint0, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_OdalysHint1::
+	msgbox Rustline_Text_OdalysHint1, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_OdalysHint2::
+	msgbox Rustline_Text_OdalysHint2, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_OdalysHint3::
+	msgbox Rustline_Text_OdalysHint3, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_OdalysHint4::
+	msgbox Rustline_Text_OdalysHint4, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_OdalysHint5::
+	msgbox Rustline_Text_OdalysHint5, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_EventScript_OdalysDone::
+	msgbox Rustline_Text_OdalysDone, MSGBOX_DEFAULT
+	release
+	end
+
+Rustline_Text_OdalysIntro:
+	.string "RANGER ODALYS. I keep the\n"
+	.string "wildlife census for the LANTERN\l"
+	.string "PRESS nature page.\p"
+	.string "The night of 03:12, everything\n"
+	.string "wild ran. Eight years the burn\l"
+	.string "zone was silent. No birdsong.\n"
+	.string "Nothing in the grass.\p"
+	.string "Now they're coming back. A few\n"
+	.string "kinds, a few at a time. I need\l"
+	.string "proof, not rumours.\p"
+	.string "Catch me one of each of the six\n"
+	.string "I'm tracking. Any of their line\l"
+	.string "will do. I read your POKéDEX, not\n"
+	.string "your box.$"
+
+Rustline_Text_OdalysThank0:
+	.string "ODALYS: BUDEW! The first buds out\n"
+	.string "on the WITHERED WALK. FERN will\l"
+	.string "cry.\p"
+	.string "ODALYS: That goes in the census.\n"
+	.string "Here, for the trouble.$"
+
+Rustline_Text_OdalysThank1:
+	.string "ODALYS: CACNEA, out in the glass.\n"
+	.string "Nothing should live out there.\l"
+	.string "Something does.\p"
+	.string "ODALYS: That goes in the census.\n"
+	.string "Here, for the trouble.$"
+
+Rustline_Text_OdalysThank2:
+	.string "ODALYS: NATU on the OLD HIGHWAY.\n"
+	.string "They watch the road like they're\l"
+	.string "waiting for the traffic.\p"
+	.string "ODALYS: That goes in the census.\n"
+	.string "Here, for the trouble.$"
+
+Rustline_Text_OdalysThank3:
+	.string "ODALYS: SHINX by the canal. Their\n"
+	.string "sparks used to light the levee at\l"
+	.string "night. They will again.\p"
+	.string "ODALYS: That goes in the census.\n"
+	.string "Here, for the trouble.$"
+
+Rustline_Text_OdalysThank4:
+	.string "ODALYS: PHANTUMP on HOLLOW ROAD.\n"
+	.string "A sad one to log. But it means\l"
+	.string "the wood is a home again.\p"
+	.string "ODALYS: That goes in the census.\n"
+	.string "Here, for the trouble.$"
+
+Rustline_Text_OdalysThank5:
+	.string "ODALYS: SWABLU on the pylons!\n"
+	.string "They're singing up there. I heard\l"
+	.string "it myself last week.\p"
+	.string "ODALYS: That goes in the census.\n"
+	.string "Here, for the trouble.$"
+
+Rustline_Text_OdalysCount:
+	.string "ODALYS: {STR_VAR_1} of the six\n"
+	.string "are in the census.$"
+
+Rustline_Text_OdalysHint0:
+	.string "ODALYS: Still missing: the BUDEW\n"
+	.string "line, on the WITHERED WALK.$"
+
+Rustline_Text_OdalysHint1:
+	.string "ODALYS: Still missing: the CACNEA\n"
+	.string "line, in the GLASSFIELDS.$"
+
+Rustline_Text_OdalysHint2:
+	.string "ODALYS: Still missing: the NATU\n"
+	.string "line, on the OLD HIGHWAY.$"
+
+Rustline_Text_OdalysHint3:
+	.string "ODALYS: Still missing: the SHINX\n"
+	.string "line, along FLOODGATE ROAD.$"
+
+Rustline_Text_OdalysHint4:
+	.string "ODALYS: Still missing: the\n"
+	.string "PHANTUMP line, on HOLLOW ROAD.$"
+
+Rustline_Text_OdalysHint5:
+	.string "ODALYS: Still missing: the SWABLU\n"
+	.string "line, on PYLON WALK.$"
+
+Rustline_Text_OdalysFinal:
+	.string "ODALYS: All six. The census goes\n"
+	.string "in tomorrow's paper: THE WILD IS\l"
+	.string "COMING BACK.\p"
+	.string "This charm was my mentor's. Wild\n"
+	.string "POKéMON settle in your BALLS\l"
+	.string "easier with it. Take it.$"
+
+Rustline_Text_OdalysBye:
+	.string "ODALYS: Go easy on them out\n"
+	.string "there. They've had a hard eight\l"
+	.string "years too.$"
+
+Rustline_Text_OdalysDone:
+	.string "ODALYS: I hear a new bird every\n"
+	.string "morning now. I've stopped writing\l"
+	.string "them all down.$"
+
+@ <<< return

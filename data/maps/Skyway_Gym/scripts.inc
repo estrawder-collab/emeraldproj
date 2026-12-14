@@ -556,7 +556,8 @@ Skyway_Gym_Text_Guide:
 
 Skyway_Gym_Text_GuideAfter:
 	.string "You beat SKYE! I haven't seen her\n"
-	.string "smile like that in years.$"
+	.string "smile like that since the sky\l"
+	.string "closed.$"
 
 Skyway_Gym_Text_Statue:
 	.string "SKYWAY POKéMON GYM$"

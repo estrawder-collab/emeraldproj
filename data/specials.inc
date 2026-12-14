@@ -189,6 +189,11 @@ gSpecials::
 	def_special AshenPhotoSet
 	def_special AshenPhotoFound
 	def_special AshenPhotoNextReward
+	def_special AshenReturnTest
+	def_special AshenReturnSet
+	def_special AshenReturnCaught
+	def_special AshenReturnNextReward
+	def_special AshenLedgerCount
 	def_special AshenInquiryTest
 	def_special AshenInquirySet
 	def_special AshenInquiryCount

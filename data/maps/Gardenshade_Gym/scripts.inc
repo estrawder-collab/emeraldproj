@@ -228,16 +228,20 @@ Gardenshade_Gym_Text_Guide:
 	.string "Good luck!$"
 
 Gardenshade_Gym_Text_GuideAfter:
-	.string "You beat FERN! The whole garden\n"
-	.string "is buzzing about it.$"
+	.string "You beat FERN! The whole garden's\n"
+	.string "buzzing. Even the soil feels\l"
+	.string "lighter.$"
 
 Gardenshade_Gym_Text_Statue:
-	.string "GARDENSHADE POKéMON GYM$"
+	.string "GARDENSHADE POKéMON GYM\p"
+	.string "The last green place in\n"
+	.string "GARDENSHADE. Mind the roots.$"
 
 Gardenshade_Gym_Text_StatueBeaten:
 	.string "GARDENSHADE POKéMON GYM\p"
-	.string "FERN'S CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "A seedling in a pot by the\n"
+	.string "plaque, labelled in FERN's hand:\l"
+	.string "{PLAYER}.$"
 
 @ Ashen Requiem: HM-free CUT
 Gardenshade_Gym_EventScript_GiveMachete::

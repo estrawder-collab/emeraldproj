@@ -37,12 +37,14 @@ EventScript_CutTreeWithMachete::
 	goto EventScript_CutTreeDown
 
 Text_WantToUseMachete:
-	.string "This tree looks like it can be\n"
-	.string "cut down!\p"
-	.string "Would you like to use the MACHETE?$"
+	.string "A dead sapling, black and\n"
+	.string "brittle. It snaps at a touch.\p"
+	.string "Would you like to use the\n"
+	.string "MACHETE?$"
 
 Text_PlayerUsedMachete:
-	.string "{PLAYER} swung the MACHETE!$"
+	.string "{PLAYER} swung the MACHETE! The charred\n"
+	.string "wood split like kindling.$"
 
 @ Use cut from party menu
 EventScript_UseCut::
@@ -72,8 +74,9 @@ Text_MonUsedFieldMove:
 	.string "{STR_VAR_1} used {STR_VAR_2}!$"
 
 Text_CantCut:
-	.string "This tree looks like it can be\n"
-	.string "CUT down!$"
+	.string "A dead sapling, black and\n"
+	.string "brittle. A sharp blade would\l"
+	.string "clear it.$"
 
 @ Use rock smash from party menu
 EventScript_UseRockSmash::
@@ -125,8 +128,9 @@ EventScript_SmashRockWithHammer::
 	goto EventScript_SmashRock
 
 Text_WantToUseHammer:
-	.string "It's a rugged rock, but it could\n"
-	.string "be smashed.\p"
+	.string "A lump of slag, cracked through\n"
+	.string "by the heat. One good blow would\l"
+	.string "break it.\p"
 	.string "Would you like to use the\n"
 	.string "SLEDGEHAMMER?$"
 
@@ -259,8 +263,9 @@ Text_WantToSmash:
 	.string "Would you like to use ROCK SMASH?$"
 
 Text_CantSmash:
-	.string "It's a rugged rock, but a POKéMON\n"
-	.string "may be able to smash it.$"
+	.string "A lump of slag, cracked through\n"
+	.string "by the heat. Something heavy\l"
+	.string "could break it.$"
 
 EventScript_StrengthBoulder::
 	lockall
@@ -301,13 +306,14 @@ EventScript_StrengthWithGloves::
 	end
 
 Text_WantToUseGloves:
-	.string "It's a big boulder, but it could\n"
-	.string "be pushed aside.\p"
-	.string "Would you like to put on the\n"
-	.string "HAUL GLOVES?$"
+	.string "A boulder of fused glass and\n"
+	.string "rock. It could be shoved aside\l"
+	.string "with a good grip.\p"
+	.string "Would you like to put on the HAUL\n"
+	.string "GLOVES?$"
 
 Text_PlayerUsedGloves:
-	.string "{PLAYER} put on the HAUL GLOVES!\p"
+	.string "{PLAYER} put on BRAM's HAUL GLOVES!\p"
 	.string "Boulders can be pushed around\n"
 	.string "now.$"
 
@@ -337,12 +343,13 @@ Text_MonUsedStrength:
 	.string "possible to move boulders around!$"
 
 Text_CantStrength:
-	.string "It's a big boulder, but a POKéMON\n"
-	.string "may be able to push it aside.$"
+	.string "A boulder of fused glass and\n"
+	.string "rock. Someone strong could push\l"
+	.string "it aside.$"
 
 Text_StrengthActivated:
-	.string "STRENGTH made it possible to move\n"
-	.string "boulders around.$"
+	.string "The HAUL GLOVES are on. Boulders\n"
+	.string "can be pushed around.$"
 
 EventScript_UseWaterfall::
 	lockall
@@ -372,8 +379,8 @@ EventScript_UseGrappleWinch:
 	goto EventScript_EndWaterfall
 
 Text_WantToUseGrappleWinch:
-	.string "It's a large waterfall.\n"
-	.string "Use the GRAPPLE WINCH?$"
+	.string "A waterfall, roaring down the\n"
+	.string "rock. Use the GRAPPLE WINCH?$"
 
 Text_PlayerUsedGrappleWinch:
 	.string "{PLAYER} fired the grapple and\n"
@@ -390,8 +397,9 @@ EventScript_EndWaterfall::
 	end
 
 Text_CantWaterfall:
-	.string "A wall of water is crashing down with\n"
-	.string "a mighty roar.$"
+	.string "A wall of water crashes down the\n"
+	.string "rock. There's no way up without\l"
+	.string "gear.$"
 
 Text_WantToWaterfall:
 	.string "It's a large waterfall.\n"

@@ -84,7 +84,7 @@ def starter_screen():
         cols[i] = lerp((60, 50, 36), (226, 206, 150), min(1, lum * 1.05))
     flat = []
     for c in cols: flat += list(c)
-    im.putpalette(flat + [0] * (768 - 96))
+    im.putpalette(flat)          # 32 entries, like vanilla: a 256-entry palette overwrote BG palette 14 (the label text)
     im.save(p)
 
 

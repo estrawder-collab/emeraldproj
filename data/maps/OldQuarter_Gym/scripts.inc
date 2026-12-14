@@ -331,16 +331,18 @@ OldQuarter_Gym_Text_Guide:
 
 OldQuarter_Gym_Text_GuideAfter:
 	.string "The cathedral's never been so\n"
-	.string "bright. You did that!$"
+	.string "bright. Every candle's lit. You\l"
+	.string "did that!$"
 
 OldQuarter_Gym_Text_Statue:
-	.string "OLD QUARTER CATHEDRAL\n"
-	.string "POKéMON GYM$"
+	.string "OLD QUARTER CATHEDRAL POKéMON GYM\p"
+	.string "“For those the buses did not wait\n"
+	.string "for.”$"
 
 OldQuarter_Gym_Text_StatueCertified:
-	.string "OLD QUARTER CATHEDRAL\p"
-	.string "OSRIC'S CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "OLD QUARTER CATHEDRAL POKéMON GYM\p"
+	.string "A new candle burns by the plaque,\n"
+	.string "with a name card: {PLAYER}.$"
 
 OldQuarter_Gym_Text_TakaoIntro:
 	.string "Every candle in this cathedral is\n"

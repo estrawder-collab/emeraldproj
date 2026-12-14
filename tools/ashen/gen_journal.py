@@ -63,10 +63,76 @@ CHAPTERS = [
         ('Chalk lists', 'special AshenJournalNamesCount\n\tgoto_if_eq VAR_RESULT, 0,',
          ['Lists of the dead chalked on walls across the burn zone. You have copied {STR_VAR_1} of the twelve.']),
     ]),
+    ('LEDGER', [     # round 8: every side quest's progress (AshenLedgerCount, src/ashen_letters.c)
+        ('THE LAST POST', flag('FLAG_ASHEN_LETTERS_STARTED'), ['{STR_VAR_1} of GALE\'s 7 letters delivered.'], 'setvar VAR_0x8004, 0\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE STRAYS', 'setvar VAR_0x8004, 15\n\tspecial AshenStrayTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of BRIGID\'s 6 strays tagged and sent home.'], 'setvar VAR_0x8004, 1\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE INQUIRY', witness(15), ['{STR_VAR_1} of SOLANGE\'s 6 witness statements taken.'], 'setvar VAR_0x8004, 2\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('BEFORE', 'goto_if_eq VAR_ASHEN_PHOTOS, 0,', ['{STR_VAR_1} of INES\'s 6 prints recovered.'], 'setvar VAR_0x8004, 3\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE RETURN', 'setvar VAR_0x8004, 15\n\tspecial AshenReturnTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of ODALYS\'s 6 returning kinds caught.'], 'setvar VAR_0x8004, 4\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE 412 NAMES', 'special AshenJournalNamesCount\n\tgoto_if_eq VAR_RESULT, 0,', ['{STR_VAR_1} of the 12 chalk lists copied.'], 'setvar VAR_0x8004, 5\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('BOUNTIES', story(17), ['{STR_VAR_1} of the 7 HALCYON bounties paid out at the PRESS.'], 'setvar VAR_0x8004, 6\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE FAMILY HOME', story(39), ['{STR_VAR_1} of your parent\'s 4 notebook pages found.'], 'setvar VAR_0x8004, 7\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE CORE SHUTTLE', flag('FLAG_ASHEN_SHUTTLE_QUEST'), ['{STR_VAR_1} of the 7 shuttle stops repaired.'], 'setvar VAR_0x8004, 8\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('ASHEN CIRCUIT', story(39), ['Best winning streak in the ring: {STR_VAR_1}.'], 'setvar VAR_0x8004, 9\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+    ]),
 ]
 
 
+LEDGER_C = '''
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
+void AshenReturnCaught(void);
+
+static u32 AshenLedgerBits(u32 v, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        c += (v >> i) & 1;
+    return c;
+}
+
+static u32 AshenLedgerFlags(u32 first, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        c += FlagGet(first + i) ? 1 : 0;
+    return c;
+}
+
+void AshenLedgerCount(void)
+{
+    u32 r = 0;
+    switch (gSpecialVar_0x8004)
+    {
+    case 0: r = AshenLedgerBits(VarGet(VAR_ASHEN_LETTERS), 7); break;
+    case 1: r = AshenLedgerBits(VarGet(VAR_ASHEN_STRAYS), 6); break;
+    case 2: r = AshenLedgerBits(VarGet(VAR_ASHEN_INQUIRY), 6); break;
+    case 3: r = AshenLedgerBits(VarGet(VAR_ASHEN_PHOTOS), 6); break;
+    case 4: AshenReturnCaught(); r = gSpecialVar_Result; break;
+    case 5: r = AshenLedgerFlags(FLAG_ASHEN_NAMES_1, 12); break;
+    case 6: r = AshenLedgerFlags(FLAG_ASHEN_BOUNTY_1, 7); break;
+    case 7: r = AshenLedgerFlags(FLAG_ASHEN_PAGE_1, 4); break;
+    case 8: r = AshenLedgerFlags(FLAG_ASHEN_SHUTTLE_SALTGATE, 6) + (FlagGet(FLAG_ASHEN_SHUTTLE_HALCYON_SPIRE) ? 1 : 0); break;
+    case 9: r = VarGet(VAR_CIRCUIT_BEST); break;
+    }
+    gSpecialVar_Result = r;
+}
+'''
+
+
+def ledger_plumbing():
+    p = 'src/ashen_letters.c'; t = open(p).read()
+    t = re.sub(r'\n// -+\n// Ashen Requiem: the FIELD JOURNAL\'s LEDGER .*?(?=\n// -+\n// Ashen Requiem: |\Z)', '', t, flags=re.S)
+    open(p, 'w').write(t.rstrip('\n') + '\n' + LEDGER_C)
+    p = 'data/specials.inc'; t = open(p).read()
+    if 'AshenLedgerCount' not in t:
+        t = t.replace('\tdef_special AshenReturnNextReward\n', '\tdef_special AshenReturnNextReward\n\tdef_special AshenLedgerCount\n', 1)
+        assert 'AshenLedgerCount' in t
+        open(p, 'w').write(t)
+
+
 def main():
+    ledger_plumbing()
     s = '@ Ashen Requiem: the FIELD JOURNAL (tools/ashen/gen_journal.py).\nEventScript_AshenJournal::\n\tlockall\n'
     s += '%s_Chapters::\n' % P
     s += '\tmessage %s_Text_Open\n\twaitmessage\n' % P
@@ -80,7 +146,7 @@ def main():
     body = ''
     for k, (name, entries) in enumerate(CHAPTERS):
         s += '%s_Ch%d::\n\tsetvar VAR_0x8009, 0\n' % (P, k)
-        for e, (label, cond, note) in enumerate(entries):
+        for e, (label, cond, note, *_p) in enumerate(entries):
             skip = '%s_Ch%dSkip%d' % (P, k, e)
             s += '\t%s %s\n' % (cond, skip)
             s += '\tdynmultipush %s_Text_Ch%dE%d, %d\n\taddvar VAR_0x8009, 1\n%s:\n' % (P, k, e, e, skip)
@@ -90,9 +156,11 @@ def main():
         for e in range(len(entries)):
             s += '\tgoto_if_eq VAR_RESULT, %d, %s_Ch%dRead%d\n' % (e, P, k, e)
         s += '\tgoto %s_Chapters\n\n' % P
-        for e, (label, cond, note) in enumerate(entries):
+        for e, (label, cond, note, *prep) in enumerate(entries):
             s += '%s_Ch%dRead%d::\n' % (P, k, e)
-            if '{STR_VAR_1}' in note[0]:
+            if prep:
+                s += '\t%s\n' % prep[0]
+            elif '{STR_VAR_1}' in note[0]:
                 s += '\tspecial AshenJournalNamesCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT\n'
             s += '\tmsgbox %s_Text_Ch%dN%d, MSGBOX_DEFAULT\n\tgoto %s_Ch%d\n\n' % (P, k, e, P, k)
             body += '%s_Text_Ch%dE%d:\n\t.string "%s$"\n\n' % (P, k, e, label)

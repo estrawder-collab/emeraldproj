@@ -228,15 +228,18 @@ Brineworks_Gym_Text_Guide:
 
 Brineworks_Gym_Text_GuideAfter:
 	.string "You beat the twins! Even the\n"
-	.string "gangs are talking about it.$"
+	.string "gangs on the sea wall are talking\l"
+	.string "about it.$"
 
 Brineworks_Gym_Text_Statue:
-	.string "BRINEWORKS POKéMON GYM$"
+	.string "BRINEWORKS POKéMON GYM\p"
+	.string "Wired to the old CORE line. Don't\n"
+	.string "lick it.$"
 
 Brineworks_Gym_Text_StatueCertified:
 	.string "BRINEWORKS POKéMON GYM\p"
-	.string "JUNO AND TAL'S CERTIFIED\n"
-	.string "TRAINERS: {PLAYER}$"
+	.string "Scrawled in marker by two hands:\n"
+	.string "{PLAYER} BEAT US. BOTH OF US.$"
 
 Brineworks_Gym_Text_JoshIntro:
 	.string "Feel that hum in the floor? The\n"

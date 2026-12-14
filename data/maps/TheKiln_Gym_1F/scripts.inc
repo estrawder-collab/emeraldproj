@@ -245,15 +245,18 @@ TheKiln_Gym_Text_GuideAdvice:
 
 TheKiln_Gym_Text_GuideAfter:
 	.string "You beat BRAM! The crew's going\n"
-	.string "to talk about this for years.$"
+	.string "to tell this one over the pour\l"
+	.string "for years.$"
 
 TheKiln_Gym_Text_Statue:
-	.string "THE KILN POKéMON GYM$"
+	.string "THE KILN POKéMON GYM\p"
+	.string "Cast in BRAM's foundry from the\n"
+	.string "old furnace grate.$"
 
 TheKiln_Gym_Text_StatueCertified:
 	.string "THE KILN POKéMON GYM\p"
-	.string "BRAM'S CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "A new name is stamped into the\n"
+	.string "iron, still warm: {PLAYER}.$"
 
 TheKiln_Gym_Text_ColeIntro:
 	.string "Fresh from the slag pile!\n"

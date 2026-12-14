@@ -402,6 +402,28 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (`gen_item_descs.py`): 101 vanilla items we give/sell/hide, 3 lines of <= 20 chars, numbers match this config (Fresh
   Water 30 HP). POKEDEX round 4: `dex_more_notes.py` (gifts, trade evolutions, legendaries, Wonder Trade favourites;
   gen_dex_entries falls back to the first form, e.g. DEOXYS_NORMAL) -> 347 entries.
+- Done: ROUND 8. WEATHER (`gen_weather_fx.py`, from REV, after gen_field_fx.py): fog.pal greys warm haze, flake colour pale
+  ash, entries 9/10 embers (every fifth ash.png flake glows); sandstorm = brown-grey soot; sunny clouds = smoke. FLOWERS
+  (`gen_flower_anim.py`): General's flower animation frames use dusty brown-red / dark peach indices (palettes untouched).
+  DOORS: their frames are drawn with the building's own palette, which the burn-zone tint already recolours; no change.
+  BALLS (`gen_ball_art.py`): battle POKe BALL, party menu balls and the clinic machine's balls (pokeball_glow.pal) in ember +
+  parchment with a gold flash. TRAINER CARD BACK (trainer_card.c AshenPrintRecordsOnCard, own card only, not FRLG/link):
+  NAMES COPIED n/12, LETTERS DELIVERED n/7, STRAYS BROUGHT HOME n/6, PRINTS RECOVERED n/6, CIRCUIT BEST STREAK; the link /
+  trade / contest rows are skipped. SOUND (gen_music.py SFX): rain / downpour / thunder / thunderstorm (+ stops) slower and
+  darker, the 32 most used move sounds (battle_anim_scripts.s counts) 2 semitones down at the same tempo. STOCK LINES
+  (`gen_field_lines.py`): field-tool prompts and fallbacks (dead sapling, slag lump, glass boulder, raft, winch), PC boot
+  lines (HALCYON NET), the spray wearing off, every gym statue (before/after plaque) and guide-after line.
+  LEDGER: the FIELD JOURNAL's sixth chapter (gen_journal.py; entries may carry a prep line) lists each started side quest
+  with its count (special AshenLedgerCount, VAR_0x8004 = 0 letters, 1 strays, 2 inquiry, 3 prints, 4 return, 5 names,
+  6 bounties, 7 family pages, 8 shuttle stops, 9 circuit best).
+  FIX: graphics/starter_choose/tiles.png had a 256-colour palette (gen_clinic_people.py padded it); starter_choose.c loads it
+  with sizeof(), which overwrote BG palette 14 and made the starter label black on dark brown. It is 32 colours again.
+  Any PNG whose .gbapal is loaded with sizeof() must keep its vanilla palette length.
+- Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
+  the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
+  line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
+  SWABLU (Pylon Walk): Great Ball x5, Revive x2, Rare Candy x2, Ultra Ball x5, PP Up, Ability Capsule; all six = CATCHING
+  CHARM. VAR_ASHEN_RETURN 0x40FE (paid 0-5, done 14, started 15; AshenReturn* specials in src/ashen_letters.c).
 - Done: BEFORE, mid-game side quest (`gen_photos.py`, re-runnable; after gen_strays/gen_jobs): PHOTOGRAPHER INES (Lantern
   Press photo desk, Lanternrow 6,14). Six courier satchels (item-ball sprite, FLAG_TEMP_1F set on transition once taken)
   hold her prints of the city before 03:12: OLD RAIL BRIDGE 8,43, GARDENSHADE 7,19, THE KILN 24,15, OLD HIGHWAY 74,12,
@@ -911,7 +933,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD are taken now).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE are taken now).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

@@ -298,19 +298,21 @@ Rustline_Gym_Text_GuideNadiaAway:
 	.string "leader's chair is empty.$"
 
 Rustline_Gym_Text_GuideAfter:
-	.string "You beat NADIA! The yard's going\n"
-	.string "to be talking about this for\l"
-	.string "weeks.$"
+	.string "You beat NADIA! The whole yard\n"
+	.string "heard the switches go. They'll\l"
+	.string "talk about it till the trains\l"
+	.string "come back.$"
 
 Rustline_Gym_Text_Statue:
-	.string "RUSTLINE POKéMON GYM\n"
-	.string "LEADER: NADIA KURZ$"
+	.string "RUSTLINE POKéMON GYM\p"
+	.string "LEADER: NADIA KURZ. Welded from\n"
+	.string "the wreck of the last train.$"
 
 Rustline_Gym_Text_StatueBeaten:
-	.string "RUSTLINE POKéMON GYM\n"
+	.string "RUSTLINE POKéMON GYM\p"
 	.string "LEADER: NADIA KURZ\p"
-	.string "CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "A new rivet in the base, stamped:\n"
+	.string "{PLAYER}.$"
 
 @ Kirk walked a tile to reach you; after the battle he steps back to his post so he can't wall off the switch lanes.
 Rustline_Gym_EventScript_KirkBackToPost::

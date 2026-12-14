@@ -5,6 +5,8 @@
 #include "constants/vars.h"
 #include "pokemon.h"
 #include "rtc.h"
+#include "constants/species.h"
+#include "pokedex.h"
 
 #define ASHEN_LETTER_COUNT 7
 
@@ -210,4 +212,111 @@ void AshenPhotoNextReward(void)
     }
     gSpecialVar_Result = i;
     gSpecialVar_0x8005 = CountPhotos(v, 8);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: THE RETURN (tools/ashen/gen_return.py). VAR_ASHEN_RETURN: bits 0-5 paid for, 14 done, 15 started.
+#define ASHEN_RETURN_COUNT 6
+static const u16 sAshenReturnLines[ASHEN_RETURN_COUNT][3] = {
+    {SPECIES_BUDEW, SPECIES_ROSELIA, SPECIES_ROSERADE},
+    {SPECIES_CACNEA, SPECIES_CACTURNE, SPECIES_NONE},
+    {SPECIES_NATU, SPECIES_XATU, SPECIES_NONE},
+    {SPECIES_SHINX, SPECIES_LUXIO, SPECIES_LUXRAY},
+    {SPECIES_PHANTUMP, SPECIES_TREVENANT, SPECIES_NONE},
+    {SPECIES_SWABLU, SPECIES_ALTARIA, SPECIES_NONE}
+};
+
+static bool32 AshenReturnLineCaught(u32 i)
+{
+    u32 j;
+    for (j = 0; j < 3 && sAshenReturnLines[i][j] != SPECIES_NONE; j++)
+        if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(sAshenReturnLines[i][j]), FLAG_GET_CAUGHT))
+            return TRUE;
+    return FALSE;
+}
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenReturnTest(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_RETURN) >> gSpecialVar_0x8004) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenReturnSet(void)
+{
+    VarSet(VAR_ASHEN_RETURN, VarGet(VAR_ASHEN_RETURN) | (1 << gSpecialVar_0x8004));
+}
+
+// VAR_RESULT = how many of the six lines are caught, VAR_0x8005 = the first one not caught (ASHEN_RETURN_COUNT if none)
+void AshenReturnCaught(void)
+{
+    u32 i, n = 0, first = ASHEN_RETURN_COUNT;
+    for (i = 0; i < ASHEN_RETURN_COUNT; i++)
+    {
+        if (AshenReturnLineCaught(i))
+            n++;
+        else if (first == ASHEN_RETURN_COUNT)
+            first = i;
+    }
+    gSpecialVar_Result = n;
+    gSpecialVar_0x8005 = first;
+}
+
+// VAR_RESULT = the first line caught but not paid for (marked paid now), ASHEN_RETURN_COUNT if none;
+// VAR_0x8005 = how many are paid for after this
+void AshenReturnNextReward(void)
+{
+    u32 i, n = 0, v = VarGet(VAR_ASHEN_RETURN);
+    for (i = 0; i < ASHEN_RETURN_COUNT; i++)
+    {
+        if (AshenReturnLineCaught(i) && !((v >> i) & 1))
+        {
+            v |= 1 << i;
+            VarSet(VAR_ASHEN_RETURN, v);
+            break;
+        }
+    }
+    gSpecialVar_Result = i;
+    for (i = 0; i < ASHEN_RETURN_COUNT; i++)
+        n += (v >> i) & 1;
+    gSpecialVar_0x8005 = n;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
+void AshenReturnCaught(void);
+
+static u32 AshenLedgerBits(u32 v, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        c += (v >> i) & 1;
+    return c;
+}
+
+static u32 AshenLedgerFlags(u32 first, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        c += FlagGet(first + i) ? 1 : 0;
+    return c;
+}
+
+void AshenLedgerCount(void)
+{
+    u32 r = 0;
+    switch (gSpecialVar_0x8004)
+    {
+    case 0: r = AshenLedgerBits(VarGet(VAR_ASHEN_LETTERS), 7); break;
+    case 1: r = AshenLedgerBits(VarGet(VAR_ASHEN_STRAYS), 6); break;
+    case 2: r = AshenLedgerBits(VarGet(VAR_ASHEN_INQUIRY), 6); break;
+    case 3: r = AshenLedgerBits(VarGet(VAR_ASHEN_PHOTOS), 6); break;
+    case 4: AshenReturnCaught(); r = gSpecialVar_Result; break;
+    case 5: r = AshenLedgerFlags(FLAG_ASHEN_NAMES_1, 12); break;
+    case 6: r = AshenLedgerFlags(FLAG_ASHEN_BOUNTY_1, 7); break;
+    case 7: r = AshenLedgerFlags(FLAG_ASHEN_PAGE_1, 4); break;
+    case 8: r = AshenLedgerFlags(FLAG_ASHEN_SHUTTLE_SALTGATE, 6) + (FlagGet(FLAG_ASHEN_SHUTTLE_HALCYON_SPIRE) ? 1 : 0); break;
+    case 9: r = VarGet(VAR_CIRCUIT_BEST); break;
+    }
+    gSpecialVar_Result = r;
 }
