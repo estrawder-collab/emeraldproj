@@ -1644,6 +1644,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   path/road cell ends at the seam). Dec 2026 sweep fixed: the Skyway road ran into Pylon Walk's charred tree (PW 48-49,12-13
   cleared), Hollow Road's north spur (moved from x 15-16 to x 20-21 under Brineworks' avenue), scar craters at Old Rail
   Bridge (15-16,98-99) and Glassfields (13-14,138-139) restored to ground. Run it after any edge or tileset change.
+- `gen_report_lua.py [BUILD_LABEL]` — run after every release build: writes `AshenReport.lua` (from `report_template.lua`,
+  addresses from pokeemerald.map, build fingerprint + name tables from the ROM/sources), the playtesters' one-button
+  reporter (BizHawk 2.8+ / mGBA 0.10+; F13 / Insert or L+R+SELECT): screenshot + savestate + text report (map, story,
+  party decrypted, battle, last message, nearby objects, script pointer = global ScriptContext at script.o .bss + 8,
+  resolve it with pokeemerald.map) into AshenReports/. It ships in the tester kit's "Bug Reporter" folder: copy the
+  new one there each build. Tested against headless RAM dumps with a mocked BizHawk API (overworld + wild battle).
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
