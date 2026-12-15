@@ -922,6 +922,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   101's own scripts touch), addressed as bit + 32; AshenGrottoFoundMask is 9 bits; fireflies in all nine. LEDGER "of 9";
   DEEP ROOTS = the first six (mask & 0x3F), new medal UNDERGROWTH = all nine (66 medals). MINER'S LINE icon
   (gen_item_icons.py miners_line: rope coil + steel ring + rusted tag).
+- Done: ROUND 26 (QoL). SELL ALL (src/shop.c Task_AshenSellAll): the mart menu is BUY / SELL / SELL ALL / QUIT; SELL ALL
+  totals the valuables in the bag (sAshenValuables: nuggets, pearls, Stardust / Star Piece / Comet Shard, mushrooms, Rare
+  Bone, Pretty Feather, the relics, bamboo shoots; never Bottle Caps, evolution items or berries) at the normal sell price,
+  asks "N valuables ... for ¥X?" with the money box, sells on YES (capped at MAX_MONEY) and waits for a button; none = "nothing
+  I'd buy as is". The shop menu comes back a frame after that button (the press leaked into BUY otherwise).
+  ICONS (gen_item_icons.py): REPEL CENSER (brass censer, ember vents, smoke) and PRESS CAMERA (dark body, leather grip, lens).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),

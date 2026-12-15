@@ -2174,3 +2174,9 @@ const u16 gItemIconPalette_AshenPirateRadio[] = INCGFX_U16("graphics/items/icon_
 // Ashen Requiem: our own item icons (tools/ashen/gen_item_icons.py)
 const u32 gItemIcon_AshenMinersLine[] = INCGFX_U32("graphics/items/icons/ashen_miners_line.png", ".4bpp.smol");
 const u16 gItemIconPalette_AshenMinersLine[] = INCGFX_U16("graphics/items/icon_palettes/ashen_miners_line.pal", ".gbapal");
+
+// Ashen Requiem: our own item icons (tools/ashen/gen_item_icons.py)
+const u32 gItemIcon_AshenRepelCenser[] = INCGFX_U32("graphics/items/icons/ashen_repel_censer.png", ".4bpp.smol");
+const u16 gItemIconPalette_AshenRepelCenser[] = INCGFX_U16("graphics/items/icon_palettes/ashen_repel_censer.pal", ".gbapal");
+const u32 gItemIcon_AshenPressCamera[] = INCGFX_U32("graphics/items/icons/ashen_press_camera.png", ".4bpp.smol");
+const u16 gItemIconPalette_AshenPressCamera[] = INCGFX_U16("graphics/items/icon_palettes/ashen_press_camera.pal", ".gbapal");

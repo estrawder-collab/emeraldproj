@@ -165,10 +165,14 @@ static const struct YesNoFuncTable sShopPurchaseYesNoFuncs =
     BuyMenuReturnToItemList
 };
 
+static void Task_AshenSellAll(u8 taskId);
+static const u8 sText_AshenSellAll[] = _("SELL ALL");
+
 static const struct MenuAction sShopMenuActions_BuySellQuit[] =
 {
     { gText_ShopBuy, {.void_u8=Task_HandleShopMenuBuy} },
     { gText_ShopSell, {.void_u8=Task_HandleShopMenuSell} },
+    { sText_AshenSellAll, {.void_u8=Task_AshenSellAll} }, // Ashen Requiem: sell every valuable at once
     { gText_ShopQuit, {.void_u8=Task_HandleShopMenuQuit} }
 };
 
@@ -185,7 +189,7 @@ static const struct WindowTemplate sShopMenuWindowTemplates[] =
         .tilemapLeft = 2,
         .tilemapTop = 1,
         .width = 9,
-        .height = 6,
+        .height = 8, // Ashen Requiem: four rows (SELL ALL)
         .paletteNum = 15,
         .baseBlock = 0x0008,
     },
@@ -459,6 +463,117 @@ static void Task_HandleShopMenuQuit(u8 taskId)
 
     if (sMartInfo.callback)
         sMartInfo.callback();
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: SELL ALL (round 26). Sells every pure valuable in the bag at once (nothing with a use: no Bottle Caps,
+// Heart Scales, shards or Wishing Pieces), after a YES/NO that shows the count and the total.
+static const u16 sAshenValuables[] = {
+    ITEM_NUGGET, ITEM_BIG_NUGGET, ITEM_COMET_SHARD, ITEM_PEARL, ITEM_BIG_PEARL, ITEM_PEARL_STRING, ITEM_STARDUST,
+    ITEM_STAR_PIECE, ITEM_TINY_MUSHROOM, ITEM_BIG_MUSHROOM, ITEM_BALM_MUSHROOM, ITEM_RARE_BONE, ITEM_PRETTY_FEATHER,
+    ITEM_RELIC_COPPER, ITEM_RELIC_SILVER, ITEM_RELIC_GOLD, ITEM_RELIC_VASE, ITEM_RELIC_BAND, ITEM_RELIC_STATUE,
+    ITEM_RELIC_CROWN, ITEM_BIG_BAMBOO_SHOOT, ITEM_TINY_BAMBOO_SHOOT,
+};
+static const u8 sText_AshenNoValuables[] = _("You've got nothing I'd buy as is.\nNo gold, no pearls, nothing like that.");
+static const u8 sText_AshenSellAllAsk[] = _("{STR_VAR_2} valuables in your bag.\nAll of them for ¥{STR_VAR_1}?");
+static const u8 sText_AshenSellAllDone[] = _("Sold the lot for ¥{STR_VAR_1}.");
+
+static u32 AshenValuablesTotal(u32 *count)
+{
+    u32 i, total = 0, n = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sAshenValuables); i++)
+    {
+        u32 q = CountTotalItemQuantityInBag(sAshenValuables[i]);
+        n += q;
+        total += q * GetItemSellPrice(sAshenValuables[i]);
+    }
+    if (count)
+        *count = n;
+    return total;
+}
+
+static bool8 sAshenMoneyBoxShown;
+
+static void Task_AshenSellAllBack(u8 taskId)
+{
+    if (sAshenMoneyBoxShown)
+        HideMoneyBox();
+    sAshenMoneyBoxShown = FALSE;
+    ClearDialogWindowAndFrame(0, TRUE);
+    CreateShopMenu(sMartInfo.martType);
+    DestroyTask(taskId);
+}
+
+static void Task_AshenSellAllBackNextFrame(u8 taskId)
+{
+    // a frame later, so the button that closed the message isn't read by the new shop menu too
+    Task_AshenSellAllBack(taskId);
+}
+
+static void Task_AshenSellAllWaitButton(u8 taskId)
+{
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        gTasks[taskId].func = Task_AshenSellAllBackNextFrame;
+    }
+}
+
+static void Task_AshenSellAllAnswer(u8 taskId)
+{
+    u32 i, total;
+
+    switch (Menu_ProcessInputNoWrapClearOnChoose())
+    {
+    case MENU_NOTHING_CHOSEN:
+        return;
+    case 0: // YES
+        total = AshenValuablesTotal(NULL);
+        if (GetMoney(&gSaveBlock1Ptr->money) + total > MAX_MONEY)
+            total = MAX_MONEY - GetMoney(&gSaveBlock1Ptr->money);
+        for (i = 0; i < ARRAY_COUNT(sAshenValuables); i++)
+        {
+            u32 q = CountTotalItemQuantityInBag(sAshenValuables[i]);
+            if (q)
+                RemoveBagItem(sAshenValuables[i], q);
+        }
+        AddMoney(&gSaveBlock1Ptr->money, total);
+        PlaySE(SE_SHOP);
+        ChangeAmountInMoneyBox(GetMoney(&gSaveBlock1Ptr->money));
+        ConvertIntToDecimalStringN(gStringVar1, total, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
+        StringExpandPlaceholders(gStringVar4, sText_AshenSellAllDone);
+        DisplayItemMessageOnField(taskId, gStringVar4, Task_AshenSellAllWaitButton);
+        break;
+    default: // NO / B
+        Task_AshenSellAllBack(taskId);
+        break;
+    }
+}
+
+static void Task_AshenSellAllAsk(u8 taskId)
+{
+    DisplayYesNoMenuDefaultYes();
+    gTasks[taskId].func = Task_AshenSellAllAnswer;
+}
+
+static void Task_AshenSellAll(u8 taskId)
+{
+    u32 n, total = AshenValuablesTotal(&n);
+
+    ClearStdWindowAndFrameToTransparent(sMartInfo.windowId, TRUE);
+    RemoveWindow(sMartInfo.windowId);
+    if (n == 0)
+    {
+        DisplayItemMessageOnField(taskId, sText_AshenNoValuables, Task_AshenSellAllWaitButton);
+        return;
+    }
+    DrawMoneyBox(GetMoney(&gSaveBlock1Ptr->money), 19, 1);
+    sAshenMoneyBoxShown = TRUE;
+    ConvertIntToDecimalStringN(gStringVar1, total, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
+    ConvertIntToDecimalStringN(gStringVar2, n, STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringExpandPlaceholders(gStringVar4, sText_AshenSellAllAsk);
+    DisplayItemMessageOnField(taskId, gStringVar4, Task_AshenSellAllAsk);
 }
 
 static void Task_GoToBuyOrSellMenu(u8 taskId)

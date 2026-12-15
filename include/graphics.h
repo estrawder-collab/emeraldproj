@@ -517,6 +517,11 @@ extern const u16 gItemIconPalette_YellowMint[];
 // Candy
 extern const u32 gItemIcon_RareCandy[];
 // Ashen Requiem (tools/ashen/gen_item_icons.py)
+extern const u32 gItemIcon_AshenRepelCenser[];
+extern const u16 gItemIconPalette_AshenRepelCenser[];
+extern const u32 gItemIcon_AshenPressCamera[];
+extern const u16 gItemIconPalette_AshenPressCamera[];
+// Ashen Requiem (tools/ashen/gen_item_icons.py)
 extern const u32 gItemIcon_AshenMinersLine[];
 extern const u16 gItemIconPalette_AshenMinersLine[];
 // Ashen Requiem (tools/ashen/gen_item_icons.py)

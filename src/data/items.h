@@ -16471,8 +16471,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_PressCamera,
-        .iconPic = gItemIcon_DevonScope,
-        .iconPalette = gItemIconPalette_DevonScope,
+        .iconPic = gItemIcon_AshenPressCamera,
+        .iconPalette = gItemIconPalette_AshenPressCamera,
     },
 
     [ITEM_REPEL_CENSER] =
@@ -16487,8 +16487,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_RepelCenser,
-        .iconPic = gItemIcon_Repel,
-        .iconPalette = gItemIconPalette_MaxRepel,
+        .iconPic = gItemIcon_AshenRepelCenser,
+        .iconPalette = gItemIconPalette_AshenRepelCenser,
     },
 
     [ITEM_MINERS_LINE] =

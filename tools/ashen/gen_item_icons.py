@@ -259,13 +259,46 @@ def miners_line():
     return i
 
 
+BRASS = ((250, 222, 140), (210, 168, 80), (148, 108, 42))
+SMOKE = ((236, 232, 226), (196, 192, 186), (150, 146, 140))
+
+
+def repel_censer():
+    i = Icon(); i.material(1, *BRASS); i.material(2, *DARK); i.material(3, *SMOKE)
+    i.line([(11, 1), (11, 6)], 2, 1)                                    # chain
+    i.ellipse(9, 5, 13, 8, 1)                                           # lid knob
+    i.poly([(5, 9), (17, 9), (15, 6), (7, 6)], 1)                       # domed lid
+    i.ellipse(4, 9, 18, 19, 1)                                          # bowl
+    for x in (7, 10, 13, 16):
+        i.rect(x - 1, 12, x, 13, 2)                                     # vent holes
+    i.rect(8, 19, 14, 21, 1)                                            # foot
+    i.ellipse(17, 3, 21, 7, 3); i.ellipse(19, 0, 23, 4, 3)              # smoke curling off
+    i.px(7, 11, (255, 246, 210)); i.px(8, 10, (255, 246, 210))          # shine
+    for x in (6, 9, 12, 15):
+        i.px(x, 13, (255, 120, 40))                                     # embers glowing inside
+    return i
+
+
+def press_camera():
+    i = Icon(); i.material(1, *DARK); i.material(2, *STEEL); i.material(3, *LEATHER)
+    i.rect(3, 9, 20, 20, 1)                                             # camera body
+    i.rect(3, 9, 6, 20, 3)                                              # leather grip
+    i.ellipse(9, 10, 18, 19, 2); i.ellipse(11, 12, 16, 17, 1)           # lens barrel and glass
+    i.rect(14, 5, 17, 8, 2)                                             # flash stem
+    i.ellipse(12, 0, 21, 6, 2)                                          # flash reflector
+    i.px(12, 13, (200, 230, 255)); i.px(13, 13, (200, 230, 255))        # glint on the glass
+    i.px(16, 2, (255, 250, 220))                                        # bulb
+    return i
+
+
 ITEMS = {  # item constant -> (icon key, builder)
     'MACHETE': ('machete', machete), 'SLEDGEHAMMER': ('sledgehammer', sledgehammer), 'HAUL_GLOVES': ('haul_gloves', haul_gloves),
     'RAFT': ('raft', raft), 'MON_TOOLS': ('mon_tools', mon_tools), 'GRAPPLE_WINCH': ('grapple_winch', grapple_winch),
     'REBREATHER': ('rebreather', rebreather), 'STORM_LANTERN': ('storm_lantern', storm_lantern),
     'FIELD_JOURNAL': ('field_journal', field_journal), 'SIGNAL_FLARE': ('signal_flare', signal_flare),
     'MACH_BIKE': ('scrap_bike', scrap_bike), 'PIRATE_RADIO': ('pirate_radio', pirate_radio),
-    'MINERS_LINE': ('miners_line', miners_line),
+    'MINERS_LINE': ('miners_line', miners_line), 'REPEL_CENSER': ('repel_censer', repel_censer),
+    'PRESS_CAMERA': ('press_camera', press_camera),
 }
 for t in ('dim', 'glowing', 'molten'):
     T = t.upper()
