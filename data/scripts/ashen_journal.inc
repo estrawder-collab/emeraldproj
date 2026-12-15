@@ -1246,6 +1246,14 @@ AshenJournal_MedalNext63:
 AshenJournal_MedalLock64:
 	dynmultipush AshenJournal_Text_MedalLocked, 164
 AshenJournal_MedalNext64:
+	setvar VAR_0x8004, 65
+	special AshenMedalTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_MedalLock65
+	dynmultipush AshenJournal_Text_Medal65, 65
+	goto AshenJournal_MedalNext65
+AshenJournal_MedalLock65:
+	dynmultipush AshenJournal_Text_MedalLocked, 165
+AshenJournal_MedalNext65:
 	dynmultipush AshenJournal_Text_Back, 99
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto_if_eq VAR_RESULT, 0, AshenJournal_MedalRead0
@@ -1378,6 +1386,8 @@ AshenJournal_MedalNext64:
 	goto_if_eq VAR_RESULT, 163, AshenJournal_MedalHint63
 	goto_if_eq VAR_RESULT, 64, AshenJournal_MedalRead64
 	goto_if_eq VAR_RESULT, 164, AshenJournal_MedalHint64
+	goto_if_eq VAR_RESULT, 65, AshenJournal_MedalRead65
+	goto_if_eq VAR_RESULT, 165, AshenJournal_MedalHint65
 	goto AshenJournal_Chapters
 
 AshenJournal_MedalRead0::
@@ -1835,6 +1845,13 @@ AshenJournal_MedalHint64::
 	msgbox AshenJournal_Text_MedalH64, MSGBOX_DEFAULT
 	goto AshenJournal_Medals
 
+AshenJournal_MedalRead65::
+	msgbox AshenJournal_Text_MedalN65, MSGBOX_DEFAULT
+	goto AshenJournal_Medals
+AshenJournal_MedalHint65::
+	msgbox AshenJournal_Text_MedalH65, MSGBOX_DEFAULT
+	goto AshenJournal_Medals
+
 AshenJournal_Text_Ch0E0:
 	.string "To MRS. ODELL$"
 
@@ -2200,7 +2217,7 @@ AshenJournal_Text_Ch5E16:
 	.string "HIDDEN GROTTOS$"
 
 AshenJournal_Text_Ch5N16:
-	.string "{STR_VAR_1} of 6 hidden grottos\n"
+	.string "{STR_VAR_1} of 9 hidden grottos\n"
 	.string "found.$"
 
 AshenJournal_Text_Ch5E17:
@@ -2833,12 +2850,12 @@ AshenJournal_Text_Medal50:
 	.string "DEEP ROOTS$"
 
 AshenJournal_Text_MedalN50:
-	.string "DEEP ROOTS. Find all six hidden\n"
+	.string "DEEP ROOTS. Find six hidden\n"
 	.string "grottos. Earned.$"
 
 AshenJournal_Text_MedalH50:
-	.string "Not yet earned. Find all six\n"
-	.string "hidden grottos.$"
+	.string "Not yet earned. Find six hidden\n"
+	.string "grottos.$"
 
 AshenJournal_Text_Medal51:
 	.string "ROSE WINDOW$"
@@ -2994,6 +3011,17 @@ AshenJournal_Text_MedalH64:
 	.string "Not yet earned. Find all seven\n"
 	.string "signatories.$"
 
+AshenJournal_Text_Medal65:
+	.string "UNDERGROWTH$"
+
+AshenJournal_Text_MedalN65:
+	.string "UNDERGROWTH. Find all nine hidden\n"
+	.string "grottos. Earned.$"
+
+AshenJournal_Text_MedalH65:
+	.string "Not yet earned. Find all nine\n"
+	.string "hidden grottos.$"
+
 AshenJournal_Text_MedalLocked:
 	.string "??? (locked)$"
 
@@ -3001,7 +3029,7 @@ AshenJournal_Text_ChMedals:
 	.string "MEDALS$"
 
 AshenJournal_Text_MedalsOpen:
-	.string "MEDALS: {STR_VAR_1} of 65 earned.$"
+	.string "MEDALS: {STR_VAR_1} of 66 earned.$"
 
 AshenJournal_Text_Close:
 	.string "CLOSE$"

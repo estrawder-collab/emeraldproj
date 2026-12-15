@@ -538,31 +538,6 @@ FloodgateRoad_Text_VigilLit:
 
 @ <<< vigil
 
-@ >>> grotto (tools/ashen/gen_grottos.py)
-FloodgateRoad_EventScript_GrottoGap::
-	lockall
-	msgbox FloodgateRoad_Text_GrottoGap, MSGBOX_DEFAULT
-	msgbox FloodgateRoad_Text_GrottoGapAsk, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, FloodgateRoad_EventScript_GrottoGapEnd
-	closemessage
-	setvar VAR_0x8004, 24
-	special AshenGrottoSet
-	playse SE_M_CUT
-	warp MAP_GROTTO_FLOODGATE_ROAD, 7, 11
-	waitstate
-FloodgateRoad_EventScript_GrottoGapEnd::
-	releaseall
-	end
-
-FloodgateRoad_Text_GrottoGap:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Water trickles out from under the\n"
-	.string "roots of this tree. There's a gap\l"
-	.string "big enough to crawl through.$"
-
-FloodgateRoad_Text_GrottoGapAsk:
-	.string "Squeeze through the roots?$"
-
-@ <<< grotto
 
 @ >>> glass (tools/ashen/gen_strays.py)
 FloodgateRoad_OnTransitionGlass::
@@ -785,3 +760,29 @@ FloodgateRoad_OnTransitionStormEnd::
 	return
 
 @ <<< storm
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+FloodgateRoad_EventScript_GrottoGap::
+	lockall
+	msgbox FloodgateRoad_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox FloodgateRoad_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FloodgateRoad_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 24
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_FLOODGATE_ROAD, 7, 11
+	waitstate
+FloodgateRoad_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+FloodgateRoad_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Water trickles out from under the\n"
+	.string "roots of this tree. There's a gap\l"
+	.string "big enough to crawl through.$"
+
+FloodgateRoad_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto

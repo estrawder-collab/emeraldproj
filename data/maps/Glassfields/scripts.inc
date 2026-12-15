@@ -1004,3 +1004,29 @@ Glassfields_Text_TreasureFilled:
 	.string "filled back in.$"
 
 @ <<< treasure
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+Glassfields_EventScript_GrottoGap::
+	lockall
+	msgbox Glassfields_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox Glassfields_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Glassfields_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 41
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_GLASSFIELDS, 7, 11
+	waitstate
+Glassfields_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+Glassfields_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}At the foot of the rock the sand\n"
+	.string "has fallen into a hole. Light\l"
+	.string "glints down there, like glass.$"
+
+Glassfields_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto

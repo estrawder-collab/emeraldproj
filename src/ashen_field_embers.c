@@ -235,6 +235,9 @@ static bool32 AshenFireflyMap(void)
     case MAP_NUM(MAP_GROTTO_FLOODGATE_ROAD):
     case MAP_NUM(MAP_GROTTO_HOLLOW_ROAD):
     case MAP_NUM(MAP_GROTTO_PYLON_WALK):
+    case MAP_NUM(MAP_GROTTO_OLD_RAIL_BRIDGE):
+    case MAP_NUM(MAP_GROTTO_GLASSFIELDS):
+    case MAP_NUM(MAP_GROTTO_OLD_HIGHWAY):
         return tod == TIME_EVENING || tod == TIME_NIGHT;
     case MAP_NUM(MAP_SALTGATE_DOCKS):
     case MAP_NUM(MAP_OLD_RAIL_BRIDGE):
@@ -1052,6 +1055,12 @@ void AshenIsNightNow(void)
 {
     u32 tod = GetTimeOfDay();
     gSpecialVar_Result = tod == TIME_EVENING || tod == TIME_NIGHT;
+}
+
+// special: VAR_RESULT = TRUE when TEXT SPEED is INSTANT (the clinic then heals without the machine and jingle)
+void AshenIsTextInstant(void)
+{
+    gSpecialVar_Result = gSaveBlock2Ptr->optionsTextSpeed == OPTIONS_TEXT_SPEED_INSTANT;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

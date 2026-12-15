@@ -225,6 +225,7 @@ gSpecials::
 	def_special AshenDustStormNow
 	def_special AshenThunderNow
 	def_special AshenIsNightNow
+	def_special AshenIsTextInstant
 	def_special AshenBugContestStart
 	def_special AshenBugContestStepsLeft
 	def_special AshenBugContestJudge

@@ -747,3 +747,30 @@ OldRailBridge_Text_TreasureFilled:
 	.string "filled back in.$"
 
 @ <<< treasure
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+OldRailBridge_EventScript_GrottoGap::
+	lockall
+	msgbox OldRailBridge_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox OldRailBridge_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldRailBridge_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 40
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_OLD_RAIL_BRIDGE, 7, 11
+	waitstate
+OldRailBridge_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+OldRailBridge_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The roots of this tree have grown\n"
+	.string "over an old rail sleeper. Under\l"
+	.string "it there's a gap, and pink\l"
+	.string "petals.$"
+
+OldRailBridge_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto

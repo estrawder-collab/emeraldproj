@@ -64,7 +64,7 @@ MEDALS = [
     ('BORROWED FISTS', 'Win 7 in a row with CIRCUIT rentals.', 'VarGet(VAR_CIRCUIT_BEST_RENTAL) >= 7'),
     ('GREEN HOLLOWS', 'Find all three hidden grottos.', '((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) == 7'),
     # round 16
-    ('DEEP ROOTS', 'Find all six hidden grottos.', 'AshenGrottoFoundMask() == 0x3F'),
+    ('DEEP ROOTS', 'Find six hidden grottos.', '(AshenGrottoFoundMask() & 0x3F) == 0x3F'),
     ('ROSE WINDOW', 'Bring ODILE all six window panels.', '(VarGet(VAR_ASHEN_GLASS) >> 14) & 1'),
     ('BIG CATCH', 'Win BRISBY\'s weigh-in on FLOODGATE ROAD.', '(VarGet(VAR_ASHEN_FISH) >> 15) & 1'),
     ('THE GAUNTLET', 'Beat the CIRCUIT\'s GAUNTLET.', '(VarGet(VAR_ASHEN_GAUNTLET) >> 4) & 1'),
@@ -81,6 +81,8 @@ MEDALS = [
     ('CLOCKWORK', 'Wind all six town clocks for IVO.', '(VarGet(VAR_ASHEN_CLOCKS) >> 14) & 1'),
     ('FIRST LIGHT', 'Hatch an EGG from the farmhouse nursery.', 'GetGameStat(GAME_STAT_HATCHED_EGGS) >= 1'),
     ('MOST WANTED', 'Find all seven signatories.', '(VarGet(VAR_ASHEN_WANTED) >> 8) & 1'),
+    # round 25
+    ('UNDERGROWTH', 'Find all nine hidden grottos.', 'AshenGrottoFoundMask() == 0x1FF'),
 ]
 
 

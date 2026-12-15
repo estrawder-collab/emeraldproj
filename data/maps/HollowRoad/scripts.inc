@@ -507,31 +507,6 @@ HollowRoad_Text_PilgrimSeal2:
 
 @ <<< requiem towns 2
 
-@ >>> grotto (tools/ashen/gen_grottos.py)
-HollowRoad_EventScript_GrottoGap::
-	lockall
-	msgbox HollowRoad_Text_GrottoGap, MSGBOX_DEFAULT
-	msgbox HollowRoad_Text_GrottoGapAsk, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, HollowRoad_EventScript_GrottoGapEnd
-	closemessage
-	setvar VAR_0x8004, 25
-	special AshenGrottoSet
-	playse SE_M_CUT
-	warp MAP_GROTTO_HOLLOW_ROAD, 7, 11
-	waitstate
-HollowRoad_EventScript_GrottoGapEnd::
-	releaseall
-	end
-
-HollowRoad_Text_GrottoGap:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Someone has left a chipped teacup\n"
-	.string "on the roots of this tree. Behind\l"
-	.string "it, a gap.$"
-
-HollowRoad_Text_GrottoGapAsk:
-	.string "Squeeze through the roots?$"
-
-@ <<< grotto
 
 @ >>> glass (tools/ashen/gen_strays.py)
 HollowRoad_OnTransitionGlass::
@@ -634,3 +609,29 @@ HollowRoad_Text_TreasureFilled:
 	.string "filled back in.$"
 
 @ <<< treasure
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+HollowRoad_EventScript_GrottoGap::
+	lockall
+	msgbox HollowRoad_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox HollowRoad_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowRoad_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 25
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_HOLLOW_ROAD, 7, 11
+	waitstate
+HollowRoad_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+HollowRoad_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Someone has left a chipped teacup\n"
+	.string "on the roots of this tree. Behind\l"
+	.string "it, a gap.$"
+
+HollowRoad_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto

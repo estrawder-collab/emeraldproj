@@ -35,6 +35,9 @@ EventScript_PkmnCenterNurse_IllTakeYourPkmn2::
 	return
 
 EventScript_PkmnCenterNurse_TakeAndHealPkmn::
+	@ Ashen Requiem: at TEXT SPEED INSTANT the clinic heals at once (no machine, no jingle)
+	specialvar VAR_RESULT, AshenIsTextInstant
+	goto_if_eq VAR_RESULT, TRUE, EventScript_PkmnCenterNurse_QuickHeal
 	hidefollower 0
 	applymovement VAR_0x800B, Movement_PkmnCenterNurse_Turn
 	waitmovement 0
@@ -49,6 +52,13 @@ EventScript_PkmnCenterNurse_TakeAndHealPkmn::
 	waitmovement 0
 	special HealPlayerParty
 	callnative UpdateFollowingPokemon
+	return
+
+EventScript_PkmnCenterNurse_QuickHeal::
+	playse SE_USE_ITEM
+	special HealPlayerParty
+	callnative UpdateFollowingPokemon
+	waitse
 	return
 
 EventScript_PkmnCenterNurse_CheckTrainerHillAndUnionRoom::

@@ -246,12 +246,26 @@ def pirate_radio():
     return i
 
 
+def miners_line():
+    i = Icon(); i.material(1, *ROPE); i.material(2, *DARK); i.material(3, *STEEL); i.material(4, *RUST)
+    i.ellipse(1, 7, 16, 22, 1)                                          # coiled rope
+    i.ellipse(5, 11, 12, 18, 2)                                         # hole of the coil
+    i.line([(14, 18), (18, 21), (22, 21)], 1, 2)                        # loose end
+    i.ellipse(14, 1, 21, 10, 3); i.ellipse(16, 3, 19, 8, 2)             # steel ring (carabiner)
+    i.line([(13, 9), (15, 7)], 1, 2)                                    # rope tied to the ring
+    i.rect(20, 18, 22, 22, 4)                                           # rusted tag on the end
+    for x, y in ((3, 10), (2, 14), (4, 19), (9, 8)):
+        i.px(x, y, ROPE[0])                                             # rope twists catch the light
+    return i
+
+
 ITEMS = {  # item constant -> (icon key, builder)
     'MACHETE': ('machete', machete), 'SLEDGEHAMMER': ('sledgehammer', sledgehammer), 'HAUL_GLOVES': ('haul_gloves', haul_gloves),
     'RAFT': ('raft', raft), 'MON_TOOLS': ('mon_tools', mon_tools), 'GRAPPLE_WINCH': ('grapple_winch', grapple_winch),
     'REBREATHER': ('rebreather', rebreather), 'STORM_LANTERN': ('storm_lantern', storm_lantern),
     'FIELD_JOURNAL': ('field_journal', field_journal), 'SIGNAL_FLARE': ('signal_flare', signal_flare),
     'MACH_BIKE': ('scrap_bike', scrap_bike), 'PIRATE_RADIO': ('pirate_radio', pirate_radio),
+    'MINERS_LINE': ('miners_line', miners_line),
 }
 for t in ('dim', 'glowing', 'molten'):
     T = t.upper()

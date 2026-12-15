@@ -16503,8 +16503,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_EscapeRope,
-        .iconPic = gItemIcon_EscapeRope,
-        .iconPalette = gItemIconPalette_EscapeRope,
+        .iconPic = gItemIcon_AshenMinersLine,
+        .iconPalette = gItemIconPalette_AshenMinersLine,
     },
 };
 

@@ -1266,6 +1266,9 @@
     "Grotto_SpireRoad",
     "Grotto_FloodgateRoad",
     "Grotto_HollowRoad",
-    "Grotto_PylonWalk"
+    "Grotto_PylonWalk",
+    "Grotto_OldRailBridge",
+    "Grotto_Glassfields",
+    "Grotto_OldHighway"
   ]
 }

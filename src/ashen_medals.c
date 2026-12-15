@@ -11,7 +11,7 @@
 
 u32 AshenGrottoFoundMask(void);
 
-#define ASHEN_MEDAL_COUNT 65
+#define ASHEN_MEDAL_COUNT 66
 
 static bool32 AshenMedalTools(void)
 {
@@ -94,7 +94,7 @@ static bool32 AshenMedalEarned(u32 i)
     case 47: return (VarGet(VAR_ASHEN_SIRENS) >> 14) & 1;
     case 48: return VarGet(VAR_CIRCUIT_BEST_RENTAL) >= 7;
     case 49: return ((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) == 7;
-    case 50: return AshenGrottoFoundMask() == 0x3F;
+    case 50: return (AshenGrottoFoundMask() & 0x3F) == 0x3F;
     case 51: return (VarGet(VAR_ASHEN_GLASS) >> 14) & 1;
     case 52: return (VarGet(VAR_ASHEN_FISH) >> 15) & 1;
     case 53: return (VarGet(VAR_ASHEN_GAUNTLET) >> 4) & 1;
@@ -109,6 +109,7 @@ static bool32 AshenMedalEarned(u32 i)
     case 62: return (VarGet(VAR_ASHEN_CLOCKS) >> 14) & 1;
     case 63: return GetGameStat(GAME_STAT_HATCHED_EGGS) >= 1;
     case 64: return (VarGet(VAR_ASHEN_WANTED) >> 8) & 1;
+    case 65: return AshenGrottoFoundMask() == 0x1FF;
     }
     return FALSE;
 }

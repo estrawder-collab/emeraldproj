@@ -117,6 +117,7 @@
 #define VAR_SOOTOPOLIS_CITY_STATE                        0x405E
 #define VAR_ASHEN_SIRENS                                 0x405F // Ashen Requiem: THE SIRENS (spliced 0-5, paid 8-13, done 14, started 15)
 #define VAR_ROUTE101_STATE                               0x4060
+#define VAR_ASHEN_GROTTOS3                               0x4060 // Ashen Requiem: HIDDEN GROTTOS 7-9 (same bits; only Route 101 used it)
 #define VAR_ASHEN_GROTTOS                                0x4061 // Ashen Requiem: HIDDEN GROTTOS (met 0-2, item 4-6, found 8-10)
 #define VAR_CIRCUIT_BEST_RENTAL                          0x4062 // Ashen Requiem: best Ashen Circuit rental streak
 #define VAR_ROUTE104_STATE                               0x4063

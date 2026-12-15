@@ -764,3 +764,29 @@ OldHighway_Text_GhostGone:
 	.string "oil stays. ({STR_VAR_1} of 5)$"
 
 @ <<< ghost
+
+@ >>> grotto (tools/ashen/gen_grottos.py)
+OldHighway_EventScript_GrottoGap::
+	lockall
+	msgbox OldHighway_Text_GrottoGap, MSGBOX_DEFAULT
+	msgbox OldHighway_Text_GrottoGapAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldHighway_EventScript_GrottoGapEnd
+	closemessage
+	setvar VAR_0x8004, 42
+	special AshenGrottoSet
+	playse SE_M_CUT
+	warp MAP_GROTTO_OLD_HIGHWAY, 7, 11
+	waitstate
+OldHighway_EventScript_GrottoGapEnd::
+	releaseall
+	end
+
+OldHighway_Text_GrottoGap:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Behind this tree there's a gap in\n"
+	.string "the roots, and the smell of oil.\l"
+	.string "Something inside is idling.$"
+
+OldHighway_Text_GrottoGapAsk:
+	.string "Squeeze through the roots?$"
+
+@ <<< grotto

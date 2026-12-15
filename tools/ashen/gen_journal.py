@@ -80,7 +80,7 @@ CHAPTERS = [
         ('GREEN AGAIN', 'special AshenGreenState\n\tgoto_if_eq VAR_RESULT, 0,', ['{STR_VAR_1} of ALBA\'s 6 places green again.'], 'setvar VAR_0x8004, 14\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE VIGIL', 'setvar VAR_0x8004, 15\n\tspecial AshenVigilTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of MERE\'s 6 vigil candles lit.'], 'setvar VAR_0x8004, 15\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE SIRENS', 'setvar VAR_0x8004, 15\n\tspecial AshenSirenTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of TAMSIN\'s 6 sirens spliced back in.'], 'setvar VAR_0x8004, 16\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
-        ('HIDDEN GROTTOS', 'special AshenGrottoFound\n\tgoto_if_eq VAR_RESULT, 0,', ['{STR_VAR_1} of 6 hidden grottos found.'], 'setvar VAR_0x8004, 17\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('HIDDEN GROTTOS', 'special AshenGrottoFound\n\tgoto_if_eq VAR_RESULT, 0,', ['{STR_VAR_1} of 9 hidden grottos found.'], 'setvar VAR_0x8004, 17\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE ROSE WINDOW', 'goto_if_eq VAR_ASHEN_GLASS, 0,', ['{STR_VAR_1} of ODILE\'s 6 window panels found.'], 'setvar VAR_0x8004, 18\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE WEIGH-IN', 'goto_if_eq VAR_ASHEN_FISH, 0,', ['Your heaviest winner on BRISBY\'s scale: {STR_VAR_3}.'], 'special AshenFishRecord'),
         ('THE GAUNTLET', 'goto_if_eq VAR_ASHEN_GAUNTLET, 0,', ['Most bosses beaten in one GAUNTLET: {STR_VAR_1} of 6.'], 'special AshenGauntletBest\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
@@ -140,7 +140,7 @@ void AshenLedgerCount(void)
     case 14: r = AshenLedgerBits(VarGet(VAR_ASHEN_LETTERS) >> 8, 6); break;
     case 15: r = AshenLedgerBits(VarGet(VAR_ASHEN_VIGIL), 6); break;
     case 16: r = AshenLedgerBits(VarGet(VAR_ASHEN_SIRENS), 6); break;
-    case 17: r = AshenLedgerBits(AshenGrottoFoundMask(), 6); break;
+    case 17: r = AshenLedgerBits(AshenGrottoFoundMask(), 9); break;
     case 18: r = AshenLedgerBits(VarGet(VAR_ASHEN_GLASS), 6); break;
     case 19: r = AshenLedgerBits(VarGet(VAR_ASHEN_EXHIBITS), 6); break;
     case 20: r = AshenLedgerBits(VarGet(VAR_ASHEN_BAND), 6); break;

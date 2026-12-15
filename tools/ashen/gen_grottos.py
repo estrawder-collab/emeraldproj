@@ -8,12 +8,16 @@ the roots on a route: read the tree (a bg sign, player facing north) and squeeze
   FLOODGATE ROAD -> Grotto_FloodgateRoad: GOOMY lv 40, DAMP ROCK           (round 16, layout B)
   HOLLOW ROAD    -> Grotto_HollowRoad   : SINISTEA lv 45, REAPER CLOTH     (round 16, layout B)
   PYLON WALK     -> Grotto_PylonWalk    : TOGEDEMARU lv 50, ELECTRIC SEED  (round 16, layout B)
+  OLD RAIL BRIDGE-> Grotto_OldRailBridge: FOMANTIS lv 18, LEAF STONE       (round 25, layout A)
+  GLASSFIELDS    -> Grotto_Glassfields  : GLIMMET lv 32, HARD STONE        (round 25, layout B)
+  OLD HIGHWAY    -> Grotto_OldHighway   : VAROOM lv 36, METAL COAT         (round 25, layout A)
 
 All three share LAYOUT_ASHEN_GROTTO (16x14, General primary pieces only: a ring of whole 2x2 trees, a grass clearing,
 a pond, tall grass, flowers; the way out is the gap in the bottom edge, a coord event on row 13). The POKeMON is met
 once (caught or not); the item is taken once. State: VAR_ASHEN_GROTTOS (0x4061, the unused vanilla VAR_ROUTE102_STATE):
 bits 0-2 POKeMON met, 4-6 item taken, 8-10 grotto found; grottos 3-5 the same bits of VAR_ASHEN_GROTTOS2 (0x405B, the
-unused VAR_FORTREE_CITY_STATE), addressed as bit + 16 (specials AshenGrottoTest / Set / Found in src/ashen_letters.c).
+unused VAR_FORTREE_CITY_STATE), addressed as bit + 16; grottos 6-8 the same bits of VAR_ASHEN_GROTTOS3 (0x4060, the
+vanilla VAR_ROUTE101_STATE, which only Route 101's own scripts use), addressed as bit + 32 (specials AshenGrottoTest / Set / Found in src/ashen_letters.c).
 Layout B (LAYOUT_ASHEN_GROTTO_B) has the pond on the west side and the grass on the east. Hide flags FLAG_TEMP_11 (POKeMON) / FLAG_TEMP_12 (item), set on transition.
 """
 import json, os, re, struct, sys
@@ -54,8 +58,21 @@ GROTTOS = [
      'MUS_ASHEN_MEMORIAL',
      'A loose wire runs down into the roots of this tree and disappears through a gap. The air hums.',
      'A hollow under a fallen cable. The grass stands on end.'),
+    (6, 'OldRailBridge', (8, 30), 'Grotto_OldRailBridge', 'FOMANTIS', 18, 'ITEM_LEAF_STONE', 'MAPSEC_OLD_RAIL_BRIDGE',
+     'MUS_ASHEN_MEMORIAL',
+     'The roots of this tree have grown over an old rail sleeper. Under it there\'s a gap, and pink petals.',
+     'A hollow the trains never saw. Something pink is asleep in the sun.'),
+    (7, 'Glassfields', (30, 60), 'Grotto_Glassfields', 'GLIMMET', 32, 'ITEM_HARD_STONE', 'MAPSEC_GLASSFIELDS',
+     'MUS_ASHEN_MEMORIAL',
+     'At the foot of the rock the sand has fallen into a hole. Light glints down there, like glass.',
+     'A cool hollow under the sand. Green glass grows out of the walls like flowers.'),
+    (8, 'OldHighway', (40, 3), 'Grotto_OldHighway', 'VAROOM', 36, 'ITEM_METAL_COAT', 'MAPSEC_OLD_HIGHWAY',
+     'MUS_ASHEN_MEMORIAL',
+     'Behind this tree there\'s a gap in the roots, and the smell of oil. Something inside is idling.',
+     'A green hollow off the highway. Someone dumped an engine here years ago, and something lives in it.'),
 ]
-VARIANT = {0: 'A', 1: 'A', 2: 'A', 3: 'B', 4: 'B', 5: 'B'}
+EXTRA_TREES = {'Glassfields': (0x28D, 0x28E), 'OldHighway': (0x249, 0x24A)}   # charred bushes / ash-wood trees
+VARIANT = {0: 'A', 1: 'A', 2: 'A', 3: 'B', 4: 'B', 5: 'B', 6: 'A', 7: 'B', 8: 'A'}
 FLOWERS = {'A': [(3, 3), (5, 3), (4, 5), (11, 10), (13, 7), (2, 6)],
            'B': [(12, 3), (10, 3), (11, 5), (4, 11), (2, 7), (13, 6)]}
 
@@ -103,27 +120,34 @@ def build(v):
 C = '''
 // ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: HIDDEN GROTTOS (tools/ashen/gen_grottos.py). VAR_ASHEN_GROTTOS: bits 0-2 POKeMON met, 4-6 item taken,
-// 8-10 grotto found; grottos 3-5 the same bits of VAR_ASHEN_GROTTOS2, addressed as bit + 16.
+// 8-10 grotto found; grottos 3-5 the same bits of VAR_ASHEN_GROTTOS2, addressed as bit + 16; grottos 6-8 the same bits
+// of VAR_ASHEN_GROTTOS3, addressed as bit + 32.
+
+static u16 AshenGrottoVar(u32 b)
+{
+    return b >= 32 ? VAR_ASHEN_GROTTOS3 : b >= 16 ? VAR_ASHEN_GROTTOS2 : VAR_ASHEN_GROTTOS;
+}
 
 // VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
 void AshenGrottoTest(void)
 {
     u32 b = gSpecialVar_0x8004;
-    gSpecialVar_Result = (VarGet(b >= 16 ? VAR_ASHEN_GROTTOS2 : VAR_ASHEN_GROTTOS) >> (b & 15)) & 1;
+    gSpecialVar_Result = (VarGet(AshenGrottoVar(b)) >> (b & 15)) & 1;
 }
 
 // VAR_0x8004 = bit -> sets it
 void AshenGrottoSet(void)
 {
     u32 b = gSpecialVar_0x8004;
-    u16 var = b >= 16 ? VAR_ASHEN_GROTTOS2 : VAR_ASHEN_GROTTOS;
+    u16 var = AshenGrottoVar(b);
     VarSet(var, VarGet(var) | (1 << (b & 15)));
 }
 
-// the six found bits as one number (grotto i = bit i)
+// the nine found bits as one number (grotto i = bit i)
 u32 AshenGrottoFoundMask(void)
 {
-    return ((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) | (((VarGet(VAR_ASHEN_GROTTOS2) >> 8) & 7) << 3);
+    return ((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) | (((VarGet(VAR_ASHEN_GROTTOS2) >> 8) & 7) << 3)
+         | (((VarGet(VAR_ASHEN_GROTTOS3) >> 8) & 7) << 6);
 }
 
 // VAR_RESULT = grottos found
@@ -143,6 +167,10 @@ def plumbing():
                '#define VAR_ASHEN_GROTTOS                                0x4061 // Ashen Requiem: HIDDEN GROTTOS (met 0-2, item 4-6, found 8-10)', s)
     s = re.sub(r'#define VAR_FORTREE_CITY_STATE\s+0x405B // Unused Var',
                '#define VAR_ASHEN_GROTTOS2                               0x405B // Ashen Requiem: HIDDEN GROTTOS 4-6 (same bits)', s)
+    if 'VAR_ASHEN_GROTTOS3' not in s:
+        a = '#define VAR_ROUTE101_STATE                               0x4060\n'
+        assert a in s
+        s = s.replace(a, a + '#define VAR_ASHEN_GROTTOS3                               0x4060 // Ashen Requiem: HIDDEN GROTTOS 7-9 (same bits; only Route 101 used it)\n')
     assert 'VAR_ASHEN_GROTTOS' in s and 'VAR_ASHEN_GROTTOS2' in s; open(p, 'w').write(s)
     p = 'src/ashen_letters.c'; s = open(p).read()
     s = re.sub(r'\n// -+\n// Ashen Requiem: HIDDEN GROTTOS .*?(?=\n// -+\n// Ashen Requiem: |\Z)', '', s, flags=re.S)
@@ -158,7 +186,7 @@ def plumbing():
 
 
 def gbit(i, off):
-    return off + i if i < 3 else 16 + off + i - 3
+    return 16 * (i // 3) + off + i % 3
 
 
 def bit(b, op='Test'):
@@ -180,7 +208,8 @@ def root_gap(m, target):
         if y < 3 or not (2 <= x < L.W - 2) or y > L.H - 3 or (x, y - 1) in goodxy:
             continue
         m_, coll, el = L.get(x, y - 1)
-        if m_ not in (0xC6, 0xC7, 0x149, 0x1DC, 0x1DD, 0x1E4, 0x1E5, 0x1E6, 0x1E7, 0x209, 0x20A, 0x20B, 0x20C, 0x20F, 0x210, 0x211, 0x212):
+        if m_ not in (0xC6, 0xC7, 0x149, 0x1DC, 0x1DD, 0x1E4, 0x1E5, 0x1E6, 0x1E7, 0x209, 0x20A, 0x20B, 0x20C, 0x20F, 0x210, 0x211, 0x212) \
+           and m_ not in EXTRA_TREES.get(m, ()):
             continue
         if beh[(x, y)] != 'MB_NORMAL' or any(abs(x - bx) <= 1 and abs(y - by) <= 1 for (bx, by) in busy):
             continue

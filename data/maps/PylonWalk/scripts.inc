@@ -455,6 +455,18 @@ PylonWalk_Text_KidSeal2:
 
 @ <<< requiem towns 2
 
+
+@ >>> roamer (tools/ashen/gen_strays.py)
+PylonWalk_OnTransitionRoamer::
+	setflag FLAG_TEMP_1C
+	special AshenRoamerHere
+	goto_if_eq VAR_RESULT, FALSE, PylonWalk_OnTransitionRoamerEnd
+	clearflag FLAG_TEMP_1C
+PylonWalk_OnTransitionRoamerEnd::
+	return
+
+@ <<< roamer
+
 @ >>> grotto (tools/ashen/gen_grottos.py)
 PylonWalk_EventScript_GrottoGap::
 	lockall
@@ -480,14 +492,3 @@ PylonWalk_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
-
-@ >>> roamer (tools/ashen/gen_strays.py)
-PylonWalk_OnTransitionRoamer::
-	setflag FLAG_TEMP_1C
-	special AshenRoamerHere
-	goto_if_eq VAR_RESULT, FALSE, PylonWalk_OnTransitionRoamerEnd
-	clearflag FLAG_TEMP_1C
-PylonWalk_OnTransitionRoamerEnd::
-	return
-
-@ <<< roamer

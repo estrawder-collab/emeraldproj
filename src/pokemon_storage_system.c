@@ -2044,11 +2044,24 @@ static void ResetForPokeStorage(void)
     sStorage->closeBoxFlashing = FALSE;
 }
 
+// Ashen Requiem: a script's POKeMON choice (tutors, the egg-move tutor, trades...) opens where the last one was picked:
+// in the party with the cursor on that slot, or on that box and position. Session only.
+static u8 sAshenPickArea;   // 0 none, 1 party, 2 box
+static u8 sAshenPickPos;
+static u8 sAshenPickBox;
+
 static void InitStartingPosData(void)
 {
     ClearSavedCursorPos();
     sInPartyMenu = (sStorage->boxOption == OPTION_DEPOSIT);
     sDepositBoxId = 0;
+    if (sStorage->boxOption == OPTION_SELECT_MON)
+    {
+        if (sAshenPickArea == 1 && sAshenPickPos < CountPartyMons())
+            sInPartyMenu = TRUE;
+        else if (sAshenPickArea == 2 && sAshenPickBox < TOTAL_BOXES_COUNT)
+            SetCurrentBox(sAshenPickBox);
+    }
 }
 
 static void SetMonIconTransparency(void)
@@ -2695,12 +2708,17 @@ static void Task_OnSelectedMon(u8 taskId)
             if (sInPartyMenu)
             {
                 gSpecialVar_0x8004 = sCursorPosition;
+                sAshenPickArea = 1;
+                sAshenPickPos = sCursorPosition;
             }
             else
             {
                 gSpecialVar_0x8004 = PC_MON_CHOSEN;
                 gSpecialVar_MonBoxPos = sCursorPosition;
                 gSpecialVar_MonBoxId = StorageGetCurrentBox();
+                sAshenPickArea = 2;
+                sAshenPickPos = sCursorPosition;
+                sAshenPickBox = StorageGetCurrentBox();
             }
             if (IsBoxMonExcluded(boxmon))
                 gSpecialVar_Result = FALSE;
@@ -5880,6 +5898,18 @@ static void InitCursor(void)
         sCursorArea = CURSOR_AREA_IN_PARTY;
 
     sCursorPosition = 0;
+    if (sStorage->boxOption == OPTION_SELECT_MON)
+    {
+        if (sInPartyMenu && sAshenPickArea == 1)
+        {
+            sCursorArea = CURSOR_AREA_IN_PARTY;
+            sCursorPosition = sAshenPickPos;
+        }
+        else if (sAshenPickArea == 2 && sAshenPickPos < IN_BOX_COUNT)
+        {
+            sCursorPosition = sAshenPickPos;
+        }
+    }
     sIsMonBeingMoved = FALSE;
     sMovingMonOrigBoxId = 0;
     sMovingMonOrigBoxPos = 0;
