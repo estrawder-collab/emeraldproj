@@ -28,8 +28,8 @@ CLERK = {
 }
 STRINGS = {
     'gText_ThatItemIsSoldOut': "Sorry, that's run out. The next\\ntruck's overdue.{PAUSE_UNTIL_PRESS}",
-    'gText_Var1CertainlyHowMany': '{STR_VAR_1}? Sure.\\nHow many?',
-    'gText_Var1CertainlyHowMany2': '{STR_VAR_1}? Sure.\\nHow many?',
+    'gText_Var1CertainlyHowMany': '{STR_VAR_1}? Sure.\\nHow many? (R: all you can afford)',
+    'gText_Var1CertainlyHowMany2': '{STR_VAR_1}? Sure.\\nHow many? (R: all you can afford)',
     'gText_Var1AndYouWantedVar2': '{STR_VAR_1}, times {STR_VAR_2}?\\nThat comes to ¥{STR_VAR_3}.',
     'gText_Var1IsItThatllBeVar2': "{STR_VAR_1}, is it?\\nThat's ¥{STR_VAR_2}. Deal?",
     'gText_YouWantedVar1ThatllBeVar2': "{STR_VAR_1}? That's ¥{STR_VAR_2}.\\nDeal?",

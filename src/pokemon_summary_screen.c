@@ -3958,6 +3958,26 @@ static void PrintEggMemo(void)
         text = gText_OddEggFoundByCouple;
     }
 
+    // Ashen Requiem: a third line with the steps left to hatch
+    if (sMonSummaryScreen->summary.sanity != TRUE)
+    {
+        static const u8 sText_AshenStepsLeft[] = _("\nAbout {STR_VAR_1} steps to hatch.");
+        static const u8 sText_AshenStepsAny[] = _("\nIt could hatch any step now!");
+        u32 steps = AshenStepsToHatch(sum->friendship);
+        StringCopy(gStringVar4, text);
+        if (steps <= 5)
+            StringAppend(gStringVar4, sText_AshenStepsAny);
+        else
+        {
+            u8 *end;
+            // round up to the next 10 so the line doesn't count down on every step
+            ConvertIntToDecimalStringN(gStringVar1, ((steps + 9) / 10) * 10, STR_CONV_MODE_LEFT_ALIGN, 5);
+            end = gStringVar4 + StringLength(gStringVar4);
+            StringExpandPlaceholders(end, sText_AshenStepsLeft);
+        }
+        text = gStringVar4;
+    }
+
     PrintTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_MEMO), text, 0, 1, 0, 0);
 }
 

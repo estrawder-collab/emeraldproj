@@ -1,4 +1,5 @@
 #include "global.h"
+#include "daycare.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2964,7 +2965,27 @@ static bool32 AshenPrintPartyInfoLine(u8 windowId)
         return FALSE;
     mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
     if (GetMonData(mon, MON_DATA_IS_EGG))
-        return FALSE;
+    {
+        static const u8 sText_AshenEggSteps[] = _("EGG: about {STR_VAR_1} steps to go");
+        static const u8 sText_AshenEggAny[] = _("EGG: it could hatch any step now");
+        u32 steps;
+
+        if (GetMonData(mon, MON_DATA_SANITY_IS_BAD_EGG))
+            return FALSE;
+        steps = AshenStepsToHatch(GetMonData(mon, MON_DATA_FRIENDSHIP));
+        FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+        if (steps <= 5)
+            StringCopy(gStringVar4, sText_AshenEggAny);
+        else
+        {
+            ConvertIntToDecimalStringN(gStringVar1, ((steps + 9) / 10) * 10, STR_CONV_MODE_LEFT_ALIGN, 5);
+            StringExpandPlaceholders(gStringVar4, sText_AshenEggSteps);
+        }
+        AddTextPrinterParameterized3(windowId, GetFontIdToFit(gStringVar4, FONT_NORMAL, 0, 168), 0, 1, sColors, TEXT_SKIP_DRAW, gStringVar4);
+        PutWindowTilemap(windowId);
+        CopyWindowToVram(windowId, COPYWIN_FULL);
+        return TRUE;
+    }
 
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     name = gAbilitiesInfo[GetMonAbility(mon)].name;

@@ -41,4 +41,6 @@ u32 GetChildNature(struct DayCare *daycare);
 void InheritIVs(struct Pokemon *egg, struct DayCare *daycare);
 void InheritAbility(struct Pokemon *egg, struct DayCare *daycare);
 
+u32 AshenStepsToHatch(u32 eggCycles);
+
 #endif // GUARD_DAYCARE_H

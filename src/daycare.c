@@ -1136,6 +1136,19 @@ static u32 GetEggCyclesToSubtract(void)
     return result;
 }
 
+// Ashen Requiem: steps left before an egg with this many cycles hatches (party incubators counted)
+u32 AshenStepsToHatch(u32 eggCycles)
+{
+    u32 len = GetEggCycleLength();
+    u32 toSub = GetEggCyclesToSubtract();
+    u32 ticks = (eggCycles + toSub - 1) / toSub;   // cycle ticks until it reads 0
+    u32 counter = gSaveBlock1Ptr->daycare.stepCounter;
+    if (counter >= len)
+        counter = len - 1;
+    // the tick that finds 0 hatches it, so one more tick after that
+    return ticks * len + (len - counter);
+}
+
 static bool32 TryToHatchEgg(struct DayCare *daycare)
 {
     daycare->stepCounter++;

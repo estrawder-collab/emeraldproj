@@ -604,7 +604,7 @@ struct SaveBlock2
              u16 regionMapZoom:1; // whether the map is zoomed in
              u16 ashenScrollSpeed:2; // Ashen Requiem: 0 MID, 1 SLOW, 2 FAST (old saves read MID)
              u16 ashenAutoRun:1; // Ashen Requiem: RUNNING option, 1 = always run (B walks)
-             u16 padding1:1;
+             u16 ashenAutosaveOff:1; // Ashen Requiem: AUTOSAVE option, 1 = off (old saves read ON)
              u16 ashenBgmQuiet:7; // Ashen Requiem: 100 - BGM volume (old saves read full volume)
              u16 ashenSfxQuiet:7; // Ashen Requiem: 100 - SFX volume
              u16 padding2:2;

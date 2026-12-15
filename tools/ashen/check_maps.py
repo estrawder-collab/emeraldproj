@@ -11,6 +11,10 @@ for line in src:
     if m and not inside: emer.add(m.group(1))
 L = {l['id']: l for l in json.load(open('data/layouts/layouts.json'))['layouts'] if 'id' in l}
 D = {'MOVEMENT_TYPE_FACE_LEFT': (-1, 0), 'MOVEMENT_TYPE_FACE_RIGHT': (1, 0), 'MOVEMENT_TYPE_FACE_UP': (0, -1), 'MOVEMENT_TYPE_FACE_DOWN': (0, 1)}
+# People and props that stand on scenery on purpose: the cable cars sit on their station platforms, and Vesper and her
+# apprentice stand on the raised dais (talked to from the floor in front of it).
+ON_SCENERY = {'LOCALID_STATION_CAR', 'LOCALID_CORE_LIFT_CAR', 'LOCALID_CORE_RIM_CAR',
+              'LOCALID_LANTERN_GYM_VESPER', 'LOCALID_LANTERN_GYM_APPRENTICE'}
 problems = 0
 for name in json.load(open('data/maps/map_groups.json'))['gMapGroup_AshenRequiem']:
     m = json.load(open(f'data/maps/{name}/map.json')); l = L[m['layout']]; W, H = l['width'], l['height']
@@ -23,7 +27,7 @@ for name in json.load(open('data/maps/map_groups.json'))['gMapGroup_AshenRequiem
         # OBJ_EVENT_GFX_SPECIES(X) = a POKeMON overworld sprite (OW_POKEMON_OBJECT_EVENTS), valid for any species
         # OBJ_EVENT_GFX_VAR_0-F = the sprite comes from VAR_OBJ_GFX_ID_0-F (set by the map's scripts)
         if o['graphics_id'] not in emer and not re.fullmatch(r'OBJ_EVENT_GFX_(SPECIES\(\w+\)|VAR_[0-9A-F])', o['graphics_id']): bad(f"{o.get('local_id') or 'obj@%d,%d' % (o['x'], o['y'])} uses {o['graphics_id']}, which is FRLG-only or unknown in Emerald")
-        if not walk(o['x'], o['y']) and o['graphics_id'] not in ('OBJ_EVENT_GFX_BERRY_TREE', 'OBJ_EVENT_GFX_ASHEN_CANDLE', 'OBJ_EVENT_GFX_ASHEN_FLAME'): bad(f"{o.get('local_id') or 'obj@%d,%d' % (o['x'], o['y'])} stands on a blocked tile {o['x']},{o['y']}")
+        if not walk(o['x'], o['y']) and o.get('local_id') not in ON_SCENERY and o['graphics_id'] not in ('OBJ_EVENT_GFX_BERRY_TREE', 'OBJ_EVENT_GFX_ASHEN_CANDLE', 'OBJ_EVENT_GFX_ASHEN_FLAME'): bad(f"{o.get('local_id') or 'obj@%d,%d' % (o['x'], o['y'])} stands on a blocked tile {o['x']},{o['y']}")
         if o['trainer_type'] != 'TRAINER_TYPE_NONE' and o['movement_type'] in D:
             dx, dy = D[o['movement_type']]
             for i in range(1, int(o['trainer_sight_or_berry_tree_id']) + 1):

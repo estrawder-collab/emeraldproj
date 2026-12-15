@@ -878,6 +878,7 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 #include "data/ashen_visited_towns.h"
 void AshenRoamerOnMapLoad(void); // ashen_roamer.c
 void AshenOutbreakOnMapLoad(void); // ashen_outbreak.c
+void AshenAutosaveOnMapLoad(void); // ashen_autosave.c
 
 static void AshenSetVisitedTownFlags(void)
 {
@@ -922,6 +923,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     Overworld_ClearSavedMusic();
     AshenRoamerOnMapLoad();
     AshenOutbreakOnMapLoad();
+    AshenAutosaveOnMapLoad();
     AshenSetVisitedTownFlags();
     RunOnTransitionMapScript();
     InitMap();
@@ -997,6 +999,7 @@ static void LoadMapFromWarp(bool32 a1)
     Overworld_ClearSavedMusic();
     AshenRoamerOnMapLoad();
     AshenOutbreakOnMapLoad();
+    AshenAutosaveOnMapLoad();
     AshenSetVisitedTownFlags();
     RunOnTransitionMapScript();
     UpdateLocationHistoryForRoamer();
@@ -1900,6 +1903,7 @@ void AshenLeavesUpdate(void);
 void AshenHeatShimmerUpdate(void);
 void AshenNeonUpdate(void);
 void AshenQuestMarksUpdate(void);
+void AshenAutosaveUpdate(void);
 
 static void OverworldBasic(void)
 {
@@ -1918,6 +1922,7 @@ static void OverworldBasic(void)
     AshenHeatShimmerUpdate();
     AshenNeonUpdate();
     AshenQuestMarksUpdate();
+    AshenAutosaveUpdate();
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();

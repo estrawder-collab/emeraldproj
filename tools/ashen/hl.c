@@ -8,6 +8,7 @@
 //   the first letter, like the game; then OK) | partyhp SLOT [HP] | rec FILE.wav | recstop | vrec FILE.rgb | vrecstop (raw RGB24 frames) | frames | bgm SONG
 // KEY: A B SELECT START RIGHT LEFT UP DOWN (or U D), RR = R button, LL = L button.
 #include <mgba/core/core.h>
+#include <mgba/internal/arm/arm.h>
 #include <mgba/core/serialize.h>
 #include <mgba-util/vfs.h>
 #include <mgba/core/blip_buf.h>
@@ -227,6 +228,11 @@ int main(int argc, char **argv)
         {
             for (int i = 1; i < 6; i++) { uint32_t a = PARTIES + i * 100 + 86; if (r16(a) > 0) w16(a, 0); }
             w16(BMONS + 42, 1); w16(BMONS + 2 * 140 + 42, 0); printf("lose\n");
+        }
+        else if (!strcmp(op, "pc"))   // where the CPU is (after a hang): pc and lr
+        {
+            struct ARMCore *cpu = core->cpu;
+            printf("pc %08x lr %08x cpsr %08x\n", (unsigned)cpu->gprs[15], (unsigned)cpu->gprs[14], (unsigned)cpu->cpsr.packed);
         }
         else if (!strcmp(op, "mem")) { unsigned long ad = strtoul(a, NULL, 0); int n = b[0] ? atoi(b) : 1; printf("mem"); for (int i = 0; i < n; i++) printf(" %08x", r32(ad + 4 * i)); printf("\n"); }
         else if (!strcmp(op, "peek")) { int n = atoi(b); for (int i = 0; i < n; i++) { run(30); if (inbattle()) weaken(); char nm[160]; snprintf(nm, sizeof nm, "%s_%02d", a, i); shot(nm); tap(1, 4, 6); } printf("peek %s %d\n", a, n); }

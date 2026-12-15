@@ -1210,6 +1210,16 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     else
         sShopData->maxQuantity = maxQuantity;
 
+    // Ashen Requiem: never offer more than the bag can still hold of this item
+    if (sMartInfo.martType == MART_TYPE_NORMAL)
+    {
+        u16 room = 0;
+        while (room < sShopData->maxQuantity && CheckBagHasSpace(tItemId, room + 1))
+            room++;
+        if (room > 0 && room < sShopData->maxQuantity)
+            sShopData->maxQuantity = room;
+    }
+
     gTasks[taskId].func = Task_BuyHowManyDialogueHandleInput;
 }
 
@@ -1217,7 +1227,19 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
-    if (AdjustQuantityAccordingToDPadInput(&tItemCount, sShopData->maxQuantity) == TRUE)
+    // Ashen Requiem: R = as many as the money (and the bag) allows; R again = back to one
+    if (JOY_NEW(R_BUTTON) && sShopData->maxQuantity > 0)
+    {
+        s16 want = (tItemCount == (s16)sShopData->maxQuantity) ? 1 : sShopData->maxQuantity;
+        if (want != tItemCount)
+        {
+            tItemCount = want;
+            PlaySE(SE_SELECT);
+            sShopData->totalCost = (GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+            BuyMenuPrintItemQuantityAndPrice(taskId);
+        }
+    }
+    else if (AdjustQuantityAccordingToDPadInput(&tItemCount, sShopData->maxQuantity) == TRUE)
     {
         sShopData->totalCost = (GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
         BuyMenuPrintItemQuantityAndPrice(taskId);

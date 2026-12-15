@@ -66,7 +66,7 @@ RETURN_PAD = (21, 6)                                     # WarpToEntrance trigge
 ENTRANCE = (13, 33)
 TRAINERS = [  # (x, y, facing, sight) in map.json order of the trainer objects
     (11, 31, 'MOVEMENT_TYPE_FACE_RIGHT', 1), (4, 22, 'MOVEMENT_TYPE_FACE_DOWN', 1), (13, 22, 'MOVEMENT_TYPE_FACE_DOWN', 1),
-    (21, 23, 'MOVEMENT_TYPE_FACE_LEFT', 2), (6, 12, 'MOVEMENT_TYPE_FACE_DOWN', 1), (9, 15, 'MOVEMENT_TYPE_FACE_UP', 1),
+    (21, 23, 'MOVEMENT_TYPE_FACE_LEFT', 1), (6, 12, 'MOVEMENT_TYPE_FACE_DOWN', 1), (9, 15, 'MOVEMENT_TYPE_FACE_UP', 1),
     (15, 15, 'MOVEMENT_TYPE_FACE_UP', 1), (25, 18, 'MOVEMENT_TYPE_FACE_LEFT', 2), (21, 13, 'MOVEMENT_TYPE_FACE_RIGHT', 2),
     (16, 31, 'MOVEMENT_TYPE_FACE_LEFT', 1), (24, 22, 'MOVEMENT_TYPE_FACE_DOWN', 1), (19, 8, 'MOVEMENT_TYPE_FACE_RIGHT', 1)]
 
