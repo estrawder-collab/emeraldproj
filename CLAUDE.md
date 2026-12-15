@@ -670,7 +670,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   tsedit.put_tile now reuses an existing in-game tile (any flip) with the same pixels before taking a free slot.
   ORDER MATTERS: gen_seam_tiles fills every free tile slot, so a window-lights re-run must first clear the seam tiles
   (gen_seam_tiles.clear_previous()), then gen_window_lights, gen_seam_tiles, gen_border_subst, gen_edge_extend (that is
-  why the Spire lost 4 window types in round 16). The run is not idempotent for Rustline (3 lit window cells, was 6).
+  why the Spire lost 4 window types in round 16). A full run re-plans every town's lamps (some move): use
+  `--only LAYOUT_X[,LAYOUT_Y]` to redo just those towns and keep the rest (round 27). Rustline's windows are all lit
+  (0x20d/0x20e are the gym car's sign, no glass); the Core Shuttle wreck (0x250-0x256) stays dark on purpose.
   NIGHT BATTLE SCENES + BATTLE ASH (src/ashen_battle_ash.c): AshenBattleTimeOfDay (battle_bg.c, after the map tint)
   warms the scene at evening and turns it blue-grey at night, outdoors only; AshenBattleAshUpdate (BattleMainCB2,
   reset in CB2_InitBattle) spawns 12 sprites (9 ash falling, 3 embers rising, priority 3, tag 0xD7B1) on outdoor
@@ -905,7 +907,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   the skills page's A cycle is STATS -> IVs -> EVs -> BASE; BASE lays a window over bg0 tiles 10-29 rows 6-12 (baseBlock 830,
   palette 7 entries 9-12 = bar colours red/amber/green/teal at <60/<90/<120/120+, bars scaled to 180) with the six base
   stats and the total; AshenHideBaseOverlay puts the label/value windows back on any other view, page or POKeMON change.
-  MINER'S LINE (ITEM_MINERS_LINE 899, key item, ItemUseOutOfBattle_EscapeRope; I_KEY_ESCAPE_ROPE keeps it): BRAM gives it
+  MINER'S LINE (ITEM_MINERS_LINE 899, key item, ItemUseOutOfBattle_EscapeRope, never used up: ItemUseOnFieldCB_EscapeRope skips
+  it; I_KEY_ESCAPE_ROPE is GEN_7 since round 27, so a plain Escape Rope is a ¥1000 consumable again): BRAM gives it
   after the Sledgehammer/Haul Gloves (TheKiln_Gym_EventScript_GiveTools; saves past badge 4, postgame included, get it on the
   next talk). allow_escaping is now TRUE on the Furnace Tunnels, Catacombs B1F/B2F, Purification Tower 1F-3F, Spire 1F-5F,
   Meridian 1F-4F and the Cooling Stack (its sign warp does `setescapewarp MAP_GLASSFIELDS, 5, 55` first: scripted warps
@@ -928,6 +931,22 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   asks "N valuables ... for ¥X?" with the money box, sells on YES (capped at MAX_MONEY) and waits for a button; none = "nothing
   I'd buy as is". The shop menu comes back a frame after that button (the press leaked into BUY otherwise).
   ICONS (gen_item_icons.py): REPEL CENSER (brass censer, ember vents, smoke) and PRESS CAMERA (dark body, leather grip, lens).
+- Done: ROUND 27. BUY THE MOST YOU CAN AFFORD (shop.c Task_BuyHowManyDialogueHandleInput): R in the "how many" box jumps to
+  money / price (also capped by what the bag can still hold of that item, CheckBagHasSpace), R again back to 1; the clerk's
+  line says "(R: all you can afford)" (gen_shop_lines.py). EGG STEPS: AshenStepsToHatch (daycare.c: egg cycles x cycle
+  length minus the daycare step counter, incubators counted) shows in the egg's summary memo ("About 2670 steps to hatch.",
+  rounded up to 10) and in the field party menu's info line ("EGG: about ... steps to go"); egg memos name the farmhouse
+  nursery. AUTOSAVE (src/ashen_autosave.c, hooks AshenAutosaveOnMapLoad in both overworld.c load paths and
+  AshenAutosaveUpdate in OverworldBasic): arriving in one of the nine towns (outdoor TOWN/CITY map of our group, map section
+  different from the last outdoor map's; not the first map after power-on) saves once the player has stood still 20 frames
+  with no script/menu/fade; the same town again only after 5 play minutes. Badge sprite top right (tag 0x1187, 64x32, two
+  frames "SAVING..." / "SAVED" from gen_autosave_badge.py); the save itself is TrySavingData(SAVE_NORMAL) with the player
+  locked, and holds the game like START > SAVE (about 150 frames in mGBA). OPTION > AUTOSAVE ON/OFF (12 rows now;
+  SaveBlock2 ashenAutosaveOff = the old padding1 bit). Story >= 3 only, never with gDifferentSaveFile. ESCAPE ROPE: see
+  MINER'S LINE. LEFTOVERS: dedupe_tiles.py on gTileset_Lilycove / Glassfields / Brineworks / Rustline (layouts render
+  pixel-identical by day), the Spire's plaza houses, tower top and lobby windows lit too (17 window metatiles, 75 cells;
+  gen_window_lights.py --only), check_maps reads OK (ON_SCENERY lists the cable cars and Vesper's dais; Samantha's sight 1).
+  Harness: hl `pc` prints pc / lr / cpsr (hangs); hl key "R" is the d-pad RIGHT, the R shoulder is "RR" (L = "LL").
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1388,7 +1407,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   the heal anim + respawn 3,4; shop counter x 7-11, clerk 10,2; gate 16-17,1, guards 15,2 / 18,2, script thresholds
   moved; door 11-12,13), LAYOUT_ASHEN_CHAMPION 19x13 (the octagon widened: vanilla columns 4 and 8 repeated, everything
   3 east; Aurel 9,5). Headless: lobby -> Hall5 -> Sable walk-in, Hall4 -> the whole Champion scene into the Hall of Fame.
-- Sweep after the gym redesign (Dec 2026): check_maps 6 known, check_edges 0, check_reach / check_routes only the known
+- Sweep after the gym redesign (Dec 2026): check_maps 6 known (0 since round 27), check_edges 0, check_reach / check_routes only the known
   exceptions (puzzle gyms, raft/dive/falls, scripted props, Brineworks fence, Hollow Road via Hollow Wood, Relay barriers);
   all 89 maps of our group load headless (warp in at their first warp, player free, on the right map).
   CATACOMBS (`tools/ashen/gen_catacombs.py`, re-runnable; run it after gen_badge7.py, which still points them at Mt Pyre):
