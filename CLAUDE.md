@@ -947,6 +947,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   pixel-identical by day), the Spire's plaza houses, tower top and lobby windows lit too (17 window metatiles, 75 cells;
   gen_window_lights.py --only), check_maps reads OK (ON_SCENERY lists the cable cars and Vesper's dais; Samantha's sight 1).
   Harness: hl `pc` prints pc / lr / cpsr (hangs); hl key "R" is the d-pad RIGHT, the R shoulder is "RR" (L = "LL").
+- Done: ROUND 28 (playtest fix). GARDENSHADE's north cliff (rows 0-1, x 0-10) was a patchwork of rock tops, pale rock floor
+  and face edges that read as a block pasted into the forest: x 0-1 are trees now, x 2-10 one dark face (0a9 over 091)
+  round the boarded tunnel at 8,1 (gen_art_fixes.py tail; Gardenshade_OnLoad still opens the tunnel from story 39).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),

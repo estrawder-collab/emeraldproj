@@ -93,3 +93,14 @@ _p = 'data/tilesets/secondary/dewford_gym/metatile_attributes.bin'; _a = bytearr
 for _mt in (0x222, 0x223):
     _i = (_mt - 0x200) * 2; _st.pack_into('<H', _a, _i, (_st.unpack_from('<H', _a, _i)[0] & 0x0FFF) | 0x1000)
 open(_p, 'wb').write(_a)
+# GARDENSHADE's north cliff (playtest, round 28): rows 0-1 x 0-5 were a patchwork of rock tops (07c/07d), pale rock floor
+# (071) and face edges (074/075) under the border trees, so the strip read as a block of rock pasted into the forest with a
+# pale "path" that went nowhere. Now x 0-1 continue the west tree line and x 2-10 are one dark face (0a9 over 091)
+# round the boarded tunnel (09f / 24e at x 8), all solid as before.
+L = Layout('LAYOUT_GARDENSHADE')
+for _y in (0, 1):
+    for _x in (0, 1): L.set(_x, _y, 0x0C6, 1)
+for _x in range(2, 11):
+    if _x != 8:
+        L.set(_x, 0, 0x0A9, 1); L.set(_x, 1, 0x091, 1)
+L.save()
