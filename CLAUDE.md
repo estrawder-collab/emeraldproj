@@ -950,6 +950,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: ROUND 28 (playtest fix). GARDENSHADE's north cliff (rows 0-1, x 0-10) was a patchwork of rock tops, pale rock floor
   and face edges that read as a block pasted into the forest: x 0-1 are trees now, x 2-10 one dark face (0a9 over 091)
   round the boarded tunnel at 8,1 (gen_art_fixes.py tail; Gardenshade_OnLoad still opens the tunnel from story 39).
+- Done: ROUND 29 (playtest fix). PORCH / LAMP GLOW drew over the player and people (a semi-transparent sprite in front of
+  another sprite replaces its pixels, so a head under a lit door vanished into the glow): LIGHT_TYPE_BALL is now OAM
+  priority 2, subpriority 0xFF (behind every object; SpawnLightSprite, event_object_movement.c).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
