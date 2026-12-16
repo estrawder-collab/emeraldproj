@@ -125,7 +125,7 @@ local function gbastr(addr, n)
     else out[#out + 1] = CHARS[c] or string.format("<%02X>", c) end
     i = i + 1
   end
-  return table.concat(out)
+  return (table.concat(out):gsub("%s+$", ""))
 end
 local function sb1() return r32(A.SB1) end
 local function sb2() return r32(A.SB2) end
@@ -146,6 +146,11 @@ local function report_text(n)
   add("When: %s   (emulator frame %d)", okd and when or "?", frame())
   add("Build: %s  %s", BUILD, buildok() and "(matches this ROM)" or "(THIS ROM IS A DIFFERENT BUILD: the numbers below may be wrong; the screenshot and savestate are fine)")
   local g, m = s8(r8(b1 + 4)), s8(r8(b1 + 5))
+  if g == 0 and m == 0 and gbastr(b2, 8) == "" then
+    add("Screen: title screen / intro / new game setup (no game loaded yet, so there is nothing else to read)")
+    add("Raw: SB1 %08X SB2 %08X cb2 %08X", b1, b2, r32(A.MAIN + 4))
+    return table.concat(L, "\n"), "TitleScreen"
+  end
   local x, y = s16(r16(b1)), s16(r16(b1 + 2))
   local face = "?"
   for i = 0, 15 do
