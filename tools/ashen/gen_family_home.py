@@ -1,8 +1,8 @@
 """THE FAMILY HOME, postgame side quest. Run from repo root. Re-runnable (keyed objects, `@ >>> family home` blocks, the
 new map rewritten).
 
-The NW house of OLD CINDERHALL is the player's family home: its door is warped shut. Your parent, a Core Shuttle
-engineer, kept a notebook; four of its pages are where the story touched them (any time, but two places are postgame only):
+The NW house of OLD CINDERHALL is the player's family home: its door is warped shut. Your mom, a Core
+engineer, kept a notebook (your dad worked night maintenance with her); four of its pages are where the story touched them (any time, but two places are postgame only):
   PAGE 1  the wrecked CORE SHUTTLE car (Rustline_RailCar 7,2): the vent valve that stuck, the ticket Halcyon sat on.
   PAGE 2  THE CORE, by the old control housing (12,5): the one-key safety THANE wanted.
   PAGE 3  the SUNKEN INTAKE, beside the recorder (6,3): the coolant dumped into the marsh at night.
@@ -10,7 +10,7 @@ engineer, kept a notebook; four of its pages are where the story touched them (a
           push"; "look after the old dog".
 The door (OldCinderhall 4,8; its sign gives the page count and a hint for the first missing page) opens with all four
 (FLAG_ASHEN_HOME_OPEN: OnLoad puts the door back walkable, warp to OLD_CINDERHALL_FAMILY_HOME). Inside (own 12x8 room in
-GenericBuilding house art): the kitchen table with two cups, a child's drawing, the parent's desk with the LAST LETTER
+GenericBuilding house art): the kitchen table with two cups, a child's drawing, your mom's desk with the LAST LETTER
 (written at 02:50 that night; a Burn or a Seal line after it), and the family's ARCANINE, grey at the muzzle, who kept the
 house for eight years and joins you (lv 65).
 Flags 0x881-0x887 (system range, unused in Emerald).
@@ -69,10 +69,10 @@ PAGES = [
     ('Undertow', 10, 6, 4),
 ]
 PAGE_TEXT = {
-    1: BLUE + "A torn notebook page, folded small. Your parent's handwriting:|\"Shift log. VENT VALVE 3 sticks under 40%. Ticket filed. HALCYON says next quarter.|Kids asleep on the 6:10 shuttle again. Have to stop bringing them to work.\"",
-    2: BLUE + "A notebook page, wedged under the control housing's plate. Your parent's handwriting:|\"Asked for a second key on the safeties. The DIRECTOR said one key keeps it clean.|VERA signed off. I keep a copy of every override in the recorder now. Just in case.\"",
-    3: BLUE + "A notebook page in a sealed bag, taped to the recorder's crate. Your parent's handwriting:|\"They pump the coolant out at night. Into the old marsh past GARDENSHADE.|Logged it. If they ask, I saw nothing. If something happens, I saw everything.\"",
-    4: BLUE + "A notebook page, pinned under the berth's fuel log. Your parent's handwriting:|\"His launch is fuelled every night now. He knows what's coming, and he means to sail.|I'm going in at three to vent it by hand.|If I'm late: the house door sticks, lift it as you push. Look after the old dog.\"",
+    1: BLUE + "A torn notebook page, folded small. Your mom's handwriting:|\"Shift log. VENT VALVE 3 sticks under 40%. Ticket filed. HALCYON says next quarter.|Kids asleep on the 6:10 shuttle again. Have to stop bringing them to work.\"",
+    2: BLUE + "A notebook page, wedged under the control housing's plate. Your mom's handwriting:|\"Asked for a second key on the safeties. The DIRECTOR said one key keeps it clean.|VERA signed off. I keep a copy of every override in the recorder now. Just in case.\"",
+    3: BLUE + "A notebook page in a sealed bag, taped to the recorder's crate. Your mom's handwriting:|\"They pump the coolant out at night. Into the old marsh past GARDENSHADE.|Logged it. If they ask, I saw nothing. If something happens, I saw everything.\"",
+    4: BLUE + "A notebook page, pinned under the berth's fuel log. Your mom's handwriting:|\"His launch is fuelled every night now. He knows what's coming, and he means to sail.|I'm going in at three to vent it by hand.|If I'm late: the house door sticks, lift it as you push. Look after the old dog.\"",
 }
 for m, x, y, n in PAGES:
     p = 'data/maps/%s/map.json' % m; d = json.load(open(p))
@@ -100,7 +100,7 @@ for y in range(3, H): g[y][0] = cell(0x239)
 def stamp(src, sx, sy, w, h, dx, dy):
     for j in range(h):
         for i in range(w): g[dy + j][dx + i] = raw(src[sy + j][sx + i])
-stamp(H1, 2, 0, 2, 3, 0, 0)       # the parent's desk (drawers): the letter
+stamp(H1, 2, 0, 2, 3, 0, 0)       # your mom's desk (drawers): the letter
 stamp(H2, 2, 0, 1, 3, 3, 0)       # the old TV
 stamp(H1, 6, 0, 1, 2, 5, 0)       # window
 stamp(H2, 5, 0, 1, 2, 6, 0)       # the child's drawing (poster)
@@ -170,13 +170,13 @@ if 'data/maps/%s/scripts.inc' % P not in es:
 
 # ---------------- scripts: the home (and the shared page scripts) ----------------
 T = {}
-T['Count'] = BLUE + "You fold the page in with the others. {STR_VAR_1} of 4 pages of your parent's notebook."
-T['CountAll'] = BLUE + "You fold the page in with the others. That's all four pages of your parent's notebook.|The last one ends with the family home in OLD CINDERHALL."
-T['Desk'] = BLUE + "Your parent's desk. Drawings of valves and pipe runs, a coffee ring on every one.|An envelope sits on top, addressed in your parent's hand: TO MY KID, IF I'M LATE."
-T['Letter'] = BLUE + "\"02:50. I'm going in to open VENT VALVE 3 by hand. The safeties are locked to the DIRECTOR'S KEY, and he isn't answering.|If you're reading this, I didn't get it open. Don't let anyone tell you it was an accident.|And don't let anyone burn the rest of the city to prove it either. Grief is a fire too. It doesn't get to decide for you.|Whatever you choose, choose it for the people who are still here.|The dog will need walking. Love you. Always.\"|Signed with the family name: {STR_VAR_1}."
+T['Count'] = BLUE + "You fold the page in with the others. {STR_VAR_1} of 4 pages of your mom's notebook."
+T['CountAll'] = BLUE + "You fold the page in with the others. That's all four pages of your mom's notebook.|The last one ends with the family home in OLD CINDERHALL."
+T['Desk'] = BLUE + "Your mom's desk. Drawings of valves and pipe runs, a coffee ring on every one. Your dad's spare work jacket hangs on the chair.|An envelope sits on top, addressed in her hand: TO MY KID, IF I'M LATE."
+T['Letter'] = BLUE + "\"02:50. I'm going in to open VENT VALVE 3 by hand. The safeties are locked to the DIRECTOR'S KEY, and he isn't answering.|Your dad's on the night crew with me. He'll tell me not to go. Then he'll come with me. He always does.|If you're reading this, we didn't get it open. Don't let anyone tell you it was an accident.|And don't let anyone burn the rest of the city to prove it either. Grief is a fire too. It doesn't get to decide for you.|Whatever you choose, choose it for the people who are still here.|The dog will need walking. We love you. Always.\"|Signed with the family name: {STR_VAR_1}."
 T['LetterBurn'] = BLUE + "You think of the fire you chose at the CORE. The letter doesn't forgive you or blame you. It just asks you to look after the living.|You fold it into your bag."
 T['LetterSeal'] = BLUE + "You think of the seal you chose at the CORE, and the names on the stone. The letter asks you to look after the living. You have been.|You fold it into your bag."
-T['LetterAgain'] = BLUE + "Your parent's desk. The letter is in your bag now. The coffee rings are still here."
+T['LetterAgain'] = BLUE + "Your mom's desk. The letter is in your bag now. The coffee rings are still here, and your dad's jacket."
 T['Drawing'] = BLUE + "A child's crayon drawing taped to the wall: a cooling tower, a shuttle, and two stick figures holding hands.|Yours, from before."
 T['TV'] = BLUE + "An old TV. The last thing on it, eight years ago, was the 03:00 news."
 T['Arcanine'] = BLUE + "An old ARCANINE lies by the cold stove, grey at the muzzle. It lifts its head as you come in.|It sniffs your hand for a long time. Then its tail thumps the floor, once, twice.|It kept the house for eight years. It knows who you are."
@@ -184,10 +184,10 @@ T['ArcanineJoin'] = BLUE + "ARCANINE gets up, stiff in the legs, and walks to th
 T['GotArcanine'] = "{PLAYER} took the family's ARCANINE along!"
 T['ArcanineNoRoom'] = BLUE + "ARCANINE noses at your bag of POKé BALLS, then lies back down. (Your party and boxes are full.)"
 T['Home'] = BLUE + "The house is quiet. Somewhere outside, a kettle in another life is still whistling."
-T['DoorHint1'] = BLUE + "Your parent kept notes on everything. If anything opens this door, it's in that notebook.|You remember the CORE SHUTTLE wreck in RUSTLINE. Your parent's ID was in there. Maybe more."
-T['DoorHint2'] = BLUE + "Your parent kept notes on everything. If anything opens this door, it's in that notebook.|You think of the old control housing at THE CORE, where ILSE used to stand."
-T['DoorHint3'] = BLUE + "Your parent kept notes on everything. If anything opens this door, it's in that notebook.|You think of the recorder in the SUNKEN INTAKE, under HALCYON BAY. Your parent hid things there."
-T['DoorHint4'] = BLUE + "Your parent kept notes on everything. If anything opens this door, it's in that notebook.|You think of the DIRECTOR's private berth: the UNDERTOW, in the sea cliff east of the SPIRE."
+T['DoorHint1'] = BLUE + "Your mom kept notes on everything. If anything opens this door, it's in that notebook.|You remember the CORE SHUTTLE wreck in RUSTLINE. Your dad's ID was in there. Maybe more."
+T['DoorHint2'] = BLUE + "Your mom kept notes on everything. If anything opens this door, it's in that notebook.|You think of the old control housing at THE CORE, where ILSE used to stand."
+T['DoorHint3'] = BLUE + "Your mom kept notes on everything. If anything opens this door, it's in that notebook.|You think of the recorder in the SUNKEN INTAKE, under HALCYON BAY. Your mom hid things there."
+T['DoorHint4'] = BLUE + "Your mom kept notes on everything. If anything opens this door, it's in that notebook.|You think of the DIRECTOR's private berth: the UNDERTOW, in the sea cliff east of the SPIRE."
 T['DoorCount'] = BLUE + "You have {STR_VAR_1} of 4 pages of the notebook."
 T['DoorOpen'] = BLUE + "The last page: \"the house door sticks, lift it as you push.\"|You lift the handle and put your shoulder to it. The door scrapes, sticks, and swings open."
 T['DoorStands'] = BLUE + "The door of your family's home stands open."

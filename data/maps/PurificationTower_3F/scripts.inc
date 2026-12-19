@@ -96,8 +96,9 @@ PurificationTower_3F_Text_MaelisToCorin:
 PurificationTower_3F_Text_MaelisToPlayer:
 	.string "SISTER MAELIS: And you must be\n"
 	.string "the child of ENGINEER {STR_VAR_1}.\p"
-	.string "Your parent died trying to save\n"
-	.string "a city that didn't deserve it.\p"
+	.string "Your mother died trying to save\n"
+	.string "a city that didn't deserve it.\l"
+	.string "Your father died beside her.\p"
 	.string "VESPER showed you the night.\n"
 	.string "I can show you the hand that\l"
 	.string "turned the key.\p"

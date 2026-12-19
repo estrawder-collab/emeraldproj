@@ -486,7 +486,7 @@ HalcyonSpire_Text_BeachIlseRecorder:
 	.string "the old cooling intake.\p"
 	.string "Under this bay. I signed that\n"
 	.string "order too.\p"
-	.string "Your parent's voice is on it.\n"
+	.string "Your mother's voice is on it.\n"
 	.string "So is his.\p"
 	.string "The intake divers left their gear\n"
 	.string "behind. Take it.$"

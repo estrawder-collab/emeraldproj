@@ -43,7 +43,7 @@ SunkenIntake_Text_Playback:
 
 SunkenIntake_Text_ParentVoice:
 	.string "ENGINEER {STR_VAR_1}: Pit to control.\n"
-	.string "Four valves open by hand.\p"
+	.string "We've got four valves open.\p"
 	.string "Pressure's dropping. It's\n"
 	.string "dropping! Two more and we're\l"
 	.string "clear!\p"

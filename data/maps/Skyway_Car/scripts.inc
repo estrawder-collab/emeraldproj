@@ -114,7 +114,7 @@ Skyway_Car_Text_CallowayTalk:
 	.string "From up here you can't see the\l"
 	.string "ash at all.\p"
 	.string "The DIRECTOR asked me to tell you\n"
-	.string "he's sorry about your parent.\l"
+	.string "he's sorry about your parents.\l"
 	.string "Truly.\p"
 	.string "But you've been reading things\n"
 	.string "you shouldn't, {PLAYER}.\p"

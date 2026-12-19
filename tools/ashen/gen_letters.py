@@ -8,7 +8,7 @@ zone, placed automatically like the Static (reachable open floor, clear of warps
   0 MRS. ODELL, Lanternrow   1 MAE, Brineworks docks   2 BROTHER AMMON, Old Quarter   3 SIGNALMAN PIKE, the Skyway
   4 SMITH TOVE, The Kiln     5 OLD ROWAN, Gardenshade  6 CONDUCTOR AMSEL, Rustline
 Each letter gives an item; with all seven delivered the last letter, addressed to the player's family in OLD CINDERHALL,
-is opened (EventScript_AshenLettersDone, data/scripts/ashen_letters.inc): the parent's note. Leftovers + Rare Candy x5.
+is opened (EventScript_AshenLettersDone, data/scripts/ashen_letters.inc): your mom's note. Leftovers + Rare Candy x5.
 State: FLAG_ASHEN_LETTERS_STARTED / _DONE (0x91C / 0x91D), VAR_ASHEN_LETTERS bits (src/ashen_letters.c specials).
 Objects are LOCALID_LETTER_<MAP>; scripts sit between `@ >>> last post` / `@ <<< last post`.
 """

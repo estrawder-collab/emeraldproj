@@ -107,7 +107,7 @@ Catacombs_B2F_Text_MaelisExplains:
 	.string "the investors. He turned the key.\p"
 	.string "Then he bought the ruins cheap\n"
 	.string "and called himself our savior.\p"
-	.string "And he put your parent's name on\n"
+	.string "And he put your mother's name on\n"
 	.string "the report. “Human error.”\p"
 	.string "This city is built on that lie.\n"
 	.string "Every brick of it.\p"

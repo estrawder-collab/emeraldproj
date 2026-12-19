@@ -339,7 +339,7 @@ SaltgateDocks_Text_IlseWhatAreYouDoing:
 	.string "in a place like this?\p"
 	.string "...\p"
 	.string "{PLAYER} {STR_VAR_1}?\p"
-	.string "...Your parent worked at the\n"
+	.string "...Your folks both worked at the\n"
 	.string "CORE.\p"
 	.string "...Huh. Didn't think I'd see that\n"
 	.string "name again.$"

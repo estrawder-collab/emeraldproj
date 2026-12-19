@@ -119,25 +119,27 @@ OldCinderhall_FamilyHome_EventScript_ArcanineNoRoom::
 
 OldCinderhall_FamilyHome_Text_Count:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You fold the page in with the\n"
-	.string "others. {STR_VAR_1} of 4 pages of your\l"
-	.string "parent's notebook.$"
+	.string "others. {STR_VAR_1} of 4 pages of\l"
+	.string "your mom's notebook.$"
 
 
 OldCinderhall_FamilyHome_Text_CountAll:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You fold the page in with the\n"
 	.string "others. That's all four pages of\l"
-	.string "your parent's notebook.\p"
+	.string "your mom's notebook.\p"
 	.string "The last one ends with the family\n"
 	.string "home in OLD CINDERHALL.$"
 
 
 OldCinderhall_FamilyHome_Text_Desk:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your parent's desk. Drawings of\n"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your mom's desk. Drawings of\n"
 	.string "valves and pipe runs, a coffee\l"
-	.string "ring on every one.\p"
+	.string "ring on every one. Your dad's\l"
+	.string "spare work jacket hangs on the\l"
+	.string "chair.\p"
 	.string "An envelope sits on top,\n"
-	.string "addressed in your parent's hand:\l"
-	.string "TO MY KID, IF I'M LATE.$"
+	.string "addressed in her hand: TO MY KID,\l"
+	.string "IF I'M LATE.$"
 
 
 OldCinderhall_FamilyHome_Text_Letter:
@@ -145,7 +147,11 @@ OldCinderhall_FamilyHome_Text_Letter:
 	.string "VALVE 3 by hand. The safeties are\l"
 	.string "locked to the DIRECTOR'S KEY, and\l"
 	.string "he isn't answering.\p"
-	.string "If you're reading this, I didn't\n"
+	.string "Your dad's on the night crew with\n"
+	.string "me. He'll tell me not to go. Then\l"
+	.string "he'll come with me. He always\l"
+	.string "does.\p"
+	.string "If you're reading this, we didn't\n"
 	.string "get it open. Don't let anyone\l"
 	.string "tell you it was an accident.\p"
 	.string "And don't let anyone burn the\n"
@@ -155,8 +161,8 @@ OldCinderhall_FamilyHome_Text_Letter:
 	.string "Whatever you choose, choose it\n"
 	.string "for the people who are still\l"
 	.string "here.\p"
-	.string "The dog will need walking. Love\n"
-	.string "you. Always.”\p"
+	.string "The dog will need walking. We\n"
+	.string "love you. Always.”\p"
 	.string "Signed with the family name:\n"
 	.string "{STR_VAR_1}.$"
 
@@ -180,9 +186,10 @@ OldCinderhall_FamilyHome_Text_LetterSeal:
 
 
 OldCinderhall_FamilyHome_Text_LetterAgain:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your parent's desk. The letter is\n"
-	.string "in your bag now. The coffee rings\l"
-	.string "are still here.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your mom's desk. The letter is in\n"
+	.string "your bag now. The coffee rings\l"
+	.string "are still here, and your dad's\l"
+	.string "jacket.$"
 
 
 OldCinderhall_FamilyHome_Text_Drawing:
@@ -235,16 +242,16 @@ OldCinderhall_FamilyHome_Text_Home:
 
 
 OldCinderhall_FamilyHome_Text_DoorHint1:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your parent kept notes on\n"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your mom kept notes on\n"
 	.string "everything. If anything opens\l"
 	.string "this door, it's in that notebook.\p"
 	.string "You remember the CORE SHUTTLE\n"
-	.string "wreck in RUSTLINE. Your parent's\l"
-	.string "ID was in there. Maybe more.$"
+	.string "wreck in RUSTLINE. Your dad's ID\l"
+	.string "was in there. Maybe more.$"
 
 
 OldCinderhall_FamilyHome_Text_DoorHint2:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your parent kept notes on\n"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your mom kept notes on\n"
 	.string "everything. If anything opens\l"
 	.string "this door, it's in that notebook.\p"
 	.string "You think of the old control\n"
@@ -253,16 +260,16 @@ OldCinderhall_FamilyHome_Text_DoorHint2:
 
 
 OldCinderhall_FamilyHome_Text_DoorHint3:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your parent kept notes on\n"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your mom kept notes on\n"
 	.string "everything. If anything opens\l"
 	.string "this door, it's in that notebook.\p"
 	.string "You think of the recorder in the\n"
 	.string "SUNKEN INTAKE, under HALCYON BAY.\l"
-	.string "Your parent hid things there.$"
+	.string "Your mom hid things there.$"
 
 
 OldCinderhall_FamilyHome_Text_DoorHint4:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your parent kept notes on\n"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Your mom kept notes on\n"
 	.string "everything. If anything opens\l"
 	.string "this door, it's in that notebook.\p"
 	.string "You think of the DIRECTOR's\n"
@@ -290,7 +297,7 @@ OldCinderhall_FamilyHome_Text_DoorStands:
 
 OldCinderhall_FamilyHome_Text_Page1:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A torn notebook page, folded\n"
-	.string "small. Your parent's handwriting:\p"
+	.string "small. Your mom's handwriting:\p"
 	.string "“Shift log. VENT VALVE 3 sticks\n"
 	.string "under 40%. Ticket filed. HALCYON\l"
 	.string "says next quarter.\p"
@@ -302,7 +309,7 @@ OldCinderhall_FamilyHome_Text_Page1:
 OldCinderhall_FamilyHome_Text_Page2:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A notebook page, wedged under the\n"
 	.string "control housing's plate. Your\l"
-	.string "parent's handwriting:\p"
+	.string "mom's handwriting:\p"
 	.string "“Asked for a second key on the\n"
 	.string "safeties. The DIRECTOR said one\l"
 	.string "key keeps it clean.\p"
@@ -314,7 +321,7 @@ OldCinderhall_FamilyHome_Text_Page2:
 OldCinderhall_FamilyHome_Text_Page3:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A notebook page in a sealed bag,\n"
 	.string "taped to the recorder's crate.\l"
-	.string "Your parent's handwriting:\p"
+	.string "Your mom's handwriting:\p"
 	.string "“They pump the coolant out at\n"
 	.string "night. Into the old marsh past\l"
 	.string "GARDENSHADE.\p"
@@ -325,7 +332,7 @@ OldCinderhall_FamilyHome_Text_Page3:
 
 OldCinderhall_FamilyHome_Text_Page4:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A notebook page, pinned under the\n"
-	.string "berth's fuel log. Your parent's\l"
+	.string "berth's fuel log. Your mom's\l"
 	.string "handwriting:\p"
 	.string "“His launch is fuelled every\n"
 	.string "night now. He knows what's\l"

@@ -42,6 +42,11 @@ CoreMemory_EventScript_Flashback::
 	removeobject LOCALID_MEMORY_PARENT
 	msgbox CoreMemory_Text_CoworkerCalls, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_MEMORY_COWORKER, CoreMemory_Movement_DadToStairs
+	waitmovement 0
+	removeobject LOCALID_MEMORY_COWORKER
+	msgbox CoreMemory_Text_DadFollows, MSGBOX_DEFAULT
+	closemessage
 	delay 60
 	playse SE_M_EXPLOSION
 	call CoreMemory_EventScript_Shake
@@ -62,6 +67,21 @@ CoreMemory_EventScript_Shake::
 	special ShakeCamera
 	waitstate
 	return
+
+CoreMemory_Movement_DadToStairs:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	step_end
 
 CoreMemory_Movement_ParentToStairs:
 	walk_fast_right
@@ -110,7 +130,7 @@ CoreMemory_Text_Intercom:
 	.string "continues. That is an order.$"
 
 CoreMemory_Text_CoworkerLocked:
-	.string "ENGINEER: The vent controls are\n"
+	.string "MAINTENANCE: Vent controls are\n"
 	.string "dead! It's locked from upstairs!\p"
 	.string "Only the DIRECTOR'S KEY can\n"
 	.string "override it!$"
@@ -119,9 +139,16 @@ CoreMemory_Text_ParentGoesDown:
 	.string "ENGINEER {STR_VAR_1}: Then I'll open\n"
 	.string "the valves by hand. Down in the\l"
 	.string "pit.\p"
-	.string "...Somebody tell my kid I tried.\n"
+	.string "...Somebody tell our kid I tried.\n"
 	.string "Tell them they knew.$"
 
 CoreMemory_Text_CoworkerCalls:
-	.string "ENGINEER: {STR_VAR_1}! Come back!\n"
-	.string "That's suicide!$"
+	.string "MAINTENANCE: {STR_VAR_1}! Wait!\p"
+	.string "...You're not going down there\n"
+	.string "alone.$"
+
+CoreMemory_Text_DadFollows:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The maintenance ID on his jacket\n"
+	.string "is the one from the shuttle car.\p"
+	.string "Your dad.$"
+

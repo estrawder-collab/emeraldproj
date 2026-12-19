@@ -392,8 +392,8 @@ AshenShuttle_Text_UncleCount:
 
 AshenShuttle_Text_UncleDone:
 	.string "UNCLE: Seven of seven! The line's\n"
-	.string "alive. Your parent built half\l"
-	.string "these junction boxes, you know.\p"
+	.string "alive. Your dad built half these\l"
+	.string "junction boxes, you know.\p"
 	.string "Here. A shuttle driver's lucky\n"
 	.string "charm. And the CORE LOOP's open:\l"
 	.string "ride it from any stop.$"

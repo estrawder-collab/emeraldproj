@@ -136,7 +136,7 @@ Relay_Entrance_Text_WireIntro:
 	.string "message, every report.\p"
 	.string "And every name HALCYON flagged\n"
 	.string "for asking questions. Yours is in\l"
-	.string "there. So is your parent's.$"
+	.string "there. So are your parents'.$"
 
 Relay_Entrance_Text_WireBurn:
 	.string "The COVENANT got here first.\n"

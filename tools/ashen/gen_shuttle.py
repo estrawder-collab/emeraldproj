@@ -117,7 +117,7 @@ T = {
  'LoopSeal': BLUE + "The CORE LOOP runs along the rim. Below, the seal stone sits in the cement, and grass is coming up through the cracks.|A Lantern Press crew waves from the old platform. Somebody has painted the timetable back on: every stop, every hour.|The line brings you back where you started.",
  'UncleOffer': "UNCLE: You know what this yard was? The CORE SHUTTLE's depot. Every town, then the Core, every hour.|The cars are scrap. But a handcar runs on any rail, if the signals work.|Every old stop has a junction box under its sign. Reset them and I'll have the line running. I've fixed RUSTLINE's already.",
  'UncleCount': "UNCLE: {STR_VAR_1} of 7 stops working. SALTGATE, LANTERNROW, BRINEWORKS, the OLD QUARTER, the SKYWAY and the SPIRE all had one.",
- 'UncleDone': "UNCLE: Seven of seven! The line's alive. Your parent built half these junction boxes, you know.|Here. A shuttle driver's lucky charm. And the CORE LOOP's open: ride it from any stop.",
+ 'UncleDone': "UNCLE: Seven of seven! The line's alive. Your dad built half these junction boxes, you know.|Here. A shuttle driver's lucky charm. And the CORE LOOP's open: ride it from any stop.",
  'UncleAfter': "UNCLE: Listen to that. Handcars on every line. Sounds like the old days.",
 }
 def textblock(label, text):

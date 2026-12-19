@@ -8,7 +8,7 @@
      with the car bay and its gap (car 6,3, operator 6,6) stretched east, a wider lobby with a second bench row, the
      ticket machine on the east wall; door mat 8-9,11. The rides' warpsilent targets (6,8) stay valid.
   CORE CONTROL ROOM (20x10, Space Center art; CoreMemory): a bank of consoles along the window wall, two rows of
-     control desks, the stairs down to the Core at 17,1. The parent walks from 2,2 along row 2 to the stairs
+     control desks, the stairs down to the Core at 17,1. Your mom walks from 2,2 along row 2 to the stairs
      (CoreMemory_Movement_ParentToStairs: 15 right, 1 up); coworker 8,4, tech 14,4; you stand at 7,8.
 """
 import json, os, re, struct, sys
@@ -90,7 +90,7 @@ for x in range(W):
 for y in range(3, H): g[y][0] = cell(0x2F1)
 for x in range(1, 14):                     # the console bank
     g[0][x] = raw(SC[0][1 + x % 2]); g[1][x] = raw(SC[1][[0, 1, 2][x % 3]])
-stamp(g, SC, 12, 0, 3, 3, 16, 0)           # the stairs down to the Core (warp-less: the parent leaves by them)
+stamp(g, SC, 12, 0, 3, 3, 16, 0)           # the stairs down to the Core (warp-less: your mom, then your dad, leave by them)
 g[1][17] = cell(0x2BC)
 for x in (2, 6, 10, 14):                   # control desks (computer desks with stools)
     stamp(g, SC, 10, 4, 2, 2, x, 5); g[7][x] = cell(0x361)

@@ -4,8 +4,8 @@
   goto_if_set lines (tagged '@ requiem') in front of the original msgbox; the new scripts and text live between
   '@ >>> requiem towns' and '@ <<< requiem towns' at the end of the map's scripts.inc.
 * The Core: after the BURN the Halcyon cement crews are gone and a Covenant pilgrim gathers ash at the crater's edge;
-  after the SEAL the Covenant zealots are gone and the seal stone stands there with all 412 names (the first is the
-  player's parent: special BufferPlayerSurname). Visibility flags are set on transition.
+  after the SEAL the Covenant zealots are gone and the seal stone stands there with all 412 names (the first two are the
+  player's mom and dad: special BufferPlayerSurname). Visibility flags are set on transition.
 * Weather (src/field_weather_effect.c, AshenEndingWeather) and tints (src/fieldmap.c, AshenEndingTint) change in C.
 """
 import json, re, os
@@ -223,8 +223,9 @@ TheCore_EventScript_Pilgrim::
         # the surname line goes in blue after the inscription
         block = block.replace('\t.string "WE SEALED IT. WE DID NOT FORGET.$"\n',
                               '\t.string "WE SEALED IT. WE DID NOT FORGET.\\p"\n'
-                              '\t.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The first name on the stone ends\\n"\n'
-                              '\t.string "in {STR_VAR_1}. Your parent\'s.$"\n')
+                              '\t.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The first two names on the stone\\n"\n'
+                              '\t.string "end in {STR_VAR_1}. Your mom\'s and\\l"\n'
+                              '\t.string "your dad\'s.$"\n')
         block += text('TheCore_Text_Pilgrim', [
             'COVENANT PILGRIM: Each of us carries a handful of ash north from here.',
             'One for every hearth in NEW CINDERHALL.'])

@@ -325,7 +325,7 @@ Relay_Inside_Text_PrakashPost:
 
 Relay_Inside_Text_HaskIntro:
 	.string "HASK: Ah. The engineer's child. I\n"
-	.string "knew your parent. Good engineer.\l"
+	.string "knew your mother. Good engineer.\l"
 	.string "Asked too many questions.\p"
 	.string "I built HALCYON NET. Every PC,\n"
 	.string "every relay, every back door your\l"

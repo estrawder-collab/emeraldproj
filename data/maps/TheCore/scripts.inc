@@ -236,7 +236,7 @@ TheCore_Text_IlseConfession:
 	.string "The report said “human error, night\n"
 	.string "shift.” It named the engineer who\l"
 	.string "tried to vent the CORE by hand.\p"
-	.string "Your parent. I signed it.\p"
+	.string "Your mother. I signed it.\p"
 	.string "Then I gave AUREL my title, and went\n"
 	.string "to sit on a pier and pull drowning\l"
 	.string "kids out of the harbor.\p"
@@ -276,7 +276,7 @@ TheCore_Text_Maelis:
 	.string "would.\p"
 	.string "Tomorrow AUREL pours his concrete.\n"
 	.string "The truth goes under, with your\l"
-	.string "parent's name on top of it.\p"
+	.string "mother's name on top of it.\p"
 	.string "My people are ready to burn this\n"
 	.string "place the moment he tries.\p"
 	.string "Fire or concrete. One of them wins\n"
@@ -402,7 +402,7 @@ TheCore_Text_LeagueSign:
 TheCore_Text_RequiemIntro:
 	.string "MAELIS: CHAMPION.\p"
 	.string "The city knows the truth now. Your\n"
-	.string "parent's name is clean.\p"
+	.string "parents' names are clean.\p"
 	.string "But the CORE is still here. Still\n"
 	.string "hot. Still poisoning the ground,\l"
 	.string "slower every year.\p"
@@ -465,8 +465,8 @@ TheCore_Text_SealEnding:
 	.string "with the whole city watching.\p"
 	.string "On top, the people carve the names\n"
 	.string "of all four hundred and twelve.\p"
-	.string "Your parent's name is the first\n"
-	.string "one.$"
+	.string "Your mother's name is the first\n"
+	.string "one. Your father's is the second.$"
 
 TheCore_Text_TheEnd:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}ASHEN REQUIEM\n"
@@ -546,8 +546,9 @@ TheCore_Text_Memorial:
 	.string "IN MEMORY OF THE FOUR HUNDRED AND\n"
 	.string "TWELVE OF CINDERHALL.\p"
 	.string "WE SEALED IT. WE DID NOT FORGET.\p"
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The first name on the stone ends\n"
-	.string "in {STR_VAR_1}. Your parent's.$"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The first two names on the stone\n"
+	.string "end in {STR_VAR_1}. Your mom's and\l"
+	.string "your dad's.$"
 
 TheCore_Text_Pilgrim:
 	.string "COVENANT PILGRIM: Each of us\n"

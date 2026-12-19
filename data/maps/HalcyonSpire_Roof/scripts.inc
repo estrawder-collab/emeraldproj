@@ -131,7 +131,7 @@ HalcyonSpire_Roof_Text_MaraPost:
 	.string "Go. I'll keep security off your\n"
 	.string "back. Loudly.\p"
 	.string "And {PLAYER}... I'm sorry. About\n"
-	.string "your parent. About all of it.$"
+	.string "your parents. About all of it.$"
 
 HalcyonSpire_Roof_Text_Planter:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A planter of white flowers. The\n"

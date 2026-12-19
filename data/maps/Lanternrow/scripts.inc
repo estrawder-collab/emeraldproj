@@ -177,7 +177,7 @@ Lanternrow_Text_WrenVesper:
 
 Lanternrow_Text_WrenAfterReading:
 	.string "WREN: You saw the CORE? Your\n"
-	.string "parent was there, trying to stop\l"
+	.string "mom was there, trying to stop\l"
 	.string "it?\p"
 	.string "...Then THEY KNEW is true.\n"
 	.string "Somebody upstairs knew.\p"

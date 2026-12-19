@@ -1978,53 +1978,52 @@ AshenJournal_Text_Ch1:
 	.string "WITNESSES$"
 
 AshenJournal_Text_Ch2E0:
-	.string "Engineer's ID$"
+	.string "Dad's ID$"
 
 AshenJournal_Text_Ch2N0:
 	.string "Found in the wrecked CORE SHUTTLE\n"
-	.string "car in RUSTLINE: your parent's\l"
-	.string "CORE engineer ID.$"
+	.string "car in RUSTLINE: your dad's\l"
+	.string "night-shift maintenance ID. “THEY\l"
+	.string "KNEW” scratched on the back.$"
 
 AshenJournal_Text_Ch2E1:
 	.string "The vision$"
 
 AshenJournal_Text_Ch2N1:
-	.string "VESPER's reading: your parent at\n"
-	.string "the console, trying to vent the\l"
-	.string "CORE. The safeties locked under\n"
-	.string "“the DIRECTOR'S KEY.”$"
+	.string "VESPER's reading: your mom at the\n"
+	.string "console, trying to vent the CORE,\l"
+	.string "and your dad following her down\l"
+	.string "into the pit. The safeties locked\l"
+	.string "under “the DIRECTOR'S KEY.”$"
 
 AshenJournal_Text_Ch2E2:
 	.string "Notebook page 1$"
 
 AshenJournal_Text_Ch2N2:
-	.string "A page from your parent's\n"
-	.string "notebook, found in the shuttle\l"
-	.string "wreck.$"
+	.string "A page from your mom's notebook,\n"
+	.string "found in the shuttle wreck.$"
 
 AshenJournal_Text_Ch2E3:
 	.string "Notebook page 2$"
 
 AshenJournal_Text_Ch2N3:
-	.string "A page from your parent's\n"
-	.string "notebook, found at the CORE's\l"
-	.string "control housing.$"
+	.string "A page from your mom's notebook,\n"
+	.string "found at the CORE's control\l"
+	.string "housing.$"
 
 AshenJournal_Text_Ch2E4:
 	.string "Notebook page 3$"
 
 AshenJournal_Text_Ch2N4:
-	.string "A page from your parent's\n"
-	.string "notebook, found in the SUNKEN\l"
-	.string "INTAKE.$"
+	.string "A page from your mom's notebook,\n"
+	.string "found in the SUNKEN INTAKE.$"
 
 AshenJournal_Text_Ch2E5:
 	.string "Notebook page 4$"
 
 AshenJournal_Text_Ch2N5:
-	.string "A page from your parent's\n"
-	.string "notebook, found at the UNDERTOW\l"
-	.string "berth.$"
+	.string "A page from your mom's notebook,\n"
+	.string "found at the UNDERTOW berth.$"
 
 AshenJournal_Text_Ch2E6:
 	.string "The recorder$"
@@ -2032,7 +2031,7 @@ AshenJournal_Text_Ch2E6:
 AshenJournal_Text_Ch2N6:
 	.string "The CORE's control recorder,\n"
 	.string "cemented into a HALCYON crate:\l"
-	.string "your parent's last words, and the\n"
+	.string "your mom's last words, and the\l"
 	.string "order that overrode them.$"
 
 AshenJournal_Text_Ch2E7:
@@ -2040,11 +2039,11 @@ AshenJournal_Text_Ch2E7:
 
 AshenJournal_Text_Ch2N7:
 	.string "On the desk at home, 02:50 that\n"
-	.string "night. The last thing your parent\l"
+	.string "night. The last thing your mom\l"
 	.string "wrote.$"
 
 AshenJournal_Text_Ch2:
-	.string "THE PARENT$"
+	.string "THE NIGHT SHIFT$"
 
 AshenJournal_Text_Ch3E0:
 	.string "Soil report$"
@@ -2154,7 +2153,7 @@ AshenJournal_Text_Ch5E7:
 	.string "THE FAMILY HOME$"
 
 AshenJournal_Text_Ch5N7:
-	.string "{STR_VAR_1} of your parent's 4\n"
+	.string "{STR_VAR_1} of your mom's 4\n"
 	.string "notebook pages found.$"
 
 AshenJournal_Text_Ch5E8:

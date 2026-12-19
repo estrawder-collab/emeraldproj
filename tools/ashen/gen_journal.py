@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ashen Requiem: the FIELD JOURNAL (key item 894, re-runnable; data/scripts/ashen_journal.inc).
 
-Using it opens a chapter menu (LETTERS / WITNESSES / THE PARENT / HALCYON PAPERS / THE NAMES); each chapter lists only
+Using it opens a chapter menu (LETTERS / WITNESSES / THE NIGHT SHIFT / HALCYON PAPERS / THE NAMES); each chapter lists only
 the entries you have found, and picking one shows a short note of what it said. The landlady gives it with the
 Pokedex (story 2 -> 3), and saves past that get it on their next talk with her. Conditions read the quests' own state:
 VAR_ASHEN_LETTERS bits (AshenLetterTest), VAR_ASHEN_INQUIRY bits (AshenInquiryTest), flags and VAR_ASHEN_STORY.
@@ -42,15 +42,15 @@ CHAPTERS = [
         ('SOLANGE\'s file', 'setvar VAR_0x8004, 14\n\tspecial AshenInquiryTest\n\tgoto_if_eq VAR_RESULT, FALSE',
          ['He knew. He went down there, came back eight minutes after, and nobody stopped him. Filed with the PRESS.']),
     ]),
-    ('THE PARENT', [
-        ('Engineer\'s ID', story(6), ['Found in the wrecked CORE SHUTTLE car in RUSTLINE: your parent\'s CORE engineer ID.']),
-        ('The vision', story(19), ['VESPER\'s reading: your parent at the console, trying to vent the CORE. The safeties locked under "the DIRECTOR\'S KEY."']),
-        ('Notebook page 1', flag('FLAG_ASHEN_PAGE_1'), ['A page from your parent\'s notebook, found in the shuttle wreck.']),
-        ('Notebook page 2', flag('(FLAG_ASHEN_PAGE_1+1)'), ['A page from your parent\'s notebook, found at the CORE\'s control housing.']),
-        ('Notebook page 3', flag('(FLAG_ASHEN_PAGE_1+2)'), ['A page from your parent\'s notebook, found in the SUNKEN INTAKE.']),
-        ('Notebook page 4', flag('(FLAG_ASHEN_PAGE_1+3)'), ['A page from your parent\'s notebook, found at the UNDERTOW berth.']),
-        ('The recorder', flag('FLAG_ASHEN_FOUND_RECORDER'), ['The CORE\'s control recorder, cemented into a HALCYON crate: your parent\'s last words, and the order that overrode them.']),
-        ('The desk letter', flag('FLAG_ASHEN_HOME_LETTER'), ['On the desk at home, 02:50 that night. The last thing your parent wrote.']),
+    ('THE NIGHT SHIFT', [
+        ('Dad\'s ID', story(6), ['Found in the wrecked CORE SHUTTLE car in RUSTLINE: your dad\'s night-shift maintenance ID. "THEY KNEW" scratched on the back.']),
+        ('The vision', story(19), ['VESPER\'s reading: your mom at the console, trying to vent the CORE, and your dad following her down into the pit. The safeties locked under "the DIRECTOR\'S KEY."']),
+        ('Notebook page 1', flag('FLAG_ASHEN_PAGE_1'), ['A page from your mom\'s notebook, found in the shuttle wreck.']),
+        ('Notebook page 2', flag('(FLAG_ASHEN_PAGE_1+1)'), ['A page from your mom\'s notebook, found at the CORE\'s control housing.']),
+        ('Notebook page 3', flag('(FLAG_ASHEN_PAGE_1+2)'), ['A page from your mom\'s notebook, found in the SUNKEN INTAKE.']),
+        ('Notebook page 4', flag('(FLAG_ASHEN_PAGE_1+3)'), ['A page from your mom\'s notebook, found at the UNDERTOW berth.']),
+        ('The recorder', flag('FLAG_ASHEN_FOUND_RECORDER'), ['The CORE\'s control recorder, cemented into a HALCYON crate: your mom\'s last words, and the order that overrode them.']),
+        ('The desk letter', flag('FLAG_ASHEN_HOME_LETTER'), ['On the desk at home, 02:50 that night. The last thing your mom wrote.']),
     ]),
     ('HALCYON PAPERS', [
         ('Soil report', story(11), ['OKONKWO\'s lab in GARDENSHADE: the soil isn\'t burnt. It\'s irradiated.']),
@@ -71,7 +71,7 @@ CHAPTERS = [
         ('THE RETURN', 'setvar VAR_0x8004, 15\n\tspecial AshenReturnTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of ODALYS\'s 6 returning kinds caught.'], 'setvar VAR_0x8004, 4\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE 412 NAMES', 'special AshenJournalNamesCount\n\tgoto_if_eq VAR_RESULT, 0,', ['{STR_VAR_1} of the 12 chalk lists copied.'], 'setvar VAR_0x8004, 5\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('BOUNTIES', story(17), ['{STR_VAR_1} of the 7 HALCYON bounties paid out at the PRESS.'], 'setvar VAR_0x8004, 6\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
-        ('THE FAMILY HOME', story(39), ['{STR_VAR_1} of your parent\'s 4 notebook pages found.'], 'setvar VAR_0x8004, 7\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE FAMILY HOME', story(39), ['{STR_VAR_1} of your mom\'s 4 notebook pages found.'], 'setvar VAR_0x8004, 7\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE CORE SHUTTLE', flag('FLAG_ASHEN_SHUTTLE_QUEST'), ['{STR_VAR_1} of the 7 shuttle stops repaired.'], 'setvar VAR_0x8004, 8\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('ASHEN CIRCUIT', story(39), ['Best winning streak in the ring: {STR_VAR_1}.'], 'setvar VAR_0x8004, 9\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE PIRATE SET', 'setvar VAR_0x8004, 6\n\tspecial AshenReturnTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of CROFT\'s 5 radio parts found.'], 'setvar VAR_0x8004, 10\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),

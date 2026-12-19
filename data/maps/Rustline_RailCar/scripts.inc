@@ -1,5 +1,5 @@
 @ Ashen Requiem: the wrecked CORE SHUTTLE sleeper car inside the Halcyon depot.
-@ VAR_ASHEN_STORY 5 -> 6 here: beat the assessor, find the parent's engineer ID.
+@ VAR_ASHEN_STORY 5 -> 6 here: beat the assessor, find your dad's night-shift ID.
 
 Rustline_RailCar_MapScripts::
 	.byte 0
