@@ -39,6 +39,8 @@ def reflect(c):
 def main():
     for who, m in LOOK.items():
         for path in (G + 'object_events/palettes/%s.pal' % who, G + 'trainers/palettes/%s.pal' % who):
+            if path == G + 'trainers/palettes/brendan.pal':
+                continue    # the male battle pictures have their own palette: tools/ashen/player_sprites/install_front.py
             cols = vanilla(path)
             for i, c in m.items():
                 cols[i] = c

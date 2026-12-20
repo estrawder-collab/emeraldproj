@@ -1,3 +1,4 @@
+# Ashen Requiem: the male player's battle back picture, 4 throw frames (run from the repo root, after install_front.py).
 import subprocess, numpy as np, cv2, sys
 from PIL import Image
 sys.path.insert(0, 'tools/ashen/player_sprites'); from palio import readpal, save_indexed
@@ -25,14 +26,14 @@ def svg(arm):
 def raster(parts):
     idx = np.zeros((S, S), np.uint8); shade_key = {}
     for pid, col, body in parts:
-        open('_b.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 512 512"><g fill="#000">%s</g></svg>' % (S, S, body))
-        subprocess.run(['rsvg-convert', '_b.svg', '-o', '_b.png'], check=True)
-        a = np.asarray(Image.open('_b.png').convert('RGBA'))[..., 3].astype(np.float32) / 255
+        open('/tmp/_b.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 512 512"><g fill="#000">%s</g></svg>' % (S, S, body))
+        subprocess.run(['rsvg-convert', '/tmp/_b.svg', '-o', '/tmp/_b.png'], check=True)
+        a = np.asarray(Image.open('/tmp/_b.png').convert('RGBA'))[..., 3].astype(np.float32) / 255
         m = a > 0.5
         # cel light from the upper right: the left/lower side of each part takes the darker tone
         h = cv2.GaussianBlur(a, (0, 0), 18); gx = cv2.Sobel(h, cv2.CV_32F, 1, 0, ksize=5); gy = cv2.Sobel(h, cv2.CV_32F, 0, 1, ksize=5)
         dark = (gx * 0.8 - gy * 0.6) > 0.02 * np.abs(gx).max()
-        base = COL[col]; dk = {6: 7, 9: 5, 2: 3, 4: 4, 10: 11}.get(base, base)
+        base = COL[col]; dk = {6: 7, 9: 5, 2: 3, 4: 15, 10: 11}.get(base, base)
         layer = np.where(dark, dk, base).astype(np.uint8)
         idx[m] = layer[m]
     # downsample: majority slot per 8x8 block, transparent if mostly empty
@@ -55,11 +56,4 @@ sheet = np.vstack(frames)
 chars = '0123456789abcdef'
 grid = [''.join(chars[v] for v in row) for row in sheet]
 M = {c: i for i, c in enumerate(chars)}
-save_indexed(grid, M, pal, 'tools/ashen/player_sprites/back_pic.png')
-im = Image.open('tools/ashen/player_sprites/back_pic.png').convert('RGBA'); px = im.load(); src = Image.open('tools/ashen/player_sprites/back_pic.png')
-for y in range(256):
-    for x in range(64):
-        if src.getpixel((x, y)) == 0: px[x, y] = (0, 0, 0, 0)
-strip = Image.new('RGBA', (256 + 30, 64), (150, 150, 160, 255))
-for i in range(4): strip.alpha_composite(im.crop((0, i * 64, 64, i * 64 + 64)), (i * 74, 0))
-strip.resize((strip.width * 4, 256), Image.NEAREST).save('tools/ashen/player_sprites/back_check.png')
+save_indexed(grid, M, pal, 'graphics/trainers/back_pics/brendan.png')

@@ -1,11 +1,12 @@
 # Ashen Requiem: the male player's own sprites
 
-Original art for the male protagonist (no Brendan pixels). Each file is drawn in the vanilla palette slots, so the
-palettes `gen_player_look.py` writes still apply. Every male player sheet is now his own.
+Original art for the male protagonist (no Brendan pixels). The overworld sheets are drawn in the vanilla palette slots, so the overworld
+palettes `gen_player_look.py` writes still apply. The two battle pictures share their own palette, written by
+`install_front.py` (`gen_player_look.py` leaves that file alone). Every male player sheet is now his own.
 
 | File in the game | Source here | How it's made |
 |---|---|---|
-| `graphics/trainers/front_pics/brendan.png` (64x64) | `front64.txt` | Hand-finished pixel grid, one letter per pixel |
+| `graphics/trainers/front_pics/brendan.png` (64x64) and `graphics/trainers/palettes/brendan.pal` | `front_source.png`, `install_front.py` | The finished picture (made with Seele's sprite generator, 15 colours). The script fixes the colour order and writes the picture and the trainer palette |
 | `graphics/trainers/back_pics/brendan.png` (64x256, 4 frames) | `backpic.py` | Back view drawn as shapes, cel-shaded and reduced to 64x64 per frame |
 | `graphics/object_events/pics/people/brendan/walking.png` (9 frames, 16x32) | `ow.py` | Hand-placed frames: down, up, left standing; legs redrawn for the steps |
 | `graphics/object_events/pics/people/brendan/running.png` (9 frames, 16x32) | `ow.py` | The walk frames with a longer stride, a lean and the scarf streaming back |
