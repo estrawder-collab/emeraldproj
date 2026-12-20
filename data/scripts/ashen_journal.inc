@@ -489,10 +489,14 @@ AshenJournal_Ch5Skip25:
 	dynmultipush AshenJournal_Text_Ch5E26, 26
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip26:
-	goto_if_eq VAR_ASHEN_BARTER, 0, AshenJournal_Ch5Skip27
+	goto_if_eq VAR_ASHEN_CREW, 0, AshenJournal_Ch5Skip27
 	dynmultipush AshenJournal_Text_Ch5E27, 27
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip27:
+	goto_if_eq VAR_ASHEN_BARTER, 0, AshenJournal_Ch5Skip28
+	dynmultipush AshenJournal_Text_Ch5E28, 28
+	addvar VAR_0x8009, 1
+AshenJournal_Ch5Skip28:
 	goto_if_eq VAR_0x8009, 0, AshenJournal_Empty
 	message AshenJournal_Text_Ch5
 	waitmessage
@@ -526,6 +530,7 @@ AshenJournal_Ch5Skip27:
 	goto_if_eq VAR_RESULT, 25, AshenJournal_Ch5Read25
 	goto_if_eq VAR_RESULT, 26, AshenJournal_Ch5Read26
 	goto_if_eq VAR_RESULT, 27, AshenJournal_Ch5Read27
+	goto_if_eq VAR_RESULT, 28, AshenJournal_Ch5Read28
 	goto AshenJournal_Chapters
 
 AshenJournal_Ch5Read0::
@@ -711,10 +716,17 @@ AshenJournal_Ch5Read26::
 	goto AshenJournal_Ch5
 
 AshenJournal_Ch5Read27::
-	setvar VAR_0x8004, 12
+	setvar VAR_0x8004, 24
 	special AshenLedgerCount
 	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox AshenJournal_Text_Ch5N27, MSGBOX_DEFAULT
+	goto AshenJournal_Ch5
+
+AshenJournal_Ch5Read28::
+	setvar VAR_0x8004, 12
+	special AshenLedgerCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox AshenJournal_Text_Ch5N28, MSGBOX_DEFAULT
 	goto AshenJournal_Ch5
 
 AshenJournal_Empty::
@@ -1983,7 +1995,7 @@ AshenJournal_Text_Ch2E0:
 AshenJournal_Text_Ch2N0:
 	.string "Found in the wrecked CORE SHUTTLE\n"
 	.string "car in RUSTLINE: your dad's\l"
-	.string "night-shift maintenance ID. “THEY\l"
+	.string "night-shift maintenance ID. “THEY\n"
 	.string "KNEW” scratched on the back.$"
 
 AshenJournal_Text_Ch2E1:
@@ -1992,7 +2004,7 @@ AshenJournal_Text_Ch2E1:
 AshenJournal_Text_Ch2N1:
 	.string "VESPER's reading: your mom at the\n"
 	.string "console, trying to vent the CORE,\l"
-	.string "and your dad following her down\l"
+	.string "and your dad following her down\n"
 	.string "into the pit. The safeties locked\l"
 	.string "under “the DIRECTOR'S KEY.”$"
 
@@ -2031,7 +2043,7 @@ AshenJournal_Text_Ch2E6:
 AshenJournal_Text_Ch2N6:
 	.string "The CORE's control recorder,\n"
 	.string "cemented into a HALCYON crate:\l"
-	.string "your mom's last words, and the\l"
+	.string "your mom's last words, and the\n"
 	.string "order that overrode them.$"
 
 AshenJournal_Text_Ch2E7:
@@ -2290,9 +2302,16 @@ AshenJournal_Text_Ch5N26:
 	.string "{STR_VAR_1}.$"
 
 AshenJournal_Text_Ch5E27:
-	.string "THE LONG TRADE$"
+	.string "THE NIGHT CREW$"
 
 AshenJournal_Text_Ch5N27:
+	.string "{STR_VAR_1} of the night crew's 6\n"
+	.string "signatures on BECK's roster.$"
+
+AshenJournal_Text_Ch5E28:
+	.string "THE LONG TRADE$"
+
+AshenJournal_Text_Ch5N28:
 	.string "{STR_VAR_1} of the 7 trades made.$"
 
 AshenJournal_Text_Ch5:

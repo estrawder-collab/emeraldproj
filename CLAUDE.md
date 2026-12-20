@@ -969,6 +969,41 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   ("DTG", "UFTGH"): transparent now. hl.c: `press B+RIGHT N` (keys joined with +). SB1 registeredItem is at +1174
   (offsetof via arm-none-eabi-gcc -S with the game's flags). Female player sheets: still May's (not started).
 - Done: ROUND 31 (Dec 2026): the user didn't like the new male player art in game, so the four player commits (6175579f, 3919d268, 577e7c92, 400a3dfa) are reverted: Brendan's vanilla sheets and pictures with the PLAYER LOOK recolour (gen_player_look.py) are back, tools/ashen/player_sprites/ is gone (in git history). Mom/Dad sprites and the story stay. Headless: overworld, running, trainer card, battle back picture.
+- Done: ROUND 32 (Dec 2026). QoL: every fishing cast bites (Fishing_CheckForBite, fishing.c) and the reel-in window is twice as
+  long; walking into a dead sapling with the MACHETE or a slag lump with the SLEDGEHAMMER in the bag clears it at once
+  (AshenTryAutoFieldTool in CheckForPlayerAvatarCollision, field_player_avatar.c -> EventScript_AshenAutoCut / AutoSmash,
+  matched by the object's script pointer); the A-press tool paths have no prompt any more; boulders push on contact while
+  the HAUL GLOVES are in the bag (TryPushBoulder). BOX LINK (ITEM_BOX_LINK 900, key item, ItemUseOutOfBattle_BoxLink ->
+  EventScript_AshenBoxLink in data/scripts/ashen_boxlink.inc = PC storage anywhere): the LANDLADY gives it with the
+  Pokedex (older saves on the next talk), and Wren's UNCLE gives it to any save that left Saltgate without it.
+  TOWN HALLS (`gen_halls.py`, re-runnable, run AFTER every generator that places people in a town): the towns were
+  crowded, so a shut door in each opens on a gathering room (gen_houses.Room, own layout) and the quieter side-quest
+  people move inside (object moved from the town's map.json to the hall's, same local id): SaltgateDocks_Hall DOCKERS'
+  HALL (door 12,19), Brineworks_Hall THE PUMP SHED (25,27), OldQuarter_Hall THE VIGIL HOUSE (23,21), Gardenshade_Hall
+  GROWERS' HALL (4,17), HalcyonSpire_Hall STAFF CANTEEN (37,23), Skyway_Hall PYLON 9 LODGE (29,4, tree-house: its door is
+  stepped onto, collision 0). The doors were gen_boards' boarded copies: the real door metatile goes back (found by
+  matching the boarded copy's bottom layer), the door-line sign and its gen_door_lines DOORS entry go. Hall objects that
+  no hall entry lists (THE NIGHT CREW's) are kept. People are placed on plain floor only (FLOOR), never on chairs, rugs
+  or the bottom row, with every floor cell still reachable. Quest markers follow movers (quest_marks()).
+  DISTRICTS (`gen_districts.py`, after gen_halls.py; then gen_seam_tiles / gen_border_subst / gen_edge_extend /
+  gen_chimneys): RUSTLINE EAST YARD (Rustline_EastYard 30x22, Rustline's right edge offset 0; Rustline x 38-39 rows 3-16
+  cleared, the tracks on rows 9/13 run on; the RAILMEN'S HALL car door 10,13 -> Rustline_Hall; the kid and old woman
+  stand out here), LANTERNROW LOWER TOWN (Lanternrow_LowerTown 40x16, bottom edge offset 0; road x 22-23 through one
+  whole south shrub to a lane rows 6-7; THE LAST LANTERN cafe door 9,5 -> Lanternrow_Hall, MARGO inside; the gentleman
+  outside), THE KILN's BATHHOUSE (the furnace house copied to 9-12,3-6, door 10,6 -> TheKiln_Hall). Both districts are
+  in GetAshenTint with their town. gen_art_fixes.py's old forest at Rustline's east edge must not be re-applied after it.
+  THE NIGHT CREW, side quest (`gen_crew.py`, after gen_halls/gen_districts, then gen_journal.py): FOREMAN BECK
+  (Rustline_Hall, from story 6) kept the real night-crew roster; six crewmates in the halls (PERCY Saltgate, DOT Kiln,
+  SAMSON Lanternrow, LUZ Brineworks, OLLIE Old Quarter, RENATA Skyway) each remember your dad and sign; BECK pays per
+  signature and with all six writes your dad in and gives GURDURR lv 30. VAR_ASHEN_CREW 0x4063 (aliases vanilla
+  VAR_ROUTE104_STATE): signed 0-5, paid 8-13, done 14, started 15, through AshenBitTest/Set/Count. LEDGER case 24.
+  Generated .string text: gen_halls.text_block wraps at 33 and turns straight double quotes into the game's “ ” (the
+  charmap has no plain double quote). Headless: QoL (cut, smash, boulder, BOX LINK, six casts all bitten), every hall
+  door in and out, both district crossings and halls, the Kiln bathhouse, the whole night-crew round (var 0xff3f).
+  REGRESSION (ROM f0387097's text twin 77c614aa, scripts /home/claude/play/x5, run.sh + pg.py burn|seal + pg2.py): NEW GAME to
+  the Requiem at 3x (every chapter, the League, Hall of Fame, credits, epilogue), then both endings: every postgame boss,
+  every legendary's battle starts, the Breakwater, the Last Edition. No game bug. Harness lesson: arriving in a town
+  autosaves and locks the player ~150 frames (free=0): wait ~300 frames before a walk after a town warp.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1486,7 +1521,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL, 0x407C-0x4081 = bug contest / circuit points / ghost / registered items, 0x407B and 0x4074 = registered items now; 0x406F = VAR_ASHEN_REBUILD, 0x4071 / 0x4072 = safari, 0x4069 = VAR_ASHEN_TREASURE, 0x4053 = VAR_ASHEN_BAG_LAST, 0x4060 = VAR_ASHEN_GROTTOS3).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL, 0x407C-0x4081 = bug contest / circuit points / ghost / registered items, 0x407B and 0x4074 = registered items now; 0x406F = VAR_ASHEN_REBUILD, 0x4071 / 0x4072 = safari, 0x4069 = VAR_ASHEN_TREASURE, 0x4053 = VAR_ASHEN_BAG_LAST, 0x4060 = VAR_ASHEN_GROTTOS3, 0x4063 = VAR_ASHEN_CREW).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

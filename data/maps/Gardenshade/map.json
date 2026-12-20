@@ -106,34 +106,6 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_STATIC_GARDENSHADE",
-      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
-      "x": 19,
-      "y": 17,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Gardenshade_EventScript_Static",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_LETTER_GARDENSHADE",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 20,
-      "y": 20,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Gardenshade_EventScript_Letter",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_PHOTO_GARDENSHADE",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 7,
@@ -148,34 +120,6 @@
       "flag": "FLAG_TEMP_1F"
     },
     {
-      "local_id": "LOCALID_TOY_HARTE",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 5,
-      "y": 7,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Gardenshade_EventScript_Harte",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_TF2_GARDENSHADE_BEEKEEPER",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 26,
-      "y": 16,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Gardenshade_EventScript_Tf2Beekeeper",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_TF2_GARDENSHADE_GRANDMA",
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
       "x": 12,
@@ -187,20 +131,6 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Gardenshade_EventScript_Tf2Grandma",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_BARTER_MAREN",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 18,
-      "y": 16,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Gardenshade_EventScript_BarterMaren",
       "flag": "0"
     },
     {
@@ -365,6 +295,13 @@
       "elevation": 0,
       "dest_map": "MAP_MIREWOOD",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_GARDENSHADE_HALL",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -416,14 +353,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Gardenshade_EventScript_TunnelBlocked"
-    },
-    {
-      "type": "sign",
-      "x": 4,
-      "y": 17,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Gardenshade_EventScript_DoorLine1"
     },
     {
       "type": "sign",

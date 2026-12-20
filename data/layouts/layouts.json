@@ -10313,6 +10313,127 @@
       "border_filepath": "data/layouts/AshenGrottoB/border.bin",
       "blockdata_filepath": "data/layouts/AshenGrottoB/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SALTGATE_DOCKS__HALL",
+      "name": "SaltgateDocks_Hall_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/SaltgateDocks_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/SaltgateDocks_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BRINEWORKS__HALL",
+      "name": "Brineworks_Hall_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Brineworks_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/Brineworks_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_QUARTER__HALL",
+      "name": "OldQuarter_Hall_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/OldQuarter_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/OldQuarter_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GARDENSHADE__HALL",
+      "name": "Gardenshade_Hall_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Gardenshade_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/Gardenshade_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HALCYON_SPIRE__HALL",
+      "name": "HalcyonSpire_Hall_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/HalcyonSpire_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/HalcyonSpire_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYWAY__HALL",
+      "name": "Skyway_Hall_Layout",
+      "width": 14,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Skyway_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/Skyway_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUSTLINE__HALL",
+      "name": "Rustline_Hall_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Rustline_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/Rustline_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LANTERNROW__HALL",
+      "name": "Lanternrow_Hall_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Lanternrow_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/Lanternrow_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THE_KILN__HALL",
+      "name": "TheKiln_Hall_Layout",
+      "width": 16,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/TheKiln_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/TheKiln_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUSTLINE_EAST_YARD",
+      "name": "Rustline_EastYard_Layout",
+      "width": 30,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustline",
+      "border_filepath": "data/layouts/Rustline_EastYard/border.bin",
+      "blockdata_filepath": "data/layouts/Rustline_EastYard/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LANTERNROW_LOWER_TOWN",
+      "name": "Lanternrow_LowerTown_Layout",
+      "width": 40,
+      "height": 16,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fallarbor",
+      "border_filepath": "data/layouts/Lanternrow_LowerTown/border.bin",
+      "blockdata_filepath": "data/layouts/Lanternrow_LowerTown/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

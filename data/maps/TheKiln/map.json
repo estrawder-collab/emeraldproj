@@ -120,34 +120,6 @@
       "flag": "FLAG_HIDE_KILN_WREN"
     },
     {
-      "local_id": "LOCALID_STATIC_THE_KILN",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 13,
-      "y": 14,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TheKiln_EventScript_Static",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_LETTER_THE_KILN",
-      "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 16,
-      "y": 15,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TheKiln_EventScript_Letter",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_PHOTO_THE_KILN",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 24,
@@ -162,20 +134,6 @@
       "flag": "FLAG_TEMP_1F"
     },
     {
-      "local_id": "LOCALID_TF2_THE_KILN_GLASSBLOWER",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 8,
-      "y": 18,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TheKiln_EventScript_Tf2Glassblower",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_TF2_THE_KILN_FOUNDRY_KID",
       "graphics_id": "OBJ_EVENT_GFX_BOY_1",
       "x": 21,
@@ -187,34 +145,6 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TheKiln_EventScript_Tf2FoundryKid",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_BARTER_TEG",
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
-      "x": 27,
-      "y": 14,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TheKiln_EventScript_BarterTeg",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_RADIO_ESME",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 5,
-      "y": 16,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "TheKiln_EventScript_RadioEsme",
       "flag": "0"
     },
     {
@@ -294,6 +224,13 @@
       "y": 19,
       "elevation": 0,
       "dest_map": "MAP_FURNACE_TUNNELS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_THE_KILN_HALL",
       "dest_warp_id": "0"
     }
   ],

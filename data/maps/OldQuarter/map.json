@@ -139,34 +139,6 @@
       "flag": "FLAG_ITEM_PETALBURG_CITY_ETHER"
     },
     {
-      "local_id": "LOCALID_STATIC_OLD_QUARTER",
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 17,
-      "y": 13,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "OldQuarter_EventScript_Static",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_LETTER_OLD_QUARTER",
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 23,
-      "y": 13,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "OldQuarter_EventScript_Letter",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_TOY_OLD_QUARTER",
       "graphics_id": "OBJ_EVENT_GFX_TORCHIC_DOLL",
       "x": 10,
@@ -192,48 +164,6 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OldQuarter_EventScript_Tf2Bellringer",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_TF2_OLD_QUARTER_NOVICE",
-      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
-      "x": 7,
-      "y": 13,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "OldQuarter_EventScript_Tf2Novice",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_BARTER_VANCE",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 20,
-      "y": 18,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "OldQuarter_EventScript_BarterVance",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_VIGIL_MERE",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 27,
-      "y": 10,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "OldQuarter_EventScript_Mere",
       "flag": "0"
     },
     {
@@ -277,20 +207,6 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OldQuarter_EventScript_Band4",
       "flag": "FLAG_TEMP_1E"
-    },
-    {
-      "local_id": "LOCALID_CLOCKS_IVO",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 22,
-      "y": 5,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "OldQuarter_EventScript_ClockIvo",
-      "flag": "0"
     },
     {
       "local_id": "LOCALID_GHOST_OLD_QUARTER",
@@ -348,6 +264,13 @@
       "y": 13,
       "elevation": 0,
       "dest_map": "MAP_OLD_QUARTER_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_OLD_QUARTER_HALL",
       "dest_warp_id": "0"
     }
   ],
@@ -449,14 +372,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldQuarter_EventScript_OssuarySign"
-    },
-    {
-      "type": "sign",
-      "x": 23,
-      "y": 21,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OldQuarter_EventScript_DoorLine1"
     },
     {
       "type": "sign",

@@ -273,6 +273,7 @@ static bool32 Fishing_CheckForBite(struct Task *task)
 
     if (!bite)
         bite = Fishing_RollForBite(task->tFishingRod, firstMonHasSuctionOrSticky);
+    bite = TRUE;    // Ashen Requiem: every cast bites (round 32 QoL)
 
     if (!bite)
         task->tStep = FISHING_NOT_EVEN_NIBBLE;
@@ -312,9 +313,9 @@ static bool32 Fishing_ChangeMinigame(struct Task *task)
 static bool32 Fishing_WaitForA(struct Task *task)
 {
     const s16 reelTimeouts[3] = {
-        [OLD_ROD]   = 36,
-        [GOOD_ROD]  = 33,
-        [SUPER_ROD] = 30
+        [OLD_ROD]   = 72,   // Ashen Requiem: twice the time to reel in (round 32 QoL)
+        [GOOD_ROD]  = 66,
+        [SUPER_ROD] = 60
     };
 
     AlignFishingAnimationFrames();

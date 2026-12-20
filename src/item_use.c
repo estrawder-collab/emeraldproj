@@ -1742,6 +1742,30 @@ void ItemUseOutOfBattle_PirateRadio(u8 taskId)
     }
 }
 
+// Ashen Requiem (round 32 QoL): the BOX LINK opens PC storage anywhere (data/scripts/ashen_boxlink.inc).
+extern const u8 EventScript_AshenBoxLink[];
+static void ItemUseOnFieldCB_BoxLink(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_AshenBoxLink);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_BoxLink(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_BoxLink;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gTasks[taskId].func = ItemUseOnFieldCB_BoxLink;
+    }
+}
+
 // Ashen Requiem: the SIGNAL FLARE opens the fly map (Fly without a POKeMON; see ashen_field_tools.c).
 static const u8 sText_AshenFlareNoSky[] = _("There's no open sky here for a\ncourier to find you.");
 
@@ -1775,3 +1799,4 @@ void ItemUseOutOfBattle_SignalFlare(u8 taskId)
 }
 
 #undef tUsingRegisteredKeyItem
+

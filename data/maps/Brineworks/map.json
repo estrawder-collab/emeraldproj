@@ -270,34 +270,6 @@
       "flag": "FLAG_HIDE_BRINE_POSTGAME"
     },
     {
-      "local_id": "LOCALID_STATIC_BRINEWORKS",
-      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 18,
-      "y": 25,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Brineworks_EventScript_Static",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_LETTER_BRINEWORKS",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
-      "x": 24,
-      "y": 22,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Brineworks_EventScript_Letter",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_PHOTO_BRINEWORKS",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 31,
@@ -312,34 +284,6 @@
       "flag": "FLAG_TEMP_1F"
     },
     {
-      "local_id": "LOCALID_BARTER_IDA",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 9,
-      "y": 33,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Brineworks_EventScript_BarterIda",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_RADIO_BRUNO",
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 14,
-      "y": 44,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Brineworks_EventScript_RadioBruno",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_SIREN_BRINEWORKS",
       "graphics_id": "OBJ_EVENT_GFX_VAR_C",
       "x": 34,
@@ -351,20 +295,6 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Brineworks_EventScript_Siren",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_BRINE_ORLEN",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 29,
-      "y": 14,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Brineworks_EventScript_Orlen",
       "flag": "0"
     },
     {
@@ -458,6 +388,13 @@
       "y": 18,
       "elevation": 0,
       "dest_map": "MAP_BRINEWORKS_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 25,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_BRINEWORKS_HALL",
       "dest_warp_id": "0"
     }
   ],
@@ -653,14 +590,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Brineworks_EventScript_DoorLine3"
-    },
-    {
-      "type": "sign",
-      "x": 25,
-      "y": 27,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Brineworks_EventScript_DoorLine5"
     },
     {
       "type": "sign",

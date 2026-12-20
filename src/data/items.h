@@ -16506,6 +16506,21 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_AshenMinersLine,
         .iconPalette = gItemIconPalette_AshenMinersLine,
     },
+    [ITEM_BOX_LINK] =
+    {
+        .name = ITEM_NAME("Box Link"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A patched HALCYON\n"
+            "NET handset. Opens\n"
+            "the PC boxes."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_BoxLink,
+        .iconPic = gItemIcon_AshenBoxLink,
+        .iconPalette = gItemIconPalette_AshenBoxLink,
+    },
 };
 
 #undef ITEM_NAME

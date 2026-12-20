@@ -1170,6 +1170,7 @@ static u32 GetAshenTint(u32 *strength)
         *strength = 80;
         return AshenEndingTint(strength);
     case MAP_RUSTLINE:
+    case MAP_RUSTLINE_EAST_YARD:
         *strength = 160;
         return AshenEndingTint(strength);
     case MAP_WITHERED_WALK:
@@ -1178,6 +1179,7 @@ static u32 GetAshenTint(u32 *strength)
     case MAP_THE_KILN:
     case MAP_OLD_HIGHWAY:
     case MAP_LANTERNROW:
+    case MAP_LANTERNROW_LOWER_TOWN:
     case MAP_FLOODGATE_ROAD:
     case MAP_BRINEWORKS:
     case MAP_HOLLOW_ROAD:

@@ -303,19 +303,6 @@ static const u16 sAshenEdge_OldRailBridge_right[] = {
     198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
     198, 198, 198, 198, 198, 198, 198, 198, 199, 199, 199, 199, 199, 199, 199, 199,
 };
-static const u16 sAshenEdge_Rustline_right[] = {
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-    198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
-};
 static const u16 sAshenEdge_SaltgateDocks_left[] = {
     198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
     198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198, 198,
@@ -428,7 +415,6 @@ static const struct AshenEdgeStrip { u16 layoutId; u8 side; u16 length; const u1
     {LAYOUT_NORTH_REACH, ASHEN_EDGE_UP, 40, sAshenEdge_NorthReach_up},
     {LAYOUT_OLD_RAIL_BRIDGE, ASHEN_EDGE_LEFT, 100, sAshenEdge_OldRailBridge_left},
     {LAYOUT_OLD_RAIL_BRIDGE, ASHEN_EDGE_RIGHT, 100, sAshenEdge_OldRailBridge_right},
-    {LAYOUT_RUSTLINE, ASHEN_EDGE_RIGHT, 22, sAshenEdge_Rustline_right},
     {LAYOUT_SALTGATE_DOCKS, ASHEN_EDGE_LEFT, 52, sAshenEdge_SaltgateDocks_left},
     {LAYOUT_SALTGATE_DOCKS, ASHEN_EDGE_RIGHT, 52, sAshenEdge_SaltgateDocks_right},
     {LAYOUT_SPILLWAY, ASHEN_EDGE_RIGHT, 40, sAshenEdge_Spillway_right},

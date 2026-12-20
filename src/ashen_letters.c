@@ -755,6 +755,47 @@ void AshenBufferClockTime(void)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: HIDDEN GROTTOS (tools/ashen/gen_grottos.py). VAR_ASHEN_GROTTOS: bits 0-2 POKeMON met, 4-6 item taken,
+// 8-10 grotto found; grottos 3-5 the same bits of VAR_ASHEN_GROTTOS2, addressed as bit + 16; grottos 6-8 the same bits
+// of VAR_ASHEN_GROTTOS3, addressed as bit + 32.
+
+static u16 AshenGrottoVar(u32 b)
+{
+    return b >= 32 ? VAR_ASHEN_GROTTOS3 : b >= 16 ? VAR_ASHEN_GROTTOS2 : VAR_ASHEN_GROTTOS;
+}
+
+// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
+void AshenGrottoTest(void)
+{
+    u32 b = gSpecialVar_0x8004;
+    gSpecialVar_Result = (VarGet(AshenGrottoVar(b)) >> (b & 15)) & 1;
+}
+
+// VAR_0x8004 = bit -> sets it
+void AshenGrottoSet(void)
+{
+    u32 b = gSpecialVar_0x8004;
+    u16 var = AshenGrottoVar(b);
+    VarSet(var, VarGet(var) | (1 << (b & 15)));
+}
+
+// the nine found bits as one number (grotto i = bit i)
+u32 AshenGrottoFoundMask(void)
+{
+    return ((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) | (((VarGet(VAR_ASHEN_GROTTOS2) >> 8) & 7) << 3)
+         | (((VarGet(VAR_ASHEN_GROTTOS3) >> 8) & 7) << 6);
+}
+
+// VAR_RESULT = grottos found
+void AshenGrottoFound(void)
+{
+    u32 v = AshenGrottoFoundMask(), n = 0;
+    for (; v; v >>= 1)
+        n += v & 1;
+    gSpecialVar_Result = n;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Ashen Requiem: the FIELD JOURNAL's LEDGER (tools/ashen/gen_journal.py). VAR_0x8004 = quest -> VAR_RESULT = progress.
 void AshenReturnCaught(void);
 u32 AshenGrottoFoundMask(void);
@@ -804,47 +845,7 @@ void AshenLedgerCount(void)
     case 21: r = AshenLedgerBits(VarGet(VAR_ASHEN_FOSSILS), 11); break;
     case 22: r = AshenLedgerBits(VarGet(VAR_ASHEN_CLOCKS), 6); break;
     case 23: r = AshenLedgerBits(VarGet(VAR_ASHEN_WANTED), 7); break;
+    case 24: r = AshenLedgerBits(VarGet(VAR_ASHEN_CREW), 6); break;
     }
     gSpecialVar_Result = r;
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
-// Ashen Requiem: HIDDEN GROTTOS (tools/ashen/gen_grottos.py). VAR_ASHEN_GROTTOS: bits 0-2 POKeMON met, 4-6 item taken,
-// 8-10 grotto found; grottos 3-5 the same bits of VAR_ASHEN_GROTTOS2, addressed as bit + 16; grottos 6-8 the same bits
-// of VAR_ASHEN_GROTTOS3, addressed as bit + 32.
-
-static u16 AshenGrottoVar(u32 b)
-{
-    return b >= 32 ? VAR_ASHEN_GROTTOS3 : b >= 16 ? VAR_ASHEN_GROTTOS2 : VAR_ASHEN_GROTTOS;
-}
-
-// VAR_0x8004 = bit -> VAR_RESULT = TRUE if set
-void AshenGrottoTest(void)
-{
-    u32 b = gSpecialVar_0x8004;
-    gSpecialVar_Result = (VarGet(AshenGrottoVar(b)) >> (b & 15)) & 1;
-}
-
-// VAR_0x8004 = bit -> sets it
-void AshenGrottoSet(void)
-{
-    u32 b = gSpecialVar_0x8004;
-    u16 var = AshenGrottoVar(b);
-    VarSet(var, VarGet(var) | (1 << (b & 15)));
-}
-
-// the nine found bits as one number (grotto i = bit i)
-u32 AshenGrottoFoundMask(void)
-{
-    return ((VarGet(VAR_ASHEN_GROTTOS) >> 8) & 7) | (((VarGet(VAR_ASHEN_GROTTOS2) >> 8) & 7) << 3)
-         | (((VarGet(VAR_ASHEN_GROTTOS3) >> 8) & 7) << 6);
-}
-
-// VAR_RESULT = grottos found
-void AshenGrottoFound(void)
-{
-    u32 v = AshenGrottoFoundMask(), n = 0;
-    for (; v; v >>= 1)
-        n += v & 1;
-    gSpecialVar_Result = n;
 }

@@ -27,11 +27,9 @@ EventScript_CutTreeDown:: @ fallthrough
 	end
 
 @ Ashen Requiem: the MACHETE key item cuts without a POKéMON
-EventScript_CutTreeWithMachete::
-	msgbox Text_WantToUseMachete, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_CancelCut
-	msgbox Text_PlayerUsedMachete, MSGBOX_DEFAULT
-	closemessage
+EventScript_CutTreeWithMachete::   @ round 32: no prompt
+EventScript_AshenAutoCut::         @ walked into it (field_player_avatar.c AshenTryAutoFieldTool)
+	lockall
 	playse SE_M_CUT
 	setvar VAR_0x8004, FALSE
 	goto EventScript_CutTreeDown
@@ -118,11 +116,9 @@ EventScript_SmashRock:: @ fallthrough
 	end
 
 @ Ashen Requiem: the SLEDGEHAMMER key item smashes rocks without a POKéMON
-EventScript_SmashRockWithHammer::
-	msgbox Text_WantToUseHammer, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_CancelSmash
-	msgbox Text_PlayerUsedHammer, MSGBOX_DEFAULT
-	closemessage
+EventScript_SmashRockWithHammer::  @ round 32: no prompt
+EventScript_AshenAutoSmash::       @ walked into it
+	lockall
 	playse SE_M_ROCK_THROW
 	setvar VAR_0x8004, FALSE
 	goto EventScript_SmashRock
@@ -297,13 +293,15 @@ EventScript_ActivateStrength::
 	end
 
 @ Ashen Requiem: the HAUL GLOVES key item moves boulders without a POKéMON
-EventScript_StrengthWithGloves::
-	msgbox Text_WantToUseGloves, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_CancelStrength
+EventScript_StrengthWithGloves::   @ round 32: the gloves push on contact, no prompt
 	setflag FLAG_SYS_USE_STRENGTH
-	msgbox Text_PlayerUsedGloves, MSGBOX_DEFAULT
+	msgbox Text_AshenGlovesTip, MSGBOX_DEFAULT
 	releaseall
 	end
+
+Text_AshenGlovesTip:
+	.string "With the HAUL GLOVES in your bag,\n"
+	.string "just walk into a boulder to shove it.$"
 
 Text_WantToUseGloves:
 	.string "A boulder of fused glass and\n"

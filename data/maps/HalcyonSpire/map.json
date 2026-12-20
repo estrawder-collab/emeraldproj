@@ -238,20 +238,6 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_SPIRE_CITY_WORKER",
-      "graphics_id": "OBJ_EVENT_GFX_DEVON_EMPLOYEE",
-      "x": 35,
-      "y": 22,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalcyonSpire_EventScript_Worker",
-      "flag": "0"
-    },
-    {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 61,
       "y": 27,
@@ -308,20 +294,6 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_STATIC_HALCYON_SPIRE",
-      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
-      "x": 26,
-      "y": 20,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalcyonSpire_EventScript_Static",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_SPIRE_MOLTRES",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(MOLTRES)",
       "x": 56,
@@ -348,20 +320,6 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HalcyonSpire_EventScript_Lugia",
       "flag": "FLAG_HIDE_SPIRE_LUGIA"
-    },
-    {
-      "local_id": "LOCALID_INQUIRY_HALCYON_SPIRE",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
-      "x": 32,
-      "y": 18,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "HalcyonSpire_EventScript_Witness",
-      "flag": "0"
     },
     {
       "local_id": "LOCALID_EXHIBIT_0_HALCYON_SPIRE",
@@ -489,6 +447,13 @@
       "y": 6,
       "elevation": 0,
       "dest_map": "MAP_THANE_RESIDENCE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 37,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_HALCYON_SPIRE_HALL",
       "dest_warp_id": "0"
     }
   ],
@@ -697,14 +662,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "HalcyonSpire_EventScript_CircuitDoor"
-    },
-    {
-      "type": "sign",
-      "x": 37,
-      "y": 23,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "HalcyonSpire_EventScript_DoorLine4"
     },
     {
       "type": "sign",

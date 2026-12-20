@@ -291,6 +291,20 @@ def press_camera():
     return i
 
 
+def box_link():
+    i = Icon(); i.material(1, *DARK); i.material(2, *TEAL); i.material(3, *STEEL)
+    i.rect(6, 4, 17, 21, 1)                                             # handset body
+    i.rect(8, 6, 15, 12, 2)                                             # teal screen
+    for y in (14, 17):
+        for x in (8, 11, 14):
+            i.rect(x, y, x + 1, y + 1, 3)                               # keys
+    i.line([(15, 4), (19, 0)], 3, 1)                                    # aerial
+    i.px(9, 7, (220, 255, 250)); i.px(10, 7, (220, 255, 250))           # screen glint
+    for x in (9, 11, 13):
+        i.px(x, 10, (255, 150, 60))                                     # box icons on the screen
+    return i
+
+
 ITEMS = {  # item constant -> (icon key, builder)
     'MACHETE': ('machete', machete), 'SLEDGEHAMMER': ('sledgehammer', sledgehammer), 'HAUL_GLOVES': ('haul_gloves', haul_gloves),
     'RAFT': ('raft', raft), 'MON_TOOLS': ('mon_tools', mon_tools), 'GRAPPLE_WINCH': ('grapple_winch', grapple_winch),
@@ -298,7 +312,7 @@ ITEMS = {  # item constant -> (icon key, builder)
     'FIELD_JOURNAL': ('field_journal', field_journal), 'SIGNAL_FLARE': ('signal_flare', signal_flare),
     'MACH_BIKE': ('scrap_bike', scrap_bike), 'PIRATE_RADIO': ('pirate_radio', pirate_radio),
     'MINERS_LINE': ('miners_line', miners_line), 'REPEL_CENSER': ('repel_censer', repel_censer),
-    'PRESS_CAMERA': ('press_camera', press_camera),
+    'PRESS_CAMERA': ('press_camera', press_camera), 'BOX_LINK': ('box_link', box_link),
 }
 for t in ('dim', 'glowing', 'molten'):
     T = t.upper()

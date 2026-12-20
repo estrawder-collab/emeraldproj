@@ -2,6 +2,7 @@
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
+#include "item.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_control_avatar.h"
@@ -948,6 +949,34 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
     }
 }
 
+// Ashen Requiem (round 32 QoL): walking into a dead sapling with the MACHETE in the bag, or a slag lump with the
+// SLEDGEHAMMER, clears it at once (no A press, no prompt).
+extern const u8 EventScript_CutTree[];
+extern const u8 EventScript_RockSmash[];
+extern const u8 EventScript_AshenAutoCut[];
+extern const u8 EventScript_AshenAutoSmash[];
+bool32 AshenIsOtherMapObject(struct ObjectEvent *objectEvent);
+static void AshenTryAutoFieldTool(s16 x, s16 y)
+{
+    u8 id = GetObjectEventIdByXY(x, y);
+    const u8 *script, *run = NULL;
+
+    if (id == OBJECT_EVENTS_COUNT || ArePlayerFieldControlsLocked() || ScriptContext_IsEnabled()
+     || AshenIsOtherMapObject(&gObjectEvents[id]))
+        return;
+    script = GetObjectEventScriptPointerByObjectEventId(id);
+    if (script == EventScript_CutTree && CheckBagHasItem(ITEM_MACHETE, 1))
+        run = EventScript_AshenAutoCut;
+    else if (script == EventScript_RockSmash && CheckBagHasItem(ITEM_SLEDGEHAMMER, 1))
+        run = EventScript_AshenAutoSmash;
+    if (run == NULL)
+        return;
+    gSpecialVar_LastTalked = gObjectEvents[id].localId;
+    gSelectedObjectEvent = id;
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(run);
+}
+
 static enum Collision CheckForPlayerAvatarCollision(enum Direction direction)
 {
     s16 x, y;
@@ -959,7 +988,12 @@ static enum Collision CheckForPlayerAvatarCollision(enum Direction direction)
         return COLLISION_STAIR_WARP;
 
     MoveCoords(direction, &x, &y);
-    return CheckForObjectEventCollision(playerObjEvent, x, y, direction, MapGridGetMetatileBehaviorAt(x, y));
+    {
+        enum Collision collision = CheckForObjectEventCollision(playerObjEvent, x, y, direction, MapGridGetMetatileBehaviorAt(x, y));
+        if (collision == COLLISION_OBJECT_EVENT)
+            AshenTryAutoFieldTool(x, y);
+        return collision;
+    }
 }
 
 static enum Collision CheckForPlayerAvatarStaticCollision(enum Direction direction)
@@ -1038,7 +1072,7 @@ static bool8 ShouldJumpLedge(s16 x, s16 y, enum Direction direction)
 
 static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
 {
-    if (FlagGet(FLAG_SYS_USE_STRENGTH))
+    if (FlagGet(FLAG_SYS_USE_STRENGTH) || CheckBagHasItem(ITEM_HAUL_GLOVES, 1)) // Ashen Requiem: the gloves push on contact
     {
         u8 objectEventId = GetObjectEventIdByXY(x, y);
 

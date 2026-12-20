@@ -14,6 +14,8 @@ SaltgateDocks_PlayerFlat_EventScript_Landlady::
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateTownMap
 	checkitem ITEM_FIELD_JOURNAL
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateJournal
+	checkitem ITEM_BOX_LINK
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateBoxLink
 	goto_if_lt VAR_ASHEN_STORY, 4, SaltgateDocks_PlayerFlat_EventScript_Rest
 	checkitem ITEM_REPEL_CENSER
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_Censer
@@ -39,6 +41,24 @@ SaltgateDocks_PlayerFlat_EventScript_Censer::
 	msgbox SaltgateDocks_PlayerFlat_Text_CenserHow, MSGBOX_DEFAULT
 	release
 	end
+
+@ Ashen Requiem (round 32): the BOX LINK, with the Pokedex, or on the next talk for older saves.
+SaltgateDocks_PlayerFlat_EventScript_LateBoxLink::
+	msgbox SaltgateDocks_PlayerFlat_Text_BoxLink, MSGBOX_DEFAULT
+	giveitem ITEM_BOX_LINK
+	msgbox SaltgateDocks_PlayerFlat_Text_BoxLinkHow, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_PlayerFlat_Text_BoxLink:
+	.string "Oh, and take this. My husband\n"
+	.string "patched it off a HALCYON NET line.\p"
+	.string "Every PC box in the city, in your\n"
+	.string "pocket. He never paid a penny.$"
+
+SaltgateDocks_PlayerFlat_Text_BoxLinkHow:
+	.string "Use the BOX LINK from your bag, or\n"
+	.string "register it to SELECT.$"
 
 SaltgateDocks_PlayerFlat_EventScript_LateJournal::
 	msgbox SaltgateDocks_PlayerFlat_Text_Journal, MSGBOX_DEFAULT
@@ -75,6 +95,9 @@ SaltgateDocks_PlayerFlat_EventScript_Morning::
 	giveitem ITEM_TOWN_MAP
 	msgbox SaltgateDocks_PlayerFlat_Text_Journal, MSGBOX_DEFAULT
 	giveitem ITEM_FIELD_JOURNAL
+	msgbox SaltgateDocks_PlayerFlat_Text_BoxLink, MSGBOX_DEFAULT
+	giveitem ITEM_BOX_LINK
+	msgbox SaltgateDocks_PlayerFlat_Text_BoxLinkHow, MSGBOX_DEFAULT
 	msgbox SaltgateDocks_PlayerFlat_Text_GoSeeDex, MSGBOX_DEFAULT
 	setvar VAR_ASHEN_STORY, 3
 	release

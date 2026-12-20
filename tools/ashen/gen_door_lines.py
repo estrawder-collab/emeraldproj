@@ -10,7 +10,6 @@ BLUE = '{COLOR BLUE}{SHADOW LIGHT_BLUE}'
 DOORS = {
     'Brineworks': {
         (13, 20): 'A chalk tally on the door counts the days since the taps ran clean.|It stops at 212.',
-        (25, 27): 'A paper sign: NIGHT SCHOOL MOVED TO THE PUMP SHED. BRING YOUR OWN CANDLE.',
         (34, 10): 'TIDE RATS is sprayed across the boards. Someone painted PIPE KINGS over it.|Then someone gave up.',
         (11, 27): 'Locked. Through the letterbox, a radio crackles with the LANTERN PRESS night broadcast.',
         (35, 19): 'Locked. A row of buckets waits on the step, each one labelled with a family name.',
@@ -18,7 +17,6 @@ DOORS = {
         (24, 38): 'The door is locked. Somebody inside is filling buckets.',
     },
     'OldQuarter': {
-        (23, 21): 'The door is locked. Candles burn in every window.',
         (29, 21): 'The door is scorched black. Dried lilies hang from the handle, and a name is scratched into the wood.',
     },
     'HalcyonSpire': {
@@ -26,16 +24,13 @@ DOORS = {
         (41, 12): 'A brass plate: RESIDENCE, HALCYON SENIOR STAFF.|Nobody answers. The lawn is perfect.',
         (20, 24): 'HOTEL ASCENT. Fully booked for the investors\' summit.',
         # (31, 23) the GILDED CLUB: gen_postgame_circuit.py owns its sign (the ASHEN CIRCUIT from story 39)
-        (37, 23): 'Locked. A HALCYON welcome basket sits on the step, still in its wrapping.',
         (55, 15): 'A beach house, shuttered for the season. The shutters look like they have never been opened.',
         (12, 32): 'HARBOR UTILITIES. MAINTENANCE ACCESS.|The lock is new. Something hums behind the door.',
     },
     'Skyway': {
-        (29, 4): 'The pylon home is wired shut. A note on the door: GONE TO MY SISTER\'S IN LANTERNROW. FEED THE BIRDS.',
         (36, 3): 'Wired shut. Scratched into the frame: THE CARS STILL RUN IN MY DREAMS.',
     },
     'Gardenshade': {
-        (4, 17): 'The door is boarded shut. A HALCYON notice reads: PROPERTY ACQUIRED.',
         (23, 19): 'Boarded shut. Seed packets are still pinned to the door: sunflowers, beans, squash.|Nothing grew.',
     },
     'Glassfields': {
@@ -43,7 +38,6 @@ DOORS = {
         (29, 18): 'Boarded shut. A survey stake is driven into the step, flagged in HALCYON orange.',
     },
     'SaltgateDocks': {
-        (12, 19): 'The door is boarded shut. Ash has piled against it.',
         (13, 25): 'Boarded shut. Faded paint over the lintel: NET MENDING, ASK INSIDE.',
     },
 }

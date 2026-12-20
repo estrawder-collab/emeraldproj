@@ -84,6 +84,8 @@ Rustline_Workshop_Text_Uncle:
 
 @ Ashen Requiem: the SCRAP BIKE (ITEM_MACH_BIKE renamed). After badge 2; older saves get it on the next talk.
 Rustline_Workshop_EventScript_TryGiveBike::
+	checkitem ITEM_BOX_LINK   @ round 32: older saves that left Saltgate before the BOX LINK existed
+	call_if_eq VAR_RESULT, FALSE, Rustline_Workshop_EventScript_GiveBoxLink
 	checkitem ITEM_MACH_BIKE
 	goto_if_eq VAR_RESULT, TRUE, Rustline_Workshop_EventScript_BikeDone
 	lock
@@ -94,6 +96,20 @@ Rustline_Workshop_EventScript_TryGiveBike::
 	release
 Rustline_Workshop_EventScript_BikeDone::
 	return
+
+Rustline_Workshop_EventScript_GiveBoxLink::
+	lock
+	faceplayer
+	msgbox Rustline_Workshop_Text_BoxLink, MSGBOX_DEFAULT
+	giveitem ITEM_BOX_LINK
+	release
+	return
+
+Rustline_Workshop_Text_BoxLink:
+	.string "UNCLE: You haul your POKeMON to a\n"
+	.string "clinic every time? Here.\p"
+	.string "A BOX LINK. Tapped into HALCYON\n"
+	.string "NET's storage. Use it anywhere.$"
 
 Rustline_Workshop_Text_BikeIntro:
 	.string "UNCLE: Hold on. WREN says you walk\n"

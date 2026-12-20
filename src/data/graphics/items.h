@@ -2180,3 +2180,7 @@ const u32 gItemIcon_AshenRepelCenser[] = INCGFX_U32("graphics/items/icons/ashen_
 const u16 gItemIconPalette_AshenRepelCenser[] = INCGFX_U16("graphics/items/icon_palettes/ashen_repel_censer.pal", ".gbapal");
 const u32 gItemIcon_AshenPressCamera[] = INCGFX_U32("graphics/items/icons/ashen_press_camera.png", ".4bpp.smol");
 const u16 gItemIconPalette_AshenPressCamera[] = INCGFX_U16("graphics/items/icon_palettes/ashen_press_camera.pal", ".gbapal");
+
+// Ashen Requiem: our own item icons (tools/ashen/gen_item_icons.py)
+const u32 gItemIcon_AshenBoxLink[] = INCGFX_U32("graphics/items/icons/ashen_box_link.png", ".4bpp.smol");
+const u16 gItemIconPalette_AshenBoxLink[] = INCGFX_U16("graphics/items/icon_palettes/ashen_box_link.pal", ".gbapal");

@@ -121,6 +121,7 @@
 #define VAR_ASHEN_GROTTOS                                0x4061 // Ashen Requiem: HIDDEN GROTTOS (met 0-2, item 4-6, found 8-10)
 #define VAR_CIRCUIT_BEST_RENTAL                          0x4062 // Ashen Requiem: best Ashen Circuit rental streak
 #define VAR_ROUTE104_STATE                               0x4063
+#define VAR_ASHEN_CREW                                   0x4063 // Ashen Requiem: THE NIGHT CREW (signed 0-5, paid 8-13, done 14, started 15; only Route 104 used it)
 #define VAR_ASHEN_ROAMER                                 0x4064 // Ashen Requiem: roaming legend (route 0-3, placed 4, caught 5, visited 6)
 #define VAR_ASHEN_NO_BAG                                 0x4065 // Ashen Requiem: B_VAR_NO_BAG_USE (the daily bout)
 #define VAR_ASHEN_CHALLENGE_WINS                         0x4066 // Ashen Requiem: daily bouts won
