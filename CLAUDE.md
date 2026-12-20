@@ -968,6 +968,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   MENU daily checklist: an opaque text background wiped the bottom row of the line above once three rows were in use
   ("DTG", "UFTGH"): transparent now. hl.c: `press B+RIGHT N` (keys joined with +). SB1 registeredItem is at +1174
   (offsetof via arm-none-eabi-gcc -S with the game's flags). Female player sheets: still May's (not started).
+- Done: ROUND 31 (Dec 2026): the user didn't like the new male player art in game, so the four player commits (6175579f, 3919d268, 577e7c92, 400a3dfa) are reverted: Brendan's vanilla sheets and pictures with the PLAYER LOOK recolour (gen_player_look.py) are back, tools/ashen/player_sprites/ is gone (in git history). Mom/Dad sprites and the story stay. Headless: overworld, running, trainer card, battle back picture.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
