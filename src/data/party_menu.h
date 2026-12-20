@@ -823,6 +823,7 @@ struct
     [MENU_CHANGE_ABILITY]  = {COMPOUND_STRING("Change Ability"),  CursorCb_ChangeAbility},
     [MENU_NICKNAME]        = {COMPOUND_STRING("NICKNAME"),        CursorCb_Nickname},
     [MENU_RELEARN]         = {COMPOUND_STRING("RELEARN"),         CursorCb_Relearn},
+    [MENU_FORGET]          = {COMPOUND_STRING("FORGET"),          CursorCb_Forget},
 };
 
 static const u8 sPartyMenuAction_SummarySwitchCancel[] = {MENU_SUMMARY, MENU_SWITCH, MENU_CANCEL1};

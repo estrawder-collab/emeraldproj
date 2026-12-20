@@ -173,6 +173,7 @@
 #define VAR_BOARD_BRINEY_BOAT_STATE                      0x408E
 #define VAR_DEVON_CORP_3F_STATE                          0x408F
 #define VAR_BRINEY_HOUSE_STATE                           0x4090
+#define VAR_ASHEN_SCHOOL                                 0x4090 // Ashen Requiem: THE NIGHT SCHOOL (passed 0-5, graduated 14, met 15; only Briney's house used it)
 #define VAR_SALTGATE_STATE                                      0x4091 // Ashen Requiem: 0 north gate shut, 1 open
 #define VAR_LITTLEROOT_INTRO_STATE                       0x4092
 #define VAR_MAUVILLE_GYM_STATE                           0x4093

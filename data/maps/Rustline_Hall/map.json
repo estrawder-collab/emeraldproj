@@ -74,7 +74,7 @@
     {
       "local_id": "LOCALID_RETURN_ODALYS",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 8,
+      "x": 13,
       "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -88,8 +88,8 @@
     {
       "local_id": "LOCALID_CREW_BECK",
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 12,
-      "y": 8,
+      "x": 6,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -103,14 +103,14 @@
   "warp_events": [
     {
       "x": 7,
-      "y": 9,
+      "y": 8,
       "elevation": 0,
       "dest_map": "MAP_RUSTLINE_EAST_YARD",
       "dest_warp_id": "0"
     },
     {
       "x": 8,
-      "y": 9,
+      "y": 8,
       "elevation": 0,
       "dest_map": "MAP_RUSTLINE_EAST_YARD",
       "dest_warp_id": "0"

@@ -60,7 +60,7 @@
     {
       "local_id": "LOCALID_RADIO_ESME",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 13,
+      "x": 3,
       "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -74,7 +74,7 @@
     {
       "local_id": "LOCALID_TF2_THE_KILN_GLASSBLOWER",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 9,
+      "x": 13,
       "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -88,7 +88,7 @@
     {
       "local_id": "LOCALID_CREW_DOT",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
-      "x": 1,
+      "x": 10,
       "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",

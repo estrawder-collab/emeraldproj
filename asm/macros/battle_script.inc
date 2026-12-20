@@ -1217,6 +1217,11 @@
 	.4byte \ptr
 	.endm
 
+	.macro ashenjumpifskipnickname ptr:req
+	callnative BS_AshenJumpIfSkipNickname
+	.4byte \ptr
+	.endm
+
 	.macro jumpifcantloseitem ptr:req
 	callnative BS_JumpIfCantLoseItem
 	.4byte \ptr

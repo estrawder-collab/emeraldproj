@@ -18,7 +18,7 @@
     {
       "local_id": "LOCALID_STATIC_BRINEWORKS",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 3,
+      "x": 2,
       "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -32,7 +32,7 @@
     {
       "local_id": "LOCALID_LETTER_BRINEWORKS",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
-      "x": 8,
+      "x": 12,
       "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -46,8 +46,8 @@
     {
       "local_id": "LOCALID_BARTER_IDA",
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 13,
-      "y": 3,
+      "x": 7,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -60,8 +60,8 @@
     {
       "local_id": "LOCALID_RADIO_BRUNO",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 8,
-      "y": 6,
+      "x": 6,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -74,7 +74,7 @@
     {
       "local_id": "LOCALID_BRINE_ORLEN",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 14,
+      "x": 1,
       "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -88,7 +88,7 @@
     {
       "local_id": "LOCALID_CREW_LUZ",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 1,
+      "x": 11,
       "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -97,6 +97,20 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_AshenCrew3",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SCHOOL_ADAEZE",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 8,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenSchool",
       "flag": "0"
     }
   ],
@@ -120,8 +134,8 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 8,
-      "y": 1,
+      "x": 7,
+      "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Brineworks_Hall_EventScript_Notice"

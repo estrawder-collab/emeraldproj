@@ -8551,6 +8551,12 @@ static void Cmd_trygivecaughtmonnick(void)
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case 0:
+        // Ashen Requiem (round 33): OPTION > NICKNAMES SKIP answers NO for you
+        if (gSaveBlock2Ptr->ashenNicknameSkip)
+        {
+            gBattleCommunication[MULTIUSE_STATE] = 4;
+            break;
+        }
         HandleBattleWindow(YESNOBOX_X_Y, 0);
         BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
         gBattleCommunication[MULTIUSE_STATE]++;
@@ -9172,6 +9178,16 @@ void BS_JumpIfCantLoseItem(void)
     enum Item item = gBattleMons[gBattlerTarget].item;
 
     if (item == ITEM_NONE || !CanBattlerGetOrLoseItem(gBattlerTarget, gBattlerAttacker, item))
+        gBattlescriptCurrInstr = cmd->jumpInstr;
+    else
+        gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Ashen Requiem (round 33): OPTION > NICKNAMES SKIP leaves out the nickname question after a catch
+void BS_AshenJumpIfSkipNickname(void)
+{
+    NATIVE_ARGS(const u8 *jumpInstr);
+    if (gSaveBlock2Ptr->ashenNicknameSkip)
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;

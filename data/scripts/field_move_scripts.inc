@@ -367,8 +367,7 @@ EventScript_UseWaterfall::
 EventScript_UseGrappleWinch:
 	checkitem ITEM_GRAPPLE_WINCH
 	goto_if_eq VAR_RESULT, FALSE, EventScript_CantWaterfall
-	msgbox Text_WantToUseGrappleWinch, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_EndWaterfall
+	@ round 33 QoL: no prompt
 	msgbox Text_PlayerUsedGrappleWinch, MSGBOX_DEFAULT
 	hidefollowernpc
 	setfieldeffectargument 0, PARTY_SIZE

@@ -116,6 +116,7 @@ enum {
     MENU_CHANGE_ABILITY,
     MENU_NICKNAME, // Ashen Requiem: rename from the party menu
     MENU_RELEARN,  // Ashen Requiem: relearn forgotten level-up moves (round 23)
+    MENU_FORGET,   // Ashen Requiem: forget a move, like the move deleter (round 33)
     MENU_FIELD_MOVES
 };
 
@@ -468,6 +469,7 @@ static void BlitBitmapToPartyWindow_RightColumn(u8, u8, u8, u8, u8, bool8);
 static void CursorCb_Summary(u8);
 static void CursorCb_Nickname(u8);
 static void CursorCb_Relearn(u8);
+static void CursorCb_Forget(u8);
 static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
 static void CursorCb_Item(u8);
@@ -3156,6 +3158,8 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     if (!InBattlePike() && !GetMonData(&mons[slotId], MON_DATA_IS_EGG)
      && HasMoveToRelearn(&mons[slotId].box, MOVE_RELEARNER_LEVEL_UP_MOVES))
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_RELEARN);
+    if (!InBattlePike() && !GetMonData(&mons[slotId], MON_DATA_IS_EGG) && GetMonData(&mons[slotId], MON_DATA_MOVE2) != MOVE_NONE)
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_FORGET);
 
     // Add field moves to action list (Ashen Requiem: at most as many as still fit a 9-row menu with SWITCH/ITEM/CANCEL)
     for (i = 0; i < MAX_MON_MOVES && sPartyMenuInternal->numActions < 6; i++)
@@ -3372,6 +3376,34 @@ static void CursorCb_Relearn(u8 taskId)
 {
     PlaySE(SE_SELECT);
     sPartyMenuInternal->exitCallback = CB2_PartyRelearn;
+    Task_ClosePartyMenu(taskId);
+}
+
+// Ashen Requiem (round 33 QoL): FORGET picks a move on the summary screen and deletes it, like the move deleter;
+// a POKeMON with one move left never gets the option, and backing out forgets nothing.
+static void CB2_AshenForgetMoveDone(void)
+{
+    u8 idx = GetMoveSlotToReplace();
+    if (idx < MAX_MON_MOVES && GetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_MOVE2) != MOVE_NONE)
+    {
+        gSpecialVar_0x8004 = gPartyMenu.slotId;
+        gSpecialVar_0x8005 = idx;
+        MoveDeleterForgetMove();
+        PlaySE(SE_M_SKETCH);
+    }
+    CB2_ReturnToPartyMenuFromSummaryScreen();
+}
+
+static void CB2_AshenForgetMove(void)
+{
+    ShowPokemonSummaryScreen(SUMMARY_MODE_SELECT_MOVE, gParties[B_TRAINER_PLAYER], gPartyMenu.slotId,
+                             gPartiesCount[B_TRAINER_PLAYER] - 1, CB2_AshenForgetMoveDone);
+}
+
+static void CursorCb_Forget(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    sPartyMenuInternal->exitCallback = CB2_AshenForgetMove;
     Task_ClosePartyMenu(taskId);
 }
 

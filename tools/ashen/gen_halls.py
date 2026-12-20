@@ -112,8 +112,9 @@ FLOOR = {0x223, 0x224, 0x239, 0x3D9, 0x3D8, 0x3DA}   # plain floor (GenericBuild
 def floor_cells(r, plain=False):
     """walkable cells of a Room (collision bit clear), rows 2+; plain = only bare floor (no chairs or rugs)"""
     W, H = r.W, r.H
+    fl = getattr(r, 'floor', FLOOR)
     return {(x, y) for y in range(2, H) for x in range(W) if not (r.g[y][x] >> 10) & 3
-            and (not plain or (r.g[y][x] & 0x3FF) in FLOOR)}
+            and (not plain or (r.g[y][x] & 0x3FF) in fl)}
 
 
 def place_people(r, n, mat, taken=()):
@@ -154,10 +155,13 @@ def write_json(p, j): open(p, 'w').write(json.dumps(j, indent=2, ensure_ascii=Fa
 
 def build_hall(h, town_door_meta=True):
     town, name = h['town'], h['name']
-    W, H = h['size']
-    r = Room(W, H, h['style'])
-    h['plan'](r)
-    mat = next(x for x in range(W) if r.g[H - 1][x] in (cell(0x208), cell(0x3D4)))
+    if 'kit' in h:                     # round 33: a hall with its own look (gen_hall_styles.py)
+        r = h['kit'](); W, H = r.W, r.H; mat = r.matx
+    else:
+        W, H = h['size']
+        r = Room(W, H, h['style'])
+        h['plan'](r)
+        mat = next(x for x in range(W) if r.g[H - 1][x] in (cell(0x208), cell(0x3D4)))
     layout = r.save(name)
     tmap = 'data/maps/%s/map.json' % town
     T = json.load(open(tmap))
@@ -182,7 +186,7 @@ def build_hall(h, town_door_meta=True):
     hdir = 'data/maps/' + name; os.makedirs(hdir, exist_ok=True)
     hp = hdir + '/map.json'
     prev = json.load(open(hp)) if os.path.exists(hp) else {'object_events': []}
-    prevobj = {o['local_id']: o for o in prev['object_events']}
+    prevobj = {o['local_id']: o for o in prev['object_events'] if o.get('local_id')}
     people = []
     for lid in h['people']:
         o = old.get(lid) or prevobj.get(lid)
@@ -192,8 +196,28 @@ def build_hall(h, town_door_meta=True):
     write_json(sp, S)
     if src != town: write_json(tmap, T)
     # objects another generator put in this hall (THE NIGHT CREW, gen_crew.py) stay where they are
-    native = [o for o in prev['object_events'] if o['local_id'] not in h['people']]
-    spots = place_people(r, len(people), mat, {(o['x'], o['y']) for o in native})
+    # (a native object on a cell the plan now blocks is dropped: its generator re-places it; candles come with the plan)
+    walk = floor_cells(r)
+    native = [o for o in prev['object_events'] if o.get('local_id') and o['local_id'] not in h['people']
+              and (o['x'], o['y']) in walk]
+    extra = getattr(r, 'extra', [])
+    fixed = getattr(r, 'fixed', {})
+    taken = {(o['x'], o['y']) for o in native + extra} | set(fixed.values())
+    # the notice: a solid wall cell with a free cell below it, nearest the plan's column (kits only; the reader's cell
+    # stays free of people)
+    sign = (h['sign'], 1)
+    if 'kit' in h:
+        solid = lambda x, y: (r.g[y][x] >> 10) & 3
+        cands = [(x, y) for y in (1, 2) for x in range(W) if solid(x, y) and (x, y + 1) in walk and (x, y + 1) not in taken]
+        sign = min(cands, key=lambda c: (abs(c[0] - h['sign']), c[1]))
+        taken = taken | {(sign[0], sign[1] + 1)}
+    loose = [o for o in people if o['local_id'] not in fixed]
+    spots = dict(zip([o['local_id'] for o in loose], place_people(r, len(loose), mat, taken)))
+    for lid, xy in fixed.items():
+        if lid in [o['local_id'] for o in people]: spots[lid] = xy
+    for o in native:
+        if o['local_id'] in fixed: o['x'], o['y'] = fixed[o['local_id']]
+    spots = [spots[o['local_id']] for o in people]
     for o, (x, y) in zip(people, spots):
         o['x'], o['y'], o['elevation'] = x, y, 3
         if 'WANDER' in o['movement_type'] or 'WALK' in o['movement_type']:
@@ -204,11 +228,11 @@ def build_hall(h, town_door_meta=True):
          'region_map_section': T['region_map_section'], 'requires_flash': False, 'weather': 'WEATHER_NONE',
          'map_type': 'MAP_TYPE_INDOOR', 'allow_cycling': False, 'allow_escaping': False, 'allow_running': True,
          'show_map_name': False, 'battle_scene': 'MAP_BATTLE_SCENE_NORMAL', 'connections': None,
-         'object_events': people + native,
+         'object_events': people + native + [dict(o) for o in extra],
          'warp_events': [{'x': mat, 'y': H - 1, 'elevation': 0, 'dest_map': 'MAP_' + '_'.join(snake(p) for p in town.split('_')) if False else T['id'], 'dest_warp_id': str(widx)},
                          {'x': mat + 1, 'y': H - 1, 'elevation': 0, 'dest_map': T['id'], 'dest_warp_id': str(widx)}],
          'coord_events': [],
-         'bg_events': [{'type': 'sign', 'x': h['sign'], 'y': 1, 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_NORTH',
+         'bg_events': [{'type': 'sign', 'x': sign[0], 'y': sign[1], 'elevation': 0, 'player_facing_dir': 'BG_EVENT_PLAYER_FACING_NORTH',
                         'script': '%s_EventScript_Notice' % name}]}
     write_json(hp, j)
     sc = '@ Ashen Requiem: %s, %s (tools/ashen/gen_halls.py; the people here are moved in from the street).\n\n' % (h['title'], town)

@@ -198,10 +198,17 @@ BattleScript_TryPrintCaughtMonInfo:
 	setbyte gBattleCommunication, 0
 	displaydexinfo
 BattleScript_TryNicknameCaughtMon::
+	ashenjumpifskipnickname BattleScript_AshenSkipNickname
 	printstring STRINGID_GIVENICKNAMECAPTURED
 	waitstate
 	setbyte gBattleCommunication, 0
 	trygivecaughtmonnick
+	givecaughtmon BattleScript_SuccessBallThrowEnd
+	printfromtable gCaughtMonStringIds
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_SuccessBallThrowEnd
+BattleScript_AshenSkipNickname::
+	setbyte gBattleCommunication, 0
 	givecaughtmon BattleScript_SuccessBallThrowEnd
 	printfromtable gCaughtMonStringIds
 	waitmessage B_WAIT_TIME_LONG

@@ -69,7 +69,9 @@ def free_spot(hall):
     W, H = L.meta['width'], L.meta['height']
     taken = {(o['x'], o['y']) for o in j['object_events']}
     free = {(x, y) for y in range(2, H) for x in range(W) if not L.get(x, y)[1]} - taken
-    plain = {c for c in free if L.get(*c)[0] in gh.FLOOR and c[1] < H - 1 and 0 < c[0] < W - 1}
+    import gen_hall_styles as hs                                   # round 33: each hall has its own floor
+    fl = hs.KITS[hall]().floor if hall in hs.KITS else gh.FLOOR
+    plain = {c for c in free if L.get(*c)[0] in fl and c[1] < H - 1 and 0 < c[0] < W - 1}
     mat = (j['warp_events'][0]['x'], j['warp_events'][0]['y'])
 
     def reach(block):
@@ -93,7 +95,7 @@ def free_spot(hall):
 
 def put_person(hall, lid, gfx, script):
     p = 'data/maps/%s/map.json' % hall; j = json.load(open(p))
-    j['object_events'] = [o for o in j['object_events'] if o['local_id'] != lid]
+    j['object_events'] = [o for o in j['object_events'] if o.get('local_id') != lid]
     gh.write_json(p, j)
     x, y = free_spot(hall)
     j = json.load(open(p))

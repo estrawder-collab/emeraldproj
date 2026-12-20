@@ -97,8 +97,7 @@ class D:
         """Board the RAFT on the water in direction D: talk, YES, wait until the player is on the water."""
         m, x0, y0, f, b = s.pos()
         dx, dy = {'U': (0, -1), 'D': (0, 1), 'L': (-1, 0), 'R': (1, 0)}[d]
-        if not s.talk(d): return False
-        s.answer(True)
+        if not s.talk(d): return False   # no YES/NO since round 33: the RAFT goes straight in
         for _ in range(taps):
             m, x, y, f, b = s.pos()
             if (x, y) == (x0 + dx, y0 + dy) and f: return True

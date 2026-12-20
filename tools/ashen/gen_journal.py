@@ -91,6 +91,7 @@ CHAPTERS = [
         ('THE STOPPED CLOCKS', 'goto_if_eq VAR_ASHEN_CLOCKS, 0,', ['{STR_VAR_1} of IVO\'s 6 town clocks going again.'], 'setvar VAR_0x8004, 22\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('MOST WANTED', 'goto_if_eq VAR_ASHEN_WANTED, 0,', ['{STR_VAR_1} of the 7 signatories paid out.'], 'setvar VAR_0x8004, 23\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE CORE TITAN', 'goto_if_eq VAR_ASHEN_RAID_WINS, 0,', ['Titans brought down at THE CORE: {STR_VAR_1}.'], 'buffernumberstring STR_VAR_1, VAR_ASHEN_RAID_WINS'),
+        ('THE NIGHT SCHOOL', 'goto_if_eq VAR_ASHEN_SCHOOL, 0,', ['{STR_VAR_1} of ADAEZE\'s 6 lessons passed.'], 'setvar VAR_0x8004, 25\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE NIGHT CREW', 'goto_if_eq VAR_ASHEN_CREW, 0,', ['{STR_VAR_1} of the night crew\'s 6 signatures on BECK\'s roster.'], 'setvar VAR_0x8004, 24\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE LONG TRADE', 'goto_if_eq VAR_ASHEN_BARTER, 0,', ['{STR_VAR_1} of the 7 trades made.'], 'setvar VAR_0x8004, 12\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
     ]),
@@ -149,6 +150,7 @@ void AshenLedgerCount(void)
     case 22: r = AshenLedgerBits(VarGet(VAR_ASHEN_CLOCKS), 6); break;
     case 23: r = AshenLedgerBits(VarGet(VAR_ASHEN_WANTED), 7); break;
     case 24: r = AshenLedgerBits(VarGet(VAR_ASHEN_CREW), 6); break;
+    case 25: r = AshenLedgerBits(VarGet(VAR_ASHEN_SCHOOL), 6); break;
     }
     gSpecialVar_Result = r;
 }

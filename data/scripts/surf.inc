@@ -18,9 +18,7 @@ EventScript_UseRaft::
 	checkitem ITEM_RAFT
 	goto_if_eq VAR_RESULT, FALSE, EventScript_EndUseSurf
 	lockall
-	msgbox Text_WantToUseRaft, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_ReleaseUseSurf
-	msgbox Text_PlayerUsedRaft, MSGBOX_DEFAULT
+	@ round 33 QoL: no prompt, the RAFT goes straight in
 	setfieldeffectargument 0, PARTY_SIZE
 	dofieldeffect FLDEFF_USE_SURF
 	releaseall

@@ -83,6 +83,9 @@ MEDALS = [
     ('MOST WANTED', 'Find all seven signatories.', '(VarGet(VAR_ASHEN_WANTED) >> 8) & 1'),
     # round 25
     ('UNDERGROWTH', 'Find all nine hidden grottos.', 'AshenGrottoFoundMask() == 0x1FF'),
+    # rounds 32-33
+    ('NIGHT CREW', 'Get all six night-crew signatures.', '(VarGet(VAR_ASHEN_CREW) >> 14) & 1'),
+    ('GRADUATE', 'Pass all six night-school lessons.', '(VarGet(VAR_ASHEN_SCHOOL) >> 14) & 1'),
 ]
 
 

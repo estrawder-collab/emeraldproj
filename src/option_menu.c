@@ -36,6 +36,7 @@
 #define tArrowTask data[12]
 #define tAutoRun data[13]
 #define tAutosaveOff data[11]
+#define tNickSkip data[14]
 
 enum
 {
@@ -48,6 +49,7 @@ enum
     MENUITEM_BUTTONMODE,
     MENUITEM_AUTORUN,     // Ashen Requiem
     MENUITEM_AUTOSAVE,    // Ashen Requiem: save on arriving in a town
+    MENUITEM_NICKNAMES,   // Ashen Requiem: ASK / SKIP the nickname prompt after a catch (round 33)
     MENUITEM_FRAMETYPE,
     MENUITEM_SCROLLSPEED, // Ashen Requiem
     MENUITEM_GAMESPEED, // Ashen Requiem: replaces CANCEL (B leaves the menu)
@@ -100,6 +102,7 @@ static void ScrollSpeed_DrawChoices(u8 selection);
 static void DrawAllOptionChoices(u8 taskId);
 static void AutoRun_DrawChoices(u8 selection);
 static void Autosave_DrawChoices(u8 selection);
+static void Nicknames_DrawChoices(u8 selection);
 static void DrawHeaderText(void);
 static void DrawOptionMenuTexts(void);
 static void DrawBgWindowFrames(void);
@@ -144,6 +147,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_AUTORUN]     = COMPOUND_STRING("RUNNING"),
     [MENUITEM_AUTOSAVE]    = COMPOUND_STRING("AUTOSAVE"),
+    [MENUITEM_NICKNAMES]   = COMPOUND_STRING("NICKNAMES"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
     [MENUITEM_SCROLLSPEED] = COMPOUND_STRING("SCROLL SPEED"),
     [MENUITEM_GAMESPEED]   = COMPOUND_STRING("GAME SPEED"),
@@ -302,6 +306,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tSfxVolume = 100 - min(gSaveBlock2Ptr->ashenSfxQuiet, 100);
         gTasks[taskId].tAutoRun = gSaveBlock2Ptr->ashenAutoRun;
         gTasks[taskId].tAutosaveOff = gSaveBlock2Ptr->ashenAutosaveOff;
+        gTasks[taskId].tNickSkip = gSaveBlock2Ptr->ashenNicknameSkip;
         switch (gSaveBlock2Ptr->ashenScrollSpeed)
         {
         case 1:  gTasks[taskId].tScrollSpeed = 0; break; // SLOW
@@ -439,6 +444,13 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tAutosaveOff)
                 Autosave_DrawChoices(gTasks[taskId].tAutosaveOff);
             break;
+        case MENUITEM_NICKNAMES:
+            previousOption = gTasks[taskId].tNickSkip;
+            gTasks[taskId].tNickSkip = BattleScene_ProcessInput(gTasks[taskId].tNickSkip);
+
+            if (previousOption != gTasks[taskId].tNickSkip)
+                Nicknames_DrawChoices(gTasks[taskId].tNickSkip);
+            break;
         case MENUITEM_SCROLLSPEED:
             previousOption = gTasks[taskId].tScrollSpeed;
             gTasks[taskId].tScrollSpeed = ScrollSpeed_ProcessInput(gTasks[taskId].tScrollSpeed);
@@ -483,6 +495,7 @@ static void Task_OptionMenuSave(u8 taskId)
     VarSet(VAR_ASHEN_GAME_SPEED, gTasks[taskId].tGameSpeed);
     gSaveBlock2Ptr->ashenAutoRun = gTasks[taskId].tAutoRun;
     gSaveBlock2Ptr->ashenAutosaveOff = gTasks[taskId].tAutosaveOff;
+    gSaveBlock2Ptr->ashenNicknameSkip = gTasks[taskId].tNickSkip;
     gSaveBlock2Ptr->ashenBgmQuiet = 100 - gTasks[taskId].tBgmVolume;
     gSaveBlock2Ptr->ashenSfxQuiet = 100 - gTasks[taskId].tSfxVolume;
     switch (gTasks[taskId].tScrollSpeed)
@@ -835,6 +848,17 @@ static void Autosave_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), y, styles[1]);
 }
 
+// Ashen Requiem: NICKNAMES ASK / SKIP (round 33)
+static void Nicknames_DrawChoices(u8 selection)
+{
+    u8 styles[2] = {0, 0};
+    s16 y = ROW_Y(MENUITEM_NICKNAMES);
+
+    styles[selection & 1] = 1;
+    DrawOptionMenuChoice(COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}ASK"), 104, y, styles[0]);
+    DrawOptionMenuChoice(COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}SKIP"), GetStringRightAlignXOffset(FONT_NORMAL, COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}SKIP"), 198), y, styles[1]);
+}
+
 static void DrawAllOptionChoices(u8 taskId)
 {
     TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
@@ -846,6 +870,7 @@ static void DrawAllOptionChoices(u8 taskId)
     ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
     AutoRun_DrawChoices(gTasks[taskId].tAutoRun);
     Autosave_DrawChoices(gTasks[taskId].tAutosaveOff);
+    Nicknames_DrawChoices(gTasks[taskId].tNickSkip);
     FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
     ScrollSpeed_DrawChoices(gTasks[taskId].tScrollSpeed);
     GameSpeed_DrawChoices(gTasks[taskId].tGameSpeed);
