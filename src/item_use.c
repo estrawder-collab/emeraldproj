@@ -380,6 +380,17 @@ static bool32 CanFish(void)
     {
         if (IsPlayerFacingSurfableFishableWater())
             return TRUE;
+        // Ashen Requiem: cast over a railing or quay curb. Our quays, sea walls and the Floodgate canal are edged with
+        // solid stone, so no walkable cell touched the water and Saltgate / Floodgate Road / Brineworks could not be
+        // fished at all. A solid cell in front with fishable water right behind it counts as a shore.
+        if (MapGridGetCollisionAt(x, y) != 0 && PlayerGetElevation() == ELEVATION_DEFAULT)
+        {
+            s16 wx = x, wy = y;
+            MoveCoords(GetPlayerFacingDirection(), &wx, &wy);
+            if (MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(wx, wy))
+             && MapGridGetCollisionAt(wx, wy) == 0 && MapGridGetElevationAt(wx, wy) == 1)
+                return TRUE;
+        }
     }
     else
     {

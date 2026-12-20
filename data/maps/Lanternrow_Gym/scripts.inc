@@ -86,7 +86,7 @@ Lanternrow_Gym_EventScript_Reading::
 	closemessage
 	playse SE_M_TELEPORT
 	fadescreen FADE_TO_WHITE
-	warpsilent MAP_CORE_MEMORY, 7, 8
+	warpsilent MAP_CORE_MEMORY, 9, 5
 	waitstate
 	release
 	end

@@ -104,3 +104,15 @@ for _x in range(2, 11):
     if _x != 8:
         L.set(_x, 0, 0x0A9, 1); L.set(_x, 1, 0x091, 1)
 L.save()
+# OLD RAIL BRIDGE south gatehouse (round 30): its roof's back row (18-23,88, Route 110 pieces that stood in the canal) kept
+# the old cells' collision 0 / elevation 1 and the metatiles are ocean water, so a POKeMON with SURF (or the RAFT) could
+# sail onto the roof from the bank at 17,88. Solid now.
+L = Layout('LAYOUT_OLD_RAIL_BRIDGE')
+for _x in range(18, 24):
+    L.set(_x, 88, L.get(_x, 88)[0], 1)
+L.save()
+# The signal box's roof (stamp at 4-8, 73-78) kept two cells of the old layout's water at its top corners (4,73 / 8,73):
+# dark blue squares you could raft onto. Grass like the row above.
+for _x in (4, 8):
+    L.set(_x, 73, 0x001, 0, 3)
+L.save()

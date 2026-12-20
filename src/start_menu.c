@@ -553,8 +553,10 @@ static const struct AshenDaily sAshenDailies[] = {
 
 static void ShowAshenDailyWindow(void)
 {
-    static const u8 sOpen[3] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
-    static const u8 sDone[3] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE};
+    // transparent background: the rows are 10 px apart but a glyph cell is taller, so an opaque background wiped the
+    // bottom row of the line above (DIG read "DTG", WEIGH "UFTGH" once three rows were in use)
+    static const u8 sOpen[3] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+    static const u8 sDone[3] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE};
     u32 story = VarGet(VAR_ASHEN_STORY), i, n = 0;
 
     sAshenDailyWindowId = WINDOW_NONE;

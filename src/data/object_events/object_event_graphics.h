@@ -67,6 +67,11 @@ const u16 gObjectEventPal_AshenAurel[] = INCGFX_U16("graphics/object_events/pale
 const u16 gObjectEventPal_AshenRaft[] = INCGFX_U16("graphics/object_events/palettes/ashen_raft.pal", ".gbapal");
 const u16 gObjectEventPal_AshenFlame[] = INCGFX_U16("graphics/object_events/palettes/ashen_flame.pal", ".gbapal");
 const u32 gObjectEventPic_AshenCandle[] = INCGFX_U32("graphics/object_events/pics/misc/ashen_candle.png", ".4bpp", "-mwidth 2 -mheight 2");
+// Ashen Requiem: Mom and Dad in the Core flashback. FRLG's worker sprites only exist in FRLG builds, so their frames and
+// palette are copied here under our own names.
+const u16 gObjectEventPic_AshenMom[] = INCGFX_U16("graphics/object_events/pics/people/ashen_mom.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_AshenDad[] = INCGFX_U16("graphics/object_events/pics/people/ashen_dad.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AshenWorker[] = INCGFX_U16("graphics/object_events/palettes/ashen_worker.pal", ".gbapal");
 const u32 gObjectEventPic_AshenSiren[] = INCGFX_U32("graphics/object_events/pics/misc/ashen_siren.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_AshenFlame[] = INCGFX_U32("graphics/object_events/pics/misc/ashen_flame.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPal_AshenEmote[] = INCGFX_U16("graphics/object_events/palettes/ashen_emote.pal", ".gbapal");

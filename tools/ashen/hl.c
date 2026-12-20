@@ -86,12 +86,19 @@ static unsigned r16(uint32_t a) { return core->busRead16(core, a); }
 static unsigned r8(uint32_t a) { return core->busRead8(core, a); }
 static void w8(uint32_t a, unsigned v) { core->busWrite8(core, a, v); }
 static void w16(uint32_t a, unsigned v) { core->busWrite16(core, a, v); }
-static unsigned key(const char *s)
+static unsigned key1(const char *s)
 {
     const char *n[] = {"A", "B", "SELECT", "START", "RIGHT", "LEFT", "UP", "DOWN", "R", "L"};
     const char *n2[] = {"A", "B", "SELECT", "START", "R", "L", "U", "D", "RR", "LL"};
     for (int i = 0; i < 10; i++) if (!strcasecmp(s, n[i]) || !strcmp(s, n2[i])) return 1u << i;
     return 0;
+}
+static unsigned key(const char *s)   // "B+RIGHT" presses both
+{
+    char buf[64]; unsigned k = 0; char *t, *save = NULL;
+    snprintf(buf, sizeof buf, "%s", s);
+    for (t = strtok_r(buf, "+", &save); t; t = strtok_r(NULL, "+", &save)) k |= key1(t);
+    return k;
 }
 static void shot(const char *name)
 {

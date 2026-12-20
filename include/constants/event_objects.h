@@ -424,6 +424,8 @@ enum
     OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT,
     OBJ_EVENT_GFX_ASHEN_SIREN,
     OBJ_EVENT_GFX_ASHEN_SIREN_ON,
+    OBJ_EVENT_GFX_ASHEN_MOM,
+    OBJ_EVENT_GFX_ASHEN_DAD,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -625,6 +627,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_ASHEN_NURSE    0x1176 // Ashen Requiem (gen_clinic_people.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_RAFT     0x1178 // Ashen Requiem (gen_raft_sprite.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_EMOTE    0x1179 // Ashen Requiem (gen_emotes.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_WORKER   0x118A // Ashen Requiem: Mom and Dad in the Core flashback (FRLG worker frames)
 #define OBJ_EVENT_PAL_TAG_ASHEN_FLAME    0x117A // Ashen Requiem (gen_flames.py)
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611

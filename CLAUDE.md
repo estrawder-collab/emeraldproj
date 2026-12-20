@@ -953,6 +953,21 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: ROUND 29 (playtest fix). PORCH / LAMP GLOW drew over the player and people (a semi-transparent sprite in front of
   another sprite replaces its pixels, so a head under a lit door vanished into the glow): LIGHT_TYPE_BALL is now OAM
   priority 2, subpriority 0xFF (behind every object; SpawnLightSprite, event_object_movement.c).
+- Done: ROUND 30 (tests of the new male player + Mom/Dad story, Dec 2026). Headless: walk, run, Mach + Acro Bike, surf
+  with a POKeMON's SURF (field-move pose), diving, fishing, battle back picture, trainer card front picture, the Field
+  Journal's THE NIGHT SHIFT chapter and the Core flashback all draw the new art. FIXES: the flashback used FRLG-only
+  WORKER_F / WORKER_M (crash in Emerald): own OBJ_EVENT_GFX_ASHEN_MOM / _DAD (FRLG worker frames copied as ashen_mom/dad.png,
+  palette ashen_worker.pal = npc_white, tag OBJ_EVENT_PAL_TAG_ASHEN_WORKER 0x118A, PALSLOT_NPC_4); you now stand at 9,5
+  (Lanternrow_Gym warpsilent, gen_rooms2.py) so Mom on row 2 and the stairs are on screen; Dad's path ends on the stairs
+  (17,1, it ran into the wall at 18,1); Mom's line keeps the THEY KNEW clue ("And tell everyone: THEY KNEW."), Dad no
+  longer calls her by the family name. FISHING OVER A RAIL (item_use.c CanFish): no walkable cell of Saltgate, Floodgate
+  Road or the Brineworks touched water (stone curbs, the pier's railings), so the Old Rod, the Good Rod angler and the
+  WEIGH-IN could not be used there; a solid cell in front with fishable water (collision 0, elevation 1) right behind it
+  now counts. OLD RAIL BRIDGE (gen_art_fixes.py tail): the south gatehouse roof's back row (18-23,88) was walkable ocean
+  water (you could SURF onto the roof): solid; the signal box roof's top corners (4,73 / 8,73) were water: grass. START
+  MENU daily checklist: an opaque text background wiped the bottom row of the line above once three rows were in use
+  ("DTG", "UFTGH"): transparent now. hl.c: `press B+RIGHT N` (keys joined with +). SB1 registeredItem is at +1174
+  (offsetof via arm-none-eabi-gcc -S with the game's flags). Female player sheets: still May's (not started).
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),

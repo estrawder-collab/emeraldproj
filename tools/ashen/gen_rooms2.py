@@ -9,7 +9,7 @@
      ticket machine on the east wall; door mat 8-9,11. The rides' warpsilent targets (6,8) stay valid.
   CORE CONTROL ROOM (20x10, Space Center art; CoreMemory): a bank of consoles along the window wall, two rows of
      control desks, the stairs down to the Core at 17,1. Your mom walks from 2,2 along row 2 to the stairs
-     (CoreMemory_Movement_ParentToStairs: 15 right, 1 up); coworker 8,4, tech 14,4; you stand at 7,8.
+     (CoreMemory_Movement_ParentToStairs: 15 right, 1 up); coworker 8,4, tech 14,4; you stand at 9,5 (so the camera shows the stairs row).
 """
 import json, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -103,5 +103,5 @@ s = re.sub(r'(CoreMemory_Movement_ParentToStairs:\n)((?:\twalk_fast_\w+\n)+)', r
 s = s.replace('(Space Center 1F layout,', '(own layout, gen_rooms2.py;')
 open(p, 'w').write(s)
 p = 'data/maps/Lanternrow_Gym/scripts.inc'; s = open(p).read()
-open(p, 'w').write(re.sub(r'warpsilent MAP_CORE_MEMORY, \d+, \d+', 'warpsilent MAP_CORE_MEMORY, 7, 8', s))
+open(p, 'w').write(re.sub(r'warpsilent MAP_CORE_MEMORY, \d+, \d+', 'warpsilent MAP_CORE_MEMORY, 9, 5', s))
 print('ok')

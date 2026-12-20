@@ -509,6 +509,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_AshenNurse, OBJ_EVENT_PAL_TAG_ASHEN_NURSE},
     {gObjectEventPal_AshenEmote, OBJ_EVENT_PAL_TAG_ASHEN_EMOTE},
     {gObjectEventPal_AshenFlame, OBJ_EVENT_PAL_TAG_ASHEN_FLAME},
+    {gObjectEventPal_AshenWorker, OBJ_EVENT_PAL_TAG_ASHEN_WORKER},
     {gObjectEventPal_AshenRaft, OBJ_EVENT_PAL_TAG_ASHEN_RAFT},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},

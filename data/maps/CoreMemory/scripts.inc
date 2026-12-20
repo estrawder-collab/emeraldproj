@@ -139,11 +139,12 @@ CoreMemory_Text_ParentGoesDown:
 	.string "ENGINEER {STR_VAR_1}: Then I'll open\n"
 	.string "the valves by hand. Down in the\l"
 	.string "pit.\p"
-	.string "...Somebody tell our kid I tried.\n"
-	.string "Tell them they knew.$"
+	.string "...If I don't come back, tell our\n"
+	.string "kid I tried.\p"
+	.string "And tell everyone: THEY KNEW.$"
 
 CoreMemory_Text_CoworkerCalls:
-	.string "MAINTENANCE: {STR_VAR_1}! Wait!\p"
+	.string "MAINTENANCE: Wait! Wait for me!\p"
 	.string "...You're not going down there\n"
 	.string "alone.$"
 
