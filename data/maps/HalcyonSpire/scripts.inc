@@ -927,7 +927,7 @@ HalcyonSpire_Text_WitnessNoted:
 HalcyonSpire_Text_WitnessPlain:
 	.string "OONA: Nobody's ever asked me\n"
 	.string "about that night. If somebody\l"
-	.string "came asking properly, with a\n"
+	.string "came asking properly, with a\l"
 	.string "notebook, I'd tell them.$"
 
 @ <<< inquiry
@@ -1079,9 +1079,9 @@ HalcyonSpire_EventScript_Exhibit0::
 HalcyonSpire_Text_Exhibit0Open:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
 	.string "museum tag tied to the strap:\l"
-	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "PROPERTY OF THE CITY. Inside: a\l"
 	.string "brass lantern with a cracked\l"
-	.string "green chimney. The label: the\n"
+	.string "green chimney. The label: the\l"
 	.string "first gas lamp lit in CINDERHALL.$"
 
 HalcyonSpire_Text_Exhibit0Shows:
@@ -1115,9 +1115,9 @@ HalcyonSpire_EventScript_Exhibit1::
 HalcyonSpire_Text_Exhibit1Open:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
 	.string "museum tag tied to the strap:\l"
-	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "PROPERTY OF THE CITY. Inside: a\l"
 	.string "ship's bell, green with age, the\l"
-	.string "ferry's name still raised on the\n"
+	.string "ferry's name still raised on the\l"
 	.string "rim.$"
 
 HalcyonSpire_Text_Exhibit1Shows:
@@ -1151,9 +1151,9 @@ HalcyonSpire_EventScript_Exhibit5::
 HalcyonSpire_Text_Exhibit5Open:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
 	.string "museum tag tied to the strap:\l"
-	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "PROPERTY OF THE CITY. Inside: a\l"
 	.string "framed photograph of forty\l"
-	.string "families on a bare hill,\n"
+	.string "families on a bare hill,\l"
 	.string "squinting into the sun.$"
 
 HalcyonSpire_Text_Exhibit5Shows:

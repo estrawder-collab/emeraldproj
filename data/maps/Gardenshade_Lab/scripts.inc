@@ -492,11 +492,11 @@ Gardenshade_Lab_EventScript_NaomiNoRoom::
 Gardenshade_Lab_Text_NaomiNone:
 	.string "NAOMI: I'm a palaeontologist.\n"
 	.string "FERN lets me use the soil\l"
-	.string "analyser after hours. It reads\n"
+	.string "analyser after hours. It reads\l"
 	.string "bone as well as dirt.\p"
 	.string "NAOMI: HETTY's been pulling\n"
 	.string "fossils out of the GLASSFIELDS.\l"
-	.string "Bring me one and I'll bring it\n"
+	.string "Bring me one and I'll bring it\l"
 	.string "back.$"
 
 Gardenshade_Lab_Text_NaomiAsk:

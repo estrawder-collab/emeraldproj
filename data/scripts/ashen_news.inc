@@ -19,7 +19,7 @@ AshenNews_Code::
 AshenNews_Text_Code:
 	.string "And page four's HALCYON NET code\n"
 	.string "today is {STR_VAR_3}! Type it at\l"
-	.string "any PC under PASSWORDS. Folk say\n"
+	.string "any PC under PASSWORDS. Folk say\l"
 	.string "it opens a supply locker:\l"
 	.string "{STR_VAR_2}!$"
 

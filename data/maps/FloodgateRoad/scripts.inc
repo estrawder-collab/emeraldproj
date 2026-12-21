@@ -269,7 +269,7 @@ FloodgateRoad_Text_StraySight:
 FloodgateRoad_Text_StrayTag:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a tag on its collar:\n"
 	.string "“DUCKY. Gets headaches in storms.\l"
-	.string "The ORTIZ family, Sluice\n"
+	.string "The ORTIZ family, Sluice\l"
 	.string "Cottages.”$"
 
 FloodgateRoad_Text_StrayClip:
@@ -313,7 +313,7 @@ FloodgateRoad_EventScript_Toy::
 FloodgateRoad_Text_ToyLook:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A MARILL doll, half buried.\n"
 	.string "Waterlogged and dried out again\l"
-	.string "many times. It squeaks when you\n"
+	.string "many times. It squeaks when you\l"
 	.string "squeeze it, faintly.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A name tag is sewn on its foot:\n"
 	.string "“TEO. INFANT CLASS. If found,\l"
@@ -516,7 +516,7 @@ FloodgateRoad_EventScript_VigilLit::
 FloodgateRoad_Text_VigilHolder:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
 	.string "into the ground at the sluice\l"
-	.string "steps. The candle in it was never\n"
+	.string "steps. The candle in it was never\l"
 	.string "lit.$"
 
 FloodgateRoad_Text_VigilNoCandle:
@@ -569,7 +569,7 @@ FloodgateRoad_Text_GlassOpen:
 FloodgateRoad_Text_GlassShows:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
 	.string "of stained glass: a canal lock\l"
-	.string "with the gates open, blue glass\n"
+	.string "with the gates open, blue glass\l"
 	.string "water pouring through in a long\l"
 	.string "silver curl.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
@@ -688,7 +688,7 @@ FloodgateRoad_EventScript_WeighmasterBye::
 FloodgateRoad_Text_WeighmasterToday:
 	.string "BRISBY: Weigh-in's open! The\n"
 	.string "canal anglers have kept this\l"
-	.string "scale since before the\n"
+	.string "scale since before the\l"
 	.string "floodgates.\p"
 	.string "Today's fish is {STR_VAR_1}. The\n"
 	.string "one to beat weighs {STR_VAR_2}.$"

@@ -204,7 +204,7 @@ HollowWood_Text_Tf2Forager:
 HollowWood_Text_Tf2ForagerBurn:
 	.string "FORAGER: The SPIRE folk are gone.\n"
 	.string "The COVENANT eats the mushrooms\l"
-	.string "raw. Says the ash is holy. I\n"
+	.string "raw. Says the ash is holy. I\l"
 	.string "don't argue.$"
 
 HollowWood_Text_Tf2ForagerSeal:
@@ -291,7 +291,7 @@ HollowWood_EventScript_VigilLit::
 HollowWood_Text_VigilHolder:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
 	.string "into the ground at the dead\l"
-	.string "giant. The candle in it was never\n"
+	.string "giant. The candle in it was never\l"
 	.string "lit.$"
 
 HollowWood_Text_VigilNoCandle:
@@ -305,7 +305,7 @@ HollowWood_Text_VigilLighting:
 	.string "then stands up straight.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Two children hid in the hollow of\n"
 	.string "the great tree. Their names were\l"
-	.string "never on the school lists,\n"
+	.string "never on the school lists,\l"
 	.string "because they never went.$"
 
 HollowWood_Text_VigilLit:
@@ -467,14 +467,14 @@ HollowWood_Text_BugJudgeEarly:
 HollowWood_Text_BugJudgeIntro:
 	.string "BARNABY: Ah, a fresh face! I\n"
 	.string "judge the HOLLOW WOOD BUG\l"
-	.string "CONTEST. We held it every spring\n"
+	.string "CONTEST. We held it every spring\l"
 	.string "before 03:12.\p"
 	.string "The bugs came back first, you\n"
 	.string "know. They always do. So I\l"
 	.string "started it up again.\p"
 	.string "Four hundred steps. Every wild\n"
 	.string "POKeMON in the wood will be a bug\l"
-	.string "while it runs. Catch your best\n"
+	.string "while it runs. Catch your best\l"
 	.string "one; I judge level, health,\l"
 	.string "strength and how rare it is.\p"
 	.string "One go a day. Shall I put your\n"
@@ -483,7 +483,7 @@ HollowWood_Text_BugJudgeIntro:
 HollowWood_Text_BugJudgeGo:
 	.string "BARNABY: Your name's down. Off\n"
 	.string "you go! The whistle blows in four\l"
-	.string "hundred steps. Bring your catch\n"
+	.string "hundred steps. Bring your catch\l"
 	.string "back here.$"
 
 HollowWood_Text_BugJudgeOn:
@@ -526,7 +526,7 @@ HollowWood_Text_BugJudgePlace3:
 HollowWood_Text_BugJudgePlace4:
 	.string "BARNABY: The regulars beat you\n"
 	.string "today, I'm afraid; the best\l"
-	.string "scored {STR_VAR_3}. But everyone\n"
+	.string "scored {STR_VAR_3}. But everyone\l"
 	.string "who enters gets something.$"
 
 HollowWood_Text_BugJudgeAfter:

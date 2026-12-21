@@ -270,7 +270,7 @@ OldRailBridge_Text_WitnessNoted:
 OldRailBridge_Text_WitnessPlain:
 	.string "DORA: Nobody's ever asked me\n"
 	.string "about that night. If somebody\l"
-	.string "came asking properly, with a\n"
+	.string "came asking properly, with a\l"
 	.string "notebook, I'd tell them.$"
 
 OldRailBridge_EventScript_Advocate::
@@ -378,7 +378,7 @@ OldRailBridge_Text_AdvocateIntro:
 	.string "building the other report.\p"
 	.string "The people who were there are\n"
 	.string "still around, if you know where\l"
-	.string "to look. They'll talk to someone\n"
+	.string "to look. They'll talk to someone\l"
 	.string "with this.$"
 
 OldRailBridge_Text_AdvocateGotBook:
@@ -469,13 +469,13 @@ OldRailBridge_Text_AdvocateQ2A2:
 OldRailBridge_Text_AdvocateWrong:
 	.string "SOLANGE: That's not what your\n"
 	.string "notes say. Read them again and\l"
-	.string "come back. Details are all we've\n"
+	.string "come back. Details are all we've\l"
 	.string "got.$"
 
 OldRailBridge_Text_AdvocateRight:
 	.string "SOLANGE: Coolant at 02:51. A\n"
 	.string "board that said all clear. And\l"
-	.string "the Director's key back in his\n"
+	.string "the Director's key back in his\l"
 	.string "hand at 03:20, eight minutes\l"
 	.string "after.\p"
 	.string "He knew. He went down there, and\n"
@@ -522,7 +522,7 @@ OldRailBridge_EventScript_Photo::
 OldRailBridge_Text_PhotoOpen:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
 	.string "seams. LANTERN PRESS is stamped\l"
-	.string "on the flap. Inside, one\n"
+	.string "on the flap. Inside, one\l"
 	.string "photograph, sealed in a sleeve.$"
 
 OldRailBridge_Text_PhotoShows:
@@ -564,7 +564,7 @@ OldRailBridge_Text_Tf2Linesman:
 OldRailBridge_Text_Tf2LinesmanBurn:
 	.string "LINESMAN: The COVENANT wants the\n"
 	.string "high line for their pilgrims. I\l"
-	.string "told them the bolts are fine.\n"
+	.string "told them the bolts are fine.\l"
 	.string "They are.$"
 
 OldRailBridge_Text_Tf2LinesmanSeal:
@@ -638,7 +638,7 @@ OldRailBridge_EventScript_RadioRossIdle::
 OldRailBridge_Text_RadioRossPitch:
 	.string "ROSS: A radio valve? CROFT's set\n"
 	.string "died again? Here, this came off\l"
-	.string "SIGNAL BOX 3. The signals don't\n"
+	.string "SIGNAL BOX 3. The signals don't\l"
 	.string "need it. Nothing runs on this\l"
 	.string "line now.$"
 

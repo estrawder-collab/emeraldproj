@@ -246,7 +246,7 @@ WitheredWalk_Text_StraySight:
 WitheredWalk_Text_StrayTag:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a tag on its collar:\n"
 	.string "“BISCUIT. If found, the HALE\l"
-	.string "family, 12 Orchard Lane,\n"
+	.string "family, 12 Orchard Lane,\l"
 	.string "GARDENSHADE.”$"
 
 WitheredWalk_Text_StrayClip:
@@ -417,7 +417,7 @@ WitheredWalk_Text_VigilLighting:
 	.string "then stands up straight.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A farmhand went down the well for\n"
 	.string "water when the sirens didn't\l"
-	.string "sound. The ash came down before\n"
+	.string "sound. The ash came down before\l"
 	.string "he came up.$"
 
 WitheredWalk_Text_VigilLit:
@@ -754,7 +754,7 @@ WitheredWalk_Movement_NurseryFetch:
 WitheredWalk_Text_NurseryFayEarly:
 	.string "FAY: This was the old nursery.\n"
 	.string "Twenty years we minded POKéMON\l"
-	.string "here, and there was always an EGG\n"
+	.string "here, and there was always an EGG\l"
 	.string "in the straw.\p"
 	.string "Then the ash came, and they\n"
 	.string "just... stopped. Not one EGG\l"
@@ -763,7 +763,7 @@ WitheredWalk_Text_NurseryFayEarly:
 WitheredWalk_Text_NurseryGideonEarly:
 	.string "GIDEON: I still turn the straw\n"
 	.string "every morning. Habit. The POKéMON\l"
-	.string "stopped breeding the year the ash\n"
+	.string "stopped breeding the year the ash\l"
 	.string "fell.\p"
 	.string "Nothing grows, nothing nests.\n"
 	.string "They know something we don't.$"
@@ -774,7 +774,7 @@ WitheredWalk_Text_NurserySurprise:
 	.string "this morning and... there.\p"
 	.string "An EGG. The first one on this\n"
 	.string "farm in eight years. FERN says\l"
-	.string "the soil's on the mend. Maybe\n"
+	.string "the soil's on the mend. Maybe\l"
 	.string "they knew before we did.\p"
 	.string "FAY says it should go with\n"
 	.string "someone who's out there making\l"
@@ -796,13 +796,13 @@ WitheredWalk_Text_NurserySurpriseFull:
 WitheredWalk_Text_NurseryGideonWait:
 	.string "GIDEON: Did it hatch? Ha! I'm\n"
 	.string "still mending the pens. Another\l"
-	.string "few weeks and we'll take POKéMON\n"
+	.string "few weeks and we'll take POKéMON\l"
 	.string "in again.$"
 
 WitheredWalk_Text_NurseryFayEggHint:
 	.string "FAY: GIDEON's been hollering for\n"
 	.string "you all morning. Something in the\l"
-	.string "straw! Go on, he's by the meadow\n"
+	.string "straw! Go on, he's by the meadow\l"
 	.string "gate.$"
 
 WitheredWalk_Text_NurseryFayMid:
@@ -982,7 +982,7 @@ WitheredWalk_EventScript_NurseryJemEarly::
 WitheredWalk_Text_NurseryJemEarly:
 	.string "JEM: Grandpa says I can help out\n"
 	.string "once the pens are fixed. I know\l"
-	.string "all the old breeding moves, every\n"
+	.string "all the old breeding moves, every\l"
 	.string "one!$"
 
 WitheredWalk_Text_NurseryJemAsk:

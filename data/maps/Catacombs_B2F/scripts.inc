@@ -244,7 +244,7 @@ Catacombs_B2F_Text_GhostLida:
 	.string "nobody.\p"
 	.string "My MIMIKYU wore my old coat so it\n"
 	.string "could look like me, so Mama\l"
-	.string "wouldn't be sad. It's been\n"
+	.string "wouldn't be sad. It's been\l"
 	.string "waiting with me all this time.\p"
 	.string "Will you take it out into the\n"
 	.string "light? It never liked the dark.\l"

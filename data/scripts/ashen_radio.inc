@@ -76,13 +76,13 @@ AshenRadio_Text_B0:
 	.string "exist.\p"
 	.string "Tonight, RUSTLINE: eviction\n"
 	.string "notices on every car by the\l"
-	.string "depot. If they knock, you don't\n"
+	.string "depot. If they knock, you don't\l"
 	.string "have to open.$"
 
 AshenRadio_Text_B1:
 	.string "LANTERN 88. Farmers on the\n"
 	.string "WITHERED WALK say HALCYON crews\l"
-	.string "are scraping the topsoil into\n"
+	.string "are scraping the topsoil into\l"
 	.string "sealed trucks.\p"
 	.string "Ask yourself why anyone seals\n"
 	.string "dirt.$"
@@ -154,7 +154,7 @@ AshenRadio_Text_B10:
 AshenRadio_Text_B11:
 	.string "LANTERN 88. The fire's lit. Some\n"
 	.string "of you are cheering and some of\l"
-	.string "you are crying, and both are\n"
+	.string "you are crying, and both are\l"
 	.string "allowed.\p"
 	.string "This station stays on air either\n"
 	.string "way. That's the only promise we\l"
@@ -163,7 +163,7 @@ AshenRadio_Text_B11:
 AshenRadio_Text_B12:
 	.string "LANTERN 88. The CORE is under the\n"
 	.string "stone. For the first time in\l"
-	.string "eight years, the counters in\n"
+	.string "eight years, the counters in\l"
 	.string "GARDENSHADE read low.\p"
 	.string "Go outside tonight. The sky is\n"
 	.string "just the sky.$"

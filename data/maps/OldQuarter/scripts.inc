@@ -272,13 +272,13 @@ OldQuarter_EventScript_LetterAfter::
 OldQuarter_Text_LetterHand:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You hand over the letter. To\n"
 	.string "BROTHER AMMON, OLD QUARTER. From\l"
-	.string "a HALCYON clerk who signed only\n"
+	.string "a HALCYON clerk who signed only\l"
 	.string "“E.”$"
 
 OldQuarter_Text_LetterRead:
 	.string "AMMON: A confession. “Brother,\n"
 	.string "they had us shred the inspection\l"
-	.string "reports this week. I didn't ask\n"
+	.string "reports this week. I didn't ask\l"
 	.string "why. Forgive me.”\p"
 	.string "Dated the day before 03:12.\n"
 	.string "Whoever E. was, they knew\l"
@@ -323,7 +323,7 @@ OldQuarter_EventScript_Toy::
 OldQuarter_Text_ToyLook:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A TORCHIC doll, half buried. It\n"
 	.string "was left at the foot of a grave,\l"
-	.string "propped up carefully, facing the\n"
+	.string "propped up carefully, facing the\l"
 	.string "cathedral.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A name tag is sewn on its foot:\n"
 	.string "“LILY. INFANT CLASS. If found,\l"
@@ -366,7 +366,7 @@ OldQuarter_Text_Tf2BellringerBurn:
 OldQuarter_Text_Tf2BellringerSeal:
 	.string "BELL-RINGER: They asked me to\n"
 	.string "ring for the memorial. Four\l"
-	.string "hundred and twelve times. I did\n"
+	.string "hundred and twelve times. I did\l"
 	.string "all of them.$"
 
 OldQuarter_EventScript_Tf2Novice::
@@ -399,7 +399,7 @@ OldQuarter_Text_Tf2NoviceBurn:
 OldQuarter_Text_Tf2NoviceSeal:
 	.string "NOVICE: OSRIC says we can believe\n"
 	.string "what we like now, as long as we\l"
-	.string "feed people. I'm still here. The\n"
+	.string "feed people. I'm still here. The\l"
 	.string "soup's still good.$"
 
 @ <<< townsfolk2
@@ -448,7 +448,7 @@ OldQuarter_Text_BarterVancePitch:
 	.string "the CORE, even the rain.\p"
 	.string "Spring water? Bless you. Then\n"
 	.string "this should go back into the\l"
-	.string "ground: a MIRACLE SEED. I kept it\n"
+	.string "ground: a MIRACLE SEED. I kept it\l"
 	.string "dry in a reliquary since the\l"
 	.string "fire.$"
 
@@ -460,7 +460,7 @@ OldQuarter_Text_BarterVanceThanks:
 OldQuarter_Text_BarterVanceDone:
 	.string "VANCE: The tinctures are working.\n"
 	.string "Coughs in the OLD QUARTER are\l"
-	.string "down. Clean water does more than\n"
+	.string "down. Clean water does more than\l"
 	.string "prayer.$"
 
 OldQuarter_Text_BarterVanceWaiting:
@@ -635,11 +635,11 @@ OldQuarter_Text_MereIntro:
 	.string "Four hundred and twelve.\p"
 	.string "But the lists only hold the\n"
 	.string "people someone missed. Some died\l"
-	.string "where nobody saw, and nobody\n"
+	.string "where nobody saw, and nobody\l"
 	.string "wrote them down.\p"
 	.string "Folk have set out holders at\n"
 	.string "those places. Burnt things,\l"
-	.string "pushed into the ash. There's\n"
+	.string "pushed into the ash. There's\l"
 	.string "never been a candle in them.\p"
 	.string "Take these. Light one wherever\n"
 	.string "you find an empty holder. I'm too\l"
@@ -740,13 +740,13 @@ OldQuarter_Text_MereFinal:
 OldQuarter_Text_MereBye:
 	.string "SEXTON MERE: I'll add the six\n"
 	.string "places to the evening prayers.\l"
-	.string "You go on. You've done the hard\n"
+	.string "You go on. You've done the hard\l"
 	.string "part.$"
 
 OldQuarter_Text_MereDone:
 	.string "SEXTON MERE: Folk have started\n"
 	.string "bringing their own candles to\l"
-	.string "those places. The lights don't go\n"
+	.string "those places. The lights don't go\l"
 	.string "out now.$"
 
 @ <<< vigil
@@ -821,7 +821,7 @@ OldQuarter_EventScript_SirenOn::
 OldQuarter_Text_SirenDead:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON civil-defence siren on\n"
 	.string "a rusted pole. Its junction box\l"
-	.string "hangs open. Someone cut the\n"
+	.string "hangs open. Someone cut the\l"
 	.string "cables, neatly, with bolt\l"
 	.string "cutters.$"
 
@@ -835,7 +835,7 @@ OldQuarter_Text_SirenAsk:
 OldQuarter_Text_SirenSpliced:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You twist the new cable onto the\n"
 	.string "old terminals and shut the box.\l"
-	.string "Up on the horn, the red beacon\n"
+	.string "Up on the horn, the red beacon\l"
 	.string "starts to blink.$"
 
 OldQuarter_Text_SirenOn:
@@ -998,24 +998,24 @@ OldQuarter_EventScript_OdileDone::
 OldQuarter_Text_OdileIntro:
 	.string "ODILE: That window up there is\n"
 	.string "boarded because it's empty. I\l"
-	.string "kept the glass in it for thirty\n"
+	.string "kept the glass in it for thirty\l"
 	.string "years.\p"
 	.string "A month before 03:12 I took the\n"
 	.string "six panels down to re-lead them.\l"
-	.string "Too much work for one pair of\n"
+	.string "Too much work for one pair of\l"
 	.string "hands, so I sent them out to the\l"
 	.string "city's workshops.\p"
 	.string "Then the fire. Nobody fetched\n"
 	.string "anything back.\p"
 	.string "The crates are stencilled\n"
 	.string "CATHEDRAL. If you find one, bring\l"
-	.string "me the panel. I'll pay what I\n"
+	.string "me the panel. I'll pay what I\l"
 	.string "can.$"
 
 OldQuarter_Text_OdileThank0:
 	.string "ODILE: THE ENGINE. The rail men\n"
 	.string "paid for that one. They argued\l"
-	.string "for a week about the colour of\n"
+	.string "for a week about the colour of\l"
 	.string "the smoke.\p"
 	.string "ODILE: Here. For the walk.$"
 
@@ -1046,7 +1046,7 @@ OldQuarter_Text_OdileThank4:
 OldQuarter_Text_OdileThank5:
 	.string "ODILE: THE HEIGHTS. Halcyon paid\n"
 	.string "for this one. I put it at the\l"
-	.string "top, where the light comes in\n"
+	.string "top, where the light comes in\l"
 	.string "last.\p"
 	.string "ODILE: Here. For the walk.$"
 
@@ -1087,11 +1087,11 @@ OldQuarter_Text_OdileHint5:
 OldQuarter_Text_OdileFinal:
 	.string "ODILE: All six. I'll have the\n"
 	.string "window up again by the next\l"
-	.string "service. Come and see the light\n"
+	.string "service. Come and see the light\l"
 	.string "come through.\p"
 	.string "One more thing. Down in the\n"
 	.string "crypt, where the broken glass\l"
-	.string "fell, something started to grow.\n"
+	.string "fell, something started to grow.\l"
 	.string "A little stone that shines.\p"
 	.string "It follows me about the bench. I\n"
 	.string "think it would rather follow you.$"
@@ -1111,7 +1111,7 @@ OldQuarter_Text_OdileNoRoom:
 OldQuarter_Text_OdileDone:
 	.string "ODILE: At evensong the window\n"
 	.string "throws colours all down the\l"
-	.string "aisle. The acolytes stand in them\n"
+	.string "aisle. The acolytes stand in them\l"
 	.string "on purpose.$"
 
 @ <<< glass
@@ -1162,7 +1162,7 @@ OldQuarter_Text_Band4Ask:
 OldQuarter_Text_Band4Join:
 	.string "EDDA: A concert that isn't a\n"
 	.string "funeral. I'd almost forgotten\l"
-	.string "there was such a thing. Yes,\n"
+	.string "there was such a thing. Yes,\l"
 	.string "dear. Yes.$"
 
 OldQuarter_Text_Band4Gone:
@@ -1232,7 +1232,7 @@ OldQuarter_EventScript_ClockIvoHint0::
 OldQuarter_Text_ClockIvoPaid0:
 	.string "IVO: The harbour clock of\n"
 	.string "SALTGATE is going? I can hear it\l"
-	.string "from here, I swear. Take this,\n"
+	.string "from here, I swear. Take this,\l"
 	.string "for your trouble.$"
 
 OldQuarter_Text_ClockIvoHint0:
@@ -1264,7 +1264,7 @@ OldQuarter_EventScript_ClockIvoHint1::
 OldQuarter_Text_ClockIvoPaid1:
 	.string "IVO: The yard clock of RUSTLINE\n"
 	.string "is going? I can hear it from\l"
-	.string "here, I swear. Take this, for\n"
+	.string "here, I swear. Take this, for\l"
 	.string "your trouble.$"
 
 OldQuarter_Text_ClockIvoHint1:
@@ -1296,7 +1296,7 @@ OldQuarter_EventScript_ClockIvoHint2::
 OldQuarter_Text_ClockIvoPaid2:
 	.string "IVO: The foundry clock of THE\n"
 	.string "KILN is going? I can hear it from\l"
-	.string "here, I swear. Take this, for\n"
+	.string "here, I swear. Take this, for\l"
 	.string "your trouble.$"
 
 OldQuarter_Text_ClockIvoHint2:
@@ -1328,7 +1328,7 @@ OldQuarter_EventScript_ClockIvoHint3::
 OldQuarter_Text_ClockIvoPaid3:
 	.string "IVO: The square clock of\n"
 	.string "LANTERNROW is going? I can hear\l"
-	.string "it from here, I swear. Take this,\n"
+	.string "it from here, I swear. Take this,\l"
 	.string "for your trouble.$"
 
 OldQuarter_Text_ClockIvoHint3:
@@ -1360,13 +1360,13 @@ OldQuarter_EventScript_ClockIvoHint4::
 OldQuarter_Text_ClockIvoPaid4:
 	.string "IVO: The pumping-station clock of\n"
 	.string "the BRINEWORKS is going? I can\l"
-	.string "hear it from here, I swear. Take\n"
+	.string "hear it from here, I swear. Take\l"
 	.string "this, for your trouble.$"
 
 OldQuarter_Text_ClockIvoHint4:
 	.string "IVO: Still stopped: the\n"
 	.string "pumping-station clock, on a wall\l"
-	.string "near the clinic in the\n"
+	.string "near the clinic in the\l"
 	.string "BRINEWORKS.$"
 
 OldQuarter_EventScript_ClockIvoPay5::
@@ -1393,7 +1393,7 @@ OldQuarter_EventScript_ClockIvoHint5::
 OldQuarter_Text_ClockIvoPaid5:
 	.string "IVO: The platform clock of the\n"
 	.string "SKYWAY is going? I can hear it\l"
-	.string "from here, I swear. Take this,\n"
+	.string "from here, I swear. Take this,\l"
 	.string "for your trouble.$"
 
 OldQuarter_Text_ClockIvoHint5:
@@ -1445,13 +1445,13 @@ OldQuarter_EventScript_ClockIvoEarly::
 OldQuarter_Text_ClockIvoEarly:
 	.string "IVO: Clockmaker. Was, anyway.\n"
 	.string "Every clock in this city stopped\l"
-	.string "at 3:12, and I've not had the\n"
+	.string "at 3:12, and I've not had the\l"
 	.string "heart to touch one since.$"
 
 OldQuarter_Text_ClockIvoIntro:
 	.string "IVO: Every public clock in\n"
 	.string "CINDERHALL stopped at 3:12. The\l"
-	.string "pulse came down the mains and\n"
+	.string "pulse came down the mains and\l"
 	.string "froze the lot.\p"
 	.string "Folk say leave them. A stopped\n"
 	.string "clock's the one memorial nobody\l"
@@ -1461,7 +1461,7 @@ OldQuarter_Text_ClockIvoIntro:
 	.string "Only we did.\p"
 	.string "Six town clocks, on the walls by\n"
 	.string "the clinics: SALTGATE, RUSTLINE,\l"
-	.string "THE KILN, LANTERNROW, the\n"
+	.string "THE KILN, LANTERNROW, the\l"
 	.string "BRINEWORKS and the SKYWAY. Wind\l"
 	.string "them for me?$"
 
@@ -1482,7 +1482,7 @@ OldQuarter_Text_ClockIvoAll:
 	.string "I never thought I'd hear it.\p"
 	.string "Here. I built a home for this one\n"
 	.string "out of the old cathedral clock\l"
-	.string "case. It's been waiting for the\n"
+	.string "case. It's been waiting for the\l"
 	.string "right hands.$"
 
 OldQuarter_Text_ClockIvoGotKlink:
@@ -1689,7 +1689,7 @@ OldQuarter_Text_GhostCordellAll:
 OldQuarter_Text_GhostCordellDone:
 	.string "CORDELL: I chalked her name up in\n"
 	.string "the gallery, after the four\l"
-	.string "hundred and twelve. LIDA. Four\n"
+	.string "hundred and twelve. LIDA. Four\l"
 	.string "hundred and thirteen.\p"
 	.string "It's quiet at the gate now. I\n"
 	.string "think she's resting.$"

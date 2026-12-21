@@ -757,14 +757,14 @@ Rustline_Text_OdalysIntro:
 	.string "PRESS nature page.\p"
 	.string "The night of 03:12, everything\n"
 	.string "wild ran. Eight years the burn\l"
-	.string "zone was silent. No birdsong.\n"
+	.string "zone was silent. No birdsong.\l"
 	.string "Nothing in the grass.\p"
 	.string "Now they're coming back. A few\n"
 	.string "kinds, a few at a time. I need\l"
 	.string "proof, not rumours.\p"
 	.string "Catch me one of each of the six\n"
 	.string "I'm tracking. Any of their line\l"
-	.string "will do. I read your POKéDEX, not\n"
+	.string "will do. I read your POKéDEX, not\l"
 	.string "your box.$"
 
 Rustline_Text_OdalysThank0:
@@ -940,7 +940,7 @@ Rustline_Text_BarterNixPitch:
 	.string "one thing that shines.\p"
 	.string "A PEARL? You're joking. For my\n"
 	.string "girl's birthday? Take this METAL\l"
-	.string "COAT. I cut it off a depot car,\n"
+	.string "COAT. I cut it off a depot car,\l"
 	.string "it's the best plate left.$"
 
 Rustline_Text_BarterNixThanks:
@@ -1046,11 +1046,11 @@ Rustline_EventScript_RadioCroftFull::
 Rustline_Text_RadioCroftIntro:
 	.string "CROFT: Hear that? Nothing. That's\n"
 	.string "LANTERN 88, the PRESS's pirate\l"
-	.string "station, coming through a dead\n"
+	.string "station, coming through a dead\l"
 	.string "set.\p"
 	.string "Valve's cracked, coil's burnt,\n"
 	.string "dial's gone, battery's flat, and\l"
-	.string "some fool used my aerial as a\n"
+	.string "some fool used my aerial as a\l"
 	.string "washing line.\p"
 	.string "Bring me a VALVE, a COIL, a DIAL,\n"
 	.string "a BATTERY and an AERIAL, and I'll\l"
@@ -1098,7 +1098,7 @@ Rustline_Text_RadioCroftBuild:
 Rustline_Text_RadioCroftBuilt:
 	.string "CROFT: Keep it tuned. LANTERN 88\n"
 	.string "changes its tune as things change\l"
-	.string "out there. They always know\n"
+	.string "out there. They always know\l"
 	.string "first.$"
 
 Rustline_Text_RadioCroftDone:
@@ -1159,7 +1159,7 @@ Rustline_EventScript_SirenOn::
 Rustline_Text_SirenDead:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON civil-defence siren on\n"
 	.string "a rusted pole. Its junction box\l"
-	.string "hangs open. Someone cut the\n"
+	.string "hangs open. Someone cut the\l"
 	.string "cables, neatly, with bolt\l"
 	.string "cutters.$"
 
@@ -1173,7 +1173,7 @@ Rustline_Text_SirenAsk:
 Rustline_Text_SirenSpliced:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You twist the new cable onto the\n"
 	.string "old terminals and shut the box.\l"
-	.string "Up on the horn, the red beacon\n"
+	.string "Up on the horn, the red beacon\l"
 	.string "starts to blink.$"
 
 Rustline_Text_SirenOn:
@@ -1212,7 +1212,7 @@ Rustline_Text_GlassOpen:
 Rustline_Text_GlassShows:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
 	.string "of stained glass: a locomotive in\l"
-	.string "lead and amber, its firebox a\n"
+	.string "lead and amber, its firebox a\l"
 	.string "single red pane.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
 	.string "ENGINE. O.”$"
@@ -1320,7 +1320,7 @@ Rustline_Text_ClockStopped:
 Rustline_Text_ClockWind:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
 	.string "{PLAYER} fits IVO's winding key\l"
-	.string "and turns it, slowly, until the\n"
+	.string "and turns it, slowly, until the\l"
 	.string "spring takes.$"
 
 Rustline_Text_ClockStarted:
@@ -1364,7 +1364,7 @@ Rustline_Text_TreasureScrap:
 	.string "soot.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It shows the OLD RAIL BRIDGE and\n"
 	.string "an X: the OLD RAIL BRIDGE, 5\l"
-	.string "paces south-east of the SIGNAL\n"
+	.string "paces south-east of the SIGNAL\l"
 	.string "BOX on its island.$"
 
 @ <<< treasure

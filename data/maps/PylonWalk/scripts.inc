@@ -201,7 +201,7 @@ PylonWalk_Text_StraySight:
 PylonWalk_Text_StrayTag:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}There's a tag on its collar:\n"
 	.string "“VOLT. Do NOT let him chew\l"
-	.string "cables. The DRAYTON family, Pylon\n"
+	.string "cables. The DRAYTON family, Pylon\l"
 	.string "Cottages.”$"
 
 PylonWalk_Text_StrayClip:
@@ -252,7 +252,7 @@ PylonWalk_Text_Tf2LineworkerBurn:
 PylonWalk_Text_Tf2LineworkerSeal:
 	.string "LINEWORKER: We're running taps\n"
 	.string "down to the towns. First house\l"
-	.string "lit up last week. Whole street\n"
+	.string "lit up last week. Whole street\l"
 	.string "came out to look.$"
 
 PylonWalk_EventScript_Tf2KiteGirl::

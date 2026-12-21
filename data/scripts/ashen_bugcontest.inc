@@ -20,6 +20,6 @@ EventScript_AshenBugContestText_TimeUp:
 EventScript_AshenBugContestText_Left:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You left HOLLOW WOOD, so the bug\n"
 	.string "contest is over. BARNABY at the\l"
-	.string "north glade will still judge your\n"
+	.string "north glade will still judge your\l"
 	.string "best catch.$"
 

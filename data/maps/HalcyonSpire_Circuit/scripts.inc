@@ -925,7 +925,7 @@ HalcyonSpire_Circuit_Text_GauntletNoRest:
 HalcyonSpire_Circuit_Text_GauntletCleared:
 	.string "LIORA: That's all six! Nobody's\n"
 	.string "ever walked out of the GAUNTLET\l"
-	.string "standing! The ring's yours\n"
+	.string "standing! The ring's yours\l"
 	.string "tonight!$"
 
 HalcyonSpire_Circuit_Text_GIntro0:
@@ -969,7 +969,7 @@ HalcyonSpire_Circuit_Text_GDefeat4:
 HalcyonSpire_Circuit_Text_GIntro5:
 	.string "AUREL: Five of them down and\n"
 	.string "still standing. The city chose a\l"
-	.string "strange heir. Let me test the\n"
+	.string "strange heir. Let me test the\l"
 	.string "inheritance.$"
 
 HalcyonSpire_Circuit_Text_GDefeat5:
@@ -978,7 +978,7 @@ HalcyonSpire_Circuit_Text_GDefeat5:
 HalcyonSpire_Circuit_Text_GIntro6:
 	.string "CALLOWAY: I'm told this is a fair\n"
 	.string "fight. I've never had one of\l"
-	.string "those. Let's find out what it's\n"
+	.string "those. Let's find out what it's\l"
 	.string "like.$"
 
 HalcyonSpire_Circuit_Text_GDefeat6:
@@ -1544,7 +1544,7 @@ HalcyonSpire_Circuit_EventScript_CpFull::
 HalcyonSpire_Circuit_Text_CpHello:
 	.string "BRAMLEY: Quartermaster of the\n"
 	.string "ASHEN CIRCUIT. Every win in that\l"
-	.string "ring earns you Circuit Points:\n"
+	.string "ring earns you Circuit Points:\l"
 	.string "one a bout, five for a set of\l"
 	.string "seven, more in the GAUNTLET.\p"
 	.string "I trade them for the good stuff\n"

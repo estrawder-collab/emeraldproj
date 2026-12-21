@@ -5,7 +5,7 @@ the bag's window is wider. Prints every line over the limit:  python3 tools/ashe
 """
 import re, sys
 
-LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 else 108
+LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 108
 
 
 def widths():

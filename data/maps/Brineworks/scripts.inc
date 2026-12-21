@@ -661,7 +661,7 @@ Brineworks_Text_LetterHand:
 Brineworks_Text_LetterRead:
 	.string "MAE: “Night shift again. The\n"
 	.string "foremen say the alarm panel is\l"
-	.string "down for maintenance. Don't wait\n"
+	.string "down for maintenance. Don't wait\l"
 	.string "up.”\p"
 	.string "Down for maintenance. That week,\n"
 	.string "of all weeks.$"
@@ -702,7 +702,7 @@ Brineworks_EventScript_Photo::
 Brineworks_Text_PhotoOpen:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
 	.string "seams. LANTERN PRESS is stamped\l"
-	.string "on the flap. Inside, one\n"
+	.string "on the flap. Inside, one\l"
 	.string "photograph, sealed in a sleeve.$"
 
 Brineworks_Text_PhotoShows:
@@ -762,7 +762,7 @@ Brineworks_Text_BarterIdaPitch:
 	.string "won't, to mend the fine mesh.\p"
 	.string "Silk! Real silk. That'll mend the\n"
 	.string "whole harbour. Here, MYSTIC\l"
-	.string "WATER. From the one spring the\n"
+	.string "WATER. From the one spring the\l"
 	.string "pipes never reached.$"
 
 Brineworks_Text_BarterIdaThanks:
@@ -839,7 +839,7 @@ Brineworks_EventScript_RadioBrunoNo::
 Brineworks_Text_RadioBrunoPitch:
 	.string "BRUNO: A dry cell, still charged.\n"
 	.string "I'll swap it. My crew keeps\l"
-	.string "getting burned on the pipes. Two\n"
+	.string "getting burned on the pipes. Two\l"
 	.string "SUPER POTIONS.$"
 
 Brineworks_Text_RadioBrunoGot:
@@ -1038,7 +1038,7 @@ Brineworks_EventScript_SirenOn::
 Brineworks_Text_SirenDead:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON civil-defence siren on\n"
 	.string "a rusted pole. Its junction box\l"
-	.string "hangs open. Someone cut the\n"
+	.string "hangs open. Someone cut the\l"
 	.string "cables, neatly, with bolt\l"
 	.string "cutters.$"
 
@@ -1052,7 +1052,7 @@ Brineworks_Text_SirenAsk:
 Brineworks_Text_SirenSpliced:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You twist the new cable onto the\n"
 	.string "old terminals and shut the box.\l"
-	.string "Up on the horn, the red beacon\n"
+	.string "Up on the horn, the red beacon\l"
 	.string "starts to blink.$"
 
 Brineworks_Text_SirenOn:
@@ -1263,7 +1263,7 @@ Brineworks_EventScript_Band3Ask::
 Brineworks_Text_Band3Before:
 	.string "MAVIS: The trombone's under my\n"
 	.string "bed. I can't bring myself to open\l"
-	.string "the case. My brother tuned it\n"
+	.string "the case. My brother tuned it\l"
 	.string "last.$"
 
 Brineworks_Text_Band3Ask:
@@ -1321,19 +1321,19 @@ Brineworks_EventScript_ClockStopped::
 Brineworks_Text_ClockStopped:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the wall hangs the\n"
 	.string "pumping-station clock. Its hands\l"
-	.string "are stopped at 3:12, rusted where\n"
+	.string "are stopped at 3:12, rusted where\l"
 	.string "they stand.$"
 
 Brineworks_Text_ClockWind:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
 	.string "{PLAYER} fits IVO's winding key\l"
-	.string "and turns it, slowly, until the\n"
+	.string "and turns it, slowly, until the\l"
 	.string "spring takes.$"
 
 Brineworks_Text_ClockStarted:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Tick. Tick. Tick. The\n"
 	.string "pumping-station clock of the\l"
-	.string "BRINEWORKS is going again. It\n"
+	.string "BRINEWORKS is going again. It\l"
 	.string "reads {STR_VAR_1}.$"
 
 Brineworks_Text_ClockGoing:

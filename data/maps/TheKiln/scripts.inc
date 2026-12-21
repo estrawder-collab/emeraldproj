@@ -326,13 +326,13 @@ TheKiln_EventScript_Photo::
 TheKiln_Text_PhotoOpen:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
 	.string "seams. LANTERN PRESS is stamped\l"
-	.string "on the flap. Inside, one\n"
+	.string "on the flap. Inside, one\l"
 	.string "photograph, sealed in a sleeve.$"
 
 TheKiln_Text_PhotoShows:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Foundry crews sitting on a roof\n"
 	.string "at sunset, sharing one flask,\l"
-	.string "faces black with soot and\n"
+	.string "faces black with soot and\l"
 	.string "grinning.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}On the back, in pencil: “KILN\n"
 	.string "ROW, END OF SHIFT. INES, for the\l"
@@ -374,7 +374,7 @@ TheKiln_Text_Tf2GlassblowerBurn:
 TheKiln_Text_Tf2GlassblowerSeal:
 	.string "GLASSBLOWER: FERN tested my\n"
 	.string "glass. Too hot to sell! I'm\l"
-	.string "making clear glass from shipped\n"
+	.string "making clear glass from shipped\l"
 	.string "sand now. It's dull. I love it.$"
 
 TheKiln_EventScript_Tf2FoundryKid::
@@ -407,7 +407,7 @@ TheKiln_Text_Tf2FoundryKidBurn:
 TheKiln_Text_Tf2FoundryKidSeal:
 	.string "BOY: The night furnace is shut\n"
 	.string "for good! Dad's home for dinner\l"
-	.string "every day. It's weird. Good\n"
+	.string "every day. It's weird. Good\l"
 	.string "weird.$"
 
 @ <<< townsfolk2
@@ -456,7 +456,7 @@ TheKiln_Text_BarterTegPitch:
 	.string "need good plate. There's none.\p"
 	.string "A METAL COAT! That'll make three\n"
 	.string "pairs. Here, CHARCOAL from the\l"
-	.string "night furnace. Burns hotter than\n"
+	.string "night furnace. Burns hotter than\l"
 	.string "anything.$"
 
 TheKiln_Text_BarterTegThanks:
@@ -533,7 +533,7 @@ TheKiln_EventScript_RadioEsmeNo::
 TheKiln_Text_RadioEsmePitch:
 	.string "ESME: A tuning coil, wound by\n"
 	.string "hand. Copper's dear since HALCYON\l"
-	.string "took the yards. ¥1500 and it's\n"
+	.string "took the yards. ¥1500 and it's\l"
 	.string "yours.$"
 
 TheKiln_Text_RadioEsmeGot:
@@ -679,7 +679,7 @@ TheKiln_EventScript_SirenOn::
 TheKiln_Text_SirenDead:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON civil-defence siren on\n"
 	.string "a rusted pole. Its junction box\l"
-	.string "hangs open. Someone cut the\n"
+	.string "hangs open. Someone cut the\l"
 	.string "cables, neatly, with bolt\l"
 	.string "cutters.$"
 
@@ -693,7 +693,7 @@ TheKiln_Text_SirenAsk:
 TheKiln_Text_SirenSpliced:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You twist the new cable onto the\n"
 	.string "old terminals and shut the box.\l"
-	.string "Up on the horn, the red beacon\n"
+	.string "Up on the horn, the red beacon\l"
 	.string "starts to blink.$"
 
 TheKiln_Text_SirenOn:
@@ -739,7 +739,7 @@ TheKiln_EventScript_Band2Ask::
 TheKiln_Text_Band2Before:
 	.string "KIT: I was the drummer. Fourteen,\n"
 	.string "the youngest they ever had. I\l"
-	.string "keep time on the furnace pipes\n"
+	.string "keep time on the furnace pipes\l"
 	.string "now.$"
 
 TheKiln_Text_Band2Ask:
@@ -802,7 +802,7 @@ TheKiln_Text_ClockStopped:
 TheKiln_Text_ClockWind:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
 	.string "{PLAYER} fits IVO's winding key\l"
-	.string "and turns it, slowly, until the\n"
+	.string "and turns it, slowly, until the\l"
 	.string "spring takes.$"
 
 TheKiln_Text_ClockStarted:

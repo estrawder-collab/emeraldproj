@@ -361,7 +361,7 @@ Lanternrow_Text_LetterHand:
 Lanternrow_Text_LetterRead:
 	.string "ODELL: Tomas... that's his\n"
 	.string "writing. “Home Thursday, Ma. They\l"
-	.string "have us on doubles till the vents\n"
+	.string "have us on doubles till the vents\l"
 	.string "are fixed. Save me some pie.”\p"
 	.string "He never came home that Thursday.\n"
 	.string "Eight years I've been saving him\l"
@@ -612,7 +612,7 @@ Lanternrow_Text_DispatcherJob3:
 	.string "JUNE: Today's job for the PRESS:\p"
 	.string "THE KILN wants a FIRE-type\n"
 	.string "POKéMON to relight a cold\l"
-	.string "furnace. Show me one and I'll\n"
+	.string "furnace. Show me one and I'll\l"
 	.string "vouch for you.$"
 
 Lanternrow_Text_DispatcherNeed3:
@@ -852,11 +852,11 @@ Lanternrow_Text_InesIntro:
 	.string "Before.\p"
 	.string "The week of 03:12 I printed a\n"
 	.string "whole year of CINDERHALL for a\l"
-	.string "special edition. Weddings,\n"
+	.string "special edition. Weddings,\l"
 	.string "markets, the fair, the trains.\p"
 	.string "The prints went out on the\n"
 	.string "evacuation buses in courier\l"
-	.string "satchels. The buses dumped their\n"
+	.string "satchels. The buses dumped their\l"
 	.string "loads to fit more people.\p"
 	.string "I don't blame them. But the\n"
 	.string "satchels are still out there\l"
@@ -868,7 +868,7 @@ Lanternrow_Text_InesIntro:
 Lanternrow_Text_InesThank0:
 	.string "INES: The high line, six in the\n"
 	.string "morning. My husband's on that\l"
-	.string "train, fourth window. He always\n"
+	.string "train, fourth window. He always\l"
 	.string "waved.\p"
 	.string "INES: Thank you. Take this. It's\n"
 	.string "not much against what this is\l"
@@ -893,7 +893,7 @@ Lanternrow_Text_InesThank2:
 Lanternrow_Text_InesThank3:
 	.string "INES: The north road on a Friday.\n"
 	.string "That bus was full of kids going\l"
-	.string "to camp. They got back on Sunday.\n"
+	.string "to camp. They got back on Sunday.\l"
 	.string "They were lucky.\p"
 	.string "INES: Thank you. Take this. It's\n"
 	.string "not much against what this is\l"
@@ -902,7 +902,7 @@ Lanternrow_Text_InesThank3:
 Lanternrow_Text_InesThank4:
 	.string "INES: The sea wall. You could see\n"
 	.string "the bottom then. The twins are in\l"
-	.string "this one, I think. Somewhere in\n"
+	.string "this one, I think. Somewhere in\l"
 	.string "the splash.\p"
 	.string "INES: Thank you. Take this. It's\n"
 	.string "not much against what this is\l"
@@ -958,7 +958,7 @@ Lanternrow_Text_InesFinal:
 	.string "what we're building back to.\p"
 	.string "My SMEARGLE kept my darkroom\n"
 	.string "company for twenty years. It\l"
-	.string "wants to paint the new city. I\n"
+	.string "wants to paint the new city. I\l"
 	.string "think it should go with you.$"
 
 Lanternrow_Text_InesGotSmeargle:
@@ -976,7 +976,7 @@ Lanternrow_Text_InesNoRoom:
 Lanternrow_Text_InesDone:
 	.string "INES: People stop at the window\n"
 	.string "every day. Some of them cry. Most\l"
-	.string "of them point and say, “That was\n"
+	.string "of them point and say, “That was\l"
 	.string "my street.”$"
 
 @ <<< photos
@@ -1005,7 +1005,7 @@ Lanternrow_EventScript_Toy::
 Lanternrow_Text_ToyLook:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A SWABLU doll, half buried. Its\n"
 	.string "cotton wings are grey with ash.\l"
-	.string "Somebody sewed a little heart on\n"
+	.string "Somebody sewed a little heart on\l"
 	.string "its chest.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A name tag is sewn on its foot:\n"
 	.string "“AMARA. INFANT CLASS. If found,\l"
@@ -1058,11 +1058,11 @@ Lanternrow_EventScript_BarterSorelFull::
 Lanternrow_Text_BarterSorelPitch:
 	.string "SOREL: The PRESS runs on my ink\n"
 	.string "and my ink runs on soot. Good\l"
-	.string "soot. Not ash. Ash makes grey\n"
+	.string "soot. Not ash. Ash makes grey\l"
 	.string "ink.\p"
 	.string "CHARCOAL? From the KILN? That's\n"
 	.string "black for a month of editions.\l"
-	.string "Take this SILK SCARF, it's the\n"
+	.string "Take this SILK SCARF, it's the\l"
 	.string "old typesetting cloth.$"
 
 Lanternrow_Text_BarterSorelThanks:
@@ -1132,9 +1132,9 @@ Lanternrow_EventScript_RadioWynWant::
 Lanternrow_Text_RadioWynPitch:
 	.string "WYN: I've got a dial, glass face\n"
 	.string "and all. But I want something\l"
-	.string "first. Show me an ELECTRIC\n"
+	.string "first. Show me an ELECTRIC\l"
 	.string "POKéMON. I haven't seen a spark\l"
-	.string "that wasn't a fire in eight\n"
+	.string "that wasn't a fire in eight\l"
 	.string "years.$"
 
 Lanternrow_Text_RadioWynAfter:
@@ -1249,12 +1249,12 @@ Lanternrow_Text_StakeRaineEarly:
 Lanternrow_Text_StakeRaineIntro:
 	.string "RAINE: You work with the PRESS?\n"
 	.string "Then hear this. I was on\l"
-	.string "HALCYON's Renewal survey. Six\n"
+	.string "HALCYON's Renewal survey. Six\l"
 	.string "stakes around the road, each one\l"
 	.string "tagged with what we measured.\p"
 	.string "HALCYON filed all six as SAFE. I\n"
 	.string "want the real tags. But my old\l"
-	.string "crew were careful: each stake\n"
+	.string "crew were careful: each stake\l"
 	.string "only tells you where the next one\l"
 	.string "is. Read them in order.$"
 
@@ -1294,7 +1294,7 @@ Lanternrow_Text_StakeRainePay:
 	.string "mSv/h, 1.4 mSv/h.\p"
 	.string "Every one of them over the limit.\n"
 	.string "Every one of them filed SAFE. The\l"
-	.string "PRESS gets this tonight. Take\n"
+	.string "PRESS gets this tonight. Take\l"
 	.string "these. I don't need HALCYON's pay\l"
 	.string "any more.$"
 
@@ -1400,7 +1400,7 @@ Lanternrow_EventScript_SirenOn::
 Lanternrow_Text_SirenDead:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON civil-defence siren on\n"
 	.string "a rusted pole. Its junction box\l"
-	.string "hangs open. Someone cut the\n"
+	.string "hangs open. Someone cut the\l"
 	.string "cables, neatly, with bolt\l"
 	.string "cutters.$"
 
@@ -1414,7 +1414,7 @@ Lanternrow_Text_SirenAsk:
 Lanternrow_Text_SirenSpliced:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You twist the new cable onto the\n"
 	.string "old terminals and shut the box.\l"
-	.string "Up on the horn, the red beacon\n"
+	.string "Up on the horn, the red beacon\l"
 	.string "starts to blink.$"
 
 Lanternrow_Text_SirenOn:
@@ -1454,7 +1454,7 @@ Lanternrow_Text_GlassOpen:
 Lanternrow_Text_GlassShows:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
 	.string "of stained glass: a printing\l"
-	.string "press with lanterns hung from its\n"
+	.string "press with lanterns hung from its\l"
 	.string "frame, the paper coming off white\l"
 	.string "as milk.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
@@ -1642,7 +1642,7 @@ Lanternrow_EventScript_PimDone::
 Lanternrow_Text_PimIntro:
 	.string "PIM: Do you know what this square\n"
 	.string "was, before? The bandstand. Every\l"
-	.string "Founders' Day, the CIVIC BAND\n"
+	.string "Founders' Day, the CIVIC BAND\l"
 	.string "played here till the lamps came\l"
 	.string "on.\p"
 	.string "Nobody has played since 03:12.\n"
@@ -1654,7 +1654,7 @@ Lanternrow_Text_PimIntro:
 Lanternrow_Text_PimIntroYes:
 	.string "PIM: Bless you. They're scattered\n"
 	.string "all over now. A tuba in SALTGATE,\l"
-	.string "a cornet in RUSTLINE, a drummer\n"
+	.string "a cornet in RUSTLINE, a drummer\l"
 	.string "in THE KILN...\p"
 	.string "A trombone in the BRINEWORKS, a\n"
 	.string "clarinet in the OLD QUARTER, and\l"
@@ -1753,19 +1753,19 @@ Lanternrow_Text_PimFinal:
 Lanternrow_Text_PimConcert:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The CIVIC BAND plays in the\n"
 	.string "square for the first time in\l"
-	.string "eight years. The tuba is flat.\n"
+	.string "eight years. The tuba is flat.\l"
 	.string "The cornet cracks on the high\l"
 	.string "note. Nobody cares.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Windows open all down the road.\n"
 	.string "Somebody starts to read the names\l"
-	.string "over the music. Then everyone\n"
+	.string "over the music. Then everyone\l"
 	.string "does.$"
 
 Lanternrow_Text_PimAfter:
 	.string "PIM: ...Thank you. Truly.\p"
 	.string "PIM: The band had a mascot once.\n"
 	.string "An ALTARIA that sang along,\l"
-	.string "badly. Her grandchild still nests\n"
+	.string "badly. Her grandchild still nests\l"
 	.string "on the bandstand.\p"
 	.string "PIM: She heard the music and came\n"
 	.string "down. I think she'd rather sing\l"
@@ -1835,7 +1835,7 @@ Lanternrow_Text_ClockStopped:
 Lanternrow_Text_ClockWind:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
 	.string "{PLAYER} fits IVO's winding key\l"
-	.string "and turns it, slowly, until the\n"
+	.string "and turns it, slowly, until the\l"
 	.string "spring takes.$"
 
 Lanternrow_Text_ClockStarted:
@@ -1987,7 +1987,7 @@ Lanternrow_EventScript_InesSafariGive::
 Lanternrow_Text_InesSafariIntro:
 	.string "INES: Before you go: the PRESS\n"
 	.string "wants pictures of the POKeMON\l"
-	.string "coming back to the roads. Proof\n"
+	.string "coming back to the roads. Proof\l"
 	.string "the city's alive.\p"
 	.string "I can't be everywhere. Take my\n"
 	.string "spare camera.$"
@@ -1995,7 +1995,7 @@ Lanternrow_Text_InesSafariIntro:
 Lanternrow_Text_InesSafariHow:
 	.string "INES: Twelve on my list, one or\n"
 	.string "two for every stretch of road.\l"
-	.string "Face a wild POKeMON and use the\n"
+	.string "Face a wild POKeMON and use the\l"
 	.string "camera, from the BAG or SELECT.\p"
 	.string "Start with {STR_VAR_1}, on\n"
 	.string "{STR_VAR_2}. I pay for every new\l"

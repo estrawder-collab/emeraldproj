@@ -286,7 +286,7 @@ OldHighway_EventScript_GaleDone::
 OldHighway_Text_GaleIntro:
 	.string "GALE: This is where my HAL went\n"
 	.string "off the road. Last mail van out\l"
-	.string "of CINDERHALL, the night of\n"
+	.string "of CINDERHALL, the night of\l"
 	.string "03:12.\p"
 	.string "I come out here every year. This\n"
 	.string "time I found his satchel, wedged\l"
@@ -304,7 +304,7 @@ OldHighway_Text_GaleGot:
 OldHighway_Text_GaleGo:
 	.string "GALE: Seven of them go to people\n"
 	.string "still in the burn zone. The\l"
-	.string "eighth... read the address and\n"
+	.string "eighth... read the address and\l"
 	.string "you'll see.\p"
 	.string "HAL always said a letter isn't\n"
 	.string "finished until somebody reads it.$"
@@ -376,7 +376,7 @@ OldHighway_EventScript_Photo::
 OldHighway_Text_PhotoOpen:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
 	.string "seams. LANTERN PRESS is stamped\l"
-	.string "on the flap. Inside, one\n"
+	.string "on the flap. Inside, one\l"
 	.string "photograph, sealed in a sleeve.$"
 
 OldHighway_Text_PhotoShows:
@@ -422,7 +422,7 @@ OldHighway_Text_Tf2HitcherBurn:
 OldHighway_Text_Tf2HitcherSeal:
 	.string "HITCHER: Got a ride yesterday,\n"
 	.string "first in a year. Nice fellow. I\l"
-	.string "got out here to wait for another,\n"
+	.string "got out here to wait for another,\l"
 	.string "just to feel it again.$"
 
 OldHighway_EventScript_Tf2Signpainter::
@@ -450,7 +450,7 @@ OldHighway_Text_Tf2Signpainter:
 OldHighway_Text_Tf2SignpainterBurn:
 	.string "SIGN PAINTER: The COVENANT asked\n"
 	.string "me to paint “NORTH” on\l"
-	.string "everything. Just “NORTH”. I did\n"
+	.string "everything. Just “NORTH”. I did\l"
 	.string "it. It pays.$"
 
 OldHighway_Text_Tf2SignpainterSeal:
@@ -651,7 +651,7 @@ OldHighway_EventScript_VigilLit::
 OldHighway_Text_VigilHolder:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
 	.string "into the ground at the toll\l"
-	.string "booth. The candle in it was never\n"
+	.string "booth. The candle in it was never\l"
 	.string "lit.$"
 
 OldHighway_Text_VigilNoCandle:
@@ -665,7 +665,7 @@ OldHighway_Text_VigilLighting:
 	.string "then stands up straight.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The night attendant kept the\n"
 	.string "barrier up and waved every car\l"
-	.string "through without a ticket. Then\n"
+	.string "through without a ticket. Then\l"
 	.string "the road burned.$"
 
 OldHighway_Text_VigilLit:
@@ -753,7 +753,7 @@ OldHighway_EventScript_Ghost::
 OldHighway_Text_Ghost:
 	.string "LIDA: I wrote my name, you know.\n"
 	.string "On the wall, low down, where I\l"
-	.string "could reach. In the chapel under\n"
+	.string "could reach. In the chapel under\l"
 	.string "the ossuary.\p"
 	.string "Will you go and read it? Then\n"
 	.string "someone will have.$"

@@ -863,7 +863,7 @@ SaltgateDocks_EventScript_BrigidDone::
 SaltgateDocks_Text_BrigidIntro:
 	.string "BRIGID: The night of 03:12 the\n"
 	.string "buses came for the people. Not\l"
-	.string "the animals. “No room,” they\n"
+	.string "the animals. “No room,” they\l"
 	.string "said.\p"
 	.string "Families tied their POKéMON to\n"
 	.string "the fences with notes. Address,\l"
@@ -873,7 +873,7 @@ SaltgateDocks_Text_BrigidIntro:
 	.string "walks into SALTGATE.\p"
 	.string "Six of them are still out there.\n"
 	.string "I know their names from the\l"
-	.string "posters. My legs won't do the\n"
+	.string "posters. My legs won't do the\l"
 	.string "roads any more.\p"
 	.string "You're heading into the burn zone\n"
 	.string "anyway. Take some of my tags.$"
@@ -892,7 +892,7 @@ SaltgateDocks_Text_BrigidGo:
 SaltgateDocks_Text_BrigidThank0:
 	.string "BRIGID: BISCUIT! The HALE girl\n"
 	.string "drew pictures of him on every\l"
-	.string "poster. He walked in this\n"
+	.string "poster. He walked in this\l"
 	.string "morning, bold as brass.$"
 
 SaltgateDocks_Text_BrigidThank1:
@@ -908,7 +908,7 @@ SaltgateDocks_Text_BrigidThank2:
 SaltgateDocks_Text_BrigidThank3:
 	.string "BRIGID: PIP came in. KESTREL...\n"
 	.string "OLD CINDERHALL. I checked the\l"
-	.string "lists. There's nobody left at\n"
+	.string "lists. There's nobody left at\l"
 	.string "that address.$"
 
 SaltgateDocks_Text_BrigidThank4:
@@ -973,7 +973,7 @@ SaltgateDocks_Text_BrigidPipBye:
 SaltgateDocks_Text_BrigidNoRoom:
 	.string "BRIGID: You haven't got room for\n"
 	.string "PIP. Make some, and come back.\l"
-	.string "PIP will wait. PIP's good at\n"
+	.string "PIP will wait. PIP's good at\l"
 	.string "waiting.$"
 
 SaltgateDocks_Text_BrigidDone:
@@ -1018,7 +1018,7 @@ SaltgateDocks_Text_BarterCullPitch:
 	.string "One.\p"
 	.string "This PEARL came out of it this\n"
 	.string "morning. I can't eat a pearl. You\l"
-	.string "take it. Somebody up the line\n"
+	.string "take it. Somebody up the line\l"
 	.string "will want it.$"
 
 SaltgateDocks_Text_BarterCullDone:
@@ -1073,7 +1073,7 @@ SaltgateDocks_EventScript_Band0Ask::
 SaltgateDocks_Text_Band0Before:
 	.string "OLA: I had a tuba once. Sold it\n"
 	.string "for a month's rent the winter\l"
-	.string "after the fire. Didn't miss it.\n"
+	.string "after the fire. Didn't miss it.\l"
 	.string "Much.$"
 
 SaltgateDocks_Text_Band0Ask:
@@ -1084,7 +1084,7 @@ SaltgateDocks_Text_Band0Ask:
 SaltgateDocks_Text_Band0Join:
 	.string "OLA: PIM wants the band back?\n"
 	.string "...The pawnshop still has my\l"
-	.string "tuba. I check every week. I'll\n"
+	.string "tuba. I check every week. I'll\l"
 	.string "get it out.$"
 
 SaltgateDocks_Text_Band0Gone:
@@ -1136,7 +1136,7 @@ SaltgateDocks_Text_ClockStopped:
 SaltgateDocks_Text_ClockWind:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
 	.string "{PLAYER} fits IVO's winding key\l"
-	.string "and turns it, slowly, until the\n"
+	.string "and turns it, slowly, until the\l"
 	.string "spring takes.$"
 
 SaltgateDocks_Text_ClockStarted:
@@ -1186,19 +1186,19 @@ SaltgateDocks_EventScript_MarketBryonySeal::
 SaltgateDocks_Text_MarketBryonyBefore:
 	.string "BRYONY: First catch I've sold\n"
 	.string "here in eight years. Mackerel.\l"
-	.string "Nothing glows. I checked them\n"
+	.string "Nothing glows. I checked them\l"
 	.string "twice with a borrowed counter.$"
 
 SaltgateDocks_Text_MarketBryonyBurn:
 	.string "BRYONY: The Covenant buys my fish\n"
 	.string "now and burns the bones at the\l"
-	.string "hearth. Odd, but they pay in\n"
+	.string "hearth. Odd, but they pay in\l"
 	.string "coin.$"
 
 SaltgateDocks_Text_MarketBryonySeal:
 	.string "BRYONY: The harbour master says\n"
 	.string "the bay's clean down to the\l"
-	.string "seabed. My nets came up full this\n"
+	.string "seabed. My nets came up full this\l"
 	.string "morning!$"
 
 SaltgateDocks_EventScript_MarketOtto::
@@ -1233,7 +1233,7 @@ SaltgateDocks_Text_MarketOttoBurn:
 SaltgateDocks_Text_MarketOttoSeal:
 	.string "OTTO: I've planted an orange tree\n"
 	.string "in Gardenshade. FERN says the\l"
-	.string "soil will take it. Ten years and\n"
+	.string "soil will take it. Ten years and\l"
 	.string "it's Saltgate fruit.$"
 
 SaltgateDocks_EventScript_MarketWen::
@@ -1258,7 +1258,7 @@ SaltgateDocks_EventScript_MarketWenSeal::
 SaltgateDocks_Text_MarketWenBefore:
 	.string "WEN: Pots from the Kiln's clay.\n"
 	.string "BRAM fires them for me in the\l"
-	.string "gym's furnace when no one's\n"
+	.string "gym's furnace when no one's\l"
 	.string "battling.$"
 
 SaltgateDocks_Text_MarketWenBurn:
@@ -1269,7 +1269,7 @@ SaltgateDocks_Text_MarketWenBurn:
 SaltgateDocks_Text_MarketWenSeal:
 	.string "WEN: Planters! Everyone wants\n"
 	.string "planters. The whole city wants\l"
-	.string "something green on the\n"
+	.string "something green on the\l"
 	.string "windowsill.$"
 
 SaltgateDocks_EventScript_MarketSalim::
@@ -1294,7 +1294,7 @@ SaltgateDocks_EventScript_MarketSalimSeal::
 SaltgateDocks_Text_MarketSalimBefore:
 	.string "SALIM: Rugs from the Brineworks\n"
 	.string "looms. The twins' grandmother\l"
-	.string "still weaves. Feel that. Not a\n"
+	.string "still weaves. Feel that. Not a\l"
 	.string "single scorch mark.$"
 
 SaltgateDocks_Text_MarketSalimBurn:
@@ -1329,7 +1329,7 @@ SaltgateDocks_EventScript_MarketShopper1Seal::
 SaltgateDocks_Text_MarketShopper1Before:
 	.string "SHOPPER: I came down from\n"
 	.string "Rustline just to walk round a\l"
-	.string "market again. I didn't even bring\n"
+	.string "market again. I didn't even bring\l"
 	.string "money.$"
 
 SaltgateDocks_Text_MarketShopper1Burn:
@@ -1398,7 +1398,7 @@ SaltgateDocks_Text_MarketGramBurn:
 SaltgateDocks_Text_MarketGramSeal:
 	.string "GRAM: Hammers and chisels. Half\n"
 	.string "the Spire district is being\l"
-	.string "rebuilt by hand. I can't make\n"
+	.string "rebuilt by hand. I can't make\l"
 	.string "them fast enough.$"
 
 SaltgateDocks_EventScript_MarketShopper2::

@@ -900,7 +900,7 @@ OldCinderhall_EventScript_RebuildStage0Give::
 OldCinderhall_Text_RebuildDoneSeal0:
 	.string "ROSALIND: The tow trucks came at\n"
 	.string "dawn. Every wreck, every burnt\l"
-	.string "thicket, gone. You can see the\n"
+	.string "thicket, gone. You can see the\l"
 	.string "street now!$"
 
 OldCinderhall_Text_RebuildDoneBurn0:
@@ -930,7 +930,7 @@ OldCinderhall_EventScript_RebuildStage1Give::
 OldCinderhall_Text_RebuildDoneSeal1:
 	.string "ROSALIND: Grass seed in every\n"
 	.string "yard, and the first flowers\l"
-	.string "already. GARDENSHADE sent the\n"
+	.string "already. GARDENSHADE sent the\l"
 	.string "seed. FERN says hello.$"
 
 OldCinderhall_Text_RebuildDoneBurn1:
@@ -989,13 +989,13 @@ OldCinderhall_EventScript_RebuildStage3Give::
 OldCinderhall_Text_RebuildDoneSeal3:
 	.string "ROSALIND: That's it. That's the\n"
 	.string "last of it. OLD CINDERHALL is a\l"
-	.string "town again. Not what it was.\n"
+	.string "town again. Not what it was.\l"
 	.string "Something new. Ours.$"
 
 OldCinderhall_Text_RebuildDoneBurn3:
 	.string "ASHFORD: The shrine is raised.\n"
 	.string "The memorial burns with candles\l"
-	.string "that will never go out. The ash\n"
+	.string "that will never go out. The ash\l"
 	.string "is honoured.$"
 
 OldCinderhall_Text_RebuildStageSeal3:
@@ -1017,7 +1017,7 @@ OldCinderhall_EventScript_RebuildDoneBurn::
 OldCinderhall_Text_RebuildIntroSeal:
 	.string "ROSALIND: LANTERN PRESS\n"
 	.string "rebuilding committee. We're\l"
-	.string "bringing OLD CINDERHALL back, one\n"
+	.string "bringing OLD CINDERHALL back, one\l"
 	.string "street at a time.\p"
 	.string "Money helps. So do valuables:\n"
 	.string "nuggets, pearls, relics. We sell\l"
@@ -1026,7 +1026,7 @@ OldCinderhall_Text_RebuildIntroSeal:
 OldCinderhall_Text_RebuildIntroBurn:
 	.string "ASHFORD: The Covenant raises a\n"
 	.string "shrine here, where the fire first\l"
-	.string "answered. Every gift feeds the\n"
+	.string "answered. Every gift feeds the\l"
 	.string "flame.\p"
 	.string "Coin, or treasures: nuggets,\n"
 	.string "pearls, old relics. The faithful\l"
@@ -1082,7 +1082,7 @@ OldCinderhall_EventScript_RebuildSweeper::
 OldCinderhall_EventScript_RebuildSweeperText:
 	.string "NEIGHBOUR: I swept this step\n"
 	.string "every morning for twenty years.\l"
-	.string "Eight years off. My arm\n"
+	.string "Eight years off. My arm\l"
 	.string "remembers.$"
 
 OldCinderhall_EventScript_RebuildKid::
@@ -1109,7 +1109,7 @@ OldCinderhall_EventScript_RebuildElder::
 OldCinderhall_EventScript_RebuildElderText:
 	.string "ELDER: Four hundred and twelve\n"
 	.string "names on that stone. Tonight\l"
-	.string "there are lights in the windows\n"
+	.string "there are lights in the windows\l"
 	.string "again. Both are true.$"
 
 OldCinderhall_EventScript_RebuildFiddler::

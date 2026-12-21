@@ -1022,6 +1022,14 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   cell are dropped and re-placed by their generator; gen_crew.free_spot reads each kit's floor). Headless: FORGET, NICKNAMES
   SKIP vs ASK, raft boarding with one press, the whole school round (wrong answer, locked lesson at story 23, graduation),
   check_maps / check_reach on all halls clean. Regression rerun paused by the user (x6 copy in the scratch play folder).
+- Done: ROUND 34 (Dec 2026, playtest: side-quest lines cut off mid sentence). gen_letters.py's wrapper (used by the Last Post,
+  the Strays, the band, the clocks, the market people and other side quests) ended line 3 of a box with \n instead of \l,
+  so after the scroll the third line printed below the window and was never seen. Fixed in the wrapper (\n only after a
+  box's first line, \l after every other) and in place in 37 files (260 breaks) by `tools/ashen/check_text.py --fix-thirds`.
+  check_text.py reads every labelled .string block of our maps, data/scripts and data/text the way the field message box
+  shows it (27 tiles = 216 px, two lines, FONT_NORMAL; {PLAYER} / {STR_VAR_n} counted as 7 wide capitals) and reports WIDE
+  (line cut off at the edge), THIRD (a hidden third line), NOEND (no '$') and EMPTY boxes; `--all` adds vanilla maps
+  (only unreachable vanilla findings remain). RUN IT AFTER ANY TEXT GENERATOR. Headless: Brigid's intro reads in full.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1722,6 +1730,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   party decrypted, battle, last message, nearby objects, script pointer = global ScriptContext at script.o .bss + 8,
   resolve it with pokeemerald.map) into AshenReports/. It ships in the tester kit's "Bug Reporter" folder: copy the
   new one there each build. Tested against headless RAM dumps with a mocked BizHawk API (overworld + wild battle).
+- `check_text.py [--all] [--fix-thirds]` — message-box check of every script text (see ROUND 34).
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`

@@ -333,7 +333,7 @@ Skyway_Text_LetterRead:
 	.string "line, 03:00 to 07:00.”\p"
 	.string "If this had reached me, I'd have\n"
 	.string "been on the line when it went.\l"
-	.string "HAL's crash saved my life and I\n"
+	.string "HAL's crash saved my life and I\l"
 	.string "never knew.$"
 
 Skyway_Text_LetterAfter:
@@ -375,7 +375,7 @@ Skyway_EventScript_Photo::
 Skyway_Text_PhotoOpen:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
 	.string "seams. LANTERN PRESS is stamped\l"
-	.string "on the flap. Inside, one\n"
+	.string "on the flap. Inside, one\l"
 	.string "photograph, sealed in a sleeve.$"
 
 Skyway_Text_PhotoShows:
@@ -417,7 +417,7 @@ Skyway_Text_Tf2Conductor:
 Skyway_Text_Tf2ConductorBurn:
 	.string "RETIRED CONDUCTOR: They're\n"
 	.string "scrapping the line for the\l"
-	.string "COVENANT forges. I go and watch.\n"
+	.string "COVENANT forges. I go and watch.\l"
 	.string "Somebody should.$"
 
 Skyway_Text_Tf2ConductorSeal:
@@ -491,7 +491,7 @@ Skyway_EventScript_RadioTeoIdle::
 Skyway_Text_RadioTeoPitch:
 	.string "TEO: An aerial? The pylon by the\n"
 	.string "lookout still has one. Hold on.\l"
-	.string "...There. It's bent, but it'll\n"
+	.string "...There. It's bent, but it'll\l"
 	.string "pull in LANTERN 88 from the top\l"
 	.string "of the CORE.$"
 
@@ -712,11 +712,11 @@ Skyway_Text_TamsinEarly:
 Skyway_Text_TamsinIntro:
 	.string "SIRENWRIGHT TAMSIN. I kept\n"
 	.string "CINDERHALL's warning sirens for\l"
-	.string "HALCYON. Every one of them, every\n"
+	.string "HALCYON. Every one of them, every\l"
 	.string "week, for eleven years.\p"
 	.string "The night of 03:12 I was told to\n"
 	.string "take the evening off. “Routine\l"
-	.string "maintenance.” The sirens never\n"
+	.string "maintenance.” The sirens never\l"
 	.string "sounded.\p"
 	.string "I went round after. Every\n"
 	.string "junction box cut. Neatly. Bolt\l"
@@ -732,14 +732,14 @@ Skyway_Text_TamsinGotCable:
 Skyway_Text_TamsinIntro2:
 	.string "SIRENWRIGHT TAMSIN: RUSTLINE,\n"
 	.string "GARDENSHADE, THE KILN,\l"
-	.string "LANTERNROW, the BRINEWORKS, the\n"
+	.string "LANTERNROW, the BRINEWORKS, the\l"
 	.string "OLD QUARTER. Come back and tell\l"
 	.string "me.$"
 
 Skyway_Text_TamsinThank0:
 	.string "SIRENWRIGHT TAMSIN: RUSTLINE. The\n"
 	.string "rail yard had the loudest horn in\l"
-	.string "the city. You could hear it in\n"
+	.string "the city. You could hear it in\l"
 	.string "SALTGATE.\p"
 	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
 	.string "parts, mostly. Take them.$"
@@ -761,7 +761,7 @@ Skyway_Text_TamsinThank2:
 Skyway_Text_TamsinThank3:
 	.string "SIRENWRIGHT TAMSIN: LANTERNROW.\n"
 	.string "The PRESS printed the siren\l"
-	.string "timetable every week. Nobody\n"
+	.string "timetable every week. Nobody\l"
 	.string "printed the last one.\p"
 	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
 	.string "parts, mostly. Take them.$"
@@ -769,7 +769,7 @@ Skyway_Text_TamsinThank3:
 Skyway_Text_TamsinThank4:
 	.string "SIRENWRIGHT TAMSIN: The\n"
 	.string "BRINEWORKS. The harbour crews\l"
-	.string "would have had time to get the\n"
+	.string "would have had time to get the\l"
 	.string "boats out.\p"
 	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
 	.string "parts, mostly. Take them.$"
@@ -777,7 +777,7 @@ Skyway_Text_TamsinThank4:
 Skyway_Text_TamsinThank5:
 	.string "SIRENWRIGHT TAMSIN: The OLD\n"
 	.string "QUARTER. The cathedral bells rang\l"
-	.string "instead. Somebody had the sense\n"
+	.string "instead. Somebody had the sense\l"
 	.string "to.\p"
 	.string "SIRENWRIGHT TAMSIN: Here. Spare\n"
 	.string "parts, mostly. Take them.$"
@@ -820,7 +820,7 @@ Skyway_Text_TamsinFinal:
 Skyway_Text_TamsinAfterSound:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}All across CINDERHALL the sirens\n"
 	.string "wail together, rising and\l"
-	.string "falling, for a full minute. Then\n"
+	.string "falling, for a full minute. Then\l"
 	.string "silence.\p"
 	.string "SIRENWRIGHT TAMSIN: ...There. Now\n"
 	.string "everybody heard it.$"
@@ -861,9 +861,9 @@ Skyway_EventScript_Exhibit3::
 Skyway_Text_Exhibit3Open:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
 	.string "museum tag tied to the strap:\l"
-	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "PROPERTY OF THE CITY. Inside: a\l"
 	.string "miner's carbide lamp, the kind\l"
-	.string "the first pylon crews wore on the\n"
+	.string "the first pylon crews wore on the\l"
 	.string "cliffs.$"
 
 Skyway_Text_Exhibit3Shows:
@@ -912,7 +912,7 @@ Skyway_EventScript_Band5Ask::
 Skyway_Text_Band5Before:
 	.string "BEA: My glockenspiel's still on\n"
 	.string "the express. The bells rattle\l"
-	.string "when the wind gets up. I can hear\n"
+	.string "when the wind gets up. I can hear\l"
 	.string "it from here.$"
 
 Skyway_Text_Band5Ask:
@@ -923,7 +923,7 @@ Skyway_Text_Band5Ask:
 Skyway_Text_Band5Join:
 	.string "BEA: Then I'd better climb up and\n"
 	.string "get it before the wind takes it.\l"
-	.string "Tell the MAESTRO to save me a\n"
+	.string "Tell the MAESTRO to save me a\l"
 	.string "spot!$"
 
 Skyway_Text_Band5Gone:
@@ -976,7 +976,7 @@ Skyway_Text_ClockStopped:
 Skyway_Text_ClockWind:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The hands are stopped at 3:12.\n"
 	.string "{PLAYER} fits IVO's winding key\l"
-	.string "and turns it, slowly, until the\n"
+	.string "and turns it, slowly, until the\l"
 	.string "spring takes.$"
 
 Skyway_Text_ClockStarted:

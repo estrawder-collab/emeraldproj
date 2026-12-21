@@ -114,13 +114,13 @@ AshenCafe_Text_NoThanks:
 AshenCafe_Text_Hello:
 	.string "MARGO: THE LAST LANTERN! Hot food\n"
 	.string "for people who still go out\l"
-	.string "there. Everything on the board\n"
+	.string "there. Everything on the board\l"
 	.string "does you a bit of good.$"
 
 AshenCafe_Text_StillFull:
 	.string "MARGO: Still working off my\n"
 	.string "{STR_VAR_1}, I see. {STR_VAR_2}\l"
-	.string "steps left in you. Order another\n"
+	.string "steps left in you. Order another\l"
 	.string "and it takes over.$"
 
 AshenCafe_Text_What:
@@ -146,7 +146,7 @@ AshenCafe_Text_Ate2:
 	.string "CAKE.\p"
 	.string "MARGO: My nan swore by it.\n"
 	.string "Odd-coloured POKéMON turn up more\l"
-	.string "for the next 300 steps. Don't ask\n"
+	.string "for the next 300 steps. Don't ask\l"
 	.string "me how.$"
 
 AshenCafe_Text_Ate3:

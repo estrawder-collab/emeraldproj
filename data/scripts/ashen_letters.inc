@@ -17,7 +17,7 @@ AshenLetters_Text_LastIntro:
 AshenLetters_Text_LastAddress:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It's addressed to the {STR_VAR_1}\n"
 	.string "family, OLD CINDERHALL. There's\l"
-	.string "no house left to take it to. You\n"
+	.string "no house left to take it to. You\l"
 	.string "open it.$"
 
 AshenLetters_Text_LastLetter:

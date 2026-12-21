@@ -456,7 +456,7 @@ Glassfields_EventScript_Toy::
 Glassfields_Text_ToyLook:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A SKITTY doll, half buried. Sand\n"
 	.string "has got into the stitching. One\l"
-	.string "button eye is melted to a bead of\n"
+	.string "button eye is melted to a bead of\l"
 	.string "glass.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A name tag is sewn on its foot:\n"
 	.string "“BENJI. INFANT CLASS. If found,\l"
@@ -606,7 +606,7 @@ Glassfields_EventScript_VigilLit::
 Glassfields_Text_VigilHolder:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
 	.string "into the ground at the bus\l"
-	.string "shelter. The candle in it was\n"
+	.string "shelter. The candle in it was\l"
 	.string "never lit.$"
 
 Glassfields_Text_VigilNoCandle:
@@ -701,7 +701,7 @@ Glassfields_Text_GlassOpen:
 Glassfields_Text_GlassShows:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
 	.string "of stained glass: a dune at noon,\l"
-	.string "every grain a fleck of gold\n"
+	.string "every grain a fleck of gold\l"
 	.string "glass, a lizard sleeping in the\l"
 	.string "sun.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
@@ -760,7 +760,7 @@ Glassfields_EventScript_HettyGot0::
 Glassfields_Text_HettyGot0:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
 	.string "trowel scrapes something hard: a\l"
-	.string "spiral shell, set in the old\n"
+	.string "spiral shell, set in the old\l"
 	.string "rock.$"
 
 Glassfields_EventScript_HettyGot1::
@@ -781,7 +781,7 @@ Glassfields_EventScript_HettyGot2::
 Glassfields_Text_HettyGot2:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
 	.string "trowel scrapes something hard: a\l"
-	.string "lump of amber, set in the old\n"
+	.string "lump of amber, set in the old\l"
 	.string "rock.$"
 
 Glassfields_EventScript_HettyGot3::
@@ -822,7 +822,7 @@ Glassfields_EventScript_HettyGot6::
 Glassfields_Text_HettyGot6:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
 	.string "trowel scrapes something hard: an\l"
-	.string "armoured plate, set in the old\n"
+	.string "armoured plate, set in the old\l"
 	.string "rock.$"
 
 Glassfields_EventScript_HettyGot7::
@@ -843,7 +843,7 @@ Glassfields_EventScript_HettyGot8::
 Glassfields_Text_HettyGot8:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under the glass crust, your\n"
 	.string "trowel scrapes something hard: a\l"
-	.string "feathered imprint, set in the old\n"
+	.string "feathered imprint, set in the old\l"
 	.string "rock.$"
 
 Glassfields_EventScript_HettyGot9::
@@ -884,7 +884,7 @@ Glassfields_EventScript_HettyDug::
 Glassfields_Text_HettyAsk:
 	.string "HETTY: The heat that night\n"
 	.string "cracked the bedrock wide open.\l"
-	.string "Things in there nobody's seen for\n"
+	.string "Things in there nobody's seen for\l"
 	.string "a million years.\p"
 	.string "HETTY: I let one digger a day\n"
 	.string "into my crack. Want a go?$"
@@ -897,7 +897,7 @@ Glassfields_Text_HettyDig:
 Glassfields_Text_HettyAfter:
 	.string "HETTY: Not bad! Take it to the\n"
 	.string "GARDENSHADE LAB. FERN's got a\l"
-	.string "fossil doctor working out of the\n"
+	.string "fossil doctor working out of the\l"
 	.string "back now.$"
 
 Glassfields_Text_HettyNo:

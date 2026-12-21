@@ -618,7 +618,7 @@ TheCore_EventScript_TitanNo::
 TheCore_Text_TitanLook:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A {STR_VAR_1}, twice the size it\n"
 	.string "has any right to be. It has been\l"
-	.string "lying in the Core's heat for\n"
+	.string "lying in the Core's heat for\l"
 	.string "days, and the heat has gone into\l"
 	.string "it.$"
 

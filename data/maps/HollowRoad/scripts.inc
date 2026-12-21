@@ -245,7 +245,7 @@ HollowRoad_Text_WitnessNoted:
 HollowRoad_Text_WitnessPlain:
 	.string "NELL: Nobody's ever asked me\n"
 	.string "about that night. If somebody\l"
-	.string "came asking properly, with a\n"
+	.string "came asking properly, with a\l"
 	.string "notebook, I'd tell them.$"
 
 @ <<< inquiry
@@ -443,7 +443,7 @@ HollowRoad_EventScript_VigilLit::
 HollowRoad_Text_VigilHolder:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A burnt candle holder, pushed\n"
 	.string "into the ground at the chapel\l"
-	.string "step. The candle in it was never\n"
+	.string "step. The candle in it was never\l"
 	.string "lit.$"
 
 HollowRoad_Text_VigilNoCandle:
@@ -538,7 +538,7 @@ HollowRoad_Text_GlassOpen:
 HollowRoad_Text_GlassShows:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
 	.string "of stained glass: a ring of green\l"
-	.string "trees around a well, a white bird\n"
+	.string "trees around a well, a white bird\l"
 	.string "drinking at the rim.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
 	.string "WOOD. O.”$"

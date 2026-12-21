@@ -210,7 +210,7 @@ SaltgateDocks_PlayerFlat_Text_MonToolsAgain:
 SaltgateDocks_PlayerFlat_Text_Journal:
 	.string "And this notebook. My late\n"
 	.string "husband kept one for the PRESS.\l"
-	.string "Write down what you find out\n"
+	.string "Write down what you find out\l"
 	.string "there.\p"
 	.string "Somebody should.$"
 
@@ -323,7 +323,7 @@ SaltgateDocks_PlayerFlat_EventScript_DecorEnd::
 SaltgateDocks_PlayerFlat_Text_DecorIntro:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A DECOR CATALOGUE, dog-eared. The\n"
 	.string "landlady has circled “We\l"
-	.string "deliver!” in pencil and written\n"
+	.string "deliver!” in pencil and written\l"
 	.string "“ask me first” next to it.$"
 
 SaltgateDocks_PlayerFlat_Text_DecorWhich:

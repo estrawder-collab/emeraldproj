@@ -432,7 +432,7 @@ SpireRoad_Text_GlassOpen:
 SpireRoad_Text_GlassShows:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside, wrapped in felt, a panel\n"
 	.string "of stained glass: the Spire as it\l"
-	.string "was planned, a white tower on a\n"
+	.string "was planned, a white tower on a\l"
 	.string "hill, with no smoke anywhere.\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Scratched into the lead: “THE\n"
 	.string "HEIGHTS. O.”$"
@@ -478,9 +478,9 @@ SpireRoad_EventScript_Exhibit2::
 SpireRoad_Text_Exhibit2Open:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
 	.string "museum tag tied to the strap:\l"
-	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "PROPERTY OF THE CITY. Inside: a\l"
 	.string "rolled parchment in a tin tube:\l"
-	.string "the city charter, signed by forty\n"
+	.string "the city charter, signed by forty\l"
 	.string "founding families.$"
 
 SpireRoad_Text_Exhibit2Shows:
@@ -514,9 +514,9 @@ SpireRoad_EventScript_Exhibit4::
 SpireRoad_Text_Exhibit4Open:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A satchel tucked out of sight, a\n"
 	.string "museum tag tied to the strap:\l"
-	.string "PROPERTY OF THE CITY. Inside: a\n"
+	.string "PROPERTY OF THE CITY. Inside: a\l"
 	.string "faded school flag with a flame\l"
-	.string "stitched in the corner, signed by\n"
+	.string "stitched in the corner, signed by\l"
 	.string "a whole class.$"
 
 SpireRoad_Text_Exhibit4Shows:

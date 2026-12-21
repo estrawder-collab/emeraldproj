@@ -37,7 +37,7 @@ def text(label, paras):
         lines.append(cur)
         lines[0] = pre + lines[0]
         for i, l in enumerate(lines):
-            end = '$' if n == len(paras) - 1 and i == len(lines) - 1 else ('\\p' if i == len(lines) - 1 else ('\\n' if i % 2 == 0 else '\\l'))
+            end = '$' if n == len(paras) - 1 and i == len(lines) - 1 else ('\\p' if i == len(lines) - 1 else ('\\n' if i == 0 else '\\l'))
             out.append('\t.string "%s%s"\n' % (l, end))
     return '%s:\n%s\n' % (label, ''.join(out))
 

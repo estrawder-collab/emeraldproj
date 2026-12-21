@@ -1971,7 +1971,7 @@ AshenJournal_Text_Ch0E7:
 AshenJournal_Text_Ch0N7:
 	.string "To your family, posted the\n"
 	.string "evening before: the vents acting\l"
-	.string "up, nobody listening. Pancakes on\n"
+	.string "up, nobody listening. Pancakes on\l"
 	.string "Sunday.$"
 
 AshenJournal_Text_Ch0:
@@ -2013,7 +2013,7 @@ AshenJournal_Text_Ch1E4:
 AshenJournal_Text_Ch1N4:
 	.string "Three days after, the furnace\n"
 	.string "crews burned boxes of CORE\l"
-	.string "maintenance records. One page\n"
+	.string "maintenance records. One page\l"
 	.string "survived: FAILED.$"
 
 AshenJournal_Text_Ch1E5:
@@ -2029,7 +2029,7 @@ AshenJournal_Text_Ch1E6:
 AshenJournal_Text_Ch1N6:
 	.string "He knew. He went down there, came\n"
 	.string "back eight minutes after, and\l"
-	.string "nobody stopped him. Filed with\n"
+	.string "nobody stopped him. Filed with\l"
 	.string "the PRESS.$"
 
 AshenJournal_Text_Ch1:
@@ -2041,7 +2041,7 @@ AshenJournal_Text_Ch2E0:
 AshenJournal_Text_Ch2N0:
 	.string "Found in the wrecked CORE SHUTTLE\n"
 	.string "car in RUSTLINE: your dad's\l"
-	.string "night-shift maintenance ID. “THEY\n"
+	.string "night-shift maintenance ID. “THEY\l"
 	.string "KNEW” scratched on the back.$"
 
 AshenJournal_Text_Ch2E1:
@@ -2050,7 +2050,7 @@ AshenJournal_Text_Ch2E1:
 AshenJournal_Text_Ch2N1:
 	.string "VESPER's reading: your mom at the\n"
 	.string "console, trying to vent the CORE,\l"
-	.string "and your dad following her down\n"
+	.string "and your dad following her down\l"
 	.string "into the pit. The safeties locked\l"
 	.string "under “the DIRECTOR'S KEY.”$"
 
@@ -2089,7 +2089,7 @@ AshenJournal_Text_Ch2E6:
 AshenJournal_Text_Ch2N6:
 	.string "The CORE's control recorder,\n"
 	.string "cemented into a HALCYON crate:\l"
-	.string "your mom's last words, and the\n"
+	.string "your mom's last words, and the\l"
 	.string "order that overrode them.$"
 
 AshenJournal_Text_Ch2E7:
@@ -2125,7 +2125,7 @@ AshenJournal_Text_Ch3E2:
 AshenJournal_Text_Ch3N2:
 	.string "Shown by SISTER MAELIS in the\n"
 	.string "CATACOMBS: a manual override at\l"
-	.string "03:12, keyed by DIRECTOR'S KEY:\n"
+	.string "03:12, keyed by DIRECTOR'S KEY:\l"
 	.string "A. THANE.$"
 
 AshenJournal_Text_Ch3E3:
@@ -2152,7 +2152,7 @@ AshenJournal_Text_Ch4E0:
 AshenJournal_Text_Ch4N0:
 	.string "Lists of the dead chalked on\n"
 	.string "walls across the burn zone. You\l"
-	.string "have copied {STR_VAR_1} of the\n"
+	.string "have copied {STR_VAR_1} of the\l"
 	.string "twelve.$"
 
 AshenJournal_Text_Ch4:

@@ -554,18 +554,18 @@ Lanternrow_Press_EventScript_RaffleNo::
 Lanternrow_Press_Text_RaffleIntro:
 	.string "TILLY: Every edition of the PRESS\n"
 	.string "prints a raffle number at the\l"
-	.string "bottom of page four. Folk check\n"
+	.string "bottom of page four. Folk check\l"
 	.string "it against the ID No. on their\l"
 	.string "POKeMON.\p"
 	.string "Match the last digits of any\n"
 	.string "POKeMON you own, in your party or\l"
-	.string "in a PC box, and you win. Shall I\n"
+	.string "in a PC box, and you win. Shall I\l"
 	.string "draw today's number?$"
 
 Lanternrow_Press_Text_RaffleNumber:
 	.string "TILLY: Today's number is\n"
 	.string "{STR_VAR_1}. Let me check it\l"
-	.string "against the ledger of your\n"
+	.string "against the ledger of your\l"
 	.string "POKeMON...$"
 
 Lanternrow_Press_Text_RaffleParty:
@@ -590,7 +590,7 @@ Lanternrow_Press_Text_RaffleBye:
 Lanternrow_Press_Text_RaffleNoRoom:
 	.string "TILLY: Your BAG is full! I'll\n"
 	.string "keep the prize behind the counter\l"
-	.string "for you. Come back with some\n"
+	.string "for you. Come back with some\l"
 	.string "room.$"
 
 Lanternrow_Press_Text_RaffleHeld:

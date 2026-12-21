@@ -172,7 +172,7 @@ FurnaceTunnels_Text_WitnessNoted:
 FurnaceTunnels_Text_WitnessPlain:
 	.string "RHYS: Nobody's ever asked me\n"
 	.string "about that night. If somebody\l"
-	.string "came asking properly, with a\n"
+	.string "came asking properly, with a\l"
 	.string "notebook, I'd tell them.$"
 
 @ <<< inquiry

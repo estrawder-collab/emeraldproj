@@ -383,13 +383,13 @@ Gardenshade_EventScript_LetterAfter::
 Gardenshade_Text_LetterHand:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You hand over the letter. To\n"
 	.string "ROWAN, GARDENSHADE. From his\l"
-	.string "sister in the OLD CINDERHALL\n"
+	.string "sister in the OLD CINDERHALL\l"
 	.string "allotments.$"
 
 Gardenshade_Text_LetterRead:
 	.string "ROWAN: Seeds! She sent me seeds.\n"
 	.string "Her blue tomatoes. “Plant them by\l"
-	.string "the south wall, they like the\n"
+	.string "the south wall, they like the\l"
 	.string "sun.”\p"
 	.string "The packet's still sealed. Some\n"
 	.string "seeds keep.$"
@@ -433,7 +433,7 @@ Gardenshade_EventScript_Photo::
 Gardenshade_Text_PhotoOpen:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A courier's satchel, split at the\n"
 	.string "seams. LANTERN PRESS is stamped\l"
-	.string "on the flap. Inside, one\n"
+	.string "on the flap. Inside, one\l"
 	.string "photograph, sealed in a sleeve.$"
 
 Gardenshade_Text_PhotoShows:
@@ -605,15 +605,15 @@ Gardenshade_Text_HarteIntro:
 	.string "ones.\p"
 	.string "We sheltered there that night.\n"
 	.string "Everyone got out before the\l"
-	.string "playroom roof came down.\n"
+	.string "playroom roof came down.\l"
 	.string "Everyone.\p"
 	.string "But HALCYON's trucks cleared the\n"
 	.string "rubble and tipped it along the\l"
-	.string "roads, and our toy box went with\n"
+	.string "roads, and our toy box went with\l"
 	.string "it.\p"
 	.string "Every child had a doll with a\n"
 	.string "name tag. They're grown now,\l"
-	.string "scattered all over. Some still\n"
+	.string "scattered all over. Some still\l"
 	.string "ask.\p"
 	.string "If you see one of our dolls out\n"
 	.string "there, would you bring it to me?\l"
@@ -622,7 +622,7 @@ Gardenshade_Text_HarteIntro:
 Gardenshade_Text_HarteThank0:
 	.string "HARTE: ROSA's PIKACHU! She's an\n"
 	.string "engineer's apprentice in RUSTLINE\l"
-	.string "now. She'll pretend she doesn't\n"
+	.string "now. She'll pretend she doesn't\l"
 	.string "want it.\p"
 	.string "HARTE: Here. The school fund\n"
 	.string "would want you to have something.$"
@@ -651,7 +651,7 @@ Gardenshade_Text_HarteThank3:
 Gardenshade_Text_HarteThank4:
 	.string "HARTE: ODIN's DUSKULL. Nobody\n"
 	.string "else would hold it. He's studying\l"
-	.string "at the cathedral. Of course he\n"
+	.string "at the cathedral. Of course he\l"
 	.string "is.\p"
 	.string "HARTE: Here. The school fund\n"
 	.string "would want you to have something.$"
@@ -659,7 +659,7 @@ Gardenshade_Text_HarteThank4:
 Gardenshade_Text_HarteThank5:
 	.string "HARTE: LILY's TORCHIC... at a\n"
 	.string "grave? Oh. That's where her\l"
-	.string "grandfather is. She must have\n"
+	.string "grandfather is. She must have\l"
 	.string "left it with him.\p"
 	.string "HARTE: Here. The school fund\n"
 	.string "would want you to have something.$"
@@ -723,7 +723,7 @@ Gardenshade_Text_HarteNoRoom:
 Gardenshade_Text_HarteDone:
 	.string "HARTE: ROSA wrote to me. She\n"
 	.string "sleeps with that PIKACHU on the\l"
-	.string "shelf above her bed. Twenty-two\n"
+	.string "shelf above her bed. Twenty-two\l"
 	.string "years old.$"
 
 @ <<< toys
@@ -784,13 +784,13 @@ Gardenshade_Text_Tf2Grandma:
 Gardenshade_Text_Tf2GrandmaBurn:
 	.string "GRANDMA: He wrote that the\n"
 	.string "SPIRE's emptying out. He wants to\l"
-	.string "come home. I told him the\n"
+	.string "come home. I told him the\l"
 	.string "garden's lovely.$"
 
 Gardenshade_Text_Tf2GrandmaSeal:
 	.string "GRANDMA: He's coming home next\n"
 	.string "month. I planted his old bed with\l"
-	.string "FERN's seedlings. It really is\n"
+	.string "FERN's seedlings. It really is\l"
 	.string "lovely now.$"
 
 @ <<< townsfolk2
@@ -956,34 +956,34 @@ Gardenshade_EventScript_GreenAlbaDone::
 Gardenshade_Text_GreenAlbaEarly:
 	.string "ALBA: I keep the seed bank for\n"
 	.string "the lab. Nothing to plant in yet.\l"
-	.string "The soil isn't ready, or we\n"
+	.string "The soil isn't ready, or we\l"
 	.string "aren't.$"
 
 Gardenshade_Text_GreenAlbaIntro:
 	.string "ALBA: You brought FERN the soil\n"
 	.string "report. So you know: it was never\l"
-	.string "the fire that killed the ground.\n"
+	.string "the fire that killed the ground.\l"
 	.string "It was what came after.\p"
 	.string "I kept OKONKWO's seed bank\n"
 	.string "through all of it. SITRUS. Hardy,\l"
-	.string "and nothing out there grows it\n"
+	.string "and nothing out there grows it\l"
 	.string "now.\p"
 	.string "Plant one in the soil beds of six\n"
 	.string "places for me. When you visit,\l"
-	.string "I'll log every place where a\n"
+	.string "I'll log every place where a\l"
 	.string "SITRUS is growing. If you pick it\l"
 	.string "later, it still counts.$"
 
 Gardenshade_Text_GreenAlbaPlaces:
 	.string "ALBA: WITHERED WALK, the berry\n"
 	.string "planter by the dead grove; the\l"
-	.string "GLASSFIELDS, the soil by the rest\n"
+	.string "GLASSFIELDS, the soil by the rest\l"
 	.string "stop; FLOODGATE ROAD, the two\l"
-	.string "berry rows by the levee; HOLLOW\n"
+	.string "berry rows by the levee; HOLLOW\l"
 	.string "ROAD, the village beds or the\l"
-	.string "dead lake shore; PYLON WALK, the\n"
+	.string "dead lake shore; PYLON WALK, the\l"
 	.string "soil by the pond; SPIRE ROAD, the\l"
-	.string "pilgrims' pond or the sealed\n"
+	.string "pilgrims' pond or the sealed\l"
 	.string "tomb.\p"
 	.string "Talk to soft soil to plant a\n"
 	.string "berry from your BAG.$"
@@ -1119,7 +1119,7 @@ Gardenshade_EventScript_SirenOn::
 Gardenshade_Text_SirenDead:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON civil-defence siren on\n"
 	.string "a rusted pole. Its junction box\l"
-	.string "hangs open. Someone cut the\n"
+	.string "hangs open. Someone cut the\l"
 	.string "cables, neatly, with bolt\l"
 	.string "cutters.$"
 
@@ -1133,7 +1133,7 @@ Gardenshade_Text_SirenAsk:
 Gardenshade_Text_SirenSpliced:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You twist the new cable onto the\n"
 	.string "old terminals and shut the box.\l"
-	.string "Up on the horn, the red beacon\n"
+	.string "Up on the horn, the red beacon\l"
 	.string "starts to blink.$"
 
 Gardenshade_Text_SirenOn:
@@ -1296,7 +1296,7 @@ Gardenshade_EventScript_WillaTomorrow::
 Gardenshade_Text_WillaBefore:
 	.string "WILLA: This was the CINDERHALL\n"
 	.string "GREENHOUSE. Sixty years of\l"
-	.string "seedlings, and the glass came\n"
+	.string "seedlings, and the glass came\l"
 	.string "down in one night.\p"
 	.string "Nobody will let me plant until we\n"
 	.string "know what's in the soil. FERN's\l"
