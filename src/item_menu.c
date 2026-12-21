@@ -746,7 +746,11 @@ static void AshenDrawNewTag(u8 windowId, u32 itemIndex, u8 y, s32 rightLimit)
     s32 w = GetStringWidth(FONT_SMALL, sText_AshenNew, 0) + 3;
 
     if (x + w > rightLimit)
-        x = rightLimit - w;
+    {
+        // no room for the pill beside a long name (No10 Sitrus Berry): underline the name in ember instead
+        FillWindowPixelRect(windowId, PIXEL_FILL(5), 8, y + 14, x - 4 - 8, 1);
+        return;
+    }
     FillWindowPixelRect(windowId, PIXEL_FILL(0), x - 1, y, w + 2, 14);
     FillWindowPixelRect(windowId, PIXEL_FILL(5), x, y + 3, w, 9);
     BagMenu_Print(windowId, FONT_SMALL, sText_AshenNew, x + 2, y + 1, 0, 0, TEXT_SKIP_DRAW, COLORID_ASHEN_NEW);

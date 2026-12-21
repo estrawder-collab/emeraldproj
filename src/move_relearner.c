@@ -251,7 +251,21 @@ static const struct BgTemplate sMoveRelearnerMenuBackgroundTemplates[] =
         .priority = 1,
         .baseTile = 0,
     },
+    // Ashen Requiem: charred-ash backdrop behind the windows (gen_relearner_bg.py)
+    {
+        .bg = 2,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 29,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 3,
+        .baseTile = 0,
+    },
 };
+
+static const u16 sAshenRelearnerBgPal[] = INCGFX_U16("graphics/ashen_relearner/bg.png", ".gbapal");
+static const u8 sAshenRelearnerBgTiles[] = INCGFX_U8("graphics/ashen_relearner/bg.png", ".4bpp");
+#define ASHEN_RELEARNER_BG_PAL 13
 
 static void StoreMoveText(void);
 static void CreateLearnableMovesList(void);
@@ -467,6 +481,16 @@ static void InitMoveRelearnerBackgroundLayers(void)
     ShowBg(0);
     ShowBg(1);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    // Ashen Requiem: the 32x32 ash pattern (16 tiles) repeated every 4x4 cells on BG 2
+    {
+        u32 i;
+        u16 *map = (u16 *)BG_SCREEN_ADDR(29);
+        LoadBgTiles(2, sAshenRelearnerBgTiles, sizeof(sAshenRelearnerBgTiles), 0);
+        LoadPalette(sAshenRelearnerBgPal, BG_PLTT_ID(ASHEN_RELEARNER_BG_PAL), PLTT_SIZE_4BPP);
+        for (i = 0; i < 32 * 32; i++)
+            map[i] = (((i / 32) % 4) * 4 + (i % 32) % 4) | (ASHEN_RELEARNER_BG_PAL << 12);
+        ShowBg(2);
+    }
 }
 
 static void CB2_MoveRelearnerMain(void)

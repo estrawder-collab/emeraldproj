@@ -249,7 +249,22 @@ static const struct BgTemplate sBgTemplates_EggHatch[] =
         .priority = 2,
         .baseTile = 0
     },
+    // Ashen Requiem: charred-ash backdrop behind the platform (the relearner's pattern, gen_relearner_bg.py)
+    {
+        .bg = 2,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 10,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 3,
+        .baseTile = 0
+    },
 };
+
+static const u16 sAshenHatchBgPal[] = INCGFX_U16("graphics/ashen_relearner/bg.png", ".gbapal");
+static const u8 sAshenHatchBgTiles[] = INCGFX_U8("graphics/ashen_relearner/bg.png", ".4bpp");
+#define ASHEN_HATCH_BG_TILE 200 // after the platform's 0x1420 bytes (161 tiles) in char base 0
+#define ASHEN_HATCH_BG_PAL  12
 
 static const struct WindowTemplate sWinTemplates_EggHatch[] =
 {
@@ -529,6 +544,14 @@ static void CB2_LoadEggHatch(void)
         LoadBgTiles(1, gTradeGba_Gfx, 0x1420, 0);
         CopyToBgTilemapBuffer(1, gTradePlatform_Tilemap, 0x1000, 0);
         CopyBgTilemapBufferToVram(1);
+        {
+            u32 i;
+            u16 *map = (u16 *)BG_SCREEN_ADDR(10);
+            LoadBgTiles(2, sAshenHatchBgTiles, sizeof(sAshenHatchBgTiles), ASHEN_HATCH_BG_TILE);
+            LoadPalette(sAshenHatchBgPal, BG_PLTT_ID(ASHEN_HATCH_BG_PAL), PLTT_SIZE_4BPP);
+            for (i = 0; i < 32 * 32; i++)
+                map[i] = (ASHEN_HATCH_BG_TILE + ((i / 32) % 4) * 4 + (i % 32) % 4) | (ASHEN_HATCH_BG_PAL << 12);
+        }
         gMain.state++;
         break;
     case 8:
@@ -585,6 +608,7 @@ static void CB2_EggHatch(void)
         sEggHatchData->eggSpriteId = CreateSprite(&sSpriteTemplate_Egg, EGG_X, EGG_Y, 5);
         ShowBg(0);
         ShowBg(1);
+        ShowBg(2);
         sEggHatchData->state++;
         CreateTask(Task_EggHatchPlayBGM, 5);
         break;

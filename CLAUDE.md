@@ -1084,6 +1084,20 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   equal keys keep their order (insertion sort over a heap copy of the box), icons rebuilt in place. Headless: Garchomp lv60 vs
   Snorlax (17-21 / 19-24 / 34-41 / 34-41%), vs Pikachu (KO! green), Mewtwo vs Tyranitar (Psystrike / Future Sight grey --,
   Mist / Recover PW--), OPTION row, a box sorted by LEVEL (70 61 45 40 20 8 5).
+- Done: ROUND 39 (Dec 2026, art polish: the screens that still wore Emerald's / Imperium's cool colours). STAT EDITOR
+  (`gen_stat_editor_theme.py`, from git REV 13d7acc4): background palette remapped by index (charcoal title bar, ember side
+  panel, warm-ash table, parchment picture frame), selector arrows ember; text colours untouched. MOVE RELEARNER
+  (`gen_relearner_bg.py` -> graphics/ashen_relearner/bg.png = gen_party_bg's charred-ash pattern a shade darker): the
+  windows sat on black; move_relearner.c adds BG 2 (char base 2, map base 29, palette 13, priority 3) tiled every 4x4.
+  EGG HATCH: the same pattern behind the platform (egg_hatch.c BG 2: char base 0 from tile 200, map base 10, palette 12)
+  and the cream platform glows amber. `gen_screen_polish.py` (palettes from git REV fdb68c19, PNG entries in place):
+  BERRY TAG mint tag + blue stripes -> parchment on the bag's ember stripes (check_berry.pal 0/3/4, berry_tag_screen.pal
+  0/1 parchment), trade gba_pal2.pal entries 41-46 (the hatch platform), SUMMARY box fills (tiles.png palettes 0/2/3/5
+  entry 5) and the header's lilac strip (4,8) -> parchment, markings.pal lilac -> warm ash. BAG: a NEW item whose name
+  leaves no room for the pill ("No10 Sitrus Berry") gets an ember underline instead (the pill was drawn over the name).
+  Checked: the female player (overworld, battle back, trainer card) already wears the PLAYER LOOK colours; mail screens
+  stay vanilla (no mail can be had). hl `script 3` = EventScript_AshenHarnessHatchEgg (data/scripts/ashen_harness.inc:
+  gives a Togepi egg and hatches it at once).
 - REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
   burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
   the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied

@@ -25,7 +25,9 @@ EWRAM_DATA struct AshenHarness gAshenHarness = {0};
 extern const u8 EventScript_AshenMonTools[];
 extern const u8 EventScript_AshenJournal[];
 extern const u8 EventScript_AshenRadio[];
-static const u8 *const sAshenHarnessScripts[] = { EventScript_AshenMonTools, EventScript_AshenJournal, EventScript_AshenRadio };
+extern const u8 EventScript_AshenHarnessHatchEgg[];
+static const u8 *const sAshenHarnessScripts[] = { EventScript_AshenMonTools, EventScript_AshenJournal, EventScript_AshenRadio,
+                                                  EventScript_AshenHarnessHatchEgg };
 
 void AshenHarness_Poll(void)
 {
