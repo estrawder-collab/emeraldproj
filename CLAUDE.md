@@ -1071,6 +1071,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   against the 19 defending types (struct AshenCovWork, Alloc'd per compute), then two lookups per species. A mode change that
   empties the picked bucket re-picks the worst non-empty one. BASE VIEW FIX: it showed SPEED's value under SP.ATK (base[]
   was filled by STAT_ index, whose order has SPEED fourth); the header now reads "BASE  EV +3 SPA ... TOTAL 680" (EV yield).
+- REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
+  burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
+  the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied
+  run.sh still cd's into the folder it came from (first line); fix the path or hl segfaults (no shots/ folder there).
 - FUTURE (user, Dec 2026): NO PUBLISHING until the testers' feedback and filled checklists come back. Then put the TESTERS
   IN THE GAME AS NPCs (beyond the credits page), once their names are in.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
