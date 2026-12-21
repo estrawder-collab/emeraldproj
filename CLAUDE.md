@@ -1071,6 +1071,19 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   against the 19 defending types (struct AshenCovWork, Alloc'd per compute), then two lookups per species. A mode change that
   empties the picked bucket re-picks the worst non-empty one. BASE VIEW FIX: it showed SPEED's value under SP.ATK (base[]
   was filled by STAT_ index, whose order has SPEED fourth); the header now reads "BASE  EV +3 SPA ... TOTAL 680" (EV yield).
+- Done: ROUND 38 (Dec 2026, QoL). DAMAGE PREVIEW (battle_controller_player.c AshenDamagePreviewText + src/ashen_dmg_preview.c
+  AshenEstimateDamage): the FIGHT menu's type box shows a damaging move's lowest-highest roll against the foe across (doubles:
+  the first foe still standing) as % of its max HP ("Dragon 34-41%", FONT_SMALL_NARROWER from x 33), green when the top roll
+  KOs from current HP, green "KO!" when every roll does, grey "--" for no damage; status moves keep "PW--". It runs
+  AI_CalcDamage with gAiLogicData's ability / hold-effect slots temporarily filled with the REAL values of every battler
+  (the AI's own view hides unrevealed player abilities), no crit, then puts them back. Off in link / recorded battles and
+  while a gimmick (Tera / Dynamax / Z) is active or picked. OPTION > DAMAGE ON/OFF (14 rows; SaveBlock2 ashenDmgPreviewOff =
+  the last padding2 bit, so SaveBlock2's bitfield word is full now) brings back the power preview. BOX SORT
+  (pokemon_storage_system.c Task_AshenSortBox): A on the box title -> JUMP / SORT / WALLPAPER / NAME; SORT by DEX NO. (then
+  level), LEVEL (highest first), TYPE (first type, then dex), NAME (nickname A-Z); eggs after the POKeMON, empty slots last,
+  equal keys keep their order (insertion sort over a heap copy of the box), icons rebuilt in place. Headless: Garchomp lv60 vs
+  Snorlax (17-21 / 19-24 / 34-41 / 34-41%), vs Pikachu (KO! green), Mewtwo vs Tyranitar (Psystrike / Future Sight grey --,
+  Mist / Recover PW--), OPTION row, a box sorted by LEVEL (70 61 45 40 20 8 5).
 - REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
   burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
   the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied

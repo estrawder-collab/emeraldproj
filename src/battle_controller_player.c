@@ -1821,6 +1821,82 @@ static void MoveSelectionDisplayPPNumber(enum BattlerId battler)
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
 }
 
+bool32 AshenEstimateDamage(enum BattlerId atk, enum BattlerId def, enum Move move, u32 *outMin, u32 *outMax); // ashen_dmg_preview.c
+
+// Ashen Requiem: writes the damage preview after the type name (from end); FALSE = show the move power instead
+static bool32 AshenDamagePreviewText(enum BattlerId battler, enum Move move, u8 *end)
+{
+    enum BattlerId target;
+    u32 lo, hi, maxHp, hp, pLo, pHi;
+
+    if (gSaveBlock2Ptr->ashenDmgPreviewOff || (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED)))
+        return FALSE;
+    if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+        return FALSE;
+    if (GetActiveGimmick(battler) != GIMMICK_NONE || IsGimmickSelected(battler, GIMMICK_DYNAMAX)
+     || IsGimmickSelected(battler, GIMMICK_Z_MOVE) || IsGimmickSelected(battler, GIMMICK_TERA))
+        return FALSE;
+    target = GetOppositeBattler(battler);
+    if (!IsBattlerAlive(target) && IsDoubleBattle())
+        target = GetPartnerBattler(target);
+    if (!IsBattlerAlive(target))
+        return FALSE;
+    if (!AshenEstimateDamage(battler, target, move, &lo, &hi))
+        return FALSE;
+    maxHp = gBattleMons[target].maxHP;
+    hp = gBattleMons[target].hp;
+    if (maxHp == 0)
+        return FALSE;
+
+    *end++ = EXT_CTRL_CODE_BEGIN;
+    *end++ = EXT_CTRL_CODE_CLEAR_TO;
+    *end++ = 33;
+    *end++ = EXT_CTRL_CODE_BEGIN;
+    *end++ = EXT_CTRL_CODE_FONT;
+    *end++ = FONT_SMALL_NARROWER;
+    if (hi == 0)
+    {
+        *end++ = EXT_CTRL_CODE_BEGIN;
+        *end++ = EXT_CTRL_CODE_COLOR;
+        *end++ = 9;
+        *end++ = EXT_CTRL_CODE_BEGIN;
+        *end++ = EXT_CTRL_CODE_SHADOW;
+        *end++ = 10;
+        *end++ = CHAR_HYPHEN;
+        *end++ = CHAR_HYPHEN;
+        *end = EOS;
+        return TRUE;
+    }
+    if (hi >= hp)
+    {
+        *end++ = EXT_CTRL_CODE_BEGIN;
+        *end++ = EXT_CTRL_CODE_COLOR;
+        *end++ = 5;
+        *end++ = EXT_CTRL_CODE_BEGIN;
+        *end++ = EXT_CTRL_CODE_SHADOW;
+        *end++ = 6;
+    }
+    if (lo >= hp)
+    {
+        *end++ = CHAR_K;
+        *end++ = CHAR_O;
+        *end++ = CHAR_EXCL_MARK;
+        *end = EOS;
+        return TRUE;
+    }
+    pLo = min(lo * 100 / maxHp, 999);
+    pHi = min((hi * 100 + maxHp - 1) / maxHp, 999);
+    end = ConvertIntToDecimalStringN(end, pLo, STR_CONV_MODE_LEFT_ALIGN, 3);
+    if (pHi != pLo)
+    {
+        *end++ = CHAR_HYPHEN;
+        end = ConvertIntToDecimalStringN(end, pHi, STR_CONV_MODE_LEFT_ALIGN, 3);
+    }
+    *end++ = CHAR_PERCENT;
+    *end = EOS;
+    return TRUE;
+}
+
 static void MoveSelectionDisplayMoveType(enum BattlerId battler)
 {
     u8 *txtPtr, *end;
@@ -1861,9 +1937,17 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
     }
     // Ashen Requiem: MOVE POWER PREVIEW (round 23). The type box reads "FIRE    PW 135": the type, then the move's power
     // with same-type bonus (x1.5, x2 with Adaptability) already in. Status and variable-power moves show "--".
+    // DAMAGE PREVIEW (round 38, OPTION > DAMAGE ON): a damaging move shows "34-41%" instead = its lowest and highest roll
+    // against the foe across (in doubles the first foe still standing) as % of its max HP; green when it can knock the
+    // foe out from its current HP, "KO" when every roll does, grey "--" when it does nothing.
     txtPtr = gDisplayedStringBattle;
     end = StringCopy(txtPtr, gTypesInfo[type].name);
     end = PrependFontIdToFit(txtPtr, end, FONT_NORMAL, 30);
+    if (AshenDamagePreviewText(battler, move, end))
+    {
+        BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
+        return;
+    }
     {
         u32 pwr = GetMovePower(move);
         *end++ = EXT_CTRL_CODE_BEGIN;

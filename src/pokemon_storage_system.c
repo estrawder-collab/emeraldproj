@@ -110,6 +110,8 @@ enum {
     MSG_ITEM_IS_HELD,
     MSG_CHANGED_TO_ITEM,
     MSG_CANT_STORE_MAIL,
+    MSG_ASHEN_SORT_BY,
+    MSG_ASHEN_SORTED,
 };
 
 // IDs for how to resolve variables in the above messages
@@ -166,6 +168,11 @@ enum {
     MENU_MACHINE,
     MENU_SIMPLE,
     MENU_SELECT,
+    MENU_ASHEN_SORT,
+    MENU_ASHEN_SORT_DEX,
+    MENU_ASHEN_SORT_LEVEL,
+    MENU_ASHEN_SORT_TYPE,
+    MENU_ASHEN_SORT_NAME,
 };
 #define MENU_WALLPAPER_SETS_START MENU_SCENERY_1
 #define MENU_WALLPAPERS_START MENU_FOREST
@@ -587,6 +594,9 @@ static void Task_ReleaseMon(u8);
 static void Task_ReshowPokeStorage(u8);
 static void Task_PokeStorageMain(u8);
 static void Task_JumpBox(u8);
+static void Task_AshenSortBox(u8);
+static void DestroyBoxMonIconAtPosition(u8);
+static void CreateBoxMonIconAtPos(u8);
 static void Task_HandleWallpapers(u8);
 static void Task_NameBox(u8);
 static void Task_PrintCantStoreMail(u8);
@@ -1081,6 +1091,8 @@ static const struct StorageMessage sMessages[] =
     [MSG_ITEM_IS_HELD]           = {COMPOUND_STRING("{DYNAMIC 0} is now held."),   MSG_VAR_ITEM_NAME},
     [MSG_CHANGED_TO_ITEM]        = {COMPOUND_STRING("Changed to {DYNAMIC 0}."),    MSG_VAR_ITEM_NAME},
     [MSG_CANT_STORE_MAIL]        = {COMPOUND_STRING("MAIL can't be stored!"),      MSG_VAR_NONE},
+    [MSG_ASHEN_SORT_BY]          = {COMPOUND_STRING("Sort this BOX by what?"),     MSG_VAR_NONE},
+    [MSG_ASHEN_SORTED]           = {COMPOUND_STRING("The BOX is sorted."),         MSG_VAR_NONE},
 };
 
 static const struct WindowTemplate sYesNoWindowTemplate =
@@ -3437,6 +3449,140 @@ static void Task_HandleBoxOptions(u8 taskId)
             ClearBottomWindow();
             SetPokeStorageTask(Task_JumpBox);
             break;
+        case MENU_ASHEN_SORT:
+            PlaySE(SE_SELECT);
+            ClearBottomWindow();
+            SetPokeStorageTask(Task_AshenSortBox);
+            break;
+        }
+        break;
+    }
+}
+
+// Ashen Requiem: SORT (round 38). The box options menu (A on the box title) has SORT: DEX NO. (national dex, then level),
+// LEVEL (highest first), TYPE (first type, then dex), NAME (nickname, A-Z). Eggs go after the POKeMON, empty slots last;
+// equal keys keep their order. Only the box on screen is sorted.
+static u32 AshenSortKey(struct BoxPokemon *boxMon, u32 how)
+{
+    enum Species species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
+    u32 dex = SpeciesToNationalPokedexNum(species);
+    u32 level = GetLevelFromBoxMonExp(boxMon);
+
+    switch (how)
+    {
+    case MENU_ASHEN_SORT_LEVEL:
+        return ((100 - level) << 16) | dex;
+    case MENU_ASHEN_SORT_TYPE:
+        return ((u32)GetSpeciesType(species, 0) << 16) | dex;
+    default:
+        return (dex << 8) | (100 - level);
+    }
+}
+
+static s32 AshenSortCompare(struct BoxPokemon *a, struct BoxPokemon *b, u32 how)
+{
+    bool32 eggA = GetBoxMonData(a, MON_DATA_IS_EGG), eggB = GetBoxMonData(b, MON_DATA_IS_EGG);
+
+    if (eggA != eggB)
+        return eggA ? 1 : -1;
+    if (how == MENU_ASHEN_SORT_NAME)
+    {
+        u8 nameA[POKEMON_NAME_LENGTH + 1], nameB[POKEMON_NAME_LENGTH + 1];
+        GetBoxMonData(a, MON_DATA_NICKNAME, nameA);
+        GetBoxMonData(b, MON_DATA_NICKNAME, nameB);
+        return StringCompare(nameA, nameB);
+    }
+    else
+    {
+        u32 ka = AshenSortKey(a, how), kb = AshenSortKey(b, how);
+        return ka < kb ? -1 : (ka > kb ? 1 : 0);
+    }
+}
+
+static void AshenSortCurrentBox(u32 how)
+{
+    u8 box = StorageGetCurrentBox();
+    struct BoxPokemon *mons = Alloc(sizeof(struct BoxPokemon) * IN_BOX_COUNT);
+    u32 i, j, n = 0;
+
+    if (mons == NULL)
+        return;
+    for (i = 0; i < IN_BOX_COUNT; i++)
+    {
+        struct BoxPokemon *boxMon = GetBoxedMonPtr(box, i);
+        if (GetBoxMonData(boxMon, MON_DATA_SPECIES) != SPECIES_NONE)
+            mons[n++] = *boxMon;
+    }
+    // stable insertion sort
+    for (i = 1; i < n; i++)
+    {
+        struct BoxPokemon tmp = mons[i];
+        for (j = i; j > 0 && AshenSortCompare(&mons[j - 1], &tmp, how) > 0; j--)
+            mons[j] = mons[j - 1];
+        mons[j] = tmp;
+    }
+    for (i = 0; i < IN_BOX_COUNT; i++)
+    {
+        if (i < n)
+            *GetBoxedMonPtr(box, i) = mons[i];
+        else
+            ZeroBoxMonAt(box, i);
+    }
+    Free(mons);
+    for (i = 0; i < IN_BOX_COUNT; i++)
+    {
+        DestroyBoxMonIconAtPosition(i);
+        CreateBoxMonIconAtPos(i);
+    }
+}
+
+static void Task_AshenSortBox(u8 taskId)
+{
+    switch (sStorage->state)
+    {
+    case 0:
+        PrintMessage(MSG_ASHEN_SORT_BY);
+        InitMenu();
+        SetMenuText(MENU_ASHEN_SORT_DEX);
+        SetMenuText(MENU_ASHEN_SORT_LEVEL);
+        SetMenuText(MENU_ASHEN_SORT_TYPE);
+        SetMenuText(MENU_ASHEN_SORT_NAME);
+        SetMenuText(MENU_CANCEL);
+        AddMenu();
+        sStorage->state++;
+        break;
+    case 1:
+        if (IsMenuLoading())
+            return;
+        sStorage->state++;
+    case 2:
+    {
+        s16 choice = HandleMenuInput();
+        switch (choice)
+        {
+        case MENU_NOTHING_CHOSEN:
+            break;
+        case MENU_B_PRESSED:
+        case MENU_CANCEL:
+            AnimateBoxScrollArrows(TRUE);
+            ClearBottomWindow();
+            SetPokeStorageTask(Task_PokeStorageMain);
+            break;
+        default:
+            PlaySE(SE_SELECT);
+            AshenSortCurrentBox(choice);
+            PrintMessage(MSG_ASHEN_SORTED);
+            sStorage->state = 3;
+            break;
+        }
+        break;
+    }
+    case 3:
+        if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
+        {
+            AnimateBoxScrollArrows(TRUE);
+            ClearBottomWindow();
+            SetPokeStorageTask(Task_PokeStorageMain);
         }
         break;
     }
@@ -7784,6 +7930,7 @@ static void AddBoxOptionsMenu(void)
 {
     InitMenu();
     SetMenuText(MENU_JUMP);
+    SetMenuText(MENU_ASHEN_SORT);
     SetMenuText(MENU_WALLPAPER);
     SetMenuText(MENU_NAME);
     SetMenuText(MENU_CANCEL);
@@ -8150,6 +8297,11 @@ static const u8 *const sMenuTexts[] =
     [MENU_MACHINE]    = COMPOUND_STRING("RELAY"),
     [MENU_SIMPLE]     = COMPOUND_STRING("ASH"),
     [MENU_SELECT]     = COMPOUND_STRING("SELECT"),
+    [MENU_ASHEN_SORT]       = COMPOUND_STRING("SORT"),
+    [MENU_ASHEN_SORT_DEX]   = COMPOUND_STRING("DEX NO."),
+    [MENU_ASHEN_SORT_LEVEL] = COMPOUND_STRING("LEVEL"),
+    [MENU_ASHEN_SORT_TYPE]  = COMPOUND_STRING("TYPE"),
+    [MENU_ASHEN_SORT_NAME]  = COMPOUND_STRING("NAME"),
 };
 
 static void SetMenuText(u8 textId)

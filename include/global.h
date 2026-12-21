@@ -608,7 +608,7 @@ struct SaveBlock2
              u16 ashenBgmQuiet:7; // Ashen Requiem: 100 - BGM volume (old saves read full volume)
              u16 ashenSfxQuiet:7; // Ashen Requiem: 100 - SFX volume
              u16 ashenNicknameSkip:1; // Ashen Requiem: NICKNAMES option, 1 = skip the nickname prompt after a catch
-             u16 padding2:1;
+             u16 ashenDmgPreviewOff:1; // Ashen Requiem: DAMAGE option, 1 = the FIGHT menu shows move power, not damage
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 playerSurname[PLAYER_NAME_LENGTH + 1]; // Ashen Requiem: family name (was unused filler)
     /*0x98*/ struct Time localTimeOffset;
