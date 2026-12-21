@@ -1062,6 +1062,17 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   forms). Up/Down recomputes for the next POKeMON (AshenPrintMovesOverview re-shows it), Left/Right/START drop it, SELECT
   or B closes. Works from the battle party menu. bg0 tiles 697-799 and 823-1022 were the free ones on this screen
   (700-721 hint, 823-1002 coverage); the per-species buckets are an Alloc(NUM_SPECIES) freed in FreeSummaryScreen.
+- Done: ROUND 37 (Dec 2026). COVERAGE EXTRAS: A cycles four views (ashenCovMode bit 0 = EVERY POKeMON, bit 1 = TEAM = every
+  damaging move of the whole party, each with its own user's dynamic type / Scrappy); START toggles foe ABILITIES (ashenCovAbil;
+  the MOVES bar's RELEARN prompt window reads START ABILITY ON/OFF while COVERAGE is open, UpdateRelearnPrompt puts RELEARN
+  back on drop): each species gets its worst ability for you (Levitate / Earth Eater, Flash Fire / Well-Baked Body, Water
+  Absorb / Storm Drain / Dry Skin, Volt Absorb / Lightning Rod / Motor Drive, Sap Sipper, Wonder Guard, Thick Fat, Heatproof /
+  Water Bubble, Purifying Salt halve); a Mold Breaker / Teravolt / Turboblaze user ignores them. Compute = a per-move table
+  against the 19 defending types (struct AshenCovWork, Alloc'd per compute), then two lookups per species. A mode change that
+  empties the picked bucket re-picks the worst non-empty one. BASE VIEW FIX: it showed SPEED's value under SP.ATK (base[]
+  was filled by STAT_ index, whose order has SPEED fourth); the header now reads "BASE  EV +3 SPA ... TOTAL 680" (EV yield).
+- FUTURE (user, Dec 2026): NO PUBLISHING until the testers' feedback and filled checklists come back. Then put the TESTERS
+  IN THE GAME AS NPCs (beyond the credits page), once their names are in.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
