@@ -489,18 +489,22 @@ AshenJournal_Ch5Skip25:
 	dynmultipush AshenJournal_Text_Ch5E26, 26
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip26:
-	goto_if_eq VAR_ASHEN_SCHOOL, 0, AshenJournal_Ch5Skip27
+	goto_if_eq VAR_ASHEN_RECIPES, 0, AshenJournal_Ch5Skip27
 	dynmultipush AshenJournal_Text_Ch5E27, 27
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip27:
-	goto_if_eq VAR_ASHEN_CREW, 0, AshenJournal_Ch5Skip28
+	goto_if_eq VAR_ASHEN_SCHOOL, 0, AshenJournal_Ch5Skip28
 	dynmultipush AshenJournal_Text_Ch5E28, 28
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip28:
-	goto_if_eq VAR_ASHEN_BARTER, 0, AshenJournal_Ch5Skip29
+	goto_if_eq VAR_ASHEN_CREW, 0, AshenJournal_Ch5Skip29
 	dynmultipush AshenJournal_Text_Ch5E29, 29
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip29:
+	goto_if_eq VAR_ASHEN_BARTER, 0, AshenJournal_Ch5Skip30
+	dynmultipush AshenJournal_Text_Ch5E30, 30
+	addvar VAR_0x8009, 1
+AshenJournal_Ch5Skip30:
 	goto_if_eq VAR_0x8009, 0, AshenJournal_Empty
 	message AshenJournal_Text_Ch5
 	waitmessage
@@ -536,6 +540,7 @@ AshenJournal_Ch5Skip29:
 	goto_if_eq VAR_RESULT, 27, AshenJournal_Ch5Read27
 	goto_if_eq VAR_RESULT, 28, AshenJournal_Ch5Read28
 	goto_if_eq VAR_RESULT, 29, AshenJournal_Ch5Read29
+	goto_if_eq VAR_RESULT, 30, AshenJournal_Ch5Read30
 	goto AshenJournal_Chapters
 
 AshenJournal_Ch5Read0::
@@ -721,24 +726,31 @@ AshenJournal_Ch5Read26::
 	goto AshenJournal_Ch5
 
 AshenJournal_Ch5Read27::
-	setvar VAR_0x8004, 25
+	setvar VAR_0x8004, 26
 	special AshenLedgerCount
 	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox AshenJournal_Text_Ch5N27, MSGBOX_DEFAULT
 	goto AshenJournal_Ch5
 
 AshenJournal_Ch5Read28::
-	setvar VAR_0x8004, 24
+	setvar VAR_0x8004, 25
 	special AshenLedgerCount
 	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox AshenJournal_Text_Ch5N28, MSGBOX_DEFAULT
 	goto AshenJournal_Ch5
 
 AshenJournal_Ch5Read29::
-	setvar VAR_0x8004, 12
+	setvar VAR_0x8004, 24
 	special AshenLedgerCount
 	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox AshenJournal_Text_Ch5N29, MSGBOX_DEFAULT
+	goto AshenJournal_Ch5
+
+AshenJournal_Ch5Read30::
+	setvar VAR_0x8004, 12
+	special AshenLedgerCount
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox AshenJournal_Text_Ch5N30, MSGBOX_DEFAULT
 	goto AshenJournal_Ch5
 
 AshenJournal_Empty::
@@ -2348,23 +2360,30 @@ AshenJournal_Text_Ch5N26:
 	.string "{STR_VAR_1}.$"
 
 AshenJournal_Text_Ch5E27:
-	.string "THE NIGHT SCHOOL$"
+	.string "THE LOST RECIPES$"
 
 AshenJournal_Text_Ch5N27:
+	.string "{STR_VAR_1} of MARGO's 6 recipe\n"
+	.string "cards found.$"
+
+AshenJournal_Text_Ch5E28:
+	.string "THE NIGHT SCHOOL$"
+
+AshenJournal_Text_Ch5N28:
 	.string "{STR_VAR_1} of ADAEZE's 6 lessons\n"
 	.string "passed.$"
 
-AshenJournal_Text_Ch5E28:
+AshenJournal_Text_Ch5E29:
 	.string "THE NIGHT CREW$"
 
-AshenJournal_Text_Ch5N28:
+AshenJournal_Text_Ch5N29:
 	.string "{STR_VAR_1} of the night crew's 6\n"
 	.string "signatures on BECK's roster.$"
 
-AshenJournal_Text_Ch5E29:
+AshenJournal_Text_Ch5E30:
 	.string "THE LONG TRADE$"
 
-AshenJournal_Text_Ch5N29:
+AshenJournal_Text_Ch5N30:
 	.string "{STR_VAR_1} of the 7 trades made.$"
 
 AshenJournal_Text_Ch5:

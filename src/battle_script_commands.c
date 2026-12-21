@@ -77,6 +77,7 @@
 #include "test/battle.h"
 #include "follower_npc.h"
 #include "load_save.h"
+bool32 AshenMealIs(u32 type); // Ashen Requiem (ashen_meals.c)
 
 // Helper for accessing command arguments and advancing gBattlescriptCurrInstr.
 //
@@ -4085,6 +4086,8 @@ static void Cmd_getmoneyreward(void)
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             money += GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentB);
         money = AshenPW_MoneyMultiplier(money); // Ashen Requiem: password moneybags / nopenny
+        if (AshenMealIs(5)) // Ashen Requiem: CINDER TEA (ashen_meals.c)
+            money = money * 3 / 2;
         AddMoney(&gSaveBlock1Ptr->money, money);
     }
     else
@@ -8021,7 +8024,6 @@ static u32 GetBattleMonCatchRate(struct BattlePokemon *battleMon)
     return gSpeciesInfo[species].catchRate;
 }
 
-bool32 AshenMealIs(u32 type);
 static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
 {
     struct BallData ball;

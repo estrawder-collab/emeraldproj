@@ -426,6 +426,11 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     gAshenScorchedBattle = AshenOweIsScorched(owe);
     if (gAshenScorchedBattle)
         AshenMakeScorched(&gParties[B_TRAINER_OPPONENT_A][0]);
+    else if (AshenMealIs(7) && (Random() & 3) == 0 && GetSpeciesAbility(speciesId, 2) != ABILITY_NONE)
+    {
+        u32 abilityNum = 2; // Ashen Requiem: HEARTH BREAD (ashen_meals.c)
+        SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_ABILITY_NUM, &abilityNum);
+    }
     
     if (StartWildBattleWithOWE_CheckBattleFrontier(headerId))
         return;

@@ -1030,6 +1030,26 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   shows it (27 tiles = 216 px, two lines, FONT_NORMAL; {PLAYER} / {STR_VAR_n} counted as 7 wide capitals) and reports WIDE
   (line cut off at the edge), THIRD (a hidden third line), NOEND (no '$') and EMPTY boxes; `--all` adds vanilla maps
   (only unreachable vanilla findings remain). RUN IT AFTER ANY TEXT GENERATOR. Headless: Brigid's intro reads in full.
+- Done: ROUND 35 (Dec 2026). QoL: EVOLVE in the field party menu (MENU_EVOLVE after FORGET; AshenEvolveTarget: a due
+  level / friendship evolution (EVO_MODE_NORMAL), or exactly ONE item in the ITEMS pocket whose field func is
+  ItemUseOutOfBattle_EvolutionStone and that evolves it (stones, trade items, LINKING CORD; two or more candidates, as with
+  EEVEE, means no EVOLVE: use the bag). An item asks "Use the X on Y?" then runs ItemUseCB_EvolutionStone; both paths come
+  back to the party menu (gCB2_AfterEvolution = CB2_ReturnToPartyMenuFromSummaryScreen). LEVEL CAP in the start menu's field
+  notes ("BADGES 6/10  CAP 50  02:04"; NO CAP once Champion); the box is 15 tiles wide now (objective / daily baseBlocks
+  moved). HALL SIGNS (`gen_hall_signs.py`, re-runnable, after gen_halls / gen_districts): a sign post (General 0x003) beside
+  every hall door, on the nearest cell that blocks no path with standing people counted (originals in
+  tools/ashen/hall_signs.json, saved after each placement), reading "<HALL> - DOOR OPEN." + who's inside. The OLD QUARTER BOY
+  moved from 26,22 to 31,22 (gen_oldquarter POS): he stood on the road's junction with the strip to the Vigil House.
+  THE LOST RECIPES (`gen_recipes.py`, then gen_cafe.py and gen_journal.py): six recipe cards in satchels (LOCALID_RECIPE_<MAP>,
+  FLAG_TEMP_15) on Withered Walk 50,10, Glassfields 23,61, Old Highway 85,15, Floodgate Road 69,10, Hollow Wood 9,16, Pylon Walk
+  46,5; MARGO (EventScript_AshenCafe calls EventScript_AshenRecipesCheck first) pays Rare Candy / Big Mushroom / PP Up / Rare
+  Candy x2 / Big Mushroom / Ability Capsule per card, and at 2 / 4 / 6 cards adds CINDER TEA (prize money x1.5, 500 steps,
+  ¥1000), SALT PIE (battle EVs x2, 500, ¥1500), HEARTH BREAD (overworld wild POKeMON have their hidden ability 1 in 4, 400,
+  ¥2000) to her board (meal types 5-7 in ashen_meals.c; hooks in battle_script_commands.c money, MonGainEVs, wild_encounter_ow.c);
+  all six = MUNCHLAX lv 25 holding LEFTOVERS. VAR_ASHEN_RECIPES 0x408F (aliases VAR_DEVON_CORP_3F_STATE): paid 0-5, found
+  8-13, done 14, started 15. LEDGER case 26. gen_cafe.py no longer re-places MARGO in Lanternrow (she lives in the cafe).
+  Headless: EVOLVE by level (Charmander 40) and by Thunder Stone (Pikachu, YES/NO, back to the party menu), the whole recipe
+  round (var 0xff3f, menu shows the three new dishes, CINDER TEA bought = meal type 5), field notes cap, a hall sign read.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
@@ -1547,7 +1567,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
   the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
-  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL, 0x407C-0x4081 = bug contest / circuit points / ghost / registered items, 0x407B and 0x4074 = registered items now; 0x406F = VAR_ASHEN_REBUILD, 0x4071 / 0x4072 = safari, 0x4069 = VAR_ASHEN_TREASURE, 0x4053 = VAR_ASHEN_BAG_LAST, 0x4060 = VAR_ASHEN_GROTTOS3, 0x4063 = VAR_ASHEN_CREW, 0x4090 = VAR_ASHEN_SCHOOL).
+  Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL, 0x407C-0x4081 = bug contest / circuit points / ghost / registered items, 0x407B and 0x4074 = registered items now; 0x406F = VAR_ASHEN_REBUILD, 0x4071 / 0x4072 = safari, 0x4069 = VAR_ASHEN_TREASURE, 0x4053 = VAR_ASHEN_BAG_LAST, 0x4060 = VAR_ASHEN_GROTTOS3, 0x4063 = VAR_ASHEN_CREW, 0x4090 = VAR_ASHEN_SCHOOL, 0x408F = VAR_ASHEN_RECIPES).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
   gradient). After the Requiem `AshenEndingTint` turns every withered map grey ASH (Burn) or halves its strength (Seal). Crossing a connection blends the old tint into the new one over 48 frames (`Task_AshenTintBlend`). Add a case to tint a map; preview with `ASHEN_TINT=200,250,205,170` before

@@ -205,6 +205,7 @@ WitheredWalk_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 WitheredWalk_OnTransitionStray::
+	call WitheredWalk_OnTransitionRecipe
 	call WitheredWalk_OnTransitionRoamer
 	call WitheredWalk_OnTransitionVigil
 	setvar VAR_0x8004, 0
@@ -1043,3 +1044,39 @@ WitheredWalk_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> recipes (tools/ashen/gen_strays.py)
+WitheredWalk_OnTransitionRecipe::
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 8
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, WitheredWalk_OnTransitionRecipeHide
+	clearflag FLAG_TEMP_15
+	return
+WitheredWalk_OnTransitionRecipeHide::
+	setflag FLAG_TEMP_15
+	return
+
+WitheredWalk_EventScript_Recipe::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 8
+	special AshenBitSet
+	removeobject LOCALID_RECIPE_WITHERED_WALK
+	setflag FLAG_TEMP_15
+	msgbox WitheredWalk_Text_Recipe, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_Text_Recipe:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel, between\n"
+	.string "soot-black ledgers: a recipe\l"
+	.string "card. “SMOKED TEA LEAVES,” in a\l"
+	.string "careful hand.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Underneath: “Dry them over the\n"
+	.string "kiln door, never on it. Burnt is\l"
+	.string "not smoked.” It is signed “MUM -\l"
+	.string "THE LANTERN.”$"
+
+@ <<< recipes

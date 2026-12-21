@@ -161,6 +161,7 @@ PylonWalk_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 PylonWalk_OnTransitionStray::
+	call PylonWalk_OnTransitionRecipe
 	call PylonWalk_OnTransitionRoamer
 	setvar VAR_0x8004, 4
 	special AshenStrayTest
@@ -492,3 +493,39 @@ PylonWalk_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> recipes (tools/ashen/gen_strays.py)
+PylonWalk_OnTransitionRecipe::
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 13
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, PylonWalk_OnTransitionRecipeHide
+	clearflag FLAG_TEMP_15
+	return
+PylonWalk_OnTransitionRecipeHide::
+	setflag FLAG_TEMP_15
+	return
+
+PylonWalk_EventScript_Recipe::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 13
+	special AshenBitSet
+	removeobject LOCALID_RECIPE_PYLON_WALK
+	setflag FLAG_TEMP_15
+	msgbox PylonWalk_Text_Recipe, MSGBOX_DEFAULT
+	release
+	end
+
+PylonWalk_Text_Recipe:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel, between\n"
+	.string "soot-black ledgers: a recipe\l"
+	.string "card. “HEARTH BREAD,” in a\l"
+	.string "careful hand.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Underneath: “Bake it slow. Wild\n"
+	.string "things come out of the woods for\l"
+	.string "the smell, the odd ones too.” It\l"
+	.string "is signed “MUM - THE LANTERN.”$"
+
+@ <<< recipes

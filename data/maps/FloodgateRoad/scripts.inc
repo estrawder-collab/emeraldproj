@@ -225,6 +225,7 @@ FloodgateRoad_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 FloodgateRoad_OnTransitionStray::
+	call FloodgateRoad_OnTransitionRecipe
 	call FloodgateRoad_OnTransitionStorm
 	call FloodgateRoad_OnTransitionRoamer
 	call FloodgateRoad_OnTransitionGlass
@@ -786,3 +787,39 @@ FloodgateRoad_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> recipes (tools/ashen/gen_strays.py)
+FloodgateRoad_OnTransitionRecipe::
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 11
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, FloodgateRoad_OnTransitionRecipeHide
+	clearflag FLAG_TEMP_15
+	return
+FloodgateRoad_OnTransitionRecipeHide::
+	setflag FLAG_TEMP_15
+	return
+
+FloodgateRoad_EventScript_Recipe::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 11
+	special AshenBitSet
+	removeobject LOCALID_RECIPE_FLOODGATE_ROAD
+	setflag FLAG_TEMP_15
+	msgbox FloodgateRoad_Text_Recipe, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_Text_Recipe:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel, between\n"
+	.string "soot-black ledgers: a recipe\l"
+	.string "card. “SALT PIE,” in a careful\l"
+	.string "hand.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Underneath: “Heavy enough to\n"
+	.string "train on. The dockers ate three\l"
+	.string "each.” It is signed “MUM - THE\l"
+	.string "LANTERN.”$"
+
+@ <<< recipes

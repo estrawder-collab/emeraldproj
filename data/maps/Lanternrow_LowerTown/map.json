@@ -54,6 +54,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Lanternrow_LowerTown_EventScript_Sign"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Lanternrow_LowerTown_EventScript_HallSign_Lanternrow_Hall"
     }
   ]
 }

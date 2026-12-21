@@ -117,6 +117,7 @@ enum {
     MENU_NICKNAME, // Ashen Requiem: rename from the party menu
     MENU_RELEARN,  // Ashen Requiem: relearn forgotten level-up moves (round 23)
     MENU_FORGET,   // Ashen Requiem: forget a move, like the move deleter (round 33)
+    MENU_EVOLVE,   // Ashen Requiem: evolve now, by level / friendship or with an item in the bag (round 35)
     MENU_FIELD_MOVES
 };
 
@@ -470,6 +471,8 @@ static void CursorCb_Summary(u8);
 static void CursorCb_Nickname(u8);
 static void CursorCb_Relearn(u8);
 static void CursorCb_Forget(u8);
+static void CursorCb_Evolve(u8);
+static enum Species AshenEvolveTarget(struct Pokemon *mon, enum Item *itemOut);
 static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
 static void CursorCb_Item(u8);
@@ -3160,6 +3163,11 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_RELEARN);
     if (!InBattlePike() && !GetMonData(&mons[slotId], MON_DATA_IS_EGG) && GetMonData(&mons[slotId], MON_DATA_MOVE2) != MOVE_NONE)
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_FORGET);
+    {
+        enum Item evoItem;
+        if (!InBattlePike() && !GetMonData(&mons[slotId], MON_DATA_IS_EGG) && AshenEvolveTarget(&mons[slotId], &evoItem) != SPECIES_NONE)
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_EVOLVE);
+    }
 
     // Add field moves to action list (Ashen Requiem: at most as many as still fit a 9-row menu with SWITCH/ITEM/CANCEL)
     for (i = 0; i < MAX_MON_MOVES && sPartyMenuInternal->numActions < 6; i++)
@@ -3405,6 +3413,92 @@ static void CursorCb_Forget(u8 taskId)
     PlaySE(SE_SELECT);
     sPartyMenuInternal->exitCallback = CB2_AshenForgetMove;
     Task_ClosePartyMenu(taskId);
+}
+
+// Ashen Requiem (round 35 QoL): EVOLVE. Offered when the POKeMON could evolve right now: a level / friendship evolution it
+// is due (one that was cancelled, or a Rare Candy past it), or exactly one item in the bag's ITEMS pocket that evolves it
+// (stones, the trade items, the LINKING CORD; with two or more candidates, as with EEVEE, use the item from the bag).
+// An item evolution asks first; a level evolution can still be stopped with B in the evolution scene.
+static enum Item sAshenEvolveItem;
+static enum Species AshenEvolveTarget(struct Pokemon *mon, enum Item *itemOut)
+{
+    bool32 canStop = TRUE;
+    enum Species target = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStop, CHECK_EVO);
+    enum Species found = SPECIES_NONE;
+    u32 i, n = 0;
+
+    *itemOut = ITEM_NONE;
+    if (target != SPECIES_NONE)
+        return target;
+    for (i = 0; i < gBagPockets[POCKET_ITEMS].capacity; i++)
+    {
+        enum Item item = GetBagItemId(POCKET_ITEMS, i);
+        enum Species t;
+        if (item == ITEM_NONE || GetItemFieldFunc(item) != ItemUseOutOfBattle_EvolutionStone)
+            continue;
+        t = GetEvolutionTargetSpecies(mon, EVO_MODE_ITEM_USE, item, NULL, &canStop, CHECK_EVO);
+        if (t == SPECIES_NONE)
+            continue;
+        if (++n > 1)
+            return SPECIES_NONE;
+        found = t;
+        *itemOut = item;
+    }
+    return found;
+}
+
+static void Task_AshenEvolveYesNoInput(u8 taskId)
+{
+    switch (Menu_ProcessInputNoWrapClearOnChoose())
+    {
+    case 0:
+        gSpecialVar_ItemId = sAshenEvolveItem;
+        ItemUseCB_EvolutionStone(taskId, Task_ReturnToChooseMonAfterText);
+        gCB2_AfterEvolution = CB2_ReturnToPartyMenuFromSummaryScreen;
+        break;
+    case MENU_B_PRESSED:
+        PlaySE(SE_SELECT);
+        // fallthrough
+    case 1:
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+        break;
+    }
+}
+
+static void Task_AshenEvolveYesNo(u8 taskId)
+{
+    if (IsPartyMenuTextPrinterActive() != TRUE)
+    {
+        PartyMenuDisplayYesNoMenu();
+        gTasks[taskId].func = Task_AshenEvolveYesNoInput;
+    }
+}
+
+static void CursorCb_Evolve(u8 taskId)
+{
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    enum Species target = AshenEvolveTarget(mon, &sAshenEvolveItem);
+    bool32 canStop = TRUE;
+
+    PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    if (target == SPECIES_NONE)
+        return;
+    if (sAshenEvolveItem == ITEM_NONE)
+    {
+        GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStop, DO_EVO);
+        FreePartyPointers();
+        gCB2_AfterEvolution = CB2_ReturnToPartyMenuFromSummaryScreen;
+        BeginEvolutionScene(mon, target, canStop, gPartyMenu.slotId);
+        DestroyTask(taskId);
+        return;
+    }
+    GetMonNickname(mon, gStringVar1);
+    CopyItemName(sAshenEvolveItem, gStringVar2);
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Use the {STR_VAR_2} on {STR_VAR_1}?"));
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    gTasks[taskId].func = Task_AshenEvolveYesNo;
 }
 
 static void CursorCb_Summary(u8 taskId)

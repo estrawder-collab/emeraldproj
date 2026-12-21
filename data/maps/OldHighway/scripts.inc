@@ -350,6 +350,7 @@ OldHighway_Text_GaleDone:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 OldHighway_OnTransitionPhoto::
+	call OldHighway_OnTransitionRecipe
 	call OldHighway_OnTransitionGhost
 	call OldHighway_OnTransitionRoamer
 	call OldHighway_OnTransitionVigil
@@ -790,3 +791,39 @@ OldHighway_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> recipes (tools/ashen/gen_strays.py)
+OldHighway_OnTransitionRecipe::
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 10
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldHighway_OnTransitionRecipeHide
+	clearflag FLAG_TEMP_15
+	return
+OldHighway_OnTransitionRecipeHide::
+	setflag FLAG_TEMP_15
+	return
+
+OldHighway_EventScript_Recipe::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 10
+	special AshenBitSet
+	removeobject LOCALID_RECIPE_OLD_HIGHWAY
+	setflag FLAG_TEMP_15
+	msgbox OldHighway_Text_Recipe, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_Text_Recipe:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel, between\n"
+	.string "soot-black ledgers: a recipe\l"
+	.string "card. “SEA SALT CRUST,” in a\l"
+	.string "careful hand.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Underneath: “Salt from the\n"
+	.string "BRINEWORKS pans. Rub it in, then\l"
+	.string "rest the dough an hour.” It is\l"
+	.string "signed “MUM - THE LANTERN.”$"
+
+@ <<< recipes

@@ -1165,3 +1165,15 @@ HalcyonSpire_Text_Exhibit5Taken:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You pack it carefully away.$"
 
 @ <<< exhibits
+
+@ >>> hallsign (tools/ashen/gen_strays.py)
+HalcyonSpire_EventScript_HallSign_HalcyonSpire_Hall::
+	msgbox HalcyonSpire_Text_HallSign_HalcyonSpire_Hall, MSGBOX_SIGN
+	end
+
+HalcyonSpire_Text_HallSign_HalcyonSpire_Hall:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}STAFF CANTEEN - DOOR OPEN.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Off-duty HALCYON staff. Mind what\n"
+	.string "you say.$"
+
+@ <<< hallsign

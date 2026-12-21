@@ -1341,3 +1341,15 @@ Gardenshade_Text_WillaTomorrow:
 	.string "them!$"
 
 @ <<< greenhouse
+
+@ >>> hallsign (tools/ashen/gen_strays.py)
+Gardenshade_EventScript_HallSign_Gardenshade_Hall::
+	msgbox Gardenshade_Text_HallSign_Gardenshade_Hall, MSGBOX_SIGN
+	end
+
+Gardenshade_Text_HallSign_Gardenshade_Hall:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}GROWERS' HALL - DOOR OPEN.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Seed swaps, the toy teacher and\n"
+	.string "the grove's growers.$"
+
+@ <<< hallsign

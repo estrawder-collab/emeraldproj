@@ -364,6 +364,7 @@ Glassfields_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 Glassfields_OnTransitionStray::
+	call Glassfields_OnTransitionRecipe
 	call Glassfields_OnTransitionDust
 	call Glassfields_OnTransitionWanted
 	call Glassfields_OnTransitionRoamer
@@ -1030,3 +1031,39 @@ Glassfields_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> recipes (tools/ashen/gen_strays.py)
+Glassfields_OnTransitionRecipe::
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 9
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Glassfields_OnTransitionRecipeHide
+	clearflag FLAG_TEMP_15
+	return
+Glassfields_OnTransitionRecipeHide::
+	setflag FLAG_TEMP_15
+	return
+
+Glassfields_EventScript_Recipe::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 9
+	special AshenBitSet
+	removeobject LOCALID_RECIPE_GLASSFIELDS
+	setflag FLAG_TEMP_15
+	msgbox Glassfields_Text_Recipe, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_Text_Recipe:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel, between\n"
+	.string "soot-black ledgers: a recipe\l"
+	.string "card. “CINDER TEA,” in a careful\l"
+	.string "hand.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Underneath: “A spoon of honey for\n"
+	.string "every trainer who comes in broke.\l"
+	.string "They pay you back.” It is signed\l"
+	.string "“MUM - THE LANTERN.”$"
+
+@ <<< recipes

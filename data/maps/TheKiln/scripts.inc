@@ -849,3 +849,16 @@ TheKiln_Text_TreasureScrap:
 	.string "of the oasis pool.$"
 
 @ <<< treasure
+
+@ >>> hallsign (tools/ashen/gen_strays.py)
+TheKiln_EventScript_HallSign_TheKiln_Hall::
+	msgbox TheKiln_Text_HallSign_TheKiln_Hall, MSGBOX_SIGN
+	end
+
+TheKiln_Text_HallSign_TheKiln_Hall:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE BATHHOUSE - DOOR OPEN.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Foundry hands soaking off the\n"
+	.string "shift, and anyone with soot to\l"
+	.string "lose.$"
+
+@ <<< hallsign

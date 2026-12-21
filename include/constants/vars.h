@@ -172,6 +172,7 @@
 #define VAR_LITTLEROOT_RIVAL_STATE                       0x408D
 #define VAR_BOARD_BRINEY_BOAT_STATE                      0x408E
 #define VAR_DEVON_CORP_3F_STATE                          0x408F
+#define VAR_ASHEN_RECIPES                                0x408F // Ashen Requiem: THE LOST RECIPES (paid 0-5, found 8-13, done 14, started 15; only Devon Corp 3F used it)
 #define VAR_BRINEY_HOUSE_STATE                           0x4090
 #define VAR_ASHEN_SCHOOL                                 0x4090 // Ashen Requiem: THE NIGHT SCHOOL (passed 0-5, graduated 14, met 15; only Briney's house used it)
 #define VAR_SALTGATE_STATE                                      0x4091 // Ashen Requiem: 0 north gate shut, 1 open

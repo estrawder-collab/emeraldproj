@@ -68,6 +68,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Rustline_EastYard_EventScript_Sign"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Rustline_EastYard_EventScript_HallSign_Rustline_Hall"
     }
   ]
 }

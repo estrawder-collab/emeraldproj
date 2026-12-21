@@ -5022,6 +5022,8 @@ void MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies)
 
         if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
             evIncrease *= 2;
+        if (AshenMealIs(6)) // Ashen Requiem: SALT PIE (ashen_meals.c)
+            evIncrease *= 2;
 
         if (totalEVs + (s16)evIncrease > currentEVCap)
             evIncrease = ((s16)evIncrease + currentEVCap) - (totalEVs + evIncrease);

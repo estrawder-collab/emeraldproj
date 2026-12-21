@@ -1695,3 +1695,15 @@ OldQuarter_Text_GhostCordellDone:
 	.string "think she's resting.$"
 
 @ <<< ghost
+
+@ >>> hallsign (tools/ashen/gen_strays.py)
+OldQuarter_EventScript_HallSign_OldQuarter_Hall::
+	msgbox OldQuarter_Text_HallSign_OldQuarter_Hall, MSGBOX_SIGN
+	end
+
+OldQuarter_Text_HallSign_OldQuarter_Hall:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE VIGIL HOUSE - DOOR OPEN.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Candles for the 412, and the\n"
+	.string "people who keep them lit.$"
+
+@ <<< hallsign

@@ -734,6 +734,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "HalcyonSpire_EventScript_ShuttleStop"
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HalcyonSpire_EventScript_HallSign_HalcyonSpire_Hall"
     }
   ]
 }

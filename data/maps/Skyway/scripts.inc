@@ -1023,3 +1023,15 @@ Skyway_Text_TreasureScrap:
 	.string "the sealed tomb.$"
 
 @ <<< treasure
+
+@ >>> hallsign (tools/ashen/gen_strays.py)
+Skyway_EventScript_HallSign_Skyway_Hall::
+	msgbox Skyway_Text_HallSign_Skyway_Hall, MSGBOX_SIGN
+	end
+
+Skyway_Text_HallSign_Skyway_Hall:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}PYLON 9 LODGE - DOOR OPEN.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Linemen, the radio crowd and\n"
+	.string "whoever climbed up for the view.$"
+
+@ <<< hallsign

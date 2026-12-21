@@ -1441,3 +1441,16 @@ Brineworks_Text_TreasureScrap:
 	.string "of the boarded house by the sea.$"
 
 @ <<< treasure
+
+@ >>> hallsign (tools/ashen/gen_strays.py)
+Brineworks_EventScript_HallSign_Brineworks_Hall::
+	msgbox Brineworks_Text_HallSign_Brineworks_Hall, MSGBOX_SIGN
+	end
+
+Brineworks_Text_HallSign_Brineworks_Hall:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}THE PUMP SHED - DOOR OPEN.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Night school, the BRINEWORKS' odd\n"
+	.string "jobs and the daily bout's\l"
+	.string "referee.$"
+
+@ <<< hallsign

@@ -1457,3 +1457,16 @@ SaltgateDocks_Text_MarketShopper3Seal:
 	.string "thing. I want ALL the things.$"
 
 @ <<< market
+
+@ >>> hallsign (tools/ashen/gen_strays.py)
+SaltgateDocks_EventScript_HallSign_SaltgateDocks_Hall::
+	msgbox SaltgateDocks_Text_HallSign_SaltgateDocks_Hall, MSGBOX_SIGN
+	end
+
+SaltgateDocks_Text_HallSign_SaltgateDocks_Hall:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}DOCKERS' HALL - DOOR OPEN.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Dock hands, the KENNEL KEEPER's\n"
+	.string "friends and a black-market trader\l"
+	.string "keep the stove going.$"
+
+@ <<< hallsign

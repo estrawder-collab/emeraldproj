@@ -1,4 +1,5 @@
 #include "global.h"
+#include "caps.h"
 #include "config/save.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -162,7 +163,7 @@ static const struct WindowTemplate sWindowTemplate_AshenInfo = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 1,
-    .width = 13,
+    .width = 15,   // round 35: 13 -> 15 for the level cap on the badges line
     .height = 6,
     .paletteNum = 15,
     .baseBlock = 0x8
@@ -174,7 +175,7 @@ static const struct WindowTemplate sWindowTemplate_AshenObjective = {
     .width = 19,
     .height = 4,
     .paletteNum = 15,
-    .baseBlock = 0x8 + 13 * 6
+    .baseBlock = 0x8 + 15 * 6
 };
 static const struct WindowTemplate sWindowTemplate_AshenDaily = {
     .bg = 0,
@@ -183,13 +184,13 @@ static const struct WindowTemplate sWindowTemplate_AshenDaily = {
     .width = 13,
     .height = 4,
     .paletteNum = 15,
-    .baseBlock = 0x8 + 13 * 6 + 19 * 4
+    .baseBlock = 0x8 + 15 * 6 + 19 * 4
 };
 EWRAM_DATA static u8 sAshenInfoWindowId = 0;
 EWRAM_DATA static u8 sAshenDailyWindowId = 0;
 EWRAM_DATA static u8 sAshenObjectiveWindowId = 0;
 EWRAM_DATA static bool8 sAshenInfoShown = FALSE;   // EWRAM starts zeroed, so a flag rather than WINDOW_NONE
-static const u8 sText_AshenInfoBadges[] = _("BADGES {STR_VAR_1}/10   {STR_VAR_2}");
+static const u8 sText_AshenInfoBadges[] = _("BADGES {STR_VAR_1}/10");
 static const u8 sText_AshenInfoPlayed[] = _("PLAYED {STR_VAR_1}:{STR_VAR_2}");
 
 static const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] =
@@ -511,6 +512,19 @@ static void ShowAshenInfoWindow(void)
     ConvertIntToDecimalStringN(p, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     StringExpandPlaceholders(gStringVar4, sText_AshenInfoBadges);
     AddTextPrinterParameterized(sAshenInfoWindowId, FONT_NARROW, gStringVar4, 2, 17, TEXT_SKIP_DRAW, NULL);
+    // the clock right-aligned, the level cap between (round 35); no cap once Champion
+    AddTextPrinterParameterized(sAshenInfoWindowId, FONT_NARROW, gStringVar2,
+                                15 * 8 - 2 - GetStringWidth(FONT_NARROW, gStringVar2, 0), 17, TEXT_SKIP_DRAW, NULL);
+    if (GetCurrentLevelCap() < MAX_LEVEL)
+    {
+        p = StringCopy(gStringVar4, COMPOUND_STRING("CAP "));
+        ConvertIntToDecimalStringN(p, GetCurrentLevelCap(), STR_CONV_MODE_LEFT_ALIGN, 3);
+    }
+    else
+    {
+        StringCopy(gStringVar4, COMPOUND_STRING("NO CAP"));
+    }
+    AddTextPrinterParameterized(sAshenInfoWindowId, FONT_NARROW, gStringVar4, 64, 17, TEXT_SKIP_DRAW, NULL);
     ConvertIntToDecimalStringN(gStringVar1, gSaveBlock2Ptr->playTimeHours, STR_CONV_MODE_LEFT_ALIGN, 3);
     ConvertIntToDecimalStringN(gStringVar2, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     StringExpandPlaceholders(gStringVar4, sText_AshenInfoPlayed);

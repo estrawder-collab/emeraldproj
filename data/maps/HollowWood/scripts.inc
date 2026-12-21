@@ -83,6 +83,7 @@ HollowWood_Text_Sign2:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 HollowWood_OnTransitionStray::
+	call HollowWood_OnTransitionRecipe
 	call HollowWood_OnTransitionGhost
 	call HollowWood_OnTransitionVigil
 	call HollowWood_OnTransitionToy
@@ -631,3 +632,38 @@ HollowWood_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> recipes (tools/ashen/gen_strays.py)
+HollowWood_OnTransitionRecipe::
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 12
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, HollowWood_OnTransitionRecipeHide
+	clearflag FLAG_TEMP_15
+	return
+HollowWood_OnTransitionRecipeHide::
+	setflag FLAG_TEMP_15
+	return
+
+HollowWood_EventScript_Recipe::
+	lock
+	playse SE_SELECT
+	setvar VAR_0x8005, VAR_ASHEN_RECIPES
+	setvar VAR_0x8004, 12
+	special AshenBitSet
+	removeobject LOCALID_RECIPE_HOLLOW_WOOD
+	setflag FLAG_TEMP_15
+	msgbox HollowWood_Text_Recipe, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_Text_Recipe:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Inside the satchel, between\n"
+	.string "soot-black ledgers: a recipe\l"
+	.string "card. “HEARTH STARTER,” in a\l"
+	.string "careful hand.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Underneath: “Feed it every\n"
+	.string "morning. It is older than MARGO.”\l"
+	.string "It is signed “MUM - THE LANTERN.”$"
+
+@ <<< recipes
