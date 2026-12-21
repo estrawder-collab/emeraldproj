@@ -6,6 +6,7 @@
 #include "battle_message.h"
 #include "battle_tent.h"
 #include "battle_factory.h"
+#include "battle_util.h"
 #include "bg.h"
 #include "contest.h"
 #include "contest_effect.h"
@@ -102,6 +103,7 @@
 #define PSS_DATA_WINDOW_MOVE_NAMES 0
 #define PSS_DATA_WINDOW_MOVE_PP 1
 #define PSS_DATA_WINDOW_MOVE_DESCRIPTION 2
+#define PSS_DATA_WINDOW_MOVE_ASHEN_HINT 3
 
 #define MOVE_SELECTOR_SPRITES_COUNT 10
 #define TYPE_ICON_SPRITE_COUNT (MAX_MON_MOVES + 1)
@@ -190,6 +192,14 @@ static EWRAM_DATA struct PokemonSummaryScreenData
     u8 unk_filler4[6];
     u8 categoryIconSpriteId;
     u8 ashenBaseWin; // Ashen Requiem: BASE stats overlay window + 1 (0 = none)
+    u8 ashenCovWin; // Ashen Requiem: COVERAGE window + 1 (0 = none)
+    bool8 ashenCovOn;
+    bool8 ashenCovAll; // FALSE = fully evolved only
+    u8 ashenCovSel; // bucket listed under DESCRIPTION
+    u8 ashenCovMoves; // damaging moves counted
+    u16 ashenCovCount[6];
+    u16 ashenCovTotal;
+    u8 *ashenCovBucket; // per species: bucket 0-5, 0xFF = not counted
 } *sMonSummaryScreen = NULL;
 
 EWRAM_DATA u8 gLastViewedMonIndex = 0;
@@ -337,6 +347,11 @@ static u8 AddWindowFromTemplateList(const struct WindowTemplate *template, u8 te
 static u8 IncrementSkillsStatsMode(u8 mode);
 static void AshenShowBaseOverlay(struct Pokemon *mon);
 static void AshenHideBaseOverlay(void);
+static void AshenShowCoverage(bool32 recompute);
+static void AshenHideCoverage(void);
+static bool32 AshenCoverageInput(u8 taskId);
+static void AshenDropCoverage(void);
+static void AshenPrintCoverageHint(void);
 static void ClearStatLabel(u32 length, u32 statsCoordX, u32 statsCoordY);
 u32 GetAdjustedIvData(struct Pokemon *mon, u32 stat);
 static void UpdateMoveRelearnerState();
@@ -732,6 +747,16 @@ static const struct WindowTemplate sPageMovesTemplate[] = // This is used for bo
         .height = 4,
         .paletteNum = 6,
         .baseBlock = 617,
+    },
+    // Ashen Requiem: "SELECT COVERAGE" on the DESCRIPTION bar (row 13 is the empty fifth-move row)
+    [PSS_DATA_WINDOW_MOVE_ASHEN_HINT] = {
+        .bg = 0,
+        .tilemapLeft = 18,
+        .tilemapTop = 13,
+        .width = 11,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 700,
     },
 };
 static const u8 sTextColors[][3] =
@@ -1639,6 +1664,8 @@ static void SetDefaultTilemaps(void)
 static void FreeSummaryScreen(void)
 {
     FreeAllWindowBuffers();
+    if (sMonSummaryScreen->ashenCovBucket != NULL)
+        Free(sMonSummaryScreen->ashenCovBucket);
     Free(sMonSummaryScreen);
 }
 
@@ -1746,6 +1773,8 @@ static void Task_HandleInput(u8 taskId)
 {
     if (MenuHelpers_ShouldWaitForLinkRecv() != TRUE && !gPaletteFade.active)
     {
+        if (sMonSummaryScreen->ashenCovOn && AshenCoverageInput(taskId))
+            return;
         if (JOY_NEW(DPAD_UP))
         {
             ChangeSummaryPokemon(taskId, -1);
@@ -1807,6 +1836,14 @@ static void Task_HandleInput(u8 taskId)
             StopPokemonAnimations();
             PlaySE(SE_SELECT);
             BeginCloseSummaryScreen(taskId);
+        }
+        else if (JOY_NEW(SELECT_BUTTON) && sMonSummaryScreen->currPageIndex == PSS_PAGE_BATTLE_MOVES
+              && sMonSummaryScreen->mode != SUMMARY_MODE_SELECT_MOVE && !sMonSummaryScreen->summary.isEgg)
+        {
+            PlaySE(SE_SELECT);
+            sMonSummaryScreen->ashenCovOn = TRUE;
+            sMonSummaryScreen->ashenCovSel = 0xFF;
+            AshenShowCoverage(TRUE);
         }
         else if (DEBUG_POKEMON_SPRITE_VISUALIZER && JOY_NEW(SELECT_BUTTON) && !gMain.inBattle)
         {
@@ -2395,6 +2432,8 @@ static void SwitchToMoveSelection(u8 taskId)
     sMonSummaryScreen->firstMoveIndex = 0;
     move = sMonSummaryScreen->summary.moves[sMonSummaryScreen->firstMoveIndex];
     ClearWindowTilemap(PSS_LABEL_WINDOW_PORTRAIT_SPECIES);
+    if (sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_MOVE_ASHEN_HINT] != WINDOW_NONE)
+        ClearWindowTilemap(sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_MOVE_ASHEN_HINT]);
     if (!gSprites[sMonSummaryScreen->spriteIds[SPRITE_ARR_ID_STATUS]].invisible)
         ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATUS);
     PositionPowerAccSlidingWindow(9, -3);
@@ -4240,7 +4279,10 @@ static void AshenPrintMovesOverview(void)
     u8 windowId;
     if (sMonSummaryScreen->currPageIndex != PSS_PAGE_BATTLE_MOVES || sMonSummaryScreen->mode == SUMMARY_MODE_SELECT_MOVE
      || sMonSummaryScreen->summary.isEgg)
+    {
+        AshenDropCoverage();
         return;
+    }
     windowId = AddWindowFromTemplateList(sPageMovesTemplate, PSS_DATA_WINDOW_MOVE_DESCRIPTION);
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -4288,6 +4330,454 @@ static void AshenPrintMovesOverview(void)
         PrintTextOnWindowWithFont(windowId, gStringVar4, 6, i * 7, 0, 0, FONT_SMALL_NARROW);
     }
     PutWindowTilemap(windowId);
+    AshenPrintCoverageHint();
+    if (sMonSummaryScreen->ashenCovOn)
+    {
+        // a new POKeMON (Up/Down) while COVERAGE is open: work it out again for this one
+        sMonSummaryScreen->ashenCovSel = 0xFF;
+        AshenShowCoverage(TRUE);
+    }
+}
+
+// Ashen Requiem: COVERAGE (round 36), like the IronMON tracker's coverage calculator. SELECT on the battle moves page
+// works out, for every POKeMON (fully evolved by default, A = every POKeMON), the best type matchup any of this
+// POKeMON's damaging moves gets on it, and shows how many land in each bucket (4x / 2x / 1x / 0.5x / 0.25x / 0x)
+// over the move list; DESCRIPTION lists the POKeMON in one bucket (L / R), strongest base stat total first, starting
+// with the worst bucket that isn't empty. Types only: the move's shown type (Hidden Power, -ate abilities...),
+// two-typed moves (Flying Press), super effective on a type (Freeze-Dry), Scrappy / Mind's Eye; fixed-damage moves
+// count as 1x unless the type is immune. The foes' abilities (Levitate, Flash Fire...) are not counted.
+// One form per POKeMON (regional forms count on their own; Megas, Gigantamax, Totems and cosmetic forms don't).
+#define ASHEN_COV_BUCKETS 6
+#define ASHEN_COV_LIST 24
+static const struct WindowTemplate sAshenCovWindow = {
+    .bg = 0, .tilemapLeft = 10, .tilemapTop = 4, .width = 20, .height = 9, .paletteNum = 7, .baseBlock = 823,
+};
+static const u8 *const sAshenCovLabels[ASHEN_COV_BUCKETS] = {
+    COMPOUND_STRING("4x"), COMPOUND_STRING("2x"), COMPOUND_STRING("1x"),
+    COMPOUND_STRING("0.5x"), COMPOUND_STRING("0.25x"), COMPOUND_STRING("0x"),
+};
+static const u8 *const sAshenCovHeads[ASHEN_COV_BUCKETS] = {
+    COMPOUND_STRING("4x: "), COMPOUND_STRING("2x: "), COMPOUND_STRING("1x at best: "),
+    COMPOUND_STRING("0.5x at best: "), COMPOUND_STRING("0.25x at best: "), COMPOUND_STRING("Immune: "),
+};
+static const u8 sAshenCovBarColor[ASHEN_COV_BUCKETS] = {12, 11, 10, 9, 9, 9};
+
+static enum Type SummaryScreen_GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum Type type);
+
+static void AshenPrintCoverageHint(void)
+{
+    const u8 *text = sMonSummaryScreen->ashenCovOn ? COMPOUND_STRING("{SELECT_BUTTON} BACK") : COMPOUND_STRING("{SELECT_BUTTON} COVERAGE");
+    u8 win = AddWindowFromTemplateList(sPageMovesTemplate, PSS_DATA_WINDOW_MOVE_ASHEN_HINT);
+    s32 x = GetStringRightAlignXOffset(FONT_SMALL, text, TILE_WIDTH * sPageMovesTemplate[PSS_DATA_WINDOW_MOVE_ASHEN_HINT].width);
+
+    FillWindowPixelBuffer(win, PIXEL_FILL(0));
+    PrintTextOnWindowWithFont(win, text, x, 4, 0, 0, FONT_SMALL);
+    PutWindowTilemap(win);
+}
+
+static bool32 AshenCoverageIncluded(u32 species, bool32 all)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+    const struct Evolution *evos;
+    u32 i;
+
+    if (!IsSpeciesEnabled(species))
+        return FALSE;
+    if (info->isMegaEvolution || info->isPrimalReversion || info->isUltraBurst || info->isGigantamax
+     || info->isTeraForm || info->isTotem)
+        return FALSE;
+    if (info->formSpeciesIdTable != NULL && info->formSpeciesIdTable[0] != species
+     && !info->isAlolanForm && !info->isGalarianForm && !info->isHisuianForm && !info->isPaldeanForm)
+        return FALSE;
+    if (all)
+        return TRUE;
+    evos = info->evolutions;
+    if (evos == NULL)
+        return TRUE;
+    for (i = 0; evos[i].method != EVOLUTIONS_END; i++)
+    {
+        if (evos[i].method != EVO_NONE && IsSpeciesEnabled(evos[i].targetSpecies))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+static uq4_12_t AshenCoverageTypeMod(enum Move move, enum Type atk, enum Type def, enum Ability ability)
+{
+    uq4_12_t mod = GetTypeModifier(atk, def);
+
+    if (mod == UQ_4_12(0.0) && (atk == TYPE_NORMAL || atk == TYPE_FIGHTING) && def == TYPE_GHOST
+     && (ability == ABILITY_SCRAPPY || ability == ABILITY_MINDS_EYE))
+        mod = UQ_4_12(1.0);
+    if (GetMoveEffect(move) == EFFECT_SUPER_EFFECTIVE_ON_ARG && def == GetMoveArgType(move))
+        mod = UQ_4_12(2.0);
+    return mod;
+}
+
+static uq4_12_t AshenCoverageMoveMod(enum Move move, enum Type type, u32 species, enum Ability ability)
+{
+    uq4_12_t mod = UQ_4_12(1.0);
+    enum Type def1 = GetSpeciesType(species, 0), def2 = GetSpeciesType(species, 1);
+
+    if (type == TYPE_MYSTERY)
+        return mod;
+    mod = uq4_12_multiply(mod, AshenCoverageTypeMod(move, type, def1, ability));
+    if (def2 != def1)
+        mod = uq4_12_multiply(mod, AshenCoverageTypeMod(move, type, def2, ability));
+    if (GetMoveEffect(move) == EFFECT_TWO_TYPED_MOVE)
+    {
+        mod = uq4_12_multiply(mod, AshenCoverageTypeMod(move, GetMoveArgType(move), def1, ability));
+        if (def2 != def1)
+            mod = uq4_12_multiply(mod, AshenCoverageTypeMod(move, GetMoveArgType(move), def2, ability));
+    }
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_FIXED_PERCENT_DAMAGE:
+    case EFFECT_FIXED_HP_DAMAGE:
+    case EFFECT_LEVEL_DAMAGE:
+    case EFFECT_PSYWAVE:
+    case EFFECT_BIDE:
+    case EFFECT_REFLECT_DAMAGE:
+    case EFFECT_OHKO:
+    case EFFECT_ENDEAVOR:
+    case EFFECT_FINAL_GAMBIT:
+        if (mod > UQ_4_12(0.0))
+            mod = UQ_4_12(1.0);
+        break;
+    default:
+        break;
+    }
+    return mod;
+}
+
+static u32 AshenCoverageBucket(uq4_12_t mod)
+{
+    if (mod >= UQ_4_12(4.0))
+        return 0;
+    if (mod >= UQ_4_12(2.0))
+        return 1;
+    if (mod >= UQ_4_12(1.0))
+        return 2;
+    if (mod >= UQ_4_12(0.5))
+        return 3;
+    if (mod > UQ_4_12(0.0))
+        return 4;
+    return 5;
+}
+
+static bool32 AshenCoverageCompute(void)
+{
+    struct Pokemon *mon = &sMonSummaryScreen->currentMon;
+    enum Ability ability = GetMonAbility(mon);
+    enum Move moves[MAX_MON_MOVES];
+    enum Type types[MAX_MON_MOVES];
+    u32 i, j, n = 0, species;
+    u8 *bucket;
+
+    if (sMonSummaryScreen->ashenCovBucket == NULL)
+        sMonSummaryScreen->ashenCovBucket = Alloc(NUM_SPECIES);
+    bucket = sMonSummaryScreen->ashenCovBucket;
+    if (bucket == NULL)
+        return FALSE;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = sMonSummaryScreen->summary.moves[i];
+        if (move == MOVE_NONE || GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+            continue;
+        moves[n] = move;
+        types[n] = SummaryScreen_GetDynamicMoveType(mon, move, GetMoveType(move));
+        n++;
+    }
+    sMonSummaryScreen->ashenCovMoves = n;
+    for (i = 0; i < ASHEN_COV_BUCKETS; i++)
+        sMonSummaryScreen->ashenCovCount[i] = 0;
+    sMonSummaryScreen->ashenCovTotal = 0;
+
+    for (species = 0; species < NUM_SPECIES; species++)
+    {
+        uq4_12_t best = UQ_4_12(0.0);
+        bucket[species] = 0xFF;
+        if (species == SPECIES_NONE || !AshenCoverageIncluded(species, sMonSummaryScreen->ashenCovAll))
+            continue;
+        for (j = 0; j < n; j++)
+        {
+            uq4_12_t mod = AshenCoverageMoveMod(moves[j], types[j], species, ability);
+            if (mod > best)
+                best = mod;
+        }
+        bucket[species] = AshenCoverageBucket(best);
+        sMonSummaryScreen->ashenCovCount[bucket[species]]++;
+        sMonSummaryScreen->ashenCovTotal++;
+    }
+
+    if (sMonSummaryScreen->ashenCovSel >= ASHEN_COV_BUCKETS)
+    {
+        // start on the worst matchup that has anyone in it
+        sMonSummaryScreen->ashenCovSel = 2;
+        for (i = ASHEN_COV_BUCKETS - 1; i > 2; i--)
+        {
+            if (sMonSummaryScreen->ashenCovCount[i] != 0)
+            {
+                sMonSummaryScreen->ashenCovSel = i;
+                break;
+            }
+        }
+    }
+    return TRUE;
+}
+
+static u32 AshenCoverageBst(u32 species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+    return info->baseHP + info->baseAttack + info->baseDefense + info->baseSpAttack + info->baseSpDefense + info->baseSpeed;
+}
+
+static u8 *AshenCoverageAppendName(u8 *dst, u32 species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+    if (info->isAlolanForm)
+        dst = StringCopy(dst, COMPOUND_STRING("A."));
+    else if (info->isGalarianForm)
+        dst = StringCopy(dst, COMPOUND_STRING("G."));
+    else if (info->isHisuianForm)
+        dst = StringCopy(dst, COMPOUND_STRING("H."));
+    else if (info->isPaldeanForm)
+        dst = StringCopy(dst, COMPOUND_STRING("P."));
+    return StringCopy(dst, GetSpeciesName(species));
+}
+
+// DESCRIPTION: "<bucket> on N POKeMON" + L/R, then as many names as fit in three lines, strongest first
+static void AshenDrawCoverageList(void)
+{
+    static const u8 sMore[] = _(" +999 more");
+    const u8 *bucket = sMonSummaryScreen->ashenCovBucket;
+    u32 sel = sMonSummaryScreen->ashenCovSel, total = sMonSummaryScreen->ashenCovCount[sel];
+    u16 picked[ASHEN_COV_LIST];
+    u32 np = 0, shown = 0, line = 1, i, species, width;
+    u32 lastBst = 0xFFFF, lastSpecies = 0;
+    u8 win = AddWindowFromTemplateList(sPageMovesTemplate, PSS_DATA_WINDOW_MOVE_DESCRIPTION);
+    u8 *s, name[32], lineBuf[96];
+
+    FillWindowPixelBuffer(win, PIXEL_FILL(0));
+    if (sMonSummaryScreen->ashenCovMoves == 0)
+    {
+        PrintTextOnWindowWithFont(win, COMPOUND_STRING("No damaging moves to check."), 6, 0, 0, 0, FONT_SMALL_NARROW);
+        PutWindowTilemap(win);
+        CopyWindowToVram(win, COPYWIN_GFX);
+        return;
+    }
+
+    StringCopy(gStringVar4, COMPOUND_STRING("{L_BUTTON}{R_BUTTON}"));
+    width = GetStringWidth(FONT_SMALL_NARROW, gStringVar4, 0);
+    PrintTextOnWindowWithFont(win, gStringVar4, 158 - width, 0, 0, 0, FONT_SMALL_NARROW);
+    s = StringCopy(gStringVar4, sAshenCovHeads[sel]);
+    s = ConvertIntToDecimalStringN(s, total, STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringCopy(s, COMPOUND_STRING(" POKéMON"));
+    if (6 + GetStringWidth(FONT_SMALL_NARROW, gStringVar4, 0) + 4 > 158 - width)
+        *s = EOS;
+    PrintTextOnWindowWithFont(win, gStringVar4, 6, 0, 0, 0, FONT_SMALL_NARROW);
+
+    // strongest base stat total first (ties by species number)
+    while (np < ASHEN_COV_LIST)
+    {
+        u32 best = SPECIES_NONE, bestBst = 0;
+        for (species = 1; species < NUM_SPECIES; species++)
+        {
+            u32 bst;
+            if (bucket[species] != sel)
+                continue;
+            bst = AshenCoverageBst(species);
+            if (!(bst < lastBst || (bst == lastBst && species > lastSpecies)))
+                continue;
+            if (best == SPECIES_NONE || bst > bestBst)
+            {
+                best = species;
+                bestBst = bst;
+            }
+        }
+        if (best == SPECIES_NONE)
+            break;
+        picked[np++] = best;
+        lastBst = bestBst;
+        lastSpecies = best;
+    }
+
+    if (total == 0)
+    {
+        PrintTextOnWindowWithFont(win, COMPOUND_STRING("None."), 6, 7, 0, 0, FONT_SMALL_NARROW);
+    }
+    else
+    {
+        lineBuf[0] = EOS;
+        for (i = 0; i < np && line <= 3; i++)
+        {
+            u32 width, reserve;
+            u8 *end = lineBuf;
+            while (*end != EOS)
+                end++;
+            s = name;
+            if (lineBuf[0] != EOS)
+                s = StringCopy(s, COMPOUND_STRING(", "));
+            AshenCoverageAppendName(s, picked[i]);
+            StringCopy(end, name);
+            width = GetStringWidth(FONT_SMALL_NARROW, lineBuf, 0);
+            reserve = (line == 3 && i + 1 < total) ? GetStringWidth(FONT_SMALL_NARROW, sMore, 0) : 0;
+            if (width + reserve <= 152)
+            {
+                shown++;
+                continue;
+            }
+            *end = EOS; // doesn't fit: this line is done
+            if (lineBuf[0] == EOS)
+                break;
+            if (line == 3)
+                break;
+            StringAppend(lineBuf, COMPOUND_STRING(","));
+            PrintTextOnWindowWithFont(win, lineBuf, 6, line * 7, 0, 0, FONT_SMALL_NARROW);
+            line++;
+            AshenCoverageAppendName(lineBuf, picked[i]);
+            shown++;
+        }
+        if (shown < total)
+        {
+            s = lineBuf;
+            while (*s != EOS)
+                s++;
+            s = StringCopy(s, COMPOUND_STRING(" +"));
+            s = ConvertIntToDecimalStringN(s, total - shown, STR_CONV_MODE_LEFT_ALIGN, 4);
+            StringCopy(s, COMPOUND_STRING(" more"));
+        }
+        if (line <= 3 && lineBuf[0] != EOS)
+            PrintTextOnWindowWithFont(win, lineBuf, 6, line * 7, 0, 0, FONT_SMALL_NARROW);
+    }
+    PutWindowTilemap(win);
+    CopyWindowToVram(win, COPYWIN_GFX);
+}
+
+static void AshenShowCoverage(bool32 recompute)
+{
+    static const u8 sHeadColors[] = {TEXT_COLOR_TRANSPARENT, 4, 2};
+    static const u8 sLabelColors[] = {TEXT_COLOR_TRANSPARENT, 1, 2};
+    u32 i, win, total;
+    u8 buf[12];
+
+    if (recompute && !AshenCoverageCompute())
+    {
+        AshenDropCoverage();
+        return;
+    }
+    if (sMonSummaryScreen->ashenCovWin == 0)
+    {
+        win = AddWindow(&sAshenCovWindow);
+        if (win == WINDOW_NONE)
+        {
+            sMonSummaryScreen->ashenCovOn = FALSE;
+            return;
+        }
+        sMonSummaryScreen->ashenCovWin = win + 1;
+    }
+    win = sMonSummaryScreen->ashenCovWin - 1;
+    total = sMonSummaryScreen->ashenCovTotal;
+    LoadPalette(sAshenBaseBarColors, BG_PLTT_ID(7) + 9, sizeof(sAshenBaseBarColors));
+    FillWindowPixelBuffer(win, PIXEL_FILL(7));
+
+    AddTextPrinterParameterized3(win, FONT_SMALL_NARROW, 3, 0, sHeadColors, TEXT_SKIP_DRAW, COMPOUND_STRING("COVERAGE"));
+    StringCopy(gStringVar4, sMonSummaryScreen->ashenCovAll ? COMPOUND_STRING("{A_BUTTON} EVERY POKéMON ") : COMPOUND_STRING("{A_BUTTON} FULLY EVOLVED "));
+    ConvertIntToDecimalStringN(buf, total, STR_CONV_MODE_LEFT_ALIGN, 4);
+    StringAppend(gStringVar4, buf);
+    AddTextPrinterParameterized3(win, FONT_SMALL_NARROW, 156 - GetStringWidth(FONT_SMALL_NARROW, gStringVar4, 0), 0, sHeadColors, TEXT_SKIP_DRAW, gStringVar4);
+    FillWindowPixelRect(win, PIXEL_FILL(8), 0, 11, 160, 1);
+    // the picked bucket's band first, so no row's text is drawn over
+    FillWindowPixelRect(win, PIXEL_FILL(2), 0, 12 + sMonSummaryScreen->ashenCovSel * 10, 160, 10);
+    FillWindowPixelRect(win, PIXEL_FILL(8), 0, 12 + sMonSummaryScreen->ashenCovSel * 10, 2, 10);
+
+    for (i = 0; i < ASHEN_COV_BUCKETS; i++)
+    {
+        u32 y = 12 + i * 10, count = sMonSummaryScreen->ashenCovCount[i];
+        u32 len = total ? count * 76 / total : 0;
+        u32 pct = total ? (count * 100 + total / 2) / total : 0;
+        if (len == 0 && count != 0)
+            len = 1;
+        AddTextPrinterParameterized3(win, FONT_SMALL_NARROW, 5, y - 3, sLabelColors, TEXT_SKIP_DRAW, sAshenCovLabels[i]);
+        ConvertIntToDecimalStringN(buf, count, STR_CONV_MODE_LEFT_ALIGN, 4);
+        AddTextPrinterParameterized3(win, FONT_NARROW, 54 - GetStringWidth(FONT_NARROW, buf, 0), y - 3, sLabelColors, TEXT_SKIP_DRAW, buf);
+        FillWindowPixelRect(win, PIXEL_FILL(8), 58, y + 1, 78, 7);
+        FillWindowPixelRect(win, PIXEL_FILL(i == sMonSummaryScreen->ashenCovSel ? 7 : 2), 59, y + 2, 76, 5);
+        if (len)
+            FillWindowPixelRect(win, PIXEL_FILL(sAshenCovBarColor[i]), 59, y + 2, len, 5);
+        ConvertIntToDecimalStringN(buf, pct, STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringAppend(buf, COMPOUND_STRING("%"));
+        AddTextPrinterParameterized3(win, FONT_SMALL_NARROW, 156 - GetStringWidth(FONT_SMALL_NARROW, buf, 0), y - 3, sLabelColors, TEXT_SKIP_DRAW, buf);
+    }
+    PutWindowTilemap(win);
+    CopyWindowToVram(win, COPYWIN_FULL);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        SetSpriteInvisibility(i + SPRITE_ARR_ID_TYPE, TRUE);
+    AshenDrawCoverageList();
+    AshenPrintCoverageHint();
+    ScheduleBgCopyTilemapToVram(0);
+}
+
+// removes the window and turns COVERAGE off without redrawing the page (a page change or new POKeMON redraws it)
+static void AshenDropCoverage(void)
+{
+    u32 win;
+
+    if (sMonSummaryScreen == NULL)
+        return;
+    sMonSummaryScreen->ashenCovOn = FALSE;
+    if (sMonSummaryScreen->ashenCovWin == 0)
+        return;
+    win = sMonSummaryScreen->ashenCovWin - 1;
+    sMonSummaryScreen->ashenCovWin = 0;
+    ClearWindowTilemap(win);
+    RemoveWindow(win);
+}
+
+static void AshenHideCoverage(void)
+{
+    AshenDropCoverage();
+    if (sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_MOVE_NAMES] != WINDOW_NONE)
+        PutWindowTilemap(sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_MOVE_NAMES]);
+    if (sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_MOVE_PP] != WINDOW_NONE)
+        PutWindowTilemap(sMonSummaryScreen->windowIds[PSS_DATA_WINDOW_MOVE_PP]);
+    AshenPrintMovesOverview();
+    SetMoveTypeIcons();
+    ScheduleBgCopyTilemapToVram(0);
+}
+
+// input while COVERAGE is open; FALSE = let Task_HandleInput handle it too
+static bool32 AshenCoverageInput(u8 taskId)
+{
+    if (JOY_NEW(SELECT_BUTTON) || JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        AshenHideCoverage();
+        return TRUE;
+    }
+    if (JOY_NEW(L_BUTTON) || JOY_NEW(R_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        sMonSummaryScreen->ashenCovSel = (sMonSummaryScreen->ashenCovSel + (JOY_NEW(R_BUTTON) ? 1 : ASHEN_COV_BUCKETS - 1)) % ASHEN_COV_BUCKETS;
+        AshenShowCoverage(FALSE);
+        return TRUE;
+    }
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        sMonSummaryScreen->ashenCovAll ^= 1;
+        AshenShowCoverage(TRUE);
+        return TRUE;
+    }
+    if (JOY_NEW(DPAD_LEFT) || JOY_NEW(DPAD_RIGHT) || JOY_NEW(START_BUTTON))
+    {
+        AshenDropCoverage();
+        return FALSE;
+    }
+    if (JOY_NEW(DPAD_UP) || JOY_NEW(DPAD_DOWN))
+        return FALSE; // a new POKeMON: AshenPrintMovesOverview works it out again
+    return TRUE;
 }
 
 static void PrintBattleMoves(void)

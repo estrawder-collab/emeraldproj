@@ -1050,6 +1050,18 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   8-13, done 14, started 15. LEDGER case 26. gen_cafe.py no longer re-places MARGO in Lanternrow (she lives in the cafe).
   Headless: EVOLVE by level (Charmander 40) and by Thunder Stone (Pikachu, YES/NO, back to the party menu), the whole recipe
   round (var 0xff3f, menu shows the three new dishes, CINDER TEA bought = meal type 5), field notes cap, a hall sign read.
+- Done: ROUND 36 (Dec 2026). COVERAGE CALCULATOR (like the IronMON tracker's; pokemon_summary_screen.c AshenShowCoverage /
+  AshenCoverageCompute / AshenDrawCoverageList): SELECT on the battle moves page (hint "SELECT COVERAGE" on the DESCRIPTION
+  bar = sPageMovesTemplate[PSS_DATA_WINDOW_MOVE_ASHEN_HINT], 11x2 at 18,13, baseBlock 700) lays a 20x9 window (10,4,
+  baseBlock 823, palette 7 like the BASE view) over the move list: for every POKeMON (FULLY EVOLVED by default, A = EVERY
+  POKeMON) the best matchup any damaging move gets, counted in 4x / 2x / 1x / 0.5x / 0.25x / 0x with bars and percents;
+  DESCRIPTION lists the picked bucket (L / R) strongest base stat total first, "+N more", regional forms marked A./G./H./P.
+  It opens on the worst non-empty bucket. Types only: the move's shown type (SummaryScreen_GetDynamicMoveType), two-typed
+  moves, EFFECT_SUPER_EFFECTIVE_ON_ARG, Scrappy / Mind's Eye; fixed-damage moves = 1x unless immune; foes' abilities are
+  not counted. One entry per POKeMON: base forms + regional forms (no Megas, Gigantamax, Totems, Tera, cosmetic/battle
+  forms). Up/Down recomputes for the next POKeMON (AshenPrintMovesOverview re-shows it), Left/Right/START drop it, SELECT
+  or B closes. Works from the battle party menu. bg0 tiles 697-799 and 823-1022 were the free ones on this screen
+  (700-721 hint, 823-1002 coverage); the per-species buckets are an Alloc(NUM_SPECIES) freed in FreeSummaryScreen.
 - Done: THE RETURN, mid-game side quest (`gen_return.py`, re-runnable; after gen_photos.py): RANGER ODALYS (Rustline 26,17,
   the Press's wildlife census) pays for each of six returning lines you've CAUGHT (POKeDEX caught flags, any member of the
   line): BUDEW (Withered Walk), CACNEA (Glassfields), NATU (Old Highway), SHINX (Floodgate Road), PHANTUMP (Hollow Road),
