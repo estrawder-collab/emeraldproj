@@ -7465,3 +7465,328 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenSirenOn = {
     .images = sPicTable_AshenSiren,
 };
 
+// Ashen Requiem: alternate look BEGIN (tools/ashen/gen_alt_look.py)
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAltNormal = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_BrendanMayNormal,
+    .images = sPicTable_BrendanAltNormal,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAltMachBike = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_BIKE_TIRE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_BrendanAltMachBike,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAltAcroBike = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_BIKE_TIRE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_AcroBike,
+    .images = sPicTable_BrendanAltAcroBike,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAltSurfing = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Surfing,
+    .images = sPicTable_BrendanAltSurfing,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAltFieldMove = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_FieldMove,
+    .images = sPicTable_BrendanAltFieldMove,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAltFishing = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Fishing,
+    .images = sPicTable_BrendanAltFishing,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAltWatering = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_BrendanAltWatering,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrendanAltDecorating = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_BrendanAltDecorating,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAltNormal = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_BrendanMayNormal,
+    .images = sPicTable_MayAltNormal,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAltMachBike = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_BIKE_TIRE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_MayAltMachBike,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAltAcroBike = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_BIKE_TIRE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_AcroBike,
+    .images = sPicTable_MayAltAcroBike,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAltSurfing = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Surfing,
+    .images = sPicTable_MayAltSurfing,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAltFieldMove = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_FieldMove,
+    .images = sPicTable_MayAltFieldMove,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAltFishing = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Fishing,
+    .images = sPicTable_MayAltFishing,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAltWatering = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_MayAltWatering,
+};
+
+static const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayAltDecorating = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_MayAltDecorating,
+};
+
+// The player's own sprite set while FLAG_ASHEN_ALT_LOOK is set (NULL = use the normal one).
+static const struct ObjectEventGraphicsInfo *AshenAltLookGraphicsInfo(u16 graphicsId)
+{
+    if (!FlagGet(FLAG_ASHEN_ALT_LOOK))
+        return NULL;
+    if (gSaveBlock2Ptr->playerGender == MALE)
+    {
+        switch (graphicsId)
+        {
+        case OBJ_EVENT_GFX_BRENDAN_NORMAL: return &gObjectEventGraphicsInfo_BrendanAltNormal;
+        case OBJ_EVENT_GFX_BRENDAN_MACH_BIKE: return &gObjectEventGraphicsInfo_BrendanAltMachBike;
+        case OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE: return &gObjectEventGraphicsInfo_BrendanAltAcroBike;
+        case OBJ_EVENT_GFX_BRENDAN_SURFING: return &gObjectEventGraphicsInfo_BrendanAltSurfing;
+        case OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE: return &gObjectEventGraphicsInfo_BrendanAltFieldMove;
+        case OBJ_EVENT_GFX_BRENDAN_FISHING: return &gObjectEventGraphicsInfo_BrendanAltFishing;
+        case OBJ_EVENT_GFX_BRENDAN_WATERING: return &gObjectEventGraphicsInfo_BrendanAltWatering;
+        case OBJ_EVENT_GFX_BRENDAN_DECORATING: return &gObjectEventGraphicsInfo_BrendanAltDecorating;
+        }
+    }
+    else
+    {
+        switch (graphicsId)
+        {
+        case OBJ_EVENT_GFX_MAY_NORMAL: return &gObjectEventGraphicsInfo_MayAltNormal;
+        case OBJ_EVENT_GFX_MAY_MACH_BIKE: return &gObjectEventGraphicsInfo_MayAltMachBike;
+        case OBJ_EVENT_GFX_MAY_ACRO_BIKE: return &gObjectEventGraphicsInfo_MayAltAcroBike;
+        case OBJ_EVENT_GFX_MAY_SURFING: return &gObjectEventGraphicsInfo_MayAltSurfing;
+        case OBJ_EVENT_GFX_MAY_FIELD_MOVE: return &gObjectEventGraphicsInfo_MayAltFieldMove;
+        case OBJ_EVENT_GFX_MAY_FISHING: return &gObjectEventGraphicsInfo_MayAltFishing;
+        case OBJ_EVENT_GFX_MAY_WATERING: return &gObjectEventGraphicsInfo_MayAltWatering;
+        case OBJ_EVENT_GFX_MAY_DECORATING: return &gObjectEventGraphicsInfo_MayAltDecorating;
+        }
+    }
+    return NULL;
+}
+// Ashen Requiem: alternate look END

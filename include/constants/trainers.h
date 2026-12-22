@@ -210,6 +210,8 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_ASHEN_LIORA,
     TRAINER_PIC_ASHEN_SELWYN,
     TRAINER_PIC_ASHEN_VALE,
+    TRAINER_PIC_BRENDAN_ALT, // Ashen Requiem: the GO-GOGGLES alternate look (he: sunglasses)
+    TRAINER_PIC_MAY_ALT,     // Ashen Requiem: the GO-GOGGLES alternate look (she: goggles)
     TRAINER_PIC_COUNT,
 };
 

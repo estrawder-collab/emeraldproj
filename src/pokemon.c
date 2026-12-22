@@ -5700,6 +5700,8 @@ enum TrainerPicID FacilityClassToPicIndex(u16 facilityClass)
 
 enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum Gender playerGender)
 {
+    if (!IS_FRLG && FlagGet(FLAG_ASHEN_ALT_LOOK) && playerGender == gSaveBlock2Ptr->playerGender) // Ashen Requiem: the GO-GOGGLES alternate look
+        return playerGender != MALE ? TRAINER_PIC_MAY_ALT : TRAINER_PIC_BRENDAN_ALT;
     if (playerGender != MALE)
         return FacilityClassToPicIndex(IS_FRLG ? FACILITY_CLASS_LEAF : FACILITY_CLASS_MAY);
     else

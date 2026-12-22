@@ -1,8 +1,12 @@
 #include "global.h"
+#include "event_data.h"
+#include "constants/flags.h"
 #include "constants/trainers.h"
 
 static enum TrainerPicID GetEmeraldTrainerPic(enum Gender gender)
 {
+    if (FlagGet(FLAG_ASHEN_ALT_LOOK)) // Ashen Requiem: the GO-GOGGLES alternate look
+        return gender == MALE ? TRAINER_PIC_BRENDAN_ALT : TRAINER_PIC_MAY_ALT;
     return gender == MALE ? TRAINER_PIC_BRENDAN : TRAINER_PIC_MAY;
 }
 static enum TrainerPicID GetRSTrainerPic(enum Gender gender)

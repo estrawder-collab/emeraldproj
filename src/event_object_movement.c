@@ -3392,6 +3392,13 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
 
+    // Ashen Requiem: the GO-GOGGLES alternate look (FLAG_ASHEN_ALT_LOOK) swaps the player's own sprite sheets
+    {
+        const struct ObjectEventGraphicsInfo *alt = AshenAltLookGraphicsInfo(graphicsId);
+        if (alt != NULL)
+            return alt;
+    }
+
     return gObjectEventGraphicsInfoPointers[graphicsId];
 }
 

@@ -656,3 +656,22 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+// Ashen Requiem: alternate look BEGIN (tools/ashen/gen_alt_look.py)
+const u32 gObjectEventPic_BrendanAltNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/brendan/walking_alt.4bpp", "graphics/object_events/pics/people/brendan/running_alt.4bpp");
+const u32 gObjectEventPic_BrendanAltFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/brendan/field_move_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanAltSurfing[] = INCGFX_U32("graphics/object_events/pics/people/brendan/surfing_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanAltMachBike[] = INCGFX_U32("graphics/object_events/pics/people/brendan/mach_bike_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanAltAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/brendan/acro_bike_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanAltFishing[] = INCGFX_U32("graphics/object_events/pics/people/brendan/fishing_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanAltWatering[] = INCGFX_U32("graphics/object_events/pics/people/brendan/watering_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanAltDecorating[] = INCGFX_U32("graphics/object_events/pics/people/brendan/decorating_alt.png", ".4bpp");
+const u32 gObjectEventPic_MayAltDecorating[] = INCGFX_U32("graphics/object_events/pics/people/may/decorating_alt.png", ".4bpp");
+const u32 gObjectEventPic_MayAltNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/may/walking_alt.4bpp", "graphics/object_events/pics/people/may/running_alt.4bpp");
+const u32 gObjectEventPic_MayAltMachBike[] = INCGFX_U32("graphics/object_events/pics/people/may/mach_bike_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayAltAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/may/acro_bike_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayAltSurfing[] = INCGFX_U32("graphics/object_events/pics/people/may/surfing_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayAltFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/may/field_move_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayAltFishing[] = INCGFX_U32("graphics/object_events/pics/people/may/fishing_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayAltWatering[] = INCGFX_U32("graphics/object_events/pics/people/may/watering_alt.png", ".4bpp", "-mwidth 4 -mheight 4");
+// Ashen Requiem: alternate look END

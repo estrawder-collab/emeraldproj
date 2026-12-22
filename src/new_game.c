@@ -206,6 +206,7 @@ void NewGameInitData(void)
     // Ashen Requiem: start with the Exp. Share key item, switched on
     AddBagItem(ITEM_EXP_SHARE, 1);
     FlagSet(FLAG_EXP_SHARE_ON);
+    AddBagItem(ITEM_GO_GOGGLES, 1); // Ashen Requiem: the alternate-look toggle (ItemUseOutOfBattle_GoGoggles)
     FlagSet(FLAG_HIDE_DOCKS_CORIN);
     FlagSet(FLAG_HIDE_DEX_IN_GYM);
     FlagSet(FLAG_HIDE_FERRY_GRUNTS);

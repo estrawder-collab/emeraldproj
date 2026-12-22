@@ -1967,7 +1967,10 @@ static void CreateTrainerCardTrainerPic(void)
     }
     else
     {
-        CreateTrainerCardTrainerPicSprite(FacilityClassToPicIndex(sTrainerPicFacilityClass[sData->cardType][sData->trainerCard.gender]),
+        // Ashen Requiem: your own card shows the GO-GOGGLES alternate look while it is on
+        CreateTrainerCardTrainerPicSprite((!sData->isLink && sData->cardType == CARD_TYPE_EMERALD && FlagGet(FLAG_ASHEN_ALT_LOOK))
+                        ? (sData->trainerCard.gender == MALE ? TRAINER_PIC_BRENDAN_ALT : TRAINER_PIC_MAY_ALT)
+                        : FacilityClassToPicIndex(sTrainerPicFacilityClass[sData->cardType][sData->trainerCard.gender]),
                     TRUE,
                     sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][0],
                     sTrainerPicOffset[sData->isHoenn][sData->trainerCard.gender][1],

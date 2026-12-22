@@ -652,6 +652,12 @@ const union AnimCmd *const sBackAnims_OldManPokedude[] = {
         .animation = anim,                                                                   \
     }}
 
+// Ashen Requiem: the GO-GOGGLES alternate look (same palettes as the normal pictures)
+const u32 gTrainerFrontPic_BrendanAlt[] = INCGFX_U32("graphics/trainers/front_pics/brendan_alt.png", ".4bpp.smol");
+const u32 gTrainerFrontPic_MayAlt[] = INCGFX_U32("graphics/trainers/front_pics/may_alt.png", ".4bpp.smol");
+const u8 gTrainerBackPic_BrendanAlt[] = INCGFX_U8("graphics/trainers/back_pics/brendan_alt.png", ".4bpp");
+const u8 gTrainerBackPic_MayAlt[] = INCGFX_U8("graphics/trainers/back_pics/may_alt.png", ".4bpp");
+
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
     [TRAINER_PIC_NONE] =
@@ -1426,5 +1432,15 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PAINTER_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PainterFrlg, gTrainerPalette_PainterFrlg),
+    },
+    [TRAINER_PIC_BRENDAN_ALT] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_BrendanAlt, gTrainerPalette_Brendan),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_BrendanAlt, gTrainerPalette_Brendan, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_MAY_ALT] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_MayAlt, gTrainerPalette_May),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_MayAlt, gTrainerPalette_May, sBackAnims_Hoenn),
     },
 };

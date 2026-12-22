@@ -16,6 +16,8 @@ SaltgateDocks_PlayerFlat_EventScript_Landlady::
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateJournal
 	checkitem ITEM_BOX_LINK
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateBoxLink
+	checkitem ITEM_GO_GOGGLES
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_LateGoggles
 	goto_if_lt VAR_ASHEN_STORY, 4, SaltgateDocks_PlayerFlat_EventScript_Rest
 	checkitem ITEM_REPEL_CENSER
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_PlayerFlat_EventScript_Censer
@@ -49,6 +51,25 @@ SaltgateDocks_PlayerFlat_EventScript_LateBoxLink::
 	msgbox SaltgateDocks_PlayerFlat_Text_BoxLinkHow, MSGBOX_DEFAULT
 	release
 	end
+
+@ Ashen Requiem: the GO-GOGGLES (alternate-look toggle, gen_alt_look.py). A new game starts with them in the bag;
+@ saves from before they existed get them on the next talk.
+SaltgateDocks_PlayerFlat_EventScript_LateGoggles::
+	msgbox SaltgateDocks_PlayerFlat_Text_Goggles, MSGBOX_DEFAULT
+	giveitem ITEM_GO_GOGGLES
+	msgbox SaltgateDocks_PlayerFlat_Text_GogglesHow, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_PlayerFlat_Text_Goggles:
+	.string "LANDLADY: These were in the hall\n"
+	.string "cupboard. Storm goggles.\p"
+	.string "Last tenant left them. You're out\n"
+	.string "in the ash more than anyone.$"
+
+SaltgateDocks_PlayerFlat_Text_GogglesHow:
+	.string "Use the GO-GOGGLES from your bag\n"
+	.string "to change the look you wear.$"
 
 SaltgateDocks_PlayerFlat_Text_BoxLink:
 	.string "Oh, and take this. My husband\n"

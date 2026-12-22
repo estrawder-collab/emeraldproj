@@ -2515,3 +2515,107 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+// Ashen Requiem: alternate look BEGIN (tools/ashen/gen_alt_look.py)
+static const struct SpriteFrameImage sPicTable_BrendanAltNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_BrendanAltNormalRunning, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_BrendanAltMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_BrendanAltMachBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_BrendanAltAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_BrendanAltAcroBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_BrendanAltSurfing[] = {
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_BrendanAltSurfing, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_BrendanAltFieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_BrendanAltFieldMove, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_BrendanAltFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_BrendanAltFishing, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_BrendanAltWatering[] = {
+    overworld_frame(gObjectEventPic_BrendanAltWatering, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BrendanAltWatering, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BrendanAltWatering, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BrendanAltWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BrendanAltWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BrendanAltWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_BrendanAltWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_BrendanAltWatering, 4, 4, 5),
+    overworld_frame(gObjectEventPic_BrendanAltWatering, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_BrendanAltDecorating[] = {
+    obj_frame_tiles(gObjectEventPic_BrendanAltDecorating),
+};
+
+static const struct SpriteFrameImage sPicTable_MayAltNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_MayAltNormalRunning, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MayAltMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_MayAltMachBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MayAltAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_MayAltAcroBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MayAltSurfing[] = {
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_MayAltSurfing, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_MayAltFieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_MayAltFieldMove, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MayAltFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_MayAltFishing, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MayAltWatering[] = {
+    overworld_frame(gObjectEventPic_MayAltWatering, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MayAltWatering, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MayAltWatering, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MayAltWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MayAltWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MayAltWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_MayAltWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_MayAltWatering, 4, 4, 5),
+    overworld_frame(gObjectEventPic_MayAltWatering, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_MayAltDecorating[] = {
+    obj_frame_tiles(gObjectEventPic_MayAltDecorating),
+};
+// Ashen Requiem: alternate look END

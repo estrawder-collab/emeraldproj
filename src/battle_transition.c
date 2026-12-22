@@ -2662,7 +2662,13 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
     opponentARotationScales = GetTrainerFrontPicMugshotRotation(trainerAPicId);
 
     SetOamMatrixRotationScaling(opponentSpriteA->oam.matrixNum, opponentARotationScales, opponentARotationScales, 0);
-    SetOamMatrixRotationScaling(playerSprite->oam.matrixNum, -512, 512, 0);
+    // Ashen Requiem: the stock code mirrors the player's picture so it looks across the strip at the opponent.
+    // The male protagonist's picture (and its GO-GOGGLES alternate) already faces that way, so his is drawn as it is.
+    {
+        enum TrainerPicID playerPicId = PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender);
+        bool32 facesRight = (playerPicId == TRAINER_PIC_BRENDAN || playerPicId == TRAINER_PIC_BRENDAN_ALT);
+        SetOamMatrixRotationScaling(playerSprite->oam.matrixNum, facesRight ? 512 : -512, 512, 0);
+    }
 }
 
 static void SpriteCB_MugshotTrainerPic(struct Sprite *sprite)

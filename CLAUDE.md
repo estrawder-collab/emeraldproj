@@ -1620,7 +1620,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `VAR_KILN_STATE` (0x409D) 1 = north gate open, 2 = furnace door open; `VAR_HIGHWAY_STATE` (0x40A1) 1 = old
   highway open; `VAR_BRINE_ROAD_STATE` (0x40A8) 1 = Lanternrow's west road open.
   New flags reuse `FLAG_UNUSED_0x0xx` slots in `include/constants/flags.h`; 0x04E-0x068, 0x0E9, 0x1AA, 0x1AB, 0x1DA, 0x1DE-0x1E3, 0x264-0x2BB, 0x2D9, 0x468, 0x470, 0x472, 0x493-0x4EF, 0x479, 0x4F9, 0x4FA, 0x4FF are used now; the 0x4xx range is full (then
-  the system range: 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
+  the system range: 0x863 = FLAG_ASHEN_ALT_LOOK (GO-GOGGLES), 0x881-0x887 = the family home, 0x88E/0x88F/0x8E3/0x8E5-0x8EA = the shuttle now, 0x8EB-0x91F used (412 names, bounties, residence, breakwater, camp, last post, cooling stack; DAILY_FLAGS_START is pinned to 0x920), so the system range is full too; 0x920+ are DAILY flags cleared every day; hide flags can be FLAG_TEMP_11+ set on transition) (grep `FLAG_UNUSED_`).
   Free vars: check `VAR_UNUSED_` in `include/constants/vars.h` (0x40BB barter, 0x409D, 0x40A1, 0x40A8, 0x40B8, 0x40DB, 0x40DC, 0x40E5, 0x40F7, 0x40F8, 0x40FA, 0x40FB, 0x40FC, 0x40FD, 0x40FE, 0x40FF are taken now; the vanilla "Unused Var" slots 0x4052 = VAR_ASHEN_VIGIL and 0x4056 = VAR_CIRCUIT_BEST_DOUBLES too, 0x405F = VAR_ASHEN_SIRENS, 0x4061 = VAR_ASHEN_GROTTOS, 0x4062 = VAR_CIRCUIT_BEST_RENTAL, 0x4055 = VAR_ASHEN_GLASS, 0x4059 = VAR_ASHEN_FISH, 0x405B = VAR_ASHEN_GROTTOS2, 0x405C = VAR_ASHEN_GAUNTLET, 0x4064 = VAR_ASHEN_ROAMER, 0x4065 = VAR_ASHEN_NO_BAG, 0x4066 = VAR_ASHEN_CHALLENGE_WINS, 0x4067 = VAR_ASHEN_GREENHOUSE, 0x4068 = VAR_ASHEN_EXHIBITS, 0x4075 = VAR_ASHEN_WANTED, 0x4076 = VAR_ASHEN_CLOCKS, 0x4077 = VAR_ASHEN_LAST_BATTLE_ITEM, 0x4078 = VAR_ASHEN_NURSERY, 0x4079 = VAR_ASHEN_OUTBREAK_DAY, 0x407A = VAR_ASHEN_MEAL, 0x407C-0x4081 = bug contest / circuit points / ghost / registered items, 0x407B and 0x4074 = registered items now; 0x406F = VAR_ASHEN_REBUILD, 0x4071 / 0x4072 = safari, 0x4069 = VAR_ASHEN_TREASURE, 0x4053 = VAR_ASHEN_BAG_LAST, 0x4060 = VAR_ASHEN_GROTTOS3, 0x4063 = VAR_ASHEN_CREW, 0x4090 = VAR_ASHEN_SCHOOL, 0x408F = VAR_ASHEN_RECIPES).
 - Palette tints: `GetAshenTint()` in `src/fieldmap.c` maps a map to a tint in `sAshenTints` (WITHERED dry brown:
   Withered Walk, Gardenshade, Glassfields, The Kiln, Old Highway, Lanternrow, Floodgate Road, Brineworks, Hollow Road, Hollow Wood, Old Quarter, Pylon Walk, Skyway, Spire Road, The Core; MEMORY sepia: CoreMemory; PARTIAL withered: Old Rail Bridge 80/256, Rustline 160/256, so the walk into the burn zone is a
@@ -1805,6 +1805,19 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   resolve it with pokeemerald.map) into AshenReports/. It ships in the tester kit's "Bug Reporter" folder: copy the
   new one there each build. Tested against headless RAM dumps with a mocked BizHawk API (overworld + wild battle).
 - `check_text.py [--all] [--fix-thirds]` — message-box check of every script text (see ROUND 34).
+- `gen_alt_look.py` — the protagonists' ALTERNATE LOOK data (re-runnable; BEGIN/END markers in the three
+  `src/data/object_events/` headers). The GO-GOGGLES key item (in the bag from a new game; the LANDLADY gives it on the next talk to saves
+  from before it existed, SaltgateDocks_PlayerFlat LateGoggles; `ItemUseOutOfBattle_GoGoggles`)
+  toggles `FLAG_ASHEN_ALT_LOOK` (0x863): he swaps his forehead goggles for sunglasses, she pushes goggles up onto her hair.
+  Art = a second copy of every player sheet (`<name>_alt.png` beside `<name>.png`, same palette; walk/run have rules in
+  spritesheet_rules.mk) and `graphics/trainers/{front,back}_pics/{brendan,may}_alt.png` (TRAINER_PIC_BRENDAN_ALT/MAY_ALT,
+  same trainer palettes). `GetObjectEventGraphicsInfo` asks `AshenAltLookGraphicsInfo` for the player's own gender;
+  `GetEmeraldTrainerPic`, `PlayerGenderToFrontTrainerPicId` and the trainer card follow the flag. The dive sheet has no
+  alternate. THE PLAYER ART IS ORIGINAL NOW (storm trainer / ember girl on the Ace Trainer overworld frames, 20 px tall;
+  battle pictures from Retro Diffusion + hand edits): do NOT re-run `gen_player_look.py`, it would overwrite those sheets.
+  The art build scripts (apply_protagonists.py, veh_heads.py, run_frames.py, alt_battle.py ...) live outside the repo in the
+  owner's `AshenReqiuem/sprite drafts/hand_built` folder. Checked headless: item use from the bag as both genders, map
+  sprite, trainer card, battle back picture + throw. Not checked: the registered (SELECT) path, bike/surf/fishing in play.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`

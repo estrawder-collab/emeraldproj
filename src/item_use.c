@@ -275,6 +275,33 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
 #endif
 }
 
+// Ashen Requiem: the GO-GOGGLES switch the protagonist's ALTERNATE LOOK on and off (FLAG_ASHEN_ALT_LOOK; the art and
+// data are tools/ashen/gen_alt_look.py).  He swaps his goggles for sunglasses; she pushes a pair up onto her hair.
+// Map sprites, battle pictures and the trainer card all follow the flag.
+void ItemUseOutOfBattle_GoGoggles(u8 taskId)
+{
+    static const u8 sText_HeOn[] = _("You stow the goggles and put on\nyour sunglasses.{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_HeOff[] = _("You push the goggles back up\nonto your forehead.{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_SheOn[] = _("You push the goggles up onto\nyour hair.{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_SheOff[] = _("You take the goggles off and\nstow them.{PAUSE_UNTIL_PRESS}");
+    const u8 *text;
+    FlagToggle(FLAG_ASHEN_ALT_LOOK);
+    if (FlagGet(FLAG_ASHEN_ALT_LOOK))
+        text = (gSaveBlock2Ptr->playerGender == MALE) ? sText_HeOn : sText_SheOn;
+    else
+        text = (gSaveBlock2Ptr->playerGender == MALE) ? sText_HeOff : sText_SheOff;
+    PlaySE(SE_CLICK);
+    if (!gTasks[taskId].data[2]) // pressed SELECT in the overworld: redraw the player where they stand
+    {
+        struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+        ObjectEventSetGraphicsId(player, player->graphicsId);
+        ObjectEventTurn(player, player->facingDirection);
+        DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
+    }
+    else // from the bag: the field sprites are rebuilt when the bag closes
+        DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
+}
+
 // Ashen Requiem: the GEIGER COUNTER switches on and off (VAR_ASHEN_TOGGLES bit 0); while on, hidden items near you show
 // as radiation badges (AshenGeigerUpdate, ashen_field_embers.c).
 void ItemUseOutOfBattle_GeigerToggle(u8 taskId)

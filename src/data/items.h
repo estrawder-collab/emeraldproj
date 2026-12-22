@@ -14412,13 +14412,13 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Go-Goggles"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Nifty goggles that\n"
-            "protect eyes from\n"
-            "desert sandstorms."),
+            "Storm goggles. Use\n"
+            "them to change the\n"
+            "look you wear."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_GoGoggles, // Ashen Requiem: toggles the alternate look
         .iconPic = gItemIcon_GoGoggles,
         .iconPalette = gItemIconPalette_GoGoggles,
     },
