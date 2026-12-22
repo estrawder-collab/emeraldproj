@@ -1124,7 +1124,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   The 71st slide = the starter's line if on the team, else the lead (not seen to appear before THE END). Headless: both
   intros (poke sIntroCharacterGender; the emulator always rolls the girl), boy-save credits (look-back about frames
   4518-4734 after the start, she joins, night town), both Town Map heads, a full team + 9 PC POKeMON, a 3-mon team with an
-  empty PC. Not checked: girl-save credits, a shiny or alternate form in the slides.
+  empty PC, and the girl-save credits (boy test save with playerGender poked to 1 before `credits`: she leads, looks back
+  at the same frames, he rides in, night town, slides). Not checked: a shiny or alternate form in the slides.
 - REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
   burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
   the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied
