@@ -23,6 +23,9 @@
 #include "pokedex.h"
 #include "event_data.h"
 #include "random.h"
+#include "pokemon.h"
+#include "daycare.h"
+#include "pokemon_storage_system.h"
 
 #if !IS_FRLG
 
@@ -63,6 +66,14 @@ enum {
 #define tTaskId_UpdatePage data[15]
 
 #define NUM_MON_SLIDES 71
+
+// Ashen Requiem: the slides open with the team that entered the Hall of Fame, then cycle at random through the
+// POKeMON in the PC boxes (real forms, shiny or not). A slide id with ASHEN_SLIDE_PARTY set is a party slot, one with
+// ASHEN_SLIDE_BOX set is a box slot (box * IN_BOX_COUNT + position), anything else a National Dex number. The pictures
+// are drawn straight over the scenery (vanilla put a yellow / red / blue square behind each one).
+#define ASHEN_SLIDE_PARTY   0x8000
+#define ASHEN_SLIDE_BOX     0x4000
+#define ASHEN_CREDITS_MON_BG FALSE
 
 struct CreditsData
 {
@@ -1512,17 +1523,39 @@ static u8 CreateCreditsMonSprite(u16 nationalDexNum, s16 x, s16 y, u16 position)
     u8 monSpriteId;
     u8 bgSpriteId;
 
-    monSpriteId = CreateMonSpriteFromNationalDexNumber(nationalDexNum, x, y, position);
+    if (nationalDexNum & ASHEN_SLIDE_PARTY)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][nationalDexNum & ~ASHEN_SLIDE_PARTY];
+
+        monSpriteId = CreateMonPicSprite(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_IS_SHINY),
+                                         GetMonData(mon, MON_DATA_PERSONALITY), TRUE, x, y, position, TAG_NONE);
+    }
+    else if (nationalDexNum & ASHEN_SLIDE_BOX)
+    {
+        u32 slot = nationalDexNum & ~ASHEN_SLIDE_BOX;
+        u32 box = slot / IN_BOX_COUNT;
+        u32 pos = slot % IN_BOX_COUNT;
+
+        monSpriteId = CreateMonPicSprite(GetBoxMonDataAt(box, pos, MON_DATA_SPECIES), GetBoxMonDataAt(box, pos, MON_DATA_IS_SHINY),
+                                         GetBoxMonDataAt(box, pos, MON_DATA_PERSONALITY), TRUE, x, y, position, TAG_NONE);
+    }
+    else
+    {
+        monSpriteId = CreateMonSpriteFromNationalDexNumber(nationalDexNum, x, y, position);
+    }
     gSprites[monSpriteId].oam.priority = 1;
     gSprites[monSpriteId].sPosition = position + 1;
     gSprites[monSpriteId].invisible = TRUE;
     gSprites[monSpriteId].callback = SpriteCB_CreditsMon;
     gSprites[monSpriteId].sSpriteId = monSpriteId;
 
-    bgSpriteId = CreateSprite(&sSpriteTemplate_CreditsMonBg, gSprites[monSpriteId].x, gSprites[monSpriteId].y, 1);
-    gSprites[bgSpriteId].sMonSpriteId = monSpriteId;
+    if (ASHEN_CREDITS_MON_BG)
+    {
+        bgSpriteId = CreateSprite(&sSpriteTemplate_CreditsMonBg, gSprites[monSpriteId].x, gSprites[monSpriteId].y, 1);
+        gSprites[bgSpriteId].sMonSpriteId = monSpriteId;
 
-    StartSpriteAnimIfDifferent(&gSprites[bgSpriteId], position);
+        StartSpriteAnimIfDifferent(&gSprites[bgSpriteId], position);
+    }
 
     return monSpriteId;
 }
@@ -1547,85 +1580,74 @@ static void SpriteCB_CreditsMonBg(struct Sprite *sprite)
 
 static void DeterminePokemonToShow(void)
 {
-    enum NationalDexOrder starter = SpeciesToNationalPokedexNum(GetStarterPokemon(VarGet(VAR_STARTER_MON)));
+    enum Species starterSpecies = GetStarterPokemon(VarGet(VAR_STARTER_MON));
+    enum NationalDexOrder starter = SpeciesToNationalPokedexNum(starterSpecies);
+    u16 base[NUM_MON_SLIDES];
+    u16 numBase = 0;
+    u16 numTeam = 0;
+    u16 last = starter;
     u16 page;
     u16 dexNum;
-    u16 j;
+    u16 i, j;
 
-    // Go through the Pokédex, and anything that has gotten caught we put into our massive array.
-    // This basically packs all of the caught Pokémon into the front of the array
-    for (dexNum = 1, j = 0; dexNum < NATIONAL_DEX_COUNT; dexNum++)
+    // Ashen Requiem: the team first, in party order (eggs skipped). The slide that closes the show is the starter's
+    // line if it is on the team, else the lead.
+    for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
+
+        if (species == SPECIES_NONE || species == SPECIES_EGG)
+            continue;
+        if (numTeam == 0)
+            last = ASHEN_SLIDE_PARTY | i;
+        numTeam++;
+        base[numBase++] = ASHEN_SLIDE_PARTY | i;
+    }
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
+
+        if (species != SPECIES_NONE && species != SPECIES_EGG && GetEggSpecies(species) == GetEggSpecies(starterSpecies))
         {
-            sCreditsData->caughtMonIds[j] = dexNum;
-            j++;
+            last = ASHEN_SLIDE_PARTY | i;
+            break;
         }
     }
 
-    // Fill the rest of the array with zeroes
-    for (dexNum = j; dexNum < NATIONAL_DEX_COUNT; dexNum++)
-        sCreditsData->caughtMonIds[dexNum] = NATIONAL_DEX_NONE;
+    sCreditsData->numCaughtMon = 0;
 
-    // Cap the number of Pokémon we care about to NUM_MON_SLIDES, the max we show in the credits scene (-1 for the starter)
-    sCreditsData->numCaughtMon = j;
-    if (sCreditsData->numCaughtMon < NUM_MON_SLIDES)
-        sCreditsData->numMonToShow = j;
-    else
-        sCreditsData->numMonToShow = NUM_MON_SLIDES;
-
-    // Loop through our list of caught Pokémon and select randomly from it to fill the images to show
-    j = 0;
-    do
+    // After the team, POKeMON from the PC boxes at random (eggs skipped). Each is shown once before any comes round
+    // again: when the pool runs dry it is refilled and drawn from afresh.
+    while (numBase < NUM_MON_SLIDES - 1)
     {
-        // Select a random mon, insert into array
+        if (sCreditsData->numCaughtMon == 0)
+        {
+            for (dexNum = 0, j = 0; dexNum < TOTAL_BOXES_COUNT * IN_BOX_COUNT; dexNum++)
+            {
+                enum Species species = GetBoxMonDataAt(dexNum / IN_BOX_COUNT, dexNum % IN_BOX_COUNT, MON_DATA_SPECIES_OR_EGG);
+
+                if (species != SPECIES_NONE && species != SPECIES_EGG)
+                    sCreditsData->caughtMonIds[j++] = ASHEN_SLIDE_BOX | dexNum;
+            }
+            sCreditsData->numCaughtMon = j;
+            if (j == 0)
+                break; // empty PC: the team loops instead
+        }
         page = Random() % sCreditsData->numCaughtMon;
-        sCreditsData->monToShow[j] = sCreditsData->caughtMonIds[page];
-
-        // Remove the select mon from the array, and condense array entries
-        j++;
-        sCreditsData->caughtMonIds[page] = 0;
+        // don't show the same POKeMON twice in a row across a refill
+        if (sCreditsData->numCaughtMon > 1 && numBase != 0 && base[numBase - 1] == sCreditsData->caughtMonIds[page])
+            page = (page + 1) % sCreditsData->numCaughtMon;
+        base[numBase++] = sCreditsData->caughtMonIds[page];
         sCreditsData->numCaughtMon--;
-        if (page != sCreditsData->numCaughtMon)
-        {
-            // Instead of looping through and moving everything down, just take from the end. Order doesn't matter after all.
-            sCreditsData->caughtMonIds[page] = sCreditsData->caughtMonIds[sCreditsData->numCaughtMon];
-            sCreditsData->caughtMonIds[sCreditsData->numCaughtMon] = 0;
-        }
+        sCreditsData->caughtMonIds[page] = sCreditsData->caughtMonIds[sCreditsData->numCaughtMon];
     }
-    while (sCreditsData->numCaughtMon != 0 && j < NUM_MON_SLIDES);
+    if (numBase == 0)
+        base[numBase++] = starter;
 
-    // If we don't have enough Pokémon in the dex to fill everything, copy the selected mon into the end of the array, so it loops
-    if (sCreditsData->numMonToShow < NUM_MON_SLIDES)
-    {
-        for (j = sCreditsData->numMonToShow, page = 0; j < NUM_MON_SLIDES; j++)
-        {
-            sCreditsData->monToShow[j] = sCreditsData->monToShow[page];
-
-            page++;
-            if (page == sCreditsData->numMonToShow)
-                page = 0;
-        }
-        // Ensure the last Pokémon is our starter
-        sCreditsData->monToShow[NUM_MON_SLIDES - 1] = starter;
-    }
-    else
-    {
-        // Check to see if our starter has already appeared in this list, break if it has
-        for (dexNum = 0; sCreditsData->monToShow[dexNum] != starter && dexNum < NUM_MON_SLIDES; dexNum++);
-
-        // If it has, swap it with the last Pokémon, to ensure our starter is the last image
-        if (dexNum < sCreditsData->numMonToShow - 1)
-        {
-            sCreditsData->monToShow[dexNum] = sCreditsData->monToShow[NUM_MON_SLIDES-1];
-            sCreditsData->monToShow[NUM_MON_SLIDES - 1] = starter;
-        }
-        else
-        {
-            // Ensure the last Pokémon is our starter
-            sCreditsData->monToShow[NUM_MON_SLIDES - 1] = starter;
-        }
-    }
+    // A short list loops; the last slide is the one picked above.
+    for (j = 0; j < NUM_MON_SLIDES; j++)
+        sCreditsData->monToShow[j] = base[j % numBase];
+    sCreditsData->monToShow[NUM_MON_SLIDES - 1] = last;
     sCreditsData->numMonToShow = NUM_MON_SLIDES;
 }
 
