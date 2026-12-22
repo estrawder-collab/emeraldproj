@@ -292,7 +292,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   each on its own recoloured palette.
 - Done: PLAYER LOOK (`tools/ashen/gen_player_look.py`, from git REV): Brendan/May overworld, reflection and battle palettes
   recoloured by index (Brendan: ash cap, charcoal jacket, ember strap, mustard shirt; May: ash bandana, ember top, brown
-  shorts). Underwater palette left vanilla.
+  shorts). Underwater palette left vanilla. SUPERSEDED by ROUND 40 (original player art): do not re-run it.
 - Done: ITEM ICONS (`tools/ashen/gen_item_icons.py`): 24x24 icons drawn from shapes (auto-shaded + outlined like Gen 3
   icons) for the eight field tools / MON TOOLS and the twelve radioactive items (one picture per kind, tier = colour).
   Declares gItemIcon_Ashen* in src/data/graphics/items.h + include/graphics.h, points src/data/items.h at them.
@@ -393,7 +393,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   floor, grey-teal walls. FIELD OBJECTS (`gen_field_objects.py`): the item ball is a leather SATCHEL (ball_poke.png frames
   0-2, npc_3 colours; the Poke Ball frames 3-4 stay), the cut tree a charred thornbush, Rock Smash rocks and Strength
   boulders grey slag with ember flecks (moved to the NPC_3 palette). MAP ICONS (`gen_map_icons.py`): player heads with
-  the ash cap, ember fly squares, ember cursor ramp (cursor.pal), warm frame. SOUND (gen_music.py): SFX list grew by the
+  the ash cap (heads redrawn in ROUND 41: do not re-run it without keeping them), ember fly squares, ember cursor ramp (cursor.pal), warm frame. SOUND (gen_music.py): SFX list grew by the
   battle set (throw, ball, bounces, tray, faint, low HP, hit feedback, flee, shiny, stat up/down, Exp.) and menu/field set
   (save, switch, wall hit, warps, shop, dex, card, click, success/failure, unlock, Geiger counter, sliding door, rotating
   gate); MUS_ASHEN_CAUGHT (Gotcha!; `{PLAY_BGM X}` needs X in charmap.txt, wire() writes it), _CAUGHT_INTRO
@@ -968,7 +968,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   MENU daily checklist: an opaque text background wiped the bottom row of the line above once three rows were in use
   ("DTG", "UFTGH"): transparent now. hl.c: `press B+RIGHT N` (keys joined with +). SB1 registeredItem is at +1174
   (offsetof via arm-none-eabi-gcc -S with the game's flags). Female player sheets: still May's (not started).
-- Done: ROUND 31 (Dec 2026): the user didn't like the new male player art in game, so the four player commits (6175579f, 3919d268, 577e7c92, 400a3dfa) are reverted: Brendan's vanilla sheets and pictures with the PLAYER LOOK recolour (gen_player_look.py) are back, tools/ashen/player_sprites/ is gone (in git history). Mom/Dad sprites and the story stay. Headless: overworld, running, trainer card, battle back picture.
+  (Player art superseded by ROUND 40.)
+- Done: ROUND 31 (Dec 2026): the user didn't like the new male player art in game, so the four player commits (6175579f, 3919d268, 577e7c92, 400a3dfa) are reverted: Brendan's vanilla sheets and pictures with the PLAYER LOOK recolour (gen_player_look.py) are back, tools/ashen/player_sprites/ is gone (in git history). (Superseded by ROUND 40.) Mom/Dad sprites and the story stay. Headless: overworld, running, trainer card, battle back picture.
 - Done: ROUND 32 (Dec 2026). QoL: every fishing cast bites (Fishing_CheckForBite, fishing.c) and the reel-in window is twice as
   long; walking into a dead sapling with the MACHETE or a slag lump with the SLEDGEHAMMER in the bag clears it at once
   (AshenTryAutoFieldTool in CheckForPlayerAvatarCollision, field_player_avatar.c -> EventScript_AshenAutoCut / AutoSmash,
@@ -1098,6 +1099,32 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Checked: the female player (overworld, battle back, trainer card) already wears the PLAYER LOOK colours; mail screens
   stay vanilla (no mail can be had). hl `script 3` = EventScript_AshenHarnessHatchEgg (data/scripts/ashen_harness.inc:
   gives a Togepi egg and hatches it at once).
+- Done: ROUND 40 (Dec 2026, commit 33091d72): ORIGINAL PROTAGONISTS. He = the storm trainer (spiky brown hair, orange
+  goggles on the forehead, grey scarf, charcoal coat with orange trim, mustard shirt, lantern + satchel), she = the ember
+  girl (dark brown high ponytail with a grey tie, orange tank top, charcoal shorts, brown boots + pouch). Map sprites are
+  hand-built on the Ace Trainer M/F frames, at most 20 px tall: walking, running, Mach + Acro Bike, surfing, fishing, field
+  move, watering, decorating, underwater. Battle front pictures + waist-up back pictures with the four-frame throw (Retro
+  Diffusion drafts + hand edits); palettes in graphics/object_events/palettes/{brendan,may}*.pal and the trainer palettes.
+  File names and constants are still BRENDAN / MAY. GO-GOGGLES alternate look: see `gen_alt_look.py` under Helper tools.
+  VS STRIP: the boy's picture is flipped so he faces the foe. This replaces PLAYER LOOK and ROUNDS 30 / 31's player art.
+  Headless: walk, run, map sprite, trainer card, back picture + throw, GO-GOGGLES from the bag as both, the landlady's
+  hand-out. Not checked in play: fishing frames, her bike frames, both surf sets, the alternate look on bike / raft / rod,
+  the SELECT-registered GO-GOGGLES, a late-game save.
+- Done: ROUND 41 (Dec 2026, commit 93e54f65). CINEMATIC RIDERS (`tools/ashen/gen_cine_riders.py [--preview out.png]`,
+  re-runnable from git REV e6b373d3's stock sheets): the intro's and credits' bike riders are the two protagonists
+  (graphics/intro/scene_2/brendan.png / may.png 4 pedalling frames, *_credits.png + 3 look-back frames), one shared
+  16-colour palette (also written to scene_2/player.pal, which the intro loads for both; indices 1-6, 8, 9, 15 must stay
+  bike-compatible because bicycle.png's wheels draw with the rider's palette; 13 = lamp light). A LANTERN hangs on the
+  handlebars with a dithered glow (index 13 on transparent pixels, bigger on even frames so it flickers). Default look
+  only (no GO-GOGGLES variant). TOWN MAP HEADS: graphics/pokenav/region_map/{brendan,may}_icon.png redrawn by the same
+  script. CREDITS SLIDES (credits.c): no yellow / red / blue square behind the pictures (ASHEN_CREDITS_MON_BG FALSE); the
+  list opens with the party in order (eggs skipped), then POKeMON from the PC boxes at random, each once before any
+  repeats (pool refilled when empty; an empty PC loops the team); real forms / shininess are read from the party or box.
+  Slide ids: ASHEN_SLIDE_PARTY 0x8000 | slot, ASHEN_SLIDE_BOX 0x4000 | (box * IN_BOX_COUNT + pos), else a dex number.
+  The 71st slide = the starter's line if on the team, else the lead (not seen to appear before THE END). Headless: both
+  intros (poke sIntroCharacterGender; the emulator always rolls the girl), boy-save credits (look-back about frames
+  4518-4734 after the start, she joins, night town), both Town Map heads, a full team + 9 PC POKeMON, a 3-mon team with an
+  empty PC. Not checked: girl-save credits, a shiny or alternate form in the slides.
 - REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
   burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
   the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied
@@ -1815,9 +1842,14 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   `GetEmeraldTrainerPic`, `PlayerGenderToFrontTrainerPicId` and the trainer card follow the flag. The dive sheet has no
   alternate. THE PLAYER ART IS ORIGINAL NOW (storm trainer / ember girl on the Ace Trainer overworld frames, 20 px tall;
   battle pictures from Retro Diffusion + hand edits): do NOT re-run `gen_player_look.py`, it would overwrite those sheets.
+  The same goes for `gen_bike_sprite.py` (Mach Bike sheets), `gen_fishing_art.py` (fishing sheets) and `gen_map_icons.py`
+  (Town Map heads): each rewrites player art from the old Brendan / May sheets. If one is needed for its other output,
+  restore the player files from git afterwards (and re-run `gen_cine_riders.py` after gen_map_icons.py).
   The art build scripts (apply_protagonists.py, veh_heads.py, run_frames.py, alt_battle.py ...) live outside the repo in the
   owner's `AshenReqiuem/sprite drafts/hand_built` folder. Checked headless: item use from the bag as both genders, map
   sprite, trainer card, battle back picture + throw. Not checked: the registered (SELECT) path, bike/surf/fishing in play.
+- `gen_cine_riders.py [--preview out.png]` — intro / credits bike riders with the lantern glow, scene_2/player.pal and the
+  two Town Map head icons (see ROUND 41). Run from the repo root.
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
