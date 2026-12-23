@@ -80,6 +80,7 @@ void AshenOutbreakOnMapLoad(void)
     if (maxLv < MAX_LEVEL)
         maxLv++;
     CreateMon(&mon, species, maxLv, 0, OTID_STRUCT_PLAYER_ID);
+    GiveMonInitialMoveset(&mon); // CreateMon leaves the move slots empty
     ob.species = species;
     ob.level = maxLv;
     for (i = 0; i < MAX_MON_MOVES; i++)

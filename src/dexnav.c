@@ -1355,7 +1355,12 @@ static void DexNavGenerateMoveset(enum Species species, u8 searchLevel, u8 encou
 
     // set first move slot to a random egg move if search level is good enough
     if (genMove)
-        moveDst[0] = GetRandomEggMove(GetEggSpecies(species));
+    {
+        enum Move eggMove = GetRandomEggMove(GetEggSpecies(species));
+
+        if (eggMove != MOVE_NONE) // Ashen Requiem: a species without egg moves keeps its first move
+            moveDst[0] = eggMove;
+    }
 }
 
 static enum Item DexNavGenerateHeldItem(enum Species species, u8 searchLevel)

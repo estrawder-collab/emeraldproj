@@ -74,6 +74,7 @@ void AshenCircuitRentalIn(void)
         struct Pokemon *mon = &gPlayerParty[i];
         u32 iv = 24;
         CreateMon(mon, sRentalSpecies[i], RENTAL_LEVEL, sRentalPersonality[i], OTID_STRUCT_PLAYER_ID);
+        GiveMonInitialMoveset(mon); // CreateMon leaves the move slots empty
         for (s = 0; s < NUM_STATS; s++)
             SetMonData(mon, MON_DATA_HP_IV + s, &iv);
         SetMonData(mon, MON_DATA_HELD_ITEM, &sRentalItem[i]);

@@ -275,9 +275,31 @@ static void Task_BattleStart(u8 taskId)
     }
 }
 
+// Ashen Requiem: no wild POKeMON starts a battle without a move (it could only use Struggle)
+static void AshenEnsureWildMoves(void)
+{
+    u32 i, j;
+
+    if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK))
+        return;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+
+        if (species == SPECIES_NONE || species == SPECIES_EGG)
+            continue;
+        for (j = 0; j < MAX_MON_MOVES && GetMonData(mon, MON_DATA_MOVE1 + j) == MOVE_NONE; j++);
+        if (j == MAX_MON_MOVES)
+            GiveMonInitialMoveset(mon);
+    }
+}
+
 static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
 {
     u8 taskId = CreateTask(Task_BattleStart, 1);
+
+    AshenEnsureWildMoves();
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
