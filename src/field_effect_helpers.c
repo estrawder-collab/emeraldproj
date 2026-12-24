@@ -807,6 +807,7 @@ u32 FldEff_BikeTireTracks(void)
         sprite->oam.priority = gFieldEffectArguments[3];
         sprite->sFldEff = FLDEFF_BIKE_TIRE_TRACKS;
         StartSpriteAnim(sprite, gFieldEffectArguments[4]);
+        AshenAshPrints(sprite); // Ashen Requiem: soot-grey ruts in the ash, not sand-coloured bars
     }
     return spriteId;
 }

@@ -1126,6 +1126,25 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   4518-4734 after the start, she joins, night town), both Town Map heads, a full team + 9 PC POKeMON, a 3-mon team with an
   empty PC, and the girl-save credits (boy test save with playerGender poked to 1 before `credits`: she leads, looks back
   at the same frames, he rides in, night town, slides). Not checked: a shiny or alternate form in the slides.
+- Done: ROUND 42 (Dec 2026). PLAYER ART CHECK (round 40's open items, headless on the story-39 save, both genders, both
+  looks): fishing frames, Mach + Acro Bike (incl. wheelie), raft surfing, walking / running, GO-GOGGLES from SELECT all draw
+  right. FIX: bike tire tracks in the burn zone were the vanilla sand-coloured bars on ash ground: FldEff_BikeTireTracks now
+  goes through AshenAshPrints (soot grey, like the footprints). QoL: TM CASE dots (item_menu.c AshenDrawTMLearnerDots): one
+  3x3 dot per party POKeMON after each TM's name, party order: ember = can learn, ink = knows it, faint = can't / egg (a
+  NEW pill there is limited to x 94). L in the field party menu starts SWITCH on the POKeMON under the cursor
+  (ASHEN_QUICK_SWITCH, not in L=A mode; R = quick heal, SELECT = move item as before). NOT CAUGHT YET (ashen_field_embers.c
+  AshenUncaughtMarkUpdate, tag 0x1188, not a decor tag but spawns only while AshenDecorHasRoom): an overworld wild POKeMON
+  (IsOverworldWildEncounter) whose species isn't caught carries a small cinder-ball mark over its head (bobs 1 px), up to 8,
+  once the POKeDEX is owned. THE FLARE RUN, daily time trial (`gen_beacon.py`, re-runnable; writes src/ashen_beacon.c): VESNA
+  (Old Highway 5,9, from story 16) lit road flares down the highway the night of 03:12; light her five ROAD FLARES
+  (LOCALID_FLARE_1-5 at 20,10 / 39,5 / 63,9 / 76,9 / 95,14 = OBJ_EVENT_GFX_VAR_1-5, unlit / lit candle, AshenBeaconSetGfx on
+  transition) in any order and come back. The clock = game frames (AshenBeaconTick in OverworldBasic, per pass, so GAME SPEED
+  is fair; battles stop it); leaving the map calls the run off. Pars from the shortest tour (220 tiles): GOLD 1340 frames
+  (bike), SILVER 2280 (running), BRONZE 4160 (walking); first BRONZE Rare Candy x2, SILVER Quick Claw + Ability Capsule,
+  GOLD Choice Scarf (a faster tier pays the unpaid slower ones), then a Rare Candy once a day within BRONZE
+  (FLAG_DAILY_ASHEN_RUN 0x933, the start menu's daily list shows RUN). VAR_ASHEN_RUN / _TIME / _BEST alias the vanilla-only
+  VAR_PETALBURG_CITY_STATE / _SLATEPORT_ / _RUSTBORO_ (0x4057 / 0x4058 / 0x405A). Headless: intro, start, all five lit,
+  finish (2:16.0 by the harness's slow walk = no tier, best kept), called off after a warp out, RUN in the daily list.
 - Done: GRAPHICS NOTES (Dec 2026): docs/ashen_requiem/GRAPHICS.md = the short art-only version of these notes (look and
   colours, GBA size/palette rules, tints and day/night, palette tags in use, which generator owns which art, run-order
   rules, bringing in AI-tool art), about 8 KB so it fits in a paste. Keep it in step when art conventions change.

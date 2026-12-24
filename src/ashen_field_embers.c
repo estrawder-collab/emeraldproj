@@ -1176,3 +1176,119 @@ void AshenNeonUpdate(void)
         SpriteCB_Neon(&gSprites[spriteId]);
     }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: NOT CAUGHT YET. An overworld wild POKeMON whose species isn't in the POKeDEX as caught carries a small
+// cinder-ball mark over its head, bobbing gently, so the ones worth chasing stand out. Once the POKeDEX is in hand.
+// Tag 0x1188: not a decor tag (the mark means something), but it spawns only while the decor budget has room.
+// Called from OverworldBasic.
+#include "pokedex.h"
+#include "pokemon.h"
+#include "wild_encounter_ow.h"
+
+#define TAG_ASHEN_UNCAUGHT 0x1188
+#define MAX_UNCAUGHT_MARKS 8
+
+static const u32 sUncaughtGfx[] = {
+    0x00111100, 0x01222210, 0x12222221, 0x11144111, 0x13311331, 0x13333331, 0x01333310, 0x00111100,
+};
+static const u16 sUncaughtPal[16] = {RGB(0, 0, 0), RGB(6, 5, 4), RGB(27, 12, 5), RGB(30, 29, 26), RGB(31, 31, 31)};
+static const struct SpriteSheet sUncaughtSheet = {sUncaughtGfx, sizeof(sUncaughtGfx), TAG_ASHEN_UNCAUGHT};
+static const struct SpritePalette sUncaughtPalette = {sUncaughtPal, TAG_ASHEN_UNCAUGHT};
+static const struct OamData sUncaughtOam = {
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .priority = 1,
+};
+#define uObj  data[0]
+#define uGfx  data[1]
+#define uTime data[2]
+
+static bool32 AshenUncaughtShouldMark(struct ObjectEvent *obj)
+{
+    u32 species;
+    if (!obj->active || obj->invisible || obj->spriteId >= MAX_SPRITES || !(obj->graphicsId & OBJ_EVENT_MON)
+     || !IsOverworldWildEncounter(obj, OWE_ANY))
+        return FALSE;
+    species = OW_SPECIES(obj);
+    if (species == SPECIES_NONE || species >= NUM_SPECIES)
+        return FALSE;
+    return !GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT);
+}
+
+static void SpriteCB_UncaughtMark(struct Sprite *sprite)
+{
+    struct ObjectEvent *obj = &gObjectEvents[sprite->uObj];
+    struct Sprite *os;
+    if ((u16)sprite->uGfx != obj->graphicsId || !AshenUncaughtShouldMark(obj) || !FlagGet(FLAG_SYS_POKEDEX_GET))
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    os = &gSprites[obj->spriteId];
+    sprite->invisible = os->invisible;
+    sprite->x = os->x;
+    sprite->y = os->y - GetObjectEventGraphicsInfo(obj->graphicsId)->height / 2 + 4;
+    sprite->x2 = os->x2;
+    sprite->y2 = os->y2 + ((++sprite->uTime & 32) ? -1 : 0);
+}
+
+static const struct SpriteTemplate sUncaughtTemplate = {
+    .tileTag = TAG_ASHEN_UNCAUGHT,
+    .paletteTag = TAG_ASHEN_UNCAUGHT,
+    .oam = &sUncaughtOam,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_UncaughtMark,
+};
+
+static u8 sUncaughtTimer;
+
+void AshenUncaughtMarkUpdate(void)
+{
+    u32 i, j, n = 0;
+    u8 spriteId;
+    if (++sUncaughtTimer < 8)
+        return;
+    sUncaughtTimer = 0;
+    if (!FlagGet(FLAG_SYS_POKEDEX_GET))
+        return;
+    for (j = 0; j < MAX_SPRITES; j++)
+    {
+        if (gSprites[j].inUse && gSprites[j].callback == SpriteCB_UncaughtMark)
+            n++;
+    }
+    for (i = 0; i < OBJECT_EVENTS_COUNT && n < MAX_UNCAUGHT_MARKS; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        if (!AshenUncaughtShouldMark(obj))
+            continue;
+        for (j = 0; j < MAX_SPRITES; j++)
+        {
+            if (gSprites[j].inUse && gSprites[j].callback == SpriteCB_UncaughtMark && gSprites[j].uObj == (s16)i)
+                break;
+        }
+        if (j < MAX_SPRITES)
+            continue;
+        if (!AshenDecorHasRoom())
+            return;
+        if (GetSpriteTileStartByTag(TAG_ASHEN_UNCAUGHT) == 0xFFFF && LoadSpriteSheet(&sUncaughtSheet) == 0)
+            return;
+        if (IndexOfSpritePaletteTag(TAG_ASHEN_UNCAUGHT) == 0xFF)
+        {
+            if (LoadSpritePalette(&sUncaughtPalette) == 0xFF)
+                return;
+            UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_UNCAUGHT));
+        }
+        spriteId = CreateSpriteUnchecked(&sUncaughtTemplate, -32, -32, 0);
+        if (spriteId == MAX_SPRITES)
+            return;
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        gSprites[spriteId].uObj = i;
+        gSprites[spriteId].uGfx = obj->graphicsId;
+        gSprites[spriteId].uTime = i * 11;
+        SpriteCB_UncaughtMark(&gSprites[spriteId]);
+        n++;
+    }
+}

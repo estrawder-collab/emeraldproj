@@ -1135,6 +1135,28 @@ static void BagMenu_MoveCursorCallback(s32 itemIndex, bool8 onInit, struct ListM
     }
 }
 
+// Ashen Requiem: in the TM case, one dot per party POKeMON after the name, in party order: ember = it can learn the
+// move, ink = it already knows it, faint = it can't (or it's an egg).
+static void AshenDrawTMLearnerDots(u8 windowId, enum Item item, u8 y)
+{
+    enum Move move = GetItemTMHMMoveId(item);
+    u32 i, n = gPartiesCount[B_TRAINER_PLAYER];
+    for (i = 0; i < n && i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u32 color, x = 96 + i * 4;
+        if (GetMonData(mon, MON_DATA_IS_EGG))
+            color = 3;
+        else if (MonKnowsMove(mon, move))
+            color = 1;
+        else if (CanLearnTeachableMove(GetMonData(mon, MON_DATA_SPECIES), move))
+            color = 5;
+        else
+            color = 3;
+        FillWindowPixelRect(windowId, PIXEL_FILL(color), x, y + 5, 3, 3);
+    }
+}
+
 static void BagMenu_ItemPrintCallback(u8 windowId, u32 itemIndex, u8 y)
 {
     if (itemIndex != LIST_CANCEL)
@@ -1169,8 +1191,11 @@ static void BagMenu_ItemPrintCallback(u8 windowId, u32 itemIndex, u8 y)
         else
         {
             bool32 registered = (itemSlot.itemId != ITEM_NONE && AshenIsRegistered(itemSlot.itemId));
+            bool32 tmDots = (gBagPosition.pocket == POCKET_TM_HM && GetItemTMHMMoveId(itemSlot.itemId) != MOVE_NONE);
+            if (tmDots)
+                AshenDrawTMLearnerDots(windowId, itemSlot.itemId, y);
             if (AshenIsItemNew(itemSlot.itemId))
-                AshenDrawNewTag(windowId, itemIndex, y, registered ? 94 : 119);
+                AshenDrawNewTag(windowId, itemIndex, y, (registered || tmDots) ? 94 : 119);
             // Print registered icon
             if (registered)
                 BlitBitmapToWindow(windowId, sRegisteredSelect_Gfx, 96, y - 1, 24, 16);

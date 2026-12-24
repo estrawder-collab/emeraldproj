@@ -116,6 +116,12 @@
 #define VAR_MOSSDEEP_CITY_STATE                          0x405D
 #define VAR_SOOTOPOLIS_CITY_STATE                        0x405E
 #define VAR_ASHEN_SIRENS                                 0x405F // Ashen Requiem: THE SIRENS (spliced 0-5, paid 8-13, done 14, started 15)
+
+// Ashen Requiem: THE FLARE RUN (gen_beacon.py) on vanilla-only state vars
+#define VAR_ASHEN_RUN       VAR_PETALBURG_CITY_STATE // lit 0-4, paid 8-10, called off 12, met 13, running 15
+#define VAR_ASHEN_RUN_TIME  VAR_SLATEPORT_CITY_STATE // frames this run
+#define VAR_ASHEN_RUN_BEST  VAR_RUSTBORO_CITY_STATE  // best frames, 0 = none
+
 #define VAR_ROUTE101_STATE                               0x4060
 #define VAR_ASHEN_GROTTOS3                               0x4060 // Ashen Requiem: HIDDEN GROTTOS 7-9 (same bits; only Route 101 used it)
 #define VAR_ASHEN_GROTTOS                                0x4061 // Ashen Requiem: HIDDEN GROTTOS (met 0-2, item 4-6, found 8-10)

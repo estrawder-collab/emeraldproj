@@ -57,8 +57,8 @@ Two colour rules stay cool on purpose: the male gender symbol, and a nature's lo
 0x1170 Wren, 0x1171 Corin, 0x1172 Ilse, 0x1173 Mara, 0x1174 Maelis, 0x1175 Aurel, 0x1176 nurse/medic, 0x1177 clerk,
 0x1178 raft, 0x1179 emote bubbles, 0x117A flames/candles/sirens, 0x117B embers, 0x117C ash footprints, 0x117D fireflies,
 0x117E shiny glint, 0x117F Geiger marks, 0x1180 moon glints, 0x1181 scorched POKéMON, 0x1182 chimney smoke,
-0x1183 leaves, 0x1184 heat shimmer, 0x1185 neon, 0x1186 quest "!", 0x1187 autosave badge, 0x118A Mom/Dad.
-**0x1188-0x1189 and 0x118B+ are free.** There are only 16 sprite palette slots on screen at once, so share a palette
+0x1183 leaves, 0x1184 heat shimmer, 0x1185 neon, 0x1186 quest "!", 0x1187 autosave badge, 0x1188 not-caught mark,
+0x118A Mom/Dad. **0x1189 and 0x118B+ are free.** There are only 16 sprite palette slots on screen at once, so share a palette
 where you can.
 
 Decorative sprites (0x117B-0x1185) are capped: they only spawn with 46 or fewer of the 64 sprite slots in use, and are

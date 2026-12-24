@@ -1899,6 +1899,8 @@ void AshenScorchedGlintUpdate(void);
 void AshenChimneySmokeUpdate(void);
 void AshenShinyGlintUpdate(void);
 void AshenGeigerUpdate(void);
+void AshenUncaughtMarkUpdate(void);
+void AshenBeaconTick(void);
 void AshenLeavesUpdate(void);
 void AshenHeatShimmerUpdate(void);
 void AshenNeonUpdate(void);
@@ -1918,6 +1920,8 @@ static void OverworldBasic(void)
     AshenChimneySmokeUpdate();
     AshenShinyGlintUpdate();
     AshenGeigerUpdate();
+    AshenUncaughtMarkUpdate();
+    AshenBeaconTick();
     AshenLeavesUpdate();
     AshenHeatShimmerUpdate();
     AshenNeonUpdate();

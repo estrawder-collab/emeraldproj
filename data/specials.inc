@@ -194,6 +194,14 @@ gSpecials::
 	def_special AshenStraySet
 	def_special AshenStrayFound
 	def_special AshenStrayNextReward
+	def_special AshenBeaconStatus
+	def_special AshenBeaconMeet
+	def_special AshenBeaconStart
+	def_special AshenBeaconLight
+	def_special AshenBeaconFinish
+	def_special AshenBeaconNextReward
+	def_special AshenBeaconBufferPars
+	def_special AshenBeaconSetGfx
 	def_special AshenVigilTest
 	def_special AshenVigilSet
 	def_special AshenVigilFound

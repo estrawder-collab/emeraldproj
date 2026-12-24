@@ -563,6 +563,7 @@ static const struct AshenDaily sAshenDailies[] = {
     {COMPOUND_STRING("WEIGH"),  FLAG_DAILY_ASHEN_FISH,        20},
     {COMPOUND_STRING("BOUT"),   FLAG_DAILY_ASHEN_CHALLENGE,    21},
     {COMPOUND_STRING("BUGS"),   FLAG_DAILY_ASHEN_BUG,          23},
+    {COMPOUND_STRING("RUN"),    FLAG_DAILY_ASHEN_RUN,          16},
 };
 
 static void ShowAshenDailyWindow(void)

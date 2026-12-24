@@ -350,6 +350,7 @@ OldHighway_Text_GaleDone:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 OldHighway_OnTransitionPhoto::
+	call OldHighway_OnTransitionFlareRun
 	call OldHighway_OnTransitionRecipe
 	call OldHighway_OnTransitionGhost
 	call OldHighway_OnTransitionRoamer
@@ -827,3 +828,309 @@ OldHighway_Text_Recipe:
 	.string "signed “MUM - THE LANTERN.”$"
 
 @ <<< recipes
+
+@ >>> flare run (tools/ashen/gen_strays.py)
+OldHighway_OnTransitionFlareRun::
+	special AshenBeaconSetGfx
+	return
+
+OldHighway_EventScript_FlareRunFlare1::
+	lock
+	setvar VAR_0x8004, 0
+	special AshenBeaconLight
+	goto_if_eq VAR_RESULT, 0xFF, OldHighway_EventScript_FlareRunFlareIdle
+	removeobject LOCALID_FLARE_1
+	addobject LOCALID_FLARE_1
+	playse SE_M_EMBER
+	goto_if_eq VAR_RESULT, 5, OldHighway_EventScript_FlareRunFlareAll
+	release
+	end
+
+OldHighway_EventScript_FlareRunFlare2::
+	lock
+	setvar VAR_0x8004, 1
+	special AshenBeaconLight
+	goto_if_eq VAR_RESULT, 0xFF, OldHighway_EventScript_FlareRunFlareIdle
+	removeobject LOCALID_FLARE_2
+	addobject LOCALID_FLARE_2
+	playse SE_M_EMBER
+	goto_if_eq VAR_RESULT, 5, OldHighway_EventScript_FlareRunFlareAll
+	release
+	end
+
+OldHighway_EventScript_FlareRunFlare3::
+	lock
+	setvar VAR_0x8004, 2
+	special AshenBeaconLight
+	goto_if_eq VAR_RESULT, 0xFF, OldHighway_EventScript_FlareRunFlareIdle
+	removeobject LOCALID_FLARE_3
+	addobject LOCALID_FLARE_3
+	playse SE_M_EMBER
+	goto_if_eq VAR_RESULT, 5, OldHighway_EventScript_FlareRunFlareAll
+	release
+	end
+
+OldHighway_EventScript_FlareRunFlare4::
+	lock
+	setvar VAR_0x8004, 3
+	special AshenBeaconLight
+	goto_if_eq VAR_RESULT, 0xFF, OldHighway_EventScript_FlareRunFlareIdle
+	removeobject LOCALID_FLARE_4
+	addobject LOCALID_FLARE_4
+	playse SE_M_EMBER
+	goto_if_eq VAR_RESULT, 5, OldHighway_EventScript_FlareRunFlareAll
+	release
+	end
+
+OldHighway_EventScript_FlareRunFlare5::
+	lock
+	setvar VAR_0x8004, 4
+	special AshenBeaconLight
+	goto_if_eq VAR_RESULT, 0xFF, OldHighway_EventScript_FlareRunFlareIdle
+	removeobject LOCALID_FLARE_5
+	addobject LOCALID_FLARE_5
+	playse SE_M_EMBER
+	goto_if_eq VAR_RESULT, 5, OldHighway_EventScript_FlareRunFlareAll
+	release
+	end
+
+OldHighway_EventScript_FlareRunFlareAll::
+	waitse
+	msgbox OldHighway_Text_FlareRunAllLit, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_FlareRunFlareIdle::
+	special AshenBeaconStatus
+	goto_if_eq VAR_RESULT, 1, OldHighway_EventScript_FlareRunFlareEnd
+	msgbox OldHighway_Text_FlareRunFlare, MSGBOX_DEFAULT
+OldHighway_EventScript_FlareRunFlareEnd::
+	release
+	end
+
+OldHighway_EventScript_FlareRun::
+	lock
+	faceplayer
+	goto_if_lt VAR_ASHEN_STORY, 16, OldHighway_EventScript_FlareRunEarly
+	special AshenBeaconStatus
+	goto_if_eq VAR_RESULT, 1, OldHighway_EventScript_FlareRunRunning
+	goto_if_eq VAR_RESULT, 2, OldHighway_EventScript_FlareRunCalledOff
+	setvar VAR_0x8005, VAR_ASHEN_RUN
+	setvar VAR_0x8004, 13
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldHighway_EventScript_FlareRunAsk
+	msgbox OldHighway_Text_FlareRunIntro, MSGBOX_DEFAULT
+	special AshenBeaconMeet
+OldHighway_EventScript_FlareRunAsk::
+	special AshenBeaconStatus
+	goto_if_eq VAR_0x8006, FALSE, OldHighway_EventScript_FlareRunAskNoBest
+	msgbox OldHighway_Text_FlareRunBest, MSGBOX_DEFAULT
+OldHighway_EventScript_FlareRunAskNoBest::
+	special AshenBeaconBufferPars
+	msgbox OldHighway_Text_FlareRunPars, MSGBOX_DEFAULT
+	msgbox OldHighway_Text_FlareRunAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldHighway_EventScript_FlareRunNo
+	msgbox OldHighway_Text_FlareRunReady, MSGBOX_DEFAULT
+	special AshenBeaconStart
+	removeobject LOCALID_FLARE_1
+	addobject LOCALID_FLARE_1
+	removeobject LOCALID_FLARE_2
+	addobject LOCALID_FLARE_2
+	removeobject LOCALID_FLARE_3
+	addobject LOCALID_FLARE_3
+	removeobject LOCALID_FLARE_4
+	addobject LOCALID_FLARE_4
+	removeobject LOCALID_FLARE_5
+	addobject LOCALID_FLARE_5
+	playse SE_BALL_OPEN
+	release
+	end
+
+OldHighway_EventScript_FlareRunNo::
+	msgbox OldHighway_Text_FlareRunNo, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_FlareRunEarly::
+	msgbox OldHighway_Text_FlareRunEarly, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_FlareRunCalledOff::
+	msgbox OldHighway_Text_FlareRunCalledOff, MSGBOX_DEFAULT
+	goto OldHighway_EventScript_FlareRunAsk
+
+OldHighway_EventScript_FlareRunRunning::
+	goto_if_eq VAR_0x8005, 5, OldHighway_EventScript_FlareRunFinish
+	buffernumberstring STR_VAR_3, VAR_0x8005
+	msgbox OldHighway_Text_FlareRunKeepGoing, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_FlareRunFinish::
+	special AshenBeaconFinish
+	copyvar VAR_0x8009, VAR_RESULT
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox OldHighway_Text_FlareRunTime, MSGBOX_DEFAULT
+	waitfanfare
+	goto_if_eq VAR_0x8006, FALSE, OldHighway_EventScript_FlareRunTier
+	msgbox OldHighway_Text_FlareRunRecord, MSGBOX_DEFAULT
+OldHighway_EventScript_FlareRunTier::
+	goto_if_eq VAR_0x8009, 0, OldHighway_EventScript_FlareRunGold
+	goto_if_eq VAR_0x8009, 1, OldHighway_EventScript_FlareRunSilver
+	goto_if_eq VAR_0x8009, 2, OldHighway_EventScript_FlareRunBronze
+	msgbox OldHighway_Text_FlareRunSlow, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_FlareRunGold::
+	msgbox OldHighway_Text_FlareRunGold, MSGBOX_DEFAULT
+	goto OldHighway_EventScript_FlareRunPayLoop
+OldHighway_EventScript_FlareRunSilver::
+	msgbox OldHighway_Text_FlareRunSilver, MSGBOX_DEFAULT
+	goto OldHighway_EventScript_FlareRunPayLoop
+OldHighway_EventScript_FlareRunBronze::
+	msgbox OldHighway_Text_FlareRunBronze, MSGBOX_DEFAULT
+OldHighway_EventScript_FlareRunPayLoop::
+	copyvar VAR_0x8004, VAR_0x8009
+	special AshenBeaconNextReward
+	goto_if_eq VAR_RESULT, 2, OldHighway_EventScript_FlareRunPayBronze
+	goto_if_eq VAR_RESULT, 1, OldHighway_EventScript_FlareRunPaySilver
+	goto_if_eq VAR_RESULT, 0, OldHighway_EventScript_FlareRunPayGold
+	goto_if_set FLAG_DAILY_ASHEN_RUN, OldHighway_EventScript_FlareRunBye
+	setflag FLAG_DAILY_ASHEN_RUN
+	msgbox OldHighway_Text_FlareRunDaily, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY
+OldHighway_EventScript_FlareRunBye::
+	msgbox OldHighway_Text_FlareRunBye, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_FlareRunPayBronze::
+	msgbox OldHighway_Text_FlareRunPayBronze, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 2
+	goto OldHighway_EventScript_FlareRunPayLoop
+OldHighway_EventScript_FlareRunPaySilver::
+	msgbox OldHighway_Text_FlareRunPaySilver, MSGBOX_DEFAULT
+	giveitem ITEM_QUICK_CLAW
+	giveitem ITEM_ABILITY_CAPSULE
+	goto OldHighway_EventScript_FlareRunPayLoop
+OldHighway_EventScript_FlareRunPayGold::
+	msgbox OldHighway_Text_FlareRunPayGold, MSGBOX_DEFAULT
+	giveitem ITEM_CHOICE_SCARF
+	goto OldHighway_EventScript_FlareRunPayLoop
+
+OldHighway_Text_FlareRunEarly:
+	.string "VESNA: Not now. I run this road\n"
+	.string "at night, alone, and I don't talk\l"
+	.string "about why.$"
+
+OldHighway_Text_FlareRunIntro:
+	.string "VESNA: You're the one the PRESS\n"
+	.string "keeps writing about. I'm VESNA. I\l"
+	.string "carried their papers before they\l"
+	.string "had a press.\p"
+	.string "VESNA: The night of 03:12 the\n"
+	.string "sirens never sounded. Cars kept\l"
+	.string "coming up this highway, straight\l"
+	.string "into the fire.\p"
+	.string "VESNA: So I took a crate of road\n"
+	.string "flares and ran. Five of them, all\l"
+	.string "the way down the road, and back\l"
+	.string "to warn the next lot.\p"
+	.string "VESNA: Every car that saw a flare\n"
+	.string "turned round. I run it again\l"
+	.string "every day so my legs remember.\p"
+	.string "VESNA: Want to try? I've set the\n"
+	.string "five flares out. Light them all,\l"
+	.string "any order, and come back to me.\l"
+	.string "I'll time you.$"
+
+OldHighway_Text_FlareRunBest:
+	.string "VESNA: Your best is {STR_VAR_2}.$"
+
+OldHighway_Text_FlareRunPars:
+	.string "VESNA: GOLD under {STR_VAR_1}.\n"
+	.string "SILVER under {STR_VAR_2}. BRONZE\l"
+	.string "under {STR_VAR_3}.\p"
+	.string "VESNA: I won't say how. But a\n"
+	.string "bike would help.$"
+
+OldHighway_Text_FlareRunAsk:
+	.string "VESNA: Ready to run?$"
+
+OldHighway_Text_FlareRunReady:
+	.string "VESNA: Clock starts when I say\n"
+	.string "go. Leave the highway and it's\l"
+	.string "off.\p"
+	.string "VESNA: Three... two... one... GO!$"
+
+OldHighway_Text_FlareRunNo:
+	.string "VESNA: Stretch first, then. I'll\n"
+	.string "be here.$"
+
+OldHighway_Text_FlareRunFlare:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A ROAD FLARE on a stake. VESNA\n"
+	.string "sets them out along the highway\l"
+	.string "for her run.$"
+
+OldHighway_Text_FlareRunAllLit:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}All five flares are burning! Back\n"
+	.string "to VESNA!$"
+
+OldHighway_Text_FlareRunKeepGoing:
+	.string "VESNA: {STR_VAR_3} of 5 lit,\n"
+	.string "{STR_VAR_1} on the clock. Don't\l"
+	.string "stop to chat!$"
+
+OldHighway_Text_FlareRunCalledOff:
+	.string "VESNA: You left the highway, so\n"
+	.string "that run's off. The flares will\l"
+	.string "keep.$"
+
+OldHighway_Text_FlareRunTime:
+	.string "VESNA: Stop! {STR_VAR_1}.$"
+
+OldHighway_Text_FlareRunRecord:
+	.string "VESNA: That's your best yet!$"
+
+OldHighway_Text_FlareRunSlow:
+	.string "VESNA: You made it. That's the\n"
+	.string "main thing. Run it again when\l"
+	.string "you've got your breath back.$"
+
+OldHighway_Text_FlareRunBronze:
+	.string "VESNA: BRONZE. Any car on this\n"
+	.string "road would have seen your flares\l"
+	.string "in time.$"
+
+OldHighway_Text_FlareRunSilver:
+	.string "VESNA: SILVER! That's close to\n"
+	.string "what I did that night.$"
+
+OldHighway_Text_FlareRunGold:
+	.string "VESNA: GOLD... You beat my time.\n"
+	.string "Nobody's done that.$"
+
+OldHighway_Text_FlareRunPayBronze:
+	.string "VESNA: For the first BRONZE.\n"
+	.string "Something to keep you going.$"
+
+OldHighway_Text_FlareRunPaySilver:
+	.string "VESNA: For the first SILVER. A\n"
+	.string "runner's claw, and something for\l"
+	.string "the head.$"
+
+OldHighway_Text_FlareRunPayGold:
+	.string "VESNA: For the first GOLD. The\n"
+	.string "scarf I wore that night. It's\l"
+	.string "faster than I am now.$"
+
+OldHighway_Text_FlareRunDaily:
+	.string "VESNA: A good run today. Have one\n"
+	.string "of these.$"
+
+OldHighway_Text_FlareRunBye:
+	.string "VESNA: Same time tomorrow?$"
+
+@ <<< flare run

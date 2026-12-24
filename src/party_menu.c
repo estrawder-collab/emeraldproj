@@ -1491,6 +1491,7 @@ u8 GetPartyMenuType(void)
 // Ashen Requiem: QUICK HEAL. R in the field party menu picks the potion that heals the missing HP with the least waste
 // (else the strongest one there is) and uses it like ITEM > USE would, staying in the party menu afterwards.
 #define ASHEN_QUICK_HEAL 0x8000
+#define ASHEN_QUICK_SWITCH 0x8001 // Ashen Requiem: L = SWITCH
 static bool8 sAshenQuickHeal;
 static const u16 sAshenQuickHealItems[][2] = {
     {ITEM_POTION, 20}, {ITEM_BERRY_JUICE, 20}, {ITEM_FRESH_WATER, 30}, {ITEM_SODA_POP, 50}, {ITEM_SUPER_POTION, 60},
@@ -1547,6 +1548,12 @@ void Task_HandleChooseMonInput(u8 taskId)
             break;
         case ASHEN_QUICK_HEAL:
             AshenQuickHeal(taskId);
+            break;
+        case ASHEN_QUICK_SWITCH: // Ashen Requiem: L starts SWITCH on the POKeMON under the cursor
+            if (gPartiesCount[B_TRAINER_PLAYER] >= 2)
+                CursorCb_Switch(taskId);
+            else
+                PlaySE(SE_FAILURE);
             break;
         case SELECT_BUTTON: // Ashen Requiem: quick item move
             if (GetMonData(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], MON_DATA_HELD_ITEM) != ITEM_NONE
@@ -1862,6 +1869,12 @@ static u16 PartyMenuButtonHandler(s8 *slotPtr)
     if (JOY_NEW(R_BUTTON) && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && gPartyMenu.layout != PARTY_LAYOUT_MULTI_FULL
      && gPartyMenu.action == PARTY_ACTION_CHOOSE_MON && *slotPtr >= 0 && *slotPtr < gPartiesCount[B_TRAINER_PLAYER])
         return ASHEN_QUICK_HEAL;
+
+    // Ashen Requiem: L on a POKeMON in the field party menu starts SWITCH (not in L=A button mode)
+    if (JOY_NEW(L_BUTTON) && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && gPartyMenu.layout != PARTY_LAYOUT_MULTI_FULL
+     && gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_L_EQUALS_A
+     && gPartyMenu.action == PARTY_ACTION_CHOOSE_MON && *slotPtr >= 0 && *slotPtr < gPartiesCount[B_TRAINER_PLAYER])
+        return ASHEN_QUICK_SWITCH;
 
     // Ashen Requiem: SELECT on a POKeMON in the field party menu moves its held item (same as ITEM > MOVE)
     if (JOY_NEW(SELECT_BUTTON) && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD
