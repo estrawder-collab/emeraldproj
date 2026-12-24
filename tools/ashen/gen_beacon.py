@@ -2,7 +2,7 @@
 """Ashen Requiem: THE FLARE RUN, a time trial on the OLD HIGHWAY (round 42; re-runnable; run after the other quest
 generators, since it places things the same way and avoids theirs).
 
-The night of 03:12 the sirens never sounded. VESNA, a Lantern Press runner, lit road flares down the whole highway to
+The night of the ASHFALL the sirens never sounded. VESNA, a Lantern Press runner, lit road flares down the whole highway to
 turn the traffic back from the burning city. She runs it again every day, and from story 16 she'll time you:
 light the five ROAD FLARES set out along the road (any order: walk up to one and press A, no text while the clock runs),
 then come back and talk to her. The clock counts game frames (`AshenBeaconTick` from OverworldBasic, once per pass, so
@@ -435,7 +435,7 @@ def main():
     V = 'VESNA: '
     blk += text(T0 + 'Early', [V + 'Not now. I run this road at night, alone, and I don\'t talk about why.'])
     blk += text(T0 + 'Intro', [V + 'You\'re the one the PRESS keeps writing about. I\'m VESNA. I carried their papers before they had a press.',
-                               V + 'The night of 03:12 the sirens never sounded. Cars kept coming up this highway, straight into the fire.',
+                               V + 'The night of the ASHFALL the sirens never sounded. Cars kept coming up this highway, straight into the fire.',
                                V + 'So I took a crate of road flares and ran. Five of them, all the way down the road, and back to warn the next lot.',
                                V + 'Every car that saw a flare turned round. I run it again every day so my legs remember.',
                                V + 'Want to try? I\'ve set the five flares out. Light them all, any order, and come back to me. I\'ll time you.'])

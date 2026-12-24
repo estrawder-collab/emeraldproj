@@ -401,8 +401,8 @@ Gardenshade_Text_LetterAfter:
 
 Gardenshade_Text_LetterPlain:
 	.string "OLD ROWAN: The post stopped\n"
-	.string "coming the night of 03:12. I\l"
-	.string "still check, out of habit.$"
+	.string "coming the night of the ASHFALL.\l"
+	.string "I still check, out of habit.$"
 
 @ <<< last post
 
@@ -702,8 +702,8 @@ Gardenshade_Text_HarteFinal:
 	.string "HARTE: All six. The toy box is\n"
 	.string "empty again, in the good way.\p"
 	.string "Our class pet hatched the week\n"
-	.string "before 03:12. It never knew the\l"
-	.string "school, only my flat.\p"
+	.string "before the ASHFALL. It never knew\l"
+	.string "the school, only my flat.\p"
 	.string "It should see the world. Take our\n"
 	.string "TOGEPI. Tell it about the\l"
 	.string "children sometimes.$"
@@ -848,7 +848,8 @@ Gardenshade_Text_BarterMarenDone:
 Gardenshade_Text_BarterMarenWaiting:
 	.string "MAREN: Trade? I don't need much.\n"
 	.string "But what I need, nobody in\l"
-	.string "GARDENSHADE has had since 03:12.$"
+	.string "GARDENSHADE has had since the\l"
+	.string "ASHFALL.$"
 
 Gardenshade_Text_BarterMarenWant:
 	.string "MAREN: What I need is a MIRACLE\n"

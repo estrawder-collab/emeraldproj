@@ -2833,7 +2833,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 2,
         .weight = 7,
         .description = COMPOUND_STRING(
-            "After the burn, SHROODLE moved into the\n"
+            "After the ASHFALL, SHROODLE moved into the\n"
             "ruins of RUSTLINE. They paint marks on\n"
             "doors that still read hot on a GEIGER\n"
             "COUNTER, so the lost know to keep out."),

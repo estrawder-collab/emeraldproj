@@ -50,7 +50,7 @@ BROADCASTS = [
     (17, None, ['LANTERN 88. The PRESS has a manifest. Dates, crates, signatures. We\'re printing it.', 'If this station goes quiet, you\'ll know why.']),
     (21, None, ['LANTERN 88. BRINEWORKS, the tower water tastes of metal again. Boil it. Then boil it again.', 'And stay off the PURIFICATION TOWER\'s stairs. The COVENANT has been up there.']),
     (24, None, ['LANTERN 88. The OLD QUARTER bells rang 412 times last night. One for each name.', 'Some of you counted along. We know. We did too.']),
-    (27, None, ['LANTERN 88. The Director\'s car came off the SKYWAY line. HALCYON calls it a maintenance error.', 'Funny. That\'s what they called 03:12.']),
+    (27, None, ['LANTERN 88. The Director\'s car came off the SKYWAY line. HALCYON calls it a maintenance error.', 'Funny. That\'s what they called the ASHFALL.']),
     (31, None, ['LANTERN 88. Somebody walked into the SPIRE today and walked out with papers.', 'We don\'t say names on air. But thank you.']),
     (35, None, ['LANTERN 88. The CORE road is closed and the cement trucks are lined up to the rim.', 'Whoever\'s up there tonight: we\'re listening.']),
     (37, None, ['LANTERN 88. No news tonight. The CHAMPION\'s room heard enough for one year.', 'Just music. For the 412.']),

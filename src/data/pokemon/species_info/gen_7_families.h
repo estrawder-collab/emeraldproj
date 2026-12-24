@@ -7025,8 +7025,8 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 24,
         .weight = 2300,
         .description = COMPOUND_STRING(
-            "It devours light. The night of 03:12 had\n"
-            "too much of it.\n"
+            "It devours light. The night of the ASHFALL\n"
+            "had too much of it.\n"
             "\n"
             ""),
         .pokemonScale = 256,

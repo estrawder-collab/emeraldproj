@@ -3,7 +3,7 @@
 gen_letters.py and gen_strays.py, since it places people the same way and avoids theirs).
 
 ADVOCATE SOLANGE of the Lantern Press stands on the OLD RAIL BRIDGE's south bank, building a case nobody will hear:
-the night of 03:12 from the people who were there. She gives you her notebook; six witnesses, in places the other
+the night of the ASHFALL from the people who were there. She gives you her notebook; six witnesses, in places the other
 quests don't use, give a statement each:
   0 SIGNALWOMAN DORA, Old Rail Bridge     the shuttle board said ALL CLEAR at 02:30
   1 ENGINEER HUGH, Purification Tower 1F  coolant pressure dropped at 02:51
@@ -155,7 +155,7 @@ def main():
 
 ''' % {'S': S, 'T': T}
     blk += text(T + 'Intro', ['SOLANGE: LANTERN PRESS, legal desk. Such as it is.',
-                              'HALCYON\'s report on 03:12 says "an unforeseeable fire." I\'m building the other report.',
+                              'HALCYON\'s report calls the ASHFALL "the INCIDENT." "An unforeseeable fire," it says. I\'m building the other report.',
                               'The people who were there are still around, if you know where to look. They\'ll talk to someone with this.'])
     blk += text(T + 'GotBook', [BLUE + 'You got SOLANGE\'s notebook.'])
     blk += text(T + 'Go', ['SOLANGE: Six witnesses. Write down exactly what they say, then come back to me.',

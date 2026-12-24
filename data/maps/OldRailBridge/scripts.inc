@@ -373,8 +373,9 @@ OldRailBridge_EventScript_AdvocateDone::
 OldRailBridge_Text_AdvocateIntro:
 	.string "SOLANGE: LANTERN PRESS, legal\n"
 	.string "desk. Such as it is.\p"
-	.string "HALCYON's report on 03:12 says\n"
-	.string "“an unforeseeable fire.” I'm\l"
+	.string "HALCYON's report calls the\n"
+	.string "ASHFALL “the INCIDENT.” “An\l"
+	.string "unforeseeable fire,” it says. I'm\l"
 	.string "building the other report.\p"
 	.string "The people who were there are\n"
 	.string "still around, if you know where\l"

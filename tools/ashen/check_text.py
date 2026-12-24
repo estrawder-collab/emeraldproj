@@ -82,7 +82,7 @@ def rewrap(text):
     pages = body.split('\\p')
     out = []
     for page in pages:
-        words = re.sub(r'\\[nl]', ' ', page).split(' ')
+        words = re.findall(r'(?:\{[^}]*\}|[^ {])+|\{[^}]*$', re.sub(r'\\[nl]', ' ', page))   # {COLOR BLUE} = one piece
         lines, cur = [], ''
         for w in words:
             if not w: continue

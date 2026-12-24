@@ -3213,8 +3213,8 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .weight = 530,
         .description = COMPOUND_STRING(
             "ILSE's AEGISLASH stood at the CORE's\n"
-            "control housing the night of 03:12. It\n"
-            "raises its shield to any HALCYON coat\n"
+            "control housing the night of the ASHFALL.\n"
+            "It raises its shield to any HALCYON coat\n"
             "and lowers it for no one else."),
         .pokemonScale = 259,
         .pokemonOffset = 0,
@@ -3291,8 +3291,8 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .weight = 530,
         .description = COMPOUND_STRING(
             "ILSE's AEGISLASH stood at the CORE's\n"
-            "control housing the night of 03:12. It\n"
-            "raises its shield to any HALCYON coat\n"
+            "control housing the night of the ASHFALL.\n"
+            "It raises its shield to any HALCYON coat\n"
             "and lowers it for no one else."),
         .pokemonScale = 259,
         .pokemonOffset = 0,
@@ -5690,8 +5690,8 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .weight = 50,
         .description = COMPOUND_STRING(
             "Carries a spirit's light. They gathered in\n"
-            "the cemetery after 03:12. Found on HOLLOW\n"
-            "ROAD and HOLLOW WOOD.\n"
+            "the cemetery after the ASHFALL. Found on\n"
+            "HOLLOW ROAD and HOLLOW WOOD.\n"
             ""),
         .pokemonScale = 491,
         .pokemonOffset = 12,

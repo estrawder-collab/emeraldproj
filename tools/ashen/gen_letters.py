@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ashen Requiem: THE LAST POST, a mid-game side quest (re-runnable; run after the town generators and gen_static.py).
 
-HAL, the courier, drove the last mail van out of CINDERHALL the night of 03:12 and went off the OLD HIGHWAY. His widow
+HAL, the courier, drove the last mail van out of CINDERHALL the night of the ASHFALL and went off the OLD HIGHWAY. His widow
 GALE (postmistress) stands by the road there (from story 15, when the highway opens) and hands you his satchel: seven
 letters posted the evening before, never delivered, and one more. Each recipient is a new person in a town of the burn
 zone, placed automatically like the Static (reachable open floor, clear of warps/signs/people/trainer sight):
@@ -57,7 +57,7 @@ PEOPLE = [
     (2, 'OldQuarter', 'BROTHER AMMON', 'OBJ_EVENT_GFX_EXPERT_M', (20, 12),
      'To BROTHER AMMON, OLD QUARTER. From a HALCYON clerk who signed only "E."',
      ['AMMON: A confession. "Brother, they had us shred the inspection reports this week. I didn\'t ask why. Forgive me."',
-      'Dated the day before 03:12. Whoever E. was, they knew something.'],
+      'Dated the day before the ASHFALL. Whoever E. was, they knew something.'],
      'AMMON: I will pray for E., and keep this where HALCYON cannot reach it.', 'ITEM_ABILITY_CAPSULE'),
     (3, 'Skyway', 'SIGNALMAN PIKE', 'OBJ_EVENT_GFX_MAN_3', (24, 13),
      'To SIGNALMAN PIKE, the SKYWAY. From the rail office: REVISED ROTA.',
@@ -170,7 +170,7 @@ def main():
         blk += text(T + 'Hand', [BLUE + 'You hand over the letter. ' + env])
         blk += text(T + 'Read', react)
         blk += text(T + 'After', [after])
-        blk += text(T + 'Plain', ['%s: The post stopped coming the night of 03:12. I still check, out of habit.' % name])
+        blk += text(T + 'Plain', ['%s: The post stopped coming the night of the ASHFALL. I still check, out of habit.' % name])
         put_block(m, blk)
     # Gale on the Old Highway
     m, name, gfx, target = GALE
@@ -201,7 +201,7 @@ def main():
     for k in range(7):
         blk += '%sHint%d::\n\tmsgbox %sHint%d, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (S, k, T, k)
     blk += '%(S)sDone::\n\tmsgbox %(T)sDone, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % {'S': S, 'T': T}
-    blk += text(T + 'Intro', ['GALE: This is where my HAL went off the road. Last mail van out of CINDERHALL, the night of 03:12.',
+    blk += text(T + 'Intro', ['GALE: This is where my HAL went off the road. Last mail van out of CINDERHALL, the night of the ASHFALL.',
                               'I come out here every year. This time I found his satchel, wedged under what\'s left of the seat.',
                               'Eight letters, posted the evening before. Nobody ever got them.',
                               'My knees won\'t take me to every town. Would you carry them? The names are on the envelopes.'])
@@ -233,7 +233,7 @@ EventScript_AshenLettersDone::
     s += text('AshenLetters_Text_LastLetter', ['"Running late again. The vents are acting up and nobody upstairs will listen.',
                                                'Tell the little one I\'ll make it up on Sunday. Pancakes, the big ones.',
                                                'Love, always."',
-                                               BLUE + 'It was posted the evening before 03:12.'])
+                                               BLUE + 'It was posted the evening before the ASHFALL.'])
     open(p, 'w').write(s)
     es = open('data/event_scripts.s').read()
     inc = '\t.include "data/scripts/ashen_letters.inc"\n'

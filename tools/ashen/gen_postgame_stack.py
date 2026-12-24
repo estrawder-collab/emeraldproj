@@ -6,7 +6,7 @@ maintenance hatch is forced open: reading the sign offers to climb in (warp to C
 5,55, a warp event added to Glassfields). Two floors on own layouts in Aqua Hideout's art (General + Facility, the
 Purification Tower's Floor class from gen_purification.py):
   BASE (19x14): the condenser basin, pipes, the inspection board (FAILED x3, signed off by TARRANT); a Lantern Press medic.
-  TOP (19x12): the condenser deck under the stack's mouth; the outlet valve (welded shut at 02:49 the night of 03:12).
+  TOP (19x12): the condenser deck under the stack's mouth; the outlet valve (welded shut at 02:49 the night of the ASHFALL).
   BURN: Covenant stokers BRISK / ADA, then STOKER MAGDA, who wants the stack to breathe fire once more -> Loaded Dice,
     VOLCANION lv70 bursts out of the steam.
   SEAL: Halcyon engineers COLE / RENA, then CHIEF ENGINEER TARRANT, pouring cement down the stack to bury

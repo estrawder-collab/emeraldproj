@@ -272,8 +272,8 @@ TheKiln_Gym_Text_ColePost:
 
 TheKiln_Gym_Text_GeraldIntro:
 	.string "Twenty years at the pour. The\n"
-	.string "night of 03:12 we kept the fires\l"
-	.string "lit for the clinic. This is\l"
+	.string "night of the ASHFALL we kept the\l"
+	.string "fires lit for the clinic. This is\l"
 	.string "nothing!$"
 
 TheKiln_Gym_Text_GeraldDefeat:

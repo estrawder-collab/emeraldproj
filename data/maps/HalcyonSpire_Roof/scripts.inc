@@ -122,12 +122,13 @@ HalcyonSpire_Roof_Text_ExplainGleam:
 
 HalcyonSpire_Roof_Text_MaraPost:
 	.string "MARA: Father isn't here. He's at\n"
-	.string "the CORE, for tomorrow's “sealing.”\p"
+	.string "the CORE, for tomorrow's\l"
+	.string "“sealing.”\p"
 	.string "A hundred feet of concrete over\n"
 	.string "the CORE, and everything in it.\p"
 	.string "ILSE MARROW is with him. His old\n"
 	.string "CHAMPION. She's been at his side\l"
-	.string "since the night of the CORE.\p"
+	.string "since the night of the ASHFALL.\p"
 	.string "Go. I'll keep security off your\n"
 	.string "back. Loudly.\p"
 	.string "And {PLAYER}... I'm sorry. About\n"

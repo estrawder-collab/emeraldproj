@@ -469,7 +469,7 @@ HollowWood_Text_BugJudgeIntro:
 	.string "BARNABY: Ah, a fresh face! I\n"
 	.string "judge the HOLLOW WOOD BUG\l"
 	.string "CONTEST. We held it every spring\l"
-	.string "before 03:12.\p"
+	.string "before the ASHFALL.\p"
 	.string "The bugs came back first, you\n"
 	.string "know. They always do. So I\l"
 	.string "started it up again.\p"

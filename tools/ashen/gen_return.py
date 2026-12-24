@@ -168,7 +168,7 @@ def main():
         blk += '%sHint%d::\n\tmsgbox %sHint%d, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (S, k, T, k)
     blk += '%(S)sDone::\n\tmsgbox %(T)sDone, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % {'S': S, 'T': T}
     blk += text(T + 'Intro', ['RANGER ODALYS. I keep the wildlife census for the LANTERN PRESS nature page.',
-                              'The night of 03:12, everything wild ran. Eight years the burn zone was silent. No birdsong. Nothing in the grass.',
+                              'The night of the ASHFALL, everything wild ran. Eight years the burn zone was silent. No birdsong. Nothing in the grass.',
                               'Now they\'re coming back. A few kinds, a few at a time. I need proof, not rumours.',
                               'Catch me one of each of the six I\'m tracking. Any of their line will do. I read your POKéDEX, not your box.'])
     thanks = ['ODALYS: BUDEW! The first buds out on the WITHERED WALK. FERN will cry.',

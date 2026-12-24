@@ -164,13 +164,13 @@ const u8 gSilvallyMemoryPokedexText[] = _(
 const u8 gMiniorMeteorPokedexText[] = _(
     "Born from the ozone layer, it falls when\n"
     "its shell gets heavy. Some fell on the\n"
-    "night of 03:12.\n"
+    "night of the ASHFALL.\n"
     "");
 
 const u8 gMiniorCorePokedexText[] = _(
     "Born from the ozone layer, it falls when\n"
     "its shell gets heavy. Some fell on the\n"
-    "night of 03:12.\n"
+    "night of the ASHFALL.\n"
     "");
 
 const u8 gTogedemaruPokedexText[] = _(

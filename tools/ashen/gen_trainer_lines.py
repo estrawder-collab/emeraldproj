@@ -2,7 +2,7 @@
 """Ashen Requiem: route and gym trainers' battle lines in Cinderhall's voice (re-runnable; run from the repo root).
 
 The first chapters' trainers had lines that could sit in any region ("Wow, you're fast.", "Shattered!"). Each label here
-gets a new text: the trainer's place, the burn, HALCYON or the COVENANT, the eight years since 03:12. Labels are replaced
+gets a new text: the trainer's place, the burn, HALCYON or the COVENANT, the eight years since the ASHFALL. Labels are replaced
 in place in their map's scripts.inc (the text block keeps its label, so nothing else changes).
 """
 import re, sys, os
@@ -45,7 +45,7 @@ LINES = {
         'RosaDefeat': "My perfume's gone flat... like the town.",
     },
     'Glassfields': {
-        'HeidiIntro': "Only cactus POKéMON grow out here since the fire turned the sand to glass!",
+        'HeidiIntro': "Only cactus POKéMON grow out here since the ASHFALL turned the sand to glass!",
         'HeidiDefeat': "Ouch, a prickly loss.",
         'BeckyIntro': "Watch your step! The glass crust breaks and the hot sand under it swallows you!",
         'BeckyDefeat': "I sank... right through the crust.",
@@ -53,7 +53,7 @@ LINES = {
         'BryanDefeat': "Rolled right over me, like a loose cinder.",
     },
     'TheKiln_Gym_1F': {
-        'GeraldIntro': "Twenty years at the pour. The night of 03:12 we kept the fires lit for the clinic. This is nothing!",
+        'GeraldIntro': "Twenty years at the pour. The night of the ASHFALL we kept the fires lit for the clinic. This is nothing!",
         'DanielleIntro': "I stoke the number two furnace. Eight years and it hasn't gone out once. Neither will I!",
         'JaceIntro': "Down here in the ash pit, it's my heat!",
         'JeffIntro': "Hot floor, hot slag, hot battle! BRAM hires tough!",
@@ -78,7 +78,7 @@ LINES = {
         'NateDefeat': "Quite right. Well played.",
         'SylviaIntro': "Hehehe... the four hundred and twelve told me your name.",
         'SylviaDefeat': "The spirits went quiet... they like you.",
-        'CliffordIntro': "I've played cards with VESPER since before the fire. Never won once.",
+        'CliffordIntro': "I've played cards with VESPER since before the ASHFALL. Never won once.",
         'CliffordDefeat': "Not today either, it seems.",
         'MaceyIntro': "You look like you carry a lot of ash on your shoulders. Let me take your mind off it!",
         'MaceyDefeat': "Okay, that worked on me instead.",

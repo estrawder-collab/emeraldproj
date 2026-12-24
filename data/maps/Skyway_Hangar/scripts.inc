@@ -102,10 +102,11 @@ Skyway_Hangar_Text_YouTell:
 
 Skyway_Hangar_Text_SkyeStory:
 	.string "SKYE: ...03:12.\p"
-	.string "The night of the CORE, I was the\n"
-	.string "DIRECTOR's pilot. On call.\p"
+	.string "The night of the ASHFALL, I was\n"
+	.string "the DIRECTOR's pilot. On call.\p"
 	.string "At 03:00 my phone rang. Fly THANE\n"
-	.string "off the CORE roof at 03:15. Sharp.\p"
+	.string "off the CORE roof at 03:15.\l"
+	.string "Sharp.\p"
 	.string "When I landed, he was already on\n"
 	.string "the pad. 03:13. Key in his fist.\p"
 	.string "He didn't say a word the whole\n"

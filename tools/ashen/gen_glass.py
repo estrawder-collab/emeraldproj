@@ -2,7 +2,7 @@
 """Ashen Requiem: THE ROSE WINDOW, a mid-game side quest (round 16; re-runnable; run after gen_photos.py, which it is
 built from, since it places people the same way and avoids theirs).
 
-GLAZIER ODILE kept the OLD QUARTER cathedral's rose window. A month before 03:12 she took its six panels down to re-lead
+GLAZIER ODILE kept the OLD QUARTER cathedral's rose window. A month before the ASHFALL she took its six panels down to re-lead
 them and sent them to six workshops round the city in padded crates; after the fire nobody fetched them back. The six
 crates (item-ball sprite) still lie where the workshops stood:
   0 RUSTLINE        THE ENGINE       1 GLASSFIELDS    THE SAND        2 LANTERNROW   THE PRESS
@@ -202,7 +202,7 @@ def main():
         blk += '%sHint%d::\n\tmsgbox %sHint%d, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (S, k, T, k)
     blk += '%(S)sDone::\n\tmsgbox %(T)sDone, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % {'S': S, 'T': T}
     blk += text(T + 'Intro', ['ODILE: That window up there is boarded because it\'s empty. I kept the glass in it for thirty years.',
-                              'A month before 03:12 I took the six panels down to re-lead them. Too much work for one pair of hands, so I sent them out to the city\'s workshops.',
+                              'A month before the ASHFALL I took the six panels down to re-lead them. Too much work for one pair of hands, so I sent them out to the city\'s workshops.',
                               'Then the fire. Nobody fetched anything back.',
                               'The crates are stencilled CATHEDRAL. If you find one, bring me the panel. I\'ll pay what I can.'])
     thanks = ['ODILE: THE ENGINE. The rail men paid for that one. They argued for a week about the colour of the smoke.',

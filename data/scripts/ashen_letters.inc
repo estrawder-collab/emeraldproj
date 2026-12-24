@@ -29,5 +29,5 @@ AshenLetters_Text_LastLetter:
 	.string "ones.\p"
 	.string "Love, always.“\p"
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}It was posted the evening before\n"
-	.string "03:12.$"
+	.string "the ASHFALL.$"
 

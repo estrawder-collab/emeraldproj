@@ -2,7 +2,7 @@
 """Ashen Requiem: THE NIGHT CREW, a mid-game side quest (round 32; re-runnable; run after gen_halls.py and
 gen_districts.py, then gen_journal.py for the LEDGER line).
 
-Your dad was on the CORE's night maintenance crew. HALCYON's roster for the night of 03:12 says the night crew was
+Your dad was on the CORE's night maintenance crew. HALCYON's roster for the night of the ASHFALL says the night crew was
 "not on site". FOREMAN BECK (RAILMEN'S HALL, Rustline East Yard) signed your dad's timesheet every night for nine
 years and kept the real roster. From story 6 (you have your dad's ID) he asks you to find the other six and get their
 signatures; they drink where they always drank, in the town halls:
@@ -152,7 +152,7 @@ def main():
         sc += bit(i, 'Set') + '\tplayse SE_PIN\n\tmsgbox %sSigned, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
         sc += '%sDone::\n\tmsgbox %sDone, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (S, T)
         sc += text(T + 'Before', ['%s: %s' % (name, before)])
-        sc += text(T + 'Ask', ['You show %s the roster BECK kept for the night of 03:12, and your dad\'s ID.' % name], blue=True)
+        sc += text(T + 'Ask', ['You show %s the roster BECK kept for the night of the ASHFALL, and your dad\'s ID.' % name], blue=True)
         sc += text(T + 'Memory', ['%s: %s' % (name, memory[0])] + memory[1:])
         sc += text(T + 'Signed', ['%s signed BECK\'s roster.' % name], blue=True)
         sc += text(T + 'Done', ['%s: Has BECK framed that roster yet? He should.' % name])

@@ -367,7 +367,7 @@ def main():
     blk += text(T + 'Early', ['A woman with a coil of cable over one shoulder is watching the pylons.',
                               'Sorry. Not in the mood to talk. Come back when you\'ve seen a bit more of what HALCYON did.'])
     blk += text(T + 'Intro', ['SIRENWRIGHT TAMSIN. I kept CINDERHALL\'s warning sirens for HALCYON. Every one of them, every week, for eleven years.',
-                              'The night of 03:12 I was told to take the evening off. "Routine maintenance." The sirens never sounded.',
+                              'The night of the ASHFALL I was told to take the evening off. "Routine maintenance." The sirens never sounded.',
                               'I went round after. Every junction box cut. Neatly. Bolt cutters. Someone made sure.',
                               'I can\'t face the towns. Not yet. But you can. Take this cable. Six sirens. Splice them back in.'])
     blk += text(T + 'GotCable', [BLUE + 'You received a coil of siren cable!'])

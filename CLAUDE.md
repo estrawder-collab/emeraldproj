@@ -1695,6 +1695,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   must do the same.
 - Family name: `gSaveBlock2Ptr->playerSurname`; scripts `special BufferPlayerSurname` → `{STR_VAR_1}`.
 - Action/narration text is blue: `{COLOR BLUE}{SHADOW LIGHT_BLUE}`.
+- THE ASHFALL = the night the CORE went up (Dec 2026, `tools/ashen/gen_ashfall_names.py`, re-runnable). 03:12 is only the
+  TIME (control log, clocks stopped at 03:12, the bells, "a bang at 03:12"); never write "since 03:12" / "the night of
+  03:12". Townsfolk say "the ASHFALL"; HALCYON people and papers say "the INCIDENT" (museum plaque, archive, Quent,
+  Hollis, Aurel via Ilse); the COVENANT says "the KINDLING" (Herald, Maelis, Kindle, Embry, the HO-OH dex entry).
+  SOLANGE (Old Rail Bridge) says both side by side. "Since the burn" in post-Requiem lines means the BURN ending, not
+  the Ashfall. The gen_badge*/gen_league story texts are reference-only and still have the old words.
 - Water must be elevation 1 (surf only): vanilla Route 121 had 0x170 water at elevation 3 (walkable from Lanternrow's lane);
   fixed there and in Brineworks' sea. A full object table / no palette or tile room now skips an OWE spawn quietly
   (wild_encounter_ow.c; upstream's assertf stopped debug builds with an error screen), and no OWE spawns while fewer than

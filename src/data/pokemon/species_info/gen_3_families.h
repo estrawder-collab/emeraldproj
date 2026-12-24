@@ -656,7 +656,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .description = COMPOUND_STRING(
             "Its fin senses changes in the water. It\n"
             "refused to swim in the canal for a year\n"
-            "after 03:12.\n"
+            "after the ASHFALL.\n"
             ""),
         .pokemonScale = 535,
         .pokemonOffset = 20,
@@ -3697,7 +3697,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 55,
         .description = COMPOUND_STRING(
             "Lives underground for years. The ones that\n"
-            "came up after 03:12 are huge.\n"
+            "came up after the ASHFALL are huge.\n"
             "\n"
             ""),
         .pokemonScale = 405,
@@ -3772,9 +3772,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 8,
         .weight = 120,
         .description = COMPOUND_STRING(
-            "So fast it outran the shockwave of 03:12.\n"
-            "Its empty shell, SHEDINJA, stayed behind.\n"
-            "\n"
+            "So fast it outran the shockwave of the\n"
+            "ASHFALL. Its empty shell, SHEDINJA, stayed\n"
+            "behind.\n"
             ""),
         .pokemonScale = 383,
         .pokemonOffset = -9,
@@ -3856,8 +3856,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 12,
         .description = COMPOUND_STRING(
             "The empty shell of a Ninjask that outran\n"
-            "03:12. Something moved into it and never\n"
-            "left.\n"
+            "the ASHFALL. Something moved into it and\n"
+            "never left.\n"
             ""),
         .pokemonScale = 372,
         .pokemonOffset = -8,
@@ -6879,8 +6879,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 19,
         .weight = 2200,
         .description = COMPOUND_STRING(
-            "Its humps rumbled the morning before\n"
-            "03:12. Nobody listened to a Camerupt.\n"
+            "Its humps rumbled the morning before the\n"
+            "ASHFALL. Nobody listened to a Camerupt.\n"
             "\n"
             ""),
         .pokemonScale = 256,
@@ -7048,7 +7048,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 804,
         .description = COMPOUND_STRING(
             "Foundry crews in THE KILN keep TORKOAL\n"
-            "to fire the furnaces. Since 03:12\n"
+            "to fire the furnaces. Since the ASHFALL\n"
             "they say its smoke has smelled\n"
             "different. Nobody likes to say how."),
         .pokemonScale = 390,
@@ -8368,9 +8368,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 236,
         .description = COMPOUND_STRING(
             "Lies at the bottom of the dead lake. Old\n"
-            "folks say it knew 03:12 was coming. Found\n"
-            "on the MIREWOOD and the OLD RAIL BRIDGE.\n"
-            ""),
+            "folks say it knew the ASHFALL was coming.\n"
+            "Found on the MIREWOOD and the OLD RAIL\n"
+            "BRIDGE."),
         .pokemonScale = 317,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -10423,8 +10423,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 470,
         .description = COMPOUND_STRING(
             "Absol were seen on the rooftops the week\n"
-            "before 03:12. Nobody listened to them\n"
-            "either.\n"
+            "before the ASHFALL. Nobody listened to\n"
+            "them either.\n"
             ""),
         .pokemonScale = 301,
         .pokemonOffset = 3,
@@ -13086,8 +13086,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 2065,
         .description = COMPOUND_STRING(
             "It circled high above CINDERHALL at dawn\n"
-            "after 03:12, as if waiting to see if the\n"
-            "sky held.\n"
+            "after the ASHFALL, as if waiting to see if\n"
+            "the sky held.\n"
             ""),
         .pokemonScale = 256,
         .pokemonOffset = 0,
@@ -13337,8 +13337,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 608,
         .description = COMPOUND_STRING(
             "A HALCYON report mentions a signal from\n"
-            "space the week of 03:12. Nobody followed\n"
-            "it up.\n"
+            "space the week of the ASHFALL. Nobody\n"
+            "followed it up.\n"
             ""),
         .pokemonScale = 256,
         .pokemonOffset = 0,

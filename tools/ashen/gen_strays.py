@@ -2,7 +2,7 @@
 """Ashen Requiem: THE STRAYS, a mid-game side quest (re-runnable; run after the town/route generators, gen_static.py
 and gen_letters.py, since it places people the same way and avoids theirs).
 
-The evacuation buses of 03:12 took no animals. Eight years on, KENNEL KEEPER BRIGID runs a shelter yard in SALTGATE
+The evacuation buses of the ASHFALL took no animals. Eight years on, KENNEL KEEPER BRIGID runs a shelter yard in SALTGATE
 DOCKS. She gives you a roll of shelter tags; six pets still wander the roads, each with its old collar tag:
   0 BISCUIT the Lillipup, Withered Walk     1 MOTH the Skitty, Glassfields      2 DUCKY the Psyduck, Floodgate Road
   3 PIP the Eevee, Hollow Wood              4 VOLT the Pikachu, Pylon Walk      5 DUCHESS the Meowth, Spire Road
@@ -231,7 +231,7 @@ def main():
     for k in range(6):
         blk += '%sHint%d::\n\tmsgbox %sHint%d, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (S, k, T, k)
     blk += '%(S)sDone::\n\tmsgbox %(T)sDone, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % {'S': S, 'T': T}
-    blk += text(T + 'Intro', ['BRIGID: The night of 03:12 the buses came for the people. Not the animals. "No room," they said.',
+    blk += text(T + 'Intro', ['BRIGID: The night of the ASHFALL the buses came for the people. Not the animals. "No room," they said.',
                               'Families tied their POKéMON to the fences with notes. Address, name, "back soon."',
                               'Nobody came back soon. Eight years I\'ve been taking in whoever walks into SALTGATE.',
                               'Six of them are still out there. I know their names from the posters. My legs won\'t do the roads any more.',

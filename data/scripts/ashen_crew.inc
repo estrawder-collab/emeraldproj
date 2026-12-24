@@ -37,8 +37,8 @@ AshenCrew_Text_0Before:
 	.string "nets. Same knots.$"
 AshenCrew_Text_0Ask:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You show PERCY the roster BECK\n"
-	.string "kept for the night of 03:12, and\l"
-	.string "your dad's ID.$"
+	.string "kept for the night of the\l"
+	.string "ASHFALL, and your dad's ID.$"
 AshenCrew_Text_0Memory:
 	.string "PERCY: BECK's roster? ...Your dad\n"
 	.string "was on my gantry.\p"
@@ -88,8 +88,8 @@ AshenCrew_Text_1Before:
 	.string "That's not why it went.$"
 AshenCrew_Text_1Ask:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You show DOT the roster BECK kept\n"
-	.string "for the night of 03:12, and your\l"
-	.string "dad's ID.$"
+	.string "for the night of the ASHFALL, and\l"
+	.string "your dad's ID.$"
 AshenCrew_Text_1Memory:
 	.string "DOT: He brought me a flask every\n"
 	.string "winter night. Said welders forget\l"
@@ -137,8 +137,8 @@ AshenCrew_Text_2Before:
 	.string "02:00 for the pressure check.$"
 AshenCrew_Text_2Ask:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You show SAMSON the roster BECK\n"
-	.string "kept for the night of 03:12, and\l"
-	.string "your dad's ID.$"
+	.string "kept for the night of the\l"
+	.string "ASHFALL, and your dad's ID.$"
 AshenCrew_Text_2Memory:
 	.string "SAMSON: At 02:51 the pressure\n"
 	.string "jumped. Your dad was first to the\l"
@@ -187,8 +187,8 @@ AshenCrew_Text_3Before:
 	.string "it. Twice.$"
 AshenCrew_Text_3Ask:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You show LUZ the roster BECK kept\n"
-	.string "for the night of 03:12, and your\l"
-	.string "dad's ID.$"
+	.string "for the night of the ASHFALL, and\l"
+	.string "your dad's ID.$"
 AshenCrew_Text_3Memory:
 	.string "LUZ: He's the one who told me to\n"
 	.string "flag it the second time. “Paper\l"
@@ -238,8 +238,8 @@ AshenCrew_Text_4Before:
 	.string "tea.$"
 AshenCrew_Text_4Ask:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You show OLLIE the roster BECK\n"
-	.string "kept for the night of 03:12, and\l"
-	.string "your dad's ID.$"
+	.string "kept for the night of the\l"
+	.string "ASHFALL, and your dad's ID.$"
 AshenCrew_Text_4Memory:
 	.string "OLLIE: He came up for tea at\n"
 	.string "02:40, every night. That night he\l"
@@ -292,8 +292,8 @@ AshenCrew_Text_5Before:
 	.string "look.$"
 AshenCrew_Text_5Ask:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You show RENATA the roster BECK\n"
-	.string "kept for the night of 03:12, and\l"
-	.string "your dad's ID.$"
+	.string "kept for the night of the\l"
+	.string "ASHFALL, and your dad's ID.$"
 AshenCrew_Text_5Memory:
 	.string "RENATA: I saw him from the crane\n"
 	.string "cab. He went back down the ladder\l"

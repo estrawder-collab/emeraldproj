@@ -3757,7 +3757,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .description = COMPOUND_STRING(
             "MURKROW steal anything that shines\n"
             "from the wreckage. Scavengers say if\n"
-            "you lost a ring the night of 03:12,\n"
+            "you lost a ring the night of the ASHFALL,\n"
             "there is a nest that has it."),
         .pokemonScale = 401,
         .pokemonOffset = -8,
@@ -6221,7 +6221,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .weight = 350,
         .description = COMPOUND_STRING(
             "SLUGMA crawled out of the cooling\n"
-            "slag after 03:12 and never cooled\n"
+            "slag after the ASHFALL and never cooled\n"
             "down. Children dare each other to\n"
             "touch one. Nobody wins the dare."),
         .pokemonScale = 329,
@@ -6298,9 +6298,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 8,
         .weight = 550,
         .description = COMPOUND_STRING(
-            "Its shell cracked in the heat of 03:12.\n"
-            "The cracks still glow. Found on NORTH\n"
-            "REACH and the MIREWOOD.\n"
+            "Its shell cracked in the heat of the\n"
+            "ASHFALL. The cracks still glow. Found on\n"
+            "NORTH REACH and the MIREWOOD.\n"
             ""),
         .pokemonScale = 332,
         .pokemonOffset = 15,
@@ -8199,7 +8199,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .weight = 1870,
         .description = COMPOUND_STRING(
             "SUICUNE was seen on the SPILLWAY before\n"
-            "the disaster, filtering the runoff. Some\n"
+            "the ASHFALL, filtering the runoff. Some\n"
             "think it stayed to keep the bay alive.\n"
             "The bay is still alive."),
         .pokemonScale = 269,
@@ -8563,10 +8563,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 52,
         .weight = 2160,
         .description = COMPOUND_STRING(
-            "Harbor crews say LUGIA circled the bay\n"
-            "the week before 03:12 and would not come\n"
-            "near the Spire. The harbormaster wrote\n"
-            "it down. Nobody read the log."),
+            "Harbor crews say LUGIA circled the bay the\n"
+            "week before the ASHFALL and would not come\n"
+            "near the Spire. The harbormaster wrote it\n"
+            "down. Nobody read the log."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 721,
@@ -8655,7 +8655,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .weight = 1990,
         .description = COMPOUND_STRING(
             "The COVENANT preaches that HO-OH rose\n"
-            "from the CORE's fire at 03:12 and will\n"
+            "from the fire of the KINDLING and will\n"
             "return when the city has burned clean.\n"
             "Some who saw it stopped arguing."),
         .pokemonScale = 256,

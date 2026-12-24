@@ -2,7 +2,7 @@
 """Ashen Requiem: BEFORE, a mid-game side quest (re-runnable; run after gen_static / gen_letters / gen_strays / gen_jobs,
 since it places people the same way and avoids theirs).
 
-PHOTOGRAPHER INES ran the LANTERN PRESS photo desk before 03:12. The week before, she shot "CINDERHALL, A YEAR IN
+PHOTOGRAPHER INES ran the LANTERN PRESS photo desk before the ASHFALL. The week before, she shot "CINDERHALL, A YEAR IN
 PICTURES" for the Press; the prints went out with the evacuation buses in a courier's satchels and never came back. Six
 satchels still lie where the buses dumped their loads (the satchel sprite is the item-ball one):
   0 OLD RAIL BRIDGE  the morning commuter on the high line     1 GARDENSHADE  the Bloom Fair in the flower fields
@@ -208,7 +208,7 @@ def main():
         blk += '%sHint%d::\n\tmsgbox %sHint%d, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (S, k, T, k)
     blk += '%(S)sDone::\n\tmsgbox %(T)sDone, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % {'S': S, 'T': T}
     blk += text(T + 'Intro', ['INES: I ran the PRESS photo desk. Before.',
-                              'The week of 03:12 I printed a whole year of CINDERHALL for a special edition. Weddings, markets, the fair, the trains.',
+                              'The week of the ASHFALL I printed a whole year of CINDERHALL for a special edition. Weddings, markets, the fair, the trains.',
                               'The prints went out on the evacuation buses in courier satchels. The buses dumped their loads to fit more people.',
                               'I don\'t blame them. But the satchels are still out there somewhere, in the burn zone.',
                               'If you find one, bring me the print. I want people to remember the city had a face.'])

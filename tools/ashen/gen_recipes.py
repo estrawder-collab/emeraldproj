@@ -2,7 +2,7 @@
 """Ashen Requiem: THE LOST RECIPES, a side quest (round 35; re-runnable; after gen_treasure.py, then gen_cafe.py and
 gen_journal.py).
 
-MARGO's mother ran the first LANTERN cafe. The night of 03:12 her recipe box went into a courier's satchel with the rest
+MARGO's mother ran the first LANTERN cafe. The night of the ASHFALL her recipe box went into a courier's satchel with the rest
 of the Press's papers, and the cards were scattered along the roads. Six cards in satchels (LOCALID_RECIPE_<MAP>,
 hidden with FLAG_TEMP_15 once taken) on WITHERED WALK, the GLASSFIELDS, the OLD HIGHWAY, FLOODGATE ROAD, HOLLOW WOOD and
 PYLON WALK. MARGO (THE LAST LANTERN, Lanternrow_Hall) pays for each card brought back, and every second card puts a new
@@ -119,7 +119,7 @@ def main():
         s += '%sDish%d::\n\tplayse SE_SUCCESS\n\tmsgbox %sDish%d, MSGBOX_DEFAULT\n\treturn\n' % (S, n, T, n)
     s += '\n'
     s += text(T + 'Intro', ['MARGO: Before you order... you go out on the roads more than anyone who eats here.',
-                            'MARGO: My mum ran the first LANTERN, before 03:12. Her recipe box went out that night in a PRESS courier\'s satchel, with everything else they could carry.',
+                            'MARGO: My mum ran the first LANTERN, before the ASHFALL. Her recipe box went out that night in a PRESS courier\'s satchel, with everything else they could carry.',
                             'MARGO: The courier never made it. If you find her cards out there, bring them to me. Every two I get back, there\'s a new dish on the board.'])
     for i, m, target, name, line in CARDS:
         s += text(T + 'Got%d' % i, ['MARGO: That\'s her writing. %s. Found it on %s?' % (name, ROAD[m]),

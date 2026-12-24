@@ -249,7 +249,7 @@ ThaneResidence_EventScript_Hollis::
 ThaneResidence_Text_HollisIntro:
 	.string "I kept this house for thirty\n"
 	.string "years. I poured his coffee the\l"
-	.string "morning of the accident.\p"
+	.string "morning of the INCIDENT.\p"
 	.string "HALCYON wants these files\n"
 	.string "shredded. The PRESS wants them\l"
 	.string "printed. I want them burned, so\l"

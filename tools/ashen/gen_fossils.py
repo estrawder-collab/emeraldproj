@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ashen Requiem: THE DIG + THE FOSSIL BENCH (round 18; re-runnable).
 
-The heat of 03:12 cracked the GLASSFIELDS' bedrock open. PROSPECTOR HETTY (Glassfields, by the sealed ruins) works the
+The heat of the ASHFALL cracked the GLASSFIELDS' bedrock open. PROSPECTOR HETTY (Glassfields, by the sealed ruins) works the
 cracks: once a day (FLAG_DAILY_ASHEN_DIG 0x927) she lets you dig, and you turn up one of eleven fossils at random.
 DR. NAOMI, a palaeontologist Fern took in at the GARDENSHADE LAB, revives them on the spot (lv 30). The kinds revived
 are kept in VAR_ASHEN_FOSSILS (0x406B, was VAR_ROUTE112_STATE), one bit each (specials AshenFossilSet / AshenFossilCount

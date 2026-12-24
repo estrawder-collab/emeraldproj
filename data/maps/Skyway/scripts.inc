@@ -145,7 +145,8 @@ Skyway_Text_LookoutAfter:
 	.string "Then something huge and black\n"
 	.string "came off the hangar roof.\p"
 	.string "SKYE's CORVIKNIGHT. She hasn't\n"
-	.string "flown since the night of the CORE.$"
+	.string "flown since the night of the\l"
+	.string "ASHFALL.$"
 
 Skyway_Text_Girl:
 	.string "SKYE used to fly HALCYON's\n"
@@ -342,8 +343,8 @@ Skyway_Text_LetterAfter:
 
 Skyway_Text_LetterPlain:
 	.string "SIGNALMAN PIKE: The post stopped\n"
-	.string "coming the night of 03:12. I\l"
-	.string "still check, out of habit.$"
+	.string "coming the night of the ASHFALL.\l"
+	.string "I still check, out of habit.$"
 
 @ <<< last post
 
@@ -714,10 +715,10 @@ Skyway_Text_TamsinIntro:
 	.string "CINDERHALL's warning sirens for\l"
 	.string "HALCYON. Every one of them, every\l"
 	.string "week, for eleven years.\p"
-	.string "The night of 03:12 I was told to\n"
-	.string "take the evening off. “Routine\l"
-	.string "maintenance.” The sirens never\l"
-	.string "sounded.\p"
+	.string "The night of the ASHFALL I was\n"
+	.string "told to take the evening off.\l"
+	.string "“Routine maintenance.” The sirens\l"
+	.string "never sounded.\p"
 	.string "I went round after. Every\n"
 	.string "junction box cut. Neatly. Bolt\l"
 	.string "cutters. Someone made sure.\p"

@@ -214,7 +214,7 @@ def main():
     for k in range(6):
         blk += text(T + 'Hint%d' % k, ['HARTE: The trucks went %s too. There might be one of ours there.' % WHERE[k]])
     blk += text(T + 'Final', ['HARTE: All six. The toy box is empty again, in the good way.',
-                              'Our class pet hatched the week before 03:12. It never knew the school, only my flat.',
+                              'Our class pet hatched the week before the ASHFALL. It never knew the school, only my flat.',
                               'It should see the world. Take our TOGEPI. Tell it about the children sometimes.'])
     blk += text(T + 'GotTogepi', [BLUE + 'MISS HARTE\'s TOGEPI joined you!'])
     blk += text(T + 'Bye', ['HARTE: Every one of them got out. I like to say it out loud now and then.'])

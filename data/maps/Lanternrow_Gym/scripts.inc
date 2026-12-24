@@ -314,14 +314,14 @@ Lanternrow_Gym_Text_VesperReading:
 Lanternrow_Gym_Text_VesperAfterReading:
 	.string "VESPER: ...Breathe. You're back\n"
 	.string "in LANTERNROW.\p"
-	.string "That was eight years ago, the\n"
-	.string "night the CORE died.\p"
+	.string "That was eight years ago: the\n"
+	.string "ASHFALL, the night the CORE died.\p"
 	.string "ENGINEER {STR_VAR_1} tried to vent it\n"
 	.string "by hand. Somebody upstairs locked\l"
 	.string "the safeties and kept it running.\p"
 	.string "Your parents weren't the mistake.\n"
-	.string "They were the only ones who\l"
-	.string "tried to fix it.\p"
+	.string "They were the only ones who tried\l"
+	.string "to fix it.\p"
 	.string "The cards don't show me who held\n"
 	.string "the DIRECTOR'S KEY.\p"
 	.string "But the COVENANT claims to know.\n"
@@ -470,8 +470,8 @@ Lanternrow_Gym_Text_SylviaPost:
 
 Lanternrow_Gym_Text_CliffordIntro:
 	.string "I've played cards with VESPER\n"
-	.string "since before the fire. Never won\l"
-	.string "once.$"
+	.string "since before the ASHFALL. Never\l"
+	.string "won once.$"
 
 Lanternrow_Gym_Text_CliffordDefeat:
 	.string "Not today either, it seems.$"

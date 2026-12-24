@@ -144,8 +144,8 @@ Glassfields_Text_BeauPost:
 
 Glassfields_Text_HeidiIntro:
 	.string "Only cactus POKéMON grow out here\n"
-	.string "since the fire turned the sand to\l"
-	.string "glass!$"
+	.string "since the ASHFALL turned the sand\l"
+	.string "to glass!$"
 
 Glassfields_Text_HeidiDefeat:
 	.string "Ouch, a prickly loss.$"

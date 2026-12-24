@@ -351,9 +351,9 @@ OldCinderhall_Text_DregPost:
 	.string "buyers aren't. Figure that out.$"
 
 OldCinderhall_Text_EmbryIntro:
-	.string "EMBRY: I kept this town's fire\n"
-	.string "for eight years, child of the\l"
-	.string "engineer.\p"
+	.string "EMBRY: I have kept this town's\n"
+	.string "fire since the KINDLING, child of\l"
+	.string "the engineer.\p"
 	.string "You chose to let the CORE burn.\n"
 	.string "Then let it burn here, too.\p"
 	.string "Show me you can carry the flame,\n"
@@ -1118,8 +1118,8 @@ OldCinderhall_EventScript_RebuildFiddler::
 
 OldCinderhall_EventScript_RebuildFiddlerText:
 	.string "FIDDLER: First tune on the square\n"
-	.string "since 03:12. Requests? Anything\l"
-	.string "but the Requiem.$"
+	.string "since the ASHFALL. Requests?\l"
+	.string "Anything but the Requiem.$"
 
 OldCinderhall_EventScript_RebuildPilgrim1::
 	msgbox OldCinderhall_EventScript_RebuildPilgrim1Text, MSGBOX_NPC

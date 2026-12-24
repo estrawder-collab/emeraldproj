@@ -5,7 +5,7 @@ The Spire's last free top edge joins a new map, HalcyonNorthStrand (44x40, Gener
 MAPSEC_HALCYON_BAY), over Spire x 31-74 (connection offset 31). The Spire's tree line carries on into the strand's
 forest (x 0-30), the sea channel between the city and the Undertow headland (Spire x 62-65 = x 31-34) runs north into a
 sheltered bay, and the headland's rock carries on up the east side as a ridge (x 35-43). On the bay's west shore: the
-camp where HALCYON held CINDERHALL's survivors for forty days after 03:12 ("for decontamination") and had each of them
+camp where HALCYON held CINDERHALL's survivors for forty days after the ASHFALL ("for decontamination") and had each of them
 sign before letting them go. Reached by RAFT: land at the camp's pier (tip 22,14).
   The camp: PROCESSING (Spire house, chained), DORMITORY B (boarded), the INFIRMARY (boarded), the intake board
   ("INTAKE 917 / RELEASED 905 / TRANSFERRED 12"), the landing notice.

@@ -122,9 +122,10 @@ Lanternrow_EventScript_TutorSign::
 
 @ ---------------- text ----------------
 Lanternrow_Text_HeraldPreaches:
-	.string "COVENANT HERALD: ...and when the\n"
-	.string "last lantern burns out, the fire\l"
-	.string "will make this city clean.\p"
+	.string "COVENANT HERALD: ...the KINDLING\n"
+	.string "was only the first spark. When\l"
+	.string "the last lantern burns out, the\l"
+	.string "fire will make this city clean.\p"
 	.string "HALCYON builds on ash and lies.\n"
 	.string "We will build on nothing at all!$"
 
@@ -190,7 +191,8 @@ Lanternrow_Text_LanternSeller:
 	.string "Lanterns! Paper lanterns! Light\n"
 	.string "one for someone you lost!\p"
 	.string "Half the city buys one every\n"
-	.string "year, on the night of the CORE.$"
+	.string "year, on the night of the\l"
+	.string "ASHFALL.$"
 
 Lanternrow_Text_Trader:
 	.string "Need something HALCYON won't\n"
@@ -373,8 +375,8 @@ Lanternrow_Text_LetterAfter:
 
 Lanternrow_Text_LetterPlain:
 	.string "MRS. ODELL: The post stopped\n"
-	.string "coming the night of 03:12. I\l"
-	.string "still check, out of habit.$"
+	.string "coming the night of the ASHFALL.\l"
+	.string "I still check, out of habit.$"
 
 @ <<< last post
 
@@ -850,8 +852,8 @@ Lanternrow_EventScript_InesDone::
 Lanternrow_Text_InesIntro:
 	.string "INES: I ran the PRESS photo desk.\n"
 	.string "Before.\p"
-	.string "The week of 03:12 I printed a\n"
-	.string "whole year of CINDERHALL for a\l"
+	.string "The week of the ASHFALL I printed\n"
+	.string "a whole year of CINDERHALL for a\l"
 	.string "special edition. Weddings,\l"
 	.string "markets, the fair, the trains.\p"
 	.string "The prints went out on the\n"
@@ -1078,7 +1080,8 @@ Lanternrow_Text_BarterSorelDone:
 Lanternrow_Text_BarterSorelWaiting:
 	.string "SOREL: Trade? I don't need much.\n"
 	.string "But what I need, nobody in\l"
-	.string "LANTERNROW has had since 03:12.$"
+	.string "LANTERNROW has had since the\l"
+	.string "ASHFALL.$"
 
 Lanternrow_Text_BarterSorelWant:
 	.string "SOREL: What I need is CHARCOAL.\n"
@@ -1645,8 +1648,9 @@ Lanternrow_Text_PimIntro:
 	.string "Founders' Day, the CIVIC BAND\l"
 	.string "played here till the lamps came\l"
 	.string "on.\p"
-	.string "Nobody has played since 03:12.\n"
-	.string "Not one note. I don't blame them.\p"
+	.string "Nobody has played since the\n"
+	.string "ASHFALL. Not one note. I don't\l"
+	.string "blame them.\p"
 	.string "But the names deserve music. One\n"
 	.string "concert. I need my six players\l"
 	.string "back. Will you find them for me?$"

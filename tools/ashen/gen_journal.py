@@ -25,7 +25,7 @@ CHAPTERS = [
     ('LETTERS', [
         ('To MRS. ODELL', letter(0), ['From TOMAS, CORE maintenance: home Thursday, doubles until the vents are fixed.', 'He never came home.']),
         ('To MAE', letter(1), ['From JORAN, welding crew: the alarm panel was "down for maintenance" that week.']),
-        ('To BROTHER AMMON', letter(2), ['From a HALCYON clerk, "E.": they shredded the inspection reports the day before 03:12.']),
+        ('To BROTHER AMMON', letter(2), ['From a HALCYON clerk, "E.": they shredded the inspection reports the day before the ASHFALL.']),
         ('To SIGNALMAN PIKE', letter(3), ['A rail rota: a double shift on the express line, 03:00 to 07:00. It never reached him.']),
         ('To SMITH TOVE', letter(4), ['An apprentice\'s bellows design. "Can we build it Monday, boss?"']),
         ('To OLD ROWAN', letter(5), ['Blue tomato seeds from his sister\'s allotment. Still sealed.']),
@@ -56,7 +56,7 @@ CHAPTERS = [
         ('Soil report', story(11), ['OKONKWO\'s lab in GARDENSHADE: the soil isn\'t burnt. It\'s irradiated.']),
         ('Burn manifest', story(14), ['VOSS\'s manifest from the FURNACE TUNNELS: what HALCYON burned, and when.']),
         ('Control log', story(25), ['Shown by SISTER MAELIS in the CATACOMBS: a manual override at 03:12, keyed by DIRECTOR\'S KEY: A. THANE.']),
-        ('Renewal Plan', story(33), ['From the Director\'s desk: the CINDERHALL RENEWAL PLAN, dated six months before the disaster.']),
+        ('Renewal Plan', story(33), ['From the Director\'s desk: the CINDERHALL RENEWAL PLAN, dated six months before the ASHFALL.']),
         ('Thane\'s letter', flag('FLAG_ASHEN_RESIDENCE_LETTER'), ['Unsent, in the THANE RESIDENCE. Addressed to MARA.']),
     ]),
     ('THE NAMES', [

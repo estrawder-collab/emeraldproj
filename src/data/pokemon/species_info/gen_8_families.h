@@ -4631,7 +4631,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .weight = 55,
         .description = COMPOUND_STRING(
             "It feeds on the negative feelings of\n"
-            "others. It ate well after 03:12.\n"
+            "others. It ate well after the ASHFALL.\n"
             "\n"
             ""),
         .pokemonScale = 491,

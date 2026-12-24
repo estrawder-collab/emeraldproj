@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ashen Requiem: THE MARKET COMES BACK (round 19; re-runnable; run after gen_market_stalls.py and gen_band.py).
 
-Saltgate's market square stood empty since 03:12. As the story turns, people come back to it in three waves:
+Saltgate's market square stood empty since the ASHFALL. As the story turns, people come back to it in three waves:
   wave 1 (story 10, after Fern's badge): BRYONY the fishwife, OTTO with fruit off the last ferry
   wave 2 (story 23, after the twins' badge): WEN the potter, SALIM with rugs, a shopper
   wave 3 (story 39, after the Requiem): LIESL with flowers, GRAM the toolmaker, two more shoppers

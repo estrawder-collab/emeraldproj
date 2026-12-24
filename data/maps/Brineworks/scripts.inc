@@ -672,8 +672,8 @@ Brineworks_Text_LetterAfter:
 
 Brineworks_Text_LetterPlain:
 	.string "MAE: The post stopped coming the\n"
-	.string "night of 03:12. I still check,\l"
-	.string "out of habit.$"
+	.string "night of the ASHFALL. I still\l"
+	.string "check, out of habit.$"
 
 @ <<< last post
 
@@ -778,7 +778,8 @@ Brineworks_Text_BarterIdaDone:
 Brineworks_Text_BarterIdaWaiting:
 	.string "IDA: Trade? I don't need much.\n"
 	.string "But what I need, nobody in the\l"
-	.string "BRINEWORKS has had since 03:12.$"
+	.string "BRINEWORKS has had since the\l"
+	.string "ASHFALL.$"
 
 Brineworks_Text_BarterIdaWant:
 	.string "IDA: What I need is a SILK SCARF.\n"

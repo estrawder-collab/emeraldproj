@@ -16417,8 +16417,8 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .description = COMPOUND_STRING(
             "Everything you've\n"
-            "found about 03:12,\n"
-            "kept in one place."),
+            "learned about the\n"
+            "ASHFALL, kept here."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,

@@ -701,8 +701,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .weight = 20,
         .description = COMPOUND_STRING(
             "They flock in the hundreds. The flocks\n"
-            "over the city thinned after 03:12 and are\n"
-            "coming back.\n"
+            "over the city thinned after the ASHFALL\n"
+            "and are coming back.\n"
             ""),
         .pokemonScale = 530,
         .pokemonOffset = 13,
@@ -3424,8 +3424,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .weight = 55,
         .description = COMPOUND_STRING(
             "It curls its ears when something is wrong.\n"
-            "They stayed curled for a month after\n"
-            "03:12.\n"
+            "They stayed curled for a month after the\n"
+            "ASHFALL.\n"
             ""),
         .pokemonScale = 491,
         .pokemonOffset = 16,
@@ -3920,8 +3920,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .weight = 605,
         .description = COMPOUND_STRING(
             "Bronze mirrors dug from the old quarry.\n"
-            "Its back shows the city before the fire.\n"
-            "\n"
+            "Its back shows the city before the\n"
+            "ASHFALL.\n"
             ""),
         .pokemonScale = 432,
         .pokemonOffset = 13,

@@ -77,8 +77,8 @@ HalcyonBreakwater_Text_HutDoor:
 HalcyonBreakwater_Text_Notice:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}“HARBOR LIGHT No. 2. CLOSED BY\n"
 	.string "ORDER OF THE DIRECTOR.” Below, in\l"
-	.string "pencil: “Dark since 03:12. Ships\l"
-	.string "came in blind for a week.”$"
+	.string "pencil: “Dark since the ASHFALL.\l"
+	.string "Ships came in blind for a week.”$"
 
 HalcyonBreakwater_Text_NoticeBurn:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Someone has painted the\n"
@@ -229,9 +229,9 @@ HalcyonBreakwater_EventScript_Quent::
 
 HalcyonBreakwater_Text_QuentIntro:
 	.string "I ran this harbor for HALCYON.\n"
-	.string "The night of 03:12 I was told to\l"
-	.string "put the light out, so no ship\l"
-	.string "would see the fire.\p"
+	.string "The night of the INCIDENT I was\l"
+	.string "told to put the light out, so no\l"
+	.string "ship would see the fire.\p"
 	.string "I did it. Ships came in blind for\n"
 	.string "a week.\p"
 	.string "Now they want me to sell the\n"

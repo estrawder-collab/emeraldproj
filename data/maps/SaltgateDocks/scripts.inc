@@ -861,9 +861,9 @@ SaltgateDocks_EventScript_BrigidDone::
 	end
 
 SaltgateDocks_Text_BrigidIntro:
-	.string "BRIGID: The night of 03:12 the\n"
-	.string "buses came for the people. Not\l"
-	.string "the animals. “No room,” they\l"
+	.string "BRIGID: The night of the ASHFALL\n"
+	.string "the buses came for the people.\l"
+	.string "Not the animals. “No room,” they\l"
 	.string "said.\p"
 	.string "Families tied their POKéMON to\n"
 	.string "the fences with notes. Address,\l"
@@ -1029,7 +1029,8 @@ SaltgateDocks_Text_BarterCullDone:
 SaltgateDocks_Text_BarterCullWaiting:
 	.string "CULL: Trade? I don't need much.\n"
 	.string "But what I need, nobody in\l"
-	.string "SALTGATE has had since 03:12.$"
+	.string "SALTGATE has had since the\l"
+	.string "ASHFALL.$"
 
 SaltgateDocks_Text_BarterCullFull:
 	.string "CULL: Your bag's full. Make room\n"
@@ -1073,8 +1074,8 @@ SaltgateDocks_EventScript_Band0Ask::
 SaltgateDocks_Text_Band0Before:
 	.string "OLA: I had a tuba once. Sold it\n"
 	.string "for a month's rent the winter\l"
-	.string "after the fire. Didn't miss it.\l"
-	.string "Much.$"
+	.string "after the ASHFALL. Didn't miss\l"
+	.string "it. Much.$"
 
 SaltgateDocks_Text_Band0Ask:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You tell OLA that MAESTRO PIM in\n"

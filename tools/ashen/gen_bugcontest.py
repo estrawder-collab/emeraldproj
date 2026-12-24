@@ -48,7 +48,7 @@ def main():
     b += P + 'No::\n\tmsgbox %sNo, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
     b += P + 'Early::\n\tmsgbox %sEarly, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % T
     b += text(T + 'Early', ['BARNABY: The wood\'s still too quiet for a contest. Give it time.'])
-    b += text(T + 'Intro', ['BARNABY: Ah, a fresh face! I judge the HOLLOW WOOD BUG CONTEST. We held it every spring before 03:12.',
+    b += text(T + 'Intro', ['BARNABY: Ah, a fresh face! I judge the HOLLOW WOOD BUG CONTEST. We held it every spring before the ASHFALL.',
                             'The bugs came back first, you know. They always do. So I started it up again.',
                             'Four hundred steps. Every wild POKeMON in the wood will be a bug while it runs. Catch your best one; I judge level, health, strength and how rare it is.',
                             'One go a day. Shall I put your name down?'])

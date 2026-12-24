@@ -102,10 +102,10 @@ HollowRoad_Text_BillyPost:
 
 HollowRoad_Text_Mourner:
 	.string "I'm walking to the OLD QUARTER to\n"
-	.string "light a candle. Every year, on the\l"
-	.string "night of the CORE.\p"
-	.string "FATHER OSRIC keeps the candles lit\n"
-	.string "the rest of the year.$"
+	.string "light a candle. Every year, on\l"
+	.string "the night of the ASHFALL.\p"
+	.string "FATHER OSRIC keeps the candles\n"
+	.string "lit the rest of the year.$"
 
 HollowRoad_Text_Gravedigger:
 	.string "I dig graves in the OLD QUARTER.\n"

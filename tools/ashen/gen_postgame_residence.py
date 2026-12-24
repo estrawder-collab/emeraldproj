@@ -368,7 +368,7 @@ out.append(trainer('Graves', 'This property is held by HALCYON pending auction. 
 out.append(trainer('Ellis', 'Oil on canvas, original frame... and a visitor. Neither is in my inventory.', 'Priceless. Truly.', 'The portrait won\'t sell. Nobody wants his face on their wall.'))
 out.append(trainer('Morrow', 'Records clerk. I\'m listing the files for shredding. Don\'t read anything you see.', 'Misfiled.', 'STEWARD HOLLIS has the private files at the desk. He won\'t let us near them.'))
 out.append(boss('Hollis', 'LOCALID_RESIDENCE_HOLLIS', 'TRAINER_RESIDENCE_HOLLIS', 'ITEM_WEAKNESS_POLICY', 'LUGIA',
-                'I kept this house for thirty years. I poured his coffee the morning of the accident.|HALCYON wants these files shredded. The PRESS wants them printed. I want them burned, so MISS MARA never has to read them.|I am an old man. Indulge me with a proper battle.',
+                'I kept this house for thirty years. I poured his coffee the morning of the INCIDENT.|HALCYON wants these files shredded. The PRESS wants them printed. I want them burned, so MISS MARA never has to read them.|I am an old man. Indulge me with a proper battle.',
                 'Thirty years, and I never once won an argument in this house.',
                 'Take this. He kept it for when things went wrong. They always did.|The files are yours. Give them to the PRESS. MISS MARA would want the truth more than she\'d want me to protect her.',
                 'Out on the sea wall, a great silver shape comes down out of the clouds, as if it had waited eight years for this.'))

@@ -293,8 +293,8 @@ TheKiln_Text_LetterAfter:
 
 TheKiln_Text_LetterPlain:
 	.string "SMITH TOVE: The post stopped\n"
-	.string "coming the night of 03:12. I\l"
-	.string "still check, out of habit.$"
+	.string "coming the night of the ASHFALL.\l"
+	.string "I still check, out of habit.$"
 
 @ <<< last post
 
@@ -472,7 +472,7 @@ TheKiln_Text_BarterTegDone:
 TheKiln_Text_BarterTegWaiting:
 	.string "TEG: Trade? I don't need much.\n"
 	.string "But what I need, nobody in THE\l"
-	.string "KILN has had since 03:12.$"
+	.string "KILN has had since the ASHFALL.$"
 
 TheKiln_Text_BarterTegWant:
 	.string "TEG: What I need is a METAL COAT.\n"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ashen Requiem: THE BRASS BAND, a mid-game side quest (round 18; re-runnable; run after gen_exhibits.py).
 
-The CINDERHALL CIVIC BAND played every Founders' Day in the Lanternrow square. After 03:12 nobody had the heart. Its old
+The CINDERHALL CIVIC BAND played every Founders' Day in the Lanternrow square. After the ASHFALL nobody had the heart. Its old
 bandmaster, MAESTRO PIM (Lanternrow), wants one more concert, for the names. Six players live scattered across the region
 and haven't touched their instruments in eight years:
   0 SALTGATE   OLA, tuba          1 RUSTLINE   RUSS, cornet        2 THE KILN    KIT, snare drum
@@ -25,7 +25,7 @@ gs.TAG = TAG
 # index, map, target, gfx, name, instrument, line before, line when joining
 PLAYERS = [
     (0, 'SaltgateDocks', (22, 30), 'OBJ_EVENT_GFX_FAT_MAN', 'OLA', 'TUBA',
-     'I had a tuba once. Sold it for a month\'s rent the winter after the fire. Didn\'t miss it. Much.',
+     'I had a tuba once. Sold it for a month\'s rent the winter after the ASHFALL. Didn\'t miss it. Much.',
      'PIM wants the band back? ...The pawnshop still has my tuba. I check every week. I\'ll get it out.'),
     (1, 'Rustline', (24, 16), 'OBJ_EVENT_GFX_MAN_3', 'RUSS', 'CORNET',
      'You hear that whistle off the yard? That\'s the nearest I get to a cornet now.',
@@ -235,7 +235,7 @@ def main():
         blk += '%sHint%d::\n\tmsgbox %sHint%d, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (S, k, T, k)
     blk += '%(S)sDone::\n\tmsgbox %(T)sDone, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % {'S': S, 'T': T}
     blk += text(T + 'Intro', ['PIM: Do you know what this square was, before? The bandstand. Every Founders\' Day, the CIVIC BAND played here till the lamps came on.',
-                              'Nobody has played since 03:12. Not one note. I don\'t blame them.',
+                              'Nobody has played since the ASHFALL. Not one note. I don\'t blame them.',
                               'But the names deserve music. One concert. I need my six players back. Will you find them for me?'])
     blk += text(T + 'IntroYes', ['PIM: Bless you. They\'re scattered all over now. A tuba in SALTGATE, a cornet in RUSTLINE, a drummer in THE KILN...',
                                  'A trombone in the BRINEWORKS, a clarinet in the OLD QUARTER, and a glockenspiel up on the SKYWAY.',

@@ -139,7 +139,7 @@ HalcyonSpire_Museum_Text_Teacher:
 
 HalcyonSpire_Museum_Text_Survivor:
 	.string "That painting shows the night of\n"
-	.string "the CORE. It's all wrong.\p"
+	.string "the ASHFALL. It's all wrong.\p"
 	.string "The sky wasn't orange. It was\n"
 	.string "white. Pure white. Then silence.\p"
 	.string "I was there. They weren't.$"

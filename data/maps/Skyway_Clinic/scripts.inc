@@ -29,7 +29,7 @@ Skyway_Clinic_EventScript_Girl::
 Skyway_Clinic_Text_OldPilot:
 	.string "I flew cargo for HALCYON, same as\n"
 	.string "SKYE. She flew the Director.\p"
-	.string "The night of the CORE, she was\n"
+	.string "The night of the ASHFALL, she was\n"
 	.string "in the air. She came back down\l"
 	.string "and never went up again.\p"
 	.string "Never said why.$"

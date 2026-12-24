@@ -280,7 +280,7 @@ OldQuarter_Text_LetterRead:
 	.string "they had us shred the inspection\l"
 	.string "reports this week. I didn't ask\l"
 	.string "why. Forgive me.”\p"
-	.string "Dated the day before 03:12.\n"
+	.string "Dated the day before the ASHFALL.\n"
 	.string "Whoever E. was, they knew\l"
 	.string "something.$"
 
@@ -291,8 +291,8 @@ OldQuarter_Text_LetterAfter:
 
 OldQuarter_Text_LetterPlain:
 	.string "BROTHER AMMON: The post stopped\n"
-	.string "coming the night of 03:12. I\l"
-	.string "still check, out of habit.$"
+	.string "coming the night of the ASHFALL.\l"
+	.string "I still check, out of habit.$"
 
 @ <<< last post
 
@@ -450,7 +450,7 @@ OldQuarter_Text_BarterVancePitch:
 	.string "this should go back into the\l"
 	.string "ground: a MIRACLE SEED. I kept it\l"
 	.string "dry in a reliquary since the\l"
-	.string "fire.$"
+	.string "ASHFALL.$"
 
 OldQuarter_Text_BarterVanceThanks:
 	.string "VANCE: A seed is a prayer you can\n"
@@ -466,7 +466,8 @@ OldQuarter_Text_BarterVanceDone:
 OldQuarter_Text_BarterVanceWaiting:
 	.string "VANCE: Trade? I don't need much.\n"
 	.string "But what I need, nobody in the\l"
-	.string "OLD QUARTER has had since 03:12.$"
+	.string "OLD QUARTER has had since the\l"
+	.string "ASHFALL.$"
 
 OldQuarter_Text_BarterVanceWant:
 	.string "VANCE: What I need is MYSTIC\n"
@@ -1000,11 +1001,11 @@ OldQuarter_Text_OdileIntro:
 	.string "boarded because it's empty. I\l"
 	.string "kept the glass in it for thirty\l"
 	.string "years.\p"
-	.string "A month before 03:12 I took the\n"
-	.string "six panels down to re-lead them.\l"
-	.string "Too much work for one pair of\l"
-	.string "hands, so I sent them out to the\l"
-	.string "city's workshops.\p"
+	.string "A month before the ASHFALL I took\n"
+	.string "the six panels down to re-lead\l"
+	.string "them. Too much work for one pair\l"
+	.string "of hands, so I sent them out to\l"
+	.string "the city's workshops.\p"
 	.string "Then the fire. Nobody fetched\n"
 	.string "anything back.\p"
 	.string "The crates are stencilled\n"

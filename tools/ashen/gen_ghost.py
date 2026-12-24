@@ -5,7 +5,7 @@ WATCHMAN CORDELL keeps the Old Quarter graveyard gate at night (from story 26). 
 lantern, five nights running, in five places; she vanishes when anyone comes close and asks the same thing: "Have you
 seen my name?" Once he's told you, she can be found after dark (evening or night): the OLD QUARTER forecourt, the dead
 tree in HOLLOW WOOD, LANTERNROW under the cliff, the BRINEWORKS back streets and the OLD HIGHWAY. Each time she says a little more
-and fades. She is LIDA, nine, the old Catacombs keeper's daughter: she was asleep in the Catacombs the night of 03:12,
+and fades. She is LIDA, nine, the old Catacombs keeper's daughter: she was asleep in the Catacombs the night of the ASHFALL,
 born at home and never registered, so HALCYON never counted her. The 412 had no room for a 413th.
 With all five seen, a name scratched low on the wall of the Catacombs chapel (B2F 5,12) can be read, and she waits by
 the altar one last time; her MIMIKYU, who wore her grey coat-rag to look like her, stays with you (lv 40, Spell Tag).

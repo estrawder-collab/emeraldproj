@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ashen Requiem: THE LONG TRADE, a mid-game barter chain (re-runnable; run after the other people placers, gen_toys and
-gen_townsfolk2 included). Seven people along the road ring, each with one thing they can't get since 03:12 and one thing
+gen_townsfolk2 included). Seven people along the road ring, each with one thing they can't get since the ASHFALL and one thing
 they can spare. Start in Saltgate; each trade hands you what the next town needs:
   0 SALTGATE    OYSTERMAN CULL                -> PEARL        (his last oyster bed survived)
   1 RUSTLINE    SCRAPPER NIX     PEARL        -> METAL COAT   (plating cut from a depot car)
@@ -50,7 +50,7 @@ CHAIN = [
      'IDA: The fine nets are catching again. Small fish. Clean ones. The children count them.'),
     (5, 'OldQuarter', 'VANCE', 'APOTHECARY VANCE', 'OBJ_EVENT_GFX_OLD_MAN', (20, 26), 'ITEM_MYSTIC_WATER', 'ITEM_MIRACLE_SEED',
      ['VANCE: My tinctures need clean water. Everything here tastes of the CORE, even the rain.',
-      'Spring water? Bless you. Then this should go back into the ground: a MIRACLE SEED. I kept it dry in a reliquary since the fire.'],
+      'Spring water? Bless you. Then this should go back into the ground: a MIRACLE SEED. I kept it dry in a reliquary since the ASHFALL.'],
      ['VANCE: A seed is a prayer you can hold. Someone should finally answer it.'],
      'VANCE: The tinctures are working. Coughs in the OLD QUARTER are down. Clean water does more than prayer.'),
     (6, 'Gardenshade', 'MAREN', 'OLD MAREN', 'OBJ_EVENT_GFX_OLD_WOMAN', (12, 20), 'ITEM_MIRACLE_SEED', None,
@@ -101,7 +101,7 @@ def main():
         if thanks: b += text(T + 'Thanks', thanks)
         b += text(T + 'Done', [done])
         short = name.split(' ', 1)[1]
-        b += text(T + 'Waiting', ['%s: Trade? I don\'t need much. But what I need, nobody %s has had since 03:12.' % (short, WHERE[i])])
+        b += text(T + 'Waiting', ['%s: Trade? I don\'t need much. But what I need, nobody %s has had since the ASHFALL.' % (short, WHERE[i])])
         if wants:
             nice = {'ITEM_PEARL': 'a PEARL', 'ITEM_METAL_COAT': 'a METAL COAT', 'ITEM_CHARCOAL': 'CHARCOAL',
                     'ITEM_SILK_SCARF': 'a SILK SCARF', 'ITEM_MYSTIC_WATER': 'MYSTIC WATER', 'ITEM_MIRACLE_SEED': 'a MIRACLE SEED'}[wants]

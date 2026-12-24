@@ -84,9 +84,10 @@ Catacombs_B2F_Text_CorinWaits:
 
 Catacombs_B2F_Text_MaelisWelcome:
 	.string "SISTER MAELIS: Child of {STR_VAR_1}.\n"
-	.string "Welcome to the bottom of the city.\p"
-	.string "VESPER showed you the night. Now\n"
-	.string "I'll show you the hand.\p"
+	.string "Welcome to the bottom of the\l"
+	.string "city.\p"
+	.string "VESPER showed you the KINDLING.\n"
+	.string "Now I'll show you the hand.\p"
 	.string "One of ours pulled this from the\n"
 	.string "control room the morning after.\l"
 	.string "Before HALCYON's cleaners came.$"

@@ -129,7 +129,7 @@ AshenRadio_Text_B7:
 	.string "came off the SKYWAY line. HALCYON\l"
 	.string "calls it a maintenance error.\p"
 	.string "Funny. That's what they called\n"
-	.string "03:12.$"
+	.string "the ASHFALL.$"
 
 AshenRadio_Text_B8:
 	.string "LANTERN 88. Somebody walked into\n"

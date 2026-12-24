@@ -2023,7 +2023,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .weight = 150,
         .description = COMPOUND_STRING(
             "Homes in on its nest from anywhere.\n"
-            "Messengers used them after 03:12.\n"
+            "Messengers used them after the ASHFALL.\n"
             "\n"
             ""),
         .pokemonScale = 422,
@@ -2097,7 +2097,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .weight = 290,
         .description = COMPOUND_STRING(
             "Its crest tells male from female. Before\n"
-            "03:12, the parks were full of them.\n"
+            "the ASHFALL, the parks were full of them.\n"
             "\n"
             ""),
         .pokemonScale = 282,
@@ -6842,10 +6842,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 16,
         .weight = 811,
         .description = COMPOUND_STRING(
-            "Police chief SABLE's ZOROARK walked\n"
-            "the cordon in a hundred faces. The\n"
-            "night of 03:12 it wore a HALCYON\n"
-            "guard's. Nobody asked it why."),
+            "Police chief SABLE's ZOROARK walked the\n"
+            "cordon in a hundred faces. The night of\n"
+            "the ASHFALL it wore a HALCYON guard's.\n"
+            "Nobody asked it why."),
         .pokemonScale = 259,
         .pokemonOffset = 1,
         .trainerScale = 296,
@@ -10065,8 +10065,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 3,
         .weight = 31,
         .description = COMPOUND_STRING(
-            "LITWICK drifted into CINDERHALL after\n"
-            "03:12 and never left. Mourners say each\n"
+            "LITWICK drifted into CINDERHALL after the\n"
+            "ASHFALL and never left. Mourners say each\n"
             "flame is for someone the buses did not\n"
             "wait for. The LANTERN PRESS reads by them."),
         .pokemonScale = 530,
@@ -11896,8 +11896,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .weight = 434,
         .description = COMPOUND_STRING(
             "Its psychic sight finds the lost. It\n"
-            "circled the burn zone for weeks after\n"
-            "03:12.\n"
+            "circled the burn zone for weeks after the\n"
+            "ASHFALL.\n"
             ""),
         .pokemonScale = 268,
         .pokemonOffset = 2,

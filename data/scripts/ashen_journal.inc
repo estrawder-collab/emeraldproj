@@ -1945,7 +1945,7 @@ AshenJournal_Text_Ch0E2:
 AshenJournal_Text_Ch0N2:
 	.string "From a HALCYON clerk, “E.”: they\n"
 	.string "shredded the inspection reports\l"
-	.string "the day before 03:12.$"
+	.string "the day before the ASHFALL.$"
 
 AshenJournal_Text_Ch0E3:
 	.string "To SIGNALMAN PIKE$"
@@ -2146,7 +2146,7 @@ AshenJournal_Text_Ch3E3:
 AshenJournal_Text_Ch3N3:
 	.string "From the Director's desk: the\n"
 	.string "CINDERHALL RENEWAL PLAN, dated\l"
-	.string "six months before the disaster.$"
+	.string "six months before the ASHFALL.$"
 
 AshenJournal_Text_Ch3E4:
 	.string "Thane's letter$"

@@ -602,8 +602,8 @@ Rustline_Text_LetterAfter:
 
 Rustline_Text_LetterPlain:
 	.string "CONDUCTOR AMSEL: The post stopped\n"
-	.string "coming the night of 03:12. I\l"
-	.string "still check, out of habit.$"
+	.string "coming the night of the ASHFALL.\l"
+	.string "I still check, out of habit.$"
 
 @ <<< last post
 
@@ -755,10 +755,10 @@ Rustline_Text_OdalysIntro:
 	.string "RANGER ODALYS. I keep the\n"
 	.string "wildlife census for the LANTERN\l"
 	.string "PRESS nature page.\p"
-	.string "The night of 03:12, everything\n"
-	.string "wild ran. Eight years the burn\l"
-	.string "zone was silent. No birdsong.\l"
-	.string "Nothing in the grass.\p"
+	.string "The night of the ASHFALL,\n"
+	.string "everything wild ran. Eight years\l"
+	.string "the burn zone was silent. No\l"
+	.string "birdsong. Nothing in the grass.\p"
 	.string "Now they're coming back. A few\n"
 	.string "kinds, a few at a time. I need\l"
 	.string "proof, not rumours.\p"
@@ -956,7 +956,8 @@ Rustline_Text_BarterNixDone:
 Rustline_Text_BarterNixWaiting:
 	.string "NIX: Trade? I don't need much.\n"
 	.string "But what I need, nobody in\l"
-	.string "RUSTLINE has had since 03:12.$"
+	.string "RUSTLINE has had since the\l"
+	.string "ASHFALL.$"
 
 Rustline_Text_BarterNixWant:
 	.string "NIX: What I need is a PEARL.\n"

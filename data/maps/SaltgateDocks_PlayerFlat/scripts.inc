@@ -138,7 +138,7 @@ EventScript_AfterWhiteOutLandladyHeal::
 
 SaltgateDocks_PlayerFlat_Text_TownMap:
 	.string "And take this map. Old survey of\n"
-	.string "CINDERHALL, before the burn.\p"
+	.string "CINDERHALL, before the ASHFALL.\p"
 	.string "The roads are mostly still where\n"
 	.string "it says they are.$"
 

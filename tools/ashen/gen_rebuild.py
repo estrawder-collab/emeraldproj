@@ -42,7 +42,7 @@ PEOPLE = [
     ('LOCALID_REBUILD_ELDER', 'OBJ_EVENT_GFX_OLD_MAN', (25, 22), 'FLAG_TEMP_14',
      'ELDER: Four hundred and twelve names on that stone. Tonight there are lights in the windows again. Both are true.'),
     ('LOCALID_REBUILD_FIDDLER', 'OBJ_EVENT_GFX_MAN_5', (20, 11), 'FLAG_TEMP_14',
-     'FIDDLER: First tune on the square since 03:12. Requests? Anything but the Requiem.'),
+     'FIDDLER: First tune on the square since the ASHFALL. Requests? Anything but the Requiem.'),
     ('LOCALID_REBUILD_PILGRIM_1', 'OBJ_EVENT_GFX_HEX_MANIAC', (6, 10), 'FLAG_TEMP_13',
      'PILGRIM: We walked from the Spire with our lamps lit. The fire remembers this road.'),
     ('LOCALID_REBUILD_PILGRIM_2', 'OBJ_EVENT_GFX_OLD_WOMAN', (24, 14), 'FLAG_TEMP_13',

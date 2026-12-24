@@ -4,7 +4,7 @@
 The Spire's free top edge (x 75-79, open sea east of the Undertow headland) joins a new sea map, HalcyonBreakwater
 (30x36, General + Lilycove like the Spire, MAPSEC_HALCYON_BAY), reached by RAFT. A stone breakwater (the Spire pier's
 platform pieces, rails solid, two open landing stages) runs from the south-west up to the light island, where the old
-harbor light's keeper's hut (a Spire house, door chained) stands. The light has been dark since 03:12.
+harbor light's keeper's hut (a Spire house, door chained) stands. The light has been dark since the ASHFALL.
   Before the Requiem: nobody there, the hut's notice ("CLOSED BY ORDER OF THE DIRECTOR").
   BURN: falling ash. Covenant FINCH (sailor) / WICK, then LAMPLIGHTER ODO, who means to relight it as a pyre beacon
     -> Expert Belt; LATIOS lands on the island.
@@ -322,7 +322,7 @@ HalcyonBreakwater_EventScript_NoticeSeal::
 
 ''']
 out.append(textblock('HalcyonBreakwater_Text_HutDoor', BLUE + 'The keeper\'s door is chained shut. Salt has rusted the lock solid.'))
-out.append(textblock('HalcyonBreakwater_Text_Notice', BLUE + '"HARBOR LIGHT No. 2. CLOSED BY ORDER OF THE DIRECTOR." Below, in pencil: "Dark since 03:12. Ships came in blind for a week."'))
+out.append(textblock('HalcyonBreakwater_Text_Notice', BLUE + '"HARBOR LIGHT No. 2. CLOSED BY ORDER OF THE DIRECTOR." Below, in pencil: "Dark since the ASHFALL. Ships came in blind for a week."'))
 out.append(textblock('HalcyonBreakwater_Text_NoticeBurn', BLUE + 'Someone has painted the Covenant\'s flame over the Director\'s name.'))
 out.append(textblock('HalcyonBreakwater_Text_NoticeSeal', BLUE + 'A Lantern Press flyer is pinned over it: "LIGHT No. 2 TO BE RELIT BY VOLUNTEERS. BRING OIL."'))
 # BURN
@@ -337,7 +337,7 @@ out.append(boss('Odo', 'LOCALID_BREAKWATER_ODO', 'TRAINER_BREAKWATER_ODO', 'ITEM
 out.append(trainer('Soren', 'Harbor patrol. This structure is HALCYON property, scheduled for sale.', 'Logged and filed.', 'The HARBORMASTER is at the hut with the buyers\' papers.'))
 out.append(trainer('Nell', 'Dock inspection. The breakwater is condemned. Turn your raft around.', 'Inspection... failed.', 'Fine. Walk on it. If it falls in, it was condemned.'))
 out.append(boss('Quent', 'LOCALID_BREAKWATER_QUENT', 'TRAINER_BREAKWATER_QUENT', 'ITEM_ASSAULT_VEST', 'LATIAS',
-                'I ran this harbor for HALCYON. The night of 03:12 I was told to put the light out, so no ship would see the fire.|I did it. Ships came in blind for a week.|Now they want me to sell the tower and forget. Battle me, and maybe I\'ll stop pretending I don\'t remember.',
+                'I ran this harbor for HALCYON. The night of the INCIDENT I was told to put the light out, so no ship would see the fire.|I did it. Ships came in blind for a week.|Now they want me to sell the tower and forget. Battle me, and maybe I\'ll stop pretending I don\'t remember.',
                 'That\'s... enough. That\'s enough.',
                 'The vest was mine. I wore it on the night I turned the light off.|Tell the PRESS volunteers they can have the key. The light should have stayed on.',
                 'Through the fog, something red glides down and settles on the island, waiting, as if it knew the light would be lit again.'))
