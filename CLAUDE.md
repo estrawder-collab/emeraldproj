@@ -1126,6 +1126,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   4518-4734 after the start, she joins, night town), both Town Map heads, a full team + 9 PC POKeMON, a 3-mon team with an
   empty PC, and the girl-save credits (boy test save with playerGender poked to 1 before `credits`: she leads, looks back
   at the same frames, he rides in, night town, slides). Not checked: a shiny or alternate form in the slides.
+- Done: GRAPHICS NOTES (Dec 2026): docs/ashen_requiem/GRAPHICS.md = the short art-only version of these notes (look and
+  colours, GBA size/palette rules, tints and day/night, palette tags in use, which generator owns which art, run-order
+  rules, bringing in AI-tool art), about 8 KB so it fits in a paste. Keep it in step when art conventions change.
 - REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
   burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
   the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied
