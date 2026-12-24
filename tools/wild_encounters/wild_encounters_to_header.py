@@ -70,6 +70,35 @@ class WildEncounterAssembler:
         self.output_file = output_file
         self.json_data = json_data
         self.config = config
+        # Ashen Requiem: a field with "classic_slots" has a second block of slots after the classic ones
+        # (land: 12 classic + the Cinderhall row). {type: (all slots, classic slots)}
+        self.slot_counts = {}
+        for group in json_data["wild_encounter_groups"]:
+            for field in group.get("fields", []):
+                if "classic_slots" in field:
+                    self.slot_counts[field["type"]] = (len(field["encounter_rates"]), field["classic_slots"])
+
+    def PadMons(self, mon_type, mons, label):
+        """Ashen Requiem: a table may list only the classic slots (or the classic ones and the first few of the new
+        block). Every slot it leaves out becomes a copy of its classic partner (slot - classic_slots). The game takes
+        a new slot's rolls out of its partner's old range (ChooseWildMonIndex_Land, src/wild_encounter.c), so a table
+        with nothing in the new block spawns exactly what the classic list spawned.
+        Returns (the full list, the set of slots that are copies)."""
+        if mon_type not in self.slot_counts:
+            return mons, set()
+        total, classic = self.slot_counts[mon_type]
+        if len(mons) < classic or len(mons) > total:
+            raise Exception(f"{label}: {mon_type} lists {len(mons)} slots; it needs {classic} to {total}")
+        full = list(mons[:classic])
+        copies = set()
+        for slot in range(classic, total):
+            # a slot the table leaves out, or leaves empty (SPECIES_NONE, as a map editor writes it), is a copy
+            if slot < len(mons) and mons[slot].get("species", "SPECIES_NONE") != "SPECIES_NONE":
+                full.append(mons[slot])
+            else:
+                copies.add(slot)
+                full.append(mons[slot - classic])
+        return full, copies
     
     def WriteLine(self, line="", indents = 0):
         self.output_file.write(4 * indents * " " + line + "\n")
@@ -119,15 +148,16 @@ class WildEncounterAssembler:
                     macro_total_name = macro_base + group_name_mapping[-1] + "_TOTAL"
                     self.WriteLine()
     
-    def WriteMonInfos(self, name, mons, encounter_rate):
+    def WriteMonInfos(self, name, mons, encounter_rate, copies=()):
         info_name = name + "Info"
         self.WriteLine(f"const struct WildPokemon {name}[] =")
         self.WriteLine("{")
-        for mon in mons:
+        for slot, mon in enumerate(mons):
             species = mon["species"]
             min_level = 2 if "min_level" not in mon else mon["min_level"]
             max_level = 100 if "max_level" not in mon else mon["max_level"]
-            self.WriteLine(f"{{ {min_level}, {max_level}, {species} }},", 1)
+            note = " // copy of its classic slot" if slot in copies else ""
+            self.WriteLine(f"{{ {min_level}, {max_level}, {species} }},{note}", 1)
 
         self.WriteLine("};")
         self.WriteLine()
@@ -252,7 +282,8 @@ class WildEncounterAssembler:
                     mons = mons_entry["mons"]
 
                     mon_array_name = base_label + "_" + mon_type.title().replace("_", "")
-                    self.WriteMonInfos(mon_array_name, mons, encounter_rate)
+                    mons, copies = self.PadMons(mon_type, mons, base_label)
+                    self.WriteMonInfos(mon_array_name, mons, encounter_rate, copies)
                     headers["data"][shared_label][time][mon_type] = mon_array_name + "Info"
                 self.WriteLine(f"#endif")
 

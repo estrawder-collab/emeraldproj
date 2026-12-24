@@ -9,6 +9,7 @@ enum RowGUIInfo
     ROW_WATER,
     ROW_LAND_TOP,
     ROW_LAND_BOT,
+    ROW_LAND_NEW, // Ashen Requiem: third land row, only on a map with more than twelve kinds
     ROW_HIDDEN,
     ROWS_COUNT
 };
@@ -19,6 +20,10 @@ enum RowGUIInfo
 #define ROW_LAND_ICON_X         20
 #define ROW_LAND_TOP_ICON_Y     72
 #define ROW_LAND_BOT_ICON_Y     (ROW_LAND_TOP_ICON_Y + 28)
+// Ashen Requiem: with a third row the land icons are drawn at two thirds of their size, 16 px apart
+#define ROW_LAND_COMPACT_ICON_Y 71
+#define ROW_LAND_COMPACT_PITCH  16
+#define LAND_ICON_SMALL_SCALE   171 // of 256
 
 #define ROW_HIDDEN_ICON_X       52
 #define ROW_HIDDEN_ICON_Y       138

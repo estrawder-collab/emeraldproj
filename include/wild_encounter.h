@@ -71,6 +71,8 @@ bool8 AreLegendariesInSootopolisPreventingEncounters(void);
 u16 GetCurrentMapWildMonHeaderId(void);
 bool8 CheckFeebasAtCoords(s16 x, s16 y);
 u32 ChooseWildMonIndex_Land(void);
+u32 AshenLandSlotFromRoll(u32 roll); // Ashen Requiem: classic slot, or its partner in the new row (slots 12-17)
+bool32 AshenIsLandSlotCopy(const struct WildPokemon *wildMon, u32 slot);
 u32 ChooseWildMonIndex_Water(void);
 u32 ChooseWildMonIndex_Rocks(void);
 u32 ChooseHiddenMonIndex(void);

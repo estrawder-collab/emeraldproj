@@ -73,7 +73,7 @@ void AshenOutbreakOnMapLoad(void)
     for (i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
         if (info->wildPokemon[i].maxLevel > maxLv)
             maxLv = info->wildPokemon[i].maxLevel;
-    slot = 4 + (Mix(h) % (NUM_LAND_MONS_ENCOUNTER_SLOTS - 4));
+    slot = 4 + (Mix(h) % (NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS - 4)); // the classic slots only: the same pick as before the new row
     species = info->wildPokemon[slot].species;
     if (species == SPECIES_NONE)
         return;

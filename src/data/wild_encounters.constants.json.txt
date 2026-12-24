@@ -20,6 +20,9 @@
 ## endfor
 {% endif %}
 #define NUM_{{ upper(wild_encounter_field.type) }}_ENCOUNTER_SLOTS ({{ length(wild_encounter_field.encounter_rates) }})
+{% if existsIn(wild_encounter_field, "classic_slots") %}
+#define NUM_{{ upper(wild_encounter_field.type) }}_CLASSIC_ENCOUNTER_SLOTS ({{ wild_encounter_field.classic_slots }})
+{% endif %}
 
 ## endfor
 {% endif %}

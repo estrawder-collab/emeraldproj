@@ -219,12 +219,15 @@ def orders(s):
     return '\n'.join(lines)
 edit('src/data/pokemon/pokedex_orders.h', 'NATIONAL_DEX_MOURNAVEN', orders)
 
-# 8. one wild spot: Hollow Road, the 10% slot that was Murkrow (Murkrow stays in Hollow Wood and on Pylon Walk)
+# 8. where it lives: Hollow Road, the first two places of the land list's NEW ROW (slots 12 and 13, 4% + 4%).
+#    It takes nobody's place: the classic twelve stay as they are (docs/ashen_requiem/cinderhall_species.md).
 def wild(s):
-    i = s.index('"map": "MAP_HOLLOW_ROAD"')
-    j = s.index('"SPECIES_MURKROW"', i)
-    assert j - i < 1500, j - i
-    return s[:j] + '"SPECIES_MOURNAVEN"' + s[j + len('"SPECIES_MURKROW"'):]
+    assert '"classic_slots"' in s, 'this build has no new row of land slots'
+    a = s.index('"map": "MAP_HOLLOW_ROAD"'); b = s.index(']', s.index('"mons"', s.index('"land_mons"', a)))
+    assert s[a:b].count('"species"') == 12, 'Hollow Road should list the classic twelve'
+    entry = ',\n              {\n                "min_level": 44,\n                "max_level": 45,\n                "species": "SPECIES_MOURNAVEN"\n              }'
+    end = s.rindex('}', a, b) + 1
+    return s[:end] + entry * 2 + s[end:]
 edit('src/data/wild_encounters.json', 'SPECIES_MOURNAVEN', wild)
 json.loads(rd('src/data/wild_encounters.json'))
 print('done')

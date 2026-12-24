@@ -7,7 +7,7 @@ the custom range at the end of `include/constants/species.h`.
 
 | name | species id | Pokedex no. | type | where | first build |
 | --- | --- | --- | --- | --- | --- |
-| MOURNAVEN, the Vigil POKeMON | 1573 | 1026 | Ghost / Flying | Hollow Road, the 10% land slot (lv 44-45) | Build 47 |
+| MOURNAVEN, the Vigil POKeMON | 1573 | 1026 | Ghost / Flying | Hollow Road, new-row places 12 and 13 (4% + 4%, lv 44-45) | Build 47 |
 
 MOURNAVEN: 72 / 58 / 66 / 98 / 86 / 90 (470), Cursed Body / Insomnia, hidden Flame Body, catch rate 75, 0.6 m,
 3.4 kg, no evolution, egg groups Flying + Amorphous. A crow in an ash shawl with an ember at its chest that perches
@@ -15,6 +15,31 @@ on the chalked lists of the dead (the 412 NAMES). It watches the player on the m
 its ember flares in the front animation (`ANIM_GLOW_ORANGE`). Its name and numbers are a first draft and can change
 freely; its species id and Pokedex number cannot (see below). If a species is renamed after players caught one,
 theirs keep the old name as a nickname.
+
+## Where they live: the new row of land places
+
+A new species takes nobody's place. Every land (grass) list has 18 places: the classic twelve and a NEW ROW of six.
+
+| place | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| chance % | 16 | 16 | 8 | 8 | 8 | 8 | 5 | 5 | 4 | 4 | 1 | 1 | 4 | 4 | 2 | 2 | 2 | 2 |
+
+- Place 12 + j takes its share from classic place j (16 + 4 = the old 20, 8 + 2 = the old 10). Places 6-11 are as
+  they always were.
+- A list in `src/data/wild_encounters.json` that names only the classic twelve is built with place 12 + j = a copy
+  of place j (`tools/wild_encounters/wild_encounters_to_header.py`), and the game gives a new place exactly the
+  rolls it took from its partner (`AshenLandSlotFromRoll`, `src/wild_encounter.c`). So a route with nothing in the
+  new row spawns what it always did, roll for roll.
+- To put a species on a route: add entries AFTER the twelfth in that map's `land_mons.mons` (the 13th entry is
+  place 12, and so on). To leave a place of the row as it was, skip it with `{"species": "SPECIES_NONE"}` or stop
+  the list before it.
+- DexNav: a map with more than twelve kinds of land POKeMON shows a third row, and the land icons (and the cursor
+  on them) are drawn at two thirds of their size so three rows fit the box (`src/dexnav.c`, `LandRowsCompact`).
+  Every other map's screen is unchanged.
+- Not touched: saves (wild lists are not saved), water / fishing / Rock Smash / hidden lists, the daily outbreak
+  (it picks from classic places 4-11), a lure (it mirrors the classic twelve; a new place counts as its partner).
+- Tests: `make check TESTS="Ashen wild"` (`test/ashen_wild_slots.c`): the chances, every roll of every land list
+  in the game, and MOURNAVEN's two places.
 
 ## What never changes
 
@@ -65,7 +90,7 @@ Cry: 8-bit mono WAV at 10512 Hz in `sound/direct_sound_samples/cries/`.
 4. In the game: meet it on the map, fight it, catch it (Pokedex registration page), Pokedex list / area / cry /
    size pages, party icon, summary pages, follower, its back picture, shiny, a TM from the bag.
 5. A generator that rewrites `src/data/wild_encounters.json` can drop it from its route: afterwards check with
-   `grep SPECIES_<NAME> src/data/wild_encounters.json`.
+   `grep SPECIES_<NAME> src/data/wild_encounters.json` (for MOURNAVEN, `make check TESTS="Ashen wild"` says so).
 
 The bug reporter (`tools/ashen/gen_report_lua.py`) reads the species list from the source, so new species show up
 by name in testers' reports without any change.

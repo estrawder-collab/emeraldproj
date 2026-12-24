@@ -6,19 +6,26 @@
       "fields": [
         {
           "type": "land_mons",
+          "classic_slots": 12,
           "encounter_rates": [
-            20,
-            20,
-            10,
-            10,
-            10,
-            10,
+            16,
+            16,
+            8,
+            8,
+            8,
+            8,
             5,
             5,
             4,
             4,
             1,
-            1
+            1,
+            4,
+            4,
+            2,
+            2,
+            2,
+            2
           ]
         },
         {
@@ -37673,7 +37680,7 @@
               {
                 "min_level": 44,
                 "max_level": 45,
-                "species": "SPECIES_MOURNAVEN"
+                "species": "SPECIES_MURKROW"
               },
               {
                 "min_level": 44,
@@ -37704,6 +37711,16 @@
                 "min_level": 46,
                 "max_level": 47,
                 "species": "SPECIES_MISMAGIUS"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_MOURNAVEN"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_MOURNAVEN"
               }
             ]
           },

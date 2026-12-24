@@ -135,6 +135,7 @@ struct DexNavGUI
     enum Species landSpecies[NUM_LAND_MONS_ENCOUNTER_SLOTS];
     enum Species waterSpecies[NUM_WATER_MONS_ENCOUNTER_SLOTS];
     enum Species hiddenSpecies[NUM_HIDDEN_MONS_ENCOUNTER_SLOTS];
+    u8 landNewRowCount; // Ashen Requiem: kinds in the third land row (0 = two rows, drawn as always)
     u8 cursorRow;
     u8 cursorCol;
     u8 environment;
@@ -265,7 +266,7 @@ static const struct OamData sHeldItemOam =
 static const struct OamData sCapturedAllOam =
 {
     .y = 0,
-    .affineMode = 1,
+    .affineMode = 0, // Ashen Requiem: was 1 with matrix 0, which a scaled land icon can own now
     .objMode = 0,
     .mosaic = 0,
     .bpp = 0,
@@ -1724,9 +1725,76 @@ static bool8 DexNav_LoadGraphics(void)
     return FALSE;
 }
 
+// Ashen Requiem: a map with more than twelve kinds of land POKeMON gets a third row. The land icons (and the cursor
+// while it is on them) are drawn at two thirds of their size then, so three rows fit the box that held two.
+static const union AffineAnimCmd sAffineAnim_DexNavFullSize[] =
+{
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_END
+};
+
+static const union AffineAnimCmd sAffineAnim_DexNavSmall[] =
+{
+    AFFINEANIMCMD_FRAME(LAND_ICON_SMALL_SCALE, LAND_ICON_SMALL_SCALE, 0, 0),
+    AFFINEANIMCMD_END
+};
+
+static const union AffineAnimCmd *const sAffineAnims_DexNavScale[] =
+{
+    sAffineAnim_DexNavFullSize,
+    sAffineAnim_DexNavSmall,
+};
+
+static bool32 LandRowsCompact(void)
+{
+    return sDexNavUiDataPtr->landNewRowCount != 0;
+}
+
+static s16 LandRowIconY(u32 row)
+{
+    if (LandRowsCompact())
+        return ROW_LAND_COMPACT_ICON_Y + ROW_LAND_COMPACT_PITCH * row;
+    return ROW_LAND_TOP_ICON_Y + (ROW_LAND_BOT_ICON_Y - ROW_LAND_TOP_ICON_Y) * row;
+}
+
+// lets a sprite be drawn small; it starts at the given size
+static void MakeSpriteScalable(u8 spriteId, bool32 small)
+{
+    struct Sprite *sprite;
+    u8 matrixNum;
+
+    if (spriteId >= MAX_SPRITES)
+        return;
+    matrixNum = AllocOamMatrix();
+    if (matrixNum == 0xFF)
+        return; // no matrix left: it stays full size
+    FreeOamMatrix(matrixNum);
+    sprite = &gSprites[spriteId];
+    sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+    sprite->affineAnims = sAffineAnims_DexNavScale;
+    InitSpriteAffineAnim(sprite);
+    StartSpriteAffineAnim(sprite, small);
+}
+
+static u32 DexNavRowLastCol(u32 row)
+{
+    switch (row)
+    {
+    case ROW_WATER:
+        return COL_WATER_MAX;
+    case ROW_HIDDEN:
+        return COL_HIDDEN_MAX;
+    case ROW_LAND_NEW:
+        return sDexNavUiDataPtr->landNewRowCount - 1;
+    default:
+        return COL_LAND_MAX;
+    }
+}
+
 static void UpdateCursorPosition(void)
 {
     u16 x, y;
+    bool32 small = FALSE;
 
     switch (sDexNavUiDataPtr->cursorRow)
     {
@@ -1736,13 +1804,11 @@ static void UpdateCursorPosition(void)
         sDexNavUiDataPtr->environment = ENCOUNTER_TYPE_WATER;
         break;
     case ROW_LAND_TOP: //land 1
-        x = ROW_LAND_ICON_X + (24 * sDexNavUiDataPtr->cursorCol);
-        y = ROW_LAND_TOP_ICON_Y;
-        sDexNavUiDataPtr->environment = ENCOUNTER_TYPE_LAND;
-        break;
     case ROW_LAND_BOT: //land 2
+    case ROW_LAND_NEW: //land 3 (Ashen Requiem)
         x = ROW_LAND_ICON_X + (24 * sDexNavUiDataPtr->cursorCol);
-        y = ROW_LAND_BOT_ICON_Y;
+        y = LandRowIconY(sDexNavUiDataPtr->cursorRow - ROW_LAND_TOP);
+        small = LandRowsCompact();
         sDexNavUiDataPtr->environment = ENCOUNTER_TYPE_LAND;
         break;
     case ROW_HIDDEN:
@@ -1756,6 +1822,8 @@ static void UpdateCursorPosition(void)
 
     gSprites[sDexNavUiDataPtr->cursorSpriteId].x = x;
     gSprites[sDexNavUiDataPtr->cursorSpriteId].y = y;
+    if (LandRowsCompact() && (gSprites[sDexNavUiDataPtr->cursorSpriteId].oam.affineMode & ST_OAM_AFFINE_ON_MASK))
+        StartSpriteAffineAnimIfDifferent(&gSprites[sDexNavUiDataPtr->cursorSpriteId], small);
 
     PrintCurrentSpeciesInfo();
 }
@@ -1776,12 +1844,14 @@ static void CreateSelectionCursor(void)
     //gSprites[spriteId].data[1] = -1;
 
     sDexNavUiDataPtr->cursorSpriteId = spriteId;
+    if (LandRowsCompact())
+        MakeSpriteScalable(spriteId, TRUE); // it starts on the land rows
     UpdateCursorPosition();
 }
 
-static void CreateNoDataIcon(s16 x, s16 y)
+static u8 CreateNoDataIcon(s16 x, s16 y)
 {
-    CreateSprite(&sNoDataIconTemplate, x, y, 0);
+    return CreateSprite(&sNoDataIconTemplate, x, y, 0);
 }
 
 static bool8 CapturedAllLandMons(u32 headerId)
@@ -2024,6 +2094,8 @@ static void DexNavLoadEncounterData(void)
                 sDexNavUiDataPtr->landSpecies[grassIndex++] = landMonsInfo->wildPokemon[i].species;
         }
     }
+    // Ashen Requiem: the kinds after the twelfth go in a third row
+    sDexNavUiDataPtr->landNewRowCount = (grassIndex > COL_LAND_COUNT * 2) ? grassIndex - COL_LAND_COUNT * 2 : 0;
 
     // water mons
     if (waterMonsInfo != NULL && waterMonsInfo->encounterRate != 0)
@@ -2048,14 +2120,14 @@ static void DexNavLoadEncounterData(void)
     }
 }
 
-static void TryDrawIconInSlot(enum Species species, s16 x, s16 y)
+static u8 TryDrawIconInSlot(enum Species species, s16 x, s16 y)
 {
     if (species == SPECIES_NONE || species > NUM_SPECIES)
-        CreateNoDataIcon(x, y);   //'X' in slot
+        return CreateNoDataIcon(x, y);   //'X' in slot
     else if (!DexNavKnowsSpecies(species))
-        CreateMonIcon(SPECIES_NONE, SpriteCB_MonIcon, x, y, 0, 0xFFFFFFFF); //question mark
+        return CreateMonIcon(SPECIES_NONE, SpriteCB_MonIcon, x, y, 0, 0xFFFFFFFF); //question mark
     else
-        CreateMonIcon(species, SpriteCB_MonIcon, x, y, 0, 0xFFFFFFFF);
+        return CreateMonIcon(species, SpriteCB_MonIcon, x, y, 0, 0xFFFFFFFF);
 }
 
 static void DrawSpeciesIcons(void)
@@ -2067,10 +2139,18 @@ static void DrawSpeciesIcons(void)
     LoadCompressedSpriteSheetUsingHeap(&sNoDataIconSpriteSheet);
     for (i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
     {
+        u32 row = i / COL_LAND_COUNT;
+        u8 spriteId;
+
         species = sDexNavUiDataPtr->landSpecies[i];
+        // Ashen Requiem: the third row only exists on a map with more than twelve kinds, and only its filled places are drawn
+        if (row >= 2 && species == SPECIES_NONE)
+            continue;
         x = ROW_LAND_ICON_X + (24 * (i % COL_LAND_COUNT));
-        y = ROW_LAND_TOP_ICON_Y + (i > COL_LAND_MAX ? 28 : 0);
-        TryDrawIconInSlot(species, x, y);
+        y = LandRowIconY(row);
+        spriteId = TryDrawIconInSlot(species, x, y);
+        if (LandRowsCompact())
+            MakeSpriteScalable(spriteId, TRUE);
     }
 
     for (i = 0; i < NUM_WATER_MONS_ENCOUNTER_SLOTS; i++)
@@ -2109,6 +2189,9 @@ static enum Species DexNavGetSpecies(void)
         break;
     case ROW_LAND_BOT:
         species = sDexNavUiDataPtr->landSpecies[sDexNavUiDataPtr->cursorCol + COL_LAND_COUNT];
+        break;
+    case ROW_LAND_NEW:
+        species = sDexNavUiDataPtr->landSpecies[sDexNavUiDataPtr->cursorCol + COL_LAND_COUNT * 2];
         break;
     case ROW_HIDDEN:
         if (!DexNavDetectorOn())
@@ -2444,8 +2527,10 @@ static void Task_DexNavMain(u8 taskId)
         if (sDexNavUiDataPtr->cursorRow == ROW_WATER)
         {
             sDexNavUiDataPtr->cursorRow = ROW_HIDDEN;
-            if (sDexNavUiDataPtr->cursorCol >= COL_HIDDEN_COUNT)
-                sDexNavUiDataPtr->cursorCol = COL_HIDDEN_MAX;
+        }
+        else if (sDexNavUiDataPtr->cursorRow == ROW_HIDDEN)
+        {
+            sDexNavUiDataPtr->cursorRow = LandRowsCompact() ? ROW_LAND_NEW : ROW_LAND_BOT;
         }
         else
         {
@@ -2454,6 +2539,8 @@ static void Task_DexNavMain(u8 taskId)
 
             sDexNavUiDataPtr->cursorRow--;
         }
+        if (sDexNavUiDataPtr->cursorCol > DexNavRowLastCol(sDexNavUiDataPtr->cursorRow))
+            sDexNavUiDataPtr->cursorCol = DexNavRowLastCol(sDexNavUiDataPtr->cursorRow);
 
         PlaySE(SE_RG_BAG_CURSOR);
         UpdateCursorPosition();
@@ -2466,15 +2553,14 @@ static void Task_DexNavMain(u8 taskId)
         }
         else if (sDexNavUiDataPtr->cursorRow == ROW_LAND_BOT)
         {
-            if (sDexNavUiDataPtr->cursorCol >= COL_HIDDEN_COUNT)
-                sDexNavUiDataPtr->cursorCol = COL_HIDDEN_MAX;
-
-            sDexNavUiDataPtr->cursorRow++;
+            sDexNavUiDataPtr->cursorRow = LandRowsCompact() ? ROW_LAND_NEW : ROW_HIDDEN;
         }
         else
         {
             sDexNavUiDataPtr->cursorRow++;
         }
+        if (sDexNavUiDataPtr->cursorCol > DexNavRowLastCol(sDexNavUiDataPtr->cursorRow))
+            sDexNavUiDataPtr->cursorCol = DexNavRowLastCol(sDexNavUiDataPtr->cursorRow);
 
         PlaySE(SE_RG_BAG_CURSOR);
         UpdateCursorPosition();
@@ -2482,51 +2568,19 @@ static void Task_DexNavMain(u8 taskId)
     else if (JOY_NEW(DPAD_LEFT))
     {
         if (sDexNavUiDataPtr->cursorCol == 0)
-        {
-            switch (sDexNavUiDataPtr->cursorRow)
-            {
-            case ROW_WATER:
-                sDexNavUiDataPtr->cursorCol = COL_WATER_MAX;
-                break;
-            case ROW_HIDDEN:
-                sDexNavUiDataPtr->cursorCol = COL_HIDDEN_MAX;
-                break;
-            default:
-                sDexNavUiDataPtr->cursorCol = COL_LAND_MAX;
-                break;
-            }
-        }
+            sDexNavUiDataPtr->cursorCol = DexNavRowLastCol(sDexNavUiDataPtr->cursorRow);
         else
-        {
             sDexNavUiDataPtr->cursorCol--;
-        }
 
         PlaySE(SE_RG_BAG_CURSOR);
         UpdateCursorPosition();
     }
     else if (JOY_NEW(DPAD_RIGHT))
     {
-        switch (sDexNavUiDataPtr->cursorRow)
-        {
-        case ROW_WATER:
-            if (sDexNavUiDataPtr->cursorCol == COL_WATER_MAX)
-                sDexNavUiDataPtr->cursorCol = 0;
-            else
-                sDexNavUiDataPtr->cursorCol++;
-            break;
-        case ROW_HIDDEN:
-            if (sDexNavUiDataPtr->cursorCol == COL_HIDDEN_MAX)
-                sDexNavUiDataPtr->cursorCol = 0;
-            else
-                sDexNavUiDataPtr->cursorCol++;
-            break;
-        default:
-            if (sDexNavUiDataPtr->cursorCol == COL_LAND_MAX)
-                sDexNavUiDataPtr->cursorCol = 0;
-            else
-                sDexNavUiDataPtr->cursorCol++;
-            break;
-        }
+        if (sDexNavUiDataPtr->cursorCol >= DexNavRowLastCol(sDexNavUiDataPtr->cursorRow))
+            sDexNavUiDataPtr->cursorCol = 0;
+        else
+            sDexNavUiDataPtr->cursorCol++;
 
         PlaySE(SE_RG_BAG_CURSOR);
         UpdateCursorPosition();

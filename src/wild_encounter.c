@@ -171,77 +171,88 @@ static void FeebasSeedRng(u16 seed)
     sFeebasRngValue = seed;
 }
 
+// Ashen Requiem: the land list has a second block of slots after the classic twelve (the Cinderhall row, slots 12-17).
+// Slot 12 + j takes its share out of the END of classic slot j's old range of rolls, so a roll that used to give
+// slot j gives slot j or slot 12 + j now. A table that lists only the classic twelve is built with slot 12 + j = a
+// copy of slot j (tools/wild_encounters/wild_encounters_to_header.py): on such a table every roll still gives the
+// POKeMON and the level range it always gave. Rules: docs/ashen_requiem/cinderhall_species.md.
+#define LAND_SHARE(n, prev) (ENCOUNTER_CHANCE_LAND_MONS_SLOT_##n - ENCOUNTER_CHANCE_LAND_MONS_SLOT_##prev)
+
+static const u8 sLandSlotShare[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
+{
+    ENCOUNTER_CHANCE_LAND_MONS_SLOT_0, LAND_SHARE(1, 0), LAND_SHARE(2, 1), LAND_SHARE(3, 2), LAND_SHARE(4, 3), LAND_SHARE(5, 4),
+    LAND_SHARE(6, 5), LAND_SHARE(7, 6), LAND_SHARE(8, 7), LAND_SHARE(9, 8), LAND_SHARE(10, 9), LAND_SHARE(11, 10),
+    LAND_SHARE(12, 11), LAND_SHARE(13, 12), LAND_SHARE(14, 13), LAND_SHARE(15, 14), LAND_SHARE(16, 15), LAND_SHARE(17, 16),
+};
+
+// A classic slot and its partner in the new row together keep the classic chance (20 20 10 10 10 10 5 5 4 4 1 1).
+STATIC_ASSERT(NUM_LAND_MONS_ENCOUNTER_SLOTS == 18 && NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS == 12, AshenLandSlotCounts);
+STATIC_ASSERT(ENCOUNTER_CHANCE_LAND_MONS_TOTAL == 100, AshenLandChancesTotal);
+STATIC_ASSERT(ENCOUNTER_CHANCE_LAND_MONS_SLOT_0 + LAND_SHARE(12, 11) == 20 && LAND_SHARE(1, 0) + LAND_SHARE(13, 12) == 20, AshenLandChances0to1);
+STATIC_ASSERT(LAND_SHARE(2, 1) + LAND_SHARE(14, 13) == 10 && LAND_SHARE(3, 2) + LAND_SHARE(15, 14) == 10, AshenLandChances2to3);
+STATIC_ASSERT(LAND_SHARE(4, 3) + LAND_SHARE(16, 15) == 10 && LAND_SHARE(5, 4) + LAND_SHARE(17, 16) == 10, AshenLandChances4to5);
+STATIC_ASSERT(LAND_SHARE(6, 5) == 5 && LAND_SHARE(7, 6) == 5 && LAND_SHARE(8, 7) == 4 && LAND_SHARE(9, 8) == 4, AshenLandChances6to9);
+STATIC_ASSERT(LAND_SHARE(10, 9) == 1 && LAND_SHARE(11, 10) == 1, AshenLandChances10to11);
+
+// The slot for a roll of 0 .. ENCOUNTER_CHANCE_LAND_MONS_TOTAL - 1.
+u32 AshenLandSlotFromRoll(u32 roll)
+{
+    u32 i, partner;
+
+    for (i = 0; i < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; i++)
+    {
+        if (roll < sLandSlotShare[i])
+            return i;
+        roll -= sLandSlotShare[i];
+        partner = NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS + i;
+        if (partner < NUM_LAND_MONS_ENCOUNTER_SLOTS)
+        {
+            if (roll < sLandSlotShare[partner])
+                return partner;
+            roll -= sLandSlotShare[partner];
+        }
+    }
+    return NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS - 1;
+}
+
+// TRUE for a slot of the new row that only repeats its classic partner (how a table with nothing in the row is built).
+bool32 AshenIsLandSlotCopy(const struct WildPokemon *wildMon, u32 slot)
+{
+    const struct WildPokemon *partner;
+
+    if (slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS || slot >= NUM_LAND_MONS_ENCOUNTER_SLOTS)
+        return FALSE;
+    partner = &wildMon[slot - NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS];
+    return wildMon[slot].species == partner->species
+        && wildMon[slot].minLevel == partner->minLevel
+        && wildMon[slot].maxLevel == partner->maxLevel;
+}
+
 // NUM_LAND_MONS_ENCOUNTER_SLOTS
 u32 ChooseWildMonIndex_Land(void)
 {
-    u8 wildMonIndex = 0;
+    u32 wildMonIndex = AshenLandSlotFromRoll(Random() % ENCOUNTER_CHANCE_LAND_MONS_TOTAL);
     bool8 swap = FALSE;
-    u8 rand = Random() % ENCOUNTER_CHANCE_LAND_MONS_TOTAL;
-
-    if (rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_0)
-        wildMonIndex = 0;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_0 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_1)
-        wildMonIndex = 1;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_1 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_2)
-        wildMonIndex = 2;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_2 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_3)
-        wildMonIndex = 3;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_3 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_4)
-        wildMonIndex = 4;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_4 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_5)
-        wildMonIndex = 5;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_5 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_6)
-        wildMonIndex = 6;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_6 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_7)
-        wildMonIndex = 7;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_7 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_8)
-        wildMonIndex = 8;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_8 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_9)
-        wildMonIndex = 9;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_9 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_10)
-        wildMonIndex = 10;
-    else
-        wildMonIndex = 11;
 
     if (LURE_STEP_COUNT != 0 && (Random() % 10 < 2))
         swap = TRUE;
 
     if (swap)
-        wildMonIndex = 11 - wildMonIndex;
+    {
+        // a lure turns the classic list upside down; a slot of the new row counts as its classic partner
+        if (wildMonIndex >= NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS)
+            wildMonIndex -= NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS;
+        wildMonIndex = NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS - 1 - wildMonIndex;
+    }
 
     return wildMonIndex;
 }
 
-// Mostly equivalent to ChooseWildMonIndex_Land
+// The same roll as ChooseWildMonIndex_Land, without the lure
 // NUM_LAND_MONS_ENCOUNTER_SLOTS
 u8 GetLandEncounterSlotForMatchCall(void)
 {
-    int rand = Random() % ENCOUNTER_CHANCE_LAND_MONS_TOTAL;
-
-    if (rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_0)
-        return 0;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_0 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_1)
-        return 1;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_1 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_2)
-        return 2;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_2 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_3)
-        return 3;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_3 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_4)
-        return 4;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_4 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_5)
-        return 5;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_5 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_6)
-        return 6;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_6 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_7)
-        return 7;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_7 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_8)
-        return 8;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_8 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_9)
-        return 9;
-    else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_9 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_10)
-        return 10;
-    else
-        return 11;
+    return AshenLandSlotFromRoll(Random() % ENCOUNTER_CHANCE_LAND_MONS_TOTAL);
 }
 
 // NUM_WATER_MONS_ENCOUNTER_SLOTS
@@ -1132,18 +1143,23 @@ bool8 IsAbilityAllowingEncounter(u8 level)
 static bool8 TryGetRandomWildMonIndexByType(const struct WildPokemon *wildMon, enum Type type, u8 numMon, u8 *monIndex)
 {
     u8 validIndexes[numMon]; // variable length array, an interesting feature
-    u8 i, validMonCount;
+    u8 i, validMonCount, counted;
 
     for (i = 0; i < numMon; i++)
         validIndexes[i] = 0;
 
-    for (validMonCount = 0, i = 0; i < numMon; i++)
+    for (validMonCount = 0, counted = 0, i = 0; i < numMon; i++)
     {
+        // Ashen Requiem: a slot of the land list's new row that only repeats its classic partner is not a slot of
+        // its own here (the choice among the classic twelve stays what it was)
+        if (numMon == NUM_LAND_MONS_ENCOUNTER_SLOTS && AshenIsLandSlotCopy(wildMon, i))
+            continue;
+        counted++;
         if (GetSpeciesType(wildMon[i].species, 0) == type || GetSpeciesType(wildMon[i].species, 1) == type)
             validIndexes[validMonCount++] = i;
     }
 
-    if (validMonCount == 0 || validMonCount == numMon)
+    if (validMonCount == 0 || validMonCount == counted)
         return FALSE;
 
     *monIndex = validIndexes[Random() % validMonCount];
