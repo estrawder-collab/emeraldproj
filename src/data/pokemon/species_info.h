@@ -165,6 +165,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .frontPic = gMonFrontPic_Egg,
         .frontPicSize = MON_COORDS_SIZE(24, 24),
         .frontPicYOffset = 20,
+        // Ashen Requiem: an EGG needs a frame list. Without one its picture got the engine's empty list, whose animation
+        // never "ends", and the Hall of Fame ceremony (which waits for that) froze at the first EGG in the party.
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
         .backPic = gMonFrontPic_Egg,
         .backPicSize = MON_COORDS_SIZE(24, 24),
         .backPicYOffset = 20,
