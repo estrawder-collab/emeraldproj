@@ -74,6 +74,291 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .teachableLearnset = sMournavenTeachableLearnset,
     },
 
+    [SPECIES_PAPYRE] =
+    {
+        .baseHP        = 65,
+        .baseAttack    = 45,
+        .baseDefense   = 60,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_BUG, TYPE_FIRE),
+        .catchRate = 75,
+        .expYield = 158,
+        .evYield_SpAttack = 1,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
+        .abilities = { ABILITY_FLAME_BODY, ABILITY_SHIELD_DUST, ABILITY_TINTED_LENS },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Papyre"),
+        .cryId = CRY_PAPYRE,
+        .natDexNum = NATIONAL_DEX_PAPYRE,
+        .categoryName = _("Lantern"),
+        .height = 5,
+        .weight = 28,
+        .description = COMPOUND_STRING(
+            "PAPYRE's wings look like pages of old\n"
+            "newsprint. At dusk they hang their\n"
+            "glowing bellies in LANTERNROW's windows\n"
+            "so the night shift can read the proofs."),
+        .pokemonScale = 601,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Papyre,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 5,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SLIDE_WOBBLE_SMALL,
+        .enemyMonElevation = 8,
+        .backPic = gMonBackPic_Papyre,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 5,
+        .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
+        .palette = gMonPalette_Papyre,
+        .shinyPalette = gMonShinyPalette_Papyre,
+        .iconSprite = gMonIcon_Papyre,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(2, 14, SHADOW_SIZE_M)
+        FOOTPRINT(Papyre)
+        OVERWORLD(
+            sPicTable_Papyre,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Papyre,
+            gShinyOverworldPalette_Papyre
+        )
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // a moth: it drifts towards your lantern
+        .levelUpLearnset = sPapyreLevelUpLearnset,
+        .teachableLearnset = sPapyreTeachableLearnset,
+    },
+
+    [SPECIES_EMBADGER] =
+    {
+        .baseHP        = 95,
+        .baseAttack    = 100,
+        .baseDefense   = 105,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_GROUND, TYPE_FIRE),
+        .catchRate = 60,
+        .expYield = 162,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_STURDY, ABILITY_FLASH_FIRE, ABILITY_REGENERATOR },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Embadger"),
+        .cryId = CRY_EMBADGER,
+        .natDexNum = NATIONAL_DEX_EMBADGER,
+        .categoryName = _("Hollow Log"),
+        .height = 9,
+        .weight = 480,
+        .description = COMPOUND_STRING(
+            "It wears a log the ASHFALL hollowed out.\n"
+            "The bark still smoulders, yet EMBADGER\n"
+            "waters the sprout on top every morning\n"
+            "and growls at anyone who steps too near."),
+        .pokemonScale = 343,
+        .pokemonOffset = 9,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Embadger,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 28),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_LOW_TWICE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Embadger,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
+        .palette = gMonPalette_Embadger,
+        .shinyPalette = gMonShinyPalette_Embadger,
+        .iconSprite = gMonIcon_Embadger,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(3, 7, SHADOW_SIZE_L)
+        FOOTPRINT(Embadger)
+        OVERWORLD(
+            sPicTable_Embadger,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Embadger,
+            gShinyOverworldPalette_Embadger
+        )
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // it guards its sprout: it comes at you, slowly
+        .levelUpLearnset = sEmbadgerLevelUpLearnset,
+        .teachableLearnset = sEmbadgerTeachableLearnset,
+    },
+
+    [SPECIES_PURRVEIL] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 80,
+        .baseDefense   = 90,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_STEEL, TYPE_NORMAL),
+        .catchRate = 60,
+        .expYield = 166,
+        .evYield_Defense = 1,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_KEEN_EYE, ABILITY_FRISK, ABILITY_DOWNLOAD },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Purrveil"),
+        .cryId = CRY_PURRVEIL,
+        .natDexNum = NATIONAL_DEX_PURRVEIL,
+        .categoryName = _("Lens"),
+        .height = 6,
+        .weight = 95,
+        .description = COMPOUND_STRING(
+            "One eye is a HALCYON lens that never\n"
+            "blinks. PURRVEIL sit on the SPIRE's\n"
+            "ledges and watch the street. Nobody is\n"
+            "sure who looks at the pictures any more."),
+        .pokemonScale = 521,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Purrveil,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 30),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_FLASH_YELLOW,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Purrveil,
+        .backPicSize = MON_COORDS_SIZE(48, 64),
+        .backPicYOffset = 4,
+        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
+        .palette = gMonPalette_Purrveil,
+        .shinyPalette = gMonShinyPalette_Purrveil,
+        .iconSprite = gMonIcon_Purrveil,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(1, 9, SHADOW_SIZE_M)
+        FOOTPRINT(Purrveil)
+        OVERWORLD(
+            sPicTable_Purrveil,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Purrveil,
+            gShinyOverworldPalette_Purrveil
+        )
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // it was built to watch: it turns to follow you
+        .levelUpLearnset = sPurrveilLevelUpLearnset,
+        .teachableLearnset = sPurrveilTeachableLearnset,
+    },
+
+    [SPECIES_BEACONCH] =
+    {
+        .baseHP        = 90,
+        .baseAttack    = 50,
+        .baseDefense   = 110,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_WATER, TYPE_ELECTRIC),
+        .catchRate = 75,
+        .expYield = 160,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_3, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_ILLUMINATE, ABILITY_LIGHTNING_ROD },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Beaconch"),
+        .cryId = CRY_BEACONCH,
+        .natDexNum = NATIONAL_DEX_BEACONCH,
+        .categoryName = _("Lighthouse"),
+        .height = 11,
+        .weight = 620,
+        .description = COMPOUND_STRING(
+            "The lamp in its shell turns all night.\n"
+            "Bargemen on the FLOODGATE canal steer by\n"
+            "the BEACONCH on the banks, and swear the\n"
+            "light burns brighter before a storm."),
+        .pokemonScale = 306,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Beaconch,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_GLOW_YELLOW,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Beaconch,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 4,
+        .backAnimId = BACK_ANIM_V_STRETCH,
+        .palette = gMonPalette_Beaconch,
+        .shinyPalette = gMonShinyPalette_Beaconch,
+        .iconSprite = gMonIcon_Beaconch,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(2, 9, SHADOW_SIZE_L)
+        FOOTPRINT(Beaconch)
+        OVERWORLD(
+            sPicTable_Beaconch,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_SLITHER,
+            sAnimTable_Following,
+            gOverworldPalette_Beaconch,
+            gShinyOverworldPalette_Beaconch
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // a snail: it goes its own slow way
+        .levelUpLearnset = sBeaconchLevelUpLearnset,
+        .teachableLearnset = sBeaconchTeachableLearnset,
+    },
+
 #ifdef __INTELLISENSE__
 };
 #endif

@@ -107,6 +107,10 @@ STATIC_ASSERT(NUM_SPECIES - ASHEN_LEGACY_SPECIES_COUNT <= ASHEN_CUSTOM_SPECIES_S
 // Cinderhall species that are in a build someone has played: one line each, never edited afterwards (their ids and
 // Pokedex numbers are inside saved POKeMON and Pokedex flags). New species go AFTER the last one in species.h and pokedex.h.
 STATIC_ASSERT(SPECIES_MOURNAVEN == 1573 && NATIONAL_DEX_MOURNAVEN == 1026, AshenSpeciesMoved_Mournaven);
+STATIC_ASSERT(SPECIES_PAPYRE == 1574 && NATIONAL_DEX_PAPYRE == 1027, AshenSpeciesMoved_Papyre);
+STATIC_ASSERT(SPECIES_EMBADGER == 1575 && NATIONAL_DEX_EMBADGER == 1028, AshenSpeciesMoved_Embadger);
+STATIC_ASSERT(SPECIES_PURRVEIL == 1576 && NATIONAL_DEX_PURRVEIL == 1029, AshenSpeciesMoved_Purrveil);
+STATIC_ASSERT(SPECIES_BEACONCH == 1577 && NATIONAL_DEX_BEACONCH == 1030, AshenSpeciesMoved_Beaconch);
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;

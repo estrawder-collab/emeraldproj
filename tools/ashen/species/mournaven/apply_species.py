@@ -1,7 +1,7 @@
 """Add MOURNAVEN, the mourning crow (SPECIES_MOURNAVEN), to the source: constants, data, learnsets, graphics lines,
 follower table, Pokedex orders, its wild spot, its cry and its line in the save layout lock.
-Re-runnable: every edit checks for its own marker first (already applied in this repo; kept as the worked example
-for the next Cinderhall species, see docs/ashen_requiem/cinderhall_species.md).
+Re-runnable: every edit checks for its own marker first (already applied in this repo). The species after it are added
+from data files by tools/ashen/species/add_species.py (see docs/ashen_requiem/cinderhall_species.md).
     python3 tools/ashen/species/mournaven/apply_species.py [REPO]"""
 import sys, os, re, json
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
@@ -112,7 +112,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
 #endif
 '''
 p = 'src/data/pokemon/species_info/ashen_families.h'
-if not os.path.exists(os.path.join(REPO, p)) or rd(p) != FAM: wr(p, FAM); print('  wrote  :', p)
+if not os.path.exists(os.path.join(REPO, p)): wr(p, FAM); print('  wrote  :', p)
+else: assert '[SPECIES_MOURNAVEN]' in rd(p), p + ' exists without the crow'; print('  already:', p)   # later species are appended to it (add_species.py)
 edit('src/data/pokemon/species_info.h', 'species_info/ashen_families.h', lambda s: once(s,
     '    #include "species_info/gen_9_families.h"\n',
     '    #include "species_info/gen_9_families.h"\n    #include "species_info/ashen_families.h" // Ashen Requiem: Cinderhall originals\n'))
@@ -144,7 +145,8 @@ static const struct LevelUpMove sMournavenLevelUpLearnset[] = {
 };
 '''
 p = 'src/data/pokemon/level_up_learnsets/ashen.h'
-if not os.path.exists(os.path.join(REPO, p)) or rd(p) != LVL: wr(p, LVL); print('  wrote  :', p)
+if not os.path.exists(os.path.join(REPO, p)): wr(p, LVL); print('  wrote  :', p)
+else: assert 'sMournavenLevelUpLearnset' in rd(p), p + ' exists without the crow'; print('  already:', p)
 edit('src/pokemon.c', 'level_up_learnsets/ashen.h', lambda s: once(s,
     '#include "data/pokemon/teachable_learnsets.h"\n',
     '#include "data/pokemon/level_up_learnsets/ashen.h" // Ashen Requiem: Cinderhall originals\n\n#include "data/pokemon/teachable_learnsets.h"\n'))

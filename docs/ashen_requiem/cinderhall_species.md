@@ -8,6 +8,10 @@ the custom range at the end of `include/constants/species.h`.
 | name | species id | Pokedex no. | type | where | first build |
 | --- | --- | --- | --- | --- | --- |
 | MOURNAVEN, the Vigil POKeMON | 1573 | 1026 | Ghost / Flying | Hollow Road, new-row places 12 and 13 (4% + 4%, lv 44-45) | Build 47 |
+| PAPYRE, the Lantern POKeMON | 1574 | 1027 | Bug / Fire | Old Highway, places 12 and 13 (lv 32-33) | not in a kit yet |
+| EMBADGER, the Hollow Log POKeMON | 1575 | 1028 | Ground / Fire | Hollow Wood, places 12 and 13 (lv 44-45) | not in a kit yet |
+| PURRVEIL, the Lens POKeMON | 1576 | 1029 | Steel / Normal | Spire Road, places 12 and 13 (lv 56-57) | not in a kit yet |
+| BEACONCH, the Lighthouse POKeMON | 1577 | 1030 | Water / Electric | Floodgate Road, places 12 and 13 (lv 38-39) | not in a kit yet |
 
 MOURNAVEN: 72 / 58 / 66 / 98 / 86 / 90 (470), Cursed Body / Insomnia, hidden Flame Body, catch rate 75, 0.6 m,
 3.4 kg, no evolution, egg groups Flying + Amorphous. A crow in an ash shawl with an ember at its chest that perches
@@ -15,6 +19,22 @@ on the chalked lists of the dead (the 412 NAMES). It watches the player on the m
 its ember flares in the front animation (`ANIM_GLOW_ORANGE`). Its name and numbers are a first draft and can change
 freely; its species id and Pokedex number cannot (see below). If a species is renamed after players caught one,
 theirs keep the old name as a nickname.
+
+The four of 24 Dec 2026 (all single-stage, names and numbers first drafts; HP / Atk / Def / Sp.Atk / Sp.Def / Speed):
+
+- PAPYRE: 65 / 45 / 60 / 100 / 90 / 95 (455), Flame Body / Shield Dust, hidden Tinted Lens, 0.5 m, 2.8 kg, egg group
+  Bug. A moth with newsprint wings that carries a paper lantern. It hovers (battle elevation 8, no footprints) and
+  drifts towards the player on the map; second frame: the wings drop and the lantern flares. Shiny: blank paper
+  wings, a cold blue lantern.
+- EMBADGER: 95 / 100 / 105 / 55 / 70 / 50 (475), Sturdy / Flash Fire, hidden Regenerator, 0.9 m, 48.0 kg, egg group
+  Field. A badger that wears a log the ASHFALL hollowed out, with a sprout it waters. It comes at the player slowly;
+  second frame: the embers in the bark flare and the sprout leans. Shiny: blue embers, a golden sprout.
+- PURRVEIL: 75 / 80 / 90 / 75 / 80 / 90 (490), Keen Eye / Frisk, hidden Download, 0.6 m, 9.5 kg, egg groups Field +
+  Mineral. A white cat with a HALCYON camera lens for one eye and a lamp on its tail. It watches the player; second
+  frame: the lens glints and the tail lamp comes on (`ANIM_FLASH_YELLOW`). Shiny: a sepia photograph.
+- BEACONCH: 90 / 50 / 110 / 95 / 90 / 30 (465), Shell Armor / Illuminate, hidden Lightning Rod, 1.1 m, 62.0 kg, egg
+  groups Water 3 + Mineral. A snail whose shell is a lighthouse. It ignores the player; second frame: the lamp
+  flashes with two beams and the snail blinks. Shiny: a sea-green lighthouse on a sand-pink snail.
 
 ## Where they live: the new row of land places
 
@@ -38,8 +58,14 @@ A new species takes nobody's place. Every land (grass) list has 18 places: the c
   Every other map's screen is unchanged.
 - Not touched: saves (wild lists are not saved), water / fishing / Rock Smash / hidden lists, the daily outbreak
   (it picks from classic places 4-11), a lure (it mirrors the classic twelve; a new place counts as its partner).
+- A lead POKeMON whose ability draws a type (Flash Fire, Static, Lightning Rod, Magnet Pull, Harvest, Storm Drain)
+  makes half the wild POKeMON come from the places of that type, each place counted once (the engine's rule).
+  There a copy in the new row is not a place, and a species with two places of the row counts once
+  (`AshenIsLandSlotRepeat`): with a Flash Fire lead on the Old Highway, PAPYRE and SLUGMA are drawn equally.
+  If a route's only POKeMON of that type is a Cinderhall one, it is half of what turns up (as for any species).
 - Tests: `make check TESTS="Ashen wild"` (`test/ashen_wild_slots.c`): the chances, every roll of every land list
-  in the game, and MOURNAVEN's two places.
+  in the game, MOURNAVEN's two places, that every Cinderhall species is met in a new row (8 rolls in a
+  hundred) and in no classic place, and that its second place is not counted twice by type-drawing abilities.
 
 ## What never changes
 
@@ -49,11 +75,24 @@ been played: never reorder, renumber or remove it, and add new ones AFTER the la
 that stops the build if it moves. Room: 80 custom species, Pokedex numbers up to 1128
 (`docs/ashen_requiem/save_layout.md`).
 
-## What a species needs (MOURNAVEN is the worked example)
+## What a species needs
 
-`tools/ashen/species/mournaven/` builds MOURNAVEN from two 64x64 source drawings (`src/`) and is re-runnable:
-`build_all.py` (every graphic), `make_cry.py` (the cry), `apply_species.py` (every source edit below, each one
-checked so a second run changes nothing). Copy the folder for the next species.
+MOURNAVEN was added by its own folder of scripts (`tools/ashen/species/mournaven/`: `build_all.py`, `make_cry.py`,
+`apply_species.py`). Every species since is three files in `tools/ashen/species/<name>/` and three shared tools:
+
+1. `src/front.png`, `src/back.png`: the two 64x64 drawings (see-through backdrop).
+2. `art.py` (uses `../cinderlib.py`): every graphic. It fits both drawings to one 15-colour palette, makes the
+   second front frame, the shiny palette and the footprint, and holds the hand-drawn small pictures (map sprite,
+   menu icon) as rows of palette digits. `python3 tools/ashen/species/<name>/art.py --preview=sheet.png` shows
+   everything on one sheet; add `--no-write` to look without writing.
+3. `species.py`: its data (numbers, stats, text, picture sizes, moves, home route, the layers of its cry).
+4. `python3 tools/ashen/species/make_cries.py` writes the cry samples, then
+   `python3 tools/ashen/species/add_species.py` makes every source edit below from the data files, in id order.
+   Each edit looks for its own marker first, so a second run changes nothing and a species already in is left alone.
+
+Picture placement in `species.py`: `front_y` / `back_y` = 63 minus the lowest drawn row (a few more for `back_y`
+sinks the feet behind the message box); `shadow` = (feet centre x - 32, lowest row + elevation - 52, size);
+`pokemon_scale` = 256 x picture height / (46 x height in metres), which draws 1 m as 46 pixels on the Pokedex size page.
 
 | what | where |
 | --- | --- |
@@ -80,6 +119,10 @@ Art, in `graphics/pokemon/<name>/`, all indexed PNGs with index 0 see-through:
 
 Cry: 8-bit mono WAV at 10512 Hz in `sound/direct_sound_samples/cries/`.
 
+Small pictures are drawn at the game's own scale: a map sprite is about 20 pixels (the player is 16 x 21), so a
+64-pixel battle drawing cannot simply be shrunk; south, north and west views are drawn by hand (the game mirrors
+west for east), and the second frame of each is made by `step()` / small edits in `art.py`.
+
 ## Checks after adding or changing one
 
 1. Build. The lock in `src/save.c` says so if the room ran out or an older species moved.
@@ -89,8 +132,9 @@ Cry: 8-bit mono WAV at 10512 Hz in `sound/direct_sound_samples/cries/`.
 3. `python3 tools/ashen/check_save_layout.py`.
 4. In the game: meet it on the map, fight it, catch it (Pokedex registration page), Pokedex list / area / cry /
    size pages, party icon, summary pages, follower, its back picture, shiny, a TM from the bag.
-5. A generator that rewrites `src/data/wild_encounters.json` can drop it from its route: afterwards check with
-   `grep SPECIES_<NAME> src/data/wild_encounters.json` (for MOURNAVEN, `make check TESTS="Ashen wild"` says so).
+5. A generator that rewrites `src/data/wild_encounters.json` can drop it from its route: afterwards
+   `make check TESTS="Ashen wild"` says so (every Cinderhall species must be met somewhere), and
+   `python3 tools/ashen/species/add_species.py` puts back whatever is missing.
 
 The bug reporter (`tools/ashen/gen_report_lua.py`) reads the species list from the source, so new species show up
 by name in testers' reports without any change.

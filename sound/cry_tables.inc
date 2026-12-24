@@ -2553,6 +2553,10 @@ gCryTable::
 	cry Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
 	cry Cry_Mournaven @ Ashen Requiem
+	cry Cry_Papyre @ Ashen Requiem
+	cry Cry_Embadger @ Ashen Requiem
+	cry Cry_Purrveil @ Ashen Requiem
+	cry Cry_Beaconch @ Ashen Requiem
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5110,4 +5114,8 @@ gCryTable_Reverse::
 	cry_reverse Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
 	cry_reverse Cry_Mournaven @ Ashen Requiem
+	cry_reverse Cry_Papyre @ Ashen Requiem
+	cry_reverse Cry_Embadger @ Ashen Requiem
+	cry_reverse Cry_Purrveil @ Ashen Requiem
+	cry_reverse Cry_Beaconch @ Ashen Requiem
 .endif @ P_CRIES_ENABLED

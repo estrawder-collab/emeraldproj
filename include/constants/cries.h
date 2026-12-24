@@ -2556,6 +2556,10 @@ enum PokemonCry
     CRY_PECHARUNT,
 #endif //P_FAMILY_PECHARUNT
     CRY_MOURNAVEN, // Ashen Requiem
+    CRY_PAPYRE, // Ashen Requiem
+    CRY_EMBADGER, // Ashen Requiem
+    CRY_PURRVEIL, // Ashen Requiem
+    CRY_BEACONCH, // Ashen Requiem
     CRY_COUNT,
 };
 

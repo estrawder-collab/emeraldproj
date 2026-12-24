@@ -8744,6 +8744,30 @@ Cry_Mournaven:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/mournaven.bin"
 .endif
+
+	.align 2
+Cry_Papyre:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/papyre.bin"
+.endif
+
+	.align 2
+Cry_Embadger:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/embadger.bin"
+.endif
+
+	.align 2
+Cry_Purrveil:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/purrveil.bin"
+.endif
+
+	.align 2
+Cry_Beaconch:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/beaconch.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

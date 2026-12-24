@@ -1693,6 +1693,10 @@ enum __attribute__((packed)) Species
     SPECIES_CUSTOM_START = SPECIES_GLIMMORA_MEGA,
     // Add any custom species between here and SPECIES_CUSTOM_END
     SPECIES_MOURNAVEN, // Ashen Requiem: the mourning crow (Cinderhall original)
+    SPECIES_PAPYRE, // Ashen Requiem: the lantern moth (Cinderhall original)
+    SPECIES_EMBADGER, // Ashen Requiem: the hollow-log badger (Cinderhall original)
+    SPECIES_PURRVEIL, // Ashen Requiem: the camera cat (Cinderhall original)
+    SPECIES_BEACONCH, // Ashen Requiem: the lighthouse snail (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

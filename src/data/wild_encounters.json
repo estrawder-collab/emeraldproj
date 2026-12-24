@@ -37448,6 +37448,16 @@
                 "min_level": 34,
                 "max_level": 35,
                 "species": "SPECIES_GOTHITA"
+              },
+              {
+                "min_level": 32,
+                "max_level": 33,
+                "species": "SPECIES_PAPYRE"
+              },
+              {
+                "min_level": 32,
+                "max_level": 33,
+                "species": "SPECIES_PAPYRE"
               }
             ]
           },
@@ -37537,6 +37547,16 @@
                 "min_level": 40,
                 "max_level": 41,
                 "species": "SPECIES_ELECTABUZZ"
+              },
+              {
+                "min_level": 38,
+                "max_level": 39,
+                "species": "SPECIES_BEACONCH"
+              },
+              {
+                "min_level": 38,
+                "max_level": 39,
+                "species": "SPECIES_BEACONCH"
               }
             ]
           },
@@ -37895,6 +37915,16 @@
                 "min_level": 46,
                 "max_level": 47,
                 "species": "SPECIES_MISMAGIUS"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_EMBADGER"
+              },
+              {
+                "min_level": 44,
+                "max_level": 45,
+                "species": "SPECIES_EMBADGER"
               }
             ]
           },
@@ -38336,6 +38366,16 @@
                 "min_level": 58,
                 "max_level": 59,
                 "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_PURRVEIL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_PURRVEIL"
               }
             ]
           },
