@@ -104,6 +104,9 @@ STATIC_ASSERT(NATIONAL_DEX_PECHARUNT == 1025, AshenDexNumbersMoved);
 // filler1 is still free) and teach AshenDexFlagByte / AshenDexNavSearchLevelPtr about it.
 STATIC_ASSERT(NATIONAL_DEX_COUNT <= ASHEN_DEX_NUMBER_CAPACITY, AshenPokedexNumbersFull);
 STATIC_ASSERT(NUM_SPECIES - ASHEN_LEGACY_SPECIES_COUNT <= ASHEN_CUSTOM_SPECIES_SLOTS, AshenCustomSpeciesFull);
+// Cinderhall species that are in a build someone has played: one line each, never edited afterwards (their ids and
+// Pokedex numbers are inside saved POKeMON and Pokedex flags). New species go AFTER the last one in species.h and pokedex.h.
+STATIC_ASSERT(SPECIES_MOURNAVEN == 1573 && NATIONAL_DEX_MOURNAVEN == 1026, AshenSpeciesMoved_Mournaven);
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;

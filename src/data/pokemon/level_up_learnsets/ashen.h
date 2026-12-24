@@ -1,0 +1,24 @@
+// Ashen Requiem: level-up moves of the original Cinderhall species.
+// Included from src/pokemon.c after the generation's own learnset file.
+
+static const struct LevelUpMove sMournavenLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_PECK),
+    LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 5, MOVE_GUST),
+    LEVEL_UP_MOVE( 9, MOVE_CONFUSE_RAY),
+    LEVEL_UP_MOVE(13, MOVE_AIR_CUTTER),
+    LEVEL_UP_MOVE(17, MOVE_HEX),
+    LEVEL_UP_MOVE(21, MOVE_SPITE),
+    LEVEL_UP_MOVE(25, MOVE_WILL_O_WISP),
+    LEVEL_UP_MOVE(29, MOVE_ROOST),
+    LEVEL_UP_MOVE(33, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(37, MOVE_OMINOUS_WIND),
+    LEVEL_UP_MOVE(41, MOVE_TAILWIND),
+    LEVEL_UP_MOVE(45, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(49, MOVE_MYSTICAL_FIRE),
+    LEVEL_UP_MOVE(53, MOVE_HURRICANE),
+    LEVEL_UP_MOVE(57, MOVE_PERISH_SONG),
+    LEVEL_UP_MOVE(61, MOVE_DESTINY_BOND),
+    LEVEL_UP_END
+};

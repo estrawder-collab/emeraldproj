@@ -67,14 +67,25 @@ When the Pokedex or custom-species room runs out, add a second block in one of t
 
 ## Adding a species
 
+Everything else a species needs (data, art, cry, checks) is in `docs/ashen_requiem/cinderhall_species.md`; this is
+the save side of it.
+
 1. `species.h`: after the last custom species. `pokedex.h`: after the last number, and `NATIONAL_DEX_COUNT`.
 2. Build. The lock says so if the room has run out.
 3. `make check TESTS="Ashen save"`.
 4. When the build goes to players: add its `AshenSpeciesMoved_<Name>` line to the lock.
 
+Pinned so far:
+
+| species | id | Pokedex no. | first build |
+| --- | --- | --- | --- |
+| MOURNAVEN | 1573 | 1026 | Build 47 |
+
 ## History
 
 - Build 46: the baseline.
+- Build 47: the first Cinderhall species, MOURNAVEN. No saved field moved (Build 46 saves load as they are);
+  `SPECIES_EGG` became 1574.
 - Crow test ROM (24 Dec 2026, one private copy, before this layout): SaveBlock3's search-level array had one entry
   more, which put the DexNav chain counter one byte later, and an EGG in an older Hall of Fame record was shown as
   the crow. Its saves load in later builds; the chain counter can start from a leftover number once.

@@ -6693,4 +6693,9 @@ static const struct SpriteFrameImage sPicTable_Pecharunt[] = {
 };
 #endif //P_FAMILY_PECHARUNT
 
+// Ashen Requiem: Cinderhall originals
+static const struct SpriteFrameImage sPicTable_Mournaven[] = {
+    overworld_ascending_frames(gObjectEventPic_Mournaven, 4, 4),
+};
+
 #endif //OW_POKEMON_OBJECT_EVENTS
