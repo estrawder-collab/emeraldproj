@@ -1778,9 +1778,19 @@ static void AshenDrawMoveName(enum BattlerId battler, u32 i, u32 target)
 // Recolour the names for one target (choosing a target in a double battle).
 static void AshenColorMoveNames(enum BattlerId battler, u32 target)
 {
+    // The left-column name windows are 16 tiles wide (for Z-move names) and cover the right column's cursor cell
+    // (tile x 10) with tiles that share their graphics with the right-column windows; printing them without the
+    // cursor redraw MoveSelectionDisplayMoveNames does left bits of the right-hand names there. Keep that column.
+    u16 *map = GetBgTilemapBuffer(0);
+    u16 keep[4];
     u32 i;
+    for (i = 0; i < 4; i++)
+        keep[i] = map[(55 + i) * 32 + 10];
     for (i = 0; i < MAX_MON_MOVES; i++)
         AshenDrawMoveName(battler, i, target);
+    for (i = 0; i < 4; i++)
+        map[(55 + i) * 32 + 10] = keep[i];
+    CopyBgTilemapBufferToVram(0);
 }
 
 static void MoveSelectionDisplayMoveNames(enum BattlerId battler)

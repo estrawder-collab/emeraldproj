@@ -60,6 +60,22 @@ static bool32 IsSpritePalTagBlendImmune(u32 palIndex);
 EWRAM_DATA struct Weather gWeather = {0};
 EWRAM_DATA static u8 ALIGNED(2) sFieldEffectPaletteColorMapTypes[32] = {0};
 
+// Ashen Requiem: a fade to black copies the shown (time-of-day / weather blended) colours over the unblended ones,
+// so fading back in on the same map blended them a second time: every scripted fade at night left the map darker
+// until the next door. The real colours are kept here and put back on the fade in, palette by palette, where the
+// palette still holds the copied colours (a palette loaded while the screen was black is new and stays as it is).
+EWRAM_DATA static u16 ALIGNED(4) sAshenUnfadedKeep[PLTT_BUFFER_SIZE] = {0};
+EWRAM_DATA static u32 sAshenFadedHash[32] = {0};
+EWRAM_DATA static bool8 sAshenUnfadedKept = FALSE;
+
+static u32 AshenPalHash(const u16 *pal)
+{
+    u32 i, h = 0x9E3779B9;
+    for (i = 0; i < 16; i++)
+        h = (h ^ pal[i]) * 0x01000193 + i;
+    return h;
+}
+
 static const u8 *sPaletteColorMapTypes;
 
 static const u8 sDarkenedContrastColorMaps[NUM_WEATHER_COLOR_MAPS][32] =
@@ -786,6 +802,13 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
         // Note: Copying faded -> unfaded like this works fine, except if the screen is faded back in
         // without transitioning to a different screen
         // For cases like that, use fadescreenswapbuffers
+        {
+            u32 i;
+            CpuFastCopy(gPlttBufferUnfaded, sAshenUnfadedKeep, PLTT_BUFFER_SIZE * 2);
+            for (i = 0; i < 32; i++)
+                sAshenFadedHash[i] = AshenPalHash(&gPlttBufferFaded[i * 16]);
+            sAshenUnfadedKept = TRUE;
+        }
         CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_BUFFER_SIZE * 2);
 
         gPaletteFade.simultaneousFade = TRUE;
@@ -795,6 +818,16 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
     else
     {
         gWeatherPtr->fadeDestColor = fadeColor;
+        if (sAshenUnfadedKept)
+        {
+            u32 i;
+            for (i = 0; i < 32; i++)
+            {
+                if (AshenPalHash(&gPlttBufferUnfaded[i * 16]) == sAshenFadedHash[i])
+                    CpuFastCopy(&sAshenUnfadedKeep[i * 16], &gPlttBufferUnfaded[i * 16], PLTT_SIZE_4BPP);
+            }
+            sAshenUnfadedKept = FALSE;
+        }
         UpdateTimeOfDay(TRUE);
         if (useWeatherPal)
         {

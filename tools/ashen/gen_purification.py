@@ -11,7 +11,7 @@ from vanilla Aqua Hideout B1F / 1F.
 2F FILTER HALL (19x14): arrive by the dark stairwell (16,1); two long filter beds with walkways round and between them;
    two Covenant grunts, the plant tech at the control bank; stairs up (2,1).
 3F MAIN TANK (19x12): arrive (2,1); the main tank intake (reactor stamp) on the east wall, CORIN beside it; gauges
-   on the north wall; SISTER MAELIS walks in from the stairwell along row 2 (PurificationTower_3F_Movement_MaelisEnters).
+   on the north wall; SISTER MAELIS walks in from the stairwell along row 3 (PurificationTower_3F_Movement_MaelisEnters).
 After it: check_maps, check_reach (no connections, so no seam/border/edge tools).
 """
 import json, os, re, struct
@@ -180,9 +180,11 @@ edit_map('PurificationTower_3F', 'LAYOUT_PURIFICATION_TOWER_3F',
          {'LOCALID_TOWER_CORIN': (12, 4, 'MOVEMENT_TYPE_FACE_RIGHT'),
           'LOCALID_TOWER_MAELIS': (2, 2, 'MOVEMENT_TYPE_FACE_RIGHT')},
          [(2, 1)], signs=[(5, 1), (7, 1)])
-# Maelis walks in along row 2 to (10,2), clear of Corin (12,4) and the player beside him
+# Maelis steps down off the stairwell and walks in along row 3 to (10,3), clear of Corin (12,4) and the player beside him
+# (row 2 has the machine at x 10-11: she used to end on top of it)
 p = 'data/maps/PurificationTower_3F/scripts.inc'; s = open(p).read()
-s = re.sub(r'(PurificationTower_3F_Movement_MaelisEnters:\n)(\twalk_right\n)+', r'\1' + '\twalk_right\n' * 8, s)
+s = re.sub(r'(PurificationTower_3F_Movement_MaelisEnters:\n)(\t(walk_right|walk_down|face_right)\n)+',
+           r'\1' + '\twalk_down\n' + '\twalk_right\n' * 8 + '\tface_right\n', s)
 s = s.replace('@ Ashen Requiem: Purification Tower 3F (Devon Corp 3F layout).',
               '@ Ashen Requiem: Purification Tower 3F (own layout, gen_purification.py).')
 open(p, 'w').write(s)

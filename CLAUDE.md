@@ -1162,6 +1162,20 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   endings' postgames, every log line the same as x7's; ch11 (League -> credits -> epilogue) failed once on a pos read
   during the credits (harness), passed on the rerun. Harness lessons: ch12 saves are at GAME SPEED 3x (setvar 0x40F9 0
   for timing tests); warps can land the player on a wreck cell (no bike there); `talk` can leave the FIFO one reply behind.
+- Done: ROUND 44 (Dec 2026, playtest fixes). HOLLOW ROAD shores (`tools/ashen/fix_hollow_water.py`, re-runnable, then
+  gen_edge_extend): gen_hollowroad's autotiler mixed Route 104 coast and Route 102 pond pieces, so the sea by the boarded
+  house and the dead lake had wrong corners. The sea (x 0-6 from row 46, x 7 from row 56) is redrawn from Route 104's coast
+  set (water 123/12c/145/12b/170, cliff 079/088/090/089), the lake (x 26-36 rows 8-20 + x 28-34 rows 6-7) from Petalburg's
+  pond set (0b0-0b2, 0b8/0ba, 0c0/0c2, 0a1, grass lip 002). PURIFICATION TOWER 3F: MAELIS stepped along row 2 onto the
+  console at x 10-11; she now steps down off the stairs and walks row 3 to 10,3 (gen_purification.py too). DOUBLES FIGHT
+  MENU: the left name windows are 16 tiles wide (Z-move names) and their tiles share graphics with the right-hand windows;
+  recolouring the names for a target (AshenColorMoveNames) reprinted them without the cursor redraw, so bits of the right
+  names showed at tile x 10 and the cursor vanished; that column is saved and put back. NIGHT FADES: FadeSelectedPals'
+  fade to black copies the shown (time-blended) colours over gPlttBufferUnfaded, so a scripted fadescreen out and back on
+  the same map blended the night a second time (map half as bright until the next door; vanilla expansion bug). The real
+  unfaded palettes are kept (sAshenUnfadedKeep, field_weather.c) and put back on the fade in for every palette that still
+  holds the copied colours (per-palette hash), so palettes loaded while black stay as loaded. Headless: Willa's fade at
+  20:00 (brightness 72 -> 68, was 72 -> 42), Corin's double battle (target choice keeps the cursor, no marks), Maelis.
 - Done: GRAPHICS NOTES (Dec 2026): docs/ashen_requiem/GRAPHICS.md = the short art-only version of these notes (look and
   colours, GBA size/palette rules, tints and day/night, palette tags in use, which generator owns which art, run-order
   rules, bringing in AI-tool art), about 8 KB so it fits in a paste. Keep it in step when art conventions change.

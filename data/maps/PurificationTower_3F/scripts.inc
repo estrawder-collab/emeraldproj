@@ -47,6 +47,7 @@ PurificationTower_3F_EventScript_Gauges::
 	end
 
 PurificationTower_3F_Movement_MaelisEnters:
+	walk_down
 	walk_right
 	walk_right
 	walk_right
@@ -55,6 +56,7 @@ PurificationTower_3F_Movement_MaelisEnters:
 	walk_right
 	walk_right
 	walk_right
+	face_right
 	step_end
 
 PurificationTower_3F_Text_CorinPoured:
