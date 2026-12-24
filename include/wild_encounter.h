@@ -73,6 +73,7 @@ bool8 CheckFeebasAtCoords(s16 x, s16 y);
 u32 ChooseWildMonIndex_Land(void);
 u32 AshenLandSlotFromRoll(u32 roll); // Ashen Requiem: classic slot, or its partner in the new row (slots 12-17)
 bool32 AshenIsLandSlotCopy(const struct WildPokemon *wildMon, u32 slot);
+bool32 AshenIsLandSlotRepeat(const struct WildPokemon *wildMon, u32 slot); // the second place of a species in the new row
 u32 ChooseWildMonIndex_Water(void);
 u32 ChooseWildMonIndex_Rocks(void);
 u32 ChooseHiddenMonIndex(void);

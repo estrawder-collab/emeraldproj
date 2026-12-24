@@ -228,6 +228,22 @@ bool32 AshenIsLandSlotCopy(const struct WildPokemon *wildMon, u32 slot)
         && wildMon[slot].maxLevel == partner->maxLevel;
 }
 
+// TRUE for a place of the new row whose species already has an earlier place of the row. A Cinderhall species fills two
+// places (4% + 4%); where places are counted, not rolled (an ability that draws a type), it is one kind, not two.
+bool32 AshenIsLandSlotRepeat(const struct WildPokemon *wildMon, u32 slot)
+{
+    u32 i;
+
+    if (slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS || slot >= NUM_LAND_MONS_ENCOUNTER_SLOTS)
+        return FALSE;
+    for (i = NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; i < slot; i++)
+    {
+        if (wildMon[i].species == wildMon[slot].species && !AshenIsLandSlotCopy(wildMon, i))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 // NUM_LAND_MONS_ENCOUNTER_SLOTS
 u32 ChooseWildMonIndex_Land(void)
 {
@@ -1151,8 +1167,9 @@ static bool8 TryGetRandomWildMonIndexByType(const struct WildPokemon *wildMon, e
     for (validMonCount = 0, counted = 0, i = 0; i < numMon; i++)
     {
         // Ashen Requiem: a slot of the land list's new row that only repeats its classic partner is not a slot of
-        // its own here (the choice among the classic twelve stays what it was)
-        if (numMon == NUM_LAND_MONS_ENCOUNTER_SLOTS && AshenIsLandSlotCopy(wildMon, i))
+        // its own here (the choice among the classic twelve stays what it was), and a species with two places of
+        // the row counts once (so a Flash Fire lead does not meet PAPYRE twice as often as SLUGMA)
+        if (numMon == NUM_LAND_MONS_ENCOUNTER_SLOTS && (AshenIsLandSlotCopy(wildMon, i) || AshenIsLandSlotRepeat(wildMon, i)))
             continue;
         counted++;
         if (GetSpeciesType(wildMon[i].species, 0) == type || GetSpeciesType(wildMon[i].species, 1) == type)

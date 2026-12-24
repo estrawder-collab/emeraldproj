@@ -135,6 +135,77 @@ TEST("Ashen wild slots: Hollow Road has Murkrow back and MOURNAVEN in the new ro
     EXPECT_EQ(murkrow, 10);  // what it had before the crow came
 }
 
+TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nobody's place")
+{
+    u32 species, i, t, slot, roll, homes, rolls;
+
+    // Every species of ours is met somewhere, only ever in the new row, 8 times in a hundred there
+    for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_CUSTOM_END; species++)
+    {
+        homes = 0;
+        for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+        {
+            for (t = 0; t < TIMES_OF_DAY_COUNT; t++)
+            {
+                const struct WildPokemonInfo *info = gWildMonHeaders[i].encounterTypes[t].landMonsInfo;
+
+                if (info == NULL)
+                    continue;
+                for (slot = 0; slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
+                    EXPECT_NE(info->wildPokemon[slot].species, species);
+                rolls = 0;
+                for (roll = 0; roll < 100; roll++)
+                {
+                    if (info->wildPokemon[AshenLandSlotFromRoll(roll)].species == species)
+                        rolls++;
+                }
+                if (rolls != 0)
+                {
+                    EXPECT_EQ(rolls, 8); // two places of the new row: 4% + 4%
+                    homes++;
+                }
+            }
+        }
+        EXPECT_GE(homes, 1);
+    }
+}
+
+TEST("Ashen wild slots: a species with two places of the new row is one kind for a type-drawing ability")
+{
+    const struct WildPokemonInfo *info = LandInfoOf(MAP_GROUP(MAP_HOLLOW_ROAD), MAP_NUM(MAP_HOLLOW_ROAD));
+    u32 i, t, slot;
+    bool32 allCopies;
+
+    ASSUME(info != NULL);
+    EXPECT(!AshenIsLandSlotRepeat(info->wildPokemon, 12)); // MOURNAVEN's first place counts
+    EXPECT(AshenIsLandSlotRepeat(info->wildPokemon, 13));  // its second place does not
+    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        for (t = 0; t < TIMES_OF_DAY_COUNT; t++)
+        {
+            const struct WildPokemonInfo *land = gWildMonHeaders[i].encounterTypes[t].landMonsInfo;
+
+            if (land == NULL)
+                continue;
+            // a classic place is never a repeat, whatever species the classic twelve share
+            for (slot = 0; slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
+                EXPECT(!AshenIsLandSlotRepeat(land->wildPokemon, slot));
+            // and a list with nothing in the new row (all copies) has no repeat either
+            allCopies = TRUE;
+            for (slot = NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; slot < NUM_LAND_MONS_ENCOUNTER_SLOTS; slot++)
+            {
+                if (!AshenIsLandSlotCopy(land->wildPokemon, slot))
+                    allCopies = FALSE;
+            }
+            if (allCopies)
+            {
+                for (slot = NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; slot < NUM_LAND_MONS_ENCOUNTER_SLOTS; slot++)
+                    EXPECT(!AshenIsLandSlotRepeat(land->wildPokemon, slot));
+            }
+        }
+    }
+}
+
 TEST("Ashen wild slots: the Battle Pike and Pyramid tables are filled up with copies too")
 {
     u32 i, t, slot;
