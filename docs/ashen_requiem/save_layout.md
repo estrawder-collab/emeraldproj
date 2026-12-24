@@ -1,0 +1,80 @@
+# Ashen Requiem: save layout rules
+
+Players' saves have to keep loading in every later build. A save is read straight into the NEW build's structures
+(`struct SaveBlock1`, `SaveBlock2`, `SaveBlock3` in `include/global.h`, and the PC boxes), so nothing that is already
+saved may ever move, change size or change meaning. The baseline is **Build 46**.
+
+## Rules
+
+1. Never insert, remove, reorder or resize a member of the save structures.
+2. New saved data goes into bytes that are unused and zero in older saves: a `VAR_` / `FLAG_` slot, a filler, or a new
+   member at the very end of a block (then update that block's size in `src/save.c` and `test/save.c`).
+3. A NEW GAME started over a loaded save does not wipe SaveBlock2. Anything new kept there has to be cleared by hand
+   (`src/new_game.c`, `ResetPokedex` in `src/pokedex.c`).
+4. Species ids and Pokedex numbers are inside saved POKeMON and Pokedex flags. Custom species are only ever added at
+   the END of the custom range (`include/constants/species.h`) and of `enum NationalDexOrder`
+   (`include/constants/pokedex.h`). Never reorder, renumber or delete one that has been in a build someone played.
+   When a build with a new species goes out, pin it with one line in the lock (`AshenSpeciesMoved_<Name>` in
+   `src/save.c`).
+5. `SPECIES_EGG` is not a fixed number (it is "one past the last species" and grows with every new species): never
+   store it in the save.
+
+## Where the data of each species is kept
+
+| data | which | where |
+| --- | --- | --- |
+| seen / caught flag | Pokedex numbers 1-1032 | `SaveBlock1.dexSeen` / `dexCaught` (129 bytes each, as in Build 46) |
+| seen / caught flag | Pokedex numbers 1033-1128 | `SaveBlock2.pokedex.ashenDexSeen` / `ashenDexCaught` (12 bytes each) |
+| DexNav search level | species ids 0-1572 (Build 46's) | `SaveBlock3.dexNavSearchLevels` (1573 bytes) |
+| DexNav search level | species ids 1573-1652 (custom) | `SaveBlock2.pokedex.ashenDexNavLevels` (80 bytes) |
+| DexNav chain | | `SaveBlock3.dexNavChain` at offset 1573, as in Build 46 |
+| an EGG in a Hall of Fame record | | species 1573 with the name "EGG" (or "Bad EGG"), as in Build 46 |
+
+The three `ashen...` arrays fill the 0x68 bytes of `struct Pokedex` that the engine marks "previously dex flags, feel
+free to remove"; they are zero in every older save. All reads and writes go through `GetSetPokedexFlag`
+(`src/pokedex.c`) and `AshenDexNavSearchLevelPtr` (`src/dexnav.c`): never index the arrays directly.
+
+Hall of Fame: Build 46's `SPECIES_EGG` was 1573, which is the first custom species from now on. A record is saved
+with 1573 for an EGG whatever `SPECIES_EGG` is in the build (`AshenHofTeamToSaved`), and when a record is read, 1573
+counts as an EGG only if it carries an EGG's name (`AshenHofTeamFromSaved`, `src/hall_of_fame.c`). The one case this
+gets wrong: a real species-1573 POKeMON nicknamed exactly "EGG" is shown as an EGG in the record viewer.
+
+Room: Pokedex numbers up to **1128** (103 new numbers after Pecharunt's 1025) and **80** custom species. Species ids
+have 11 bits in a saved POKeMON (up to 2047).
+
+## Free space left (Build 46 layout)
+
+- SaveBlock1: 304 bytes after its last member; `filler1`, 52 unused bytes at 0x988.
+- SaveBlock2: 84 bytes after its last member.
+- SaveBlock3: 48 bytes after its last member.
+
+When the Pokedex or custom-species room runs out, add a second block in one of these and teach `AshenDexFlagByte` /
+`AshenDexNavSearchLevelPtr` about it: no old save has to be converted, the new bytes read as zero.
+
+## The lock, the tests, the check
+
+- `src/save.c`, "SAVE LAYOUT LOCK": `STATIC_ASSERT`s stop the build when a block changes size, when the Pokedex or
+  DexNav data moves, when the custom species range or a pinned species moves, or when the room above runs out. An
+  engine update that adds species of its own trips it too: saved custom POKeMON would then need their ids remapped
+  when an old save is loaded.
+- `test/save.c`, `test/ashen_save_layout.c`: `make check TESTS="Ashen save"` (and `TESTS="SaveBlock"`).
+- `python3 tools/ashen/check_save_layout.py` (after a build; needs `pip install pyelftools`): asks the compiler where
+  every saved field is (1630 of them) and compares with `tools/ashen/save_layout_reference.txt`. Run it after any
+  change to a saved structure, a config change or an engine update: the asserts pin sizes and the Pokedex data, this
+  also catches two fields swapped or a field moved inside a block whose size stays the same. After a RELEASE that
+  added saved fields, and only if the check passes, write a new reference
+  (`--dump tools/ashen/save_layout_reference.txt --label "Build NN"`).
+
+## Adding a species
+
+1. `species.h`: after the last custom species. `pokedex.h`: after the last number, and `NATIONAL_DEX_COUNT`.
+2. Build. The lock says so if the room has run out.
+3. `make check TESTS="Ashen save"`.
+4. When the build goes to players: add its `AshenSpeciesMoved_<Name>` line to the lock.
+
+## History
+
+- Build 46: the baseline.
+- Crow test ROM (24 Dec 2026, one private copy, before this layout): SaveBlock3's search-level array had one entry
+  more, which put the DexNav chain counter one byte later, and an EGG in an older Hall of Fame record was shown as
+  the crow. Its saves load in later builds; the chain counter can start from a leftover number once.

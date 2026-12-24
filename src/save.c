@@ -82,6 +82,29 @@ STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace
 STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
 STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
 
+// Ashen Requiem: SAVE LAYOUT LOCK (docs/ashen_requiem/save_layout.md). Players' saves depend on these numbers, which are
+// Build 46's. If one of these lines stops the build, the change you just made moves saved data or runs out of room:
+// put new data in free space instead, or write a migration before touching the number. (Adding a field at the very
+// END of a block is safe, older saves read it as zero: then update that block's size here and in test/save.c.)
+STATIC_ASSERT(sizeof(struct SaveBlock1) == 15568, AshenSaveBlock1Changed);
+STATIC_ASSERT(sizeof(struct SaveBlock2) == 3884, AshenSaveBlock2Changed);
+STATIC_ASSERT(sizeof(struct SaveBlock3) == 1576, AshenSaveBlock3Changed);
+STATIC_ASSERT(sizeof(struct PokemonStorage) == 34144, AshenPokemonStorageChanged);
+STATIC_ASSERT(offsetof(struct SaveBlock1, dexSeen) == 0x3598 && offsetof(struct SaveBlock1, dexCaught) == 0x3619, AshenDexFlagsMoved);
+STATIC_ASSERT(NUM_DEX_FLAG_BYTES == 129, AshenDexFlagArraysResized);
+STATIC_ASSERT(offsetof(struct SaveBlock2, pokedex) == 0x18 && sizeof(struct Pokedex) == 0x78, AshenPokedexStructChanged);
+STATIC_ASSERT(offsetof(struct Pokedex, ashenDexSeen) == 0x10 && offsetof(struct Pokedex, ashenDexCaught) == 0x1C && offsetof(struct Pokedex, ashenDexNavLevels) == 0x28, AshenExtraDexDataMoved);
+STATIC_ASSERT(offsetof(struct SaveBlock3, dexNavChain) == ASHEN_LEGACY_SPECIES_COUNT, AshenDexNavChainMoved);
+// Species ids and Pokedex numbers are stored in saved POKeMON and flags: custom ones are only ever ADDED AT THE END.
+STATIC_ASSERT(SPECIES_CUSTOM_START + 1 == ASHEN_LEGACY_SPECIES_COUNT, AshenCustomSpeciesIdsMoved);
+STATIC_ASSERT(NATIONAL_DEX_PECHARUNT == 1025, AshenDexNumbersMoved);
+// (An engine update that adds species or Pokedex numbers of its own trips the two lines above: saved custom POKeMON
+// would then need their ids remapped when an old save is loaded. Don't just change the numbers.)
+// Room left: Pokedex numbers up to 1128, 80 custom species. When one of these two fires, add a second block (SaveBlock1's
+// filler1 is still free) and teach AshenDexFlagByte / AshenDexNavSearchLevelPtr about it.
+STATIC_ASSERT(NATIONAL_DEX_COUNT <= ASHEN_DEX_NUMBER_CAPACITY, AshenPokedexNumbersFull);
+STATIC_ASSERT(NUM_SPECIES - ASHEN_LEGACY_SPECIES_COUNT <= ASHEN_CUSTOM_SPECIES_SLOTS, AshenCustomSpeciesFull);
+
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;
 COMMON_DATA u16 gLastKnownGoodSector = 0;

@@ -73,6 +73,7 @@ void EndDexNavSearch(void);
 void Task_OpenDexNavFromStartMenu(u8 taskId);
 bool32 TryStartDexNavSearch(void);
 void TryIncrementSpeciesSearchLevel(void);
+u8 *AshenDexNavSearchLevelPtr(u32 species); // Ashen Requiem: where a species' search level is saved (NULL = nowhere)
 void ResetDexNavSearch(void);
 bool32 TryFindHiddenPokemon(void);
 u32 CalculateDexNavShinyRolls(void);

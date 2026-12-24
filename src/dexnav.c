@@ -853,15 +853,26 @@ static void LoadSearchIconData(void)
     LoadCompressedSpriteSheetUsingHeap(&sHiddenMonIconSpriteSheet);
 }
 
+// Ashen Requiem: SAVE LAYOUT (see global.h). The search levels of Build 46's species stay in SaveBlock3, exactly where
+// that build has them; custom species keep theirs in SaveBlock2's old spare dex flags. NULL = the species has no slot
+// (its level then reads 0 and never rises).
+u8 *AshenDexNavSearchLevelPtr(u32 species)
+{
+#if USE_DEXNAV_SEARCH_LEVELS == TRUE
+    if (species < ASHEN_LEGACY_SPECIES_COUNT)
+        return &gSaveBlock3Ptr->dexNavSearchLevels[species];
+    species -= ASHEN_LEGACY_SPECIES_COUNT;
+    if (species < ASHEN_CUSTOM_SPECIES_SLOTS)
+        return &gSaveBlock2Ptr->pokedex.ashenDexNavLevels[species];
+#endif
+    return NULL;
+}
+
 static u8 GetSearchLevel(enum Species species)
 {
-    u8 searchLevel;
-#if USE_DEXNAV_SEARCH_LEVELS == TRUE
-    searchLevel = gSaveBlock3Ptr->dexNavSearchLevels[species];
-#else
-    searchLevel = 0;
-#endif
-    return searchLevel;
+    u8 *level = AshenDexNavSearchLevelPtr(species);
+
+    return (level != NULL) ? *level : 0;
 }
 
 static void SetUpDexNavSearch(void)
@@ -2757,8 +2768,10 @@ u32 CalculateDexNavShinyRolls(void)
 void TryIncrementSpeciesSearchLevel()
 {
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
-    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER && gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies] < 255)
-        gSaveBlock3Ptr->dexNavSearchLevels[gDexNavSpecies]++;
+    u8 *level = AshenDexNavSearchLevelPtr(gDexNavSpecies);
+
+    if (level != NULL && gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER && *level < 255)
+        (*level)++;
 #endif
 }
 

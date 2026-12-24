@@ -13,6 +13,7 @@ u16 GetHoennPokedexCount(u8 caseID);
 u16 GetKantoPokedexCount(u8 caseID);
 u8 DisplayCaughtMonDexPage(enum Species species, bool32 isShiny, u32 personality);
 s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID);
+void AshenClearExtraDexFlags(void); // Ashen Requiem: flags of Pokedex numbers kept in SaveBlock2 (save layout)
 void DrawFootprint(u8 windowId, enum Species species);
 u16 CreateMonSpriteFromNationalDexNumber(enum NationalDexOrder nationalNum, s16 x, s16 y, u16 paletteSlot);
 bool16 HasAllRegionalMons(void);

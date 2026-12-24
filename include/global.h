@@ -143,7 +143,16 @@
 
 #define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
 
-#define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(POKEMON_SLOTS_NUMBER)
+// Ashen Requiem: SAVE LAYOUT (docs/ashen_requiem/save_layout.md). The two Pokedex flag arrays in SaveBlock1 keep the
+// size they had in Build 46 (numbers 1-1032) whatever NATIONAL_DEX_COUNT grows to, so that adding Cinderhall species
+// never moves the data saved after them. Later numbers, and the DexNav search levels of custom species, live in
+// SaveBlock2's old spare dex flags (struct Pokedex). src/save.c checks all of this when the game is built.
+#define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(NATIONAL_DEX_PECHARUNT + 1)
+#define ASHEN_LEGACY_DEX_NUMBERS    (NUM_DEX_FLAG_BYTES * 8) // 1032: the highest Pokedex number the SaveBlock1 arrays hold
+#define ASHEN_EXTRA_DEX_FLAG_BYTES  12                       // numbers 1033-1128
+#define ASHEN_DEX_NUMBER_CAPACITY   (ASHEN_LEGACY_DEX_NUMBERS + ASHEN_EXTRA_DEX_FLAG_BYTES * 8)
+#define ASHEN_LEGACY_SPECIES_COUNT  1573                     // species ids of Build 46: 0 - SPECIES_CUSTOM_START
+#define ASHEN_CUSTOM_SPECIES_SLOTS  80                       // custom species ids 1573-1652
 #define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
 #define NUM_TRENDY_SAYING_BYTES ROUND_BITS_TO_BYTES(NUM_TRENDY_SAYINGS)
 
@@ -266,7 +275,7 @@ struct SaveBlock3
     u8 itemFlags[ITEM_FLAGS_COUNT];
 #endif
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
-    u8 dexNavSearchLevels[NUM_SPECIES];
+    u8 dexNavSearchLevels[ASHEN_LEGACY_SPECIES_COUNT]; // Ashen Requiem: Build 46's species only (custom ones: pokedex.ashenDexNavLevels), so dexNavChain never moves
 #endif
     u8 dexNavChain;
 #if APRICORN_TREE_COUNT > 0
@@ -286,7 +295,10 @@ struct Pokedex
     /*0x08*/ u32 spindaPersonality; // set when you first see Spinda
     /*0x0C*/ u32 unknown3;
 #if FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK2 == FALSE
-    /*0x10*/ u8 filler[0x68]; // Previously Dex Flags, feel free to remove.
+    // Ashen Requiem: these 0x68 bytes were unused (the previous dex flags) and are zero in every older save
+    /*0x10*/ u8 ashenDexSeen[ASHEN_EXTRA_DEX_FLAG_BYTES];      // seen flags of Pokedex numbers above ASHEN_LEGACY_DEX_NUMBERS
+    /*0x1C*/ u8 ashenDexCaught[ASHEN_EXTRA_DEX_FLAG_BYTES];    // caught flags of the same numbers
+    /*0x28*/ u8 ashenDexNavLevels[ASHEN_CUSTOM_SPECIES_SLOTS]; // DexNav search levels of species ids from ASHEN_LEGACY_SPECIES_COUNT
 #endif //FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK2
 };
 

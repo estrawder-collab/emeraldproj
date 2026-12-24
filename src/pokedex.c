@@ -1373,6 +1373,27 @@ void ResetPokedex(void)
         gSaveBlock1Ptr->dexCaught[i] = 0;
         gSaveBlock1Ptr->dexSeen[i] = 0;
     }
+    AshenClearExtraDexFlags();
+}
+
+// Ashen Requiem: SAVE LAYOUT (see global.h). Pokedex numbers up to ASHEN_LEGACY_DEX_NUMBERS keep their flags in
+// SaveBlock1, exactly where Build 46 has them; later numbers use SaveBlock2's old spare dex flags. A NEW GAME started
+// over a loaded save does not wipe SaveBlock2, so these are cleared by hand wherever the SaveBlock1 flags are.
+void AshenClearExtraDexFlags(void)
+{
+    memset(gSaveBlock2Ptr->pokedex.ashenDexSeen, 0, sizeof(gSaveBlock2Ptr->pokedex.ashenDexSeen));
+    memset(gSaveBlock2Ptr->pokedex.ashenDexCaught, 0, sizeof(gSaveBlock2Ptr->pokedex.ashenDexCaught));
+}
+
+// The byte that holds flag number `bitIndex` (= Pokedex number - 1), or NULL when there is no such number.
+static u8 *AshenDexFlagByte(u32 bitIndex, bool32 caught)
+{
+    if (bitIndex < ASHEN_LEGACY_DEX_NUMBERS)
+        return caught ? &gSaveBlock1Ptr->dexCaught[bitIndex / 8] : &gSaveBlock1Ptr->dexSeen[bitIndex / 8];
+    bitIndex -= ASHEN_LEGACY_DEX_NUMBERS;
+    if (bitIndex < ASHEN_EXTRA_DEX_FLAG_BYTES * 8)
+        return caught ? &gSaveBlock2Ptr->pokedex.ashenDexCaught[bitIndex / 8] : &gSaveBlock2Ptr->pokedex.ashenDexSeen[bitIndex / 8];
+    return NULL;
 }
 
 void ResetPokedexScrollPositions(void)
@@ -4503,27 +4524,25 @@ static u8* ConvertMeasurementToMetricString(u32 num, u32* index)
 
 s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
 {
-    u32 index, bit, mask;
+    // Ashen Requiem: the flag's home depends on the number (AshenDexFlagByte); number 0 and numbers past the room
+    // there is read as "not seen" and are never written (the old code read and wrote outside the arrays).
+    u32 bitIndex = (u32)nationalDexNo - 1;
+    u32 mask = 1 << (bitIndex % 8);
+    u8 *flags = AshenDexFlagByte(bitIndex, caseID == FLAG_GET_CAUGHT || caseID == FLAG_SET_CAUGHT);
     s8 retVal = 0;
 
-    nationalDexNo--;
-    index = nationalDexNo / 8;
-    bit = nationalDexNo % 8;
-    mask = 1 << bit;
+    if (flags == NULL)
+        return 0;
 
     switch (caseID)
     {
     case FLAG_GET_SEEN:
-        retVal = ((gSaveBlock1Ptr->dexSeen[index] & mask) != 0);
-        break;
     case FLAG_GET_CAUGHT:
-         retVal = ((gSaveBlock1Ptr->dexCaught[index] & mask) != 0);
+        retVal = ((*flags & mask) != 0);
         break;
     case FLAG_SET_SEEN:
-        gSaveBlock1Ptr->dexSeen[index] |= mask;
-        break;
     case FLAG_SET_CAUGHT:
-        gSaveBlock1Ptr->dexCaught[index] |= mask;
+        *flags |= mask;
         break;
     }
 

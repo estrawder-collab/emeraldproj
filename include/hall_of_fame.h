@@ -22,6 +22,10 @@ void CB2_DoHallOfFameScreen(void);
 void CB2_DoHallOfFameScreenDontSaveData(void);
 void CB2_DoHallOfFamePC(void);
 
+// Ashen Requiem: how an EGG is kept in a saved Hall of Fame record (see hall_of_fame.c)
+void AshenHofTeamToSaved(struct HallofFameTeam *team);
+void AshenHofTeamFromSaved(struct HallofFameTeam *team);
+
 // hof_pc.c
 void ReturnFromHallOfFamePC(void);
 

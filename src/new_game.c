@@ -112,6 +112,7 @@ static void ClearPokedexFlags(void)
 {
     memset(&gSaveBlock1Ptr->dexCaught, 0, sizeof(gSaveBlock1Ptr->dexCaught));
     memset(&gSaveBlock1Ptr->dexSeen, 0, sizeof(gSaveBlock1Ptr->dexSeen));
+    AshenClearExtraDexFlags(); // Ashen Requiem: the numbers kept in SaveBlock2
 }
 
 void ClearAllContestWinnerPics(void)
@@ -276,6 +277,8 @@ static void ResetDexNav(void)
 {
 #if USE_DEXNAV_SEARCH_LEVELS == TRUE
     memset(gSaveBlock3Ptr->dexNavSearchLevels, 0, sizeof(gSaveBlock3Ptr->dexNavSearchLevels));
+    // Ashen Requiem: custom species keep theirs in SaveBlock2, which a NEW GAME over a loaded save does not wipe
+    memset(gSaveBlock2Ptr->pokedex.ashenDexNavLevels, 0, sizeof(gSaveBlock2Ptr->pokedex.ashenDexNavLevels));
 #endif
     gSaveBlock3Ptr->dexNavChain = 0;
 }

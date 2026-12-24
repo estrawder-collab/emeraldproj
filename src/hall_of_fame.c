@@ -34,6 +34,7 @@
 #include "data.h"
 #include "confetti_util.h"
 #include "constants/rgb.h"
+#include "battle_message.h" // Ashen Requiem: gText_BadEgg
 
 #define HALL_OF_FAME_MAX_TEAMS 30
 #define TAG_CONFETTI 1001
@@ -400,6 +401,51 @@ static bool8 InitHallOfFameScreen(void)
 #define tPlayerSpriteID     data[4]
 #define tMonSpriteId(i)     data[i + 5]
 
+// Ashen Requiem: SAVE LAYOUT (docs/ashen_requiem/save_layout.md). SPECIES_EGG is simply the number after the last
+// species, so it changes whenever a species is added, and a Hall of Fame record stored it as it was: an EGG recorded by
+// one build would be shown as the next build's first new POKeMON. Saved records now always hold Build 46's number
+// (1573) for an EGG, which is also what every older record holds. 1573 is a real species once Cinderhall species
+// exist, so when a record is read, 1573 counts as an EGG only if it carries an EGG's name (an EGG can't be renamed).
+#define ASHEN_HOF_SAVED_EGG ASHEN_LEGACY_SPECIES_COUNT
+
+void AshenHofTeamToSaved(struct HallofFameTeam *team)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (team->mon[i].species == SPECIES_EGG)
+            team->mon[i].species = ASHEN_HOF_SAVED_EGG;
+    }
+}
+
+static bool32 AshenHofNameIs(const struct HallofFameMon *mon, const u8 *name)
+{
+    u32 i;
+
+    for (i = 0; i < POKEMON_NAME_LENGTH; i++)
+    {
+        if (mon->nickname[i] != name[i])
+            return FALSE;
+        if (name[i] == EOS)
+            break;
+    }
+    return TRUE;
+}
+
+void AshenHofTeamFromSaved(struct HallofFameTeam *team)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct HallofFameMon *mon = &team->mon[i];
+
+        if (mon->species == ASHEN_HOF_SAVED_EGG && (AshenHofNameIs(mon, gText_EggNickname) || AshenHofNameIs(mon, gText_BadEgg)))
+            mon->species = SPECIES_EGG;
+    }
+}
+
 static void AllocateHoFTeams(void)
 {
     sHofMonPtr = AllocZeroed(sizeof(*sHofMonPtr));
@@ -505,6 +551,7 @@ static void Task_Hof_InitTeamSaveData(u8 taskId)
         lastSavedTeam--;
     }
     *lastSavedTeam = *sHofMonPtr;
+    AshenHofTeamToSaved(lastSavedTeam); // Ashen Requiem: the saved copy only; the ceremony keeps showing sHofMonPtr
 
     DrawDialogueFrame(0, FALSE);
     AddTextPrinterParameterized2(0, FONT_NORMAL, gText_SavingDontTurnOffPower, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
@@ -865,6 +912,8 @@ static void Task_HofPC_CopySaveData(u8 taskId)
         struct HallofFameTeam *savedTeams;
 
         savedTeams = gHoFSaveBuffer;
+        for (i = 0; i < HALL_OF_FAME_MAX_TEAMS; i++) // Ashen Requiem: this copy is only shown, never saved back
+            AshenHofTeamFromSaved(&savedTeams[i]);
         for (i = 0; i < HALL_OF_FAME_MAX_TEAMS; i++, savedTeams++)
         {
             if (savedTeams->mon[0].species == SPECIES_NONE)
