@@ -295,6 +295,7 @@ int main(int argc, char **argv)
         else if (!strcmp(op, "vrecstop")) { if (vrecf) { fclose(vrecf); vrecf = NULL; printf("vrecstop %u frames\n", vrecn); } }
         else if (!strcmp(op, "frames")) { printf("frame %u\n", frame); }
         else if (!strcmp(op, "press")) { keys = key(a); run(atoi(b)); keys = 0; run(1); }
+        else if (!strcmp(op, "hold")) { keys = key(a); run(atoi(b)); }   // like press, but the key stays down (bike runs); "hold - N" lets go
         else if (!strcmp(op, "face")) { int ok = face(key(a)); printf("face %s %s\n", a, ok ? "ok" : "FAILED"); }
         else if (!strcmp(op, "talk"))   // talk DIR: face DIR, press A, check a script started (retries; reports)
         {

@@ -14,7 +14,7 @@
 #define RUN_MET       (1 << 13)
 #define RUN_CALLED    (1 << 12)
 #define RUN_PAID(t)   (1 << (8 + (t)))
-#define PAR_GOLD      1340
+#define PAR_GOLD      1650
 #define PAR_SILVER    2280
 #define PAR_BRONZE    4160
 

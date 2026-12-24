@@ -46,8 +46,10 @@ class D:
         return out
     def pos(s):
         s.c('wait 1')
-        g, n, x, y, f, b = map(int, re.match(r'pos (\d+)/(\d+) (\d+),(\d+) free=(\d) battle=(\d)', s.last).groups())
-        return GRP[g][n], x, y, f, b
+        g, n, x, y, f, b = map(int, re.match(r'pos (\d+)/(\d+) (-?\d+),(-?\d+) free=(\d) battle=(\d)', s.last).groups())
+        # during the credits the save block holds no real location: report it as CREDITS instead of indexing garbage
+        name = GRP[g][n] if g < len(GRP) and n < len(GRP[g]) else 'CREDITS'
+        return name, x, y, f, b
     def var(s, v='0x408B'):
         return int([l for l in s.c('getvar ' + v) if l.startswith('var')][-1].split('=')[1])
     def goto(s, m, tx, ty, adj=False, extra=(), tries=6):

@@ -30,7 +30,9 @@ VESNA = ('LOCALID_FLARE_VESNA', 'OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F', (5, 6))
 FLARES = [(20, 13), (38, 6), (58, 13), (78, 6), (95, 13)]
 STORY = 16
 # frames per tile: bike (Mach) ~4, running 8, walking 16; par = tour * factor + slack for talking and turns
-PAR = {'gold': (5, 240), 'silver': (9, 300), 'bronze': (17, 420)}
+# gold (6, 330) since round 43: a headless Mach Bike run of the 220-tile tour has 38 turns and each turn costs the bike
+# its speed (a perfect line ~1320 frames, a careful one ~1650, running ~1850), so (5, 240) = 1340 needed a perfect run
+PAR = {'gold': (6, 330), 'silver': (9, 300), 'bronze': (17, 420)}
 
 C = r'''// Ashen Requiem: THE FLARE RUN, a time trial on the OLD HIGHWAY (tools/ashen/gen_beacon.py writes this file).
 // VAR_ASHEN_RUN: lit 0-4, tiers paid 8-10 (gold, silver, bronze), called off 12, met 13, running 15.
@@ -197,15 +199,17 @@ SPECIALS = ['Status', 'Meet', 'Start', 'Light', 'Finish', 'NextReward', 'BufferP
 
 def plumbing(pars):
     p = 'include/constants/vars.h'; s = open(p).read()
-    s = re.sub(r'\n// Ashen Requiem: THE FLARE RUN.*?\n(?=\n|#)', '\n', s, flags=re.S)
-    s = re.sub(r'\n#define VAR_ASHEN_RUN(_TIME|_BEST)? .*', '', s)
+    if 'VAR_ASHEN_RUN ' in s: s = None          # already there: leave vars.h alone (a header change rebuilds everything)
+    else: s = re.sub(r'\n// Ashen Requiem: THE FLARE RUN.*?\n(?=\n|#)', '\n', s, flags=re.S)
+    if s is not None: s = re.sub(r'\n#define VAR_ASHEN_RUN(_TIME|_BEST)? .*', '', s)
     add = ('\n// Ashen Requiem: THE FLARE RUN (gen_beacon.py) on vanilla-only state vars\n'
            '#define VAR_ASHEN_RUN       VAR_PETALBURG_CITY_STATE // lit 0-4, paid 8-10, called off 12, met 13, running 15\n'
            '#define VAR_ASHEN_RUN_TIME  VAR_SLATEPORT_CITY_STATE // frames this run\n'
            '#define VAR_ASHEN_RUN_BEST  VAR_RUSTBORO_CITY_STATE  // best frames, 0 = none\n')
-    s = s.replace('\n#define VAR_ROUTE101_STATE ', add + '\n#define VAR_ROUTE101_STATE ', 1) if 'VAR_ASHEN_RUN ' not in s else s
-    assert 'VAR_ASHEN_RUN ' in s
-    open(p, 'w').write(s)
+    if s is not None:
+        s = s.replace('\n#define VAR_ROUTE101_STATE ', add + '\n#define VAR_ROUTE101_STATE ', 1)
+        assert 'VAR_ASHEN_RUN ' in s
+        open(p, 'w').write(s)
     p = 'include/constants/flags.h'; s = open(p).read()
     s = s.replace('#define FLAG_UNUSED_0x933                           (DAILY_FLAGS_START + 0x13) // Unused Flag',
                   '#define FLAG_DAILY_ASHEN_RUN                        (DAILY_FLAGS_START + 0x13) // Ashen Requiem: the flare run (gen_beacon.py)')

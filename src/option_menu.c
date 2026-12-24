@@ -52,6 +52,7 @@ enum
     MENUITEM_AUTOSAVE,    // Ashen Requiem: save on arriving in a town
     MENUITEM_NICKNAMES,   // Ashen Requiem: ASK / SKIP the nickname prompt after a catch (round 33)
     MENUITEM_DAMAGE,      // Ashen Requiem: FIGHT menu shows damage (ON) or move power (OFF) (round 38)
+    MENUITEM_FOLLOWER,    // Ashen Requiem: the lead POKeMON walks behind you (ON) or stays in its ball (OFF) (round 43)
     MENUITEM_FRAMETYPE,
     MENUITEM_SCROLLSPEED, // Ashen Requiem
     MENUITEM_GAMESPEED, // Ashen Requiem: replaces CANCEL (B leaves the menu)
@@ -105,6 +106,8 @@ static void DrawAllOptionChoices(u8 taskId);
 static void AutoRun_DrawChoices(u8 selection);
 static void Autosave_DrawChoices(u8 selection);
 static void Nicknames_DrawChoices(u8 selection);
+static void Follower_DrawChoices(u8 selection);
+static u8 sAshenFollowerOff; // the task's data[] is full: FLAG_FOLLOWERS_OFF is read on open, written on save
 static void Damage_DrawChoices(u8 selection);
 static void DrawHeaderText(void);
 static void DrawOptionMenuTexts(void);
@@ -152,6 +155,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_AUTOSAVE]    = COMPOUND_STRING("AUTOSAVE"),
     [MENUITEM_NICKNAMES]   = COMPOUND_STRING("NICKNAMES"),
     [MENUITEM_DAMAGE]      = COMPOUND_STRING("DAMAGE"),
+    [MENUITEM_FOLLOWER]    = COMPOUND_STRING("FOLLOWER"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
     [MENUITEM_SCROLLSPEED] = COMPOUND_STRING("SCROLL SPEED"),
     [MENUITEM_GAMESPEED]   = COMPOUND_STRING("GAME SPEED"),
@@ -312,6 +316,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tAutosaveOff = gSaveBlock2Ptr->ashenAutosaveOff;
         gTasks[taskId].tNickSkip = gSaveBlock2Ptr->ashenNicknameSkip;
         gTasks[taskId].tDmgOff = gSaveBlock2Ptr->ashenDmgPreviewOff;
+        sAshenFollowerOff = FlagGet(FLAG_FOLLOWERS_OFF) ? 1 : 0;
         switch (gSaveBlock2Ptr->ashenScrollSpeed)
         {
         case 1:  gTasks[taskId].tScrollSpeed = 0; break; // SLOW
@@ -463,6 +468,13 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tDmgOff)
                 Damage_DrawChoices(gTasks[taskId].tDmgOff);
             break;
+        case MENUITEM_FOLLOWER:
+            previousOption = sAshenFollowerOff;
+            sAshenFollowerOff = BattleScene_ProcessInput(sAshenFollowerOff);
+
+            if (previousOption != sAshenFollowerOff)
+                Follower_DrawChoices(sAshenFollowerOff);
+            break;
         case MENUITEM_SCROLLSPEED:
             previousOption = gTasks[taskId].tScrollSpeed;
             gTasks[taskId].tScrollSpeed = ScrollSpeed_ProcessInput(gTasks[taskId].tScrollSpeed);
@@ -509,6 +521,10 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->ashenAutosaveOff = gTasks[taskId].tAutosaveOff;
     gSaveBlock2Ptr->ashenNicknameSkip = gTasks[taskId].tNickSkip;
     gSaveBlock2Ptr->ashenDmgPreviewOff = gTasks[taskId].tDmgOff;
+    if (sAshenFollowerOff)
+        FlagSet(FLAG_FOLLOWERS_OFF);
+    else
+        FlagClear(FLAG_FOLLOWERS_OFF);
     gSaveBlock2Ptr->ashenBgmQuiet = 100 - gTasks[taskId].tBgmVolume;
     gSaveBlock2Ptr->ashenSfxQuiet = 100 - gTasks[taskId].tSfxVolume;
     switch (gTasks[taskId].tScrollSpeed)
@@ -883,6 +899,17 @@ static void Damage_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), y, styles[1]);
 }
 
+// Ashen Requiem: FOLLOWER ON / OFF (round 43): FLAG_FOLLOWERS_OFF (B_FLAG_FOLLOWERS_DISABLED), no script uses it
+static void Follower_DrawChoices(u8 selection)
+{
+    u8 styles[2] = {0, 0};
+    s16 y = ROW_Y(MENUITEM_FOLLOWER);
+
+    styles[selection & 1] = 1;
+    DrawOptionMenuChoice(gText_BattleSceneOn, 104, y, styles[0]);
+    DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), y, styles[1]);
+}
+
 static void DrawAllOptionChoices(u8 taskId)
 {
     TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
@@ -896,6 +923,7 @@ static void DrawAllOptionChoices(u8 taskId)
     Autosave_DrawChoices(gTasks[taskId].tAutosaveOff);
     Nicknames_DrawChoices(gTasks[taskId].tNickSkip);
     Damage_DrawChoices(gTasks[taskId].tDmgOff);
+    Follower_DrawChoices(sAshenFollowerOff);
     FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
     ScrollSpeed_DrawChoices(gTasks[taskId].tScrollSpeed);
     GameSpeed_DrawChoices(gTasks[taskId].tGameSpeed);

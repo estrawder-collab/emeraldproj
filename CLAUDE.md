@@ -1139,12 +1139,29 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (Old Highway 5,9, from story 16) lit road flares down the highway the night of 03:12; light her five ROAD FLARES
   (LOCALID_FLARE_1-5 at 20,10 / 39,5 / 63,9 / 76,9 / 95,14 = OBJ_EVENT_GFX_VAR_1-5, unlit / lit candle, AshenBeaconSetGfx on
   transition) in any order and come back. The clock = game frames (AshenBeaconTick in OverworldBasic, per pass, so GAME SPEED
-  is fair; battles stop it); leaving the map calls the run off. Pars from the shortest tour (220 tiles): GOLD 1340 frames
-  (bike), SILVER 2280 (running), BRONZE 4160 (walking); first BRONZE Rare Candy x2, SILVER Quick Claw + Ability Capsule,
+  is fair; battles stop it); leaving the map calls the run off. Pars from the shortest tour (220 tiles): GOLD 1340 (1650 since round 43) frames
+  (bike; 1650 since round 43), SILVER 2280 (running), BRONZE 4160 (walking); first BRONZE Rare Candy x2, SILVER Quick Claw + Ability Capsule,
   GOLD Choice Scarf (a faster tier pays the unpaid slower ones), then a Rare Candy once a day within BRONZE
   (FLAG_DAILY_ASHEN_RUN 0x933, the start menu's daily list shows RUN). VAR_ASHEN_RUN / _TIME / _BEST alias the vanilla-only
   VAR_PETALBURG_CITY_STATE / _SLATEPORT_ / _RUSTBORO_ (0x4057 / 0x4058 / 0x405A). Headless: intro, start, all five lit,
   finish (2:16.0 by the harness's slow walk = no tier, best kept), called off after a warp out, RUN in the daily list.
+- Done: ROUND 43 (Dec 2026). THE ASHFALL: the night the CORE went up has a name (see Conventions; gen_ashfall_names.py,
+  ~60 script messages + 32 dex entries + the FIELD JOURNAL description; check_text.rewrap keeps {COLOR ...} codes whole).
+  QoL: OPTION > FOLLOWER ON/OFF (15 rows; the task's data[] is full, so a static holds it; it writes FLAG_FOLLOWERS_OFF =
+  B_FLAG_FOLLOWERS_DISABLED, which no script uses; the follower leaves on return and comes back on the next step).
+  TRAINERS STILL STANDING (ashen_field_embers.c AshenTrainerPipUpdate, tag 0x1189, every 32 frames, up to 8): a sight
+  trainer (TRAINER_TYPE_NORMAL / SEE_ALL_DIRECTIONS, not buried, not a neighbour map's) whose trainerbattle (found by the
+  same script dry-run trainer_see.c uses) still has its flag clear carries an ember pip over the head.
+  FLARE RUN GOLD = 1650 frames (27.5 s; gen_beacon PAR gold (6, 330)): a headless Mach Bike run of the 220-tile tour has
+  38 turns and each turn costs the bike its speed (perfect line ~1320, careful ~1650, running ~1850, the harness's own
+  run 36.5-37.2 s = SILVER); the reward chain (SILVER pays the unpaid BRONZE first) checked on screen. The Mach Bike
+  coasts ~3 tiles after release; top speed ~2.7 frames a tile. gen_beacon no longer touches vars.h on a re-run.
+  hl.c `hold KEY N` keeps the key down after N frames (`hold - N` lets go; `press` releases for a frame, which stops a
+  bike); hl_drive.pos() reads negative coords and names an off-table map CREDITS (the save block holds junk mid-credits).
+  REGRESSION (cur134/135, scripts /home/claude/play/x8 = x7 pointed at the new ROM): NEW GAME to the Requiem at 3x, both
+  endings' postgames, every log line the same as x7's; ch11 (League -> credits -> epilogue) failed once on a pos read
+  during the credits (harness), passed on the rerun. Harness lessons: ch12 saves are at GAME SPEED 3x (setvar 0x40F9 0
+  for timing tests); warps can land the player on a wreck cell (no bike there); `talk` can leave the FIFO one reply behind.
 - Done: GRAPHICS NOTES (Dec 2026): docs/ashen_requiem/GRAPHICS.md = the short art-only version of these notes (look and
   colours, GBA size/palette rules, tints and day/night, palette tags in use, which generator owns which art, run-order
   rules, bringing in AI-tool art), about 8 KB so it fits in a paste. Keep it in step when art conventions change.

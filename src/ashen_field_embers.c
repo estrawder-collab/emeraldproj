@@ -1292,3 +1292,120 @@ void AshenUncaughtMarkUpdate(void)
         n++;
     }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ashen Requiem: TRAINERS STILL STANDING (round 43). A trainer who would still battle you (sight trainer, flag not set)
+// carries a small ember pip over their head, so a route's unbeaten trainers are easy to find. The trainerbattle is found
+// the way trainer_see.c finds it (the script dry-run up to its first effect), so a script that branches on the story
+// answers for the current state. Buried trainers stay hidden. Tag 0x1189: not a decor tag, but it spawns only while the
+// decor budget has room. Called from OverworldBasic.
+#include "battle_setup.h"
+#include "battle_pyramid.h"
+#include "script.h"
+#include "trainer_hill.h"
+#include "constants/script_commands.h"
+#include "constants/trainer_types.h"
+
+#define TAG_ASHEN_TRAINER_PIP 0x1189
+#define MAX_TRAINER_PIPS 8
+
+static const u32 sTrainerPipGfx[] = {
+    0x00000000, 0x00011000, 0x00122100, 0x01233210, 0x01233210, 0x00122100, 0x00011000, 0x00000000,
+};
+static const u16 sTrainerPipPal[16] = {RGB(0, 0, 0), RGB(6, 4, 3), RGB(28, 11, 4), RGB(31, 25, 12)};
+static const struct SpriteSheet sTrainerPipSheet = {sTrainerPipGfx, sizeof(sTrainerPipGfx), TAG_ASHEN_TRAINER_PIP};
+static const struct SpritePalette sTrainerPipPalette = {sTrainerPipPal, TAG_ASHEN_TRAINER_PIP};
+
+static bool32 AshenTrainerStillStanding(u32 objectEventId)
+{
+    struct ObjectEvent *obj = &gObjectEvents[objectEventId];
+    const u8 *script;
+    struct ScriptContext ctx;
+    if (!obj->active || obj->invisible || obj->isPlayer || obj->spriteId >= MAX_SPRITES
+     || (obj->trainerType != TRAINER_TYPE_NORMAL && obj->trainerType != TRAINER_TYPE_SEE_ALL_DIRECTIONS)
+     || AshenIsOtherMapObject(obj) || InTrainerHill() || InBattlePyramid())
+        return FALSE;
+    script = GetObjectEventScriptPointerByObjectEventId(objectEventId);
+    if (script == NULL)
+        return FALSE;
+    if (!RunScriptImmediatelyUntilEffect(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE | SCREFF_TRAINERBATTLE, script, &ctx))
+        return FALSE;
+    if (*ctx.scriptPtr != SCR_OP_TRAINERBATTLE)
+        return FALSE;
+    return !GetTrainerFlagFromScriptPointer(ctx.scriptPtr);
+}
+
+static void SpriteCB_TrainerPip(struct Sprite *sprite)
+{
+    struct ObjectEvent *obj = &gObjectEvents[sprite->uObj];
+    struct Sprite *os;
+    // the pip only follows here; AshenTrainerPipUpdate re-checks the trainer's flag every 32 frames
+    if ((u16)sprite->uGfx != obj->graphicsId || !obj->active || obj->invisible || obj->spriteId >= MAX_SPRITES)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    os = &gSprites[obj->spriteId];
+    sprite->invisible = os->invisible;
+    sprite->x = os->x;
+    sprite->y = os->y - GetObjectEventGraphicsInfo(obj->graphicsId)->height / 2 + 7;
+    sprite->x2 = os->x2;
+    sprite->y2 = os->y2 + ((++sprite->uTime & 32) ? -1 : 0);
+}
+
+static const struct SpriteTemplate sTrainerPipTemplate = {
+    .tileTag = TAG_ASHEN_TRAINER_PIP,
+    .paletteTag = TAG_ASHEN_TRAINER_PIP,
+    .oam = &sUncaughtOam,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_TrainerPip,
+};
+
+static u8 sTrainerPipTimer;
+
+void AshenTrainerPipUpdate(void)
+{
+    u32 i, j, n = 0;
+    u8 spriteId;
+    u8 want[OBJECT_EVENTS_COUNT];
+    if (++sTrainerPipTimer < 32)
+        return;
+    sTrainerPipTimer = 0;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        want[i] = AshenTrainerStillStanding(i);
+    for (j = 0; j < MAX_SPRITES; j++)
+    {
+        if (!gSprites[j].inUse || gSprites[j].callback != SpriteCB_TrainerPip)
+            continue;
+        if (!want[gSprites[j].uObj])
+            DestroySprite(&gSprites[j]);
+        else
+            n++, want[gSprites[j].uObj] = 2;   // already marked
+    }
+    for (i = 0; i < OBJECT_EVENTS_COUNT && n < MAX_TRAINER_PIPS; i++)
+    {
+        if (want[i] != 1)
+            continue;
+        if (!AshenDecorHasRoom())
+            return;
+        if (GetSpriteTileStartByTag(TAG_ASHEN_TRAINER_PIP) == 0xFFFF && LoadSpriteSheet(&sTrainerPipSheet) == 0)
+            return;
+        if (IndexOfSpritePaletteTag(TAG_ASHEN_TRAINER_PIP) == 0xFF)
+        {
+            if (LoadSpritePalette(&sTrainerPipPalette) == 0xFF)
+                return;
+            UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_TRAINER_PIP));
+        }
+        spriteId = CreateSpriteUnchecked(&sTrainerPipTemplate, -32, -32, 0);
+        if (spriteId == MAX_SPRITES)
+            return;
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        gSprites[spriteId].uObj = i;
+        gSprites[spriteId].uGfx = gObjectEvents[i].graphicsId;
+        gSprites[spriteId].uTime = i * 7;
+        SpriteCB_TrainerPip(&gSprites[spriteId]);
+        n++;
+    }
+}
