@@ -2322,6 +2322,7 @@ static void ChangePage(u8 taskId, s8 delta)
         return;
 
     PlaySE(SE_SELECT);
+    AshenHideBaseOverlay(); // Ashen Requiem: leaving the skills page from the BASE view left its window on the next page
     ClearPageWindowTilemaps(sMonSummaryScreen->currPageIndex);
     currPageIndex = sMonSummaryScreen->currPageIndex += delta;
     data[0] = 0;
