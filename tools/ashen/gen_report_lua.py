@@ -48,11 +48,24 @@ for line in open('charmap.txt', encoding='utf-8'):
         charmap[int(m.group(2), 16)] = m.group(1)
 charmap[0x00] = ' '
 
-species = {}
+# Species numbers, read the way the compiler reads the enum: a member with no value is the one before + 1 (the
+# Cinderhall species in the custom range are written like that), and a member can be set to an earlier member.
+species, spvalue, spnext = {}, {}, -1
 for line in open('include/constants/species.h'):
-    m = re.match(r'\s+(SPECIES_\w+)\s*=\s*(\d+),', line)
-    if m:
-        species.setdefault(int(m.group(2)), m.group(1))
+    m = re.match(r'\s+(SPECIES_\w+)\s*(?:=\s*(\w+)\s*)?,', line)
+    if not m:
+        continue
+    if m.group(2) is None:
+        spnext += 1
+    elif m.group(2).isdigit():
+        spnext = int(m.group(2))
+    elif m.group(2) in spvalue:
+        spnext = spvalue[m.group(2)]
+    else:
+        continue
+    spvalue[m.group(1)] = spnext
+    if m.group(1) not in ('SPECIES_CUSTOM_START', 'SPECIES_CUSTOM_END'):
+        species.setdefault(spnext, m.group(1))
 spname = {}
 import glob
 for fn in glob.glob('src/data/pokemon/species_info/*.h'):
