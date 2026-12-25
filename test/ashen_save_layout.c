@@ -96,6 +96,32 @@ TEST("Ashen save: Pokedex numbers above 1032 use SaveBlock2's spare bytes and mo
     FreeSnapshot(&snap);
 }
 
+TEST("Ashen save: OHMERON and VOLEMBER, the first species past number 1032, keep their flags in SaveBlock2")
+{
+    struct Snapshot snap;
+    u32 ohmeron = SpeciesToNationalPokedexNum(SPECIES_OHMERON), volember = SpeciesToNationalPokedexNum(SPECIES_VOLEMBER);
+
+    EXPECT_EQ(SpeciesToNationalPokedexNum(SPECIES_VITRELK), ASHEN_LEGACY_DEX_NUMBERS);     // 1032: the last one in SaveBlock1
+    EXPECT_EQ(ohmeron, ASHEN_LEGACY_DEX_NUMBERS + 1);
+    EXPECT_EQ(volember, ASHEN_LEGACY_DEX_NUMBERS + 2);
+    ClearDexData();
+    TakeSnapshot(&snap);
+    GetSetPokedexFlag(ohmeron, FLAG_SET_SEEN);
+    GetSetPokedexFlag(volember, FLAG_SET_SEEN);
+    GetSetPokedexFlag(volember, FLAG_SET_CAUGHT);
+    // these two bits are in players' saves from now on: bit 0 = OHMERON, bit 1 = VOLEMBER
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[0], 0x03);
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[0], 0x02);
+    EXPECT(GetSetPokedexFlag(ohmeron, FLAG_GET_SEEN));
+    EXPECT(!GetSetPokedexFlag(ohmeron, FLAG_GET_CAUGHT));
+    EXPECT(GetSetPokedexFlag(volember, FLAG_GET_CAUGHT));
+    EXPECT_EQ(GetNationalPokedexCount(FLAG_GET_SEEN), 2);
+    EXPECT_EQ(GetNationalPokedexCount(FLAG_GET_CAUGHT), 1);
+    EXPECT(memcmp(snap.sb1, gSaveBlock1Ptr, sizeof(struct SaveBlock1)) == 0);
+    EXPECT(memcmp(snap.sb3, gSaveBlock3Ptr, sizeof(struct SaveBlock3)) == 0);
+    FreeSnapshot(&snap);
+}
+
 TEST("Ashen save: a Pokedex number with no room is read as unseen and never written")
 {
     struct Snapshot snap;

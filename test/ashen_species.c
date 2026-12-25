@@ -4,6 +4,7 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "constants/cries.h"
+#include "constants/moves.h"
 
 // Ashen Requiem: the Cinderhall species (the custom range of include/constants/species.h).
 // One run per species: everything the game looks up for a POKeMON has to be there, so a half-added species
@@ -72,6 +73,21 @@ TEST("Ashen species: every Cinderhall species has all of its data")
     // its EGG is a Cinderhall species too (itself, or the first stage of its own line)
     EXPECT_GT(GetEggSpecies(species), SPECIES_CUSTOM_START);
     EXPECT_LT(GetEggSpecies(species), SPECIES_CUSTOM_END);
+}
+
+TEST("Ashen species: each one can be taught a TM (PROTECT) and nothing outside its list")
+{
+    enum Species species = SPECIES_NONE;
+
+    for (enum Species i = SPECIES_CUSTOM_START + 1; i < SPECIES_CUSTOM_END; i++)
+        PARAMETRIZE_LABEL("ID:%d - %S", i, GetSpeciesName(i)) { species = i; }
+
+    if (species == SPECIES_NONE)
+        return;
+
+    // the party menu asks exactly this when a TM is used from the BAG (CanTeachMove, src/party_menu.c)
+    EXPECT(CanLearnTeachableMove(species, MOVE_PROTECT));
+    EXPECT(!CanLearnTeachableMove(species, MOVE_SKETCH));
 }
 
 TEST("Ashen species: no two Cinderhall species share a Pokedex number")

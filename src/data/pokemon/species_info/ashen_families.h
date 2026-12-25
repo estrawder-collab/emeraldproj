@@ -359,6 +359,291 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .teachableLearnset = sBeaconchTeachableLearnset,
     },
 
+    [SPECIES_STRAWISP] =
+    {
+        .baseHP        = 60,
+        .baseAttack    = 60,
+        .baseDefense   = 55,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_FIRE),
+        .catchRate = 90,
+        .expYield = 152,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_CHLOROPHYLL, ABILITY_FLASH_FIRE, ABILITY_MAGICIAN },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Strawisp"),
+        .cryId = CRY_STRAWISP,
+        .natDexNum = NATIONAL_DEX_STRAWISP,
+        .categoryName = _("Chaff"),
+        .height = 6,
+        .weight = 42,
+        .description = COMPOUND_STRING(
+            "Farmers on WITHERED WALK swear nobody\n"
+            "tied it: the last straw of the harvest\n"
+            "got up and walked off. Its tail has\n"
+            "smouldered ever since the ASHFALL."),
+        .pokemonScale = 529,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Strawisp,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_H_JUMPS,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Strawisp,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 4,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Strawisp,
+        .shinyPalette = gMonShinyPalette_Strawisp,
+        .iconSprite = gMonIcon_Strawisp,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(1, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Strawisp)
+        OVERWORLD(
+            sPicTable_Strawisp,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Strawisp,
+            gShinyOverworldPalette_Strawisp
+        )
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // a fox: it keeps an eye on you from the stubble
+        .levelUpLearnset = sStrawispLevelUpLearnset,
+        .teachableLearnset = sStrawispTeachableLearnset,
+    },
+
+    [SPECIES_VITRELK] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 65,
+        .baseDefense   = 100,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 85,
+        .types = MON_TYPES(TYPE_ROCK, TYPE_FAIRY),
+        .catchRate = 75,
+        .expYield = 158,
+        .evYield_Defense = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_CLEAR_BODY, ABILITY_SAND_VEIL, ABILITY_MAGIC_BOUNCE },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Vitrelk"),
+        .cryId = CRY_VITRELK,
+        .natDexNum = NATIONAL_DEX_VITRELK,
+        .categoryName = _("Glass Antler"),
+        .height = 11,
+        .weight = 340,
+        .description = COMPOUND_STRING(
+            "Its antlers are glass the ASHFALL fused\n"
+            "from the sand of the GLASSFIELDS. They\n"
+            "ring in the wind, and herds find one\n"
+            "another by the sound in an ash storm."),
+        .pokemonScale = 299,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Vitrelk,
+        .frontPicSize = MON_COORDS_SIZE(40, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 26),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_GLOW_BLUE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Vitrelk,
+        .backPicSize = MON_COORDS_SIZE(48, 64),
+        .backPicYOffset = 4,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
+        .palette = gMonPalette_Vitrelk,
+        .shinyPalette = gMonShinyPalette_Vitrelk,
+        .iconSprite = gMonIcon_Vitrelk,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(4, 9, SHADOW_SIZE_M)
+        FOOTPRINT(Vitrelk)
+        OVERWORLD(
+            sPicTable_Vitrelk,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Vitrelk,
+            gShinyOverworldPalette_Vitrelk
+        )
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // a deer: it bolts when you come close
+        .levelUpLearnset = sVitrelkLevelUpLearnset,
+        .teachableLearnset = sVitrelkTeachableLearnset,
+    },
+
+    [SPECIES_OHMERON] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 60,
+        .baseDefense   = 80,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 110,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FLYING),
+        .catchRate = 60,
+        .expYield = 168,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_STATIC, ABILITY_BIG_PECKS, ABILITY_VOLT_ABSORB },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Ohmeron"),
+        .cryId = CRY_OHMERON,
+        .natDexNum = NATIONAL_DEX_OHMERON,
+        .categoryName = _("Pylon"),
+        .height = 16,
+        .weight = 415,
+        .description = COMPOUND_STRING(
+            "It roosts where the grid went dark, on\n"
+            "legs like pylons. The spark it dangles\n"
+            "from its beak lures prey, and is the only\n"
+            "light PYLON WALK has had in eight years."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 319,
+        .trainerOffset = 3,
+        .frontPic = gMonFrontPic_Ohmeron,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 18),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_FLASH_YELLOW,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Ohmeron,
+        .backPicSize = MON_COORDS_SIZE(40, 64),
+        .backPicYOffset = 4,
+        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
+        .palette = gMonPalette_Ohmeron,
+        .shinyPalette = gMonShinyPalette_Ohmeron,
+        .iconSprite = gMonIcon_Ohmeron,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(7, 9, SHADOW_SIZE_M)
+        FOOTPRINT(Ohmeron)
+        OVERWORLD(
+            sPicTable_Ohmeron,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Ohmeron,
+            gShinyOverworldPalette_Ohmeron
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // a heron: it stands and fishes, whoever walks by
+        .levelUpLearnset = sOhmeronLevelUpLearnset,
+        .teachableLearnset = sOhmeronTeachableLearnset,
+    },
+
+    [SPECIES_VOLEMBER] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 70,
+        .baseDefense   = 60,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 60,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
+        .catchRate = 190,
+        .expYield = 104,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_PICKUP, ABILITY_FLAME_BODY, ABILITY_CHEEK_POUCH },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Volember"),
+        .cryId = CRY_VOLEMBER,
+        .natDexNum = NATIONAL_DEX_VOLEMBER,
+        .categoryName = _("Soot"),
+        .height = 4,
+        .weight = 60,
+        .description = COMPOUND_STRING(
+            "It nests under the sleepers of the OLD\n"
+            "RAIL BRIDGE and keeps one coal alive on\n"
+            "its tail. The signalmen used to let a\n"
+            "VOLEMBER sleep by the stove in winter."),
+        .pokemonScale = 793,
+        .pokemonOffset = 20,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Volember,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_JUMPS_SMALL,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Volember,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 4,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_Volember,
+        .shinyPalette = gMonShinyPalette_Volember,
+        .iconSprite = gMonIcon_Volember,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(-4, 10, SHADOW_SIZE_M)
+        FOOTPRINT(Volember)
+        OVERWORLD(
+            sPicTable_Volember,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Volember,
+            gShinyOverworldPalette_Volember
+        )
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // it is drawn to anything warm: it comes up to you
+        .levelUpLearnset = sVolemberLevelUpLearnset,
+        .teachableLearnset = sVolemberTeachableLearnset,
+    },
+
 #ifdef __INTELLISENSE__
 };
 #endif

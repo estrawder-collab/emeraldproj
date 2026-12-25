@@ -8,10 +8,16 @@ the custom range at the end of `include/constants/species.h`.
 | name | species id | Pokedex no. | type | where | first build |
 | --- | --- | --- | --- | --- | --- |
 | MOURNAVEN, the Vigil POKeMON | 1573 | 1026 | Ghost / Flying | Hollow Road, new-row places 12 and 13 (4% + 4%, lv 44-45) | Build 47 |
-| PAPYRE, the Lantern POKeMON | 1574 | 1027 | Bug / Fire | Old Highway, places 12 and 13 (lv 32-33) | not in a kit yet |
-| EMBADGER, the Hollow Log POKeMON | 1575 | 1028 | Ground / Fire | Hollow Wood, places 12 and 13 (lv 44-45) | not in a kit yet |
-| PURRVEIL, the Lens POKeMON | 1576 | 1029 | Steel / Normal | Spire Road, places 12 and 13 (lv 56-57) | not in a kit yet |
-| BEACONCH, the Lighthouse POKeMON | 1577 | 1030 | Water / Electric | Floodgate Road, places 12 and 13 (lv 38-39) | not in a kit yet |
+| PAPYRE, the Lantern POKeMON | 1574 | 1027 | Bug / Fire | Old Highway, places 12 and 13 (lv 32-33) | Build 47 |
+| EMBADGER, the Hollow Log POKeMON | 1575 | 1028 | Ground / Fire | Hollow Wood, places 12 and 13 (lv 44-45) | Build 47 |
+| PURRVEIL, the Lens POKeMON | 1576 | 1029 | Steel / Normal | Spire Road, places 12 and 13 (lv 56-57) | Build 47 |
+| BEACONCH, the Lighthouse POKeMON | 1577 | 1030 | Water / Electric | Floodgate Road, places 12 and 13 (lv 38-39) | Build 47 |
+| STRAWISP, the Chaff POKeMON | 1578 | 1031 | Grass / Fire | Withered Walk, places 12 and 13 (lv 20-21) | not in a kit yet |
+| VITRELK, the Glass Antler POKeMON | 1579 | 1032 | Rock / Fairy | Glassfields, places 12 and 13 (lv 27-28) | not in a kit yet |
+| OHMERON, the Pylon POKeMON | 1580 | 1033 | Electric / Flying | Pylon Walk, places 12 and 13 (lv 51-52) | not in a kit yet |
+| VOLEMBER, the Soot POKeMON | 1581 | 1034 | Fire / Normal | Old Rail Bridge, places 12 and 13 (lv 12-13) | not in a kit yet |
+
+("Build 47" = the tester kit of 24 Dec 2026, which had not gone out to testers when this was written.)
 
 MOURNAVEN: 72 / 58 / 66 / 98 / 86 / 90 (470), Cursed Body / Insomnia, hidden Flame Body, catch rate 75, 0.6 m,
 3.4 kg, no evolution, egg groups Flying + Amorphous. A crow in an ash shawl with an ember at its chest that perches
@@ -35,6 +41,27 @@ The four of 24 Dec 2026 (all single-stage, names and numbers first drafts; HP / 
 - BEACONCH: 90 / 50 / 110 / 95 / 90 / 30 (465), Shell Armor / Illuminate, hidden Lightning Rod, 1.1 m, 62.0 kg, egg
   groups Water 3 + Mineral. A snail whose shell is a lighthouse. It ignores the player; second frame: the lamp
   flashes with two beams and the snail blinks. Shiny: a sea-green lighthouse on a sand-pink snail.
+
+The second four of 24 Dec 2026 (same rules; their back views were drawn from the fronts the same way):
+
+- STRAWISP: 60 / 60 / 55 / 95 / 75 / 110 (455), Chlorophyll / Flash Fire, hidden Magician, 0.6 m, 4.2 kg, egg groups
+  Field + Grass. A fox of bundled straw and twine whose tail tip smoulders. It watches the player from the stubble;
+  second frame: the embers flare and throw sparks. Shiny: fresh green hay, cold blue embers.
+- VITRELK: 80 / 65 / 100 / 90 / 85 / 50 (470), Clear Body / Sand Veil, hidden Magic Bounce, 1.1 m, 34.0 kg, egg groups
+  Field + Mineral. A fawn-coloured stag with antlers and hooves of blast glass. It bolts from the player; second
+  frame: the antlers catch the light (`ANIM_GLOW_BLUE`). Shiny: an ash-grey coat under amber glass.
+- OHMERON: 75 / 60 / 80 / 110 / 80 / 80 (485), Static / Big Pecks, hidden Volt Absorb, 1.6 m, 41.5 kg, egg group
+  Flying. A plump slate-blue bird on steel-lattice legs with an insulator on its back and a spark dangling from its
+  beak on a wire. It ignores the player; second frame: the spark bursts and a charge runs down the cable
+  (`ANIM_FLASH_YELLOW`). Shiny: rust-red paint, a cold blue spark. Taller than the trainer: on the Pokedex size page
+  the trainer is the one scaled down (`trainer_scale` 319), as the engine does for every tall species.
+- VOLEMBER: 75 / 70 / 60 / 60 / 60 / 95 (420), Pickup / Flame Body, hidden Cheek Pouch, 0.4 m, 6.0 kg, egg group
+  Field. A chubby vole that keeps one coal alive on its tail. The first Cinderhall species a new game meets (badge 2's
+  route) and an early Flame Body for the farmhouse nursery; it walks up to the player. Second frame: the flame flares
+  and spits sparks. Shiny: an ash-grey coat, a cold blue flame.
+
+OHMERON (1033) and VOLEMBER (1034) are the first Pokedex numbers past the old limit of 1032: their seen / caught
+flags live in SaveBlock2's extra bytes (`docs/ashen_requiem/save_layout.md`).
 
 ## Where they live: the new row of land places
 
@@ -92,7 +119,14 @@ MOURNAVEN was added by its own folder of scripts (`tools/ashen/species/mournaven
 
 Picture placement in `species.py`: `front_y` / `back_y` = 63 minus the lowest drawn row (a few more for `back_y`
 sinks the feet behind the message box); `shadow` = (feet centre x - 32, lowest row + elevation - 52, size);
-`pokemon_scale` = 256 x picture height / (46 x height in metres), which draws 1 m as 46 pixels on the Pokedex size page.
+`pokemon_scale` = 256 x picture height / (46 x height in metres), which draws 1 m as 46 pixels on the Pokedex size
+page, and `pokemon_offset` is about (lowest row - 32) x (1 - 256 / scale) + (63 - lowest row) - 2 (then look at the
+page). A species taller than about 1.4 m keeps `pokemon_scale` 256 and shrinks the trainer instead
+(`trainer_scale` = 256 x 46 x height / picture height).
+
+Pokedex text: four lines of at most 42 characters AND 224 pixels (`add_species.py` measures them; wide capitals
+add up fast). A draft made on a coloured backdrop can come back with rim pixels in the wrong hue: fold them into
+the right colours in `art.py` before the palette is made (`clean_back` in strawisp / vitrelk).
 
 | what | where |
 | --- | --- |
@@ -126,9 +160,10 @@ west for east), and the second frame of each is made by `step()` / small edits i
 ## Checks after adding or changing one
 
 1. Build. The lock in `src/save.c` says so if the room ran out or an older species moved.
-2. `make check TESTS="Ashen species"` (every Cinderhall species has all of its data) and
+2. `make check TESTS="Ashen species"` (every Cinderhall species has all of its data, and the question the party
+   menu asks when a TM is used from the BAG is answered yes for PROTECT and no for a move outside its list) and
    `make check TESTS="Ashen save"`; the engine's own species-wide tests are in `test/species.c`, `test/daycare.c`,
-   `test/text.c` (name widths) and `test/battle/front_anim.c`.
+   `test/text.c` (name widths and the Pokedex page) and `test/battle/front_anim.c`.
 3. `python3 tools/ashen/check_save_layout.py`.
 4. In the game: meet it on the map, fight it, catch it (Pokedex registration page), Pokedex list / area / cry /
    size pages, party icon, summary pages, follower, its back picture, shiny, a TM from the bag.

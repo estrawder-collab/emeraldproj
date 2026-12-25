@@ -7,8 +7,9 @@ import sys, os, wave, importlib.util
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-REPO = args[0] if args and os.path.isdir(args[0]) else os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-NAMES = [a for a in args if not os.path.isdir(a)]
+def is_repo(d): return os.path.isfile(os.path.join(d, 'include', 'constants', 'species.h'))   # a species name can be a folder too
+REPO = args[0] if args and is_repo(args[0]) else os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+NAMES = [a for a in args if not is_repo(a)]
 CR = os.path.join(REPO, 'sound', 'direct_sound_samples', 'cries')
 RATE = 10512
 

@@ -2560,6 +2560,10 @@ enum PokemonCry
     CRY_EMBADGER, // Ashen Requiem
     CRY_PURRVEIL, // Ashen Requiem
     CRY_BEACONCH, // Ashen Requiem
+    CRY_STRAWISP, // Ashen Requiem
+    CRY_VITRELK, // Ashen Requiem
+    CRY_OHMERON, // Ashen Requiem
+    CRY_VOLEMBER, // Ashen Requiem
     CRY_COUNT,
 };
 

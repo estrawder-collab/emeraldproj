@@ -8,8 +8,9 @@ are inside saved POKeMON, so nothing that has been played may move (docs/ashen_r
 import sys, os, re, json, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-REPO = args[0] if args and os.path.isdir(args[0]) else os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-NAMES = [a for a in args if not os.path.isdir(a)]
+def is_repo(d): return os.path.isfile(os.path.join(d, 'include', 'constants', 'species.h'))   # a species name can be a folder too
+REPO = args[0] if args and is_repo(args[0]) else os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+NAMES = [a for a in args if not is_repo(a)]
 
 def rd(p): return open(os.path.join(REPO, p), encoding='utf-8').read()
 def wr(p, s):
@@ -22,6 +23,15 @@ def edit(p, marker, fn):
 def once(s, old, new):
     assert s.count(old) == 1, (old[:70], s.count(old))
     return s.replace(old, new)
+def px_width(text):
+    """a line's width in FONT_NORMAL, as the Pokedex page draws it (224 at most: test "Species dex entries fit")"""
+    if not hasattr(px_width, 'w'):
+        px_width.w = [int(v) for v in re.findall(r'\d+', re.search(r'gFontNormalLatinGlyphWidths\[\] = \{(.*?)\};', rd('src/fonts.c'), re.S).group(1))]
+        px_width.cm = {}
+        for line in rd('charmap.txt').split('\n'):
+            m = re.match(r"'(.+)'\s*=\s*([0-9A-Fa-f]{2})\s*$", line.strip())
+            if m: px_width.cm.setdefault("'" if m.group(1) == "\\'" else m.group(1), int(m.group(2), 16))
+    return sum(px_width.w[px_width.cm[c]] if c in px_width.cm else 6 for c in text)
 def load(name):
     spec = importlib.util.spec_from_file_location('species_' + name, os.path.join(HERE, name, 'species.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
@@ -107,6 +117,7 @@ def add(name):
     assert not missing, ('no such move', missing)
     assert sp['level_up'][0][0] == 1, 'needs a move at level 1 (a wild one must never be left with none)'
     assert len(sp['description']) == 4 and all(len(l) <= 42 for l in sp['description']), [len(l) for l in sp['description']]
+    assert all(px_width(l) <= 224 for l in sp['description']), ('a Pokedex line is wider than the page', [px_width(l) for l in sp['description']])
     assert len(N) <= 12 and len(sp['category']) <= 12
     for f in ('anim_front.png', 'back.png', 'normal.pal', 'shiny.pal', 'icon.png', 'footprint.png', 'overworld.png',
               'overworld_normal.pal', 'overworld_shiny.pal'):

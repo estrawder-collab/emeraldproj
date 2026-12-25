@@ -36892,6 +36892,16 @@
                 "min_level": 14,
                 "max_level": 15,
                 "species": "SPECIES_ELEKID"
+              },
+              {
+                "min_level": 12,
+                "max_level": 13,
+                "species": "SPECIES_VOLEMBER"
+              },
+              {
+                "min_level": 12,
+                "max_level": 13,
+                "species": "SPECIES_VOLEMBER"
               }
             ]
           },
@@ -37066,6 +37076,16 @@
                 "min_level": 22,
                 "max_level": 22,
                 "species": "SPECIES_GLOOM"
+              },
+              {
+                "min_level": 20,
+                "max_level": 21,
+                "species": "SPECIES_STRAWISP"
+              },
+              {
+                "min_level": 20,
+                "max_level": 21,
+                "species": "SPECIES_STRAWISP"
               }
             ]
           },
@@ -37240,6 +37260,16 @@
                 "min_level": 29,
                 "max_level": 29,
                 "species": "SPECIES_LARVESTA"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_VITRELK"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_VITRELK"
               }
             ]
           },
@@ -38192,6 +38222,16 @@
                 "min_level": 52,
                 "max_level": 53,
                 "species": "SPECIES_ALTARIA"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_OHMERON"
+              },
+              {
+                "min_level": 51,
+                "max_level": 52,
+                "species": "SPECIES_OHMERON"
               }
             ]
           },

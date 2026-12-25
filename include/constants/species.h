@@ -1697,6 +1697,10 @@ enum __attribute__((packed)) Species
     SPECIES_EMBADGER, // Ashen Requiem: the hollow-log badger (Cinderhall original)
     SPECIES_PURRVEIL, // Ashen Requiem: the camera cat (Cinderhall original)
     SPECIES_BEACONCH, // Ashen Requiem: the lighthouse snail (Cinderhall original)
+    SPECIES_STRAWISP, // Ashen Requiem: the chaff fox (Cinderhall original)
+    SPECIES_VITRELK, // Ashen Requiem: the glass stag (Cinderhall original)
+    SPECIES_OHMERON, // Ashen Requiem: the pylon heron (Cinderhall original)
+    SPECIES_VOLEMBER, // Ashen Requiem: the soot vole (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

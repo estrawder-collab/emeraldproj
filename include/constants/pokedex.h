@@ -1045,12 +1045,16 @@ enum NationalDexOrder
     NATIONAL_DEX_EMBADGER, // Ashen Requiem
     NATIONAL_DEX_PURRVEIL, // Ashen Requiem
     NATIONAL_DEX_BEACONCH, // Ashen Requiem
+    NATIONAL_DEX_STRAWISP, // Ashen Requiem
+    NATIONAL_DEX_VITRELK, // Ashen Requiem
+    NATIONAL_DEX_OHMERON, // Ashen Requiem
+    NATIONAL_DEX_VOLEMBER, // Ashen Requiem
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_BEACONCH // Ashen Requiem: was PECHARUNT
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_VOLEMBER // Ashen Requiem: was PECHARUNT
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE

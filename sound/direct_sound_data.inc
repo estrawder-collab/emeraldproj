@@ -8768,6 +8768,30 @@ Cry_Beaconch:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/beaconch.bin"
 .endif
+
+	.align 2
+Cry_Strawisp:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strawisp.bin"
+.endif
+
+	.align 2
+Cry_Vitrelk:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/vitrelk.bin"
+.endif
+
+	.align 2
+Cry_Ohmeron:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/ohmeron.bin"
+.endif
+
+	.align 2
+Cry_Volember:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/volember.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

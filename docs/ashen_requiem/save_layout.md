@@ -80,12 +80,25 @@ Pinned so far:
 | species | id | Pokedex no. | first build |
 | --- | --- | --- | --- |
 | MOURNAVEN | 1573 | 1026 | Build 47 |
+| PAPYRE | 1574 | 1027 | Build 47 |
+| EMBADGER | 1575 | 1028 | Build 47 |
+| PURRVEIL | 1576 | 1029 | Build 47 |
+| BEACONCH | 1577 | 1030 | Build 47 |
+| STRAWISP | 1578 | 1031 | not in a kit yet |
+| VITRELK | 1579 | 1032 | not in a kit yet |
+| OHMERON | 1580 | 1033 | not in a kit yet (the first number in SaveBlock2's extra flags) |
+| VOLEMBER | 1581 | 1034 | not in a kit yet |
+
+`tools/ashen/species/add_species.py` writes a species' line into the lock as soon as it is added, so that test ROMs
+handed to the owner are covered too.
 
 ## History
 
 - Build 46: the baseline.
-- Build 47: the first Cinderhall species, MOURNAVEN. No saved field moved (Build 46 saves load as they are);
-  `SPECIES_EGG` became 1574.
+- Build 47: the first Cinderhall species: MOURNAVEN, then PAPYRE, EMBADGER, PURRVEIL and BEACONCH in the kit of
+  24 Dec 2026. No saved field moved (Build 46 saves load as they are); `SPECIES_EGG` became 1578.
+- After that kit: STRAWISP, VITRELK, OHMERON, VOLEMBER (`SPECIES_EGG` 1582). OHMERON and VOLEMBER are the first to
+  use the extra Pokedex flags in SaveBlock2.
 - Crow test ROM (24 Dec 2026, one private copy, before this layout): SaveBlock3's search-level array had one entry
   more, which put the DexNav chain counter one byte later, and an EGG in an older Hall of Fame record was shown as
   the crow. Its saves load in later builds; the chain counter can start from a leftover number once.
