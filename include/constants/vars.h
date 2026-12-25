@@ -139,7 +139,7 @@
 #define VAR_ASHEN_FOSSILS                                0x406B // Ashen Requiem: fossil kinds revived (bits 0-10)
 #define VAR_ASHEN_DECOR                                  0x406C // Ashen Requiem: flat decor (2 bits per spot)
 #define VAR_ASHEN_DECOR_OWNED                            0x406D // Ashen Requiem: flat decor bought (3 bits per spot)
-#define VAR_ASHEN_TOGGLES                                0x406E // Ashen Requiem: bit 0 = Geiger counter on
+#define VAR_ASHEN_TOGGLES                                0x406E // Ashen Requiem: bit 0 = Geiger counter on, bit 1 = Repel Censer lit, bit 2 = met HAWSER (gen_newcomers.py)
 #define VAR_ROUTE116_STATE                               0x406F
 #define VAR_ASHEN_REBUILD                                0x406F // Ashen Requiem: Old Cinderhall rebuilt (points 0-12 in ¥100, stage paid 13-15; vanilla Route 116 only)
 #define VAR_ASHEN_RAID_WEEK                              0x4070 // Ashen Requiem: the Core titan, week of the last clear + 1

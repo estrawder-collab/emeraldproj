@@ -244,4 +244,9 @@ if __name__ == '__main__':
     names = NAMES or [d for d in os.listdir(HERE) if os.path.exists(os.path.join(HERE, d, 'species.py'))]
     for n in sorted(names, key=lambda n: load(n)['id']):      # in id order: each goes after the one before
         add(n)
+    # HAWSER on SALTGATE's quay tells the player about every Cinderhall original: a new one needs its rumour
+    hawser = rd('tools/ashen/gen_newcomers.py') if os.path.isfile(os.path.join(REPO, 'tools/ashen/gen_newcomers.py')) else ''
+    quiet = [load(n)['const'] for n in names if "('%s'," % load(n)['const'] not in hawser]
+    if hawser and quiet:
+        print('NEXT: HAWSER has no rumour for %s: add a row to KINDS in tools/ashen/gen_newcomers.py and re-run it' % ', '.join(quiet))
     print('done')

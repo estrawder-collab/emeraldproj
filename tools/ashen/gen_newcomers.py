@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Ashen Requiem: HAWSER, the old mooring man of SALTGATE DOCKS, who logs the NEW creatures (re-runnable).
+
+Since the ASHFALL (the townsfolk's word; Halcyon says the INCIDENT, the Covenant the KINDLING) kinds of POKeMON that were
+in no book have been turning up in CINDERHALL: the Cinderhall originals of docs/ashen_requiem/cinderhall_species.md.
+HAWSER stands on the quay by the first tall grass a new game walks past (39,44: above the bollard at 39,45, beside the
+grass where BOLLERMIT lives) and talks about them:
+  - the first talk: who he is and what the new ones are (VAR_ASHEN_TOGGLES bit 2 = met him, so the introduction is
+    never skipped and never repeated);
+  - then, and on every later talk: how many kinds you have CAUGHT, and a rumour about the first kind you have not caught
+    whose home the story has opened (he describes the creature and says where; no species names, so a rename changes
+    nothing here);
+  - every open kind caught: "that's every one the boats have brought word of"; all of them: the last page of his book;
+  - after the Requiem one more line for the BURN or the SEAL.
+What is caught is read from the POKeDEX (getcaughtmon) and what is open from VAR_ASHEN_STORY, so nothing can get out of
+step; the one saved bit is a spare bit of a var that is in every save already (no save layout change).
+
+ADDING A SPECIES: give it a row in KINDS (story value from which its home can be reached, the rumour) and re-run; the
+script refuses to run while a Cinderhall original of include/constants/species.h has no row.
+Run it after gen_saltgate.py / gen_halls.py (they rewrite SALTGATE's people); then tools/ashen/check_text.py.
+The script sits between `@ >>> newcomers` / `@ <<< newcomers` in data/maps/SaltgateDocks/scripts.inc.
+"""
+import json, re, sys
+sys.path.insert(0, 'tools/ashen')
+import check_reach as cr
+import gen_letters as gl
+
+def text(label, paras):
+    """gen_letters' wrapper (33 characters a line), with {STR_VAR_1} measured as the two digits it prints"""
+    return gl.text(label, [q.replace('{STR_VAR_1}', '@@') for q in paras]).replace('@@', '{STR_VAR_1}')
+
+
+HOME, CELL, LID, GFX = 'SaltgateDocks', (39, 44), 'LOCALID_DOCKS_HAWSER', 'OBJ_EVENT_GFX_EXPERT_M'
+S, T = HOME + '_EventScript_Hawser', HOME + '_Text_Hawser'
+NONE = 255
+
+# species, VAR_ASHEN_STORY from which its home can be reached, the rumour (paragraphs; described, never named)
+KINDS = [
+    ('BOLLERMIT', 0, ['HAWSER: Start right here. The bollard crabs keep to that long grass by the quay.',
+                      'They\'ll come at you, slow and cross. Mind the claw.']),
+    ('VOLEMBER', 4, ['HAWSER: North of the gate, a vole black with soot nests under the OLD RAIL BRIDGE.',
+                     'Keeps a coal alive on its tail. Comes right up to anything warm.']),
+    ('STRAWISP', 7, ['HAWSER: A WITHERED WALK farmer swore to me the last straw of his harvest got up and walked off.',
+                     'A fox of chaff, tail still smouldering. It watches you from the stubble.']),
+    ('VITRELK', 11, ['HAWSER: The GLASSFIELDS ring in an ash storm. Stags, they say, with antlers of glass.',
+                     'They bolt if you come close. Tread soft.']),
+    ('STOKROAK', 13, ['HAWSER: The KILN\'s furnace crews kept a toad by every hearth. Belly like a bellows.',
+                      'Some still sit in the FURNACE TUNNELS, minding the fires. They won\'t even look at you.']),
+    ('PAPYRE', 15, ['HAWSER: On the OLD HIGHWAY there\'s a moth with wings like newsprint and a belly that glows.',
+                    'It drifts toward any light. LANTERNROW\'s night shift reads by its glow.']),
+    ('BEACONCH', 20, ['HAWSER: Bargemen on the FLOODGATE canal steer by a snail. Lamp in its shell, turning all night.',
+                      'Look along the banks of FLOODGATE ROAD. It goes its own slow way.']),
+    ('MOURNAVEN', 23, ['HAWSER: Down HOLLOW ROAD a crow sits on the chalked lists of the dead and won\'t be moved.',
+                       'An ember in its chest. It\'ll watch you the whole way past.']),
+    ('EMBADGER', 23, ['HAWSER: In HOLLOW WOOD a badger wears a burnt log and waters the sprout on top every morning.',
+                      'Step too near that sprout and it comes for you. Slowly, mind.']),
+    ('NOCTALLY', 24, ['HAWSER: In the CATACOMBS under the OLD QUARTER a bat counts the dead in chalk. One stroke each.',
+                      'It flits off the moment it\'s seen. Bring a light.']),
+    ('OHMERON', 26, ['HAWSER: On PYLON WALK a heron stands on legs like pylons, a spark hanging from its beak.',
+                     'Only light that road\'s had in eight years. It won\'t even turn its head for you.']),
+    ('PURRVEIL', 30, ['HAWSER: On SPIRE ROAD there\'s a cat with a HALCYON lens for an eye. Never blinks.',
+                      'It turns to follow you. I\'d not ask who gets the pictures.']),
+    ('NEWTRON', 39, ['HAWSER: Word from GARDENSHADE. Pale newts sit in the CORE\'s old coolant, out in MIREWOOD.',
+                     'The water round them never warms. Sad-eyed things. They only watch.']),
+]
+
+INTRO = ['Forty years I\'ve made boats fast to this bollard. Now I count them every morning.',
+         'Two walked off into that grass last spring. Crabs had moved in. Rope and all.',
+         'Nobody saw the like before the ASHFALL. Now there\'s a new kind for every ruin, they say.',
+         'HAWSER\'s the name. The new ones go in my mooring book. Catch one and your name goes in beside it.']
+ALREADY = ['HAWSER: Hold on. {STR_VAR_1} of them caught already? Then your name goes in the book today.']
+NONE_CAUGHT = ['HAWSER: None of the new ones caught yet? They\'re scarce. One in a dozen, if that.']
+COUNT = ['HAWSER: {STR_VAR_1} of the new kinds caught, and your name beside each in my book.']
+NONE_YET = ['HAWSER: That\'s every one the boats have brought word of.',
+            'Go further up the line and come back. There\'s always another.']
+ALL = ['HAWSER: That\'s the lot. Every new kind in my book, and your name beside each.',
+       'Forty years I logged boats. Never thought the best page would be about crabs.']
+BURN = ['HAWSER: They burned the CORE and the new ones never flinched. Born out of worse, I suppose.']
+SEAL = ['HAWSER: The CORE\'s sealed and folk are coming home. The new ones aren\'t leaving, mind.',
+        'Good. They were here when nobody else was.']
+MET = ('VAR_ASHEN_TOGGLES', 2)        # a spare bit of a var every save already has
+
+
+def originals():
+    """every Cinderhall original, in id order"""
+    return re.findall(r'^\s*SPECIES_(\w+),\s*// Ashen Requiem: .*\(Cinderhall original\)', open('include/constants/species.h').read(), flags=re.M)
+
+
+def place():
+    """HAWSER on his cell: it has to be plain reachable paving, clear of other events and of trainer sight, and he must
+    not close anything off (every cell that could be reached before can still be reached)"""
+    j = cr.map_json(HOME)
+    j['object_events'] = [o for o in j['object_events'] if o.get('local_id') != LID]
+    cr._maps[HOME] = j
+    cr.check(HOME)
+    seen, good, ents, blocked = cr.check.last
+    L, beh = cr.layout(j['layout'])
+    before = {(x, y) for (x, y, z) in good}
+    x, y = CELL
+    assert CELL in before, 'HAWSER\'s cell %s cannot be reached' % (CELL,)
+    assert beh[CELL] == 'MB_NORMAL', beh[CELL]
+    for e in (j.get('warp_events') or []) + (j.get('coord_events') or []) + (j.get('bg_events') or []) + j['object_events']:
+        assert max(abs(e['x'] - x), abs(e['y'] - y)) > 1, ('too close to', e.get('local_id') or e.get('script') or e)
+    for o in j['object_events']:
+        if o.get('trainer_type', 'TRAINER_TYPE_NONE') == 'TRAINER_TYPE_NONE': continue
+        n = int(o.get('trainer_sight_or_berry_tree_id') or 0) + 1
+        assert not ((o['x'] == x and abs(o['y'] - y) <= n) or (o['y'] == y and abs(o['x'] - x) <= n)), ('in sight of', o.get('local_id'))
+    j['object_events'].append({'local_id': LID, 'graphics_id': GFX, 'x': x, 'y': y, 'elevation': L.get(x, y)[2],
+        'movement_type': 'MOVEMENT_TYPE_FACE_DOWN', 'movement_range_x': 0, 'movement_range_y': 0,
+        'trainer_type': 'TRAINER_TYPE_NONE', 'trainer_sight_or_berry_tree_id': '0', 'script': S, 'flag': '0'})
+    cr._maps[HOME] = j
+    cr.check(HOME)
+    after = {(a, b) for (a, b, z) in cr.check.last[1]}
+    assert before - after <= {CELL}, ('HAWSER closes off', sorted(before - after - {CELL})[:8])
+    open('data/maps/%s/map.json' % HOME, 'w').write(json.dumps(j, indent=2, ensure_ascii=False) + '\n')
+    print('%s at %d,%d (%d people on the map)' % (LID, x, y, len(j['object_events'])))
+
+
+def put_block(blk):
+    p = 'data/maps/%s/scripts.inc' % HOME
+    s = open(p).read()
+    s = re.sub(r'\n*@ >>> newcomers[^\n]*\n.*?@ <<< newcomers\n', '\n', s, flags=re.S)
+    open(p, 'w').write(s.rstrip('\n') + '\n\n@ >>> newcomers (tools/ashen/gen_newcomers.py)\n' + blk + '@ <<< newcomers\n')
+
+
+def main():
+    have, want = [k[0] for k in KINDS], originals()
+    assert sorted(have) == sorted(want) and len(set(have)) == len(have), \
+        'KINDS needs a row for: %s; has no species for: %s' % (sorted(set(want) - set(have)), sorted(set(have) - set(want)))
+    assert all(a[1] <= b[1] for a, b in zip(KINDS, KINDS[1:])), 'KINDS goes in the order the story opens the homes'
+    N = len(KINDS)
+    place()
+    met = '\tsetvar VAR_0x8005, %s\n\tsetvar VAR_0x8004, %d\n\tspecial AshenBit%%s\n' % MET
+    b = '''%(S)s::
+	lock
+	faceplayer
+	setvar VAR_0x8008, 0            @ kinds caught
+	setvar VAR_0x800A, %(NONE)d          @ the first kind not caught whose home the story has opened
+''' % {'S': S, 'NONE': NONE}
+    for i, (sp, story, _) in enumerate(KINDS):
+        b += '''	getcaughtmon SPECIES_%(sp)s
+	call_if_eq VAR_RESULT, TRUE, %(S)sCaught
+	call_if_eq VAR_RESULT, FALSE, %(S)sMiss%(i)d
+''' % {'S': S, 'sp': sp, 'i': i}
+    b += met % 'Test' + '''	goto_if_eq VAR_RESULT, FALSE, %(S)sIntro
+	goto_if_eq VAR_0x8008, %(N)d, %(S)sAll
+	goto_if_eq VAR_0x8008, 0, %(S)sNoneCaught
+	buffernumberstring STR_VAR_1, VAR_0x8008
+	msgbox %(T)sCount, MSGBOX_DEFAULT
+	goto %(S)sRumour
+
+%(S)sIntro::
+	msgbox %(T)sIntro, MSGBOX_DEFAULT
+''' % {'S': S, 'T': T, 'N': N} + met % 'Set' + '''	goto_if_eq VAR_0x8008, 0, %(S)sRumour
+	buffernumberstring STR_VAR_1, VAR_0x8008
+	msgbox %(T)sAlready, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8008, %(N)d, %(S)sAll
+	goto %(S)sRumour
+
+%(S)sNoneCaught::
+	msgbox %(T)sNoneCaught, MSGBOX_DEFAULT
+	goto %(S)sRumour
+
+%(S)sRumour::
+''' % {'S': S, 'T': T, 'N': N}
+    for i in range(N): b += '\tgoto_if_eq VAR_0x800A, %d, %sRumour%d\n' % (i, S, i)
+    b += '\tmsgbox %sNoneYet, MSGBOX_DEFAULT\n\tgoto %sCoda\n\n' % (T, S)
+    for i in range(N): b += '%sRumour%d::\n\tmsgbox %sRumour%d, MSGBOX_DEFAULT\n\tgoto %sCoda\n\n' % (S, i, T, i, S)
+    b += '''%(S)sAll::
+	msgbox %(T)sAll, MSGBOX_DEFAULT
+	goto %(S)sCoda
+
+%(S)sCoda::
+	goto_if_set FLAG_REQUIEM_BURN, %(S)sBurn
+	goto_if_set FLAG_REQUIEM_SEAL, %(S)sSeal
+	release
+	end
+
+%(S)sBurn::
+	msgbox %(T)sBurn, MSGBOX_DEFAULT
+	release
+	end
+
+%(S)sSeal::
+	msgbox %(T)sSeal, MSGBOX_DEFAULT
+	release
+	end
+
+%(S)sCaught::
+	addvar VAR_0x8008, 1
+	return
+
+''' % {'S': S, 'T': T}
+    for i, (sp, story, _) in enumerate(KINDS):
+        b += '%sMiss%d::\n\tgoto_if_ne VAR_0x800A, %d, %sReturn\n' % (S, i, NONE, S)
+        if story: b += '\tgoto_if_lt VAR_ASHEN_STORY, %d, %sReturn\n' % (story, S)
+        b += '\tsetvar VAR_0x800A, %d\n\treturn\n\n' % i
+    b += '%sReturn::\n\treturn\n\n' % S
+    b += text(T + 'Intro', INTRO) + text(T + 'Already', ALREADY) + text(T + 'NoneCaught', NONE_CAUGHT) + text(T + 'Count', COUNT)
+    b += text(T + 'NoneYet', NONE_YET) + text(T + 'All', ALL) + text(T + 'Burn', BURN) + text(T + 'Seal', SEAL)
+    for i, (sp, story, paras) in enumerate(KINDS): b += text(T + 'Rumour%d' % i, paras)
+    put_block(b)
+    print('HAWSER written: %d kinds' % N)
+
+
+if __name__ == '__main__':
+    main()

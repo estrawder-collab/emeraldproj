@@ -126,6 +126,40 @@ A new species takes nobody's place. Every land (grass) list has 18 places: the c
   in the game, MOURNAVEN's two places, that every Cinderhall species is met in a new row (8 rolls in a
   hundred) and in no classic place, and that its second place is not counted twice by type-drawing abilities.
 
+## Who tells the player about them: HAWSER
+
+HAWSER, the old mooring man, stands on SALTGATE DOCKS' quay at 39,44: above the bollard at 39,45 and beside the first
+tall grass a new game walks past, where BOLLERMIT lives (`tools/ashen/gen_newcomers.py`, re-runnable; the script sits
+between `@ >>> newcomers` / `@ <<< newcomers` in `data/maps/SaltgateDocks/scripts.inc`).
+
+- First talk: the bollards that walked off, "nobody saw the like before the ASHFALL" (the townsfolk's word for the
+  night the CORE went up), and his mooring book. `VAR_ASHEN_TOGGLES` bit 2 = met him, so the introduction is never
+  skipped and never repeated.
+- Every talk: how many of the new kinds the player has CAUGHT (the Pokedex flags, `getcaughtmon`), then a rumour about
+  the first kind not caught whose home the story has opened (`VAR_ASHEN_STORY` >= the row's number). He describes the
+  creature and says where; he never names it, so renaming a species changes nothing in his lines.
+- All open kinds caught: "that's every one the boats have brought word of". All of them: the last page of his book.
+  After the Requiem one more line for the BURN or the SEAL.
+
+| kind | rumour from story | kind | rumour from story |
+| --- | --- | --- | --- |
+| BOLLERMIT | 0 | MOURNAVEN | 23 |
+| VOLEMBER | 4 (north gate open) | EMBADGER | 23 |
+| STRAWISP | 7 | NOCTALLY | 24 |
+| VITRELK | 11 | OHMERON | 26 |
+| STOKROAK | 13 | PURRVEIL | 30 |
+| PAPYRE | 15 | NEWTRON | 39 (postgame) |
+| BEACONCH | 20 | | |
+
+`VAR_ASHEN_TOGGLES` is var 0x406E, which the engine also knows as FireRed's Safari Zone gate scene: `src/overworld.c`
+used to clear it on CONTINUE, Fly, Teleport, an escape rope and a whiteout whatever the build, so HAWSER introduced
+himself again after every load (and the Geiger counter and the Repel Censer, bits 0 and 1, went out). Fixed with
+`ResetSafariZoneEntranceScene` (FireRed builds only) and `test/ashen_toggles.c`. Before giving an Ashen var a number,
+look it up in `include/constants/vars_frlg.h` and grep `src/` for the FireRed name.
+
+No reward and no quest entry: he only talks. Checked headless in every state (`h1.py` in the owner's scratch
+folder): new game, crab caught with the gate shut and open, every rumour, the story gates, all thirteen, both endings.
+
 ## What never changes
 
 A species id and a Pokedex number are inside saved POKeMON and Pokedex flags. Once a build with the species has
@@ -202,6 +236,9 @@ west for east), and the second frame of each is made by `step()` / small edits i
 5. A generator that rewrites `src/data/wild_encounters.json` can drop it from its route: afterwards
    `make check TESTS="Ashen wild"` says so (every Cinderhall species must be met somewhere), and
    `python3 tools/ashen/species/add_species.py` puts back whatever is missing.
+6. Give it a rumour: a row in `KINDS` of `tools/ashen/gen_newcomers.py` (see HAWSER below), re-run that script,
+   then `python3 tools/ashen/check_text.py`. `add_species.py` ends with a NEXT line while one is missing, and
+   `gen_newcomers.py` refuses to run.
 
 The bug reporter (`tools/ashen/gen_report_lua.py`) reads the species list from the source, so new species show up
 by name in testers' reports without any change.
