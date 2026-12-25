@@ -1352,6 +1352,64 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   section updated. Not sent to testers. The opening (new game to the first badge) was played on the Build 47 code and
   on the kit ROM: no bug. Balance note for the owner: a SHROODLE starter's SCRATCH cannot hurt CORIN's LITWICK (ACID
   SPRAY does), and BOLLERMIT's Defence is high for level 5.
+- Done: THE BUG REPORTER IN REAL EMULATORS (25 Dec 2026, commit 70a6b63c). Until now AshenReport.lua had only run
+  against a mocked API. mGBA 0.10.2 and 0.11.0 and BizHawk 2.11.1 / 2.9.1 (on Mono) run in the workspace
+  (`tools/ashen/realemu/`: README.md, mg.py, bz.py, `kitcheck.py LUA [mgba|bizhawk|both]`). Found: the L+R+SELECT
+  combo also pressed those buttons in the game (L first = you RAN from a wild battle). Reporter v2
+  (`tools/ashen/report_template.lua`, gen_report_lua.py, AshenReport_HOW_TO_USE.txt) keeps a short ring of
+  in-memory savestates and goes back to just before the combo. kitcheck: ALL PASS on mGBA 0.10.2 / 0.11.0 and
+  BizHawk 2.11.1; BizHawk 2.9.1 passes the field checks; BizHawk 2.8 could not be run here (the guide should say
+  2.9 or newer). tools/ashen/AshenReport.lua in the repo is still the Build 47 kit's v1 file: regenerate it when
+  the kit is rebuilt.
+- Done: TEN MORE THAT GROW UP + THE NAMES-AND-STATS PASS (25 Dec 2026, commit b088ac47; release ROM SHA-1
+  f0584aa29ead83103fc3c1b8a7165a55f7f9ce88 = the owner's test ROM AshenRequiem-families-test.gba).
+  TEN MORE FAMILIES, each by level with one move learned on evolving: VITRELK -> VITRIARCH (1601, No. 1054, Lv 38,
+  MIRROR SHOT), SLAGAPACE -> FURNAPACE (1602, 1055, Lv 40, HEAT CRASH), STOKROAK -> SMELTOAD (1603, 1056, Lv 38,
+  SCORCHING SANDS), PAPYRE -> PYRIGAMI (1604, 1057, Lv 42, AIR SLASH), TREADILLO -> TREADNOUGHT (1605, 1058, Lv 42,
+  HIGH HORSEPOWER), BEACONCH -> PHAROPOD (1606, 1059, Lv 46, FLASH CANNON), GASKEEL -> MORAYDUCT (1607, 1060, Lv 48,
+  POISON JAB), MOURNAVEN -> LAMENTALON (1608, 1061, Lv 50, DARK PULSE), EMBADGER -> CHARBROCK (1609, 1062, Lv 50,
+  SUPERPOWER), NOCTALLY -> CHALKULA (1610, 1063, Lv 50, LEECH LIFE). Pinned in src/save.c (`SPECIES_EGG` is 1611).
+  Pokedex flags = bits 5-7 of SaveBlock2's third extra byte and bits 0-6 of the fourth (38 of 80 custom species,
+  31 of 96 extra numbers used). Ten stay single-stage: OHMERON, PURRVEIL, SCARABLOOM, NETTLEBUOY, SONANGLER,
+  NEWTRON, KLAXOWL, FERROCUR, HEARTHULK, REDACRANE.
+  THE PASS (the owner said: change both, show after; every number is a first draft and can be reversed): FIRST
+  FORMS are first stages now (totals 325-410 rising with their route, catch rate 90-190, Exp. 0.2 x total, 1 EV,
+  a rare held item at 5%); GROWN FORMS total 490-520 (the first four came down a little; Exp. 0.35 x total, 2
+  EVs); BOLLERMIT evolves at Lv 24 (was 22); the ten single-stage ones keep their numbers and get a rare held
+  item; PINGLER IS RENAMED SONANGLER (it was one letter from an existing name; id 1596 and No. 1049 unchanged, a
+  caught one keeps the old name as a nickname; folders, constants and cry renamed). A FAMILY SHARES ITS GROWTH
+  RATE, gender ratio and types (test): a POKeMON keeps its Exp. when it evolves. Nothing of this is in a save.
+  Before and after, per species: docs/ashen_requiem/cinderhall_species.md ("The names-and-stats pass").
+  TOOLS: `add_species.py --refresh [--check]` rewrites a species' data block, level-up list and teachable list
+  from its species.py (`--check` says "0 of 38 species differ" on a clean tree); new species.py keys `item_rare`,
+  `item_common`, `back_y_note`, `cry_drive` (lifts a cry that measures quiet: PAPYRE's and PURRVEIL's were under
+  95% of the stock cries); MOURNAVEN has a species.py too. cinderlib: holes / fill_holes, swapped, centred /
+  padded, headroom / rise (`step()` drops the top row of art that reaches row 0). Art: 24 Retro Diffusion
+  pictures, $2.40 (balance $17.56), the FIRST FORM as the one reference image; when the prompt also kept its pose
+  the result was nearly the reference again (tortoise, armadillo, snail rerolled with a new pose and feature).
+  HAWSER: gen_newcomers.py re-run (24 kinds, 14 with a grown form). TEAMS (gen_newcomer_teams.py, 49 swaps; a
+  row's leaving POKeMON may be a tuple): VANESSA's VITRIARCH (Floodgate Road), DORAN's FURNAPACE and MARIS's
+  MORAYDUCT (Pylon Walk), HOLM's CHARBROCK and ROOK's CHALKULA (Spire Road); the rematch teams of BRAM (SMELTOAD),
+  VESPER (PYRIGAMI), JUNO & TAL (PHAROPOD), OSRIC (LAMENTALON) and WREN (TREADNOUGHT). Story fights untouched.
+  Tests: `make check TESTS="Ashen"` (39; test/ashen_teams.c reads the evolution levels from the game's own data).
+  The wider engine run has the same six known failures as before (four text widths, two test-runner timeouts).
+  ROM: 96.3% of 32 MB used, 1.25 MB free.
+  Checked in play (dev + release ROMs): the ten as wild foes with their shinies, back pictures, summaries with
+  the BASE view, Pokedex and size pages, followers, all ten evolution scenes with the move learned and BOLLERMIT
+  at Lv 24, HAWSER at 23 and 24 kinds with ten kinds caught only as grown forms, the five route trainers,
+  VANESSA's mid-game rematch (her VITRIARCH came back at Lv 50), and by buttons on the release ROM: a save made
+  by the Build 47 kit ROM, a save with a BOLLERMIT ("Evolves at Lv24."), a dev save with three grown forms.
+  Cries were made without being heard (a third reel went to the owner: the ten, then PAPYRE and PURRVEIL).
+  NOT IN A KIT: the Build 47 kit is still ROM c5ac6101.
+  Harness lessons: clear a trainer's flag AFTER the warp to its map; a first form at Lv 47+ needs `wild 242 100`
+  (a Lv 100 BLISSEY) to gain a level in one battle; advw always forgets the first move, so a form that learns a
+  move at the level it evolves at can end without its evolution move (in play the player chooses); the fA save's
+  party is 3; `sed` on CLAUDE.md is refused even to read (use grep or the Read tool).
+- Tester kit Build 47 REBUILT A THIRD TIME (25 Dec 2026) = the release ROM above (SHA-1
+  f0584aa29ead83103fc3c1b8a7165a55f7f9ce88): the kit before + the ten new grown forms, the names-and-stats pass and
+  reporter v2. Patch AshenRequiem.bps 26,525,183 bytes, checked on the real clean Emerald ROM. tools/ashen/AshenReport.lua
+  = the kit's file. Guide, checklist and the changelog's Build 47 section updated (BizHawk 2.9 or newer). Not sent
+  to testers.
 - REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
   burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
   the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied
