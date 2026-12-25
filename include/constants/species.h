@@ -1701,6 +1701,10 @@ enum __attribute__((packed)) Species
     SPECIES_VITRELK, // Ashen Requiem: the glass stag (Cinderhall original)
     SPECIES_OHMERON, // Ashen Requiem: the pylon heron (Cinderhall original)
     SPECIES_VOLEMBER, // Ashen Requiem: the soot vole (Cinderhall original)
+    SPECIES_BOLLERMIT, // Ashen Requiem: the bollard crab (Cinderhall original)
+    SPECIES_STOKROAK, // Ashen Requiem: the bellows toad (Cinderhall original)
+    SPECIES_NOCTALLY, // Ashen Requiem: the chalk bat (Cinderhall original)
+    SPECIES_NEWTRON, // Ashen Requiem: the coolant newt (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

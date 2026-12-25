@@ -88,6 +88,10 @@ Pinned so far:
 | VITRELK | 1579 | 1032 | not in a kit yet |
 | OHMERON | 1580 | 1033 | not in a kit yet (the first number in SaveBlock2's extra flags) |
 | VOLEMBER | 1581 | 1034 | not in a kit yet |
+| BOLLERMIT | 1582 | 1035 | not in a kit yet |
+| STOKROAK | 1583 | 1036 | not in a kit yet |
+| NOCTALLY | 1584 | 1037 | not in a kit yet |
+| NEWTRON | 1585 | 1038 | not in a kit yet |
 
 `tools/ashen/species/add_species.py` writes a species' line into the lock as soon as it is added, so that test ROMs
 handed to the owner are covered too.
@@ -99,6 +103,8 @@ handed to the owner are covered too.
   24 Dec 2026. No saved field moved (Build 46 saves load as they are); `SPECIES_EGG` became 1578.
 - After that kit: STRAWISP, VITRELK, OHMERON, VOLEMBER (`SPECIES_EGG` 1582). OHMERON and VOLEMBER are the first to
   use the extra Pokedex flags in SaveBlock2.
+- Then BOLLERMIT, STOKROAK, NOCTALLY, NEWTRON (`SPECIES_EGG` 1586): Pokedex numbers 1035-1038, bits 2-5 of the
+  first extra flag byte (`test/ashen_save_layout.c` pins all six bits).
 - Crow test ROM (24 Dec 2026, one private copy, before this layout): SaveBlock3's search-level array had one entry
   more, which put the DexNav chain counter one byte later, and an EGG in an older Hall of Fame record was shown as
   the crow. Its saves load in later builds; the chain counter can start from a leftover number once.

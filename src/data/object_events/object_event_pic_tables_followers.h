@@ -6730,4 +6730,20 @@ static const struct SpriteFrameImage sPicTable_Volember[] = {
     overworld_ascending_frames(gObjectEventPic_Volember, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Bollermit[] = {
+    overworld_ascending_frames(gObjectEventPic_Bollermit, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Stokroak[] = {
+    overworld_ascending_frames(gObjectEventPic_Stokroak, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Noctally[] = {
+    overworld_ascending_frames(gObjectEventPic_Noctally, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Newtron[] = {
+    overworld_ascending_frames(gObjectEventPic_Newtron, 4, 4),
+};
+
 #endif //OW_POKEMON_OBJECT_EVENTS

@@ -8792,6 +8792,30 @@ Cry_Volember:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/volember.bin"
 .endif
+
+	.align 2
+Cry_Bollermit:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/bollermit.bin"
+.endif
+
+	.align 2
+Cry_Stokroak:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/stokroak.bin"
+.endif
+
+	.align 2
+Cry_Noctally:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/noctally.bin"
+.endif
+
+	.align 2
+Cry_Newtron:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/newtron.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

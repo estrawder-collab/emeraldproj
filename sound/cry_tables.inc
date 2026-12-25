@@ -2561,6 +2561,10 @@ gCryTable::
 	cry Cry_Vitrelk @ Ashen Requiem
 	cry Cry_Ohmeron @ Ashen Requiem
 	cry Cry_Volember @ Ashen Requiem
+	cry Cry_Bollermit @ Ashen Requiem
+	cry Cry_Stokroak @ Ashen Requiem
+	cry Cry_Noctally @ Ashen Requiem
+	cry Cry_Newtron @ Ashen Requiem
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5126,4 +5130,8 @@ gCryTable_Reverse::
 	cry_reverse Cry_Vitrelk @ Ashen Requiem
 	cry_reverse Cry_Ohmeron @ Ashen Requiem
 	cry_reverse Cry_Volember @ Ashen Requiem
+	cry_reverse Cry_Bollermit @ Ashen Requiem
+	cry_reverse Cry_Stokroak @ Ashen Requiem
+	cry_reverse Cry_Noctally @ Ashen Requiem
+	cry_reverse Cry_Newtron @ Ashen Requiem
 .endif @ P_CRIES_ENABLED

@@ -205,15 +205,19 @@ def add(name):
 
     # 8. where it lives: the first two free places of its home's NEW ROW of land places (4% + 4%; it takes nobody's
     #    place, the classic twelve stay as they are: docs/ashen_requiem/cinderhall_species.md)
-    home, lo, hi = sp['home']
-    def wild(s):
+    #    `home` = (map, lowest level, highest level); `homes` = several of them, for a species that lives on two
+    #    floors of one place or in a postgame area whose list changes with the ending (the SEAL ending reads the
+    #    unused Route 115 / 119 / 116 entries for North Reach / Mirewood / Old Cinderhall, src/wild_encounter.c)
+    for home, lo, hi in (sp.get('homes') or (sp['home'],)):
+        s = rd('src/data/wild_encounters.json')
         assert '"classic_slots"' in s, 'this build has no new row of land places'
+        assert s.count('"map": "%s"' % home) == 1, (home, 'is in the wild lists %d times' % s.count('"map": "%s"' % home))
         a = s.index('"map": "%s"' % home); b = s.index(']', s.index('"mons"', s.index('"land_mons"', a)))
+        if 'SPECIES_%s"' % C in s[a:b]: print('  already: src/data/wild_encounters.json (%s)' % home); continue
         n = s[a:b].count('"species"'); assert 12 <= n <= 16, (home, n, 'land places')
         e = ',\n              {\n                "min_level": %d,\n                "max_level": %d,\n                "species": "SPECIES_%s"\n              }' % (lo, hi, C)
         end = s.rindex('}', a, b) + 1
-        return s[:end] + e * 2 + s[end:]
-    edit('src/data/wild_encounters.json', 'SPECIES_%s"' % C, wild)
+        wr('src/data/wild_encounters.json', s[:end] + e * 2 + s[end:]); print('  edited : src/data/wild_encounters.json (%s)' % home)
     json.loads(rd('src/data/wild_encounters.json'))
 
     # 9. its cry (sample: sound/direct_sound_samples/cries/<folder>.wav, made by make_cries.py)

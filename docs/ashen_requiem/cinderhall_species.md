@@ -16,6 +16,10 @@ the custom range at the end of `include/constants/species.h`.
 | VITRELK, the Glass Antler POKeMON | 1579 | 1032 | Rock / Fairy | Glassfields, places 12 and 13 (lv 27-28) | not in a kit yet |
 | OHMERON, the Pylon POKeMON | 1580 | 1033 | Electric / Flying | Pylon Walk, places 12 and 13 (lv 51-52) | not in a kit yet |
 | VOLEMBER, the Soot POKeMON | 1581 | 1034 | Fire / Normal | Old Rail Bridge, places 12 and 13 (lv 12-13) | not in a kit yet |
+| BOLLERMIT, the Mooring POKeMON | 1582 | 1035 | Water / Steel | Saltgate Docks, places 12 and 13 (lv 5-6) | not in a kit yet |
+| STOKROAK, the Bellows POKeMON | 1583 | 1036 | Fire / Ground | Furnace Tunnels, places 12 and 13 (lv 27-28) | not in a kit yet |
+| NOCTALLY, the Tally POKeMON | 1584 | 1037 | Ghost / Rock | Catacombs B1F and B2F, places 12 and 13 (lv 45-46) | not in a kit yet |
+| NEWTRON, the Coolant POKeMON | 1585 | 1038 | Ice / Poison | Mirewood (postgame), both endings' lists, places 12 and 13 (lv 67-68) | not in a kit yet |
 
 ("Build 47" = the tester kit of 24 Dec 2026, which had not gone out to testers when this was written.)
 
@@ -62,6 +66,34 @@ The second four of 24 Dec 2026 (same rules; their back views were drawn from the
 
 OHMERON (1033) and VOLEMBER (1034) are the first Pokedex numbers past the old limit of 1032: their seen / caught
 flags live in SaveBlock2's extra bytes (`docs/ashen_requiem/save_layout.md`).
+
+The third four of 24 Dec 2026 (same rules; they fill the wild areas of the main story that had no Cinderhall
+species yet, and the first postgame one):
+
+- BOLLERMIT: 65 / 80 / 100 / 40 / 70 / 45 (400), Shell Armor / Sticky Hold, hidden Tough Claws, 0.5 m, 38.0 kg, egg
+  group Water 3. A slate-blue hermit crab that lives in an iron mooring bollard, rope and all, with a cargo-hook
+  claw. The first Cinderhall species a new game meets (Saltgate Docks). It chases the player, slowly; second frame:
+  the hook snaps up and the eyes blink. Shiny: a red crab, the bollard green with verdigris. The back draft came
+  with a rust-brown bollard: `clean_back()` in its `art.py` repaints it in the front's slate.
+- STOKROAK: 100 / 70 / 80 / 100 / 75 / 45 (470), Flash Fire / White Smoke, hidden Steam Engine, 0.9 m, 52.0 kg, egg
+  groups Water 1 + Field. A fat toad whose belly is a blacksmith's bellows with a brass pipe. It ignores the
+  player; second frame: the pipe's mouth glows and sparks burst (`ANIM_GROW_VIBRATE`). Shiny: moss-green leather,
+  pewter fittings, blue sparks.
+- NOCTALLY: 70 / 90 / 70 / 70 / 70 / 105 (475), Levitate, hidden Infiltrator, 0.7 m, 3.1 kg, egg groups Flying +
+  Mineral. A charcoal bat that keeps the tally of the dead in chalk (the 412). Ghost / Rock with Levitate, not
+  Ghost / Flying: MOURNAVEN lives next door with that typing. It flees the player; it hovers in battle
+  (`elevation` 6); second frame: a fresh stroke on each wing and its eyes light up. Shiny: the negative, a
+  chalk-white bat that writes in charcoal.
+- NEWTRON: 105 / 60 / 80 / 100 / 100 / 60 (505), Liquid Ooze / Ice Body, hidden Regenerator, 1.0 m, 28.0 kg, egg
+  groups Water 1 + Amorphous. A pale, mopey newt from the coolant Halcyon drained into Mirewood. Ice / Poison.
+  It watches the player; second frame: a slow blink and a drop of coolant off a gill. Shiny: rose-pink spots and
+  gills.
+
+A species with more than one home has `homes=((map, lowest, highest), ...)` in its `species.py` instead of
+`home=`: NOCTALLY lives on both Catacombs floors, and NEWTRON is in `MAP_MIREWOOD` (the Burn ending's list) and in
+`MAP_ROUTE119` (the unused vanilla entry Mirewood reads after the Seal, `GetCurrentMapWildMonHeaderId`). A species
+for North Reach or Old Cinderhall needs the same pair (`MAP_ROUTE115` / `MAP_ROUTE116`). Saltgate Docks has only
+nine kinds in its classic twelve, so its DexNav keeps two rows and BOLLERMIT is simply the tenth icon.
 
 ## Where they live: the new row of land places
 

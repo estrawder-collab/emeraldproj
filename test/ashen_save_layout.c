@@ -122,6 +122,33 @@ TEST("Ashen save: OHMERON and VOLEMBER, the first species past number 1032, keep
     FreeSnapshot(&snap);
 }
 
+TEST("Ashen save: BOLLERMIT, STOKROAK, NOCTALLY and NEWTRON take the next four extra flags")
+{
+    static const u16 sSpecies[] = {SPECIES_BOLLERMIT, SPECIES_STOKROAK, SPECIES_NOCTALLY, SPECIES_NEWTRON};
+    static const u8 sBitsSoFar[] = {0x04, 0x0C, 0x1C, 0x3C};  // bit 2 = BOLLERMIT ... bit 5 = NEWTRON
+    struct Snapshot snap;
+    u32 i;
+
+    ClearDexData();
+    TakeSnapshot(&snap);
+    for (i = 0; i < ARRAY_COUNT(sSpecies); i++)
+    {
+        u32 number = SpeciesToNationalPokedexNum(sSpecies[i]);
+
+        EXPECT_EQ(number, ASHEN_LEGACY_DEX_NUMBERS + 3 + i);    // 1035-1038
+        GetSetPokedexFlag(number, FLAG_SET_SEEN);
+        GetSetPokedexFlag(number, FLAG_SET_CAUGHT);
+        // these bits are in players' saves from now on
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[0], sBitsSoFar[i]);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[0], sBitsSoFar[i]);
+        EXPECT(GetSetPokedexFlag(number, FLAG_GET_CAUGHT));
+    }
+    EXPECT_EQ(GetNationalPokedexCount(FLAG_GET_CAUGHT), 4);
+    EXPECT(memcmp(snap.sb1, gSaveBlock1Ptr, sizeof(struct SaveBlock1)) == 0);
+    EXPECT(memcmp(snap.sb3, gSaveBlock3Ptr, sizeof(struct SaveBlock3)) == 0);
+    FreeSnapshot(&snap);
+}
+
 TEST("Ashen save: a Pokedex number with no room is read as unseen and never written")
 {
     struct Snapshot snap;

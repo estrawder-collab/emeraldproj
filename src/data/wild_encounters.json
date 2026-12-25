@@ -3518,6 +3518,16 @@
                 "min_level": 70,
                 "max_level": 71,
                 "species": "SPECIES_DHELMISE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_NEWTRON"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_NEWTRON"
               }
             ]
           },
@@ -36718,6 +36728,16 @@
                 "min_level": 7,
                 "max_level": 8,
                 "species": "SPECIES_LARVESTA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 6,
+                "species": "SPECIES_BOLLERMIT"
+              },
+              {
+                "min_level": 5,
+                "max_level": 6,
+                "species": "SPECIES_BOLLERMIT"
               }
             ]
           },
@@ -37389,6 +37409,16 @@
                 "min_level": 29,
                 "max_level": 30,
                 "species": "SPECIES_TRUBBISH"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_STOKROAK"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_STOKROAK"
               }
             ]
           },
@@ -38044,6 +38074,16 @@
                 "min_level": 47,
                 "max_level": 48,
                 "species": "SPECIES_SPIRITOMB"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_NOCTALLY"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_NOCTALLY"
               }
             ]
           },
@@ -38133,6 +38173,16 @@
                 "min_level": 47,
                 "max_level": 48,
                 "species": "SPECIES_SPIRITOMB"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_NOCTALLY"
+              },
+              {
+                "min_level": 45,
+                "max_level": 46,
+                "species": "SPECIES_NOCTALLY"
               }
             ]
           },
@@ -39075,6 +39125,16 @@
                 "min_level": 70,
                 "max_level": 71,
                 "species": "SPECIES_MUK_ALOLA"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_NEWTRON"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_NEWTRON"
               }
             ]
           },

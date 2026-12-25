@@ -644,6 +644,288 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .teachableLearnset = sVolemberTeachableLearnset,
     },
 
+    [SPECIES_BOLLERMIT] =
+    {
+        .baseHP        = 65,
+        .baseAttack    = 80,
+        .baseDefense   = 100,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_WATER, TYPE_STEEL),
+        .catchRate = 150,
+        .expYield = 110,
+        .evYield_Defense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_3),
+        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_STICKY_HOLD, ABILITY_TOUGH_CLAWS },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Bollermit"),
+        .cryId = CRY_BOLLERMIT,
+        .natDexNum = NATIONAL_DEX_BOLLERMIT,
+        .categoryName = _("Mooring"),
+        .height = 5,
+        .weight = 380,
+        .description = COMPOUND_STRING(
+            "It moves into an iron bollard when its\n"
+            "shell gets tight, rope and all. SALTGATE\n"
+            "dockers moor small boats to the big ones\n"
+            "and pay them in fish heads."),
+        .pokemonScale = 590,
+        .pokemonOffset = 18,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Bollermit,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 5,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_H_SLIDE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Bollermit,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Bollermit,
+        .shinyPalette = gMonShinyPalette_Bollermit,
+        .iconSprite = gMonIcon_Bollermit,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(4, 6, SHADOW_SIZE_L)
+        FOOTPRINT(Bollermit)
+        OVERWORLD(
+            sPicTable_Bollermit,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_BUG,
+            sAnimTable_Following,
+            gOverworldPalette_Bollermit,
+            gShinyOverworldPalette_Bollermit
+        )
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // grumpy: it scuttles after whoever walks on its quay, and never fast
+        .levelUpLearnset = sBollermitLevelUpLearnset,
+        .teachableLearnset = sBollermitTeachableLearnset,
+    },
+
+    [SPECIES_STOKROAK] =
+    {
+        .baseHP        = 100,
+        .baseAttack    = 70,
+        .baseDefense   = 80,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_GROUND),
+        .catchRate = 75,
+        .expYield = 160,
+        .evYield_HP = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_FIELD),
+        .abilities = { ABILITY_FLASH_FIRE, ABILITY_WHITE_SMOKE, ABILITY_STEAM_ENGINE },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Stokroak"),
+        .cryId = CRY_STOKROAK,
+        .natDexNum = NATIONAL_DEX_STOKROAK,
+        .categoryName = _("Bellows"),
+        .height = 9,
+        .weight = 520,
+        .description = COMPOUND_STRING(
+            "One breath from its bellows belly brings\n"
+            "coals to white heat. The KILN's furnace\n"
+            "crews kept one by every hearth and paid\n"
+            "it in warm slag to sleep on."),
+        .pokemonScale = 328,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Stokroak,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 22),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Stokroak,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_GROW,
+        .palette = gMonPalette_Stokroak,
+        .shinyPalette = gMonShinyPalette_Stokroak,
+        .iconSprite = gMonIcon_Stokroak,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(4, 7, SHADOW_SIZE_L)
+        FOOTPRINT(Stokroak)
+        OVERWORLD(
+            sPicTable_Stokroak,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Stokroak,
+            gShinyOverworldPalette_Stokroak
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // it sits by the heat and minds its fire
+        .levelUpLearnset = sStokroakLevelUpLearnset,
+        .teachableLearnset = sStokroakTeachableLearnset,
+    },
+
+    [SPECIES_NOCTALLY] =
+    {
+        .baseHP        = 70,
+        .baseAttack    = 90,
+        .baseDefense   = 70,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_GHOST, TYPE_ROCK),
+        .catchRate = 75,
+        .expYield = 162,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_LEVITATE, ABILITY_NONE, ABILITY_INFILTRATOR },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Noctally"),
+        .cryId = CRY_NOCTALLY,
+        .natDexNum = NATIONAL_DEX_NOCTALLY,
+        .categoryName = _("Tally"),
+        .height = 7,
+        .weight = 31,
+        .description = COMPOUND_STRING(
+            "It keeps the count of the dead in chalk,\n"
+            "one stroke each, on the CATACOMBS' walls.\n"
+            "The tally under the OLD QUARTER stops at\n"
+            "four hundred and twelve."),
+        .pokemonScale = 374,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Noctally,
+        .frontPicSize = MON_COORDS_SIZE(64, 48),
+        .frontPicYOffset = 8,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 14),
+            ANIMCMD_FRAME(1, 30),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SLIDE_WOBBLE,
+        .enemyMonElevation = 6,
+        .backPic = gMonBackPic_Noctally,
+        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicYOffset = 11,
+        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
+        .palette = gMonPalette_Noctally,
+        .shinyPalette = gMonShinyPalette_Noctally,
+        .iconSprite = gMonIcon_Noctally,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 9, SHADOW_SIZE_M)
+        FOOTPRINT(Noctally)
+        OVERWORLD(
+            sPicTable_Noctally,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Noctally,
+            gShinyOverworldPalette_Noctally
+        )
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // it flits off down the gallery when it is seen
+        .levelUpLearnset = sNoctallyLevelUpLearnset,
+        .teachableLearnset = sNoctallyTeachableLearnset,
+    },
+
+    [SPECIES_NEWTRON] =
+    {
+        .baseHP        = 105,
+        .baseAttack    = 60,
+        .baseDefense   = 80,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 100,
+        .types = MON_TYPES(TYPE_ICE, TYPE_POISON),
+        .catchRate = 45,
+        .expYield = 175,
+        .evYield_HP = 1,
+        .evYield_SpDefense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_LIQUID_OOZE, ABILITY_ICE_BODY, ABILITY_REGENERATOR },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Newtron"),
+        .cryId = CRY_NEWTRON,
+        .natDexNum = NATIONAL_DEX_NEWTRON,
+        .categoryName = _("Coolant"),
+        .height = 10,
+        .weight = 280,
+        .description = COMPOUND_STRING(
+            "HALCYON drained the CORE's coolant into\n"
+            "MIREWOOD, and within a year these pale\n"
+            "newts were sitting in it. The water\n"
+            "around one never warms, even in summer."),
+        .pokemonScale = 284,
+        .pokemonOffset = 6,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Newtron,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 5,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 24),
+            ANIMCMD_FRAME(1, 26),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Newtron,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_SHRINK_GROW,
+        .palette = gMonPalette_Newtron,
+        .shinyPalette = gMonShinyPalette_Newtron,
+        .iconSprite = gMonIcon_Newtron,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(2, 6, SHADOW_SIZE_L)
+        FOOTPRINT(Newtron)
+        OVERWORLD(
+            sPicTable_Newtron,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Newtron,
+            gShinyOverworldPalette_Newtron
+        )
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // it turns its head to follow you and does nothing else
+        .levelUpLearnset = sNewtronLevelUpLearnset,
+        .teachableLearnset = sNewtronTeachableLearnset,
+    },
+
 #ifdef __INTELLISENSE__
 };
 #endif
