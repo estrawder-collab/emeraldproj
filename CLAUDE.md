@@ -1255,7 +1255,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Embadger 23, Noctally 24, Ohmeron 26, Purrveil 30, Newtron 39, Klaxowl 39, Ferrocur 39; a route's second creature
   is told only once its first is caught); he describes each creature and never names it, so a rename changes nothing.
   All open ones caught: "that's every one the boats have brought word of"; all of them: the last page; + a BURN / SEAL line after
-  the Requiem. No reward, no journal entry. A NEW SPECIES NEEDS A ROW IN KINDS (the script refuses to run without it;
+  the Requiem. His reward, ledger line and medal came later (see THE FOUR THAT GROW UP below); a grown form shares
+  its first form's row in KINDS. A NEW SPECIES NEEDS A ROW IN KINDS (the script refuses to run without it;
   add_species.py prints a NEXT line). Script between `@ >>> newcomers` / `@ <<< newcomers` in SaltgateDocks/scripts.inc.
   Harness: a release ROM has no "free" flag (hl reads it from the harness struct), so read the screen instead
   (parchment share of the message-box area: `has_box` in the scratch r3.py); 300 frames a box at MID text speed.
@@ -1313,6 +1314,44 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   builds the same ROM. The tester changelog page has its Build 47 section (25 Dec 2026: the 24 by place in two tables,
   then New / Handy / Fixed / Kit). START HERE.txt lists the 24 by place. Not sent to testers. Still open: the reporter
   has never run in a real BizHawk or mGBA; cries never heard.
+- Done: THE FOUR THAT GROW UP, HAWSER'S REWARD, THE NEW KINDS ON TEAMS (25 Dec 2026, commits 69252b3d, 36af7586,
+  07068d7e, pushed). The four kinds a player meets first evolve by level: BOLLERMIT -> CAPSTANCER (1597, No. 1050,
+  Water/Steel) at Lv 22 with ANCHOR SHOT, VOLEMBER -> MARMOLDER (1598, No. 1051, Fire/Normal) at Lv 28 with FIRE PUNCH,
+  STRAWISP -> STUBBLAZE (1599, No. 1052, Grass/Fire) at Lv 34 with MYSTICAL FIRE, TOPIARCHIN -> MAZEQUILL (1600,
+  No. 1053, Grass/Ground) at Lv 36 with HORN LEECH. Names / stats / levels first drafts, pinned in src/save.c
+  (`SPECIES_EGG` is 1601). Pokedex flags = bits 1-4 of SaveBlock2's third extra byte (28 of 80 custom species, 21 of 96
+  extra numbers used). A grown form has no wild home and hatches as its first form. In its species.py:
+  `evolves_from=(BASE_CONST, level)` and a level-0 move first in the level-up list (learned on evolving);
+  `add_species.py` adds the `.evolutions` line to the first form. cinderlib: `flare()` (a second frame from flame
+  pixels), `best_icon()` (the menu-icon palette with the least error). Art: $0.90 in Retro Diffusion (four fronts, four
+  backs, one reroll: the first marmot front had flames on its head and back, too close to an existing POKeMON).
+  HAWSER counts KINDS (24): a kind is in his book once its first OR grown form is caught (`AshenNewcomersCount`,
+  src/ashen_newcomers.c; the list src/data/ashen_newcomers.h is written by gen_newcomers.py). With all 24 he gives the
+  OVAL CHARM once (VAR_ASHEN_TOGGLES bit 3 = paid). FIELD JOURNAL: ledger line THE NEW KINDS (special
+  AshenNewcomersCaught), medal 69 MOORING BOOK.
+  TEAMS: `tools/ashen/gen_newcomer_teams.py` (re-runnable; RUN IT AFTER ANY TRAINER GENERATOR, like
+  gen_npc_portraits.py) swaps one POKeMON on 44 teams: 21 route trainers on or beside each creature's home (first forms
+  near home, grown forms on later routes, none in the opening chapter), 12 postgame-area trainers (one in each ending's
+  cast; the Undertow's two have full sets), the ten leaders' rematch teams + WREN (full sets; OSRIC's MOURNAVEN is
+  Sassy for his Trick Room). STORY FIGHTS ARE NOT TOUCHED. A mid-game rematch raises a first form past its level and it
+  comes back evolved. Tests: `make check TESTS="Ashen"` (37); test/ashen_teams.c compiles the game's real teams from
+  src/data/trainers.h (a test build has its own small gTrainers). Harness: hl `script 4` plays the cry of the species
+  in VAR_0x8004 with the music faded out. Checked in play (dev + release ROMs): the four evolution scenes with the move
+  learned, fronts / backs / shinies / Pokedex pages / followers, HAWSER at 23 and 24 kinds, the ledger line, the medal,
+  DALE, MARCEL, CORM, SKIFF, DEX's rematch, DALE's mid-game rematch. Cries were made without being heard (two cry
+  reels went to the owner: the 24, and the four grown forms). Harness lessons: the fA test save is STORY 23 (set var
+  0x408B to 39 and an ending flag for postgame tests; clear FLAG_HIDE_DEX_IN_GYM 0x2B to find DEX in his gym; give a
+  lv 100 lead before a rematch); the summary drops its "Evolves at" line when "<Nature> nature, met at LvN," is wider
+  than 140 px (Bashful and other long names).
+- Tester kit Build 47 REBUILT AGAIN (25 Dec 2026) = ROM of commit dda0c455 (SHA-1
+  c5ac6101bab3fd6fb9e7cf322056a60d3318eef3): the kit above + the four grown forms, HAWSER's reward and the teams. Patch
+  AshenRequiem.bps 26,397,377 bytes, checked on the real clean Emerald ROM (RomPatcher.js strict mode and
+  `make_bps.py --apply` give the kit ROM byte for byte). A Build 46 save and a save made by the earlier Build 47 kit ROM
+  both load. tools/ashen/AshenReport.lua = the kit's file (commit dda0c455). Checklist: 415 lines (it had stopped at
+  ROUND 32; 53 lines added for ROUNDS 33-44, Builds 46-47 and this round); tester guide and the changelog's Build 47
+  section updated. Not sent to testers. The opening (new game to the first badge) was played on the Build 47 code and
+  on the kit ROM: no bug. Balance note for the owner: a SHROODLE starter's SCRATCH cannot hurt CORIN's LITWICK (ACID
+  SPRAY does), and BOLLERMIT's Defence is high for level 5.
 - REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
   burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
   the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied
