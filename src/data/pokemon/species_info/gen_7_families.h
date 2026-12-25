@@ -1883,8 +1883,8 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .weight = 2,
         .description = COMPOUND_STRING(
             "It senses the aura of flowers. It flies\n"
-            "straight to GARDENSHADE whenever something\n"
-            "blooms.\n"
+            "straight to GARDENSHADE whenever\n"
+            "something blooms.\n"
             ""),
         .pokemonScale = 682,
         .pokemonOffset = 24,
@@ -7588,8 +7588,8 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .weight = 222,
         .description = COMPOUND_STRING(
             "It hides in shadows and copies those it\n"
-            "watches. The CATACOMBS have deep shadows.\n"
-            "\n"
+            "watches. The CATACOMBS have deep\n"
+            "shadows.\n"
             ""),
         .pokemonScale = 365,
         .pokemonOffset = 12,

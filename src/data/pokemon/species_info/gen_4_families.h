@@ -4070,8 +4070,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 5,
         .weight = 19,
         .description = COMPOUND_STRING(
-            "It remembers and repeats sounds. Some here\n"
-            "repeat the siren that never went off.\n"
+            "It remembers and repeats sounds. Some\n"
+            "here repeat the siren that never went off.\n"
             "\n"
             ""),
         .pokemonScale = 432,
@@ -5302,8 +5302,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 13,
         .weight = 444,
         .description = COMPOUND_STRING(
-            "Croaks from the reeds of the MIREWOOD. Its\n"
-            "poison is potent.\n"
+            "Croaks from the reeds of the MIREWOOD.\n"
+            "Its poison is potent.\n"
             "\n"
             ""),
         .pokemonScale = 272,

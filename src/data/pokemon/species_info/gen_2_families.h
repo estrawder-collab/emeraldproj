@@ -603,8 +603,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .weight = 95,
         .description = COMPOUND_STRING(
             "Its jaws are strong enough to crush\n"
-            "anything. It chews on the BRINEWORKS pipes\n"
-            "for fun.\n"
+            "anything. It chews on the BRINEWORKS\n"
+            "pipes for fun.\n"
             ""),
         .pokemonScale = 487,
         .pokemonOffset = 20,
@@ -677,8 +677,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .weight = 250,
         .description = COMPOUND_STRING(
             "Once it bites, it won't let go. The\n"
-            "dockhands keep a safe distance and a spare\n"
-            "boot.\n"
+            "dockhands keep a safe distance and a\n"
+            "spare boot.\n"
             ""),
         .pokemonScale = 378,
         .pokemonOffset = 13,
@@ -1564,9 +1564,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 12,
         .weight = 225,
         .description = COMPOUND_STRING(
-            "Its light guides boats through the drowned\n"
-            "district at night. Found on the OLD RAIL\n"
-            "BRIDGE and FLOODGATE ROAD.\n"
+            "Its light guides boats through the\n"
+            "drowned district at night. Found on the\n"
+            "OLD RAIL BRIDGE and FLOODGATE ROAD.\n"
             ""),
         .pokemonScale = 269,
         .pokemonOffset = 6,
@@ -1639,8 +1639,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .weight = 15,
         .description = COMPOUND_STRING(
             "Its shell is said to be packed with\n"
-            "happiness. TEACHER HARTE keeps one for the\n"
-            "classroom.\n"
+            "happiness. TEACHER HARTE keeps one for\n"
+            "the classroom.\n"
             ""),
         .pokemonScale = 507,
         .pokemonOffset = 23,
@@ -1787,9 +1787,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 15,
         .weight = 380,
         .description = COMPOUND_STRING(
-            "Togekiss returned to CINDERHALL the spring\n"
-            "after the SEAL. Children say it brought\n"
-            "the rain.\n"
+            "Togekiss returned to CINDERHALL the\n"
+            "spring after the SEAL. Children say it\n"
+            "brought the rain.\n"
             ""),
         .pokemonScale = 268,
         .pokemonOffset = 2,
@@ -8564,9 +8564,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .weight = 2160,
         .description = COMPOUND_STRING(
             "Harbor crews say LUGIA circled the bay the\n"
-            "week before the ASHFALL and would not come\n"
-            "near the Spire. The harbormaster wrote it\n"
-            "down. Nobody read the log."),
+            "week before the ASHFALL and would not\n"
+            "come near the Spire. The harbormaster\n"
+            "wrote it down. Nobody read the log."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 721,

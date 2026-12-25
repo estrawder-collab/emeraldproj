@@ -2646,9 +2646,9 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 9,
         .weight = 105,
         .description = COMPOUND_STRING(
-            "It sends out sound waves that cheer people\n"
-            "up. The clinics would welcome a few.\n"
-            "\n"
+            "It sends out sound waves that cheer\n"
+            "people up. The clinics would welcome a\n"
+            "few.\n"
             ""),
         .pokemonScale = 338,
         .pokemonOffset = 8,
@@ -4524,8 +4524,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .weight = 180,
         .description = COMPOUND_STRING(
             "Schools of Basculin fight over the warm\n"
-            "outflow from the PURIFICATION TOWER. Found\n"
-            "on FLOODGATE ROAD and PYLON WALK.\n"
+            "outflow from the PURIFICATION TOWER.\n"
+            "Found on FLOODGATE ROAD and PYLON WALK.\n"
             ""),
         .pokemonScale = 316,
         .pokemonOffset = 7,
@@ -4929,9 +4929,9 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 10,
         .weight = 334,
         .description = COMPOUND_STRING(
-            "Lives under the GLASSFIELDS sand with only\n"
-            "its eyes showing. Watch where you step.\n"
-            "\n"
+            "Lives under the GLASSFIELDS sand with\n"
+            "only its eyes showing. Watch where you\n"
+            "step.\n"
             ""),
         .pokemonScale = 305,
         .pokemonOffset = 7,
@@ -7700,8 +7700,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .weight = 242,
         .description = COMPOUND_STRING(
             "Glides over the flooded fields at dawn.\n"
-            "People stop to watch. Found on NORTH REACH\n"
-            "and PYLON WALK.\n"
+            "People stop to watch. Found on NORTH\n"
+            "REACH and PYLON WALK.\n"
             ""),
         .pokemonScale = 272,
         .pokemonOffset = 3,
@@ -10065,7 +10065,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 3,
         .weight = 31,
         .description = COMPOUND_STRING(
-            "LITWICK drifted into CINDERHALL after the\n"
+            "LITWICK drifted to CINDERHALL after the\n"
             "ASHFALL and never left. Mourners say each\n"
             "flame is for someone the buses did not\n"
             "wait for. The LANTERN PRESS reads by them."),
@@ -10139,8 +10139,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 6,
         .weight = 130,
         .description = COMPOUND_STRING(
-            "LAMPENT haunt the CATACOMBS under the OLD\n"
-            "QUARTER, circling the walls of names.\n"
+            "LAMPENT haunt the CATACOMBS under the\n"
+            "OLD QUARTER, circling the walls of names.\n"
             "Pilgrims claim it burns brighter when\n"
             "someone reads one of the names aloud."),
         .pokemonScale = 422,
@@ -13178,9 +13178,9 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 32,
         .weight = 3300,
         .description = COMPOUND_STRING(
-            "Rose from the smoke over the MERIDIAN when\n"
-            "the sirens were burned. Its fire is truth.\n"
-            "\n"
+            "Rose from the smoke over the MERIDIAN\n"
+            "when the sirens were burned. Its fire is\n"
+            "truth.\n"
             ""),
         .pokemonScale = 256,
         .pokemonOffset = 0,

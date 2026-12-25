@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Ashen Requiem: Pokedex entries in CINDERHALL's voice for the starters and the story's signature POKeMON
 (re-runnable: it replaces the first `.description = COMPOUND_STRING(...)` after each species' entry in
-src/data/pokemon/species_info/*.h). Four lines each, 42 characters at most (the dex page's width).
+src/data/pokemon/species_info/*.h). Four lines each, 42 characters at most AND 224 px at most in FONT_NORMAL
+(the dex page's width, the limit of the test "Species dex entries fit on Pokedex Screen": 42 wide letters don't fit).
 """
 import glob, re, sys
 sys.path.insert(0, 'tools/ashen')
+from check_desc_width import width as px
+
+PAGE_PX = 224
 
 DEX = {
     'SHROODLE': ['After the ASHFALL, SHROODLE moved into the',
@@ -15,7 +19,7 @@ DEX = {
                  'GRAFAIAI as lookouts. Its paint marks the',
                  'safe ways between collapsed pipes. WREN',
                  'copied her signature from one.'],
-    'LITWICK': ['LITWICK drifted into CINDERHALL after the', 'ASHFALL and never left. Mourners say each', 'flame is for someone the buses did not', 'wait for. The LANTERN PRESS reads by them.'],
+    'LITWICK': ['LITWICK drifted to CINDERHALL after the', 'ASHFALL and never left. Mourners say each', 'flame is for someone the buses did not', 'wait for. The LANTERN PRESS reads by them.'],
     'LAMPENT': ['LAMPENT haunt the CATACOMBS under the OLD',
                 'QUARTER, circling the walls of names.',
                 'Pilgrims claim it burns brighter when',
@@ -129,14 +133,25 @@ DEX = {
 
 
 def wrap(words, width=42):
+    """greedy lines of at most `width` characters and PAGE_PX pixels"""
     lines, cur = [], ''
     for w in words.split(' '):
-        if len(cur) + len(w) + (1 if cur else 0) > width:
+        t = (cur + ' ' + w) if cur else w
+        if cur and (len(t) > width or px(t) > PAGE_PX):
             lines.append(cur); cur = w
         else:
-            cur = (cur + ' ' + w) if cur else w
+            cur = t
     lines.append(cur)
     return lines
+
+
+def fit_page(sp, lines):
+    """a hand-wrapped entry with a line wider than the page is wrapped again, from its words"""
+    if all(px(l) <= PAGE_PX for l in lines):
+        return lines
+    again = wrap(' '.join(l for l in lines if l))
+    assert len(again) <= 4, (sp, again)
+    return (again + [''] * 4)[:4]
 
 
 def wild_entries():
@@ -172,6 +187,7 @@ def wild_entries():
 
 
 def main():
+    for sp in list(DEX): DEX[sp] = fit_page(sp, DEX[sp])
     DEX['AEGISLASH_BLADE'] = DEX['AEGISLASH_SHIELD']
     for sp, lines in wild_entries().items(): DEX[sp] = lines
     from dex_more_notes import MORE     # round 7: gifts, trade evolutions, legendaries, Wonder Trade favourites
@@ -215,6 +231,7 @@ def main():
         if sp in SHARED_ALL:
             continue
         assert len(lines) == 4 and all(len(l) <= 42 for l in lines), (sp, [len(l) for l in lines])
+        assert all(px(l) <= PAGE_PX for l in lines), (sp, [px(l) for l in lines])
         body = '\n'.join('            "%s%s"' % (l.replace('"', '\\"'), '\\n' if k < 3 else '') for k, l in enumerate(lines))
         done = False
         exact = any(re.search(r'\[SPECIES_%s\]\s*=' % sp, s) for s in srcs.values())

@@ -165,8 +165,8 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 21,
         .weight = 900,
         .description = COMPOUND_STRING(
-            "Its drum sends shockwaves. It drummed at a\n"
-            "memorial in OLD CINDERHALL.\n"
+            "Its drum sends shockwaves. It drummed at\n"
+            "a memorial in OLD CINDERHALL.\n"
             "\n"
             ""),
         .pokemonScale = 256,
@@ -1583,8 +1583,8 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 12,
         .weight = 199,
         .description = COMPOUND_STRING(
-            "Steals from HALCYON's warehouses at night.\n"
-            "The BRINEWORKS do not report it.\n"
+            "Steals from HALCYON's warehouses at\n"
+            "night. The BRINEWORKS do not report it.\n"
             "\n"
             ""),
         .pokemonScale = 282,
@@ -3785,8 +3785,8 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .weight = 10,
         .description = COMPOUND_STRING(
             "Coils around warm pipes in the FURNACE\n"
-            "TUNNELS. Found on the GLASSFIELDS and the\n"
-            "MIREWOOD.\n"
+            "TUNNELS. Found on the GLASSFIELDS and\n"
+            "the MIREWOOD.\n"
             ""),
         .pokemonScale = 365,
         .pokemonOffset = 12,

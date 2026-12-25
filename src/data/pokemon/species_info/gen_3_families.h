@@ -101,9 +101,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 9,
         .weight = 216,
         .description = COMPOUND_STRING(
-            "It leaps between branches. There are fewer\n"
-            "branches now; it makes do with rooftops.\n"
-            "\n"
+            "It leaps between branches. There are\n"
+            "fewer branches now; it makes do with\n"
+            "rooftops.\n"
             ""),
         .pokemonScale = 360,
         .pokemonOffset = 5,
@@ -963,8 +963,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 5,
         .weight = 136,
         .description = COMPOUND_STRING(
-            "Abandoned Poochyena run in packs now. They\n"
-            "still come when whistled.\n"
+            "Abandoned Poochyena run in packs now.\n"
+            "They still come when whistled.\n"
             "\n"
             ""),
         .pokemonScale = 481,
@@ -2856,8 +2856,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 16,
         .weight = 484,
         .description = COMPOUND_STRING(
-            "Stands guard over the house of the trainer\n"
-            "it loved, and waits.\n"
+            "Stands guard over the house of the\n"
+            "trainer it loved, and waits.\n"
             "\n"
             ""),
         .pokemonScale = 256,
@@ -3696,8 +3696,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 5,
         .weight = 55,
         .description = COMPOUND_STRING(
-            "Lives underground for years. The ones that\n"
-            "came up after the ASHFALL are huge.\n"
+            "Lives underground for years. The ones\n"
+            "that came up after the ASHFALL are huge.\n"
             "\n"
             ""),
         .pokemonScale = 405,
@@ -5529,8 +5529,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 402,
         .description = COMPOUND_STRING(
             "Its mane gathers lightning. A pack ran\n"
-            "through PYLON WALK the night the grid went\n"
-            "down.\n"
+            "through PYLON WALK the night the grid\n"
+            "went down.\n"
             ""),
         .pokemonScale = 256,
         .pokemonOffset = 3,
@@ -6065,9 +6065,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 3,
         .weight = 20,
         .description = COMPOUND_STRING(
-            "Its roses bloomed in GARDENSHADE again the\n"
-            "spring after the SEAL. People wept in the\n"
-            "street.\n"
+            "Its roses bloomed in GARDENSHADE again\n"
+            "the spring after the SEAL. People wept in\n"
+            "the street.\n"
             ""),
         .pokemonScale = 677,
         .pokemonOffset = 20,
@@ -8665,9 +8665,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 15,
         .weight = 1080,
         .description = COMPOUND_STRING(
-            "Unearthed from a GLASSFIELDS ruin the fire\n"
-            "baked hard. It still turns to face the\n"
-            "CORE.\n"
+            "Unearthed from a GLASSFIELDS ruin the\n"
+            "fire baked hard. It still turns to face\n"
+            "the CORE.\n"
             ""),
         .pokemonScale = 256,
         .pokemonOffset = 3,
@@ -10866,9 +10866,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 13,
         .weight = 266,
         .description = COMPOUND_STRING(
-            "Said to appear on the snowy peaks to those\n"
-            "lost in the ash wind. Some it leads home.\n"
-            "\n"
+            "Said to appear on the snowy peaks to\n"
+            "those lost in the ash wind. Some it leads\n"
+            "home.\n"
             ""),
         .pokemonScale = 272,
         .pokemonOffset = 3,
@@ -12929,9 +12929,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 35,
         .weight = 9500,
         .description = COMPOUND_STRING(
-            "It surfaced in the UNDERTOW when the berth\n"
-            "was opened. The Director's launch is under\n"
-            "it.\n"
+            "It surfaced in the UNDERTOW when the\n"
+            "berth was opened. The Director's launch is\n"
+            "under it.\n"
             ""),
         .pokemonScale = 256,
         .pokemonOffset = 0,

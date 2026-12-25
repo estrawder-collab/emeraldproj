@@ -483,8 +483,8 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 12,
         .weight = 215,
         .description = COMPOUND_STRING(
-            "It practises dance steps. It dances on the\n"
-            "quay at dusk.\n"
+            "It practises dance steps. It dances on\n"
+            "the quay at dusk.\n"
             "\n"
             ""),
         .pokemonScale = 356,
@@ -2638,8 +2638,8 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 14,
         .weight = 386,
         .description = COMPOUND_STRING(
-            "Rides the storm fronts over FLOODGATE ROAD\n"
-            "and calls down the rain on purpose.\n"
+            "Rides the storm fronts over FLOODGATE\n"
+            "ROAD and calls down the rain on purpose.\n"
             "\n"
             ""),
         .pokemonScale = 356,
@@ -2833,8 +2833,8 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 2,
         .weight = 7,
         .description = COMPOUND_STRING(
-            "After the ASHFALL, SHROODLE moved into the\n"
-            "ruins of RUSTLINE. They paint marks on\n"
+            "After the ASHFALL, SHROODLE moved into\n"
+            "the ruins of RUSTLINE. They paint marks on\n"
             "doors that still read hot on a GEIGER\n"
             "COUNTER, so the lost know to keep out."),
         .pokemonScale = 356,
@@ -7149,8 +7149,8 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 20,
         .weight = 3800,
         .description = COMPOUND_STRING(
-            "An ancient dragon. SISTER KINDLE commands\n"
-            "one.\n"
+            "An ancient dragon. SISTER KINDLE\n"
+            "commands one.\n"
             "\n"
             ""),
         .pokemonScale = 356,

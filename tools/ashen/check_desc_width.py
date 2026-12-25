@@ -18,8 +18,10 @@ def charmap():
     cm = {}
     for line in open('charmap.txt', encoding='utf-8'):
         m = re.match(r"'(.+)'\s*=\s*([0-9A-Fa-f]{2})\s*$", line.strip())
-        if m and m.group(1) not in cm:
-            cm[m.group(1)] = int(m.group(2), 16)
+        if m:
+            key = "'" if m.group(1) == "\\'" else m.group(1)   # charmap.txt writes the apostrophe as '\''
+            if key not in cm:
+                cm[key] = int(m.group(2), 16)
     return cm
 
 
