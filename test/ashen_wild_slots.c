@@ -139,7 +139,8 @@ TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nob
 {
     u32 species, i, t, slot, roll, homes, rolls;
 
-    // Every species of ours is met somewhere, only ever in the new row, 8 times in a hundred there
+    // Every species of ours is met somewhere, only ever in the new row: 8 times in a hundred as a list's first one
+    // (places 12 and 13), 4 times in a hundred as its second, rarer one (places 14 and 15)
     for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_CUSTOM_END; species++)
     {
         homes = 0;
@@ -161,12 +162,74 @@ TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nob
                 }
                 if (rolls != 0)
                 {
-                    EXPECT_EQ(rolls, 8); // two places of the new row: 4% + 4%
+                    if (info->wildPokemon[12].species == species)
+                    {
+                        EXPECT_EQ(info->wildPokemon[13].species, species);
+                        EXPECT_EQ(rolls, 8); // the list's first one: 4% + 4%
+                    }
+                    else
+                    {
+                        EXPECT_GT(info->wildPokemon[12].species, SPECIES_CUSTOM_START); // another of ours came first
+                        EXPECT_EQ(info->wildPokemon[14].species, species);
+                        EXPECT_EQ(info->wildPokemon[15].species, species);
+                        EXPECT_EQ(rolls, 4); // the list's second one: 2% + 2%
+                    }
                     homes++;
                 }
             }
         }
         EXPECT_GE(homes, 1);
+    }
+}
+
+TEST("Ashen wild slots: the Old Highway and Glassfields have a second, rarer Cinderhall species")
+{
+    static const struct { u16 mapGroup, mapNum, first, second; } sRoutes[] =
+    {
+        {MAP_GROUP(MAP_OLD_HIGHWAY), MAP_NUM(MAP_OLD_HIGHWAY), SPECIES_PAPYRE, SPECIES_TREADILLO},
+        {MAP_GROUP(MAP_GLASSFIELDS), MAP_NUM(MAP_GLASSFIELDS), SPECIES_VITRELK, SPECIES_SLAGAPACE},
+    };
+    u32 r, roll, slot, first, second, classic[NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS];
+    // what the classic twelve keep when places 12-15 are taken: the four commonest give up 4 4 2 2
+    static const u8 sKept[NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS] = {16, 16, 8, 8, 10, 10, 5, 5, 4, 4, 1, 1};
+
+    for (r = 0; r < ARRAY_COUNT(sRoutes); r++)
+    {
+        const struct WildPokemonInfo *info = LandInfoOf(sRoutes[r].mapGroup, sRoutes[r].mapNum);
+
+        ASSUME(info != NULL);
+        EXPECT_EQ(info->wildPokemon[12].species, sRoutes[r].first);
+        EXPECT_EQ(info->wildPokemon[13].species, sRoutes[r].first);
+        EXPECT_EQ(info->wildPokemon[14].species, sRoutes[r].second);
+        EXPECT_EQ(info->wildPokemon[15].species, sRoutes[r].second);
+        EXPECT(AshenIsLandSlotCopy(info->wildPokemon, 16));  // two places of the row are still free
+        EXPECT(AshenIsLandSlotCopy(info->wildPokemon, 17));
+        // for an ability that draws a type each species is one kind, not two
+        EXPECT(!AshenIsLandSlotRepeat(info->wildPokemon, 12));
+        EXPECT(AshenIsLandSlotRepeat(info->wildPokemon, 13));
+        EXPECT(!AshenIsLandSlotRepeat(info->wildPokemon, 14));
+        EXPECT(AshenIsLandSlotRepeat(info->wildPokemon, 15));
+        first = second = 0;
+        memset(classic, 0, sizeof(classic));
+        for (roll = 0; roll < 100; roll++)
+        {
+            slot = AshenLandSlotFromRoll(roll);
+            if (slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS)
+                classic[slot]++;
+            else if (info->wildPokemon[slot].species == sRoutes[r].first)
+                first++;
+            else if (info->wildPokemon[slot].species == sRoutes[r].second)
+                second++;
+            else
+                classic[slot - NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS]++; // a free place of the row counts for its partner
+        }
+        EXPECT_EQ(first, 8);    // 4% + 4%
+        EXPECT_EQ(second, 4);   // 2% + 2%
+        for (slot = 0; slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
+        {
+            EXPECT_EQ(classic[slot], sKept[slot]);
+            EXPECT_LT(info->wildPokemon[slot].species, SPECIES_CUSTOM_START); // nobody of the twelve was replaced
+        }
     }
 }
 

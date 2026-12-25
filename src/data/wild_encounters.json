@@ -1436,6 +1436,16 @@
                 "min_level": 70,
                 "max_level": 71,
                 "species": "SPECIES_CHANSEY"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_FERROCUR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_FERROCUR"
               }
             ]
           },
@@ -3275,6 +3285,16 @@
                 "min_level": 70,
                 "max_level": 71,
                 "species": "SPECIES_EEVEE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_KLAXOWL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_KLAXOWL"
               }
             ]
           },
@@ -37290,6 +37310,16 @@
                 "min_level": 27,
                 "max_level": 28,
                 "species": "SPECIES_VITRELK"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_SLAGAPACE"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_SLAGAPACE"
               }
             ]
           },
@@ -37518,6 +37548,16 @@
                 "min_level": 32,
                 "max_level": 33,
                 "species": "SPECIES_PAPYRE"
+              },
+              {
+                "min_level": 32,
+                "max_level": 33,
+                "species": "SPECIES_TREADILLO"
+              },
+              {
+                "min_level": 32,
+                "max_level": 33,
+                "species": "SPECIES_TREADILLO"
               }
             ]
           },
@@ -38951,6 +38991,16 @@
                 "min_level": 70,
                 "max_level": 71,
                 "species": "SPECIES_TURTONATOR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_KLAXOWL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_KLAXOWL"
               }
             ]
           },
@@ -39398,6 +39448,16 @@
                 "min_level": 70,
                 "max_level": 71,
                 "species": "SPECIES_HOUNDSTONE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_FERROCUR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_FERROCUR"
               }
             ]
           },

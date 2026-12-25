@@ -8816,6 +8816,30 @@ Cry_Newtron:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/newtron.bin"
 .endif
+
+	.align 2
+Cry_Treadillo:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/treadillo.bin"
+.endif
+
+	.align 2
+Cry_Klaxowl:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/klaxowl.bin"
+.endif
+
+	.align 2
+Cry_Slagapace:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/slagapace.bin"
+.endif
+
+	.align 2
+Cry_Ferrocur:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/ferrocur.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

@@ -6746,4 +6746,20 @@ static const struct SpriteFrameImage sPicTable_Newtron[] = {
     overworld_ascending_frames(gObjectEventPic_Newtron, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Treadillo[] = {
+    overworld_ascending_frames(gObjectEventPic_Treadillo, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Klaxowl[] = {
+    overworld_ascending_frames(gObjectEventPic_Klaxowl, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Slagapace[] = {
+    overworld_ascending_frames(gObjectEventPic_Slagapace, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Ferrocur[] = {
+    overworld_ascending_frames(gObjectEventPic_Ferrocur, 4, 4),
+};
+
 #endif //OW_POKEMON_OBJECT_EVENTS

@@ -2568,6 +2568,10 @@ enum PokemonCry
     CRY_STOKROAK, // Ashen Requiem
     CRY_NOCTALLY, // Ashen Requiem
     CRY_NEWTRON, // Ashen Requiem
+    CRY_TREADILLO, // Ashen Requiem
+    CRY_KLAXOWL, // Ashen Requiem
+    CRY_SLAGAPACE, // Ashen Requiem
+    CRY_FERROCUR, // Ashen Requiem
     CRY_COUNT,
 };
 

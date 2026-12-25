@@ -203,8 +203,9 @@ def add(name):
         return '\n'.join(lines)
     edit('src/data/pokemon/pokedex_orders.h', 'NATIONAL_DEX_%s,' % C, orders)
 
-    # 8. where it lives: the first two free places of its home's NEW ROW of land places (4% + 4%; it takes nobody's
-    #    place, the classic twelve stay as they are: docs/ashen_requiem/cinderhall_species.md)
+    # 8. where it lives: the first two free places of its home's NEW ROW of land places (it takes nobody's place, the
+    #    classic twelve stay as they are: docs/ashen_requiem/cinderhall_species.md). A list's first Cinderhall
+    #    species gets places 12 and 13 (4% + 4%), its second one places 14 and 15 (2% + 2%: half as common)
     #    `home` = (map, lowest level, highest level); `homes` = several of them, for a species that lives on two
     #    floors of one place or in a postgame area whose list changes with the ending (the SEAL ending reads the
     #    unused Route 115 / 119 / 116 entries for North Reach / Mirewood / Old Cinderhall, src/wild_encounter.c)

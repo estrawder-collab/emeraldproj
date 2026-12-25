@@ -926,6 +926,288 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .teachableLearnset = sNewtronTeachableLearnset,
     },
 
+    [SPECIES_TREADILLO] =
+    {
+        .baseHP        = 70,
+        .baseAttack    = 90,
+        .baseDefense   = 110,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 60,
+        .types = MON_TYPES(TYPE_GROUND, TYPE_STEEL),
+        .catchRate = 90,
+        .expYield = 148,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_BULLETPROOF, ABILITY_BATTLE_ARMOR, ABILITY_SPEED_BOOST },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Treadillo"),
+        .cryId = CRY_TREADILLO,
+        .natDexNum = NATIONAL_DEX_TREADILLO,
+        .categoryName = _("Tread"),
+        .height = 6,
+        .weight = 330,
+        .description = COMPOUND_STRING(
+            "It grew up inside a truck tyre left on\n"
+            "the OLD HIGHWAY, and the two became one.\n"
+            "Curled up it rolls downhill. The lamp on\n"
+            "its tail lights whenever it brakes."),
+        .pokemonScale = 445,
+        .pokemonOffset = 15,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Treadillo,
+        .frontPicSize = MON_COORDS_SIZE(64, 48),
+        .frontPicYOffset = 7,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Treadillo,
+        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicYOffset = 10,
+        .backAnimId = BACK_ANIM_H_SPRING,
+        .palette = gMonPalette_Treadillo,
+        .shinyPalette = gMonShinyPalette_Treadillo,
+        .iconSprite = gMonIcon_Treadillo,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(1, 4, SHADOW_SIZE_L)
+        FOOTPRINT(Treadillo)
+        OVERWORLD(
+            sPicTable_Treadillo,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Treadillo,
+            gShinyOverworldPalette_Treadillo
+        )
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // it curls up and rolls away when you come close
+        .levelUpLearnset = sTreadilloLevelUpLearnset,
+        .teachableLearnset = sTreadilloTeachableLearnset,
+    },
+
+    [SPECIES_KLAXOWL] =
+    {
+        .baseHP        = 85,
+        .baseAttack    = 50,
+        .baseDefense   = 75,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 115,
+        .baseSpDefense = 95,
+        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_FLYING),
+        .catchRate = 45,
+        .expYield = 172,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_FOREWARN, ABILITY_SOUNDPROOF, ABILITY_PUNK_ROCK },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Klaxowl"),
+        .cryId = CRY_KLAXOWL,
+        .natDexNum = NATIONAL_DEX_KLAXOWL,
+        .categoryName = _("Siren"),
+        .height = 10,
+        .weight = 195,
+        .description = COMPOUND_STRING(
+            "Its horns sound before a fire, a flood or\n"
+            "a cave-in, never after. On the night of\n"
+            "the ASHFALL, people say, every one in the\n"
+            "north called at once. No siren did."),
+        .pokemonScale = 295,
+        .pokemonOffset = 6,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Klaxowl,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 5,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 16),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 16),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_H_VIBRATE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Klaxowl,
+        .backPicSize = MON_COORDS_SIZE(48, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_H_VIBRATE,
+        .palette = gMonPalette_Klaxowl,
+        .shinyPalette = gMonShinyPalette_Klaxowl,
+        .iconSprite = gMonIcon_Klaxowl,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 6, SHADOW_SIZE_M)
+        FOOTPRINT(Klaxowl)
+        OVERWORLD(
+            sPicTable_Klaxowl,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Klaxowl,
+            gShinyOverworldPalette_Klaxowl
+        )
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // a lookout: it turns to keep you in sight
+        .levelUpLearnset = sKlaxowlLevelUpLearnset,
+        .teachableLearnset = sKlaxowlTeachableLearnset,
+    },
+
+    [SPECIES_SLAGAPACE] =
+    {
+        .baseHP        = 95,
+        .baseAttack    = 85,
+        .baseDefense   = 125,
+        .baseSpeed     = 25,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_ROCK),
+        .catchRate = 75,
+        .expYield = 162,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MONSTER, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_MAGMA_ARMOR, ABILITY_SOLID_ROCK, ABILITY_DROUGHT },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Slagapace"),
+        .cryId = CRY_SLAGAPACE,
+        .natDexNum = NATIONAL_DEX_SLAGAPACE,
+        .categoryName = _("Slag"),
+        .height = 12,
+        .weight = 2150,
+        .description = COMPOUND_STRING(
+            "Slag from the KILN crusted over its shell\n"
+            "and it never noticed. The seams between\n"
+            "the plates still glow. On a cold night\n"
+            "travellers camp beside one for warmth."),
+        .pokemonScale = 256,
+        .pokemonOffset = 2,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Slagapace,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 16),
+            ANIMCMD_FRAME(1, 30),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_SHAKE_GLOW_RED_SLOW,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Slagapace,
+        .backPicSize = MON_COORDS_SIZE(56, 48),
+        .backPicYOffset = 9,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
+        .palette = gMonPalette_Slagapace,
+        .shinyPalette = gMonShinyPalette_Slagapace,
+        .iconSprite = gMonIcon_Slagapace,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(1, 7, SHADOW_SIZE_L)
+        FOOTPRINT(Slagapace)
+        OVERWORLD(
+            sPicTable_Slagapace,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Slagapace,
+            gShinyOverworldPalette_Slagapace
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // it plods on: nothing on this road has ever hurried it
+        .levelUpLearnset = sSlagapaceLevelUpLearnset,
+        .teachableLearnset = sSlagapaceTeachableLearnset,
+    },
+
+    [SPECIES_FERROCUR] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 115,
+        .baseDefense   = 100,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_STEEL, TYPE_DARK),
+        .catchRate = 45,
+        .expYield = 174,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_GUARD_DOG, ABILITY_STRONG_JAW, ABILITY_STEELY_SPIRIT },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Ferrocur"),
+        .cryId = CRY_FERROCUR,
+        .natDexNum = NATIONAL_DEX_FERROCUR,
+        .categoryName = _("Rail Hound"),
+        .height = 11,
+        .weight = 1400,
+        .description = COMPOUND_STRING(
+            "It was a yard dog once. Rail iron grew\n"
+            "over it plate by plate, and it still\n"
+            "walks the lines of OLD CINDERHALL each\n"
+            "night, waiting for the last shuttle."),
+        .pokemonScale = 268,
+        .pokemonOffset = 1,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Ferrocur,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 14),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_BACK_AND_LUNGE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Ferrocur,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_JOLT_RIGHT,
+        .palette = gMonPalette_Ferrocur,
+        .shinyPalette = gMonShinyPalette_Ferrocur,
+        .iconSprite = gMonIcon_Ferrocur,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(4, 9, SHADOW_SIZE_L)
+        FOOTPRINT(Ferrocur)
+        OVERWORLD(
+            sPicTable_Ferrocur,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Ferrocur,
+            gShinyOverworldPalette_Ferrocur
+        )
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // a yard dog: it sees you off its street, at a walk
+        .levelUpLearnset = sFerrocurLevelUpLearnset,
+        .teachableLearnset = sFerrocurTeachableLearnset,
+    },
+
 #ifdef __INTELLISENSE__
 };
 #endif

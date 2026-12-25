@@ -1705,6 +1705,10 @@ enum __attribute__((packed)) Species
     SPECIES_STOKROAK, // Ashen Requiem: the bellows toad (Cinderhall original)
     SPECIES_NOCTALLY, // Ashen Requiem: the chalk bat (Cinderhall original)
     SPECIES_NEWTRON, // Ashen Requiem: the coolant newt (Cinderhall original)
+    SPECIES_TREADILLO, // Ashen Requiem: the tread armadillo (Cinderhall original)
+    SPECIES_KLAXOWL, // Ashen Requiem: the siren owl (Cinderhall original)
+    SPECIES_SLAGAPACE, // Ashen Requiem: the slag tortoise (Cinderhall original)
+    SPECIES_FERROCUR, // Ashen Requiem: the rail hound (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

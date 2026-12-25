@@ -20,6 +20,10 @@ the custom range at the end of `include/constants/species.h`.
 | STOKROAK, the Bellows POKeMON | 1583 | 1036 | Fire / Ground | Furnace Tunnels, places 12 and 13 (lv 27-28) | not in a kit yet |
 | NOCTALLY, the Tally POKeMON | 1584 | 1037 | Ghost / Rock | Catacombs B1F and B2F, places 12 and 13 (lv 45-46) | not in a kit yet |
 | NEWTRON, the Coolant POKeMON | 1585 | 1038 | Ice / Poison | Mirewood (postgame), both endings' lists, places 12 and 13 (lv 67-68) | not in a kit yet |
+| TREADILLO, the Tread POKeMON | 1586 | 1039 | Ground / Steel | Old Highway, the route's SECOND one: places 14 and 15 (2% + 2%, lv 32-33) | not in a kit yet |
+| KLAXOWL, the Siren POKeMON | 1587 | 1040 | Psychic / Flying | North Reach (postgame), both endings' lists, places 12 and 13 (lv 67-68) | not in a kit yet |
+| SLAGAPACE, the Slag POKeMON | 1588 | 1041 | Fire / Rock | Glassfields, the route's SECOND one: places 14 and 15 (2% + 2%, lv 27-28) | not in a kit yet |
+| FERROCUR, the Rail Hound POKeMON | 1589 | 1042 | Steel / Dark | Old Cinderhall (postgame), both endings' lists, places 12 and 13 (lv 67-68) | not in a kit yet |
 
 ("Build 47" = the tester kit of 24 Dec 2026, which had not gone out to testers when this was written.)
 
@@ -89,10 +93,36 @@ species yet, and the first postgame one):
   It watches the player; second frame: a slow blink and a drop of coolant off a gill. Shiny: rose-pink spots and
   gills.
 
+The fourth four of 24 Dec 2026 (same rules; two routes get a second, rarer species and two postgame areas their
+first):
+
+- TREADILLO: 70 / 90 / 110 / 35 / 60 / 70 (435), Bulletproof / Battle Armor, hidden Speed Boost, 0.6 m, 33.0 kg, egg
+  group Field. An armadillo that grew up inside a truck tyre: tread for a shell, a wheel hub on its flank, a lamp
+  on its tail. Ground / Steel, so the rare find on the road to LANTERNROW resists VESPER's Psychic gym. It rolls
+  away from the player; second frame: the tail lamp flashes with rays and it blinks. Shiny: red rubber, sand hide,
+  a green lamp. The back draft came with rust feet and an orange tail: `clean_back()` repaints them grey.
+- KLAXOWL: 85 / 50 / 75 / 115 / 95 / 80 (500), Forewarn / Soundproof, hidden Punk Rock, 1.0 m, 19.5 kg, egg group
+  Flying. A slate owl with two brass siren horns for ears. It sounds them BEFORE a disaster (Forewarn, Future
+  Sight); its Pokedex text ties it to the night the sirens stayed silent. It watches the player; second frame:
+  sound marks fly off both horns and the pupils go wide (`ANIM_H_VIBRATE`). Shiny: fire-engine red, chromed
+  horns. The back draft came out blue: `MERGE` folds it into the front's greys.
+- SLAGAPACE: 95 / 85 / 125 / 75 / 70 / 25 (475), Magma Armor / Solid Rock, hidden Drought, 1.2 m, 215.0 kg, egg
+  groups Monster + Mineral. A grumpy tortoise under a crust of KILN slag whose seams still glow. It ignores the
+  player; second frame: the seams' cores go to full heat and sparks lift off (`ANIM_SHAKE_GLOW_RED_SLOW`).
+  Shiny: copper slag, green seams, ash-grey hide.
+- FERROCUR: 80 / 115 / 100 / 45 / 70 / 95 (505), Guard Dog / Strong Jaw, hidden Steely Spirit, 1.1 m, 140.0 kg, egg
+  groups Field + Mineral. A yard dog that rail iron grew over, plate by plate, with a lens for an eye; it still
+  walks OLD CINDERHALL's lines waiting for the last shuttle. It chases the player at a walk; second frame: the
+  lens flares like a signal lamp (`ANIM_BACK_AND_LUNGE`). Shiny: burnished brass under verdigris, a green lens.
+  The lens is painted in `art.py` on two palette entries of its own (the draft had it in nine stray pixels).
+  Its wild list ends SPIKES, CRUNCH, IRON HEAD, WILD CHARGE: JAW LOCK is learned earlier (level 45) on purpose, so
+  a wild one cannot stop the player from running.
+
 A species with more than one home has `homes=((map, lowest, highest), ...)` in its `species.py` instead of
 `home=`: NOCTALLY lives on both Catacombs floors, and NEWTRON is in `MAP_MIREWOOD` (the Burn ending's list) and in
 `MAP_ROUTE119` (the unused vanilla entry Mirewood reads after the Seal, `GetCurrentMapWildMonHeaderId`). A species
-for North Reach or Old Cinderhall needs the same pair (`MAP_ROUTE115` / `MAP_ROUTE116`). Saltgate Docks has only
+for North Reach or Old Cinderhall needs the same pair (`MAP_ROUTE115` / `MAP_ROUTE116`): KLAXOWL and FERROCUR have
+them. Saltgate Docks has only
 nine kinds in its classic twelve, so its DexNav keeps two rows and BOLLERMIT is simply the tenth icon.
 
 ## Where they live: the new row of land places
@@ -112,6 +142,11 @@ A new species takes nobody's place. Every land (grass) list has 18 places: the c
 - To put a species on a route: add entries AFTER the twelfth in that map's `land_mons.mons` (the 13th entry is
   place 12, and so on). To leave a place of the row as it was, skip it with `{"species": "SPECIES_NONE"}` or stop
   the list before it.
+- A route's SECOND Cinderhall species: `add_species.py` appends its two entries after the first one's, so it lands
+  on places 14 and 15 = 2% + 2%, half as common as the first (TREADILLO behind PAPYRE on the Old Highway,
+  SLAGAPACE behind VITRELK in the Glassfields). It takes its 4 rolls from classic places 2 and 3 (10 -> 8 each);
+  the list is then 16 16 8 8 10 10 5 5 4 4 1 1 for the twelve, 8 for the first and 4 for the second. A third would
+  take places 16 and 17 the same way; there is no room for a fourth.
 - DexNav: a map with more than twelve kinds of land POKeMON shows a third row, and the land icons (and the cursor
   on them) are drawn at two thirds of their size so three rows fit the box (`src/dexnav.c`, `LandRowsCompact`).
   Every other map's screen is unchanged.
@@ -124,7 +159,8 @@ A new species takes nobody's place. Every land (grass) list has 18 places: the c
   If a route's only POKeMON of that type is a Cinderhall one, it is half of what turns up (as for any species).
 - Tests: `make check TESTS="Ashen wild"` (`test/ashen_wild_slots.c`): the chances, every roll of every land list
   in the game, MOURNAVEN's two places, that every Cinderhall species is met in a new row (8 rolls in a
-  hundred) and in no classic place, and that its second place is not counted twice by type-drawing abilities.
+  hundred as a list's first one, 4 as its second) and in no classic place, the Old Highway's and the Glassfields'
+  two species roll for roll, and that a second place is not counted twice by type-drawing abilities.
 
 ## Who tells the player about them: HAWSER
 
@@ -147,9 +183,14 @@ between `@ >>> newcomers` / `@ <<< newcomers` in `data/maps/SaltgateDocks/script
 | VOLEMBER | 4 (north gate open) | EMBADGER | 23 |
 | STRAWISP | 7 | NOCTALLY | 24 |
 | VITRELK | 11 | OHMERON | 26 |
-| STOKROAK | 13 | PURRVEIL | 30 |
-| PAPYRE | 15 | NEWTRON | 39 (postgame) |
+| SLAGAPACE | 11 (after the stag) | PURRVEIL | 30 |
+| STOKROAK | 13 | NEWTRON | 39 (postgame) |
+| PAPYRE | 15 | KLAXOWL | 39 |
+| TREADILLO | 15 (after the moth) | FERROCUR | 39 |
 | BEACONCH | 20 | | |
+
+The rows of `KINDS` are in story order and he tells the first one not caught, so a route's second species is only
+mentioned once its first is in the book ("a scarcer thing too").
 
 `VAR_ASHEN_TOGGLES` is var 0x406E, which the engine also knows as FireRed's Safari Zone gate scene: `src/overworld.c`
 used to clear it on CONTINUE, Fly, Teleport, an escape rope and a whiteout whatever the build, so HAWSER introduced
@@ -158,7 +199,8 @@ himself again after every load (and the Geiger counter and the Repel Censer, bit
 look it up in `include/constants/vars_frlg.h` and grep `src/` for the FireRed name.
 
 No reward and no quest entry: he only talks. Checked headless in every state (`h1.py` in the owner's scratch
-folder): new game, crab caught with the gate shut and open, every rumour, the story gates, all thirteen, both endings.
+folder): new game, crab caught with the gate shut and open, every rumour, the story gates, all of them caught, both
+endings.
 
 ## What never changes
 
