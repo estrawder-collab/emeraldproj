@@ -7,7 +7,7 @@
 --   report_007_Gardenshade.txt    where you are, story, party, battle, the last message, people nearby, raw data
 --   report_007_Gardenshade.State  a savestate (BizHawk .State / mGBA .ss0) so the exact moment can be replayed
 --   all_reports.txt               every report in one file
--- Send the AshenReports folder (zip it) to Claude after the session.
+-- Send the AshenReports folder (zip it) to Demon_Quingar91 after the session.
 --
 -- The report button: hold L + R + SELECT together on the controller (BizHawk and mGBA), or press one of the keyboard
 -- keys in KEYS (BizHawk, and mGBA 0.11 or newer; set your Stream Deck "Hotkey" action to send it). In mGBA you can also

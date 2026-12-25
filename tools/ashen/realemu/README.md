@@ -20,6 +20,7 @@ still works afterwards; in a wild battle the combo with L first (run) or R first
     # that stop at a root notice: BZ_USER=tester BZ_DIR=... for kitcheck.py).
     cp pokeemerald-release.gba $REALEMU_DIR/play/AshenRequiem.gba
     cp SAVE.sav $REALEMU_DIR/play/dale.sav        # a save standing in the field with nothing in front of the player
+    cp GRASS.sav $REALEMU_DIR/play/grass.sav      # a save standing in tall grass (for mkfix.py)
 
 mGBA 0.10.2 is the Ubuntu package. A newer mGBA is built from its source (tag 0.11.0: `cmake .. -DBUILD_QT=ON
 -DBUILD_SDL=ON -DUSE_FFMPEG=OFF -DUSE_LIBZIP=OFF -DUSE_MINIZIP=OFF -DUSE_LUA=5.4`; set `displayDriver=0` under `[General]`
@@ -33,8 +34,12 @@ in ~/.config/mgba/qt.ini) and run with `MGBA_BIN=.../qt/mgba-qt MGBA_SCRIPTS=/pa
   `mg.py game NAME` (screenshot of the game picture). `bz.py` is the same for BizHawk (`start [LUA [STATE]]`).
 - The wild-battle checks need a savestate of a wild battle at the action menu, made by the reporter itself in that
   emulator version: `fixtures/wild_menu.ss0` (mGBA) and `fixtures/wild_menu.State` (BizHawk). They belong to one ROM build;
-  without them those two checks are skipped. To make them: walk into a wild POKeMON, reach the action menu, file a
-  report, copy its savestate.
+  without them those two checks are skipped. `mkfix.py LUA [mgba|bizhawk|both]` makes them for the ROM in play/: it
+  starts from `play/grass.sav` (a save standing in tall grass with wild POKeMON about: the story-23 test save on Hollow
+  Road), walks until one starts a battle, presses A once at "You encountered a wild ...", waits for the action menu
+  and keeps the savestate of the report it files there. The report's battle text must still read "What will / X do?":
+  a few seconds later another string is in that buffer, so the report is taken as soon as the menu is up. Move the
+  old fixtures away before a new ROM is checked (a savestate of another build does not belong to this one).
 - Stop the programs with `pkill -x mgba-qt` / `pkill -x mono`. A `pkill -f` pattern also matches the shell that runs it.
 
 ## What the real programs taught (Dec 2026)
