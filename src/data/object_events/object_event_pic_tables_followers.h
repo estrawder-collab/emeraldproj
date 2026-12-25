@@ -6786,8 +6786,8 @@ static const struct SpriteFrameImage sPicTable_Nettlebuoy[] = {
     overworld_ascending_frames(gObjectEventPic_Nettlebuoy, 4, 4),
 };
 
-static const struct SpriteFrameImage sPicTable_Pingler[] = {
-    overworld_ascending_frames(gObjectEventPic_Pingler, 4, 4),
+static const struct SpriteFrameImage sPicTable_Sonangler[] = {
+    overworld_ascending_frames(gObjectEventPic_Sonangler, 4, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_Capstancer[] = {
@@ -6804,6 +6804,46 @@ static const struct SpriteFrameImage sPicTable_Stubblaze[] = {
 
 static const struct SpriteFrameImage sPicTable_Mazequill[] = {
     overworld_ascending_frames(gObjectEventPic_Mazequill, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Vitriarch[] = {
+    overworld_ascending_frames(gObjectEventPic_Vitriarch, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Furnapace[] = {
+    overworld_ascending_frames(gObjectEventPic_Furnapace, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Smeltoad[] = {
+    overworld_ascending_frames(gObjectEventPic_Smeltoad, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Pyrigami[] = {
+    overworld_ascending_frames(gObjectEventPic_Pyrigami, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Treadnought[] = {
+    overworld_ascending_frames(gObjectEventPic_Treadnought, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Pharopod[] = {
+    overworld_ascending_frames(gObjectEventPic_Pharopod, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Morayduct[] = {
+    overworld_ascending_frames(gObjectEventPic_Morayduct, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Lamentalon[] = {
+    overworld_ascending_frames(gObjectEventPic_Lamentalon, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Charbrock[] = {
+    overworld_ascending_frames(gObjectEventPic_Charbrock, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Chalkula[] = {
+    overworld_ascending_frames(gObjectEventPic_Chalkula, 4, 4),
 };
 
 #endif //OW_POKEMON_OBJECT_EVENTS

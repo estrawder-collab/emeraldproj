@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='VOLEMBER', name='Volember', folder='volember', what='the soot vole',
     id=1581, dex=1034,
-    hp=75, attack=70, defense=60, speed=95, sp_attack=60, sp_defense=60,
-    types=('FIRE', 'NORMAL'), catch_rate=190, exp_yield=104, ev=(('Speed', 1),),
+    hp=55, attack=62, defense=45, speed=80, sp_attack=45, sp_defense=48,
+    types=('FIRE', 'NORMAL'), catch_rate=190, exp_yield=67, ev=(('Speed', 1),), item_rare='CHARCOAL',
     female=50, egg_cycles=15, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD',), abilities=('PICKUP', 'FLAME_BODY', 'CHEEK_POUCH'),
     body_color='BROWN', category='Soot', height=4, weight=60,

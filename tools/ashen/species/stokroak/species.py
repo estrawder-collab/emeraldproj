@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='STOKROAK', name='Stokroak', folder='stokroak', what='the bellows toad',
     id=1583, dex=1036,
-    hp=100, attack=70, defense=80, speed=45, sp_attack=100, sp_defense=75,
-    types=('FIRE', 'GROUND'), catch_rate=75, exp_yield=160, ev=(('HP', 1), ('SpAttack', 1)),
+    hp=78, attack=50, defense=58, speed=40, sp_attack=78, sp_defense=56,
+    types=('FIRE', 'GROUND'), catch_rate=120, exp_yield=72, ev=(('HP', 1),), item_rare='SOFT_SAND',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('WATER_1', 'FIELD'), abilities=('FLASH_FIRE', 'WHITE_SMOKE', 'STEAM_ENGINE'),
     body_color='BROWN', category='Bellows', height=9, weight=520,

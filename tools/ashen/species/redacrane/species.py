@@ -3,7 +3,7 @@ SPECIES = dict(
     const='REDACRANE', name='Redacrane', folder='redacrane', what='the shred crane',
     id=1593, dex=1046,
     hp=70, attack=110, defense=65, speed=105, sp_attack=70, sp_defense=75,
-    types=('DARK', 'FLYING'), catch_rate=45, exp_yield=172, ev=(('Attack', 1), ('Speed', 1)),
+    types=('DARK', 'FLYING'), catch_rate=45, exp_yield=172, ev=(('Attack', 1), ('Speed', 1)), item_rare='SHARP_BEAK',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FLYING', 'MINERAL'), abilities=('SHARPNESS', 'UNBURDEN', 'WIND_RIDER'),
     body_color='WHITE', category='Paper Trail', height=9, weight=3,

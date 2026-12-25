@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='STRAWISP', name='Strawisp', folder='strawisp', what='the chaff fox',
     id=1578, dex=1031,
-    hp=60, attack=60, defense=55, speed=110, sp_attack=95, sp_defense=75,
-    types=('GRASS', 'FIRE'), catch_rate=90, exp_yield=152, ev=(('Speed', 2),),
+    hp=48, attack=45, defense=42, speed=84, sp_attack=78, sp_defense=58,
+    types=('GRASS', 'FIRE'), catch_rate=120, exp_yield=71, ev=(('Speed', 1),), item_rare='MIRACLE_SEED',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD', 'GRASS'), abilities=('CHLOROPHYLL', 'FLASH_FIRE', 'MAGICIAN'),
     body_color='YELLOW', category='Chaff', height=6, weight=42,

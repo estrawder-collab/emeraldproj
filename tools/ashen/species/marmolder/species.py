@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='MARMOLDER', name='Marmolder', folder='marmolder', what='the stoker marmot (evolves from VOLEMBER)',
     id=1598, dex=1051, evolves_from=('VOLEMBER', 28),
-    hp=95, attack=95, defense=80, speed=100, sp_attack=70, sp_defense=75,
-    types=('FIRE', 'NORMAL'), catch_rate=75, exp_yield=175, ev=(('Speed', 2),),
+    hp=90, attack=95, defense=75, speed=100, sp_attack=60, sp_defense=70,
+    types=('FIRE', 'NORMAL'), catch_rate=75, exp_yield=172, ev=(('Speed', 2),),
     female=50, egg_cycles=15, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD',), abilities=('WHITE_SMOKE', 'FLAME_BODY', 'GUTS'),
     body_color='BROWN', category='Stoker', height=10, weight=380,

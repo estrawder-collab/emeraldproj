@@ -3,7 +3,7 @@ SPECIES = dict(
     const='NETTLEBUOY', name='Nettlebuoy', folder='nettlebuoy', what='the float jelly',
     id=1595, dex=1048,
     hp=95, attack=45, defense=85, speed=45, sp_attack=90, sp_defense=110,
-    types=('WATER', 'FAIRY'), catch_rate=60, exp_yield=165, ev=(('SpDefense', 2),),
+    types=('WATER', 'FAIRY'), catch_rate=60, exp_yield=165, ev=(('SpDefense', 2),), item_rare='MYSTIC_WATER',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('WATER_3', 'AMORPHOUS'), abilities=('TANGLING_HAIR', 'WATER_ABSORB', 'WATER_BUBBLE'),
     body_color='GREEN', category='Glass Float', height=8, weight=21,

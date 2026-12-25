@@ -3,7 +3,7 @@ SPECIES = dict(
     const='HEARTHULK', name='Hearthulk', folder='hearthulk', what='the Core warden',
     id=1590, dex=1043,
     hp=100, attack=120, defense=115, speed=45, sp_attack=55, sp_defense=80,
-    types=('ROCK', 'FIGHTING'), catch_rate=45, exp_yield=178, ev=(('Attack', 1), ('Defense', 1)),
+    types=('ROCK', 'FIGHTING'), catch_rate=45, exp_yield=178, ev=(('Attack', 1), ('Defense', 1)), item_rare='HARD_STONE',
     female=50, egg_cycles=25, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('HUMAN_LIKE', 'MINERAL'), abilities=('IRON_FIST', 'STURDY', 'THERMAL_EXCHANGE'),
     body_color='GRAY', category='Core Warden', height=19, weight=3200,

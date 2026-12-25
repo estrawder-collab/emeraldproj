@@ -3,7 +3,7 @@ SPECIES = dict(
     const='FERROCUR', name='Ferrocur', folder='ferrocur', what='the rail hound',
     id=1589, dex=1042,
     hp=80, attack=115, defense=100, speed=95, sp_attack=45, sp_defense=70,
-    types=('STEEL', 'DARK'), catch_rate=45, exp_yield=174, ev=(('Attack', 2),),
+    types=('STEEL', 'DARK'), catch_rate=45, exp_yield=174, ev=(('Attack', 2),), item_rare='METAL_COAT',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD', 'MINERAL'), abilities=('GUARD_DOG', 'STRONG_JAW', 'STEELY_SPIRIT'),
     body_color='GRAY', category='Rail Hound', height=11, weight=1400,

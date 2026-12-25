@@ -30,16 +30,30 @@ the custom range at the end of `include/constants/species.h`.
 | REDACRANE, the Paper Trail POKeMON | 1593 | 1046 | Dark / Flying | Halcyon Relay, inside (postgame), places 12 and 13 (lv 68-69) | Build 47 |
 | GASKEEL, the Pipe Elbow POKeMON | 1594 | 1047 | Water / Poison | Floodgate Road's canal: WATER places 5 and 6 (4% + 4%, lv 41-43) | Build 47 |
 | NETTLEBUOY, the Glass Float POKeMON | 1595 | 1048 | Water / Fairy | Halcyon Bay: water places 5 and 6 (lv 64-66) | Build 47 |
-| PINGLER, the Recorder POKeMON | 1596 | 1049 | Water / Steel | Halcyon Bay's seabed and the Sunken Intake's pool (postgame): water places 5 and 6 (lv 64-66) | Build 47 |
-| CAPSTANCER, the Capstan POKeMON | 1597 | 1050 | Water / Steel | no wild home: BOLLERMIT evolves into it at Lv 22 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
+| SONANGLER, the Recorder POKeMON | 1596 | 1049 | Water / Steel | Halcyon Bay's seabed and the Sunken Intake's pool (postgame): water places 5 and 6 (lv 64-66) | Build 47 |
+| CAPSTANCER, the Capstan POKeMON | 1597 | 1050 | Water / Steel | no wild home: BOLLERMIT evolves into it at Lv 24 (Lv 22 until the pass of 25 Dec) | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
 | MARMOLDER, the Stoker POKeMON | 1598 | 1051 | Fire / Normal | no wild home: VOLEMBER evolves into it at Lv 28 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
 | STUBBLAZE, the Stubble Fire POKeMON | 1599 | 1052 | Grass / Fire | no wild home: STRAWISP evolves into it at Lv 34 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
 | MAZEQUILL, the Hedge Maze POKeMON | 1600 | 1053 | Grass / Ground | no wild home: TOPIARCHIN evolves into it at Lv 36 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
+| VITRIARCH, the Rose Window POKeMON | 1601 | 1054 | Rock / Fairy | no wild home: VITRELK evolves into it at Lv 38 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| FURNAPACE, the Crucible POKeMON | 1602 | 1055 | Fire / Rock | no wild home: SLAGAPACE evolves into it at Lv 40 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| SMELTOAD, the Blast Pipe POKeMON | 1603 | 1056 | Fire / Ground | no wild home: STOKROAK evolves into it at Lv 38 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| PYRIGAMI, the Late Edition POKeMON | 1604 | 1057 | Bug / Fire | no wild home: PAPYRE evolves into it at Lv 42 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| TREADNOUGHT, the Half-Track POKeMON | 1605 | 1058 | Ground / Steel | no wild home: TREADILLO evolves into it at Lv 42 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| PHAROPOD, the Light Keeper POKeMON | 1606 | 1059 | Water / Electric | no wild home: BEACONCH evolves into it at Lv 46 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| MORAYDUCT, the Water Main POKeMON | 1607 | 1060 | Water / Poison | no wild home: GASKEEL evolves into it at Lv 48 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| LAMENTALON, the Pallbearer POKeMON | 1608 | 1061 | Ghost / Flying | no wild home: MOURNAVEN evolves into it at Lv 50 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| CHARBROCK, the Old Growth POKeMON | 1609 | 1062 | Ground / Fire | no wild home: EMBADGER evolves into it at Lv 50 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| CHALKULA, the Reckoning POKeMON | 1610 | 1063 | Ghost / Rock | no wild home: NOCTALLY evolves into it at Lv 50 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
 
 ("Build 47" = the tester kit. Its first version, of 24 Dec 2026, had the first five; it was rebuilt on 25 Dec 2026 from
 commit e7206fba with all 24 (ROM SHA-1 b8ee90874151bcb9eb943d1f1b96c59ee15c684f), and once more the same day with
 the four grown forms, HAWSER's reward and the new kinds on trainers' teams (ROM SHA-1
 c5ac6101bab3fd6fb9e7cf322056a60d3318eef3). It had not gone out to testers when this was written.)
+
+THE NUMBERS IN THE PARAGRAPHS BELOW ARE FIRST DRAFTS, as each species had them when it was added. The
+names-and-stats pass of 25 Dec 2026 changed many of them (and PINGLER's name: it is SONANGLER now). What the game
+has is in the section "The names-and-stats pass" further down and, always, in `tools/ashen/species/<name>/species.py`.
 
 MOURNAVEN: 72 / 58 / 66 / 98 / 86 / 90 (470), Cursed Body / Insomnia, hidden Flame Body, catch rate 75, 0.6 m,
 3.4 kg, no evolution, egg groups Flying + Amorphous. A crow in an ash shawl with an ember at its chest that perches
@@ -168,7 +182,7 @@ list's two new places" below):
   cork tags trail behind as tentacles. Water / Fairy (boat crews call a sighting good luck; it learns WISH). It
   drifts and ignores the player; it floats in battle (`elevation` 4); second frame: its eyes close and the ropes
   sway. Shiny: amber glass in a tarred black net. The back draft's black outline is folded into the front's navy.
-- PINGLER: 90 / 105 / 115 / 60 / 80 / 50 (500), Sturdy / Analytic, hidden Strong Jaw, 1.0 m, 95.0 kg, egg groups
+- SONANGLER: 90 / 105 / 115 / 60 / 80 / 50 (500), Sturdy / Analytic, hidden Strong Jaw, 1.0 m, 95.0 kg, egg groups
   Water 2 + Mineral. An anglerfish whose body is an orange recorder case (the kind built to outlast a disaster),
   with a red beacon lamp on its stalk: it pings once a second and replays the last voices it heard (ECHOED VOICE
   at level 45). The CORE's own control recorder lies in the Sunken Intake, where it lives. Water / Steel. It comes
@@ -210,9 +224,103 @@ move it learns on evolving (level 0) and the same move again at level 1. `add_sp
 `.evolutions` line to the first form's block. Its small pictures were made from the first form's hand-drawn ones
 (stretched, re-coloured and patched; the digit art is in its `art.py` like any other), `cinderlib.flare()` makes a
 second frame by growing flame pixels, and `cinderlib.best_icon()` picks the menu-icon palette with the least error.
-The summary's FIELD NOTES say "Evolves at Lv22." on the first form (when the nature's name leaves room) and the
+The summary's FIELD NOTES say "Evolves at Lv24." on the first form (when the nature's name leaves room) and the
 party menu's EVOLVE entry works as for any POKeMON. A mid-game rematch raises a trainer's first form past its
 level and it comes back evolved (`AshenRematchApplyToParty`).
+
+## The ten more that grow up
+
+Ten more families (25 Dec 2026, after the Build 47 kit; names, numbers and levels are first drafts), made the same way
+as the first four. That leaves ten single-stage species: OHMERON, PURRVEIL, SCARABLOOM, NETTLEBUOY, SONANGLER,
+NEWTRON, KLAXOWL, FERROCUR, HEARTHULK, REDACRANE.
+
+- VITRELK -> VITRIARCH at Lv 38: 85 / 70 / 112 / 105 / 100 / 48 (520), Clear Body / Sand Veil, hidden Magic Bounce,
+  1.6 m, 78.0 kg. Its antlers have closed into a wheel of glass like the cathedral's rose window (THE ROSE WINDOW).
+  Second frame: the crown lights up and throws three stars. Shiny: an ash-grey coat under amber glass. Learns MIRROR
+  SHOT on evolving.
+- SLAGAPACE -> FURNAPACE at Lv 40: 100 / 90 / 135 / 80 / 85 / 25 (515), Magma Armor / Solid Rock, hidden Drought, 1.9
+  m, 420.0 kg. A tortoise that carries a crucible of molten metal on its back, ring handles and all (no smoke: it was
+  steered away from the existing fire tortoises). Second frame: the melt shimmers and a drip runs down. Shiny: green
+  melt, an ash-grey hide. Learns HEAT CRASH on evolving.
+- STOKROAK -> SMELTOAD at Lv 38: 110 / 75 / 85 / 110 / 85 / 50 (515), Flash Fire / White Smoke, hidden Steam Engine,
+  1.3 m, 118.0 kg. A broad toad with a brass blast pipe in its mouth and a leather harness. Second frame: its throat
+  glows and sparks fly from the pipe. Shiny: a moss-green hide, pewter fittings, a cold blue glow. Learns SCORCHING
+  SANDS on evolving.
+- PAPYRE -> PYRIGAMI at Lv 42: 75 / 45 / 65 / 115 / 100 / 100 (500), Flame Body / Shield Dust, hidden Tinted Lens, 1.1
+  m, 6.4 kg. A moth of folded newsprint that carries a bigger paper lantern with a tassel; it hovers (battle elevation
+  6, no footprints). Second frame: the lantern brightens and the tassel sways. Shiny: blank paper, a cold blue
+  lantern. Learns AIR SLASH on evolving.
+- TREADILLO -> TREADNOUGHT at Lv 42: 85 / 105 / 135 / 40 / 70 / 70 (505), Bulletproof / Battle Armor, hidden Speed
+  Boost, 1.5 m, 285.0 kg. An armadillo on a caterpillar track with a steel head plate and a headlamp (never a
+  rolled-up tyre: that would be an existing POKeMON). It leaves tyre tracks on the map (`TRACKS_BIKE_TIRE`). Second
+  frame: the headlamp flashes. Shiny: fire-engine red plates, a green lamp. Learns HIGH HORSEPOWER on evolving.
+- BEACONCH -> PHAROPOD at Lv 46: 100 / 55 / 125 / 110 / 100 / 25 (515), Shell Armor / Illuminate, hidden Lightning
+  Rod, 2.1 m, 148.0 kg. An old keeper snail with a foam moustache whose shell is a tall striped lighthouse. Second
+  frame: the lamp sweeps a beam. Shiny: a sea-green lighthouse, a sand-pink snail. Learns FLASH CANNON on evolving.
+- GASKEEL -> MORAYDUCT at Lv 48: 95 / 115 / 90 / 60 / 80 / 70 (510), Suction Cups / Storm Drain, hidden Corrosion, 2.4
+  m, 89.0 kg. A moray grown through a whole junction of pipes, with a red gasket ring. Second frame: a slow blink.
+  Shiny: a salmon eel in verdigris pipes. Learns POISON JAB on evolving.
+- MOURNAVEN -> LAMENTALON at Lv 50: 80 / 60 / 72 / 115 / 98 / 90 (515), Cursed Body / Insomnia, hidden Flame Body, 1.3
+  m, 21.0 kg. A tall crow in a mourner's cloak and veil that carries a lantern (the veil came back see-through after
+  background removal: `fill_holes` paints it as grey gauze). Second frame: the lantern flares. Shiny: an ash-white
+  cloak, a teal flame. Learns DARK PULSE on evolving.
+- EMBADGER -> CHARBROCK at Lv 50: 105 / 115 / 115 / 55 / 80 / 50 (520), Sturdy / Flash Fire, hidden Regenerator, 1.4
+  m, 132.0 kg. A big badger under a charred log; the sprout has become a sapling. Second frame: the embers flare and
+  the sapling stirs. Shiny: cold blue embers, a golden sapling. Learns SUPERPOWER on evolving.
+- NOCTALLY -> CHALKULA at Lv 50: 75 / 112 / 78 / 70 / 75 / 105 (515), Levitate, hidden Infiltrator, 1.2 m, 14.2 kg. A
+  bat standing in a cloak of slate marked with chalk strokes in fives (THE 412 NAMES). Second frame: the strokes and
+  its eyes light up. Shiny: a chalk-white negative. Learns LEECH LIFE on evolving.
+
+How the pictures were made: one Retro Diffusion picture each for the front and the back (`rd_core__default`, 64 x 64,
+background removed), with the FIRST FORM's picture as the one reference image so the family keeps its colours. When the
+prompt also kept the first form's pose the result came back nearly identical to the reference (the tortoise, the
+armadillo and the snail were rerolled with a different pose and one new feature each: the crucible, the track and
+headlamp, the keeper's moustache and the tall tower). 24 pictures, $2.40. New helpers in `cinderlib.py`: `holes()` /
+`fill_holes()` (enclosed see-through pixels), `swapped()` (exchange colours inside a box: a glow that moves),
+`centred()` / `padded()` (digit art written without side padding), `headroom()` / `rise()` (`step()` drops the top
+row of art that reaches row 0; `rise()` gives it a row first). Their cries are their first forms' recipes slowed
+down; `cry_drive=` in `species.py` lifts a cry that measures quiet (PAPYRE's and PURRVEIL's were below 95% of the
+stock cries; both are lifted now).
+
+## The names-and-stats pass (25 Dec 2026)
+
+Until this pass every Cinderhall species was a single-stage design with a total near 470, so a first form caught at
+level 5 was as strong as a fully grown POKeMON and the families had nowhere to grow. The pass (HP / Atk / Def /
+Sp.Atk / Sp.Def / Speed):
+
+- FIRST FORMS are weaker (totals 325-410, rising with the route they live on), easier to catch (catch rate 90-190),
+  give Exp. like a first stage (0.2 x total; 1 EV) and may hold an item (5%).
+- GROWN FORMS total 490-520 (the four of the first round came down a little to sit with the rest; 0.35 x total Exp.,
+  2 EVs). BOLLERMIT evolves at Lv 24 (was 22).
+- The ten single-stage species keep their numbers and get a rare held item.
+- PINGLER is SONANGLER (it was one letter from an existing POKeMON's name): constants, folders, cry and docs. Its id
+  (1596) and Pokedex number (1049) are the same; a save's un-nicknamed one keeps the old name as a nickname.
+- A family shares its growth rate, gender ratio and types (`test/ashen_species.c`): a POKeMON keeps its Exp. when it
+  evolves, so a different growth rate would change its level.
+
+| first form | before | now | catch | Exp. | may hold | grows into (Lv) | before | now |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BOLLERMIT | 65 / 80 / 100 / 40 / 70 / 45 (400) | 50 / 65 / 90 / 30 / 55 / 35 (325) | 150 -> 150 | 110 -> 65 | Metal Coat | CAPSTANCER (24) | 85 / 115 / 130 / 50 / 85 / 45 (510) | 80 / 110 / 125 / 45 / 85 / 45 (490) |
+| VOLEMBER | 75 / 70 / 60 / 60 / 60 / 95 (420) | 55 / 62 / 45 / 45 / 48 / 80 (335) | 190 -> 190 | 104 -> 67 | Charcoal | MARMOLDER (28) | 95 / 95 / 80 / 70 / 75 / 100 (515) | 90 / 95 / 75 / 60 / 70 / 100 (490) |
+| STRAWISP | 60 / 60 / 55 / 95 / 75 / 110 (455) | 48 / 45 / 42 / 78 / 58 / 84 (355) | 90 -> 120 | 152 -> 71 | Miracle Seed | STUBBLAZE (34) | 75 / 65 / 65 / 120 / 85 / 120 (530) | 75 / 60 / 65 / 112 / 83 / 115 (510) |
+| TOPIARCHIN | 85 / 85 / 100 / 45 / 75 / 40 (430) | 65 / 68 / 82 / 35 / 55 / 35 (340) | 90 -> 120 | 146 -> 68 | Sticky Barb | MAZEQUILL (36) | 105 / 105 / 125 / 55 / 90 / 40 (520) | 100 / 102 / 120 / 50 / 90 / 43 (505) |
+| VITRELK | 80 / 65 / 100 / 90 / 85 / 50 (470) | 60 / 50 / 82 / 68 / 65 / 45 (370) | 75 -> 120 | 158 -> 74 | Hard Stone | VITRIARCH (38) | new | 85 / 70 / 112 / 105 / 100 / 48 (520) |
+| SLAGAPACE | 95 / 85 / 125 / 75 / 70 / 25 (475) | 70 / 62 / 98 / 55 / 55 / 20 (360) | 75 -> 120 | 162 -> 72 | Heat Rock | FURNAPACE (40) | new | 100 / 90 / 135 / 80 / 85 / 25 (515) |
+| STOKROAK | 100 / 70 / 80 / 100 / 75 / 45 (470) | 78 / 50 / 58 / 78 / 56 / 40 (360) | 75 -> 120 | 160 -> 72 | Soft Sand | SMELTOAD (38) | new | 110 / 75 / 85 / 110 / 85 / 50 (515) |
+| PAPYRE | 65 / 45 / 60 / 100 / 90 / 95 (455) | 55 / 35 / 50 / 80 / 70 / 80 (370) | 75 -> 120 | 158 -> 74 | Silver Powder | PYRIGAMI (42) | new | 75 / 45 / 65 / 115 / 100 / 100 (500) |
+| TREADILLO | 70 / 90 / 110 / 35 / 60 / 70 (435) | 60 / 72 / 92 / 30 / 48 / 58 (360) | 90 -> 120 | 148 -> 72 | Soft Sand | TREADNOUGHT (42) | new | 85 / 105 / 135 / 40 / 70 / 70 (505) |
+| BEACONCH | 90 / 50 / 110 / 95 / 90 / 30 (465) | 75 / 40 / 95 / 75 / 75 / 30 (390) | 75 -> 90 | 160 -> 78 | Pearl | PHAROPOD (46) | new | 100 / 55 / 125 / 110 / 100 / 25 (515) |
+| GASKEEL | 80 / 95 / 85 / 60 / 70 / 70 (460) | 70 / 80 / 70 / 45 / 60 / 70 (395) | 75 -> 90 | 160 -> 79 | Black Sludge | MORAYDUCT (48) | new | 95 / 115 / 90 / 60 / 80 / 70 (510) |
+| MOURNAVEN | 72 / 58 / 66 / 98 / 86 / 90 (470) | 62 / 48 / 58 / 85 / 75 / 82 (410) | 75 -> 90 | 165 -> 82 | Spell Tag | LAMENTALON (50) | new | 80 / 60 / 72 / 115 / 98 / 90 (515) |
+| EMBADGER | 95 / 100 / 105 / 55 / 70 / 50 (475) | 80 / 85 / 90 / 45 / 60 / 50 (410) | 60 -> 90 | 162 -> 82 | Charcoal | CHARBROCK (50) | new | 105 / 115 / 115 / 55 / 80 / 50 (520) |
+| NOCTALLY | 70 / 90 / 70 / 70 / 70 / 105 (475) | 58 / 78 / 58 / 55 / 58 / 98 (405) | 75 -> 90 | 162 -> 81 | Rare Bone | CHALKULA (50) | new | 75 / 112 / 78 / 70 / 75 / 105 (515) |
+
+Single-stage (numbers unchanged), rare held item: OHMERON Cell Battery, PURRVEIL Zoom Lens, SCARABLOOM Bright Powder, NETTLEBUOY Mystic Water, SONANGLER Deep Sea Tooth, NEWTRON Never Melt Ice, KLAXOWL Throat Spray, FERROCUR Metal Coat, HEARTHULK Hard Stone, REDACRANE Sharp Beak.
+
+`add_species.py --refresh` rewrote the game data from the `species.py` files (it rewrites a species' data block,
+level-up list and teachable list and nothing that a save depends on; `--refresh --check` only reports, and says "0
+species differ" on a clean tree). `item_rare=` / `item_common=` in `species.py` give held items. MOURNAVEN has a
+`species.py` now too (the same data its own `apply_species.py` wrote), so the refresh covers it.
 
 ## Where they live: the new row of land places
 
@@ -269,7 +377,7 @@ Every water list has 7 places: the classic five and TWO NEW ONES.
   the new places holds what it always did, roll for roll: every sea route, pond and cave pool of the game.
 - `water_homes=((map, lowest, highest), ...)` in a `species.py` puts the species on both new places of that map's
   water list (4% + 4% = 8%, like a land list's first one). A water list has room for ONE Cinderhall species.
-  GASKEEL: Floodgate Road's canal. NETTLEBUOY: Halcyon Bay. PINGLER: `MAP_HALCYON_BAY_UNDERWATER` (the seabed, with
+  GASKEEL: Floodgate Road's canal. NETTLEBUOY: Halcyon Bay. SONANGLER: `MAP_HALCYON_BAY_UNDERWATER` (the seabed, with
   the REBREATHER) and the Sunken Intake's pool.
 - DexNav: a map with a sixth kind of water POKeMON draws its water icons (and the cursor on them) at two thirds
   of their size, 21 pixels apart, in the box that held five (`WaterRowCompact`, `src/dexnav.c`). Every other
@@ -281,11 +389,11 @@ Every water list has 7 places: the classic five and TWO NEW ONES.
   waters with a Cinderhall species roll for roll, and that no Cinderhall species is in a classic, fishing or
   Rock Smash place anywhere.
 - Seen in play (25 Dec 2026, headless, counting every wild POKeMON that appeared): GASKEEL 8 of 49 on the canal,
-  NETTLEBUOY 7 of 116 on the bay, PINGLER 4 of 17 in the Sunken Intake's pool and 1 of 17 on the seabed. A DexNav
-  search from the raft starts for GASKEEL (canal) and for PINGLER (the Intake, lit by the STORM LANTERN).
+  NETTLEBUOY 7 of 116 on the bay, SONANGLER 4 of 17 in the Sunken Intake's pool and 1 of 17 on the seabed. A DexNav
+  search from the raft starts for GASKEEL (canal) and for SONANGLER (the Intake, lit by the STORM LANTERN).
 - The seabed is a thin place to hunt, for every species there: `HalcyonBay_Underwater` has 21 seaweed cells in all,
   wild POKeMON appear only on those, and a DexNav search can only pick a seaweed cell (it mostly answers "It
-  couldn't be found nearby"). That was so before the new places. PINGLER's better home is the Sunken Intake.
+  couldn't be found nearby"). That was so before the new places. SONANGLER's better home is the Sunken Intake.
 
 ## Who tells the player about them: HAWSER
 
@@ -314,7 +422,7 @@ between `@ >>> newcomers` / `@ <<< newcomers` in `data/maps/SaltgateDocks/script
 | PAPYRE | 15 | NEWTRON | 39 (postgame) |
 | TREADILLO | 15 (after the moth) | KLAXOWL, FERROCUR | 39 |
 | BEACONCH | 20 | HEARTHULK, REDACRANE | 39 |
-| MOURNAVEN | 23 | PINGLER | 39 ("you'll want the REBREATHER") |
+| MOURNAVEN | 23 | SONANGLER | 39 ("you'll want the REBREATHER") |
 
 The rows of `KINDS` are in story order and he tells the first one not caught, so a route's second species is only
 mentioned once its first is in the book ("a scarcer thing too").
@@ -325,7 +433,7 @@ himself again after every load (and the Geiger counter and the Repel Censer, bit
 `ResetSafariZoneEntranceScene` (FireRed builds only) and `test/ashen_toggles.c`. Before giving an Ashen var a number,
 look it up in `include/constants/vars_frlg.h` and grep `src/` for the FireRed name.
 
-His count is of KINDS: a kind is in the book once its first form OR its grown form is caught (each of the four
+His count is of KINDS: a kind is in the book once its first form OR its grown form is caught (each of the fourteen
 that evolve has a `...HawserGrown<i>` check; `AshenNewcomersCount` in `src/ashen_newcomers.c` counts the same way
 from `src/data/ashen_newcomers.h`, which the script writes). There are 24 kinds, whatever the number of species.
 
@@ -340,22 +448,26 @@ ledger line at 23 and 24, the medal locked and earned.
 ## Who carries them: trainers' teams
 
 `tools/ashen/gen_newcomer_teams.py` (re-runnable; RUN IT AFTER ANY TRAINER GENERATOR, which writes its teams back)
-swaps one POKeMON on 44 teams for a Cinderhall species:
+swaps one POKeMON on 49 teams for a Cinderhall species:
 
-- 21 ordinary trainers on or beside each creature's home (same level, same IVs, default moves): the first forms
+- 26 ordinary trainers on or beside each creature's home (same level, same IVs, default moves): the first forms
   near their homes (DALE's BOLLERMIT and TIMMY's VOLEMBER on the Old Rail Bridge, BRANDI's STRAWISP and DEREK's
   TOPIARCHIN on Withered Walk) and the grown forms on later routes (JAYLEN's MARMOLDER on the Old Highway, MARCEL's
-  CAPSTANCER on Floodgate Road, LYLE's MAZEQUILL in Hollow Wood, JENNA's STUBBLAZE on Pylon Walk). No trainer in
+  CAPSTANCER and VANESSA's VITRIARCH on Floodgate Road, LYLE's MAZEQUILL in Hollow Wood, JENNA's STUBBLAZE, DORAN's
+  FURNAPACE and MARIS's MORAYDUCT on Pylon Walk, HOLM's CHARBROCK and ROOK's CHALKULA on Spire Road). No trainer in
   the opening chapter has one: BOLLERMIT's Defence is too much for a level 5 team.
 - 12 postgame-area trainers, one in each ending's cast (North Reach, Mirewood, Old Cinderhall, the Relay, the
   Breakwater, the Undertow; the Undertow's two have full sets).
 - The ten leaders' rematch teams and WREN's gym team: one member swapped for the kind of their town, with a full set
-  (DEX: CAPSTANCER, NADIA: FERROCUR, FERN: MAZEQUILL, BRAM: STOKROAK, VESPER: PAPYRE, JUNO & TAL: BEACONCH, OSRIC:
-  MOURNAVEN with a Sassy nature for his Trick Room, SKYE: OHMERON, MARA: SCARABLOOM, ILSE: PURRVEIL, WREN: TREADILLO).
+  (DEX: CAPSTANCER, NADIA: FERROCUR, FERN: MAZEQUILL, BRAM: SMELTOAD, VESPER: PYRIGAMI, JUNO & TAL: PHAROPOD, OSRIC:
+  LAMENTALON with a Sassy nature for his Trick Room, SKYE: OHMERON, MARA: SCARABLOOM, ILSE: PURRVEIL, WREN:
+  TREADNOUGHT; the five of them had the first forms until the grown forms existed. A row's leaving POKeMON may be a
+  tuple: the trainer's own one, then what an earlier run put there).
 
 STORY FIGHTS ARE NOT TOUCHED: no leader's, rival's, Elite's or boss's story team and no gym trainer.
 `make check TESTS="Ashen teams"` (test/ashen_teams.c) checks every row, that every Cinderhall species is on a team,
-that the story fights have none and that nobody fields a form at a level where it would not exist. A test build has
+that the story fights have none and that nobody fields a form at a level where it would not exist (the levels are
+read from the game's own evolution data, so a new family is checked without a new line). A test build has
 its own small trainer table, so that file compiles the game's real teams from `src/data/trainers.h` itself. Checked
 in play: DALE, MARCEL, CORM, SKIFF, DEX's rematch, and a mid-game rematch with DALE (his BOLLERMIT came back as a
 level 49 CAPSTANCER).

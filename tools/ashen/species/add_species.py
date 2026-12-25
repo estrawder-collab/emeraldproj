@@ -2,7 +2,11 @@
 learnsets, graphics lines, map-sprite table, Pokedex orders, their wild places, cries and their lines in the save
 layout lock. Re-runnable: every edit looks for its own marker first, so a species that is already in is left alone.
     python3 tools/ashen/species/add_species.py [REPO] [name ...]        (no names = every folder with a species.py)
+    python3 tools/ashen/species/add_species.py [REPO] --refresh [--check] [name ...]
 An evolved form says `evolves_from=(BASE, level)` and needs no home; its base gets the evolution line.
+--refresh rewrites what a species that is already in may change without touching a save: its data block (stats, catch
+rate, Exp., EV yield, held items, text, picture placement, the level it evolves at), its level-up moves and its
+teachable list, all from species.py. Ids, Pokedex numbers and wild places are never touched. --check only reports.
 Before it: <name>/art.py (graphics) and make_cries.py (cry sample). MOURNAVEN, the first one, was added by its own
 script (mournaven/apply_species.py); every later species goes AFTER the ones already there: ids and Pokedex numbers
 are inside saved POKeMON, so nothing that has been played may move (docs/ashen_requiem/save_layout.md)."""
@@ -38,11 +42,30 @@ def load(name):
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     return m.SPECIES
 
+def all_names():
+    return [d for d in sorted(os.listdir(HERE)) if os.path.exists(os.path.join(HERE, d, 'species.py'))]
+def grown_forms(const):
+    """[(level, CONST)] of the forms that say evolves_from=(const, level), in id order"""
+    out = []
+    for n in all_names():
+        sp = load(n); e = sp.get('evolves_from')
+        if e and e[0] == const: out.append((sp['id'], e[1], sp['const']))
+    return [(lv, c) for _, lv, c in sorted(out)]
+def level_up_text(sp):
+    return ('\nstatic const struct LevelUpMove s%sLevelUpLearnset[] = {\n' % sp['name']
+            + ''.join('    LEVEL_UP_MOVE(%2d, MOVE_%s),\n' % lm for lm in sp['level_up']) + '    LEVEL_UP_END\n};\n')
+def teachable_text(sp):
+    return '  "%s": [\n' % sp['const'] + ',\n'.join('    "MOVE_%s"' % m for m in sorted(set(sp['teachable']))) + '\n  ]'
+
 def data_block(sp):
     C, N = sp['const'], sp['name']
     ev = ''.join('        .evYield_%s = %d,\n' % e for e in sp['ev'])
     frames = ''.join('            ANIMCMD_FRAME(%d, %d),\n' % f for f in sp['front_frames'])
     desc = '\n'.join('            "%s%s"' % (l, '\\n' if i < 3 else '') for i, l in enumerate(sp['description']))
+    items = ''.join('        .item%s = ITEM_%s,\n' % (k, sp[f]) for k, f in (('Common', 'item_common'), ('Rare', 'item_rare')) if sp.get(f))
+    note = ' // ' + sp['back_y_note'] if sp.get('back_y_note') else ''
+    evos = grown_forms(C)
+    evo = '        .evolutions = EVOLUTION(%s),\n' % ', '.join('{EVO_LEVEL, %d, SPECIES_%s}' % e for e in evos) if evos else ''
     return f'''    [SPECIES_{C}] =
     {{
         .baseHP        = {sp['hp']},
@@ -54,7 +77,7 @@ def data_block(sp):
         .types = MON_TYPES({', '.join('TYPE_' + t for t in sp['types'])}),
         .catchRate = {sp['catch_rate']},
         .expYield = {sp['exp_yield']},
-{ev}        .genderRatio = PERCENT_FEMALE({sp['female']}),
+{ev}{items}        .genderRatio = PERCENT_FEMALE({sp['female']}),
         .eggCycles = {sp['egg_cycles']},
         .friendship = {sp['friendship']},
         .growthRate = {sp['growth']},
@@ -82,7 +105,7 @@ def data_block(sp):
         .enemyMonElevation = {sp['elevation']},
         .backPic = gMonBackPic_{N},
         .backPicSize = MON_COORDS_SIZE({sp['back_size'][0]}, {sp['back_size'][1]}),
-        .backPicYOffset = {sp['back_y']},
+        .backPicYOffset = {sp['back_y']},{note}
         .backAnimId = {sp['back_anim']},
         .palette = gMonPalette_{N},
         .shinyPalette = gMonShinyPalette_{N},
@@ -103,7 +126,7 @@ def data_block(sp):
         .overworldEncounterBehavior = {sp['behaviour'][0]}, // {sp['behaviour'][1]}
         .levelUpLearnset = s{N}LevelUpLearnset,
         .teachableLearnset = s{N}TeachableLearnset,
-    }},
+{evo}    }},
 
 '''
 
@@ -145,15 +168,14 @@ def add(name):
         "#ifdef __INTELLISENSE__\n};\n#endif\n", data_block(sp) + "#ifdef __INTELLISENSE__\n};\n#endif\n"))
 
     # 4. level-up moves
-    lvl = ('\nstatic const struct LevelUpMove s%sLevelUpLearnset[] = {\n' % N
-           + ''.join('    LEVEL_UP_MOVE(%2d, MOVE_%s),\n' % lm for lm in sp['level_up']) + '    LEVEL_UP_END\n};\n')
+    lvl = level_up_text(sp)
     edit('src/data/pokemon/level_up_learnsets/ashen.h', 's%sLevelUpLearnset' % N, lambda s: s.rstrip('\n') + '\n' + lvl)
 
     # 5. every move it may be taught (TMs / tutors are picked from this list at build time)
     def learn(s):
         body = s.rstrip(); assert body.endswith('}')
         body = body[:-1].rstrip(); assert body.endswith(']')
-        return body + ',\n  "%s": [\n' % C + ',\n'.join('    "MOVE_%s"' % m for m in sorted(set(sp['teachable']))) + '\n  ]\n}'
+        return body + ',\n' + teachable_text(sp) + '\n}'
     edit('src/data/pokemon/all_learnables.json', '"%s"' % C, learn)
     json.loads(rd('src/data/pokemon/all_learnables.json'))
 
@@ -260,8 +282,49 @@ def add(name):
         return s[:ms[-1].end()] + 'STATIC_ASSERT(SPECIES_%s == %d && NATIONAL_DEX_%s == %d, AshenSpeciesMoved_%s);\n' % (C, sp['id'], C, sp['dex'], N) + s[ms[-1].end():]
     edit('src/save.c', 'AshenSpeciesMoved_%s)' % N, pin)
 
+def checks(sp):
+    """what must hold for any species' data, new or refreshed"""
+    moves_h = rd('include/constants/moves.h'); items_h = rd('include/constants/items.h')
+    wanted = [m for _, m in sp['level_up']] + list(sp['teachable'])
+    missing = sorted(set(m for m in wanted if not re.search(r'\bMOVE_%s\b' % m, moves_h)))
+    assert not missing, ('no such move', missing)
+    for f in ('item_common', 'item_rare'):
+        assert not sp.get(f) or re.search(r'\bITEM_%s\b' % sp[f], items_h), ('no such item', sp[f])
+    assert any(l == 1 for l, _ in sp['level_up']), 'needs a move at level 1 (a wild one must never be left with none)'
+    assert len(sp['description']) == 4 and all(len(l) <= 42 for l in sp['description']), [len(l) for l in sp['description']]
+    assert all(px_width(l) <= 224 for l in sp['description']), ('a Pokedex line is wider than the page', [px_width(l) for l in sp['description']])
+    assert len(sp['name']) <= 12 and len(sp['category']) <= 12
+    assert sum(n for _, n in sp['ev']) <= 3
+
+def refresh(name, check_only=False):
+    """rewrite the data block, the level-up list and the teachable list of a species that is already in"""
+    sp = load(name); C, N = sp['const'], sp['name']
+    checks(sp)
+    changed = []
+    def put(p, s, t, what):
+        if s == t: return
+        changed.append(what)
+        if not check_only: wr(p, t)
+    p = 'src/data/pokemon/species_info/ashen_families.h'; s = rd(p)
+    a = s.index('    [SPECIES_%s] =\n' % C); b = s.index('\n    },\n\n', a) + len('\n    },\n\n')
+    put(p, s, s[:a] + data_block(sp) + s[b:], 'data')
+    p = 'src/data/pokemon/level_up_learnsets/ashen.h'; s = rd(p)
+    m = re.search(r'\nstatic const struct LevelUpMove s%sLevelUpLearnset\[\] = \{\n.*?\n\};\n' % N, s, re.S); assert m, N
+    put(p, s, s[:m.start()] + level_up_text(sp) + s[m.end():], 'level-up moves')
+    p = 'src/data/pokemon/all_learnables.json'; s = rd(p)
+    m = re.search(r'  "%s": \[\n.*?\n  \]' % C, s, re.S); assert m, C
+    put(p, s, s[:m.start()] + teachable_text(sp) + s[m.end():], 'teachable moves')
+    if not check_only and 'teachable moves' in changed: json.loads(rd(p))
+    print('%-12s %s' % (N, ('would change: ' if check_only else 'changed: ') + ', '.join(changed) if changed else 'as it is'))
+    return changed
+
 if __name__ == '__main__':
-    names = NAMES or [d for d in os.listdir(HERE) if os.path.exists(os.path.join(HERE, d, 'species.py'))]
+    if '--refresh' in sys.argv:
+        names = NAMES or all_names()
+        n = sum(1 for nm in sorted(names, key=lambda n: load(n)['id']) if refresh(nm, '--check' in sys.argv))
+        print('%d of %d species %s' % (n, len(names), 'differ from their species.py' if '--check' in sys.argv else 'rewritten'))
+        sys.exit(1 if n and '--check' in sys.argv else 0)
+    names = NAMES or all_names()
     for n in sorted(names, key=lambda n: load(n)['id']):      # in id order: each goes after the one before
         add(n)
     # HAWSER on SALTGATE's quay tells the player about every Cinderhall original: a new one needs its rumour

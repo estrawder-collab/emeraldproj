@@ -1495,33 +1495,43 @@ SaltgateDocks_EventScript_Hawser::
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss3
 	getcaughtmon SPECIES_VITRELK
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown4      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss4
 	getcaughtmon SPECIES_SLAGAPACE
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown5      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss5
 	getcaughtmon SPECIES_STOKROAK
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown6      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss6
 	getcaughtmon SPECIES_PAPYRE
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown7      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss7
 	getcaughtmon SPECIES_TREADILLO
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown8      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss8
 	getcaughtmon SPECIES_BEACONCH
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown9      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss9
 	getcaughtmon SPECIES_MOURNAVEN
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown10      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss10
 	getcaughtmon SPECIES_EMBADGER
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown11      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss11
 	getcaughtmon SPECIES_GASKEEL
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown12      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss12
 	getcaughtmon SPECIES_NOCTALLY
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown13      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss13
 	getcaughtmon SPECIES_OHMERON
@@ -1551,7 +1561,7 @@ SaltgateDocks_EventScript_Hawser::
 	getcaughtmon SPECIES_REDACRANE
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss22
-	getcaughtmon SPECIES_PINGLER
+	getcaughtmon SPECIES_SONANGLER
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss23
 	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
@@ -1901,6 +1911,46 @@ SaltgateDocks_EventScript_HawserGrown2::
 
 SaltgateDocks_EventScript_HawserGrown3::
 	getcaughtmon SPECIES_MAZEQUILL
+	return
+
+SaltgateDocks_EventScript_HawserGrown4::
+	getcaughtmon SPECIES_VITRIARCH
+	return
+
+SaltgateDocks_EventScript_HawserGrown5::
+	getcaughtmon SPECIES_FURNAPACE
+	return
+
+SaltgateDocks_EventScript_HawserGrown6::
+	getcaughtmon SPECIES_SMELTOAD
+	return
+
+SaltgateDocks_EventScript_HawserGrown7::
+	getcaughtmon SPECIES_PYRIGAMI
+	return
+
+SaltgateDocks_EventScript_HawserGrown8::
+	getcaughtmon SPECIES_TREADNOUGHT
+	return
+
+SaltgateDocks_EventScript_HawserGrown9::
+	getcaughtmon SPECIES_PHAROPOD
+	return
+
+SaltgateDocks_EventScript_HawserGrown10::
+	getcaughtmon SPECIES_LAMENTALON
+	return
+
+SaltgateDocks_EventScript_HawserGrown11::
+	getcaughtmon SPECIES_CHARBROCK
+	return
+
+SaltgateDocks_EventScript_HawserGrown12::
+	getcaughtmon SPECIES_MORAYDUCT
+	return
+
+SaltgateDocks_EventScript_HawserGrown13::
+	getcaughtmon SPECIES_CHALKULA
 	return
 
 SaltgateDocks_Text_HawserIntro:

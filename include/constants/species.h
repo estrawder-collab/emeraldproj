@@ -1715,11 +1715,21 @@ enum __attribute__((packed)) Species
     SPECIES_REDACRANE, // Ashen Requiem: the shred crane (Cinderhall original)
     SPECIES_GASKEEL, // Ashen Requiem: the pipe eel (Cinderhall original)
     SPECIES_NETTLEBUOY, // Ashen Requiem: the float jelly (Cinderhall original)
-    SPECIES_PINGLER, // Ashen Requiem: the recorder angler (Cinderhall original)
+    SPECIES_SONANGLER, // Ashen Requiem: the recorder angler (Cinderhall original)
     SPECIES_CAPSTANCER, // Ashen Requiem: the capstan crab (evolves from BOLLERMIT) (Cinderhall original)
     SPECIES_MARMOLDER, // Ashen Requiem: the stoker marmot (evolves from VOLEMBER) (Cinderhall original)
     SPECIES_STUBBLAZE, // Ashen Requiem: the stubble-fire fox (evolves from STRAWISP) (Cinderhall original)
     SPECIES_MAZEQUILL, // Ashen Requiem: the hedge-maze hog (evolves from TOPIARCHIN) (Cinderhall original)
+    SPECIES_VITRIARCH, // Ashen Requiem: the rose-window stag (evolves from VITRELK) (Cinderhall original)
+    SPECIES_FURNAPACE, // Ashen Requiem: the crucible tortoise (evolves from SLAGAPACE) (Cinderhall original)
+    SPECIES_SMELTOAD, // Ashen Requiem: the blast-pipe toad (evolves from STOKROAK) (Cinderhall original)
+    SPECIES_PYRIGAMI, // Ashen Requiem: the folded-paper moth (evolves from PAPYRE) (Cinderhall original)
+    SPECIES_TREADNOUGHT, // Ashen Requiem: the half-track armadillo (evolves from TREADILLO) (Cinderhall original)
+    SPECIES_PHAROPOD, // Ashen Requiem: the light-keeper snail (evolves from BEACONCH) (Cinderhall original)
+    SPECIES_MORAYDUCT, // Ashen Requiem: the water-main moray (evolves from GASKEEL) (Cinderhall original)
+    SPECIES_LAMENTALON, // Ashen Requiem: the pallbearer crow (evolves from MOURNAVEN) (Cinderhall original)
+    SPECIES_CHARBROCK, // Ashen Requiem: the old-growth badger (evolves from EMBADGER) (Cinderhall original)
+    SPECIES_CHALKULA, // Ashen Requiem: the reckoning bat (evolves from NOCTALLY) (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

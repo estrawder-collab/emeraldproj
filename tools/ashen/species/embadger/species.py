@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='EMBADGER', name='Embadger', folder='embadger', what='the hollow-log badger',
     id=1575, dex=1028,
-    hp=95, attack=100, defense=105, speed=50, sp_attack=55, sp_defense=70,
-    types=('GROUND', 'FIRE'), catch_rate=60, exp_yield=162, ev=(('Defense', 2),),
+    hp=80, attack=85, defense=90, speed=50, sp_attack=45, sp_defense=60,
+    types=('GROUND', 'FIRE'), catch_rate=90, exp_yield=82, ev=(('Defense', 1),), item_rare='CHARCOAL',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_SLOW',
     egg_groups=('FIELD',), abilities=('STURDY', 'FLASH_FIRE', 'REGENERATOR'),
     body_color='BLACK', category='Hollow Log', height=9, weight=480,

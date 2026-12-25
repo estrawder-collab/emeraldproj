@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='STUBBLAZE', name='Stubblaze', folder='stubblaze', what='the stubble-fire fox (evolves from STRAWISP)',
     id=1599, dex=1052, evolves_from=('STRAWISP', 34),
-    hp=75, attack=65, defense=65, speed=120, sp_attack=120, sp_defense=85,
-    types=('GRASS', 'FIRE'), catch_rate=45, exp_yield=184, ev=(('SpAttack', 2),),
+    hp=75, attack=60, defense=65, speed=115, sp_attack=112, sp_defense=83,
+    types=('GRASS', 'FIRE'), catch_rate=45, exp_yield=178, ev=(('SpAttack', 2),),
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD', 'GRASS'), abilities=('CHLOROPHYLL', 'FLASH_FIRE', 'MAGICIAN'),
     body_color='YELLOW', category='Stubble Fire', height=13, weight=210,

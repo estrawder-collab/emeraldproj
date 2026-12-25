@@ -8878,9 +8878,9 @@ Cry_Nettlebuoy:: @ Ashen Requiem
 .endif
 
 	.align 2
-Cry_Pingler:: @ Ashen Requiem
+Cry_Sonangler:: @ Ashen Requiem
 .if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/pingler.bin"
+	.incbin "sound/direct_sound_samples/cries/sonangler.bin"
 .endif
 
 	.align 2
@@ -8905,6 +8905,66 @@ Cry_Stubblaze:: @ Ashen Requiem
 Cry_Mazequill:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/mazequill.bin"
+.endif
+
+	.align 2
+Cry_Vitriarch:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/vitriarch.bin"
+.endif
+
+	.align 2
+Cry_Furnapace:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/furnapace.bin"
+.endif
+
+	.align 2
+Cry_Smeltoad:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/smeltoad.bin"
+.endif
+
+	.align 2
+Cry_Pyrigami:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pyrigami.bin"
+.endif
+
+	.align 2
+Cry_Treadnought:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/treadnought.bin"
+.endif
+
+	.align 2
+Cry_Pharopod:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pharopod.bin"
+.endif
+
+	.align 2
+Cry_Morayduct:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/morayduct.bin"
+.endif
+
+	.align 2
+Cry_Lamentalon:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/lamentalon.bin"
+.endif
+
+	.align 2
+Cry_Charbrock:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/charbrock.bin"
+.endif
+
+	.align 2
+Cry_Chalkula:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/chalkula.bin"
 .endif
 .endif @ P_CRIES_ENABLED
 

@@ -344,3 +344,67 @@ def run(d):
     y += 64 + G
     for i, g in enumerate(d['ow_frames']): put(g, OS, 160 + i * 66, y, 2)
     out.save(path)
+
+# ---------------------------------------------------------------------------------------------- later additions
+def hsv(c):
+    return colorsys.rgb_to_hsv(*[x / 255.0 for x in c])
+
+def pick(pal, hue=None, sat=None, val=None):
+    """the palette numbers (1..) whose colour lies inside the given HSV ranges, each (lo, hi) in 0-1;
+    a hue range with lo > hi wraps round red"""
+    out = []
+    for i, c in enumerate(pal, 1):
+        h, s, v = hsv(c)
+        if hue is not None and not ((hue[0] <= h <= hue[1]) if hue[0] <= hue[1] else (h >= hue[0] or h <= hue[1])): continue
+        if sat is not None and not (sat[0] <= s <= sat[1]): continue
+        if val is not None and not (val[0] <= v <= val[1]): continue
+        out.append(i)
+    return out
+
+def holes(grid):
+    """the see-through pixels that the picture encloses (not joined to the edge of the canvas): [(x, y), ...]"""
+    H, W = len(grid), len(grid[0]); seen = [[False] * W for _ in range(H)]; st = []
+    for x in range(W): st += [(x, 0), (x, H - 1)]
+    for y in range(H): st += [(0, y), (W - 1, y)]
+    while st:
+        x, y = st.pop()
+        if not (0 <= x < W and 0 <= y < H) or seen[y][x] or grid[y][x]: continue
+        seen[y][x] = True; st += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    return [(x, y) for y in range(H) for x in range(W) if not grid[y][x] and not seen[y][x]]
+
+def fill_holes(grid, value, box=None):
+    """paint the enclosed see-through pixels inside box = (x0, y0, x1, y1) (default: everywhere) with a palette number"""
+    for x, y in holes(grid):
+        if box is None or (box[0] <= x <= box[2] and box[1] <= y <= box[3]): grid[y][x] = value
+    return grid
+
+def swapped(grid, m, rows=None, cols=None):
+    """a copy with the palette numbers in m = {old: new} exchanged inside rows / cols (inclusive ranges, default all)"""
+    H, W = len(grid), len(grid[0])
+    r0, r1 = rows if rows else (0, H - 1); c0, c1 = cols if cols else (0, W - 1)
+    return [[m.get(v, v) if (r0 <= y <= r1 and c0 <= x <= c1) else v for x, v in enumerate(row)] for y, row in enumerate(grid)]
+
+def centred(art, w=None):
+    """hand-drawn art whose rows are written without their side padding: every row centred on width w (default: the
+    widest row). A row whose width differs from w by an odd number is refused (it could not sit in the middle)."""
+    rows = [r.replace(' ', '.') for r in art.strip('\n').split('\n')]
+    w = w or max(len(r) for r in rows)
+    bad = [(i, len(r)) for i, r in enumerate(rows) if (w - len(r)) % 2 or len(r) > w]
+    assert not bad, ('rows that cannot be centred on %d' % w, bad)
+    return '\n'.join(r.center(w, '.') for r in rows)
+
+def padded(art):
+    """hand-drawn art whose rows are written without their trailing see-through pixels: every row filled out to the
+    widest one"""
+    rows = [r.replace(' ', '.') for r in art.strip('\n').split('\n')]
+    w = max(len(r) for r in rows)
+    return '\n'.join(r.ljust(w, '.') for r in rows)
+
+def headroom(grid, n=1):
+    """a copy with n empty rows added above (step() moves a sprite's upper part up a pixel and needs the room)"""
+    return [[0] * len(grid[0]) for _ in range(n)] + [row[:] for row in grid]
+
+def rise(art, legs_from, lift=None):
+    """step() for art that touches its top row: everything above row legs_from moves up a pixel, the row stretches,
+    and the foot in columns lift leaves the ground. The result is one row taller than the art."""
+    return step(headroom(art), legs_from + 1, lift)

@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='GASKEEL', name='Gaskeel', folder='gaskeel', what='the pipe eel',
     id=1594, dex=1047,
-    hp=80, attack=95, defense=85, speed=70, sp_attack=60, sp_defense=70,
-    types=('WATER', 'POISON'), catch_rate=75, exp_yield=160, ev=(('Attack', 2),),
+    hp=70, attack=80, defense=70, speed=70, sp_attack=45, sp_defense=60,
+    types=('WATER', 'POISON'), catch_rate=90, exp_yield=79, ev=(('Attack', 1),), item_rare='BLACK_SLUDGE',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('WATER_2', 'AMORPHOUS'), abilities=('SUCTION_CUPS', 'STORM_DRAIN', 'CORROSION'),
     body_color='GREEN', category='Pipe Elbow', height=13, weight=240,

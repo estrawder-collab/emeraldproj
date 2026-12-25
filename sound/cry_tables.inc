@@ -2575,11 +2575,21 @@ gCryTable::
 	cry Cry_Redacrane @ Ashen Requiem
 	cry Cry_Gaskeel @ Ashen Requiem
 	cry Cry_Nettlebuoy @ Ashen Requiem
-	cry Cry_Pingler @ Ashen Requiem
+	cry Cry_Sonangler @ Ashen Requiem
 	cry Cry_Capstancer @ Ashen Requiem
 	cry Cry_Marmolder @ Ashen Requiem
 	cry Cry_Stubblaze @ Ashen Requiem
 	cry Cry_Mazequill @ Ashen Requiem
+	cry Cry_Vitriarch @ Ashen Requiem
+	cry Cry_Furnapace @ Ashen Requiem
+	cry Cry_Smeltoad @ Ashen Requiem
+	cry Cry_Pyrigami @ Ashen Requiem
+	cry Cry_Treadnought @ Ashen Requiem
+	cry Cry_Pharopod @ Ashen Requiem
+	cry Cry_Morayduct @ Ashen Requiem
+	cry Cry_Lamentalon @ Ashen Requiem
+	cry Cry_Charbrock @ Ashen Requiem
+	cry Cry_Chalkula @ Ashen Requiem
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5159,9 +5169,19 @@ gCryTable_Reverse::
 	cry_reverse Cry_Redacrane @ Ashen Requiem
 	cry_reverse Cry_Gaskeel @ Ashen Requiem
 	cry_reverse Cry_Nettlebuoy @ Ashen Requiem
-	cry_reverse Cry_Pingler @ Ashen Requiem
+	cry_reverse Cry_Sonangler @ Ashen Requiem
 	cry_reverse Cry_Capstancer @ Ashen Requiem
 	cry_reverse Cry_Marmolder @ Ashen Requiem
 	cry_reverse Cry_Stubblaze @ Ashen Requiem
 	cry_reverse Cry_Mazequill @ Ashen Requiem
+	cry_reverse Cry_Vitriarch @ Ashen Requiem
+	cry_reverse Cry_Furnapace @ Ashen Requiem
+	cry_reverse Cry_Smeltoad @ Ashen Requiem
+	cry_reverse Cry_Pyrigami @ Ashen Requiem
+	cry_reverse Cry_Treadnought @ Ashen Requiem
+	cry_reverse Cry_Pharopod @ Ashen Requiem
+	cry_reverse Cry_Morayduct @ Ashen Requiem
+	cry_reverse Cry_Lamentalon @ Ashen Requiem
+	cry_reverse Cry_Charbrock @ Ashen Requiem
+	cry_reverse Cry_Chalkula @ Ashen Requiem
 .endif @ P_CRIES_ENABLED

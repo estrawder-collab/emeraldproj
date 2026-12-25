@@ -3,7 +3,7 @@ SPECIES = dict(
     const='KLAXOWL', name='Klaxowl', folder='klaxowl', what='the siren owl',
     id=1587, dex=1040,
     hp=85, attack=50, defense=75, speed=80, sp_attack=115, sp_defense=95,
-    types=('PSYCHIC', 'FLYING'), catch_rate=45, exp_yield=172, ev=(('SpAttack', 2),),
+    types=('PSYCHIC', 'FLYING'), catch_rate=45, exp_yield=172, ev=(('SpAttack', 2),), item_rare='THROAT_SPRAY',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FLYING',), abilities=('FOREWARN', 'SOUNDPROOF', 'PUNK_ROCK'),
     body_color='GRAY', category='Siren', height=10, weight=195,

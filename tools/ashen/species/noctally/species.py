@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='NOCTALLY', name='Noctally', folder='noctally', what='the chalk bat',
     id=1584, dex=1037,
-    hp=70, attack=90, defense=70, speed=105, sp_attack=70, sp_defense=70,
-    types=('GHOST', 'ROCK'), catch_rate=75, exp_yield=162, ev=(('Speed', 2),),      # MOURNAVEN next door is Ghost / Flying
+    hp=58, attack=78, defense=58, speed=98, sp_attack=55, sp_defense=58,
+    types=('GHOST', 'ROCK'), catch_rate=90, exp_yield=81, ev=(('Speed', 1),), item_rare='RARE_BONE',      # MOURNAVEN next door is Ghost / Flying
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FLYING', 'MINERAL'), abilities=('LEVITATE', 'NONE', 'INFILTRATOR'),
     body_color='BLACK', category='Tally', height=7, weight=31,

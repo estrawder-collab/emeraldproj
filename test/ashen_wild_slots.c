@@ -414,14 +414,14 @@ TEST("Ashen wild slots: water tables with nothing in the new places give the sam
     EXPECT_LT(withNew, tables);
 }
 
-TEST("Ashen wild slots: GASKEEL, NETTLEBUOY and PINGLER live in the new water places and took nobody's place")
+TEST("Ashen wild slots: GASKEEL, NETTLEBUOY and SONANGLER live in the new water places and took nobody's place")
 {
     static const struct { u16 mapGroup, mapNum, species; } sWaters[] =
     {
         {MAP_GROUP(MAP_FLOODGATE_ROAD), MAP_NUM(MAP_FLOODGATE_ROAD), SPECIES_GASKEEL},
         {MAP_GROUP(MAP_HALCYON_BAY), MAP_NUM(MAP_HALCYON_BAY), SPECIES_NETTLEBUOY},
-        {MAP_GROUP(MAP_HALCYON_BAY_UNDERWATER), MAP_NUM(MAP_HALCYON_BAY_UNDERWATER), SPECIES_PINGLER},
-        {MAP_GROUP(MAP_SUNKEN_INTAKE), MAP_NUM(MAP_SUNKEN_INTAKE), SPECIES_PINGLER},
+        {MAP_GROUP(MAP_HALCYON_BAY_UNDERWATER), MAP_NUM(MAP_HALCYON_BAY_UNDERWATER), SPECIES_SONANGLER},
+        {MAP_GROUP(MAP_SUNKEN_INTAKE), MAP_NUM(MAP_SUNKEN_INTAKE), SPECIES_SONANGLER},
     };
     static const u8 sKept[NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS] = {56, 26, 5, 4, 1}; // the two commonest gave 4 each
     u32 w, roll, slot, ours, classic[NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS];

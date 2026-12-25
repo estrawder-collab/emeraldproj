@@ -106,19 +106,30 @@ TEST("Ashen species: no two Cinderhall species share a Pokedex number")
     }
 }
 
-// Four of them grow up (the evolved forms were added after the first 24; ids and Pokedex numbers at the end).
+// Fourteen of them grow up (the evolved forms were added after the first 24; ids and Pokedex numbers at the end).
 u32 AshenNewcomersCount(void);
 u32 AshenNewcomersTotal(void);
 
-TEST("Ashen species: the four that evolve do so by level, and an egg gives the first form")
+TEST("Ashen species: the fourteen that evolve do so by level, and an egg gives the first form")
 {
     static const u16 sLines[][3] = {
-        {SPECIES_BOLLERMIT, 22, SPECIES_CAPSTANCER},
+        {SPECIES_BOLLERMIT, 24, SPECIES_CAPSTANCER},
         {SPECIES_VOLEMBER, 28, SPECIES_MARMOLDER},
         {SPECIES_STRAWISP, 34, SPECIES_STUBBLAZE},
         {SPECIES_TOPIARCHIN, 36, SPECIES_MAZEQUILL},
+        {SPECIES_VITRELK, 38, SPECIES_VITRIARCH},
+        {SPECIES_STOKROAK, 38, SPECIES_SMELTOAD},
+        {SPECIES_SLAGAPACE, 40, SPECIES_FURNAPACE},
+        {SPECIES_PAPYRE, 42, SPECIES_PYRIGAMI},
+        {SPECIES_TREADILLO, 42, SPECIES_TREADNOUGHT},
+        {SPECIES_BEACONCH, 46, SPECIES_PHAROPOD},
+        {SPECIES_GASKEEL, 48, SPECIES_MORAYDUCT},
+        {SPECIES_MOURNAVEN, 50, SPECIES_LAMENTALON},
+        {SPECIES_EMBADGER, 50, SPECIES_CHARBROCK},
+        {SPECIES_NOCTALLY, 50, SPECIES_CHALKULA},
     };
-    u32 i;
+    u32 i, lines = 0;
+    enum Species sp;
 
     for (i = 0; i < ARRAY_COUNT(sLines); i++)
     {
@@ -138,6 +149,37 @@ TEST("Ashen species: the four that evolve do so by level, and an egg gives the f
         EXPECT_EQ(GetEggSpecies(sLines[i][0]), sLines[i][0]);
         // the grown form is the stronger one
         EXPECT_GT(GetSpeciesBaseStatTotal(sLines[i][2]), GetSpeciesBaseStatTotal(sLines[i][0]));
+        // one family, one growth rate: a POKeMON keeps its Exp. when it evolves, so its level must not jump
+        EXPECT_EQ(gSpeciesInfo[sLines[i][0]].growthRate, gSpeciesInfo[sLines[i][2]].growthRate);
+        EXPECT_EQ(gSpeciesInfo[sLines[i][0]].genderRatio, gSpeciesInfo[sLines[i][2]].genderRatio);
+        EXPECT_EQ(gSpeciesInfo[sLines[i][0]].types[0], gSpeciesInfo[sLines[i][2]].types[0]);
+        EXPECT_EQ(gSpeciesInfo[sLines[i][0]].types[1], gSpeciesInfo[sLines[i][2]].types[1]);
+        // the grown form's first move is the one it learns on evolving (level 0)
+        EXPECT_EQ(GetSpeciesLevelUpLearnset(sLines[i][2])[0].level, 0);
+    }
+    // ... and nobody else among the Cinderhall species evolves
+    for (sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
+        lines += GetSpeciesEvolutions(sp) != NULL;
+    EXPECT_EQ(lines, ARRAY_COUNT(sLines));
+}
+
+TEST("Ashen species: a first form is weaker and easier to catch than a Cinderhall species with no evolution")
+{
+    enum Species sp;
+
+    for (sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
+    {
+        if (GetSpeciesEvolutions(sp) != NULL)
+        {
+            EXPECT_LE(GetSpeciesBaseStatTotal(sp), 420);
+            EXPECT_GE(gSpeciesInfo[sp].catchRate, 90);
+            EXPECT_NE(gSpeciesInfo[sp].itemRare, ITEM_NONE);      // each first form may hold something worth a look
+        }
+        else
+        {
+            EXPECT_GE(GetSpeciesBaseStatTotal(sp), 470);          // a grown form or a single-stage species
+            EXPECT_LE(GetSpeciesBaseStatTotal(sp), 540);
+        }
     }
 }
 
@@ -152,7 +194,7 @@ TEST("Ashen species: HAWSER's count takes a kind as caught in either form, and t
     EXPECT_EQ(AshenNewcomersCount(), 1);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_BOLLERMIT), FLAG_SET_CAUGHT);    // both forms: still one kind
     EXPECT_EQ(AshenNewcomersCount(), 1);
-    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_PINGLER), FLAG_SET_CAUGHT);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_SONANGLER), FLAG_SET_CAUGHT);
     EXPECT_EQ(AshenNewcomersCount(), 2);
     for (enum Species sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(sp), FLAG_SET_CAUGHT);

@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='TOPIARCHIN', name='Topiarchin', folder='topiarchin', what='the hedge hog',
     id=1591, dex=1044,
-    hp=85, attack=85, defense=100, speed=40, sp_attack=45, sp_defense=75,
-    types=('GRASS', 'GROUND'), catch_rate=90, exp_yield=146, ev=(('Defense', 2),),
+    hp=65, attack=68, defense=82, speed=35, sp_attack=35, sp_defense=55,
+    types=('GRASS', 'GROUND'), catch_rate=120, exp_yield=68, ev=(('Defense', 1),), item_rare='STICKY_BARB',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD', 'GRASS'), abilities=('ROUGH_SKIN', 'SAP_SIPPER', 'SEED_SOWER'),
     body_color='BROWN', category='Box Hedge', height=5, weight=120,

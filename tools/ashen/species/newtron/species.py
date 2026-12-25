@@ -3,7 +3,7 @@ SPECIES = dict(
     const='NEWTRON', name='Newtron', folder='newtron', what='the coolant newt',
     id=1585, dex=1038,
     hp=105, attack=60, defense=80, speed=60, sp_attack=100, sp_defense=100,
-    types=('ICE', 'POISON'), catch_rate=45, exp_yield=175, ev=(('HP', 1), ('SpDefense', 1)),
+    types=('ICE', 'POISON'), catch_rate=45, exp_yield=175, ev=(('HP', 1), ('SpDefense', 1)), item_rare='NEVER_MELT_ICE',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('WATER_1', 'AMORPHOUS'), abilities=('LIQUID_OOZE', 'ICE_BODY', 'REGENERATOR'),
     body_color='WHITE', category='Coolant', height=10, weight=280,

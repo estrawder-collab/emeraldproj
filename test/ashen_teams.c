@@ -84,22 +84,25 @@ TEST("Ashen teams: the route, postgame and rematch trainers have their new kind,
         {TRAINER_FURNACE_CREW_2, SPECIES_STOKROAK},
         {TRAINER_HIGHWAY_LUNG, SPECIES_PAPYRE}, {TRAINER_HIGHWAY_WYATT, SPECIES_TREADILLO}, {TRAINER_HIGHWAY_JAYLEN, SPECIES_MARMOLDER},
         {TRAINER_FLOOD_PAT, SPECIES_BEACONCH}, {TRAINER_FLOOD_MYLES, SPECIES_GASKEEL}, {TRAINER_FLOOD_MARCEL, SPECIES_CAPSTANCER},
+        {TRAINER_FLOOD_VANESSA, SPECIES_VITRIARCH},
         {TRAINER_HOLLOW_DARIAN, SPECIES_MOURNAVEN}, {TRAINER_HOLLOW_WOOD_SCOUT, SPECIES_EMBADGER}, {TRAINER_HOLLOW_WOOD_LYLE, SPECIES_MAZEQUILL},
         {TRAINER_CATACOMB_MARK, SPECIES_NOCTALLY},
         {TRAINER_PYLON_PHIL, SPECIES_OHMERON}, {TRAINER_PYLON_JENNA, SPECIES_STUBBLAZE},
+        {TRAINER_PYLON_DORAN, SPECIES_FURNAPACE}, {TRAINER_PYLON_MARIS, SPECIES_MORAYDUCT},
         {TRAINER_SPIRE_ROAD_KIRA, SPECIES_PURRVEIL}, {TRAINER_SPIRE_ROAD_HAYATE, SPECIES_SCARABLOOM},
+        {TRAINER_SPIRE_ROAD_HOLM, SPECIES_CHARBROCK}, {TRAINER_SPIRE_ROAD_ROOK, SPECIES_CHALKULA},
         // both endings' casts of the postgame areas
         {TRAINER_REACH_VESTA, SPECIES_KLAXOWL}, {TRAINER_REACH_OKORO, SPECIES_KLAXOWL},
         {TRAINER_MIRE_BRACKEN, SPECIES_NEWTRON}, {TRAINER_MIRE_MARSH, SPECIES_NEWTRON},
         {TRAINER_CINDER_DREG, SPECIES_FERROCUR}, {TRAINER_CINDER_HOLT, SPECIES_FERROCUR},
         {TRAINER_RELAY_CINDER, SPECIES_REDACRANE}, {TRAINER_RELAY_ONEIL, SPECIES_REDACRANE},
         {TRAINER_BREAKWATER_FINCH, SPECIES_NETTLEBUOY}, {TRAINER_BREAKWATER_NELL, SPECIES_NETTLEBUOY},
-        {TRAINER_UNDERTOW_CORM, SPECIES_HEARTHULK}, {TRAINER_UNDERTOW_SKIFF, SPECIES_PINGLER},
-        // the leaders' rematch teams and WREN's gym team
+        {TRAINER_UNDERTOW_CORM, SPECIES_HEARTHULK}, {TRAINER_UNDERTOW_SKIFF, SPECIES_SONANGLER},
+        // the leaders' rematch teams and WREN's gym team (lv 78-85: grown forms)
         {TRAINER_DEX_REMATCH, SPECIES_CAPSTANCER}, {TRAINER_NADIA_REMATCH, SPECIES_FERROCUR}, {TRAINER_FERN_REMATCH, SPECIES_MAZEQUILL},
-        {TRAINER_BRAM_REMATCH, SPECIES_STOKROAK}, {TRAINER_VESPER_REMATCH, SPECIES_PAPYRE}, {TRAINER_JUNO_AND_TAL_REMATCH, SPECIES_BEACONCH},
-        {TRAINER_OSRIC_REMATCH, SPECIES_MOURNAVEN}, {TRAINER_SKYE_REMATCH, SPECIES_OHMERON}, {TRAINER_MARA_REMATCH, SPECIES_SCARABLOOM},
-        {TRAINER_ILSE_REMATCH, SPECIES_PURRVEIL}, {TRAINER_WREN_1, SPECIES_TREADILLO},
+        {TRAINER_BRAM_REMATCH, SPECIES_SMELTOAD}, {TRAINER_VESPER_REMATCH, SPECIES_PYRIGAMI}, {TRAINER_JUNO_AND_TAL_REMATCH, SPECIES_PHAROPOD},
+        {TRAINER_OSRIC_REMATCH, SPECIES_LAMENTALON}, {TRAINER_SKYE_REMATCH, SPECIES_OHMERON}, {TRAINER_MARA_REMATCH, SPECIES_SCARABLOOM},
+        {TRAINER_ILSE_REMATCH, SPECIES_PURRVEIL}, {TRAINER_WREN_1, SPECIES_TREADNOUGHT},
     };
     u32 i;
 
@@ -132,29 +135,36 @@ TEST("Ashen teams: the story fights are as they were tested (no Cinderhall speci
 
 TEST("Ashen teams: a new kind on a team is at a level where that form exists")
 {
-    u32 id, i;
+    u32 id, i, j, families = 0;
+    enum Species first;
 
-    // nobody fields a grown form below the level its first form evolves at ...
-    for (id = 1; id < TRAINERS_COUNT; id++)
+    // the levels come from the game's own evolution data, so a family added later is checked too
+    for (first = SPECIES_CUSTOM_START + 1; first < SPECIES_CUSTOM_END; first++)
     {
-        const struct Trainer *trainer = GameTrainer(id);
+        const struct Evolution *evos = GetSpeciesEvolutions(first);
 
-        for (i = 0; i < trainer->partySize; i++)
+        if (evos == NULL)
+            continue;
+        families++;
+        for (id = 1; id < TRAINERS_COUNT; id++)
         {
-            u32 species = trainer->party[i].species, level = trainer->party[i].lvl;
+            const struct Trainer *trainer = GameTrainer(id);
 
-            switch (species)
+            for (i = 0; i < trainer->partySize; i++)
             {
-            case SPECIES_CAPSTANCER: EXPECT_GE(level, 22); break;
-            case SPECIES_MARMOLDER:  EXPECT_GE(level, 28); break;
-            case SPECIES_STUBBLAZE:  EXPECT_GE(level, 34); break;
-            case SPECIES_MAZEQUILL:  EXPECT_GE(level, 36); break;
-            // ... and nobody keeps a first form past it
-            case SPECIES_BOLLERMIT:  EXPECT_LT(level, 22); break;
-            case SPECIES_VOLEMBER:   EXPECT_LT(level, 28); break;
-            case SPECIES_STRAWISP:   EXPECT_LT(level, 34); break;
-            case SPECIES_TOPIARCHIN: EXPECT_LT(level, 36); break;
+                u32 species = trainer->party[i].species, level = trainer->party[i].lvl;
+
+                // nobody keeps a first form past the level it evolves at ...
+                if (species == first)
+                    EXPECT_LT(level, evos[0].param);
+                // ... and nobody fields a grown form below it
+                for (j = 0; evos[j].method != EVOLUTIONS_END; j++)
+                {
+                    if (species == evos[j].targetSpecies)
+                        EXPECT_GE(level, evos[j].param);
+                }
             }
         }
     }
+    EXPECT_EQ(families, 14);
 }

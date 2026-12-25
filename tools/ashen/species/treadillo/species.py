@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='TREADILLO', name='Treadillo', folder='treadillo', what='the tread armadillo',
     id=1586, dex=1039,
-    hp=70, attack=90, defense=110, speed=70, sp_attack=35, sp_defense=60,
-    types=('GROUND', 'STEEL'), catch_rate=90, exp_yield=148, ev=(('Defense', 2),),
+    hp=60, attack=72, defense=92, speed=58, sp_attack=30, sp_defense=48,
+    types=('GROUND', 'STEEL'), catch_rate=120, exp_yield=72, ev=(('Defense', 1),), item_rare='SOFT_SAND',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD',), abilities=('BULLETPROOF', 'BATTLE_ARMOR', 'SPEED_BOOST'),
     body_color='BLACK', category='Tread', height=6, weight=330,

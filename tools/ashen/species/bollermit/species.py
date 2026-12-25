@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='BOLLERMIT', name='Bollermit', folder='bollermit', what='the bollard crab',
     id=1582, dex=1035,
-    hp=65, attack=80, defense=100, speed=45, sp_attack=40, sp_defense=70,
-    types=('WATER', 'STEEL'), catch_rate=150, exp_yield=110, ev=(('Defense', 1),),
+    hp=50, attack=65, defense=90, speed=35, sp_attack=30, sp_defense=55,
+    types=('WATER', 'STEEL'), catch_rate=150, exp_yield=65, ev=(('Defense', 1),), item_rare='METAL_COAT',
     female=50, egg_cycles=15, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('WATER_3',), abilities=('SHELL_ARMOR', 'STICKY_HOLD', 'TOUGH_CLAWS'),
     body_color='BLUE', category='Mooring', height=5, weight=380,

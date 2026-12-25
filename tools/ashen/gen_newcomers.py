@@ -86,7 +86,7 @@ KINDS = [
                        'Nobody relieved it, see. It\'ll march you off its post. Slowly.']),
     ('REDACRANE', 39, ['HAWSER: In the RELAY under the SPIRE, HALCYON\'s shredded files fold themselves into cranes.',
                        'Red stamp on the wing. Gone the moment they see you. Go soft.']),
-    ('PINGLER', 39, ['HAWSER: Deep under HALCYON BAY something pings. A fish in a recorder case, lamp on a stalk.',
+    ('SONANGLER', 39, ['HAWSER: Deep under HALCYON BAY something pings. A fish in a recorder case, lamp on a stalk.',
                      'It comes for any light. You\'ll want the REBREATHER to meet it.']),
 ]
 

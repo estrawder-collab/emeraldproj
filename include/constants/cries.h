@@ -2578,11 +2578,21 @@ enum PokemonCry
     CRY_REDACRANE, // Ashen Requiem
     CRY_GASKEEL, // Ashen Requiem
     CRY_NETTLEBUOY, // Ashen Requiem
-    CRY_PINGLER, // Ashen Requiem
+    CRY_SONANGLER, // Ashen Requiem
     CRY_CAPSTANCER, // Ashen Requiem
     CRY_MARMOLDER, // Ashen Requiem
     CRY_STUBBLAZE, // Ashen Requiem
     CRY_MAZEQUILL, // Ashen Requiem
+    CRY_VITRIARCH, // Ashen Requiem
+    CRY_FURNAPACE, // Ashen Requiem
+    CRY_SMELTOAD, // Ashen Requiem
+    CRY_PYRIGAMI, // Ashen Requiem
+    CRY_TREADNOUGHT, // Ashen Requiem
+    CRY_PHAROPOD, // Ashen Requiem
+    CRY_MORAYDUCT, // Ashen Requiem
+    CRY_LAMENTALON, // Ashen Requiem
+    CRY_CHARBROCK, // Ashen Requiem
+    CRY_CHALKULA, // Ashen Requiem
     CRY_COUNT,
 };
 

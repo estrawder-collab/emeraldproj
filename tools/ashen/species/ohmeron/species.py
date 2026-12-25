@@ -3,7 +3,7 @@ SPECIES = dict(
     const='OHMERON', name='Ohmeron', folder='ohmeron', what='the pylon heron',
     id=1580, dex=1033,                      # the first Pokedex number kept in SaveBlock2's extra flags (1033-1128)
     hp=75, attack=60, defense=80, speed=80, sp_attack=110, sp_defense=80,
-    types=('ELECTRIC', 'FLYING'), catch_rate=60, exp_yield=168, ev=(('SpAttack', 2),),
+    types=('ELECTRIC', 'FLYING'), catch_rate=60, exp_yield=168, ev=(('SpAttack', 2),), item_rare='CELL_BATTERY',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FLYING',), abilities=('STATIC', 'BIG_PECKS', 'VOLT_ABSORB'),
     body_color='BLUE', category='Pylon', height=16, weight=415,

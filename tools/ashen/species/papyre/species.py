@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='PAPYRE', name='Papyre', folder='papyre', what='the lantern moth',
     id=1574, dex=1027,                      # pinned in src/save.c once a build with it has been played
-    hp=65, attack=45, defense=60, speed=95, sp_attack=100, sp_defense=90,
-    types=('BUG', 'FIRE'), catch_rate=75, exp_yield=158, ev=(('SpAttack', 1), ('Speed', 1)),
+    hp=55, attack=35, defense=50, speed=80, sp_attack=80, sp_defense=70,
+    types=('BUG', 'FIRE'), catch_rate=120, exp_yield=74, ev=(('SpAttack', 1),), item_rare='SILVER_POWDER',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('BUG',), abilities=('FLAME_BODY', 'SHIELD_DUST', 'TINTED_LENS'),
     body_color='GRAY', category='Lantern', height=5, weight=28,
@@ -31,4 +31,5 @@ SWAGGER SWIFT TAILWIND TERA_BLAST TOXIC TWISTER U_TURN WHIRLWIND WILL_O_WISP'''.
     home=('MAP_OLD_HIGHWAY', 32, 33),       # two places of the land list's new row (4% + 4%)
     # the cry: stock samples reworked (make_cries.py): (sample, speed, start s, volume, fade in, fade out) ...
     cry=(('mothim', 1.15, 0.00, 1.00, 20, 900), ('chimecho', 0.80, 0.26, 0.45, 200, 2200)),
+    cry_drive=1.5,       # it measured quiet beside the stock cries (make_cries.py)
 )

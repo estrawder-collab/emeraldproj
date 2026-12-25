@@ -1063,17 +1063,27 @@ enum NationalDexOrder
     NATIONAL_DEX_REDACRANE, // Ashen Requiem
     NATIONAL_DEX_GASKEEL, // Ashen Requiem
     NATIONAL_DEX_NETTLEBUOY, // Ashen Requiem
-    NATIONAL_DEX_PINGLER, // Ashen Requiem
+    NATIONAL_DEX_SONANGLER, // Ashen Requiem
     NATIONAL_DEX_CAPSTANCER, // Ashen Requiem
     NATIONAL_DEX_MARMOLDER, // Ashen Requiem
     NATIONAL_DEX_STUBBLAZE, // Ashen Requiem
     NATIONAL_DEX_MAZEQUILL, // Ashen Requiem
+    NATIONAL_DEX_VITRIARCH, // Ashen Requiem
+    NATIONAL_DEX_FURNAPACE, // Ashen Requiem
+    NATIONAL_DEX_SMELTOAD, // Ashen Requiem
+    NATIONAL_DEX_PYRIGAMI, // Ashen Requiem
+    NATIONAL_DEX_TREADNOUGHT, // Ashen Requiem
+    NATIONAL_DEX_PHAROPOD, // Ashen Requiem
+    NATIONAL_DEX_MORAYDUCT, // Ashen Requiem
+    NATIONAL_DEX_LAMENTALON, // Ashen Requiem
+    NATIONAL_DEX_CHARBROCK, // Ashen Requiem
+    NATIONAL_DEX_CHALKULA, // Ashen Requiem
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_MAZEQUILL // Ashen Requiem: was PECHARUNT
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_CHALKULA // Ashen Requiem: was PECHARUNT
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE

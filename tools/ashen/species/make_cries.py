@@ -1,6 +1,8 @@
 """Cries of the Cinderhall species that have a `cry` line in their species.py: stock cry samples reworked (slowed or
 sped up, layered, faded), the way the hack's music and sound effects are made. Each layer is
     (stock sample, speed, start in seconds, volume, fade-in samples, fade-out samples[, seconds of the source used])
+`cry_drive=1.8` in species.py lifts a cry that measures quiet (its loudest tenth of a second under about 0.23, where
+the stock cries' median is 0.35): the peaks are rounded off before the level is set, so the body of the cry comes up.
 Writes sound/direct_sound_samples/cries/<folder>.wav (8-bit mono, 10512 Hz); the build turns it into the .bin.
     python3 tools/ashen/species/make_cries.py [REPO] [name ...]        (needs numpy; re-runnable)"""
 import sys, os, wave, importlib.util
@@ -45,6 +47,8 @@ def make(name):
     out = np.zeros(max(o + len(a) for o, a in layers))
     for o, a in layers: out[o:o + len(a)] += a
     out = fade(out, 0, 300)
+    if sp.get('cry_drive'):        # a peaky cry sounds quiet beside the stock ones: round its peaks off (soft, no clipping)
+        out = np.tanh(out / np.abs(out).max() * sp['cry_drive'])
     out *= 0.92 / np.abs(out).max()
     pcm = np.clip(np.round(out * 127 + 128), 0, 255).astype(np.uint8)
     dst = os.path.join(CR, sp['folder'] + '.wav')

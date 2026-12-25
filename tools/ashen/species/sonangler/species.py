@@ -1,9 +1,9 @@
-"""PINGLER, the recorder angler: its game data (read by tools/ashen/species/add_species.py)."""
+"""SONANGLER, the recorder angler: its game data (read by tools/ashen/species/add_species.py)."""
 SPECIES = dict(
-    const='PINGLER', name='Pingler', folder='pingler', what='the recorder angler',
+    const='SONANGLER', name='Sonangler', folder='sonangler', what='the recorder angler',
     id=1596, dex=1049,
     hp=90, attack=105, defense=115, speed=50, sp_attack=60, sp_defense=80,
-    types=('WATER', 'STEEL'), catch_rate=45, exp_yield=173, ev=(('Defense', 2),),
+    types=('WATER', 'STEEL'), catch_rate=45, exp_yield=173, ev=(('Defense', 2),), item_rare='DEEP_SEA_TOOTH',
     female=50, egg_cycles=25, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('WATER_2', 'MINERAL'), abilities=('STURDY', 'ANALYTIC', 'STRONG_JAW'),
     body_color='RED', category='Recorder', height=10, weight=950,

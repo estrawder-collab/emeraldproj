@@ -298,7 +298,7 @@ Corviknight
 Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Staraptor
+Chalkula
 Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -470,7 +470,7 @@ Magnezone
 Level: 52
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Metang
+Furnapace
 Level: 51
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -607,7 +607,7 @@ Porygon2
 Level: 51
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Klefki
+Morayduct
 Level: 51
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -665,7 +665,7 @@ Machamp
 Level: 59
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Mienshao
+Charbrock
 Level: 58
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -6718,7 +6718,7 @@ Azumarill
 Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Pachirisu
+Vitriarch
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -11592,7 +11592,7 @@ EVs: 252 HP / 252 Def / 6 SpD
 - Stealth Rock
 - Yawn
 
-Stokroak @ Leftovers
+Smeltoad @ Leftovers
 Level: 79
 Ability: Flash Fire
 Nature: Modest
@@ -11600,7 +11600,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpA / 6 SpD
 - Lava Plume
 - Earth Power
-- Hyper Voice
+- Boomburst
 - Nasty Plot
 
 Coalossal @ Heavy-Duty Boots
@@ -11679,7 +11679,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 - Trick Room
 - Nasty Plot
 
-Mournaven @ Leftovers
+Lamentalon @ Leftovers
 Level: 80
 Ability: Cursed Body
 Nature: Sassy
@@ -11811,7 +11811,7 @@ Double Battle: No
 AI: Smart Trainer
 Starting Status: Psychic Terrain
 
-Papyre @ Glowing Rad Tonic
+Pyrigami @ Glowing Rad Tonic
 Level: 80
 Ability: Tinted Lens
 Nature: Timid
@@ -12061,7 +12061,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Play Rough
 - Spark
 
-Beaconch @ Glowing Rad Tonic
+Pharopod @ Glowing Rad Tonic
 Level: 80
 Ability: Lightning Rod
 Nature: Modest
@@ -15200,7 +15200,7 @@ EVs: 252 HP / 252 SpD / 6 Def
 - Recover
 - Foul Play
 
-Treadillo @ Molten Rad Tonic
+Treadnought @ Molten Rad Tonic
 Level: 81
 Ability: Speed Boost
 Nature: Adamant
@@ -19399,7 +19399,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - U-turn
 - Roost
 
-Pingler @ Leftovers
+Sonangler @ Leftovers
 Level: 85
 Ability: Strong Jaw
 Nature: Adamant

@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='BEACONCH', name='Beaconch', folder='beaconch', what='the lighthouse snail',
     id=1577, dex=1030,
-    hp=90, attack=50, defense=110, speed=30, sp_attack=95, sp_defense=90,
-    types=('WATER', 'ELECTRIC'), catch_rate=75, exp_yield=160, ev=(('Defense', 2),),
+    hp=75, attack=40, defense=95, speed=30, sp_attack=75, sp_defense=75,
+    types=('WATER', 'ELECTRIC'), catch_rate=90, exp_yield=78, ev=(('Defense', 1),), item_rare='PEARL',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_SLOW',
     egg_groups=('WATER_3', 'MINERAL'), abilities=('SHELL_ARMOR', 'ILLUMINATE', 'LIGHTNING_ROD'),
     body_color='BLUE', category='Lighthouse', height=11, weight=620,

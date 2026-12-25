@@ -183,9 +183,9 @@ TEST("Ashen save: TREADILLO, KLAXOWL, SLAGAPACE and FERROCUR take the next four 
 TEST("Ashen save: the seven of the fifth round take the next seven extra flags, into the third byte")
 {
     static const u16 sSpecies[] = {SPECIES_HEARTHULK, SPECIES_TOPIARCHIN, SPECIES_SCARABLOOM, SPECIES_REDACRANE,
-                                   SPECIES_GASKEEL, SPECIES_NETTLEBUOY, SPECIES_PINGLER};
+                                   SPECIES_GASKEEL, SPECIES_NETTLEBUOY, SPECIES_SONANGLER};
     static const u8 sByte1[] = {0x04, 0x0C, 0x1C, 0x3C, 0x7C, 0xFC, 0xFC};  // bits 2-7 of the second byte
-    static const u8 sByte2[] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01};  // bit 0 of the third byte = PINGLER
+    static const u8 sByte2[] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01};  // bit 0 of the third byte = SONANGLER
     struct Snapshot snap;
     u32 i;
 
@@ -217,7 +217,7 @@ TEST("Ashen save: the seven of the fifth round take the next seven extra flags, 
 TEST("Ashen save: the four evolved forms take the next four extra flags of the third byte")
 {
     static const u16 sSpecies[] = {SPECIES_CAPSTANCER, SPECIES_MARMOLDER, SPECIES_STUBBLAZE, SPECIES_MAZEQUILL};
-    static const u8 sByte2[] = {0x02, 0x06, 0x0E, 0x1E};    // bits 1-4 of the third byte (bit 0 is PINGLER's)
+    static const u8 sByte2[] = {0x02, 0x06, 0x0E, 0x1E};    // bits 1-4 of the third byte (bit 0 is SONANGLER's)
     struct Snapshot snap;
     u32 i;
 
@@ -241,6 +241,42 @@ TEST("Ashen save: the four evolved forms take the next four extra flags of the t
         EXPECT(GetSetPokedexFlag(number, FLAG_GET_CAUGHT));
     }
     EXPECT_EQ(GetNationalPokedexCount(FLAG_GET_CAUGHT), 4);
+    EXPECT(memcmp(snap.sb1, gSaveBlock1Ptr, sizeof(struct SaveBlock1)) == 0);
+    EXPECT(memcmp(snap.sb3, gSaveBlock3Ptr, sizeof(struct SaveBlock3)) == 0);
+    FreeSnapshot(&snap);
+}
+
+TEST("Ashen save: the ten evolved forms of the second round take the next ten extra flags, into the fourth byte")
+{
+    static const u16 sSpecies[] = {SPECIES_VITRIARCH, SPECIES_FURNAPACE, SPECIES_SMELTOAD, SPECIES_PYRIGAMI, SPECIES_TREADNOUGHT,
+                                   SPECIES_PHAROPOD, SPECIES_MORAYDUCT, SPECIES_LAMENTALON, SPECIES_CHARBROCK, SPECIES_CHALKULA};
+    static const u8 sByte2[] = {0x20, 0x60, 0xE0, 0xE0, 0xE0, 0xE0, 0xE0, 0xE0, 0xE0, 0xE0};    // bits 5-7 of the third byte
+    static const u8 sByte3[] = {0x00, 0x00, 0x00, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F};    // bits 0-6 of the fourth byte
+    struct Snapshot snap;
+    u32 i;
+
+    ClearDexData();
+    TakeSnapshot(&snap);
+    for (i = 0; i < ARRAY_COUNT(sSpecies); i++)
+    {
+        u32 number = SpeciesToNationalPokedexNum(sSpecies[i]);
+
+        EXPECT_EQ(number, ASHEN_LEGACY_DEX_NUMBERS + 22 + i);    // 1054-1063
+        GetSetPokedexFlag(number, FLAG_SET_SEEN);
+        GetSetPokedexFlag(number, FLAG_SET_CAUGHT);
+        // these bits are in players' saves from now on
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[0], 0);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[1], 0);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[2], sByte2[i]);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[3], sByte3[i]);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[0], 0);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[1], 0);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[2], sByte2[i]);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[3], sByte3[i]);
+        EXPECT(GetSetPokedexFlag(number, FLAG_GET_SEEN));
+        EXPECT(GetSetPokedexFlag(number, FLAG_GET_CAUGHT));
+    }
+    EXPECT_EQ(GetNationalPokedexCount(FLAG_GET_CAUGHT), 10);
     EXPECT(memcmp(snap.sb1, gSaveBlock1Ptr, sizeof(struct SaveBlock1)) == 0);
     EXPECT(memcmp(snap.sb3, gSaveBlock3Ptr, sizeof(struct SaveBlock3)) == 0);
     FreeSnapshot(&snap);

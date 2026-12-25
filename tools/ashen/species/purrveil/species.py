@@ -3,7 +3,7 @@ SPECIES = dict(
     const='PURRVEIL', name='Purrveil', folder='purrveil', what='the camera cat',
     id=1576, dex=1029,
     hp=75, attack=80, defense=90, speed=90, sp_attack=75, sp_defense=80,
-    types=('STEEL', 'NORMAL'), catch_rate=60, exp_yield=166, ev=(('Defense', 1), ('Speed', 1)),
+    types=('STEEL', 'NORMAL'), catch_rate=60, exp_yield=166, ev=(('Defense', 1), ('Speed', 1)), item_rare='ZOOM_LENS',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD', 'MINERAL'), abilities=('KEEN_EYE', 'FRISK', 'DOWNLOAD'),
     body_color='WHITE', category='Lens', height=6, weight=95,
@@ -32,4 +32,5 @@ SNATCH SNORE SPOTLIGHT STEEL_BEAM SUBSTITUTE SUCKER_PUNCH SUNNY_DAY SWAGGER SWIF
 THROAT_CHOP THUNDERBOLT THUNDER_WAVE TORMENT TOXIC TRI_ATTACK TRICK UPROAR U_TURN WORK_UP ZAP_CANNON'''.split(),
     home=('MAP_SPIRE_ROAD', 56, 57),
     cry=(('glameow', 0.90, 0.00, 1.00, 20, 700), ('klink', 1.10, 0.44, 0.55, 10, 1500, 0.24)),   # a meow, then the shutter
+    cry_drive=2.0,       # it measured quiet beside the stock cries (make_cries.py)
 )

@@ -1,5 +1,5 @@
-"""PINGLER, the recorder angler: every game graphic from the two drafts in src/ (re-runnable).
-    python3 tools/ashen/species/pingler/art.py [REPO] [--preview=sheet.png]
+"""SONANGLER, the recorder angler: every game graphic from the two drafts in src/ (re-runnable).
+    python3 tools/ashen/species/sonangler/art.py [REPO] [--preview=sheet.png]
 Battle pictures = the drafts on one palette of 13 colours + two reds of its own for the beacon lamp (the drafts' lamp
 reds sat among the body's oranges and came out brown). The second front frame is made here (the lamp pings: it lights
 up and throws rays). The small pictures (menu icon, map sprite) are drawn by hand below: digits are palette numbers."""
@@ -7,7 +7,7 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from cinderlib import *
 HERE = os.path.dirname(os.path.abspath(__file__))
-FOLDER = 'pingler'
+FOLDER = 'sonangler'
 ICON_PAL = 0
 RED, GLOW = (200, 40, 48), (248, 128, 104)
 MERGE = {RED: (125, 48, 39), GLOW: (193, 110, 77)}     # kept out of the count: they get entries 14 and 15

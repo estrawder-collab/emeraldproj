@@ -2,8 +2,8 @@
 SPECIES = dict(
     const='VITRELK', name='Vitrelk', folder='vitrelk', what='the glass stag',
     id=1579, dex=1032,
-    hp=80, attack=65, defense=100, speed=50, sp_attack=90, sp_defense=85,
-    types=('ROCK', 'FAIRY'), catch_rate=75, exp_yield=158, ev=(('Defense', 1), ('SpAttack', 1)),
+    hp=60, attack=50, defense=82, speed=45, sp_attack=68, sp_defense=65,
+    types=('ROCK', 'FAIRY'), catch_rate=120, exp_yield=74, ev=(('Defense', 1),), item_rare='HARD_STONE',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD', 'MINERAL'), abilities=('CLEAR_BODY', 'SAND_VEIL', 'MAGIC_BOUNCE'),
     body_color='BROWN', category='Glass Antler', height=11, weight=340,

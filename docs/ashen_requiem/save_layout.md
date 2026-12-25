@@ -102,11 +102,21 @@ Pinned so far:
 | REDACRANE | 1593 | 1046 | Build 47 |
 | GASKEEL | 1594 | 1047 | Build 47 |
 | NETTLEBUOY | 1595 | 1048 | Build 47 |
-| PINGLER | 1596 | 1049 | Build 47 (the first number in the THIRD extra flag byte) |
+| SONANGLER | 1596 | 1049 | Build 47 (the first number in the THIRD extra flag byte) |
 | CAPSTANCER | 1597 | 1050 | Build 47 (the kit's rebuild with the grown forms, 25 Dec 2026) |
 | MARMOLDER | 1598 | 1051 | Build 47 (the kit's rebuild with the grown forms, 25 Dec 2026) |
 | STUBBLAZE | 1599 | 1052 | Build 47 (the kit's rebuild with the grown forms, 25 Dec 2026) |
 | MAZEQUILL | 1600 | 1053 | Build 47 (the kit's rebuild with the grown forms, 25 Dec 2026) |
+| VITRIARCH | 1601 | 1054 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| FURNAPACE | 1602 | 1055 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| SMELTOAD | 1603 | 1056 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| PYRIGAMI | 1604 | 1057 | after the Build 47 kit of 25 Dec 2026: not in a kit yet (the first number in the FOURTH extra flag byte) |
+| TREADNOUGHT | 1605 | 1058 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| PHAROPOD | 1606 | 1059 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| MORAYDUCT | 1607 | 1060 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| LAMENTALON | 1608 | 1061 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| CHARBROCK | 1609 | 1062 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| CHALKULA | 1610 | 1063 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
 
 `tools/ashen/species/add_species.py` writes a species' line into the lock as soon as it is added, so that test ROMs
 handed to the owner are covered too.
@@ -125,7 +135,7 @@ handed to the owner are covered too.
   first extra flag byte (`test/ashen_save_layout.c` pins all six bits).
 - Then TREADILLO, KLAXOWL, SLAGAPACE, FERROCUR (`SPECIES_EGG` 1590): Pokedex numbers 1039-1042 = bits 6 and 7 of
   the first extra flag byte and bits 0 and 1 of the second (pinned by the same test).
-- Then the seven of 25 Dec 2026, HEARTHULK, TOPIARCHIN, SCARABLOOM, REDACRANE, GASKEEL, NETTLEBUOY, PINGLER
+- Then the seven of 25 Dec 2026, HEARTHULK, TOPIARCHIN, SCARABLOOM, REDACRANE, GASKEEL, NETTLEBUOY, SONANGLER
   (`SPECIES_EGG` 1597): Pokedex numbers 1043-1049 = bits 2 to 7 of the second extra flag byte and bit 0 of the
   third (pinned by the same test).
 - Then the four grown forms of 25 Dec 2026, CAPSTANCER, MARMOLDER, STUBBLAZE, MAZEQUILL (`SPECIES_EGG` 1601), which
@@ -133,6 +143,14 @@ handed to the owner are covered too.
   extra flag byte (pinned by the same test). The Build 47 kit was rebuilt with them the same day (ROM SHA-1
   c5ac6101bab3fd6fb9e7cf322056a60d3318eef3); it had still not gone out to testers when this was written. 28 of the
   80 custom species and 21 of the 96 extra Pokedex numbers are used.
+- Then ten more grown forms the same day, VITRIARCH, FURNAPACE, SMELTOAD, PYRIGAMI, TREADNOUGHT, PHAROPOD,
+  MORAYDUCT, LAMENTALON, CHARBROCK, CHALKULA (`SPECIES_EGG` 1611): Pokedex numbers 1054-1063 = bits 5 to 7 of the
+  third extra flag byte and bits 0 to 6 of the fourth (pinned by the same test). 38 of the 80 custom species and 31
+  of the 96 extra Pokedex numbers are used. Not in a kit when this was written.
+- The names-and-stats pass of the same day changed base stats, catch rates, Exp. and EV yields, held items and the
+  level BOLLERMIT evolves at, and renamed PINGLER to SONANGLER. None of that is in a save: species are saved by id,
+  and a POKeMON's stats are worked out again from its species whenever it is looked at. A caught PINGLER keeps its old
+  name as a nickname. A BOLLERMIT at Lv 22 or 23 in a save evolves at Lv 24.
 - Crow test ROM (24 Dec 2026, one private copy, before this layout): SaveBlock3's search-level array had one entry
   more, which put the DexNav chain counter one byte later, and an EGG in an older Hall of Fame record was shown as
   the crow. Its saves load in later builds; the chain counter can start from a leftover number once.
