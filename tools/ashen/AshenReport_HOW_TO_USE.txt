@@ -1,0 +1,57 @@
+ASHEN REQUIEM - one-button bug reporter (PC: BizHawk or mGBA)
+
+Press one button while you play and it saves, in the AshenReports folder:
+  - a screenshot of the game screen
+  - a savestate of that exact moment
+  - a text report: map and position, story step, badges, party (HP, items,
+    status), the battle if you're in one, the last message, people nearby
+Every report is also added to AshenReports\all_reports.txt.
+
+Keep this "Bug Reporter" folder together (AshenReport.lua beside the
+AshenReports folder). Anywhere is fine, e.g. next to your ROM.
+
+SET UP - BizHawk (2.9 or newer; checked on 2.9.1 and 2.11.1)
+  1. Open the patched ROM in BizHawk.
+  2. Tools > Lua Console > Script > Open Script... > AshenReport.lua.
+     The Lua Console's Output box says "Ashen Requiem reporter ready".
+  3. Press the report button. "REPORT #1 SAVED" shows on the game screen.
+  To have it start by itself next time, tick both of these in the Lua
+  Console: Settings > "Autoload with EmuHawk" and
+  File > Recent Scripts > "Autoload Script".
+
+SET UP - mGBA (0.10 or newer; checked on 0.10.2 and 0.11.0)
+  1. Open the patched ROM in mGBA.
+  2. Tools > Scripting... > File > Load script... > AshenReport.lua.
+     The Scripting window says "Ashen Requiem reporter ready".
+  3. Press the report button. "REPORT #1 SAVED" appears in the Scripting
+     window (keep it where you can see it), not on the game screen.
+  Next time: Tools > Scripting... > File > Load recent script.
+
+THE REPORT BUTTON
+  - Hold L + R + SELECT together (BizHawk and mGBA).
+  - Keyboard key F13 or Insert (BizHawk, and mGBA 0.11 or newer).
+  - mGBA: or type report() in the box at the bottom of the Scripting
+    window and press Enter.
+
+  L + R + SELECT do nothing in the game when you press them for a report:
+  the game steps back a split second, to just before you pressed them, and
+  the report is taken from there. Press the three within about half a
+  second of each other.
+  If the emulator stutters with the script on, open AshenReport.lua in a
+  text editor and change UNDO_COMBO = true to UNDO_COMBO = false near the
+  top. The buttons then do their normal job in the game as well, so use
+  the keyboard key or report() when you can.
+
+STREAM DECK
+  Add a "Hotkey" action (System > Hotkey) to a key and set it to F13.
+  If your Stream Deck can't send F13, use Insert. Pressing it while the
+  emulator is NOT the focused window does nothing: click the game window
+  first (or keep it focused while you play).
+
+AFTER THE SESSION
+  Zip the AshenReports folder and send it to Demon_Quingar91.
+  Savestates only work with the same build of the game.
+
+The reporter is made for one build (see the first line of AshenReport.lua).
+On a different build it still saves the screenshot and savestate, but the
+report says the numbers may be wrong. Each new build comes with a new one.

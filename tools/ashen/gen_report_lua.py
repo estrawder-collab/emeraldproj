@@ -47,6 +47,7 @@ for line in open('charmap.txt', encoding='utf-8'):
     if m and int(m.group(2), 16) not in charmap:
         charmap[int(m.group(2), 16)] = m.group(1)
 charmap[0x00] = ' '
+charmap[0x39] = ' '      # the non-breaking space between a trainer's class and name (charmap.txt calls it '~')
 
 # Species numbers, read the way the compiler reads the enum: a member with no value is the one before + 1 (the
 # Cinderhall species in the custom range are written like that), and a member can be set to an earlier member.
@@ -150,6 +151,16 @@ for n in ['CB2_Overworld', 'BattleMainCB2', 'CB2_BagMenuRun', 'CB2_UpdatePartyMe
     if n in syms:
         CB2[syms[n] | 1] = n
 
+# Every source file's stretch of code in the ROM (start, size, name), from the linker map: a report can then name the file
+# its screen's main callback lives in even when the callback itself is not in the short list above.
+CODE = []
+for line in open('pokeemerald.map', errors='replace'):
+    m = re.match(r'^ \.text\s+0x0*(8[0-9a-f]{6})\s+0x([0-9a-f]+)\s+src/([\w/]+)\.o\s*$', line)
+    if m and int(m.group(2), 16):
+        CODE.append((int(m.group(1), 16), int(m.group(2), 16), m.group(3)))
+CODE.sort()
+assert len(CODE) > 200, len(CODE)
+
 def ltable_hex(d):
     return '{' + ', '.join('[0x%08x]=%s' % (k, lstr(v)) for k, v in sorted(d.items())) + '}'
 
@@ -161,6 +172,7 @@ for k, v in {
     '@@GROUP@@': str(GROUP), '@@STORY@@': '{' + ', '.join('[%d]=%s' % (i, lstr(s)) for i, s in enumerate(STORY)) + '}',
     '@@CHARS@@': ltable(charmap), '@@SPECIES@@': ltable(SPECIES), '@@ITEMS@@': ltable(ITEMS),
     '@@TRAINERS@@': ltable(tnames), '@@CB2@@': ltable_hex(CB2),
+    '@@CODE@@': '{' + ', '.join('{0x%08x, %d, %s}' % (a, n, lstr(f)) for a, n, f in CODE) + '}',
 }.items():
     lua = lua.replace(k, v)
 assert '@@' not in lua
