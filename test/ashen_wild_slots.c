@@ -4,7 +4,8 @@
 #include "constants/map_groups.h"
 #include "constants/maps.h"
 
-// Ashen Requiem: the land list's new row (slots 12-17, docs/ashen_requiem/cinderhall_species.md).
+// Ashen Requiem: the land list's new row (slots 12-17) and the water list's two new places (slots 5 and 6),
+// docs/ashen_requiem/cinderhall_species.md.
 // Run with: make check TESTS="Ashen wild"
 
 // the slot a roll gave before the new row existed (chances 20 20 10 10 10 10 5 5 4 4 1 1)
@@ -139,8 +140,9 @@ TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nob
 {
     u32 species, i, t, slot, roll, homes, rolls;
 
-    // Every species of ours is met somewhere, only ever in the new row: 8 times in a hundred as a list's first one
-    // (places 12 and 13), 4 times in a hundred as its second, rarer one (places 14 and 15)
+    // Every species of ours is met somewhere, only ever in new places. On land: 8 times in a hundred as a list's first
+    // one (places 12 and 13), 4 times in a hundred as its second, rarer one (places 14 and 15). In the water: the two
+    // new places of a water list (5 and 6), 8 times in a hundred.
     for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_CUSTOM_END; species++)
     {
         homes = 0;
@@ -149,32 +151,63 @@ TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nob
             for (t = 0; t < TIMES_OF_DAY_COUNT; t++)
             {
                 const struct WildPokemonInfo *info = gWildMonHeaders[i].encounterTypes[t].landMonsInfo;
+                const struct WildPokemonInfo *water = gWildMonHeaders[i].encounterTypes[t].waterMonsInfo;
 
-                if (info == NULL)
-                    continue;
-                for (slot = 0; slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
-                    EXPECT_NE(info->wildPokemon[slot].species, species);
-                rolls = 0;
-                for (roll = 0; roll < 100; roll++)
+                if (info != NULL)
                 {
-                    if (info->wildPokemon[AshenLandSlotFromRoll(roll)].species == species)
-                        rolls++;
+                    for (slot = 0; slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
+                        EXPECT_NE(info->wildPokemon[slot].species, species);
+                    rolls = 0;
+                    for (roll = 0; roll < 100; roll++)
+                    {
+                        if (info->wildPokemon[AshenLandSlotFromRoll(roll)].species == species)
+                            rolls++;
+                    }
+                    if (rolls != 0)
+                    {
+                        if (info->wildPokemon[12].species == species)
+                        {
+                            EXPECT_EQ(info->wildPokemon[13].species, species);
+                            EXPECT_EQ(rolls, 8); // the list's first one: 4% + 4%
+                        }
+                        else
+                        {
+                            EXPECT_GT(info->wildPokemon[12].species, SPECIES_CUSTOM_START); // another of ours came first
+                            EXPECT_EQ(info->wildPokemon[14].species, species);
+                            EXPECT_EQ(info->wildPokemon[15].species, species);
+                            EXPECT_EQ(rolls, 4); // the list's second one: 2% + 2%
+                        }
+                        homes++;
+                    }
                 }
-                if (rolls != 0)
+                if (water != NULL)
                 {
-                    if (info->wildPokemon[12].species == species)
+                    for (slot = 0; slot < NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
+                        EXPECT_NE(water->wildPokemon[slot].species, species);
+                    rolls = 0;
+                    for (roll = 0; roll < 100; roll++)
                     {
-                        EXPECT_EQ(info->wildPokemon[13].species, species);
-                        EXPECT_EQ(rolls, 8); // the list's first one: 4% + 4%
+                        if (water->wildPokemon[AshenWaterSlotFromRoll(roll)].species == species)
+                            rolls++;
                     }
-                    else
+                    if (rolls != 0)
                     {
-                        EXPECT_GT(info->wildPokemon[12].species, SPECIES_CUSTOM_START); // another of ours came first
-                        EXPECT_EQ(info->wildPokemon[14].species, species);
-                        EXPECT_EQ(info->wildPokemon[15].species, species);
-                        EXPECT_EQ(rolls, 4); // the list's second one: 2% + 2%
+                        EXPECT_EQ(water->wildPokemon[5].species, species);
+                        EXPECT_EQ(water->wildPokemon[6].species, species);
+                        EXPECT_EQ(rolls, 8); // 4% + 4%
+                        homes++;
                     }
-                    homes++;
+                }
+                // and never in a fishing, Rock Smash or hidden list
+                if (gWildMonHeaders[i].encounterTypes[t].rockSmashMonsInfo != NULL)
+                {
+                    for (slot = 0; slot < NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS; slot++)
+                        EXPECT_NE(gWildMonHeaders[i].encounterTypes[t].rockSmashMonsInfo->wildPokemon[slot].species, species);
+                }
+                if (gWildMonHeaders[i].encounterTypes[t].fishingMonsInfo != NULL)
+                {
+                    for (slot = 0; slot < NUM_FISHING_MONS_ENCOUNTER_SLOTS; slot++)
+                        EXPECT_NE(gWildMonHeaders[i].encounterTypes[t].fishingMonsInfo->wildPokemon[slot].species, species);
                 }
             }
         }
@@ -182,12 +215,14 @@ TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nob
     }
 }
 
-TEST("Ashen wild slots: the Old Highway and Glassfields have a second, rarer Cinderhall species")
+TEST("Ashen wild slots: four routes have a second, rarer Cinderhall species")
 {
     static const struct { u16 mapGroup, mapNum, first, second; } sRoutes[] =
     {
         {MAP_GROUP(MAP_OLD_HIGHWAY), MAP_NUM(MAP_OLD_HIGHWAY), SPECIES_PAPYRE, SPECIES_TREADILLO},
         {MAP_GROUP(MAP_GLASSFIELDS), MAP_NUM(MAP_GLASSFIELDS), SPECIES_VITRELK, SPECIES_SLAGAPACE},
+        {MAP_GROUP(MAP_WITHERED_WALK), MAP_NUM(MAP_WITHERED_WALK), SPECIES_STRAWISP, SPECIES_TOPIARCHIN},
+        {MAP_GROUP(MAP_SPIRE_ROAD), MAP_NUM(MAP_SPIRE_ROAD), SPECIES_PURRVEIL, SPECIES_SCARABLOOM},
     };
     u32 r, roll, slot, first, second, classic[NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS];
     // what the classic twelve keep when places 12-15 are taken: the four commonest give up 4 4 2 2
@@ -265,6 +300,153 @@ TEST("Ashen wild slots: a species with two places of the new row is one kind for
                 for (slot = NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; slot < NUM_LAND_MONS_ENCOUNTER_SLOTS; slot++)
                     EXPECT(!AshenIsLandSlotRepeat(land->wildPokemon, slot));
             }
+        }
+    }
+}
+
+// ---- the water list's two new places (slots 5 and 6)
+
+// the slot a roll gave before the new places existed (chances 60 30 5 4 1)
+static u32 ClassicWaterSlot(u32 roll)
+{
+    static const u8 sLimits[] = {60, 90, 95, 99};
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sLimits); i++)
+    {
+        if (roll < sLimits[i])
+            return i;
+    }
+    return ARRAY_COUNT(sLimits);
+}
+
+static const struct WildPokemonInfo *WaterInfoOf(u32 mapGroup, u32 mapNum)
+{
+    u32 i, t;
+
+    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        if (gWildMonHeaders[i].mapGroup != mapGroup || gWildMonHeaders[i].mapNum != mapNum)
+            continue;
+        for (t = 0; t < TIMES_OF_DAY_COUNT; t++)
+        {
+            if (gWildMonHeaders[i].encounterTypes[t].waterMonsInfo != NULL)
+                return gWildMonHeaders[i].encounterTypes[t].waterMonsInfo;
+        }
+    }
+    return NULL;
+}
+
+TEST("Ashen wild slots: a water roll gives its classic slot or that slot's partner, with chances 56 26 5 4 1 and 4 4")
+{
+    static const u8 sChances[NUM_WATER_MONS_ENCOUNTER_SLOTS] = {56, 26, 5, 4, 1, 4, 4};
+    u8 count[NUM_WATER_MONS_ENCOUNTER_SLOTS] = {0};
+    u32 roll, slot, classic;
+
+    for (roll = 0; roll < 100; roll++)
+    {
+        slot = AshenWaterSlotFromRoll(roll);
+        classic = ClassicWaterSlot(roll);
+        EXPECT_LT(slot, NUM_WATER_MONS_ENCOUNTER_SLOTS);
+        if (slot < NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS)
+            EXPECT_EQ(slot, classic);
+        else
+            EXPECT_EQ(slot, classic + NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS); // 5 only out of slot 0's rolls, 6 out of slot 1's
+        count[slot]++;
+    }
+    for (slot = 0; slot < NUM_WATER_MONS_ENCOUNTER_SLOTS; slot++)
+        EXPECT_EQ(count[slot], sChances[slot]);
+}
+
+// Every water table of the game, every roll: a new place that is a copy gives the POKeMON and the level range its
+// classic place gives, so water with nothing in the new places holds what it always did.
+TEST("Ashen wild slots: water tables with nothing in the new places give the same POKeMON and levels for every roll")
+{
+    u32 i, t, roll, slot, classic, tables = 0, withNew = 0;
+    const struct WildPokemon *mons;
+
+    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        for (t = 0; t < TIMES_OF_DAY_COUNT; t++)
+        {
+            bool32 hasNew = FALSE;
+
+            if (gWildMonHeaders[i].encounterTypes[t].waterMonsInfo == NULL)
+                continue;
+            mons = gWildMonHeaders[i].encounterTypes[t].waterMonsInfo->wildPokemon;
+            tables++;
+            for (slot = 0; slot < NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
+            {
+                EXPECT(!AshenIsWaterSlotCopy(mons, slot));
+                EXPECT(!AshenIsWaterSlotRepeat(mons, slot)); // a classic place is never a repeat
+            }
+            for (roll = 0; roll < 100; roll++)
+            {
+                slot = AshenWaterSlotFromRoll(roll);
+                classic = ClassicWaterSlot(roll);
+                if (slot != classic && !AshenIsWaterSlotCopy(mons, slot))
+                {
+                    hasNew = TRUE; // a real entry in a new place: a species of its own, never an empty slot
+                    EXPECT_NE(mons[slot].species, SPECIES_NONE);
+                    continue;
+                }
+                EXPECT_EQ(mons[slot].species, mons[classic].species);
+                EXPECT_EQ(mons[slot].minLevel, mons[classic].minLevel);
+                EXPECT_EQ(mons[slot].maxLevel, mons[classic].maxLevel);
+            }
+            if (hasNew)
+                withNew++;
+            else
+            {
+                EXPECT(!AshenIsWaterSlotRepeat(mons, 5)); // all copies: nothing counts twice
+                EXPECT(!AshenIsWaterSlotRepeat(mons, 6));
+            }
+        }
+    }
+    EXPECT_GT(tables, 20);          // every sea route, pond and cave pool of the game
+    EXPECT_GE(withNew, 4);          // Floodgate Road, Halcyon Bay, its seabed, the Sunken Intake
+    EXPECT_LT(withNew, tables);
+}
+
+TEST("Ashen wild slots: GASKEEL, NETTLEBUOY and PINGLER live in the new water places and took nobody's place")
+{
+    static const struct { u16 mapGroup, mapNum, species; } sWaters[] =
+    {
+        {MAP_GROUP(MAP_FLOODGATE_ROAD), MAP_NUM(MAP_FLOODGATE_ROAD), SPECIES_GASKEEL},
+        {MAP_GROUP(MAP_HALCYON_BAY), MAP_NUM(MAP_HALCYON_BAY), SPECIES_NETTLEBUOY},
+        {MAP_GROUP(MAP_HALCYON_BAY_UNDERWATER), MAP_NUM(MAP_HALCYON_BAY_UNDERWATER), SPECIES_PINGLER},
+        {MAP_GROUP(MAP_SUNKEN_INTAKE), MAP_NUM(MAP_SUNKEN_INTAKE), SPECIES_PINGLER},
+    };
+    static const u8 sKept[NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS] = {56, 26, 5, 4, 1}; // the two commonest gave 4 each
+    u32 w, roll, slot, ours, classic[NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS];
+
+    for (w = 0; w < ARRAY_COUNT(sWaters); w++)
+    {
+        const struct WildPokemonInfo *info = WaterInfoOf(sWaters[w].mapGroup, sWaters[w].mapNum);
+
+        ASSUME(info != NULL);
+        EXPECT_EQ(info->wildPokemon[5].species, sWaters[w].species);
+        EXPECT_EQ(info->wildPokemon[6].species, sWaters[w].species);
+        EXPECT(!AshenIsWaterSlotCopy(info->wildPokemon, 5));
+        EXPECT(!AshenIsWaterSlotCopy(info->wildPokemon, 6));
+        // for an ability that draws a type it is one kind, not two
+        EXPECT(!AshenIsWaterSlotRepeat(info->wildPokemon, 5));
+        EXPECT(AshenIsWaterSlotRepeat(info->wildPokemon, 6));
+        ours = 0;
+        memset(classic, 0, sizeof(classic));
+        for (roll = 0; roll < 100; roll++)
+        {
+            slot = AshenWaterSlotFromRoll(roll);
+            if (slot < NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS)
+                classic[slot]++;
+            else if (info->wildPokemon[slot].species == sWaters[w].species)
+                ours++;
+        }
+        EXPECT_EQ(ours, 8);     // 4% + 4%
+        for (slot = 0; slot < NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
+        {
+            EXPECT_EQ(classic[slot], sKept[slot]);
+            EXPECT_LT(info->wildPokemon[slot].species, SPECIES_CUSTOM_START); // nobody of the five was replaced
         }
     }
 }

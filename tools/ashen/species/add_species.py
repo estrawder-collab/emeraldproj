@@ -209,16 +209,25 @@ def add(name):
     #    `home` = (map, lowest level, highest level); `homes` = several of them, for a species that lives on two
     #    floors of one place or in a postgame area whose list changes with the ending (the SEAL ending reads the
     #    unused Route 115 / 119 / 116 entries for North Reach / Mirewood / Old Cinderhall, src/wild_encounter.c)
-    for home, lo, hi in (sp.get('homes') or (sp['home'],)):
-        s = rd('src/data/wild_encounters.json')
-        assert '"classic_slots"' in s, 'this build has no new row of land places'
-        assert s.count('"map": "%s"' % home) == 1, (home, 'is in the wild lists %d times' % s.count('"map": "%s"' % home))
-        a = s.index('"map": "%s"' % home); b = s.index(']', s.index('"mons"', s.index('"land_mons"', a)))
-        if 'SPECIES_%s"' % C in s[a:b]: print('  already: src/data/wild_encounters.json (%s)' % home); continue
-        n = s[a:b].count('"species"'); assert 12 <= n <= 16, (home, n, 'land places')
-        e = ',\n              {\n                "min_level": %d,\n                "max_level": %d,\n                "species": "SPECIES_%s"\n              }' % (lo, hi, C)
-        end = s.rindex('}', a, b) + 1
-        wr('src/data/wild_encounters.json', s[:end] + e * 2 + s[end:]); print('  edited : src/data/wild_encounters.json (%s)' % home)
+    #    `water_homes` = the same for a species that lives in the water: it takes the two new places of that map's
+    #    WATER list (places 5 and 6, 4% + 4%; a water list has room for one Cinderhall species)
+    land = sp.get('homes') or ((sp['home'],) if sp.get('home') else ())
+    water = sp.get('water_homes') or ()
+    assert land or water, 'a species needs a home: home= / homes= (land) or water_homes='
+    for kind, homes, lo_n, hi_n in (('land_mons', land, 12, 16), ('water_mons', water, 5, 5)):
+        for home, lo, hi in homes:
+            s = rd('src/data/wild_encounters.json')
+            assert '"classic_slots"' in s[s.index('"type": "%s"' % kind):s.index('"encounter_rates"', s.index('"type": "%s"' % kind))], 'this build has no new places in ' + kind
+            assert s.count('"map": "%s"' % home) == 1, (home, 'is in the wild lists %d times' % s.count('"map": "%s"' % home))
+            a = s.index('"map": "%s"' % home); nxt = s.find('"map":', a + 1); nxt = len(s) if nxt < 0 else nxt
+            k = s.find('"%s"' % kind, a)
+            assert 0 <= k < nxt, (home, 'has no', kind)
+            b = s.index(']', s.index('"mons"', k))
+            if 'SPECIES_%s"' % C in s[k:b]: print('  already: src/data/wild_encounters.json (%s, %s)' % (home, kind)); continue
+            n = s[k:b].count('"species"'); assert lo_n <= n <= hi_n, (home, kind, n, 'places: no room for another Cinderhall species')
+            e = ',\n              {\n                "min_level": %d,\n                "max_level": %d,\n                "species": "SPECIES_%s"\n              }' % (lo, hi, C)
+            end = s.rindex('}', k, b) + 1
+            wr('src/data/wild_encounters.json', s[:end] + e * 2 + s[end:]); print('  edited : src/data/wild_encounters.json (%s, %s)' % (home, kind))
     json.loads(rd('src/data/wild_encounters.json'))
 
     # 9. its cry (sample: sound/direct_sound_samples/cries/<folder>.wav, made by make_cries.py)

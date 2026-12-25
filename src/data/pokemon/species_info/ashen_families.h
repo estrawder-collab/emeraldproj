@@ -1208,6 +1208,496 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .teachableLearnset = sFerrocurTeachableLearnset,
     },
 
+    [SPECIES_HEARTHULK] =
+    {
+        .baseHP        = 100,
+        .baseAttack    = 120,
+        .baseDefense   = 115,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_ROCK, TYPE_FIGHTING),
+        .catchRate = 45,
+        .expYield = 178,
+        .evYield_Attack = 1,
+        .evYield_Defense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_IRON_FIST, ABILITY_STURDY, ABILITY_THERMAL_EXCHANGE },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Hearthulk"),
+        .cryId = CRY_HEARTHULK,
+        .natDexNum = NATIONAL_DEX_HEARTHULK,
+        .categoryName = _("Core Warden"),
+        .height = 19,
+        .weight = 3200,
+        .description = COMPOUND_STRING(
+            "It stood guard on the CORE's furnace ring\n"
+            "the night of the ASHFALL. Nobody came to\n"
+            "relieve it. It carries the ring's last\n"
+            "heat in its chest and still keeps watch."),
+        .pokemonScale = 256,
+        .pokemonOffset = 2,
+        .trainerScale = 407,
+        .trainerOffset = 10,
+        .frontPic = gMonFrontPic_Hearthulk,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 40),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_LOW_TWICE_SLOW,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Hearthulk,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 5,
+        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
+        .palette = gMonPalette_Hearthulk,
+        .shinyPalette = gMonShinyPalette_Hearthulk,
+        .iconSprite = gMonIcon_Hearthulk,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 7, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Hearthulk)
+        OVERWORLD(
+            sPicTable_Hearthulk,
+            SIZE_32x32,
+            SHADOW_SIZE_L,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Hearthulk,
+            gShinyOverworldPalette_Hearthulk
+        )
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // a warden: it walks you off its post
+        .levelUpLearnset = sHearthulkLevelUpLearnset,
+        .teachableLearnset = sHearthulkTeachableLearnset,
+    },
+
+    [SPECIES_TOPIARCHIN] =
+    {
+        .baseHP        = 85,
+        .baseAttack    = 85,
+        .baseDefense   = 100,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_GROUND),
+        .catchRate = 90,
+        .expYield = 146,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_ROUGH_SKIN, ABILITY_SAP_SIPPER, ABILITY_SEED_SOWER },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Topiarchin"),
+        .cryId = CRY_TOPIARCHIN,
+        .natDexNum = NATIONAL_DEX_TOPIARCHIN,
+        .categoryName = _("Box Hedge"),
+        .height = 5,
+        .weight = 120,
+        .description = COMPOUND_STRING(
+            "The hedge on its back was clipped square\n"
+            "by a gardener who never came home. It\n"
+            "burned in the ASHFALL and keeps growing.\n"
+            "It trims the new shoots itself, badly."),
+        .pokemonScale = 668,
+        .pokemonOffset = 18,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Topiarchin,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 16),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 16),
+        ),
+        .frontAnimId = ANIM_SHRINK_GROW_VIBRATE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Topiarchin,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_Topiarchin,
+        .shinyPalette = gMonShinyPalette_Topiarchin,
+        .iconSprite = gMonIcon_Topiarchin,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(1, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Topiarchin)
+        OVERWORLD(
+            sPicTable_Topiarchin,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Topiarchin,
+            gShinyOverworldPalette_Topiarchin
+        )
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // shy: it trundles off, hedge and all
+        .levelUpLearnset = sTopiarchinLevelUpLearnset,
+        .teachableLearnset = sTopiarchinTeachableLearnset,
+    },
+
+    [SPECIES_SCARABLOOM] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 65,
+        .baseDefense   = 110,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_BUG, TYPE_GRASS),
+        .catchRate = 60,
+        .expYield = 166,
+        .evYield_Defense = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_LEAF_GUARD, ABILITY_SOLAR_POWER },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Scarabloom"),
+        .cryId = CRY_SCARABLOOM,
+        .natDexNum = NATIONAL_DEX_SCARABLOOM,
+        .categoryName = _("Bell Jar"),
+        .height = 6,
+        .weight = 185,
+        .description = COMPOUND_STRING(
+            "Under its glass grows a garden bed from\n"
+            "before the ASHFALL. It carries it into\n"
+            "the sun each morning and has never let\n"
+            "one flake of ash fall on the flowers."),
+        .pokemonScale = 501,
+        .pokemonOffset = 16,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Scarabloom,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 5,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 18),
+        ),
+        .frontAnimId = ANIM_SHAKE_GLOW_GREEN_SLOW,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Scarabloom,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_GREEN,
+        .palette = gMonPalette_Scarabloom,
+        .shinyPalette = gMonShinyPalette_Scarabloom,
+        .iconSprite = gMonIcon_Scarabloom,
+        .iconPalIndex = 4,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(-2, 6, SHADOW_SIZE_L)
+        FOOTPRINT(Scarabloom)
+        OVERWORLD(
+            sPicTable_Scarabloom,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_BUG,
+            sAnimTable_Following,
+            gOverworldPalette_Scarabloom,
+            gShinyOverworldPalette_Scarabloom
+        )
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // curious: it trundles up to see whether you are a flower
+        .levelUpLearnset = sScarabloomLevelUpLearnset,
+        .teachableLearnset = sScarabloomTeachableLearnset,
+    },
+
+    [SPECIES_REDACRANE] =
+    {
+        .baseHP        = 70,
+        .baseAttack    = 110,
+        .baseDefense   = 65,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_DARK, TYPE_FLYING),
+        .catchRate = 45,
+        .expYield = 172,
+        .evYield_Attack = 1,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_UNBURDEN, ABILITY_WIND_RIDER },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Redacrane"),
+        .cryId = CRY_REDACRANE,
+        .natDexNum = NATIONAL_DEX_REDACRANE,
+        .categoryName = _("Paper Trail"),
+        .height = 9,
+        .weight = 3,
+        .description = COMPOUND_STRING(
+            "It folds itself from files that HALCYON\n"
+            "put through the shredder. Unfold one and\n"
+            "lay its strips side by side: every word\n"
+            "they wanted gone is there, in order."),
+        .pokemonScale = 359,
+        .pokemonOffset = 9,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Redacrane,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_FIGURE_8,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Redacrane,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
+        .palette = gMonPalette_Redacrane,
+        .shinyPalette = gMonShinyPalette_Redacrane,
+        .iconSprite = gMonIcon_Redacrane,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(2, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Redacrane)
+        OVERWORLD(
+            sPicTable_Redacrane,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Redacrane,
+            gShinyOverworldPalette_Redacrane
+        )
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // paper in a draught: it is gone the moment you come close
+        .levelUpLearnset = sRedacraneLevelUpLearnset,
+        .teachableLearnset = sRedacraneTeachableLearnset,
+    },
+
+    [SPECIES_GASKEEL] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 95,
+        .baseDefense   = 85,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_WATER, TYPE_POISON),
+        .catchRate = 75,
+        .expYield = 160,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_2, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_SUCTION_CUPS, ABILITY_STORM_DRAIN, ABILITY_CORROSION },
+        .bodyColor = BODY_COLOR_GREEN,
+        .speciesName = _("Gaskeel"),
+        .cryId = CRY_GASKEEL,
+        .natDexNum = NATIONAL_DEX_GASKEEL,
+        .categoryName = _("Pipe Elbow"),
+        .height = 13,
+        .weight = 240,
+        .description = COMPOUND_STRING(
+            "It moved into the canal's pipes when the\n"
+            "pumps stopped. The red ring at its neck\n"
+            "is a gasket. When it finds a leak it\n"
+            "plugs the hole with itself and waits."),
+        .pokemonScale = 356,
+        .pokemonOffset = 9,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Gaskeel,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 20),
+        ),
+        .frontAnimId = ANIM_H_SLIDE_WOBBLE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Gaskeel,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Gaskeel,
+        .shinyPalette = gMonShinyPalette_Gaskeel,
+        .iconSprite = gMonIcon_Gaskeel,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(4, 8, SHADOW_SIZE_L)
+        FOOTPRINT(Gaskeel)
+        OVERWORLD(
+            sPicTable_Gaskeel,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_SLITHER,
+            sAnimTable_Following,
+            gOverworldPalette_Gaskeel,
+            gShinyOverworldPalette_Gaskeel
+        )
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // nosy: it comes to see who is rafting past its pipe
+        .levelUpLearnset = sGaskeelLevelUpLearnset,
+        .teachableLearnset = sGaskeelTeachableLearnset,
+    },
+
+    [SPECIES_NETTLEBUOY] =
+    {
+        .baseHP        = 95,
+        .baseAttack    = 45,
+        .baseDefense   = 85,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 110,
+        .types = MON_TYPES(TYPE_WATER, TYPE_FAIRY),
+        .catchRate = 60,
+        .expYield = 165,
+        .evYield_SpDefense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_3, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_TANGLING_HAIR, ABILITY_WATER_ABSORB, ABILITY_WATER_BUBBLE },
+        .bodyColor = BODY_COLOR_GREEN,
+        .speciesName = _("Nettlebuoy"),
+        .cryId = CRY_NETTLEBUOY,
+        .natDexNum = NATIONAL_DEX_NETTLEBUOY,
+        .categoryName = _("Glass Float"),
+        .height = 8,
+        .weight = 21,
+        .description = COMPOUND_STRING(
+            "A glass fishing float that slipped its\n"
+            "net and woke up. It drifts in HALCYON\n"
+            "BAY with the torn mesh trailing. Boat\n"
+            "crews call a sighting good luck."),
+        .pokemonScale = 410,
+        .pokemonOffset = 11,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Nettlebuoy,
+        .frontPicSize = MON_COORDS_SIZE(48, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 24),
+            ANIMCMD_FRAME(1, 16),
+            ANIMCMD_FRAME(0, 24),
+        ),
+        .frontAnimId = ANIM_RISING_WOBBLE,
+        .enemyMonElevation = 4,
+        .backPic = gMonBackPic_Nettlebuoy,
+        .backPicSize = MON_COORDS_SIZE(48, 64),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_V_STRETCH,
+        .palette = gMonPalette_Nettlebuoy,
+        .shinyPalette = gMonShinyPalette_Nettlebuoy,
+        .iconSprite = gMonIcon_Nettlebuoy,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 12, SHADOW_SIZE_M)
+        FOOTPRINT(Nettlebuoy)
+        OVERWORLD(
+            sPicTable_Nettlebuoy,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Nettlebuoy,
+            gShinyOverworldPalette_Nettlebuoy
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // it drifts wherever the current takes it
+        .levelUpLearnset = sNettlebuoyLevelUpLearnset,
+        .teachableLearnset = sNettlebuoyTeachableLearnset,
+    },
+
+    [SPECIES_PINGLER] =
+    {
+        .baseHP        = 90,
+        .baseAttack    = 105,
+        .baseDefense   = 115,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_WATER, TYPE_STEEL),
+        .catchRate = 45,
+        .expYield = 173,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_2, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_STURDY, ABILITY_ANALYTIC, ABILITY_STRONG_JAW },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Pingler"),
+        .cryId = CRY_PINGLER,
+        .natDexNum = NATIONAL_DEX_PINGLER,
+        .categoryName = _("Recorder"),
+        .height = 10,
+        .weight = 950,
+        .description = COMPOUND_STRING(
+            "Its body is a recorder case built to\n"
+            "outlast any disaster. The lamp on its\n"
+            "stalk pings once a second, and in the\n"
+            "dark it replays the last voices it heard."),
+        .pokemonScale = 301,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Pingler,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 6,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 22),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_GLOW_RED,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Pingler,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 10,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
+        .palette = gMonPalette_Pingler,
+        .shinyPalette = gMonShinyPalette_Pingler,
+        .iconSprite = gMonIcon_Pingler,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 5, SHADOW_SIZE_L)
+        FOOTPRINT(Pingler)
+        OVERWORLD(
+            sPicTable_Pingler,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Pingler,
+            gShinyOverworldPalette_Pingler
+        )
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // drawn to any light in dark water, and you are carrying one
+        .levelUpLearnset = sPinglerLevelUpLearnset,
+        .teachableLearnset = sPinglerTeachableLearnset,
+    },
+
 #ifdef __INTELLISENSE__
 };
 #endif

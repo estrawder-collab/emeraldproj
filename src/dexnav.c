@@ -136,6 +136,7 @@ struct DexNavGUI
     enum Species waterSpecies[NUM_WATER_MONS_ENCOUNTER_SLOTS];
     enum Species hiddenSpecies[NUM_HIDDEN_MONS_ENCOUNTER_SLOTS];
     u8 landNewRowCount; // Ashen Requiem: kinds in the third land row (0 = two rows, drawn as always)
+    u8 waterCount;      // Ashen Requiem: kinds of water POKeMON (more than COL_WATER_COUNT = the row is drawn small)
     u8 cursorRow;
     u8 cursorCol;
     u8 environment;
@@ -1757,6 +1758,26 @@ static s16 LandRowIconY(u32 row)
     return ROW_LAND_TOP_ICON_Y + (ROW_LAND_BOT_ICON_Y - ROW_LAND_TOP_ICON_Y) * row;
 }
 
+// Ashen Requiem: a water list has two new places after the classic five (docs/ashen_requiem/cinderhall_species.md).
+// A map whose list holds a sixth kind draws the water icons (and the cursor on them) small, closer together, in the
+// box that held five. Every other map's water row is drawn as always.
+static bool32 WaterRowCompact(void)
+{
+    return sDexNavUiDataPtr->waterCount > COL_WATER_COUNT;
+}
+
+static u32 WaterRowIconCount(void)
+{
+    return WaterRowCompact() ? sDexNavUiDataPtr->waterCount : COL_WATER_COUNT;
+}
+
+static s16 WaterRowIconX(u32 col)
+{
+    if (WaterRowCompact())
+        return ROW_WATER_COMPACT_ICON_X + (ROW_WATER_COMPACT_SPAN * col) / (sDexNavUiDataPtr->waterCount - 1);
+    return ROW_WATER_ICON_X + 24 * col;
+}
+
 // lets a sprite be drawn small; it starts at the given size
 static void MakeSpriteScalable(u8 spriteId, bool32 small)
 {
@@ -1781,7 +1802,7 @@ static u32 DexNavRowLastCol(u32 row)
     switch (row)
     {
     case ROW_WATER:
-        return COL_WATER_MAX;
+        return WaterRowIconCount() - 1;
     case ROW_HIDDEN:
         return COL_HIDDEN_MAX;
     case ROW_LAND_NEW:
@@ -1799,8 +1820,9 @@ static void UpdateCursorPosition(void)
     switch (sDexNavUiDataPtr->cursorRow)
     {
     case ROW_WATER:
-        x = ROW_WATER_ICON_X + (24 * sDexNavUiDataPtr->cursorCol);
+        x = WaterRowIconX(sDexNavUiDataPtr->cursorCol);
         y = ROW_WATER_ICON_Y;
+        small = WaterRowCompact();
         sDexNavUiDataPtr->environment = ENCOUNTER_TYPE_WATER;
         break;
     case ROW_LAND_TOP: //land 1
@@ -1822,7 +1844,7 @@ static void UpdateCursorPosition(void)
 
     gSprites[sDexNavUiDataPtr->cursorSpriteId].x = x;
     gSprites[sDexNavUiDataPtr->cursorSpriteId].y = y;
-    if (LandRowsCompact() && (gSprites[sDexNavUiDataPtr->cursorSpriteId].oam.affineMode & ST_OAM_AFFINE_ON_MASK))
+    if ((LandRowsCompact() || WaterRowCompact()) && (gSprites[sDexNavUiDataPtr->cursorSpriteId].oam.affineMode & ST_OAM_AFFINE_ON_MASK))
         StartSpriteAffineAnimIfDifferent(&gSprites[sDexNavUiDataPtr->cursorSpriteId], small);
 
     PrintCurrentSpeciesInfo();
@@ -1844,8 +1866,8 @@ static void CreateSelectionCursor(void)
     //gSprites[spriteId].data[1] = -1;
 
     sDexNavUiDataPtr->cursorSpriteId = spriteId;
-    if (LandRowsCompact())
-        MakeSpriteScalable(spriteId, TRUE); // it starts on the land rows
+    if (LandRowsCompact() || WaterRowCompact())
+        MakeSpriteScalable(spriteId, LandRowsCompact()); // it starts on the land rows
     UpdateCursorPosition();
 }
 
@@ -2107,6 +2129,7 @@ static void DexNavLoadEncounterData(void)
                 sDexNavUiDataPtr->waterSpecies[waterIndex++] = waterMonsInfo->wildPokemon[i].species;
         }
     }
+    sDexNavUiDataPtr->waterCount = waterIndex; // Ashen Requiem: a sixth kind makes the water row compact
 
     // hidden mons
     if (hiddenMonsInfo != NULL) // no encounter rate check since 0 means land, 1 means water encounters
@@ -2153,12 +2176,16 @@ static void DrawSpeciesIcons(void)
             MakeSpriteScalable(spriteId, TRUE);
     }
 
-    for (i = 0; i < NUM_WATER_MONS_ENCOUNTER_SLOTS; i++)
+    for (i = 0; i < WaterRowIconCount(); i++)   // Ashen Requiem: five places as always, or every kind of a longer list, small
     {
+        u8 spriteId;
+
         species = sDexNavUiDataPtr->waterSpecies[i];
-        x = ROW_WATER_ICON_X + 24 * i;
+        x = WaterRowIconX(i);
         y = ROW_WATER_ICON_Y;
-        TryDrawIconInSlot(species, x, y);
+        spriteId = TryDrawIconInSlot(species, x, y);
+        if (WaterRowCompact())
+            MakeSpriteScalable(spriteId, TRUE);
     }
 
     for (i = 0; i < NUM_HIDDEN_MONS_ENCOUNTER_SLOTS; i++)
@@ -2535,7 +2562,7 @@ static void Task_DexNavMain(u8 taskId)
         else
         {
             if (sDexNavUiDataPtr->cursorRow == ROW_LAND_TOP && sDexNavUiDataPtr->cursorCol == COL_LAND_MAX)
-                sDexNavUiDataPtr->cursorCol = COL_WATER_MAX;
+                sDexNavUiDataPtr->cursorCol = DexNavRowLastCol(ROW_WATER);
 
             sDexNavUiDataPtr->cursorRow--;
         }

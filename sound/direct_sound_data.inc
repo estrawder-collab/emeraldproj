@@ -8840,6 +8840,48 @@ Cry_Ferrocur:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/ferrocur.bin"
 .endif
+
+	.align 2
+Cry_Hearthulk:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/hearthulk.bin"
+.endif
+
+	.align 2
+Cry_Topiarchin:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/topiarchin.bin"
+.endif
+
+	.align 2
+Cry_Scarabloom:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/scarabloom.bin"
+.endif
+
+	.align 2
+Cry_Redacrane:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/redacrane.bin"
+.endif
+
+	.align 2
+Cry_Gaskeel:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/gaskeel.bin"
+.endif
+
+	.align 2
+Cry_Nettlebuoy:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/nettlebuoy.bin"
+.endif
+
+	.align 2
+Cry_Pingler:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pingler.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

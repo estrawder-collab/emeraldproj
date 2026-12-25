@@ -2572,6 +2572,13 @@ enum PokemonCry
     CRY_KLAXOWL, // Ashen Requiem
     CRY_SLAGAPACE, // Ashen Requiem
     CRY_FERROCUR, // Ashen Requiem
+    CRY_HEARTHULK, // Ashen Requiem
+    CRY_TOPIARCHIN, // Ashen Requiem
+    CRY_SCARABLOOM, // Ashen Requiem
+    CRY_REDACRANE, // Ashen Requiem
+    CRY_GASKEEL, // Ashen Requiem
+    CRY_NETTLEBUOY, // Ashen Requiem
+    CRY_PINGLER, // Ashen Requiem
     CRY_COUNT,
 };
 

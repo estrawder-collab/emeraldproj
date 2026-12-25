@@ -24,6 +24,13 @@ the custom range at the end of `include/constants/species.h`.
 | KLAXOWL, the Siren POKeMON | 1587 | 1040 | Psychic / Flying | North Reach (postgame), both endings' lists, places 12 and 13 (lv 67-68) | not in a kit yet |
 | SLAGAPACE, the Slag POKeMON | 1588 | 1041 | Fire / Rock | Glassfields, the route's SECOND one: places 14 and 15 (2% + 2%, lv 27-28) | not in a kit yet |
 | FERROCUR, the Rail Hound POKeMON | 1589 | 1042 | Steel / Dark | Old Cinderhall (postgame), both endings' lists, places 12 and 13 (lv 67-68) | not in a kit yet |
+| HEARTHULK, the Core Warden POKeMON | 1590 | 1043 | Rock / Fighting | The Undertow (postgame), places 12 and 13 (lv 68-69) | not in a kit yet |
+| TOPIARCHIN, the Box Hedge POKeMON | 1591 | 1044 | Grass / Ground | Withered Walk, the route's SECOND one: places 14 and 15 (2% + 2%, lv 20-21) | not in a kit yet |
+| SCARABLOOM, the Bell Jar POKeMON | 1592 | 1045 | Bug / Grass | Spire Road, the route's SECOND one: places 14 and 15 (2% + 2%, lv 56-57) | not in a kit yet |
+| REDACRANE, the Paper Trail POKeMON | 1593 | 1046 | Dark / Flying | Halcyon Relay, inside (postgame), places 12 and 13 (lv 68-69) | not in a kit yet |
+| GASKEEL, the Pipe Elbow POKeMON | 1594 | 1047 | Water / Poison | Floodgate Road's canal: WATER places 5 and 6 (4% + 4%, lv 41-43) | not in a kit yet |
+| NETTLEBUOY, the Glass Float POKeMON | 1595 | 1048 | Water / Fairy | Halcyon Bay: water places 5 and 6 (lv 64-66) | not in a kit yet |
+| PINGLER, the Recorder POKeMON | 1596 | 1049 | Water / Steel | Halcyon Bay's seabed and the Sunken Intake's pool (postgame): water places 5 and 6 (lv 64-66) | not in a kit yet |
 
 ("Build 47" = the tester kit of 24 Dec 2026, which had not gone out to testers when this was written.)
 
@@ -118,6 +125,50 @@ first):
   Its wild list ends SPIKES, CRUNCH, IRON HEAD, WILD CHARGE: JAW LOCK is learned earlier (level 45) on purpose, so
   a wild one cannot stop the player from running.
 
+The last seven of 25 Dec 2026 (same rules; four on land, and the first three that live in the WATER: see "the water
+list's two new places" below):
+
+- HEARTHULK: 100 / 120 / 115 / 55 / 80 / 45 (515), Iron Fist / Sturdy, hidden Thermal Exchange, 1.9 m, 320.0 kg, egg
+  groups Human-Like + Mineral. A stone golem built like a gorilla with the CORE's furnace ring in its chest: a
+  warden nobody relieved after the ASHFALL. Rock / Fighting (the furnace is in its ability and its Fire Punch, not
+  its type: six Cinderhall species are Fire already). It walks the player off its post, slowly; second frame: the
+  furnace flares and its eye sockets glow (`ANIM_V_SHAKE_LOW_TWICE_SLOW`). Shiny: pale limestone, a violet furnace.
+  Taller than the trainer, so the Pokedex size page shrinks the trainer (`trainer_scale` 407). HEAD SMASH comes at
+  level 72, above any wild one.
+- TOPIARCHIN: 85 / 85 / 100 / 45 / 75 / 40 (430), Rough Skin / Sap Sipper, hidden Seed Sower, 0.5 m, 12.0 kg, egg
+  groups Field + Grass. A hedgehog under a box hedge somebody clipped square before the ASHFALL; it burned and keeps
+  growing. Grass / Ground, not Grass / Fire: STRAWISP has that on the same route. The three green shoots on the
+  hedge are painted by its `art.py` (the drafts had none): 13 colours for the drafts + two greens. It trundles away
+  from the player; second frame: a blink, and the embers in the hedge flare. Shiny: the hedge as it was, green with
+  red berries and pink flowers (ivy runs over its fur too: the hedge's browns shade the body).
+- SCARABLOOM: 80 / 65 / 110 / 95 / 90 / 45 (485), Shell Armor / Leaf Guard, hidden Solar Power, 0.6 m, 18.5 kg, egg
+  groups Bug + Grass. A navy beetle that carries a garden bed from before the ASHFALL under a glass dome. It walks
+  up to the player; second frame: a blink and a second glint on the dome (`ANIM_SHAKE_GLOW_GREEN_SLOW`). Shiny: a
+  golden scarab with a sky-blue flower. The front draft came with see-through holes where its eyes shine:
+  `clean_front()` fills them, and the palette keeps a true white (entry 15) for them and the glass.
+- REDACRANE: 70 / 110 / 65 / 70 / 75 / 105 (495), Sharpness / Unburden, hidden Wind Rider, 0.9 m, 0.3 kg, egg groups
+  Flying + Mineral. An origami crane that folds itself from the files HALCYON shredded, with the red stamp still
+  on one wing. Dark / Flying; its level-up list is slicing moves for Sharpness. It flees the player; second frame:
+  the stamp flashes and the loose strips lift (`ANIM_FIGURE_8`). Shiny: blacked-out pages, charcoal paper with
+  pale creases. The back draft had no outline and warmer whites: `MERGE` folds its colours into the front's and
+  `ink_rim()` draws the outline.
+- GASKEEL: 80 / 95 / 85 / 60 / 70 / 70 (460), Suction Cups / Storm Drain, hidden Corrosion, 1.3 m, 24.0 kg, egg groups
+  Water 2 + Amorphous. A teal eel that lives in a rusty pipe elbow with a red gasket for a collar; it plugs leaks
+  with itself. Water / Poison. It comes up to a passing raft; second frame: a slow blink. Shiny: a salmon-pink eel
+  in a pipe green with verdigris, a navy gasket.
+- NETTLEBUOY: 95 / 45 / 85 / 90 / 110 / 45 (470), Tangling Hair / Water Absorb, hidden Water Bubble, 0.8 m, 2.1 kg,
+  egg groups Water 3 + Amorphous. A green glass fishing float that slipped its net and woke up; the mesh and its
+  cork tags trail behind as tentacles. Water / Fairy (boat crews call a sighting good luck; it learns WISH). It
+  drifts and ignores the player; it floats in battle (`elevation` 4); second frame: its eyes close and the ropes
+  sway. Shiny: amber glass in a tarred black net. The back draft's black outline is folded into the front's navy.
+- PINGLER: 90 / 105 / 115 / 60 / 80 / 50 (500), Sturdy / Analytic, hidden Strong Jaw, 1.0 m, 95.0 kg, egg groups
+  Water 2 + Mineral. An anglerfish whose body is an orange recorder case (the kind built to outlast a disaster),
+  with a red beacon lamp on its stalk: it pings once a second and replays the last voices it heard (ECHOED VOICE
+  at level 45). The CORE's own control recorder lies in the Sunken Intake, where it lives. Water / Steel. It comes
+  for any light; second frame: the lamp lights up and throws rays, twice (`ANIM_GLOW_RED`). Shiny: a real black
+  box, charcoal with yellow stripes and a green lamp. The drafts' lamp reds sat among the body's oranges and came
+  out brown: `relamp()` gives the lamp palette entries 14 and 15 of its own, by place.
+
 A species with more than one home has `homes=((map, lowest, highest), ...)` in its `species.py` instead of
 `home=`: NOCTALLY lives on both Catacombs floors, and NEWTRON is in `MAP_MIREWOOD` (the Burn ending's list) and in
 `MAP_ROUTE119` (the unused vanilla entry Mirewood reads after the Seal, `GetCurrentMapWildMonHeaderId`). A species
@@ -144,13 +195,14 @@ A new species takes nobody's place. Every land (grass) list has 18 places: the c
   the list before it.
 - A route's SECOND Cinderhall species: `add_species.py` appends its two entries after the first one's, so it lands
   on places 14 and 15 = 2% + 2%, half as common as the first (TREADILLO behind PAPYRE on the Old Highway,
-  SLAGAPACE behind VITRELK in the Glassfields). It takes its 4 rolls from classic places 2 and 3 (10 -> 8 each);
+  SLAGAPACE behind VITRELK in the Glassfields, TOPIARCHIN behind STRAWISP on Withered Walk, SCARABLOOM behind
+  PURRVEIL on Spire Road). It takes its 4 rolls from classic places 2 and 3 (10 -> 8 each);
   the list is then 16 16 8 8 10 10 5 5 4 4 1 1 for the twelve, 8 for the first and 4 for the second. A third would
   take places 16 and 17 the same way; there is no room for a fourth.
 - DexNav: a map with more than twelve kinds of land POKeMON shows a third row, and the land icons (and the cursor
   on them) are drawn at two thirds of their size so three rows fit the box (`src/dexnav.c`, `LandRowsCompact`).
   Every other map's screen is unchanged.
-- Not touched: saves (wild lists are not saved), water / fishing / Rock Smash / hidden lists, the daily outbreak
+- Not touched: saves (wild lists are not saved), fishing / Rock Smash / hidden lists, the daily outbreak
   (it picks from classic places 4-11), a lure (it mirrors the classic twelve; a new place counts as its partner).
 - A lead POKeMON whose ability draws a type (Flash Fire, Static, Lightning Rod, Magnet Pull, Harvest, Storm Drain)
   makes half the wild POKeMON come from the places of that type, each place counted once (the engine's rule).
@@ -159,8 +211,43 @@ A new species takes nobody's place. Every land (grass) list has 18 places: the c
   If a route's only POKeMON of that type is a Cinderhall one, it is half of what turns up (as for any species).
 - Tests: `make check TESTS="Ashen wild"` (`test/ashen_wild_slots.c`): the chances, every roll of every land list
   in the game, MOURNAVEN's two places, that every Cinderhall species is met in a new row (8 rolls in a
-  hundred as a list's first one, 4 as its second) and in no classic place, the Old Highway's and the Glassfields'
-  two species roll for roll, and that a second place is not counted twice by type-drawing abilities.
+  hundred as a list's first one, 4 as its second) and in no classic place, the four routes with two species
+  roll for roll, and that a second place is not counted twice by type-drawing abilities.
+
+## Where the water ones live: the water list's two new places
+
+The same idea in small, for a species that lives in the water (met while rafting, or under water on a dive map).
+Every water list has 7 places: the classic five and TWO NEW ONES.
+
+| place | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| chance % | 56 | 26 | 5 | 4 | 1 | 4 | 4 |
+
+- Place 5 takes its 4 from place 0 and place 6 its 4 from place 1 (56 + 4 = the old 60, 26 + 4 = the old 30).
+  Places 2-4 are as they always were.
+- A water list that names only the classic five is built with place 5 = a copy of place 0 and place 6 = a copy of
+  place 1 (the same converter code as for land: a field of `wild_encounters.json` with `classic_slots`), and
+  `AshenWaterSlotFromRoll` gives a new place exactly the rolls it took from its partner. So water with nothing in
+  the new places holds what it always did, roll for roll: every sea route, pond and cave pool of the game.
+- `water_homes=((map, lowest, highest), ...)` in a `species.py` puts the species on both new places of that map's
+  water list (4% + 4% = 8%, like a land list's first one). A water list has room for ONE Cinderhall species.
+  GASKEEL: Floodgate Road's canal. NETTLEBUOY: Halcyon Bay. PINGLER: `MAP_HALCYON_BAY_UNDERWATER` (the seabed, with
+  the REBREATHER) and the Sunken Intake's pool.
+- DexNav: a map with a sixth kind of water POKeMON draws its water icons (and the cursor on them) at two thirds
+  of their size, 21 pixels apart, in the box that held five (`WaterRowCompact`, `src/dexnav.c`). Every other
+  map's water row is unchanged.
+- A lure mirrors the classic five (a new place counts as its partner), and a type-drawing ability counts a copy
+  as no place and the species' second place as a repeat (`AshenIsWaterSlotCopy` / `AshenIsWaterSlotRepeat`), as
+  on land. Fishing lists are not touched: none of the three is fished up.
+- Tests (`test/ashen_wild_slots.c`): the water chances, every roll of every water list in the game, the four
+  waters with a Cinderhall species roll for roll, and that no Cinderhall species is in a classic, fishing or
+  Rock Smash place anywhere.
+- Seen in play (25 Dec 2026, headless, counting every wild POKeMON that appeared): GASKEEL 8 of 49 on the canal,
+  NETTLEBUOY 7 of 116 on the bay, PINGLER 4 of 17 in the Sunken Intake's pool and 1 of 17 on the seabed. A DexNav
+  search from the raft starts for GASKEEL (canal) and for PINGLER (the Intake, lit by the STORM LANTERN).
+- The seabed is a thin place to hunt, for every species there: `HalcyonBay_Underwater` has 21 seaweed cells in all,
+  wild POKeMON appear only on those, and a DexNav search can only pick a seaweed cell (it mostly answers "It
+  couldn't be found nearby"). That was so before the new places. PINGLER's better home is the Sunken Intake.
 
 ## Who tells the player about them: HAWSER
 
@@ -179,15 +266,17 @@ between `@ >>> newcomers` / `@ <<< newcomers` in `data/maps/SaltgateDocks/script
 
 | kind | rumour from story | kind | rumour from story |
 | --- | --- | --- | --- |
-| BOLLERMIT | 0 | MOURNAVEN | 23 |
-| VOLEMBER | 4 (north gate open) | EMBADGER | 23 |
+| BOLLERMIT | 0 | EMBADGER | 23 |
+| VOLEMBER | 4 (north gate open) | GASKEEL | 23 ("with a raft") |
 | STRAWISP | 7 | NOCTALLY | 24 |
-| VITRELK | 11 | OHMERON | 26 |
-| SLAGAPACE | 11 (after the stag) | PURRVEIL | 30 |
-| STOKROAK | 13 | NEWTRON | 39 (postgame) |
-| PAPYRE | 15 | KLAXOWL | 39 |
-| TREADILLO | 15 (after the moth) | FERROCUR | 39 |
-| BEACONCH | 20 | | |
+| TOPIARCHIN | 7 (after the fox) | OHMERON | 26 |
+| VITRELK | 11 | PURRVEIL | 30 |
+| SLAGAPACE | 11 (after the stag) | SCARABLOOM | 30 (after the cat) |
+| STOKROAK | 13 | NETTLEBUOY | 31 (the bay off the Spire) |
+| PAPYRE | 15 | NEWTRON | 39 (postgame) |
+| TREADILLO | 15 (after the moth) | KLAXOWL, FERROCUR | 39 |
+| BEACONCH | 20 | HEARTHULK, REDACRANE | 39 |
+| MOURNAVEN | 23 | PINGLER | 39 ("you'll want the REBREATHER") |
 
 The rows of `KINDS` are in story order and he tells the first one not caught, so a route's second species is only
 mentioned once its first is in the book ("a scarcer thing too").
@@ -221,6 +310,7 @@ MOURNAVEN was added by its own folder of scripts (`tools/ashen/species/mournaven
    menu icon) as rows of palette digits. `python3 tools/ashen/species/<name>/art.py --preview=sheet.png` shows
    everything on one sheet; add `--no-write` to look without writing.
 3. `species.py`: its data (numbers, stats, text, picture sizes, moves, home route, the layers of its cry).
+   `home=` / `homes=` for a land list, `water_homes=` for a water list.
 4. `python3 tools/ashen/species/make_cries.py` writes the cry samples, then
    `python3 tools/ashen/species/add_species.py` makes every source edit below from the data files, in id order.
    Each edit looks for its own marker first, so a second run changes nothing and a species already in is left alone.

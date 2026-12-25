@@ -1709,6 +1709,13 @@ enum __attribute__((packed)) Species
     SPECIES_KLAXOWL, // Ashen Requiem: the siren owl (Cinderhall original)
     SPECIES_SLAGAPACE, // Ashen Requiem: the slag tortoise (Cinderhall original)
     SPECIES_FERROCUR, // Ashen Requiem: the rail hound (Cinderhall original)
+    SPECIES_HEARTHULK, // Ashen Requiem: the Core warden (Cinderhall original)
+    SPECIES_TOPIARCHIN, // Ashen Requiem: the hedge hog (Cinderhall original)
+    SPECIES_SCARABLOOM, // Ashen Requiem: the dome beetle (Cinderhall original)
+    SPECIES_REDACRANE, // Ashen Requiem: the shred crane (Cinderhall original)
+    SPECIES_GASKEEL, // Ashen Requiem: the pipe eel (Cinderhall original)
+    SPECIES_NETTLEBUOY, // Ashen Requiem: the float jelly (Cinderhall original)
+    SPECIES_PINGLER, // Ashen Requiem: the recorder angler (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

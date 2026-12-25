@@ -16,6 +16,10 @@ enum RowGUIInfo
 
 #define ROW_WATER_ICON_X        30
 #define ROW_WATER_ICON_Y        35
+// Ashen Requiem: a map with more than five kinds of water POKeMON draws its water icons at two thirds of their size,
+// spread over the same box (centres ROW_WATER_COMPACT_ICON_X + pitch * i, pitch = ROW_WATER_COMPACT_SPAN / (kinds - 1))
+#define ROW_WATER_COMPACT_ICON_X 26
+#define ROW_WATER_COMPACT_SPAN   105
 
 #define ROW_LAND_ICON_X         20
 #define ROW_LAND_TOP_ICON_Y     72

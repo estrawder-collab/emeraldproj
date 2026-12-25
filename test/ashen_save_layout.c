@@ -180,6 +180,40 @@ TEST("Ashen save: TREADILLO, KLAXOWL, SLAGAPACE and FERROCUR take the next four 
     FreeSnapshot(&snap);
 }
 
+TEST("Ashen save: the seven of the fifth round take the next seven extra flags, into the third byte")
+{
+    static const u16 sSpecies[] = {SPECIES_HEARTHULK, SPECIES_TOPIARCHIN, SPECIES_SCARABLOOM, SPECIES_REDACRANE,
+                                   SPECIES_GASKEEL, SPECIES_NETTLEBUOY, SPECIES_PINGLER};
+    static const u8 sByte1[] = {0x04, 0x0C, 0x1C, 0x3C, 0x7C, 0xFC, 0xFC};  // bits 2-7 of the second byte
+    static const u8 sByte2[] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01};  // bit 0 of the third byte = PINGLER
+    struct Snapshot snap;
+    u32 i;
+
+    ClearDexData();
+    TakeSnapshot(&snap);
+    for (i = 0; i < ARRAY_COUNT(sSpecies); i++)
+    {
+        u32 number = SpeciesToNationalPokedexNum(sSpecies[i]);
+
+        EXPECT_EQ(number, ASHEN_LEGACY_DEX_NUMBERS + 11 + i);    // 1043-1049
+        GetSetPokedexFlag(number, FLAG_SET_SEEN);
+        GetSetPokedexFlag(number, FLAG_SET_CAUGHT);
+        // these bits are in players' saves from now on
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[0], 0);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[1], sByte1[i]);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[2], sByte2[i]);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[0], 0);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[1], sByte1[i]);
+        EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[2], sByte2[i]);
+        EXPECT(GetSetPokedexFlag(number, FLAG_GET_SEEN));
+        EXPECT(GetSetPokedexFlag(number, FLAG_GET_CAUGHT));
+    }
+    EXPECT_EQ(GetNationalPokedexCount(FLAG_GET_CAUGHT), 7);
+    EXPECT(memcmp(snap.sb1, gSaveBlock1Ptr, sizeof(struct SaveBlock1)) == 0);
+    EXPECT(memcmp(snap.sb3, gSaveBlock3Ptr, sizeof(struct SaveBlock3)) == 0);
+    FreeSnapshot(&snap);
+}
+
 TEST("Ashen save: a Pokedex number with no room is read as unseen and never written")
 {
     struct Snapshot snap;

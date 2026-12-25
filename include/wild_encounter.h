@@ -75,6 +75,9 @@ u32 AshenLandSlotFromRoll(u32 roll); // Ashen Requiem: classic slot, or its part
 bool32 AshenIsLandSlotCopy(const struct WildPokemon *wildMon, u32 slot);
 bool32 AshenIsLandSlotRepeat(const struct WildPokemon *wildMon, u32 slot); // the second place of a species in the new row
 u32 ChooseWildMonIndex_Water(void);
+u32 AshenWaterSlotFromRoll(u32 roll); // Ashen Requiem: classic slot, or its partner among the two new places (slots 5 and 6)
+bool32 AshenIsWaterSlotCopy(const struct WildPokemon *wildMon, u32 slot);
+bool32 AshenIsWaterSlotRepeat(const struct WildPokemon *wildMon, u32 slot);
 u32 ChooseWildMonIndex_Rocks(void);
 u32 ChooseHiddenMonIndex(void);
 bool32 MapHasNoEncounterData(void);

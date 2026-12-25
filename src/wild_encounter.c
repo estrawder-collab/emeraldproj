@@ -176,13 +176,22 @@ static void FeebasSeedRng(u16 seed)
 // slot j gives slot j or slot 12 + j now. A table that lists only the classic twelve is built with slot 12 + j = a
 // copy of slot j (tools/wild_encounters/wild_encounters_to_header.py): on such a table every roll still gives the
 // POKeMON and the level range it always gave. Rules: docs/ashen_requiem/cinderhall_species.md.
+// The water list has the same thing in small: the classic five and two new places (slots 5 and 6), which take
+// their share from the two commonest (slot 5 from slot 0, slot 6 from slot 1).
 #define LAND_SHARE(n, prev) (ENCOUNTER_CHANCE_LAND_MONS_SLOT_##n - ENCOUNTER_CHANCE_LAND_MONS_SLOT_##prev)
+#define WATER_SHARE(n, prev) (ENCOUNTER_CHANCE_WATER_MONS_SLOT_##n - ENCOUNTER_CHANCE_WATER_MONS_SLOT_##prev)
 
 static const u8 sLandSlotShare[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
 {
     ENCOUNTER_CHANCE_LAND_MONS_SLOT_0, LAND_SHARE(1, 0), LAND_SHARE(2, 1), LAND_SHARE(3, 2), LAND_SHARE(4, 3), LAND_SHARE(5, 4),
     LAND_SHARE(6, 5), LAND_SHARE(7, 6), LAND_SHARE(8, 7), LAND_SHARE(9, 8), LAND_SHARE(10, 9), LAND_SHARE(11, 10),
     LAND_SHARE(12, 11), LAND_SHARE(13, 12), LAND_SHARE(14, 13), LAND_SHARE(15, 14), LAND_SHARE(16, 15), LAND_SHARE(17, 16),
+};
+
+static const u8 sWaterSlotShare[NUM_WATER_MONS_ENCOUNTER_SLOTS] =
+{
+    ENCOUNTER_CHANCE_WATER_MONS_SLOT_0, WATER_SHARE(1, 0), WATER_SHARE(2, 1), WATER_SHARE(3, 2), WATER_SHARE(4, 3),
+    WATER_SHARE(5, 4), WATER_SHARE(6, 5),
 };
 
 // A classic slot and its partner in the new row together keep the classic chance (20 20 10 10 10 10 5 5 4 4 1 1).
@@ -193,55 +202,94 @@ STATIC_ASSERT(LAND_SHARE(2, 1) + LAND_SHARE(14, 13) == 10 && LAND_SHARE(3, 2) + 
 STATIC_ASSERT(LAND_SHARE(4, 3) + LAND_SHARE(16, 15) == 10 && LAND_SHARE(5, 4) + LAND_SHARE(17, 16) == 10, AshenLandChances4to5);
 STATIC_ASSERT(LAND_SHARE(6, 5) == 5 && LAND_SHARE(7, 6) == 5 && LAND_SHARE(8, 7) == 4 && LAND_SHARE(9, 8) == 4, AshenLandChances6to9);
 STATIC_ASSERT(LAND_SHARE(10, 9) == 1 && LAND_SHARE(11, 10) == 1, AshenLandChances10to11);
+// The water pairs keep the classic 60 30, and slots 2-4 their 5 4 1.
+STATIC_ASSERT(NUM_WATER_MONS_ENCOUNTER_SLOTS == 7 && NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS == 5, AshenWaterSlotCounts);
+STATIC_ASSERT(ENCOUNTER_CHANCE_WATER_MONS_TOTAL == 100, AshenWaterChancesTotal);
+STATIC_ASSERT(ENCOUNTER_CHANCE_WATER_MONS_SLOT_0 + WATER_SHARE(5, 4) == 60 && WATER_SHARE(1, 0) + WATER_SHARE(6, 5) == 30, AshenWaterChances0to1);
+STATIC_ASSERT(WATER_SHARE(2, 1) == 5 && WATER_SHARE(3, 2) == 4 && WATER_SHARE(4, 3) == 1, AshenWaterChances2to4);
+// TryGetRandomWildMonIndexByType tells the lists apart by their length
+STATIC_ASSERT(NUM_WATER_MONS_ENCOUNTER_SLOTS != NUM_LAND_MONS_ENCOUNTER_SLOTS && NUM_WATER_MONS_ENCOUNTER_SLOTS != NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS, AshenListLengthsDiffer);
 
-// The slot for a roll of 0 .. ENCOUNTER_CHANCE_LAND_MONS_TOTAL - 1.
-u32 AshenLandSlotFromRoll(u32 roll)
+// The slot for a roll of 0 .. total - 1: classic slot i, or its partner in the new block (slot classic + i).
+static u32 AshenSlotFromRoll(u32 roll, const u8 *share, u32 classic, u32 total)
 {
     u32 i, partner;
 
-    for (i = 0; i < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; i++)
+    for (i = 0; i < classic; i++)
     {
-        if (roll < sLandSlotShare[i])
+        if (roll < share[i])
             return i;
-        roll -= sLandSlotShare[i];
-        partner = NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS + i;
-        if (partner < NUM_LAND_MONS_ENCOUNTER_SLOTS)
+        roll -= share[i];
+        partner = classic + i;
+        if (partner < total)
         {
-            if (roll < sLandSlotShare[partner])
+            if (roll < share[partner])
                 return partner;
-            roll -= sLandSlotShare[partner];
+            roll -= share[partner];
         }
     }
-    return NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS - 1;
+    return classic - 1;
 }
 
-// TRUE for a slot of the new row that only repeats its classic partner (how a table with nothing in the row is built).
-bool32 AshenIsLandSlotCopy(const struct WildPokemon *wildMon, u32 slot)
+// TRUE for a slot of the new block that only repeats its classic partner (how a table with nothing in it is built).
+static bool32 AshenIsSlotCopy(const struct WildPokemon *wildMon, u32 slot, u32 classic, u32 total)
 {
     const struct WildPokemon *partner;
 
-    if (slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS || slot >= NUM_LAND_MONS_ENCOUNTER_SLOTS)
+    if (slot < classic || slot >= total)
         return FALSE;
-    partner = &wildMon[slot - NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS];
+    partner = &wildMon[slot - classic];
     return wildMon[slot].species == partner->species
         && wildMon[slot].minLevel == partner->minLevel
         && wildMon[slot].maxLevel == partner->maxLevel;
 }
 
-// TRUE for a place of the new row whose species already has an earlier place of the row. A Cinderhall species fills two
-// places (4% + 4%); where places are counted, not rolled (an ability that draws a type), it is one kind, not two.
-bool32 AshenIsLandSlotRepeat(const struct WildPokemon *wildMon, u32 slot)
+// TRUE for a place of the new block whose species already has an earlier place of the block. A Cinderhall species
+// fills two places; where places are counted, not rolled (an ability that draws a type), it is one kind, not two.
+static bool32 AshenIsSlotRepeat(const struct WildPokemon *wildMon, u32 slot, u32 classic, u32 total)
 {
     u32 i;
 
-    if (slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS || slot >= NUM_LAND_MONS_ENCOUNTER_SLOTS)
+    if (slot < classic || slot >= total)
         return FALSE;
-    for (i = NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; i < slot; i++)
+    for (i = classic; i < slot; i++)
     {
-        if (wildMon[i].species == wildMon[slot].species && !AshenIsLandSlotCopy(wildMon, i))
+        if (wildMon[i].species == wildMon[slot].species && !AshenIsSlotCopy(wildMon, i, classic, total))
             return TRUE;
     }
     return FALSE;
+}
+
+// The slot for a roll of 0 .. ENCOUNTER_CHANCE_LAND_MONS_TOTAL - 1.
+u32 AshenLandSlotFromRoll(u32 roll)
+{
+    return AshenSlotFromRoll(roll, sLandSlotShare, NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS, NUM_LAND_MONS_ENCOUNTER_SLOTS);
+}
+
+bool32 AshenIsLandSlotCopy(const struct WildPokemon *wildMon, u32 slot)
+{
+    return AshenIsSlotCopy(wildMon, slot, NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS, NUM_LAND_MONS_ENCOUNTER_SLOTS);
+}
+
+bool32 AshenIsLandSlotRepeat(const struct WildPokemon *wildMon, u32 slot)
+{
+    return AshenIsSlotRepeat(wildMon, slot, NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS, NUM_LAND_MONS_ENCOUNTER_SLOTS);
+}
+
+// The same three for the water list (slots 5 and 6 are the new places).
+u32 AshenWaterSlotFromRoll(u32 roll)
+{
+    return AshenSlotFromRoll(roll, sWaterSlotShare, NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS, NUM_WATER_MONS_ENCOUNTER_SLOTS);
+}
+
+bool32 AshenIsWaterSlotCopy(const struct WildPokemon *wildMon, u32 slot)
+{
+    return AshenIsSlotCopy(wildMon, slot, NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS, NUM_WATER_MONS_ENCOUNTER_SLOTS);
+}
+
+bool32 AshenIsWaterSlotRepeat(const struct WildPokemon *wildMon, u32 slot)
+{
+    return AshenIsSlotRepeat(wildMon, slot, NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS, NUM_WATER_MONS_ENCOUNTER_SLOTS);
 }
 
 // NUM_LAND_MONS_ENCOUNTER_SLOTS
@@ -274,46 +322,28 @@ u8 GetLandEncounterSlotForMatchCall(void)
 // NUM_WATER_MONS_ENCOUNTER_SLOTS
 u32 ChooseWildMonIndex_Water(void)
 {
-    u32 wildMonIndex = 0;
+    u32 wildMonIndex = AshenWaterSlotFromRoll(Random() % ENCOUNTER_CHANCE_WATER_MONS_TOTAL);
     bool8 swap = FALSE;
-    u8 rand = Random() % ENCOUNTER_CHANCE_WATER_MONS_TOTAL;
-
-    if (rand < ENCOUNTER_CHANCE_WATER_MONS_SLOT_0)
-        wildMonIndex = 0;
-    else if (rand >= ENCOUNTER_CHANCE_WATER_MONS_SLOT_0 && rand < ENCOUNTER_CHANCE_WATER_MONS_SLOT_1)
-        wildMonIndex = 1;
-    else if (rand >= ENCOUNTER_CHANCE_WATER_MONS_SLOT_1 && rand < ENCOUNTER_CHANCE_WATER_MONS_SLOT_2)
-        wildMonIndex = 2;
-    else if (rand >= ENCOUNTER_CHANCE_WATER_MONS_SLOT_2 && rand < ENCOUNTER_CHANCE_WATER_MONS_SLOT_3)
-        wildMonIndex = 3;
-    else
-        wildMonIndex = 4;
 
     if (LURE_STEP_COUNT != 0 && (Random() % 10 < 2))
         swap = TRUE;
 
     if (swap)
-        wildMonIndex = 4 - wildMonIndex;
+    {
+        // a lure turns the classic list upside down; a new place counts as its classic partner
+        if (wildMonIndex >= NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS)
+            wildMonIndex -= NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS;
+        wildMonIndex = NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS - 1 - wildMonIndex;
+    }
 
     return wildMonIndex;
 }
 
-// Mostly equivalent to ChooseWildMonIndex_WaterRock
+// The same roll as ChooseWildMonIndex_Water, without the lure
 // NUM_WATER_MONS_ENCOUNTER_SLOTS
 u8 GetWaterEncounterSlotForMatchCall(void)
 {
-    int rand = Random() % ENCOUNTER_CHANCE_WATER_MONS_TOTAL;
-
-    if (rand < ENCOUNTER_CHANCE_WATER_MONS_SLOT_0)
-        return 0;
-    else if (rand >= ENCOUNTER_CHANCE_WATER_MONS_SLOT_0 && rand < ENCOUNTER_CHANCE_WATER_MONS_SLOT_1)
-        return 1;
-    else if (rand >= ENCOUNTER_CHANCE_WATER_MONS_SLOT_1 && rand < ENCOUNTER_CHANCE_WATER_MONS_SLOT_2)
-        return 2;
-    else if (rand >= ENCOUNTER_CHANCE_WATER_MONS_SLOT_2 && rand < ENCOUNTER_CHANCE_WATER_MONS_SLOT_3)
-        return 3;
-    else
-        return 4;
+    return AshenWaterSlotFromRoll(Random() % ENCOUNTER_CHANCE_WATER_MONS_TOTAL);
 }
 
 
@@ -1168,8 +1198,11 @@ static bool8 TryGetRandomWildMonIndexByType(const struct WildPokemon *wildMon, e
     {
         // Ashen Requiem: a slot of the land list's new row that only repeats its classic partner is not a slot of
         // its own here (the choice among the classic twelve stays what it was), and a species with two places of
-        // the row counts once (so a Flash Fire lead does not meet PAPYRE twice as often as SLUGMA)
+        // the row counts once (so a Flash Fire lead does not meet PAPYRE twice as often as SLUGMA).
+        // The same for the water list's two new places.
         if (numMon == NUM_LAND_MONS_ENCOUNTER_SLOTS && (AshenIsLandSlotCopy(wildMon, i) || AshenIsLandSlotRepeat(wildMon, i)))
+            continue;
+        if (numMon == NUM_WATER_MONS_ENCOUNTER_SLOTS && (AshenIsWaterSlotCopy(wildMon, i) || AshenIsWaterSlotRepeat(wildMon, i)))
             continue;
         counted++;
         if (GetSpeciesType(wildMon[i].species, 0) == type || GetSpeciesType(wildMon[i].species, 1) == type)

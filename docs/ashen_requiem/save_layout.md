@@ -96,6 +96,13 @@ Pinned so far:
 | KLAXOWL | 1587 | 1040 | not in a kit yet |
 | SLAGAPACE | 1588 | 1041 | not in a kit yet (the first number in the SECOND extra flag byte) |
 | FERROCUR | 1589 | 1042 | not in a kit yet |
+| HEARTHULK | 1590 | 1043 | not in a kit yet |
+| TOPIARCHIN | 1591 | 1044 | not in a kit yet |
+| SCARABLOOM | 1592 | 1045 | not in a kit yet |
+| REDACRANE | 1593 | 1046 | not in a kit yet |
+| GASKEEL | 1594 | 1047 | not in a kit yet |
+| NETTLEBUOY | 1595 | 1048 | not in a kit yet |
+| PINGLER | 1596 | 1049 | not in a kit yet (the first number in the THIRD extra flag byte) |
 
 `tools/ashen/species/add_species.py` writes a species' line into the lock as soon as it is added, so that test ROMs
 handed to the owner are covered too.
@@ -110,8 +117,10 @@ handed to the owner are covered too.
 - Then BOLLERMIT, STOKROAK, NOCTALLY, NEWTRON (`SPECIES_EGG` 1586): Pokedex numbers 1035-1038, bits 2-5 of the
   first extra flag byte (`test/ashen_save_layout.c` pins all six bits).
 - Then TREADILLO, KLAXOWL, SLAGAPACE, FERROCUR (`SPECIES_EGG` 1590): Pokedex numbers 1039-1042 = bits 6 and 7 of
-  the first extra flag byte and bits 0 and 1 of the second (pinned by the same test). 17 of the 80 custom species
-  and 10 of the 96 extra Pokedex numbers are used.
+  the first extra flag byte and bits 0 and 1 of the second (pinned by the same test).
+- Then the seven of 25 Dec 2026, HEARTHULK, TOPIARCHIN, SCARABLOOM, REDACRANE, GASKEEL, NETTLEBUOY, PINGLER
+  (`SPECIES_EGG` 1597): Pokedex numbers 1043-1049 = bits 2 to 7 of the second extra flag byte and bit 0 of the
+  third (pinned by the same test). 24 of the 80 custom species and 17 of the 96 extra Pokedex numbers are used.
 - Crow test ROM (24 Dec 2026, one private copy, before this layout): SaveBlock3's search-level array had one entry
   more, which put the DexNav chain counter one byte later, and an EGG in an older Hall of Fame record was shown as
   the crow. Its saves load in later builds; the chain counter can start from a leftover number once.
