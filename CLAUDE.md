@@ -1179,6 +1179,140 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: GRAPHICS NOTES (Dec 2026): docs/ashen_requiem/GRAPHICS.md = the short art-only version of these notes (look and
   colours, GBA size/palette rules, tints and day/night, palette tags in use, which generator owns which art, run-order
   rules, bringing in AI-tool art), about 8 KB so it fits in a paste. Keep it in step when art conventions change.
+- SAVE LAYOUT is locked to Build 46 (ROUND 44, Dec 2026, commit 34539380): never move, resize or reorder a saved field,
+  and add species only at the END of species.h / pokedex.h. Rules and where new species' Pokedex / DexNav data lives:
+  `docs/ashen_requiem/save_layout.md`; after touching a saved structure run `python3 tools/ashen/check_save_layout.py`
+  and `make check TESTS="Ashen save"`. Also fixed: the Hall of Fame ceremony froze at an EGG in the party (558f6f0b).
+- Done: MOURNAVEN (ROUND 44, commit 2cdfffdd), the first original Cinderhall species: Ghost/Flying crow, species id
+  1573, Pokedex No. 1026. Adding a species: `docs/ashen_requiem/cinderhall_species.md`; recipe
+  `tools/ashen/species/mournaven/`; `make check TESTS="Ashen species"`. Also fixed: the summary screen's BASE view
+  stayed on screen after a page change (6272022c).
+- Done: THIRD ROW OF LAND PLACES (ROUND 44, commit 4816d5a1; it began as a test and was kept: 21 Cinderhall species live
+  in the new row now, so it can no longer simply be reverted): every land list has 18 places, the classic twelve (16 16
+  8 8 8 8 5 5 4 4 1 1 %) and a new row (4 4 2 2 2 2 %; place 12 + j takes its share from classic place j).
+  `"classic_slots": 12` in the land field of wild_encounters.json. A list that names only the classic twelve is built
+  with copies (`tools/wild_encounters/wild_encounters_to_header.py`) and spawns what it always did, roll for roll
+  (`AshenLandSlotFromRoll`, src/wild_encounter.c). A new species goes AFTER the twelfth entry of a map's land list (skip
+  a place with `{"species": "SPECIES_NONE"}`): MOURNAVEN = Hollow Road places 12 and 13 (8%), Murkrow keeps its own
+  place. DexNav shows a third row, land icons at two thirds of their size, only on a map with more than twelve kinds
+  (`LandRowsCompact`, src/dexnav.c). The daily outbreak picks from classic places 4-11; a lure mirrors the classic
+  twelve. `make check TESTS="Ashen wild"` (test/ashen_wild_slots.c). A generator that rewrites Hollow Road's land list
+  drops the crow: that test says so.
+- Done: FOUR MORE CINDERHALL SPECIES (Dec 2026, commits 364ae026 + 6b53e049): PAPYRE (1574, No. 1027,
+  Bug/Fire lantern moth, Old Highway lv 32-33), EMBADGER (1575, No. 1028, Ground/Fire hollow-log badger, Hollow Wood
+  lv 44-45), PURRVEIL (1576, No. 1029, Steel/Normal camera cat, Spire Road lv 56-57), BEACONCH (1577, No. 1030,
+  Water/Electric lighthouse snail, Floodgate Road lv 38-39). Single-stage, each in places 12 and 13 of its route's new
+  row (8%), names and numbers first drafts, ids and Pokedex numbers pinned in src/save.c. A species is now three files
+  in `tools/ashen/species/<name>/` (`src/` drawings, `art.py` = every graphic, `species.py` = data) plus shared
+  `cinderlib.py`, `make_cries.py` and `add_species.py` (every source edit, re-runnable, in id order); MOURNAVEN keeps
+  its own recipe, which no longer rewrites the shared files. Small pictures (map sprite, menu icon) are hand-drawn
+  digit art in art.py. Also: a species with two places of the new row counts once for type-drawing abilities
+  (`AshenIsLandSlotRepeat`, src/wild_encounter.c). Tests: `make check TESTS="Ashen"` (19). Cries were made without
+  being heard. Notes: docs/ashen_requiem/cinderhall_species.md.
+- Fixed: POKEDEX LINES past the page edge (Dec 2026, commit 756fd137). 43 lines of the rewritten entries were
+  225-234 px wide (the page shows 224): `tools/ashen/gen_dex_entries.py` now wraps by pixel width as well as 42
+  characters and re-wraps a hand-written entry that is too wide (only line breaks moved; LITWICK lost one word).
+  `tools/ashen/check_desc_width.py` counted the apostrophe as 6 px (it is 3), which had made 17 more lines look too
+  wide. The engine test "Species dex entries fit on Pokedex Screen" (test/text.c) passes now.
+- Done: THE SECOND FOUR CINDERHALL SPECIES (Dec 2026, commit 527599e8): STRAWISP (1578, No. 1031, Grass/Fire chaff
+  fox, Withered Walk lv 20-21), VITRELK (1579, No. 1032, Rock/Fairy glass stag, Glassfields lv 27-28), OHMERON (1580,
+  No. 1033, Electric/Flying pylon heron, Pylon Walk lv 51-52), VOLEMBER (1581, No. 1034, Fire/Normal soot vole, Old
+  Rail Bridge lv 12-13). Single-stage, places 12 and 13 of each route's new row (8%), names and numbers first drafts,
+  pinned in src/save.c (`SPECIES_EGG` is 1582). OHMERON and VOLEMBER are the first Pokedex numbers past 1032: their
+  seen / caught flags are bit 0 and bit 1 of SaveBlock2's `ashenDexSeen` / `ashenDexCaught` (checked in play: caught,
+  saved, loaded on the dev and release ROMs). `add_species.py` measures Pokedex lines in pixels too. Tests:
+  `make check TESTS="Ashen"` (21). TM17 from the BAG was taught to all four in play. Cries were made without being
+  heard. Harness: Pylon Walk 12,6 is under PHIL's eyes (use 21,9); release ROMs have no mailbox, so drive them with
+  `tap` only (`boot` writes the harness magic into RAM).
+- Done: THE THIRD FOUR CINDERHALL SPECIES (Dec 2026, commit fcfda628): BOLLERMIT (1582,
+  No. 1035, Water/Steel bollard crab, Saltgate Docks lv 5-6: the first one a new game meets), STOKROAK (1583, No. 1036,
+  Fire/Ground bellows toad, Furnace Tunnels lv 27-28), NOCTALLY (1584, No. 1037, Ghost/Rock chalk bat with Levitate,
+  Catacombs B1F + B2F lv 45-46; not Ghost/Flying because MOURNAVEN next door is), NEWTRON (1585, No. 1038, Ice/Poison
+  coolant newt, Mirewood lv 67-68 in BOTH endings' lists: MAP_MIREWOOD and the Seal's MAP_ROUTE119). Single-stage,
+  places 12 and 13 of each land list (8%), names / stats / typings first drafts, pinned in src/save.c (`SPECIES_EGG` is
+  1586). Pokedex flags = bits 2-5 of SaveBlock2's first extra byte. A species with more than one land list has
+  `homes=((map, lo, hi), ...)` in species.py instead of `home=` (`add_species.py`); a species for North Reach or Old
+  Cinderhall needs the same pair (MAP_ROUTE115 / MAP_ROUTE116). Saltgate Docks has nine kinds, so its DexNav keeps two
+  rows and the crab is the tenth icon. The crab's back draft came with a rust bollard: `clean_back()` in its art.py
+  repaints it slate. Tests: `make check TESTS="Ashen"` (22). Cries were made without being heard. Harness: Saltgate
+  has only 25 grass cells (count spawns from 15,11 / 34,42); the Catacombs need ITEM_STORM_LANTERN (881) in the bag
+  to be lit; a mailbox `item` sent while a battle is starting is lost (set flag 0x26E first, then `count` it).
+- Fixed: GEIGER COUNTER + REPEL CENSER went out on CONTINUE, Fly (Signal Flare), an escape rope (Miner's Line),
+  Teleport and a whiteout (Dec 2026, commit ca117fcd). VAR_ASHEN_TOGGLES is var 0x406E, which
+  the engine also knows as FireRed's VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE (include/constants/vars_frlg.h is
+  included in every build), and src/overworld.c cleared it in five places whatever the build. The writes go through
+  `ResetSafariZoneEntranceScene` now (FireRed builds only); `test/ashen_toggles.c` (make check TESTS="Ashen" = 24).
+  RULE: before giving an Ashen var a number, look the number up in vars_frlg.h and grep src/ for the FireRed name
+  (FireRed FLAG names are defined as 0 in this build, so they are harmless; var names are not). All 65 Ashen vars
+  were checked: no other one is written by shared code.
+- Done: HAWSER, the new-creatures NPC (Dec 2026, commit dbaaaf99; `tools/ashen/gen_newcomers.py`,
+  re-runnable, run after gen_saltgate / gen_halls, then check_text.py). The old mooring man on SALTGATE DOCKS' quay
+  (39,44: above the bollard at 39,45, beside the first tall grass, where BOLLERMIT lives; LOCALID_DOCKS_HAWSER,
+  EXPERT_M, faces down). First talk = the bollards that walked off, "nobody saw the like before the ASHFALL", his
+  mooring book (VAR_ASHEN_TOGGLES bit 2 = met him). Every talk = how many of the new kinds are CAUGHT (getcaughtmon)
+  and a rumour about the first one not caught whose home the story has opened (KINDS, in this order: Bollermit 0,
+  Volember 4, Strawisp 7, Vitrelk 11, Slagapace 11, Stokroak 13, Papyre 15, Treadillo 15, Beaconch 20, Mournaven 23,
+  Embadger 23, Noctally 24, Ohmeron 26, Purrveil 30, Newtron 39, Klaxowl 39, Ferrocur 39; a route's second creature
+  is told only once its first is caught); he describes each creature and never names it, so a rename changes nothing.
+  All open ones caught: "that's every one the boats have brought word of"; all of them: the last page; + a BURN / SEAL line after
+  the Requiem. No reward, no journal entry. A NEW SPECIES NEEDS A ROW IN KINDS (the script refuses to run without it;
+  add_species.py prints a NEXT line). Script between `@ >>> newcomers` / `@ <<< newcomers` in SaltgateDocks/scripts.inc.
+  Harness: a release ROM has no "free" flag (hl reads it from the harness struct), so read the screen instead
+  (parchment share of the message-box area: `has_box` in the scratch r3.py); 300 frames a box at MID text speed.
+- Done: THE FOURTH FOUR CINDERHALL SPECIES (Dec 2026, commit 63a482fd): TREADILLO (1586,
+  No. 1039, Ground/Steel tread armadillo, Old Highway lv 32-33), KLAXOWL (1587, No. 1040, Psychic/Flying siren owl,
+  North Reach lv 67-68 in BOTH endings' lists: MAP_NORTH_REACH and the Seal's MAP_ROUTE115), SLAGAPACE (1588, No. 1041,
+  Fire/Rock slag tortoise, Glassfields lv 27-28), FERROCUR (1589, No. 1042, Steel/Dark rail hound, Old Cinderhall
+  lv 67-68 in both lists: MAP_OLD_CINDERHALL and MAP_ROUTE116). Single-stage, names / stats / typings first drafts,
+  pinned in src/save.c (`SPECIES_EGG` is 1590). Pokedex flags = bits 6-7 of SaveBlock2's first extra byte and bits 0-1
+  of the second. NEW: A ROUTE'S SECOND CINDERHALL SPECIES. `add_species.py` appends its two entries after the first
+  one's, so TREADILLO (behind PAPYRE) and SLAGAPACE (behind VITRELK) sit on places 14 and 15 = 2% + 2%, half as
+  common; they take 2 rolls each from classic places 2 and 3 (the twelve become 16 16 8 8 10 10 5 5 4 4 1 1). A third
+  would take places 16 and 17; there is no room for a fourth. DexNav shows both in the third row. FERROCUR learns JAW
+  LOCK at 45 on purpose (a wild one's last four moves must not trap the player). Its lens eye is painted in art.py on
+  two palette entries of its own. Tests: `make check TESTS="Ashen"` (26). Cries were made without being heard.
+  Counted in play (dev ROM): Treadillo 19 of 421 wild POKeMON on the Old Highway (4.5%), Slagapace 20 of 449 (4.5%),
+  Klaxowl 75 of 1091 (6.9%), Ferrocur 160 of 1684 (9.5%). Harness: Glassfields has NO tall grass (its encounters
+  are on deep sand); catching a lv 68 one gives enough Exp. to evolve SHROODLE, and a mailbox `save` sent during the
+  evolution scene is never run (wait until the harness frame counter at gAshenHarness+20 moves again).
+- Done: THE LAST SEVEN CINDERHALL SPECIES + TWO NEW WATER PLACES (25 Dec 2026, commit e7206fba, pushed). Land: HEARTHULK
+  (1590, No. 1043, Rock/Fighting Core warden, the Undertow lv 68-69), TOPIARCHIN (1591, No. 1044, Grass/Ground hedge
+  hog, Withered Walk lv 20-21, the route's SECOND species behind STRAWISP = places 14 and 15), SCARABLOOM (1592, No.
+  1045, Bug/Grass dome beetle, Spire Road lv 56-57, second behind PURRVEIL), REDACRANE (1593, No. 1046, Dark/Flying
+  shred crane, Relay_Inside lv 68-69). Water: GASKEEL (1594, No. 1047, Water/Poison pipe eel, Floodgate Road's canal lv
+  41-43), NETTLEBUOY (1595, No. 1048, Water/Fairy float jelly, Halcyon Bay lv 64-66), PINGLER (1596, No. 1049,
+  Water/Steel recorder angler, MAP_HALCYON_BAY_UNDERWATER + MAP_SUNKEN_INTAKE lv 64-66). Single-stage, names / stats /
+  typings first drafts, pinned in src/save.c (`SPECIES_EGG` is 1597). Pokedex flags = bits 2-7 of SaveBlock2's second
+  extra byte and bit 0 of the third (24 of 80 custom species, 17 of 96 extra numbers used). THE WATER LIST HAS 7 PLACES:
+  the classic five (56 26 5 4 1 %) + two new ones (4 4 %); place 5 takes its 4 from place 0, place 6 from place 1 (pairs
+  keep 60 / 30). `"classic_slots": 5` in the water field of wild_encounters.json; a list that names only five is built
+  with copies and gives what it always did, roll for roll (`AshenWaterSlotFromRoll`; land and water share
+  `AshenSlotFromRoll` / `AshenIsSlotCopy` / `AshenIsSlotRepeat` in src/wild_encounter.c). `water_homes=((map, lo, hi),
+  ...)` in a species.py = both new places (8%); a water list has room for ONE Cinderhall species; fishing lists are
+  untouched. DexNav: a map with a sixth water kind draws the water icons + cursor at two thirds size in the same box
+  (`WaterRowCompact`, src/dexnav.c). HAWSER has 24 kinds (Topiarchin 7, Gaskeel 23, Scarabloom 30, Nettlebuoy 31,
+  Hearthulk / Redacrane / Pingler 39). Tests: `make check TESTS="Ashen"` (30). Cries were made without being heard.
+  Counted in play (dev ROM): Hearthulk 11 of 103, Redacrane 10 of 98, Topiarchin 2 of 86, Scarabloom 6 of 144, Gaskeel 8
+  of 49, Nettlebuoy 7 of 116, Pingler 4 of 17 in the Intake and 1 of 17 on the seabed. The seabed is a thin place to
+  hunt for EVERY species there (21 seaweed cells on the whole map; a DexNav search there mostly says "couldn't be found
+  nearby"): Pingler's better home is the Sunken Intake (lit by the STORM LANTERN; a DexNav search from the raft works
+  there and on the canal). ROM: 95.4% of 32 MB used, 1.48 MB free; a species costs about 13 KB. Harness: warping onto a
+  water cell puts the player on the raft (an underwater map: diving); DUCKY the stray Psyduck on Floodgate Road is
+  counted by w1.py as a wild one; the first spot of a w1.py run still shows Hollow Road's objects; the party menu comes
+  back from a summary with the action menu open (press B before moving on); the undertow has wild POKeMON only from
+  story 39. Free land list left: the Sunken Intake's. Drafts not used: the second Core warden draft (9b).
+- Tester kit Build 47 = ROM of commit e7206fba (SHA-1 b8ee90874151bcb9eb943d1f1b96c59ee15c684f; rebuilt 25 Dec 2026).
+  New in it since Build 46, among other things: all 24 Cinderhall species, HAWSER, the third land row and the two new
+  water places, the Geiger Counter / Repel Censer fix, the Pokedex line fix, and the playtest fixes of de5421c0. Patch
+  AshenRequiem.bps 26,351,685 bytes (make_bps_nobase.py). CHECKED ON THE REAL CLEAN EMERALD ROM (the owner attached it;
+  size, CRC32 1F1C08FB and SHA-1 f3ae0881... match): RomPatcher.js accepts the base in strict mode and
+  `tools/ashen/make_bps.py --apply` gives the kit ROM byte for byte (make_bps.py with the real base would save only 14
+  KB, so the kit keeps its patch). The kit's Bug Reporter/AshenReport.lua = tools/ashen/AshenReport.lua of commit
+  5ba28488 ("Reporter: AshenReport.lua for Build 47", pushed). GitHub's ashen-requiem is at e3f20e33 ("Notes: all 24
+  Cinderhall species are in the Build 47 kit": the two notes files' first-build columns say Build 47 now), which still
+  builds the same ROM. The tester changelog page has its Build 47 section (25 Dec 2026: the 24 by place in two tables,
+  then New / Handy / Fixed / Kit). START HERE.txt lists the 24 by place. Not sent to testers. Still open: the reporter
+  has never run in a real BizHawk or mGBA; cries never heard.
 - REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
   burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
   the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied
