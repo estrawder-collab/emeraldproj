@@ -84,25 +84,25 @@ Pinned so far:
 | EMBADGER | 1575 | 1028 | Build 47 |
 | PURRVEIL | 1576 | 1029 | Build 47 |
 | BEACONCH | 1577 | 1030 | Build 47 |
-| STRAWISP | 1578 | 1031 | not in a kit yet |
-| VITRELK | 1579 | 1032 | not in a kit yet |
-| OHMERON | 1580 | 1033 | not in a kit yet (the first number in SaveBlock2's extra flags) |
-| VOLEMBER | 1581 | 1034 | not in a kit yet |
-| BOLLERMIT | 1582 | 1035 | not in a kit yet |
-| STOKROAK | 1583 | 1036 | not in a kit yet |
-| NOCTALLY | 1584 | 1037 | not in a kit yet |
-| NEWTRON | 1585 | 1038 | not in a kit yet |
-| TREADILLO | 1586 | 1039 | not in a kit yet |
-| KLAXOWL | 1587 | 1040 | not in a kit yet |
-| SLAGAPACE | 1588 | 1041 | not in a kit yet (the first number in the SECOND extra flag byte) |
-| FERROCUR | 1589 | 1042 | not in a kit yet |
-| HEARTHULK | 1590 | 1043 | not in a kit yet |
-| TOPIARCHIN | 1591 | 1044 | not in a kit yet |
-| SCARABLOOM | 1592 | 1045 | not in a kit yet |
-| REDACRANE | 1593 | 1046 | not in a kit yet |
-| GASKEEL | 1594 | 1047 | not in a kit yet |
-| NETTLEBUOY | 1595 | 1048 | not in a kit yet |
-| PINGLER | 1596 | 1049 | not in a kit yet (the first number in the THIRD extra flag byte) |
+| STRAWISP | 1578 | 1031 | Build 47 |
+| VITRELK | 1579 | 1032 | Build 47 |
+| OHMERON | 1580 | 1033 | Build 47 (the first number in SaveBlock2's extra flags) |
+| VOLEMBER | 1581 | 1034 | Build 47 |
+| BOLLERMIT | 1582 | 1035 | Build 47 |
+| STOKROAK | 1583 | 1036 | Build 47 |
+| NOCTALLY | 1584 | 1037 | Build 47 |
+| NEWTRON | 1585 | 1038 | Build 47 |
+| TREADILLO | 1586 | 1039 | Build 47 |
+| KLAXOWL | 1587 | 1040 | Build 47 |
+| SLAGAPACE | 1588 | 1041 | Build 47 (the first number in the SECOND extra flag byte) |
+| FERROCUR | 1589 | 1042 | Build 47 |
+| HEARTHULK | 1590 | 1043 | Build 47 |
+| TOPIARCHIN | 1591 | 1044 | Build 47 |
+| SCARABLOOM | 1592 | 1045 | Build 47 |
+| REDACRANE | 1593 | 1046 | Build 47 |
+| GASKEEL | 1594 | 1047 | Build 47 |
+| NETTLEBUOY | 1595 | 1048 | Build 47 |
+| PINGLER | 1596 | 1049 | Build 47 (the first number in the THIRD extra flag byte) |
 
 `tools/ashen/species/add_species.py` writes a species' line into the lock as soon as it is added, so that test ROMs
 handed to the owner are covered too.
@@ -110,10 +110,13 @@ handed to the owner are covered too.
 ## History
 
 - Build 46: the baseline.
-- Build 47: the first Cinderhall species: MOURNAVEN, then PAPYRE, EMBADGER, PURRVEIL and BEACONCH in the kit of
-  24 Dec 2026. No saved field moved (Build 46 saves load as they are); `SPECIES_EGG` became 1578.
-- After that kit: STRAWISP, VITRELK, OHMERON, VOLEMBER (`SPECIES_EGG` 1582). OHMERON and VOLEMBER are the first to
-  use the extra Pokedex flags in SaveBlock2.
+- Build 47: the Cinderhall species. Its first kit, of 24 Dec 2026, had the first five: MOURNAVEN, then PAPYRE,
+  EMBADGER, PURRVEIL and BEACONCH. No saved field moved (Build 46 saves load as they are); `SPECIES_EGG` became 1578.
+  The kit was rebuilt on 25 Dec 2026 from commit e7206fba with all 24 of the table above (ROM SHA-1
+  b8ee90874151bcb9eb943d1f1b96c59ee15c684f); a Build 46 save still loads as it is. Neither kit had gone out to
+  testers when this was written. The steps in between:
+- After the kit of 24 Dec: STRAWISP, VITRELK, OHMERON, VOLEMBER (`SPECIES_EGG` 1582). OHMERON and VOLEMBER are the
+  first to use the extra Pokedex flags in SaveBlock2.
 - Then BOLLERMIT, STOKROAK, NOCTALLY, NEWTRON (`SPECIES_EGG` 1586): Pokedex numbers 1035-1038, bits 2-5 of the
   first extra flag byte (`test/ashen_save_layout.c` pins all six bits).
 - Then TREADILLO, KLAXOWL, SLAGAPACE, FERROCUR (`SPECIES_EGG` 1590): Pokedex numbers 1039-1042 = bits 6 and 7 of

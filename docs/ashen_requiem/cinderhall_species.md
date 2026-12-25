@@ -12,27 +12,29 @@ the custom range at the end of `include/constants/species.h`.
 | EMBADGER, the Hollow Log POKeMON | 1575 | 1028 | Ground / Fire | Hollow Wood, places 12 and 13 (lv 44-45) | Build 47 |
 | PURRVEIL, the Lens POKeMON | 1576 | 1029 | Steel / Normal | Spire Road, places 12 and 13 (lv 56-57) | Build 47 |
 | BEACONCH, the Lighthouse POKeMON | 1577 | 1030 | Water / Electric | Floodgate Road, places 12 and 13 (lv 38-39) | Build 47 |
-| STRAWISP, the Chaff POKeMON | 1578 | 1031 | Grass / Fire | Withered Walk, places 12 and 13 (lv 20-21) | not in a kit yet |
-| VITRELK, the Glass Antler POKeMON | 1579 | 1032 | Rock / Fairy | Glassfields, places 12 and 13 (lv 27-28) | not in a kit yet |
-| OHMERON, the Pylon POKeMON | 1580 | 1033 | Electric / Flying | Pylon Walk, places 12 and 13 (lv 51-52) | not in a kit yet |
-| VOLEMBER, the Soot POKeMON | 1581 | 1034 | Fire / Normal | Old Rail Bridge, places 12 and 13 (lv 12-13) | not in a kit yet |
-| BOLLERMIT, the Mooring POKeMON | 1582 | 1035 | Water / Steel | Saltgate Docks, places 12 and 13 (lv 5-6) | not in a kit yet |
-| STOKROAK, the Bellows POKeMON | 1583 | 1036 | Fire / Ground | Furnace Tunnels, places 12 and 13 (lv 27-28) | not in a kit yet |
-| NOCTALLY, the Tally POKeMON | 1584 | 1037 | Ghost / Rock | Catacombs B1F and B2F, places 12 and 13 (lv 45-46) | not in a kit yet |
-| NEWTRON, the Coolant POKeMON | 1585 | 1038 | Ice / Poison | Mirewood (postgame), both endings' lists, places 12 and 13 (lv 67-68) | not in a kit yet |
-| TREADILLO, the Tread POKeMON | 1586 | 1039 | Ground / Steel | Old Highway, the route's SECOND one: places 14 and 15 (2% + 2%, lv 32-33) | not in a kit yet |
-| KLAXOWL, the Siren POKeMON | 1587 | 1040 | Psychic / Flying | North Reach (postgame), both endings' lists, places 12 and 13 (lv 67-68) | not in a kit yet |
-| SLAGAPACE, the Slag POKeMON | 1588 | 1041 | Fire / Rock | Glassfields, the route's SECOND one: places 14 and 15 (2% + 2%, lv 27-28) | not in a kit yet |
-| FERROCUR, the Rail Hound POKeMON | 1589 | 1042 | Steel / Dark | Old Cinderhall (postgame), both endings' lists, places 12 and 13 (lv 67-68) | not in a kit yet |
-| HEARTHULK, the Core Warden POKeMON | 1590 | 1043 | Rock / Fighting | The Undertow (postgame), places 12 and 13 (lv 68-69) | not in a kit yet |
-| TOPIARCHIN, the Box Hedge POKeMON | 1591 | 1044 | Grass / Ground | Withered Walk, the route's SECOND one: places 14 and 15 (2% + 2%, lv 20-21) | not in a kit yet |
-| SCARABLOOM, the Bell Jar POKeMON | 1592 | 1045 | Bug / Grass | Spire Road, the route's SECOND one: places 14 and 15 (2% + 2%, lv 56-57) | not in a kit yet |
-| REDACRANE, the Paper Trail POKeMON | 1593 | 1046 | Dark / Flying | Halcyon Relay, inside (postgame), places 12 and 13 (lv 68-69) | not in a kit yet |
-| GASKEEL, the Pipe Elbow POKeMON | 1594 | 1047 | Water / Poison | Floodgate Road's canal: WATER places 5 and 6 (4% + 4%, lv 41-43) | not in a kit yet |
-| NETTLEBUOY, the Glass Float POKeMON | 1595 | 1048 | Water / Fairy | Halcyon Bay: water places 5 and 6 (lv 64-66) | not in a kit yet |
-| PINGLER, the Recorder POKeMON | 1596 | 1049 | Water / Steel | Halcyon Bay's seabed and the Sunken Intake's pool (postgame): water places 5 and 6 (lv 64-66) | not in a kit yet |
+| STRAWISP, the Chaff POKeMON | 1578 | 1031 | Grass / Fire | Withered Walk, places 12 and 13 (lv 20-21) | Build 47 |
+| VITRELK, the Glass Antler POKeMON | 1579 | 1032 | Rock / Fairy | Glassfields, places 12 and 13 (lv 27-28) | Build 47 |
+| OHMERON, the Pylon POKeMON | 1580 | 1033 | Electric / Flying | Pylon Walk, places 12 and 13 (lv 51-52) | Build 47 |
+| VOLEMBER, the Soot POKeMON | 1581 | 1034 | Fire / Normal | Old Rail Bridge, places 12 and 13 (lv 12-13) | Build 47 |
+| BOLLERMIT, the Mooring POKeMON | 1582 | 1035 | Water / Steel | Saltgate Docks, places 12 and 13 (lv 5-6) | Build 47 |
+| STOKROAK, the Bellows POKeMON | 1583 | 1036 | Fire / Ground | Furnace Tunnels, places 12 and 13 (lv 27-28) | Build 47 |
+| NOCTALLY, the Tally POKeMON | 1584 | 1037 | Ghost / Rock | Catacombs B1F and B2F, places 12 and 13 (lv 45-46) | Build 47 |
+| NEWTRON, the Coolant POKeMON | 1585 | 1038 | Ice / Poison | Mirewood (postgame), both endings' lists, places 12 and 13 (lv 67-68) | Build 47 |
+| TREADILLO, the Tread POKeMON | 1586 | 1039 | Ground / Steel | Old Highway, the route's SECOND one: places 14 and 15 (2% + 2%, lv 32-33) | Build 47 |
+| KLAXOWL, the Siren POKeMON | 1587 | 1040 | Psychic / Flying | North Reach (postgame), both endings' lists, places 12 and 13 (lv 67-68) | Build 47 |
+| SLAGAPACE, the Slag POKeMON | 1588 | 1041 | Fire / Rock | Glassfields, the route's SECOND one: places 14 and 15 (2% + 2%, lv 27-28) | Build 47 |
+| FERROCUR, the Rail Hound POKeMON | 1589 | 1042 | Steel / Dark | Old Cinderhall (postgame), both endings' lists, places 12 and 13 (lv 67-68) | Build 47 |
+| HEARTHULK, the Core Warden POKeMON | 1590 | 1043 | Rock / Fighting | The Undertow (postgame), places 12 and 13 (lv 68-69) | Build 47 |
+| TOPIARCHIN, the Box Hedge POKeMON | 1591 | 1044 | Grass / Ground | Withered Walk, the route's SECOND one: places 14 and 15 (2% + 2%, lv 20-21) | Build 47 |
+| SCARABLOOM, the Bell Jar POKeMON | 1592 | 1045 | Bug / Grass | Spire Road, the route's SECOND one: places 14 and 15 (2% + 2%, lv 56-57) | Build 47 |
+| REDACRANE, the Paper Trail POKeMON | 1593 | 1046 | Dark / Flying | Halcyon Relay, inside (postgame), places 12 and 13 (lv 68-69) | Build 47 |
+| GASKEEL, the Pipe Elbow POKeMON | 1594 | 1047 | Water / Poison | Floodgate Road's canal: WATER places 5 and 6 (4% + 4%, lv 41-43) | Build 47 |
+| NETTLEBUOY, the Glass Float POKeMON | 1595 | 1048 | Water / Fairy | Halcyon Bay: water places 5 and 6 (lv 64-66) | Build 47 |
+| PINGLER, the Recorder POKeMON | 1596 | 1049 | Water / Steel | Halcyon Bay's seabed and the Sunken Intake's pool (postgame): water places 5 and 6 (lv 64-66) | Build 47 |
 
-("Build 47" = the tester kit of 24 Dec 2026, which had not gone out to testers when this was written.)
+("Build 47" = the tester kit. Its first version, of 24 Dec 2026, had the first five; it was rebuilt on 25 Dec 2026 from
+commit e7206fba with all 24 (ROM SHA-1 b8ee90874151bcb9eb943d1f1b96c59ee15c684f). It had not gone out to testers when
+this was written.)
 
 MOURNAVEN: 72 / 58 / 66 / 98 / 86 / 90 (470), Cursed Body / Insomnia, hidden Flame Body, catch rate 75, 0.6 m,
 3.4 kg, no evolution, egg groups Flying + Amorphous. A crow in an ash shawl with an ember at its chest that perches
