@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Ashen Requiem: the Cinderhall originals on trainers' teams (re-runnable).
+
+Until Build 47 the new kinds only lived in the wild. This script gives each of them to trainers:
+  - ROUTE: one ordinary trainer on (or beside) the creature's home route swaps ONE of their POKeMON for it, at the same
+    level and with the same IVs line, so the fight is the size it was. The four that evolve show both forms: the
+    first form near its home, the grown form on a later route (levels follow the evolution level).
+  - POSTGAME AREAS: one ordinary trainer in each ending's cast of North Reach, Mirewood, Old Cinderhall, the Relay, the
+    Undertow and the Breakwater.
+  - REMATCHES: every leader's postgame rematch team, and WREN's gym team, swaps one member for the kind that belongs to
+    their town (a full set: item, ability, nature, EVs, moves).
+STORY FIGHTS ARE NOT TOUCHED: no leader's, rival's, Elite's or boss's story team, and no gym trainer.
+
+It edits src/data/trainers.party in place: a swap that is already there is left alone, a team that has neither the
+old nor the new POKeMON stops the script. The trainer generators (gen_badge*.py, gen_postgame_*.py, gen_league.py,
+gen_bounties.py ...) write their teams back, so RUN THIS AFTER ANY OF THEM (like gen_npc_portraits.py / gen_mugshots.py).
+    python3 tools/ashen/gen_newcomer_teams.py [--list]
+"""
+import re, sys
+
+PARTY = 'src/data/trainers.party'
+IV31 = 'IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe'
+
+# (trainer, the POKeMON that leaves, the one that comes): species line only, level / IVs / default moves stay
+ROUTE = [
+    ('TRAINER_RAILBRIDGE_DALE', 'Tentacool', 'Bollermit'),            # Old Rail Bridge, the fisherman
+    ('TRAINER_RAILBRIDGE_TIMMY', 'Joltik', 'Volember'),
+    ('TRAINER_WITHERED_BRANDI', 'Skiploom', 'Strawisp'),              # Withered Walk
+    ('TRAINER_WITHERED_DEREK', 'Foongus', 'Topiarchin'),
+    ('TRAINER_GLASS_CELINA', 'Nosepass', 'Vitrelk'),                  # Glassfields
+    ('TRAINER_GLASS_BRYAN', 'Onix', 'Slagapace'),
+    ('TRAINER_FURNACE_CREW_2', 'Slugma', 'Stokroak'),                 # Furnace Tunnels
+    ('TRAINER_HIGHWAY_LUNG', 'Ninjask', 'Papyre'),                    # Old Highway
+    ('TRAINER_HIGHWAY_WYATT', 'Lairon', 'Treadillo'),
+    ('TRAINER_HIGHWAY_JAYLEN', 'Spinda', 'Marmolder'),                # VOLEMBER grown up (lv 28)
+    ('TRAINER_FLOOD_PAT', 'Lanturn', 'Beaconch'),                     # Floodgate Road
+    ('TRAINER_FLOOD_MYLES', 'Quagsire', 'Gaskeel'),
+    ('TRAINER_FLOOD_MARCEL', 'Floatzel', 'Capstancer'),               # BOLLERMIT grown up (lv 22)
+    ('TRAINER_HOLLOW_DARIAN', 'Banette', 'Mournaven'),                # Hollow Road
+    ('TRAINER_HOLLOW_WOOD_SCOUT', 'Houndoom', 'Embadger'),            # Hollow Wood
+    ('TRAINER_HOLLOW_WOOD_LYLE', 'Shiinotic', 'Mazequill'),           # TOPIARCHIN grown up (lv 36)
+    ('TRAINER_CATACOMB_MARK', 'Dusclops', 'Noctally'),                # Catacombs
+    ('TRAINER_PYLON_PHIL', 'Noctowl', 'Ohmeron'),                     # Pylon Walk
+    ('TRAINER_PYLON_JENNA', 'Tropius', 'Stubblaze'),                  # STRAWISP grown up (lv 34)
+    ('TRAINER_SPIRE_ROAD_KIRA', 'Bronzong', 'Purrveil'),              # Spire Road: HALCYON's camera cat
+    ('TRAINER_SPIRE_ROAD_HAYATE', 'Accelgor', 'Scarabloom'),
+]
+POSTGAME = [
+    ('TRAINER_REACH_VESTA', 'Mismagius', 'Klaxowl'), ('TRAINER_REACH_OKORO', 'Florges', 'Klaxowl'),           # North Reach, Burn / Seal
+    ('TRAINER_MIRE_BRACKEN', 'Skuntank', 'Newtron'), ('TRAINER_MIRE_MARSH', 'Masquerain', 'Newtron'),         # Mirewood
+    ('TRAINER_CINDER_DREG', 'Excadrill', 'Ferrocur'), ('TRAINER_CINDER_HOLT', 'Copperajah', 'Ferrocur'),      # Old Cinderhall
+    ('TRAINER_RELAY_CINDER', 'Houndstone', 'Redacrane'), ('TRAINER_RELAY_ONEIL', 'Klinklang', 'Redacrane'),   # the Relay
+    ('TRAINER_BREAKWATER_FINCH', 'Sharpedo', 'Nettlebuoy'), ('TRAINER_BREAKWATER_NELL', 'Vaporeon', 'Nettlebuoy'),   # the Breakwater
+]
+# (trainer, the POKeMON that leaves, the new one's whole set): Level and IVs are taken from the one that leaves; the item
+# too unless the set names one
+SETS = [
+    ('TRAINER_UNDERTOW_CORM', 'Hariyama', dict(species='Hearthulk', item='Expert Belt', ability='Iron Fist', nature='Adamant',
+        moves=('Close Combat', 'Stone Edge', 'Fire Punch', 'Mach Punch'))),
+    ('TRAINER_UNDERTOW_SKIFF', 'Lanturn', dict(species='Pingler', ability='Strong Jaw', nature='Adamant',
+        moves=('Liquidation', 'Iron Head', 'Psychic Fangs', 'Aqua Jet'))),
+    ('TRAINER_DEX_REMATCH', 'Drednaw', dict(species='Capstancer', item='Assault Vest', ability='Tough Claws', nature='Adamant',
+        evs='252 HP / 252 Atk / 6 SpD', moves=('Liquidation', 'Anchor Shot', 'Knock Off', 'Bullet Punch'))),
+    ('TRAINER_NADIA_REMATCH', 'Kingambit', dict(species='Ferrocur', ability='Strong Jaw', nature='Jolly',
+        evs='252 Atk / 252 Spe / 6 HP', moves=('Crunch', 'Iron Head', 'Thunder Fang', 'Fire Fang'))),
+    ('TRAINER_FERN_REMATCH', 'Ferrothorn', dict(species='Mazequill', ability='Rough Skin', nature='Impish',
+        evs='252 HP / 252 Def / 6 SpD', moves=('Horn Leech', 'Earthquake', 'Leech Seed', 'Spikes'))),
+    ('TRAINER_BRAM_REMATCH', 'Magcargo', dict(species='Stokroak', ability='Flash Fire', nature='Modest',
+        evs='252 HP / 252 SpA / 6 SpD', moves=('Lava Plume', 'Earth Power', 'Hyper Voice', 'Nasty Plot'))),
+    ('TRAINER_VESPER_REMATCH', 'Xatu', dict(species='Papyre', ability='Tinted Lens', nature='Timid',
+        evs='252 SpA / 252 Spe / 6 HP', moves=('Bug Buzz', 'Flamethrower', 'Psychic', 'Quiver Dance'))),
+    ('TRAINER_JUNO_AND_TAL_REMATCH', 'Ampharos', dict(species='Beaconch', ability='Lightning Rod', nature='Modest',
+        evs='252 HP / 252 SpA / 6 SpD', moves=('Discharge', 'Muddy Water', 'Thunder Wave', 'Protect'))),
+    ('TRAINER_OSRIC_REMATCH', 'Runerigus', dict(species='Mournaven', ability='Cursed Body', nature='Sassy',     # his team fights under Trick Room
+        evs='252 HP / 252 SpD / 6 Def', moves=('Shadow Ball', 'Hurricane', 'Will-O-Wisp', 'Roost'))),
+    ('TRAINER_SKYE_REMATCH', 'Kilowattrel', dict(species='Ohmeron', ability='Volt Absorb', nature='Timid',
+        evs='252 SpA / 252 Spe / 6 HP', moves=('Thunderbolt', 'Hurricane', 'Tailwind', 'Roost'))),
+    ('TRAINER_MARA_REMATCH', 'Togekiss', dict(species='Scarabloom', ability='Leaf Guard', nature='Modest',
+        evs='252 HP / 252 SpA / 6 SpD', moves=('Quiver Dance', 'Bug Buzz', 'Giga Drain', 'Dazzling Gleam'))),
+    ('TRAINER_ILSE_REMATCH', 'Lucario', dict(species='Purrveil', ability='Download', nature='Jolly',
+        evs='252 Atk / 252 Spe / 6 HP', moves=('Fake Out', 'Iron Head', 'Play Rough', 'Sucker Punch'))),
+    ('TRAINER_WREN_1', 'Garbodor', dict(species='Treadillo', ability='Speed Boost', nature='Adamant',
+        evs='252 HP / 252 Atk / 6 Def', moves=('Earthquake', 'Iron Head', 'Rapid Spin', 'Stealth Rock'))),
+]
+
+
+def main():
+    s = open(PARTY).read()
+    opp = open('include/constants/opponents.h').read()
+    alias = dict(re.findall(r'#define (TRAINER_\w+)\s+(TRAINER_\w+)\s*(?://.*)?$', opp, flags=re.M))
+    names = set(re.findall(r'^\s*\[SPECIES_(\w+)\]', open('src/data/pokemon/species_info/ashen_families.h').read(), flags=re.M))
+    done = already = 0; listing = []
+
+    def block_span(const):
+        c = alias.get(const, const)
+        m = re.search(r'^=== %s ===\n' % re.escape(c), s, flags=re.M); assert m, ('no such trainer in trainers.party', const, c)
+        e = re.search(r'^=== ', s[m.end():], flags=re.M)
+        return m.end(), m.end() + (e.start() if e else len(s) - m.end())
+
+    def mons(a, b):
+        """[(start, end, text)] of the POKeMON blocks of a trainer"""
+        out = []
+        for m in re.finditer(r'(?:(?<=\n\n)|^)((?!/\*)[A-Z][^\n]*\nLevel: \d+\n(?:[^\n]+\n)*)', s[a:b]):
+            out.append((a + m.start(1), a + m.end(1), m.group(1)))
+        return out
+
+    for const, old, new in ROUTE + POSTGAME + SETS:
+        spec = new if isinstance(new, dict) else dict(species=new)
+        assert spec['species'].upper() in names, ('not a Cinderhall species', spec['species'])
+        a, b = block_span(const); ms = mons(a, b)
+        name = re.search(r'Name: (.*)', s[a:b]).group(1)
+        if any(t.split('\n')[0].split(' @')[0].strip() == spec['species'] for _, _, t in ms):
+            already += 1; listing.append((const, name, spec['species'], 'already')); continue
+        hit = [(x, y, t) for x, y, t in ms if t.split('\n')[0].split(' @')[0].strip() == old]
+        assert len(hit) == 1, ('%s (%s) has %d %s: re-check this row' % (const, name, len(hit), old))
+        x, y, t = hit[0]; lines = t.rstrip('\n').split('\n')
+        head = lines[0]; item = head.split(' @ ')[1] if ' @ ' in head else None
+        if 'moves' not in spec:                       # an ordinary trainer: the species line only
+            assert not any(l.startswith('- ') for l in lines), ('%s has its own moves: give it a full set' % const)
+            lines[0] = spec['species'] + (' @ ' + item if item else '')
+        else:
+            level = next(l for l in lines if l.startswith('Level: '))
+            ivs = next((l for l in lines if l.startswith('IVs: ')), IV31)
+            it = spec.get('item', item)
+            lines = [spec['species'] + (' @ ' + it if it else ''), level, 'Ability: ' + spec['ability'], 'Nature: ' + spec['nature'], ivs]
+            if spec.get('evs'): lines.append('EVs: ' + spec['evs'])
+            lines += ['- ' + m for m in spec['moves']]
+        s = s[:x] + '\n'.join(lines) + '\n' + s[y:]
+        done += 1; listing.append((const, name, '%s -> %s' % (old, spec['species']), 'swapped'))
+    open(PARTY, 'w').write(s)
+    if '--list' in sys.argv:
+        for row in listing: print('  %-30s %-10s %-28s %s' % row)
+    kinds = sorted(set(r[2].split(' -> ')[-1] for r in listing))
+    missing = sorted(n.title() for n in names if n.title() not in kinds)
+    print('newcomer teams: %d swapped, %d already there; %d of %d Cinderhall species are on a team%s'
+          % (done, already, len(kinds), len(names), ('; none has: ' + ', '.join(missing)) if missing else ''))
+
+
+if __name__ == '__main__':
+    main()

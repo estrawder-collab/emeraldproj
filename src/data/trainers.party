@@ -110,7 +110,7 @@ Magnezone
 Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Bronzong
+Purrveil
 Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -276,7 +276,7 @@ Manectric
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Floatzel
+Capstancer
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -758,7 +758,7 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Houndoom
+Embadger
 Level: 45
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -1692,7 +1692,7 @@ Music: Suspicious
 Double Battle: No
 AI: Smart Trainer
 
-Houndstone
+Redacrane
 Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -3190,7 +3190,7 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Dusclops
+Noctally
 Level: 46
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -3319,7 +3319,7 @@ Music: Male
 Double Battle: No
 AI: Smart Trainer
 
-Sharpedo @ Glowing Core Shard
+Nettlebuoy @ Glowing Core Shard
 Level: 82
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -3398,7 +3398,7 @@ Music: Suspicious
 Double Battle: No
 AI: Smart Trainer
 
-Vaporeon
+Nettlebuoy
 Level: 82
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -4943,7 +4943,7 @@ Toxicroak
 Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
-Skuntank
+Newtron
 Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -4990,7 +4990,7 @@ Grimer
 Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Foongus
+Topiarchin
 Level: 21
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -7175,7 +7175,7 @@ Skarmory
 Level: 33
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Spinda
+Marmolder
 Level: 32
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -7313,7 +7313,7 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Joltik
+Volember
 Level: 14
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -7502,7 +7502,7 @@ Barboach
 Level: 14
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Tentacool
+Bollermit
 Level: 14
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -8522,7 +8522,7 @@ Staraptor
 Level: 51
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Noctowl
+Ohmeron
 Level: 50
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -8918,7 +8918,7 @@ Gligar
 Level: 32
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Ninjask
+Papyre
 Level: 33
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -9727,7 +9727,7 @@ Coalossal
 Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
-Excadrill @ Glowing Rad Tonic
+Ferrocur @ Glowing Rad Tonic
 Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -10614,7 +10614,7 @@ Magnezone
 Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
-Klinklang
+Redacrane
 Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -11075,15 +11075,16 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Fang
 - Dragon Dance
 
-Lucario @ Molten Core Shard
+Purrveil @ Molten Core Shard
 Level: 83
-Ability: Inner Focus
-Nature: Modest
+Ability: Download
+Nature: Jolly
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aura Sphere
-- Flash Cannon
-- Vacuum Wave
-- Nasty Plot
+EVs: 252 Atk / 252 Spe / 6 HP
+- Fake Out
+- Iron Head
+- Play Rough
+- Sucker Punch
 
 Milotic @ Leftovers
 Level: 83
@@ -11536,16 +11537,16 @@ EVs: 252 SpA / 252 Spe / 6 HP
 - Ice Beam
 - Focus Blast
 
-Drednaw @ White Herb
+Capstancer @ Assault Vest
 Level: 79
-Ability: Swift Swim
+Ability: Tough Claws
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 252 Spe / 6 HP
+EVs: 252 HP / 252 Atk / 6 SpD
 - Liquidation
-- Stone Edge
-- Crunch
-- Shell Smash
+- Anchor Shot
+- Knock Off
+- Bullet Punch
 
 Kingdra @ Choice Specs
 Level: 80
@@ -11591,16 +11592,16 @@ EVs: 252 HP / 252 Def / 6 SpD
 - Stealth Rock
 - Yawn
 
-Magcargo @ Leftovers
+Stokroak @ Leftovers
 Level: 79
-Ability: Flame Body
+Ability: Flash Fire
 Nature: Modest
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 252 Spe / 6 HP
+EVs: 252 HP / 252 SpA / 6 SpD
 - Lava Plume
-- Power Gem
-- Recover
-- Shell Smash
+- Earth Power
+- Hyper Voice
+- Nasty Plot
 
 Coalossal @ Heavy-Duty Boots
 Level: 80
@@ -11678,15 +11679,16 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 - Trick Room
 - Nasty Plot
 
-Runerigus @ Leftovers
+Mournaven @ Leftovers
 Level: 80
-Ability: Wandering Spirit
-Nature: Brave
+Ability: Cursed Body
+Nature: Sassy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
-- Shadow Claw
-- Earthquake
-- Rock Slide
-- Protect
+EVs: 252 HP / 252 SpD / 6 Def
+- Shadow Ball
+- Hurricane
+- Will-O-Wisp
+- Roost
 
 Trevenant @ Sitrus Berry
 Level: 81
@@ -11764,16 +11766,16 @@ EVs: 252 Atk / 252 Spe / 6 HP
 - Close Combat
 - Knock Off
 
-Kingambit @ Black Glasses
+Ferrocur @ Black Glasses
 Level: 79
-Ability: Supreme Overlord
-Nature: Adamant
+Ability: Strong Jaw
+Nature: Jolly
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 252 Spe / 6 HP
-- Kowtow Cleave
+- Crunch
 - Iron Head
-- Sucker Punch
-- Swords Dance
+- Thunder Fang
+- Fire Fang
 
 Metagross @ Dim Core Shard
 Level: 79
@@ -11809,16 +11811,16 @@ Double Battle: No
 AI: Smart Trainer
 Starting Status: Psychic Terrain
 
-Xatu @ Glowing Rad Tonic
+Papyre @ Glowing Rad Tonic
 Level: 80
-Ability: Magic Bounce
+Ability: Tinted Lens
 Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 252 Spe / 6 HP
+- Bug Buzz
+- Flamethrower
 - Psychic
-- Air Slash
-- Heat Wave
-- Roost
+- Quiver Dance
 
 Medicham @ Choice Band
 Level: 80
@@ -11897,11 +11899,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - U-turn
 - Quick Attack
 
-Kilowattrel @ Sitrus Berry
+Ohmeron @ Sitrus Berry
 Level: 81
-Ability: Wind Power
+Ability: Volt Absorb
 Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 6 HP
 - Thunderbolt
 - Hurricane
 - Tailwind
@@ -11971,14 +11974,14 @@ EVs: 252 HP / 252 Def / 6 SpD
 - Strength Sap
 - Sleep Powder
 
-Ferrothorn @ Leftovers
+Mazequill @ Leftovers
 Level: 79
-Ability: Iron Barbs
-Nature: Relaxed
+Ability: Rough Skin
+Nature: Impish
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 6 SpD
-- Power Whip
-- Gyro Ball
+- Horn Leech
+- Earthquake
 - Leech Seed
 - Spikes
 
@@ -12058,13 +12061,14 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Play Rough
 - Spark
 
-Ampharos @ Glowing Rad Tonic
+Beaconch @ Glowing Rad Tonic
 Level: 80
-Ability: Static
+Ability: Lightning Rod
 Nature: Modest
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 6 SpD
 - Discharge
-- Dragon Pulse
+- Muddy Water
 - Thunder Wave
 - Protect
 
@@ -12142,15 +12146,16 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 - Mystical Fire
 
-Togekiss @ Leftovers
+Scarabloom @ Leftovers
 Level: 83
-Ability: Serene Grace
-Nature: Timid
+Ability: Leaf Guard
+Nature: Modest
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Air Slash
+EVs: 252 HP / 252 SpA / 6 SpD
+- Quiver Dance
+- Bug Buzz
+- Giga Drain
 - Dazzling Gleam
-- Thunder Wave
-- Roost
 
 Clefable @ Molten Core Shard
 Level: 83
@@ -12723,7 +12728,7 @@ Braviary
 Level: 52
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Tropius
+Stubblaze
 Level: 51
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -12949,7 +12954,7 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Slugma
+Stokroak
 Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -13954,7 +13959,7 @@ Venomoth
 Level: 44
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Shiinotic
+Mazequill
 Level: 45
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -14030,7 +14035,7 @@ Music: Cool
 Double Battle: No
 AI: Smart Trainer
 
-Masquerain
+Newtron
 Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -14331,7 +14336,7 @@ Music: Hiker
 Double Battle: No
 AI: Smart Trainer
 
-Copperajah
+Ferrocur
 Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -14736,7 +14741,7 @@ Greninja
 Level: 58
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Accelgor
+Scarabloom
 Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -15195,16 +15200,16 @@ EVs: 252 HP / 252 SpD / 6 Def
 - Recover
 - Foul Play
 
-Garbodor @ Molten Rad Tonic
+Treadillo @ Molten Rad Tonic
 Level: 81
-Ability: Aftermath
+Ability: Speed Boost
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Atk / 6 Def
-- Gunk Shot
-- Drain Punch
-- Toxic Spikes
-- Explosion
+- Earthquake
+- Iron Head
+- Rapid Spin
+- Stealth Rock
 
 Rotom-Wash @ Glowing Rad Stim
 Level: 81
@@ -15872,7 +15877,7 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Banette
+Mournaven
 Level: 45
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16017,7 +16022,7 @@ Sandshrew
 Level: 26
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Nosepass
+Vitrelk
 Level: 27
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16114,7 +16119,7 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Lairon
+Treadillo
 Level: 33
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16731,7 +16736,7 @@ Graveler
 Level: 28
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Onix
+Slagapace
 Level: 28
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16805,7 +16810,7 @@ Music: Suspicious
 Double Battle: No
 AI: Smart Trainer
 
-Mismagius
+Klaxowl
 Level: 78
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -16942,7 +16947,7 @@ Music: Intense
 Double Battle: No
 AI: Smart Trainer
 
-Florges
+Klaxowl
 Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
@@ -17024,7 +17029,7 @@ Budew
 Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Skiploom
+Strawisp
 Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17226,7 +17231,7 @@ Music: Female
 Double Battle: No
 AI: Basic Trainer
 
-Quagsire
+Gaskeel
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17244,7 +17249,7 @@ Music: Female
 Double Battle: No
 AI: Basic Trainer
 
-Lanturn
+Beaconch
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -19344,15 +19349,15 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Mach Punch
 - Thunder Punch
 
-Hariyama @ Flame Orb
+Hearthulk @ Expert Belt
 Level: 84
-Ability: Guts
+Ability: Iron Fist
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Close Combat
-- Knock Off
-- Heavy Slam
-- Bullet Punch
+- Stone Edge
+- Fire Punch
+- Mach Punch
 
 Magmortar @ Choice Specs
 Level: 85
@@ -19394,15 +19399,15 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - U-turn
 - Roost
 
-Lanturn @ Leftovers
+Pingler @ Leftovers
 Level: 85
-Ability: Volt Absorb
-Nature: Modest
+Ability: Strong Jaw
+Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunderbolt
-- Scald
-- Ice Beam
-- Thunder Wave
+- Liquidation
+- Iron Head
+- Psychic Fangs
+- Aqua Jet
 
 /* Ashen Requiem: recycled as TRAINER_UNDERTOW_VARN */
 === TRAINER_BRANDON ===

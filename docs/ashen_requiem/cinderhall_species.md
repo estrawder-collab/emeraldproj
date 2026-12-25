@@ -31,10 +31,15 @@ the custom range at the end of `include/constants/species.h`.
 | GASKEEL, the Pipe Elbow POKeMON | 1594 | 1047 | Water / Poison | Floodgate Road's canal: WATER places 5 and 6 (4% + 4%, lv 41-43) | Build 47 |
 | NETTLEBUOY, the Glass Float POKeMON | 1595 | 1048 | Water / Fairy | Halcyon Bay: water places 5 and 6 (lv 64-66) | Build 47 |
 | PINGLER, the Recorder POKeMON | 1596 | 1049 | Water / Steel | Halcyon Bay's seabed and the Sunken Intake's pool (postgame): water places 5 and 6 (lv 64-66) | Build 47 |
+| CAPSTANCER, the Capstan POKeMON | 1597 | 1050 | Water / Steel | no wild home: BOLLERMIT evolves into it at Lv 22 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
+| MARMOLDER, the Stoker POKeMON | 1598 | 1051 | Fire / Normal | no wild home: VOLEMBER evolves into it at Lv 28 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
+| STUBBLAZE, the Stubble Fire POKeMON | 1599 | 1052 | Grass / Fire | no wild home: STRAWISP evolves into it at Lv 34 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
+| MAZEQUILL, the Hedge Maze POKeMON | 1600 | 1053 | Grass / Ground | no wild home: TOPIARCHIN evolves into it at Lv 36 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
 
 ("Build 47" = the tester kit. Its first version, of 24 Dec 2026, had the first five; it was rebuilt on 25 Dec 2026 from
-commit e7206fba with all 24 (ROM SHA-1 b8ee90874151bcb9eb943d1f1b96c59ee15c684f). It had not gone out to testers when
-this was written.)
+commit e7206fba with all 24 (ROM SHA-1 b8ee90874151bcb9eb943d1f1b96c59ee15c684f), and once more the same day with
+the four grown forms, HAWSER's reward and the new kinds on trainers' teams (ROM SHA-1
+c5ac6101bab3fd6fb9e7cf322056a60d3318eef3). It had not gone out to testers when this was written.)
 
 MOURNAVEN: 72 / 58 / 66 / 98 / 86 / 90 (470), Cursed Body / Insomnia, hidden Flame Body, catch rate 75, 0.6 m,
 3.4 kg, no evolution, egg groups Flying + Amorphous. A crow in an ash shawl with an ember at its chest that perches
@@ -178,6 +183,37 @@ for North Reach or Old Cinderhall needs the same pair (`MAP_ROUTE115` / `MAP_ROU
 them. Saltgate Docks has only
 nine kinds in its classic twelve, so its DexNav keeps two rows and BOLLERMIT is simply the tenth icon.
 
+## The four that grow up
+
+The four kinds a player meets first evolve by level (25 Dec 2026; names, numbers and levels are first drafts). A grown
+form has no wild home: it is raised from its first form, hatches as that first form, and learns one move on evolving
+(HP / Atk / Def / Sp.Atk / Sp.Def / Speed):
+
+- BOLLERMIT -> CAPSTANCER at Lv 22: 85 / 115 / 130 / 50 / 85 / 45 (510), Shell Armor / Sticky Hold, hidden Tough
+  Claws, 1.1 m, 165.0 kg. The bollard on its back has become a capstan wound with rope, and one claw has rusted
+  into the shape of an anchor; in a storm it ropes itself to the quay and holds SALTGATE's boats. Learns ANCHOR SHOT
+  on evolving. Shiny: a verdigris body and a brass capstan.
+- VOLEMBER -> MARMOLDER at Lv 28: 95 / 95 / 80 / 70 / 75 / 100 (515), White Smoke / Flame Body, hidden Guts, 1.0 m,
+  38.0 kg. A stoker marmot with a soot mask and folded arms that banks a coal in its tail the way the rail stokers
+  banked a firebox. Learns FIRE PUNCH on evolving. Shiny: ash-grey fur, a blue coal. (The first front draft had
+  flames on its head and back and read too close to an existing POKeMON: it was thrown away. The only fire on this
+  one is the coal in its tail.) `clean_back()` recolours the back draft's black head cap and a pale patch.
+- STRAWISP -> STUBBLAZE at Lv 34: 75 / 65 / 65 / 120 / 85 / 120 (530), Chlorophyll / Flash Fire, hidden Magician,
+  1.3 m, 21.0 kg. A tall straw fox whose tail is a burning sheaf; it walks the dead fields at dusk and the fire
+  follows its tail and never spreads. Learns MYSTICAL FIRE on evolving. Shiny: green hay, a violet flame.
+- TOPIARCHIN -> MAZEQUILL at Lv 36: 105 / 105 / 125 / 55 / 90 / 40 (520), Rough Skin / Sap Sipper, hidden Seed
+  Sower, 1.1 m, 95.0 kg. The box hedge on its back has grown into a hedge maze with one burnt corner that it clips
+  itself. Learns HORN LEECH on evolving. Shiny: an autumn-red hedge with gold shoots.
+
+In `species.py` a grown form has `evolves_from=(BASE_CONST, level)` and no home; its level-up list opens with the
+move it learns on evolving (level 0) and the same move again at level 1. `add_species.py` then adds the
+`.evolutions` line to the first form's block. Its small pictures were made from the first form's hand-drawn ones
+(stretched, re-coloured and patched; the digit art is in its `art.py` like any other), `cinderlib.flare()` makes a
+second frame by growing flame pixels, and `cinderlib.best_icon()` picks the menu-icon palette with the least error.
+The summary's FIELD NOTES say "Evolves at Lv22." on the first form (when the nature's name leaves room) and the
+party menu's EVOLVE entry works as for any POKeMON. A mid-game rematch raises a trainer's first form past its
+level and it comes back evolved (`AshenRematchApplyToParty`).
+
 ## Where they live: the new row of land places
 
 A new species takes nobody's place. Every land (grass) list has 18 places: the classic twelve and a NEW ROW of six.
@@ -289,9 +325,40 @@ himself again after every load (and the Geiger counter and the Repel Censer, bit
 `ResetSafariZoneEntranceScene` (FireRed builds only) and `test/ashen_toggles.c`. Before giving an Ashen var a number,
 look it up in `include/constants/vars_frlg.h` and grep `src/` for the FireRed name.
 
-No reward and no quest entry: he only talks. Checked headless in every state (`h1.py` in the owner's scratch
-folder): new game, crab caught with the gate shut and open, every rumour, the story gates, all of them caught, both
-endings.
+His count is of KINDS: a kind is in the book once its first form OR its grown form is caught (each of the four
+that evolve has a `...HawserGrown<i>` check; `AshenNewcomersCount` in `src/ashen_newcomers.c` counts the same way
+from `src/data/ashen_newcomers.h`, which the script writes). There are 24 kinds, whatever the number of species.
+
+With all 24 in the book he pays once: the OVAL CHARM ("OLD GIDEON at the farmhouse nursery carved it the day his
+first egg hatched after the ASHFALL"), `VAR_ASHEN_TOGGLES` bit 3 = paid; a full bag gets the usual message and he
+offers it again on the next talk. The FIELD JOURNAL's LEDGER has a line THE NEW KINDS ("n of the 24 new kinds caught
+for HAWSER's mooring book", special `AshenNewcomersCaught`) from the first talk on, and catching them all earns the
+medal MOORING BOOK (69 medals). Checked headless (`h5.py`, `j1.py`, `j2.py` in the owner's scratch folder): 23
+kinds with the crab and the vole only as grown forms, all 24, a second talk (no second charm), both endings, the
+ledger line at 23 and 24, the medal locked and earned.
+
+## Who carries them: trainers' teams
+
+`tools/ashen/gen_newcomer_teams.py` (re-runnable; RUN IT AFTER ANY TRAINER GENERATOR, which writes its teams back)
+swaps one POKeMON on 44 teams for a Cinderhall species:
+
+- 21 ordinary trainers on or beside each creature's home (same level, same IVs, default moves): the first forms
+  near their homes (DALE's BOLLERMIT and TIMMY's VOLEMBER on the Old Rail Bridge, BRANDI's STRAWISP and DEREK's
+  TOPIARCHIN on Withered Walk) and the grown forms on later routes (JAYLEN's MARMOLDER on the Old Highway, MARCEL's
+  CAPSTANCER on Floodgate Road, LYLE's MAZEQUILL in Hollow Wood, JENNA's STUBBLAZE on Pylon Walk). No trainer in
+  the opening chapter has one: BOLLERMIT's Defence is too much for a level 5 team.
+- 12 postgame-area trainers, one in each ending's cast (North Reach, Mirewood, Old Cinderhall, the Relay, the
+  Breakwater, the Undertow; the Undertow's two have full sets).
+- The ten leaders' rematch teams and WREN's gym team: one member swapped for the kind of their town, with a full set
+  (DEX: CAPSTANCER, NADIA: FERROCUR, FERN: MAZEQUILL, BRAM: STOKROAK, VESPER: PAPYRE, JUNO & TAL: BEACONCH, OSRIC:
+  MOURNAVEN with a Sassy nature for his Trick Room, SKYE: OHMERON, MARA: SCARABLOOM, ILSE: PURRVEIL, WREN: TREADILLO).
+
+STORY FIGHTS ARE NOT TOUCHED: no leader's, rival's, Elite's or boss's story team and no gym trainer.
+`make check TESTS="Ashen teams"` (test/ashen_teams.c) checks every row, that every Cinderhall species is on a team,
+that the story fights have none and that nobody fields a form at a level where it would not exist. A test build has
+its own small trainer table, so that file compiles the game's real teams from `src/data/trainers.h` itself. Checked
+in play: DALE, MARCEL, CORM, SKIFF, DEX's rematch, and a mid-game rematch with DALE (his BOLLERMIT came back as a
+level 49 CAPSTANCER).
 
 ## What never changes
 
@@ -370,9 +437,12 @@ west for east), and the second frame of each is made by `step()` / small edits i
 5. A generator that rewrites `src/data/wild_encounters.json` can drop it from its route: afterwards
    `make check TESTS="Ashen wild"` says so (every Cinderhall species must be met somewhere), and
    `python3 tools/ashen/species/add_species.py` puts back whatever is missing.
-6. Give it a rumour: a row in `KINDS` of `tools/ashen/gen_newcomers.py` (see HAWSER below), re-run that script,
+6. Give it a rumour (a grown form needs none: it shares its first form's row): a row in `KINDS` of
+   `tools/ashen/gen_newcomers.py` (see HAWSER below), re-run that script,
    then `python3 tools/ashen/check_text.py`. `add_species.py` ends with a NEXT line while one is missing, and
    `gen_newcomers.py` refuses to run.
+
+7. Put it on a team: a row in `tools/ashen/gen_newcomer_teams.py`, re-run it, `make check TESTS="Ashen teams"`.
 
 The bug reporter (`tools/ashen/gen_report_lua.py`) reads the species list from the source, so new species show up
 by name in testers' reports without any change.

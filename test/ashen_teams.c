@@ -1,0 +1,160 @@
+#include "global.h"
+#include "test/test.h"
+#include "battle.h"
+#include "data.h"
+#include "pokemon.h"
+#include "trainer_pools.h"
+#include "battle_transition.h"
+#include "constants/abilities.h"
+#include "constants/battle_ai.h"
+#include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/opponents.h"
+#include "constants/songs.h"
+#include "constants/trainers.h"
+
+// Ashen Requiem: the Cinderhall species on trainers' teams (tools/ashen/gen_newcomer_teams.py).
+// A trainer generator that is re-run writes its teams back and the new kinds are gone again: these tests say so.
+// Run with: make check TESTS="Ashen teams"
+
+// A test build has its own small gTrainers (test/battle/trainer_control.party), so the game's real teams are
+// compiled into this file from the same generated header src/data.c uses.
+static const struct Trainer sGameTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
+{
+#include "../src/data/trainers.h"
+};
+
+static const struct Trainer *GameTrainer(u32 trainerId)
+{
+    return &sGameTrainers[DIFFICULTY_NORMAL][trainerId];
+}
+
+static bool32 IsCinderhall(u32 species)
+{
+    return species > SPECIES_CUSTOM_START && species < SPECIES_CUSTOM_END;
+}
+
+static u32 CountOnTeam(u32 trainerId, u32 species)
+{
+    const struct Trainer *trainer = GameTrainer(trainerId);
+    u32 i, n = 0;
+
+    for (i = 0; i < trainer->partySize; i++)
+    {
+        if (trainer->party[i].species == species)
+            n++;
+    }
+    return n;
+}
+
+static u32 CinderhallOnTeam(u32 trainerId)
+{
+    const struct Trainer *trainer = GameTrainer(trainerId);
+    u32 i, n = 0;
+
+    for (i = 0; i < trainer->partySize; i++)
+    {
+        if (IsCinderhall(trainer->party[i].species))
+            n++;
+    }
+    return n;
+}
+
+TEST("Ashen teams: every Cinderhall species is on at least one trainer's team")
+{
+    u32 species, id, teams;
+
+    for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_CUSTOM_END; species++)
+    {
+        teams = 0;
+        for (id = 1; id < TRAINERS_COUNT; id++)
+            teams += CountOnTeam(id, species) != 0;
+        EXPECT_GE(teams, 1);
+    }
+}
+
+TEST("Ashen teams: the route, postgame and rematch trainers have their new kind, once")
+{
+    static const u16 sTeams[][2] =
+    {
+        // ordinary trainers near each creature's home
+        {TRAINER_RAILBRIDGE_DALE, SPECIES_BOLLERMIT}, {TRAINER_RAILBRIDGE_TIMMY, SPECIES_VOLEMBER},
+        {TRAINER_WITHERED_BRANDI, SPECIES_STRAWISP}, {TRAINER_WITHERED_DEREK, SPECIES_TOPIARCHIN},
+        {TRAINER_GLASS_CELINA, SPECIES_VITRELK}, {TRAINER_GLASS_BRYAN, SPECIES_SLAGAPACE},
+        {TRAINER_FURNACE_CREW_2, SPECIES_STOKROAK},
+        {TRAINER_HIGHWAY_LUNG, SPECIES_PAPYRE}, {TRAINER_HIGHWAY_WYATT, SPECIES_TREADILLO}, {TRAINER_HIGHWAY_JAYLEN, SPECIES_MARMOLDER},
+        {TRAINER_FLOOD_PAT, SPECIES_BEACONCH}, {TRAINER_FLOOD_MYLES, SPECIES_GASKEEL}, {TRAINER_FLOOD_MARCEL, SPECIES_CAPSTANCER},
+        {TRAINER_HOLLOW_DARIAN, SPECIES_MOURNAVEN}, {TRAINER_HOLLOW_WOOD_SCOUT, SPECIES_EMBADGER}, {TRAINER_HOLLOW_WOOD_LYLE, SPECIES_MAZEQUILL},
+        {TRAINER_CATACOMB_MARK, SPECIES_NOCTALLY},
+        {TRAINER_PYLON_PHIL, SPECIES_OHMERON}, {TRAINER_PYLON_JENNA, SPECIES_STUBBLAZE},
+        {TRAINER_SPIRE_ROAD_KIRA, SPECIES_PURRVEIL}, {TRAINER_SPIRE_ROAD_HAYATE, SPECIES_SCARABLOOM},
+        // both endings' casts of the postgame areas
+        {TRAINER_REACH_VESTA, SPECIES_KLAXOWL}, {TRAINER_REACH_OKORO, SPECIES_KLAXOWL},
+        {TRAINER_MIRE_BRACKEN, SPECIES_NEWTRON}, {TRAINER_MIRE_MARSH, SPECIES_NEWTRON},
+        {TRAINER_CINDER_DREG, SPECIES_FERROCUR}, {TRAINER_CINDER_HOLT, SPECIES_FERROCUR},
+        {TRAINER_RELAY_CINDER, SPECIES_REDACRANE}, {TRAINER_RELAY_ONEIL, SPECIES_REDACRANE},
+        {TRAINER_BREAKWATER_FINCH, SPECIES_NETTLEBUOY}, {TRAINER_BREAKWATER_NELL, SPECIES_NETTLEBUOY},
+        {TRAINER_UNDERTOW_CORM, SPECIES_HEARTHULK}, {TRAINER_UNDERTOW_SKIFF, SPECIES_PINGLER},
+        // the leaders' rematch teams and WREN's gym team
+        {TRAINER_DEX_REMATCH, SPECIES_CAPSTANCER}, {TRAINER_NADIA_REMATCH, SPECIES_FERROCUR}, {TRAINER_FERN_REMATCH, SPECIES_MAZEQUILL},
+        {TRAINER_BRAM_REMATCH, SPECIES_STOKROAK}, {TRAINER_VESPER_REMATCH, SPECIES_PAPYRE}, {TRAINER_JUNO_AND_TAL_REMATCH, SPECIES_BEACONCH},
+        {TRAINER_OSRIC_REMATCH, SPECIES_MOURNAVEN}, {TRAINER_SKYE_REMATCH, SPECIES_OHMERON}, {TRAINER_MARA_REMATCH, SPECIES_SCARABLOOM},
+        {TRAINER_ILSE_REMATCH, SPECIES_PURRVEIL}, {TRAINER_WREN_1, SPECIES_TREADILLO},
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sTeams); i++)
+    {
+        EXPECT_EQ(CountOnTeam(sTeams[i][0], sTeams[i][1]), 1);
+        EXPECT_EQ(CinderhallOnTeam(sTeams[i][0]), 1);     // one new kind a team, no more
+    }
+}
+
+TEST("Ashen teams: the story fights are as they were tested (no Cinderhall species)")
+{
+    static const u16 sStory[] =
+    {
+        // the rival
+        TRAINER_CORIN_PIER_LITWICK, TRAINER_CORIN_PIER_SHROODLE, TRAINER_CORIN_PIER_TINKATINK,
+        TRAINER_CORIN_LANTERN_TINKATUFF, TRAINER_CORIN_LANTERN_LAMPENT, TRAINER_CORIN_TOWER_TINKATON, TRAINER_CORIN_TOWER_CHANDELURE,
+        TRAINER_CORIN_CORE_TINKATON, TRAINER_CORIN_CORE_CHANDELURE,
+        // the ten leaders
+        TRAINER_DEX_HARROW_1, TRAINER_NADIA_KURZ_1, TRAINER_FERN_OKONKWO_1, TRAINER_BRAM_HOLLOWAY_1, TRAINER_VESPER_LANE_1,
+        TRAINER_JUNO_AND_TAL_1, TRAINER_FATHER_OSRIC_1, TRAINER_SKYE_ARDEN_1, TRAINER_MARA_THANE_1, TRAINER_ILSE_MARROW_1,
+        // the League
+        TRAINER_ELITE_SABLE, TRAINER_ELITE_MOIRA, TRAINER_ELITE_VERA, TRAINER_ELITE_VARRICK, TRAINER_CHAMPION_AUREL,
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sStory); i++)
+        EXPECT_EQ(CinderhallOnTeam(sStory[i]), 0);
+}
+
+TEST("Ashen teams: a new kind on a team is at a level where that form exists")
+{
+    u32 id, i;
+
+    // nobody fields a grown form below the level its first form evolves at ...
+    for (id = 1; id < TRAINERS_COUNT; id++)
+    {
+        const struct Trainer *trainer = GameTrainer(id);
+
+        for (i = 0; i < trainer->partySize; i++)
+        {
+            u32 species = trainer->party[i].species, level = trainer->party[i].lvl;
+
+            switch (species)
+            {
+            case SPECIES_CAPSTANCER: EXPECT_GE(level, 22); break;
+            case SPECIES_MARMOLDER:  EXPECT_GE(level, 28); break;
+            case SPECIES_STUBBLAZE:  EXPECT_GE(level, 34); break;
+            case SPECIES_MAZEQUILL:  EXPECT_GE(level, 36); break;
+            // ... and nobody keeps a first form past it
+            case SPECIES_BOLLERMIT:  EXPECT_LT(level, 22); break;
+            case SPECIES_VOLEMBER:   EXPECT_LT(level, 28); break;
+            case SPECIES_STRAWISP:   EXPECT_LT(level, 34); break;
+            case SPECIES_TOPIARCHIN: EXPECT_LT(level, 36); break;
+            }
+        }
+    }
+}
