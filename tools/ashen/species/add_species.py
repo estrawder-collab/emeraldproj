@@ -2,6 +2,7 @@
 learnsets, graphics lines, map-sprite table, Pokedex orders, their wild places, cries and their lines in the save
 layout lock. Re-runnable: every edit looks for its own marker first, so a species that is already in is left alone.
     python3 tools/ashen/species/add_species.py [REPO] [name ...]        (no names = every folder with a species.py)
+An evolved form says `evolves_from=(BASE, level)` and needs no home; its base gets the evolution line.
 Before it: <name>/art.py (graphics) and make_cries.py (cry sample). MOURNAVEN, the first one, was added by its own
 script (mournaven/apply_species.py); every later species goes AFTER the ones already there: ids and Pokedex numbers
 are inside saved POKeMON, so nothing that has been played may move (docs/ashen_requiem/save_layout.md)."""
@@ -115,7 +116,9 @@ def add(name):
     wanted = [m for _, m in sp['level_up']] + list(sp['teachable'])
     missing = sorted(set(m for m in wanted if not re.search(r'\bMOVE_%s\b' % m, moves_h)))
     assert not missing, ('no such move', missing)
-    assert sp['level_up'][0][0] == 1, 'needs a move at level 1 (a wild one must never be left with none)'
+    assert any(l == 1 for l, _ in sp['level_up']), 'needs a move at level 1 (a wild one must never be left with none)'
+    evo = sp.get('evolves_from')              # (base species, level): an evolved form, added like any other species
+    if evo: assert os.path.exists(os.path.join(HERE, evo[0].lower(), 'species.py')), ('no such base species', evo[0])
     assert len(sp['description']) == 4 and all(len(l) <= 42 for l in sp['description']), [len(l) for l in sp['description']]
     assert all(px_width(l) <= 224 for l in sp['description']), ('a Pokedex line is wider than the page', [px_width(l) for l in sp['description']])
     assert len(N) <= 12 and len(sp['category']) <= 12
@@ -213,7 +216,7 @@ def add(name):
     #    WATER list (places 5 and 6, 4% + 4%; a water list has room for one Cinderhall species)
     land = sp.get('homes') or ((sp['home'],) if sp.get('home') else ())
     water = sp.get('water_homes') or ()
-    assert land or water, 'a species needs a home: home= / homes= (land) or water_homes='
+    assert land or water or evo, 'a species needs a home: home= / homes= (land) or water_homes= (or evolves_from=)'
     for kind, homes, lo_n, hi_n in (('land_mons', land, 12, 16), ('water_mons', water, 5, 5)):
         for home, lo, hi in homes:
             s = rd('src/data/wild_encounters.json')
@@ -244,6 +247,13 @@ def add(name):
         return s[:ms[-1].end()] + add + s[ms[-1].end():]
     edit('sound/direct_sound_data.inc', 'Cry_%s::' % N, cry_data)
 
+    # 9b. an evolved form: its base form learns to evolve (one line in the base's data block)
+    if evo:
+        base = load(evo[0].lower())
+        line = '        .evolutions = EVOLUTION({EVO_LEVEL, %d, SPECIES_%s}),\n' % (evo[1], C)
+        anchor = '        .teachableLearnset = s%sTeachableLearnset,\n' % base['name']
+        edit('src/data/pokemon/species_info/ashen_families.h', 'EVO_LEVEL, %d, SPECIES_%s}' % (evo[1], C), lambda s: once(s, anchor, anchor + line))
+
     # 10. the save layout lock: its id and Pokedex number, one line, never edited afterwards
     def pin(s):
         ms = list(re.finditer(r'STATIC_ASSERT\(SPECIES_\w+ == \d+ && NATIONAL_DEX_\w+ == \d+, AshenSpeciesMoved_\w+\);\n', s)); assert ms
@@ -256,7 +266,7 @@ if __name__ == '__main__':
         add(n)
     # HAWSER on SALTGATE's quay tells the player about every Cinderhall original: a new one needs its rumour
     hawser = rd('tools/ashen/gen_newcomers.py') if os.path.isfile(os.path.join(REPO, 'tools/ashen/gen_newcomers.py')) else ''
-    quiet = [load(n)['const'] for n in names if "('%s'," % load(n)['const'] not in hawser]
+    quiet = [load(n)['const'] for n in names if "('%s'," % load(n)['const'] not in hawser and not load(n).get('evolves_from')]   # an evolved form is its base's kind
     if hawser and quiet:
         print('NEXT: HAWSER has no rumour for %s: add a row to KINDS in tools/ashen/gen_newcomers.py and re-run it' % ', '.join(quiet))
     print('done')

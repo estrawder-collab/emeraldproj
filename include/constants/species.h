@@ -1716,6 +1716,10 @@ enum __attribute__((packed)) Species
     SPECIES_GASKEEL, // Ashen Requiem: the pipe eel (Cinderhall original)
     SPECIES_NETTLEBUOY, // Ashen Requiem: the float jelly (Cinderhall original)
     SPECIES_PINGLER, // Ashen Requiem: the recorder angler (Cinderhall original)
+    SPECIES_CAPSTANCER, // Ashen Requiem: the capstan crab (evolves from BOLLERMIT) (Cinderhall original)
+    SPECIES_MARMOLDER, // Ashen Requiem: the stoker marmot (evolves from VOLEMBER) (Cinderhall original)
+    SPECIES_STUBBLAZE, // Ashen Requiem: the stubble-fire fox (evolves from STRAWISP) (Cinderhall original)
+    SPECIES_MAZEQUILL, // Ashen Requiem: the hedge-maze hog (evolves from TOPIARCHIN) (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

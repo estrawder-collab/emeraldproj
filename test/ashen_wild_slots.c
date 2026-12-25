@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/test.h"
+#include "daycare.h"
 #include "wild_encounter.h"
 #include "constants/map_groups.h"
 #include "constants/maps.h"
@@ -211,7 +212,12 @@ TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nob
                 }
             }
         }
-        EXPECT_GE(homes, 1);
+        // a first form is met somewhere; a grown form (CAPSTANCER, MARMOLDER, STUBBLAZE, MAZEQUILL) is only ever
+        // raised from its first form, so it has no place in any list
+        if (GetEggSpecies(species) == species)
+            EXPECT_GE(homes, 1);
+        else
+            EXPECT_EQ(homes, 0);
     }
 }
 

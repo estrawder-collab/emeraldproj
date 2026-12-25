@@ -10,8 +10,10 @@
 #include "constants/vars.h"
 
 u32 AshenGrottoFoundMask(void);
+u32 AshenNewcomersCount(void);
+u32 AshenNewcomersTotal(void);
 
-#define ASHEN_MEDAL_COUNT 68
+#define ASHEN_MEDAL_COUNT 69
 
 static bool32 AshenMedalTools(void)
 {
@@ -112,6 +114,7 @@ static bool32 AshenMedalEarned(u32 i)
     case 65: return AshenGrottoFoundMask() == 0x1FF;
     case 66: return (VarGet(VAR_ASHEN_CREW) >> 14) & 1;
     case 67: return (VarGet(VAR_ASHEN_SCHOOL) >> 14) & 1;
+    case 68: return AshenNewcomersCount() == AshenNewcomersTotal();
     }
     return FALSE;
 }

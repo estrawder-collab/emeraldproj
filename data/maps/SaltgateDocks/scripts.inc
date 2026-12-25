@@ -1479,15 +1479,19 @@ SaltgateDocks_EventScript_Hawser::
 	setvar VAR_0x8008, 0            @ kinds caught
 	setvar VAR_0x800A, 255          @ the first kind not caught whose home the story has opened
 	getcaughtmon SPECIES_BOLLERMIT
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown0      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss0
 	getcaughtmon SPECIES_VOLEMBER
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown1      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss1
 	getcaughtmon SPECIES_STRAWISP
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown2      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss2
 	getcaughtmon SPECIES_TOPIARCHIN
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown3      @ or the form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss3
 	getcaughtmon SPECIES_VITRELK
@@ -1701,6 +1705,20 @@ SaltgateDocks_EventScript_HawserRumour23::
 
 SaltgateDocks_EventScript_HawserAll::
 	msgbox SaltgateDocks_Text_HawserAll, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 3
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCoda
+	msgbox SaltgateDocks_Text_HawserThanks, MSGBOX_DEFAULT
+	giveitem ITEM_OVAL_CHARM
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserBagFull
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 3
+	special AshenBitSet
+	goto SaltgateDocks_EventScript_HawserCoda
+
+SaltgateDocks_EventScript_HawserBagFull::
+	call Common_EventScript_ShowBagIsFull
 	goto SaltgateDocks_EventScript_HawserCoda
 
 SaltgateDocks_EventScript_HawserCoda::
@@ -1869,6 +1887,22 @@ SaltgateDocks_EventScript_HawserMiss23::
 SaltgateDocks_EventScript_HawserReturn::
 	return
 
+SaltgateDocks_EventScript_HawserGrown0::
+	getcaughtmon SPECIES_CAPSTANCER
+	return
+
+SaltgateDocks_EventScript_HawserGrown1::
+	getcaughtmon SPECIES_MARMOLDER
+	return
+
+SaltgateDocks_EventScript_HawserGrown2::
+	getcaughtmon SPECIES_STUBBLAZE
+	return
+
+SaltgateDocks_EventScript_HawserGrown3::
+	getcaughtmon SPECIES_MAZEQUILL
+	return
+
 SaltgateDocks_Text_HawserIntro:
 	.string "Forty years I've made boats fast\n"
 	.string "to this bollard. Now I count them\l"
@@ -1911,6 +1945,16 @@ SaltgateDocks_Text_HawserAll:
 	.string "Forty years I logged boats. Never\n"
 	.string "thought the best page would be\l"
 	.string "about crabs.$"
+
+SaltgateDocks_Text_HawserThanks:
+	.string "HAWSER: A full book wants paying\n"
+	.string "for. Here. OLD GIDEON at the\l"
+	.string "farmhouse nursery carved it the\l"
+	.string "day his first egg hatched after\l"
+	.string "the ASHFALL.\p"
+	.string "Keep it about you and his pens\n"
+	.string "fill faster. There ought to be\l"
+	.string "more of the new ones, not fewer.$"
 
 SaltgateDocks_Text_HawserBurn:
 	.string "HAWSER: They burned the CORE and\n"

@@ -6790,4 +6790,20 @@ static const struct SpriteFrameImage sPicTable_Pingler[] = {
     overworld_ascending_frames(gObjectEventPic_Pingler, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Capstancer[] = {
+    overworld_ascending_frames(gObjectEventPic_Capstancer, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Marmolder[] = {
+    overworld_ascending_frames(gObjectEventPic_Marmolder, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Stubblaze[] = {
+    overworld_ascending_frames(gObjectEventPic_Stubblaze, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Mazequill[] = {
+    overworld_ascending_frames(gObjectEventPic_Mazequill, 4, 4),
+};
+
 #endif //OW_POKEMON_OBJECT_EVENTS

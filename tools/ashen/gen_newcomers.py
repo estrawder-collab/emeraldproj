@@ -10,13 +10,17 @@ grass where BOLLERMIT lives) and talks about them:
   - then, and on every later talk: how many kinds you have CAUGHT, and a rumour about the first kind you have not caught
     whose home the story has opened (he describes the creature and says where; no species names, so a rename changes
     nothing here);
-  - every open kind caught: "that's every one the boats have brought word of"; all of them: the last page of his book;
+  - every open kind caught: "that's every one the boats have brought word of"; all of them: the last page of his book
+    and, once, his thanks: the OVAL CHARM (VAR_ASHEN_TOGGLES bit 3 = given). A kind counts as caught when its first
+    form OR the form it grows into is in the POKeDEX (an evolved form is not a kind of its own);
   - after the Requiem one more line for the BURN or the SEAL.
 What is caught is read from the POKeDEX (getcaughtmon) and what is open from VAR_ASHEN_STORY, so nothing can get out of
 step; the one saved bit is a spare bit of a var that is in every save already (no save layout change).
 
 ADDING A SPECIES: give it a row in KINDS (story value from which its home can be reached, the rumour) and re-run; the
-script refuses to run while a Cinderhall original of include/constants/species.h has no row.
+script refuses to run while a Cinderhall original of include/constants/species.h has no row. An EVOLVED form
+(`evolves_from=` in its tools/ashen/species/<name>/species.py) needs no row: it belongs to its first form's kind.
+The kinds are also written to src/data/ashen_newcomers.h for src/ashen_newcomers.c (the FIELD JOURNAL's count, the medal).
 Run it after gen_saltgate.py / gen_halls.py (they rewrite SALTGATE's people); then tools/ashen/check_text.py.
 The script sits between `@ >>> newcomers` / `@ <<< newcomers` in data/maps/SaltgateDocks/scripts.inc.
 """
@@ -100,12 +104,27 @@ ALL = ['HAWSER: That\'s the lot. Every new kind in my book, and your name beside
 BURN = ['HAWSER: They burned the CORE and the new ones never flinched. Born out of worse, I suppose.']
 SEAL = ['HAWSER: The CORE\'s sealed and folk are coming home. The new ones aren\'t leaving, mind.',
         'Good. They were here when nobody else was.']
+THANKS = ['HAWSER: A full book wants paying for. Here. OLD GIDEON at the farmhouse nursery carved it the day his first egg hatched after the ASHFALL.',
+          'Keep it about you and his pens fill faster. There ought to be more of the new ones, not fewer.']
 MET = ('VAR_ASHEN_TOGGLES', 2)        # a spare bit of a var every save already has
+PAID = ('VAR_ASHEN_TOGGLES', 3)       # the next one: his thanks for a full book has been given
+
+
+def evolved():
+    """{first form: the form it grows into}, read from the species' data files"""
+    import glob, importlib.util
+    out = {}
+    for f in sorted(glob.glob('tools/ashen/species/*/species.py')):
+        spec = importlib.util.spec_from_file_location('sp', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        if m.SPECIES.get('evolves_from'): out[m.SPECIES['evolves_from'][0]] = m.SPECIES['const']
+    return out
 
 
 def originals():
-    """every Cinderhall original, in id order"""
-    return re.findall(r'^\s*SPECIES_(\w+),\s*// Ashen Requiem: .*\(Cinderhall original\)', open('include/constants/species.h').read(), flags=re.M)
+    """every Cinderhall KIND, in id order: the originals that are not the grown form of another one"""
+    grown = set(evolved().values())
+    return [o for o in re.findall(r'^\s*SPECIES_(\w+),\s*// Ashen Requiem: .*\(Cinderhall original\)', open('include/constants/species.h').read(), flags=re.M)
+            if o not in grown]
 
 
 def place():
@@ -159,9 +178,11 @@ def main():
 	setvar VAR_0x8008, 0            @ kinds caught
 	setvar VAR_0x800A, %(NONE)d          @ the first kind not caught whose home the story has opened
 ''' % {'S': S, 'NONE': NONE}
+    EVO = evolved()
     for i, (sp, story, _) in enumerate(KINDS):
-        b += '''	getcaughtmon SPECIES_%(sp)s
-	call_if_eq VAR_RESULT, TRUE, %(S)sCaught
+        b += '\tgetcaughtmon SPECIES_%s\n' % sp
+        if sp in EVO: b += '\tcall_if_eq VAR_RESULT, FALSE, %sGrown%d      @ or the form it grows into\n' % (S, i)
+        b += '''	call_if_eq VAR_RESULT, TRUE, %(S)sCaught
 	call_if_eq VAR_RESULT, FALSE, %(S)sMiss%(i)d
 ''' % {'S': S, 'sp': sp, 'i': i}
     b += met % 'Test' + '''	goto_if_eq VAR_RESULT, FALSE, %(S)sIntro
@@ -188,8 +209,17 @@ def main():
     for i in range(N): b += '\tgoto_if_eq VAR_0x800A, %d, %sRumour%d\n' % (i, S, i)
     b += '\tmsgbox %sNoneYet, MSGBOX_DEFAULT\n\tgoto %sCoda\n\n' % (T, S)
     for i in range(N): b += '%sRumour%d::\n\tmsgbox %sRumour%d, MSGBOX_DEFAULT\n\tgoto %sCoda\n\n' % (S, i, T, i, S)
+    paid = '\tsetvar VAR_0x8005, %s\n\tsetvar VAR_0x8004, %d\n\tspecial AshenBit%%s\n' % PAID
     b += '''%(S)sAll::
 	msgbox %(T)sAll, MSGBOX_DEFAULT
+''' % {'S': S, 'T': T} + paid % 'Test' + '''	goto_if_eq VAR_RESULT, TRUE, %(S)sCoda
+	msgbox %(T)sThanks, MSGBOX_DEFAULT
+	giveitem ITEM_OVAL_CHARM
+	goto_if_eq VAR_RESULT, FALSE, %(S)sBagFull
+''' % {'S': S, 'T': T} + paid % 'Set' + '''	goto %(S)sCoda
+
+%(S)sBagFull::
+	call Common_EventScript_ShowBagIsFull
 	goto %(S)sCoda
 
 %(S)sCoda::
@@ -218,11 +248,21 @@ def main():
         if story: b += '\tgoto_if_lt VAR_ASHEN_STORY, %d, %sReturn\n' % (story, S)
         b += '\tsetvar VAR_0x800A, %d\n\treturn\n\n' % i
     b += '%sReturn::\n\treturn\n\n' % S
+    for i, (sp, story, _) in enumerate(KINDS):
+        if sp in EVO: b += '%sGrown%d::\n\tgetcaughtmon SPECIES_%s\n\treturn\n\n' % (S, i, EVO[sp])
     b += text(T + 'Intro', INTRO) + text(T + 'Already', ALREADY) + text(T + 'NoneCaught', NONE_CAUGHT) + text(T + 'Count', COUNT)
-    b += text(T + 'NoneYet', NONE_YET) + text(T + 'All', ALL) + text(T + 'Burn', BURN) + text(T + 'Seal', SEAL)
+    b += text(T + 'NoneYet', NONE_YET) + text(T + 'All', ALL) + text(T + 'Thanks', THANKS) + text(T + 'Burn', BURN) + text(T + 'Seal', SEAL)
     for i, (sp, story, paras) in enumerate(KINDS): b += text(T + 'Rumour%d' % i, paras)
     put_block(b)
-    print('HAWSER written: %d kinds' % N)
+    h = ('// Ashen Requiem: the Cinderhall kinds HAWSER logs (tools/ashen/gen_newcomers.py): { first form, the form it grows into }\n'
+         'static const u16 sAshenNewcomerKinds[][2] =\n{\n'
+         + ''.join('    {SPECIES_%s, %s},\n' % (sp, 'SPECIES_' + EVO[sp] if sp in EVO else 'SPECIES_NONE') for sp, _, _ in KINDS) + '};\n')
+    open('src/data/ashen_newcomers.h', 'w').write(h)
+    p = 'data/specials.inc'; t = open(p).read()
+    if 'AshenNewcomersCaught' not in t:
+        t = t.replace('\tdef_special AshenLedgerCount\n', '\tdef_special AshenLedgerCount\n\tdef_special AshenNewcomersCaught\n', 1)
+        assert 'AshenNewcomersCaught' in t; open(p, 'w').write(t)
+    print('HAWSER written: %d kinds, %d of them with a grown form' % (N, len(EVO)))
 
 
 if __name__ == '__main__':

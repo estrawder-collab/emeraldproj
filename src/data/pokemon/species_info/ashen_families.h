@@ -427,6 +427,7 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // a fox: it keeps an eye on you from the stubble
         .levelUpLearnset = sStrawispLevelUpLearnset,
         .teachableLearnset = sStrawispTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 34, SPECIES_STUBBLAZE}),
     },
 
     [SPECIES_VITRELK] =
@@ -642,6 +643,7 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // it is drawn to anything warm: it comes up to you
         .levelUpLearnset = sVolemberLevelUpLearnset,
         .teachableLearnset = sVolemberTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_MARMOLDER}),
     },
 
     [SPECIES_BOLLERMIT] =
@@ -713,6 +715,7 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // grumpy: it scuttles after whoever walks on its quay, and never fast
         .levelUpLearnset = sBollermitLevelUpLearnset,
         .teachableLearnset = sBollermitTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 22, SPECIES_CAPSTANCER}),
     },
 
     [SPECIES_STOKROAK] =
@@ -1345,6 +1348,7 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // shy: it trundles off, hedge and all
         .levelUpLearnset = sTopiarchinLevelUpLearnset,
         .teachableLearnset = sTopiarchinTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_MAZEQUILL}),
     },
 
     [SPECIES_SCARABLOOM] =
@@ -1696,6 +1700,285 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // drawn to any light in dark water, and you are carrying one
         .levelUpLearnset = sPinglerLevelUpLearnset,
         .teachableLearnset = sPinglerTeachableLearnset,
+    },
+
+    [SPECIES_CAPSTANCER] =
+    {
+        .baseHP        = 85,
+        .baseAttack    = 115,
+        .baseDefense   = 130,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 85,
+        .types = MON_TYPES(TYPE_WATER, TYPE_STEEL),
+        .catchRate = 60,
+        .expYield = 178,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_3),
+        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_STICKY_HOLD, ABILITY_TOUGH_CLAWS },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Capstancer"),
+        .cryId = CRY_CAPSTANCER,
+        .natDexNum = NATIONAL_DEX_CAPSTANCER,
+        .categoryName = _("Capstan"),
+        .height = 11,
+        .weight = 1650,
+        .description = COMPOUND_STRING(
+            "When a storm blows in, it ropes itself\n"
+            "to the quay and holds SALTGATE's boats\n"
+            "all night. One claw has rusted into the\n"
+            "shape of an anchor. It likes that claw."),
+        .pokemonScale = 290,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Capstancer,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 18),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_H_SLIDE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Capstancer,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Capstancer,
+        .shinyPalette = gMonShinyPalette_Capstancer,
+        .iconSprite = gMonIcon_Capstancer,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(2, 7, SHADOW_SIZE_L)
+        FOOTPRINT(Capstancer)
+        OVERWORLD(
+            sPicTable_Capstancer,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_BUG,
+            sAnimTable_Following,
+            gOverworldPalette_Capstancer,
+            gShinyOverworldPalette_Capstancer
+        )
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // grumpier than BOLLERMIT, and no faster
+        .levelUpLearnset = sCapstancerLevelUpLearnset,
+        .teachableLearnset = sCapstancerTeachableLearnset,
+    },
+
+    [SPECIES_MARMOLDER] =
+    {
+        .baseHP        = 95,
+        .baseAttack    = 95,
+        .baseDefense   = 80,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
+        .catchRate = 75,
+        .expYield = 175,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_WHITE_SMOKE, ABILITY_FLAME_BODY, ABILITY_GUTS },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Marmolder"),
+        .cryId = CRY_MARMOLDER,
+        .natDexNum = NATIONAL_DEX_MARMOLDER,
+        .categoryName = _("Stoker"),
+        .height = 10,
+        .weight = 380,
+        .description = COMPOUND_STRING(
+            "It banks a coal in its tail the way the\n"
+            "rail stokers banked a firebox, and the\n"
+            "coal has not gone out since the ASHFALL.\n"
+            "It folds its arms at anyone it doubts."),
+        .pokemonScale = 380,
+        .pokemonOffset = 9,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Marmolder,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_JUMPS_SMALL,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Marmolder,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 4,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_Marmolder,
+        .shinyPalette = gMonShinyPalette_Marmolder,
+        .iconSprite = gMonIcon_Marmolder,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(-3, 10, SHADOW_SIZE_L)
+        FOOTPRINT(Marmolder)
+        OVERWORLD(
+            sPicTable_Marmolder,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Marmolder,
+            gShinyOverworldPalette_Marmolder
+        )
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // it stands its ground, arms folded, and looks you over
+        .levelUpLearnset = sMarmolderLevelUpLearnset,
+        .teachableLearnset = sMarmolderTeachableLearnset,
+    },
+
+    [SPECIES_STUBBLAZE] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 65,
+        .baseDefense   = 65,
+        .baseSpeed     = 120,
+        .baseSpAttack  = 120,
+        .baseSpDefense = 85,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_FIRE),
+        .catchRate = 45,
+        .expYield = 184,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_CHLOROPHYLL, ABILITY_FLASH_FIRE, ABILITY_MAGICIAN },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Stubblaze"),
+        .cryId = CRY_STUBBLAZE,
+        .natDexNum = NATIONAL_DEX_STUBBLAZE,
+        .categoryName = _("Stubble Fire"),
+        .height = 13,
+        .weight = 210,
+        .description = COMPOUND_STRING(
+            "Farmers once burned the stubble after\n"
+            "harvest. Nobody does now, so at dusk it\n"
+            "walks the dead fields itself, and the\n"
+            "fire follows its tail and never spreads."),
+        .pokemonScale = 270,
+        .pokemonOffset = 2,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Stubblaze,
+        .frontPicSize = MON_COORDS_SIZE(48, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_H_JUMPS,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Stubblaze,
+        .backPicSize = MON_COORDS_SIZE(48, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Stubblaze,
+        .shinyPalette = gMonShinyPalette_Stubblaze,
+        .iconSprite = gMonIcon_Stubblaze,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(2, 9, SHADOW_SIZE_M)
+        FOOTPRINT(Stubblaze)
+        OVERWORLD(
+            sPicTable_Stubblaze,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Stubblaze,
+            gShinyOverworldPalette_Stubblaze
+        )
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // it watches you across the field and does not come closer
+        .levelUpLearnset = sStubblazeLevelUpLearnset,
+        .teachableLearnset = sStubblazeTeachableLearnset,
+    },
+
+    [SPECIES_MAZEQUILL] =
+    {
+        .baseHP        = 105,
+        .baseAttack    = 105,
+        .baseDefense   = 125,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_GROUND),
+        .catchRate = 45,
+        .expYield = 180,
+        .evYield_HP = 1,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_ROUGH_SKIN, ABILITY_SAP_SIPPER, ABILITY_SEED_SOWER },
+        .bodyColor = BODY_COLOR_GREEN,
+        .speciesName = _("Mazequill"),
+        .cryId = CRY_MAZEQUILL,
+        .natDexNum = NATIONAL_DEX_MAZEQUILL,
+        .categoryName = _("Hedge Maze"),
+        .height = 11,
+        .weight = 950,
+        .description = COMPOUND_STRING(
+            "The burnt hedge on its back grew in\n"
+            "again, and it clips the paths itself.\n"
+            "Small creatures that lose their way in\n"
+            "the maze are walked out, very politely."),
+        .pokemonScale = 350,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Mazequill,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 16),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 16),
+        ),
+        .frontAnimId = ANIM_SHRINK_GROW_VIBRATE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Mazequill,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_Mazequill,
+        .shinyPalette = gMonShinyPalette_Mazequill,
+        .iconSprite = gMonIcon_Mazequill,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(1, 8, SHADOW_SIZE_L)
+        FOOTPRINT(Mazequill)
+        OVERWORLD(
+            sPicTable_Mazequill,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Mazequill,
+            gShinyOverworldPalette_Mazequill
+        )
+        .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // calm: it looks up from its clipping and goes back to it
+        .levelUpLearnset = sMazequillLevelUpLearnset,
+        .teachableLearnset = sMazequillTeachableLearnset,
     },
 
 #ifdef __INTELLISENSE__

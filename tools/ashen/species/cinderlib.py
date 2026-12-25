@@ -199,6 +199,29 @@ def move_under(grid, mask, dx, dy, clip=None):
         if out[ny][nx] == 0: out[ny][nx] = v
     return out
 
+def flare(grid, colours, into=(0,), rows=None, cols=None):
+    """a copy in which every pixel of a flame colour grows one pixel upwards, where the pixel above is see-through or
+    one of the numbers in `into` (a second frame for anything that burns); rows / cols = inclusive ranges"""
+    H, W = len(grid), len(grid[0])
+    r0, r1 = rows if rows else (1, H - 1); c0, c1 = cols if cols else (0, W - 1)
+    out = [row[:] for row in grid]
+    for y in range(max(r0, 1), r1 + 1):
+        for x in range(c0, c1 + 1):
+            if grid[y][x] in colours and grid[y - 1][x] in into: out[y - 1][x] = grid[y][x]
+    return out
+
+def best_icon(grid, pal, force_dark=(1,)):
+    """the shared menu-icon palette (0-5) that draws this small picture best: (k, grid in that palette).
+    Indices in force_dark go to the icon palette's darkest colour (the outline)."""
+    best = None
+    used = sorted(set(v for row in grid for v in row if v))
+    for k in range(6):
+        t = icon_palette(k); labs = [lab(c) for c in t]
+        dark = min(range(1, 16), key=lambda i: labs[i][0])
+        err = sum(min(d2(labs[i], lab(pal[v - 1])) for i in range(1, 16)) * sum(row.count(v) for row in grid) for v in used)
+        if best is None or err < best[0]: best = (err, k, fit(grid, pal, t, force={v: dark for v in force_dark}))
+    return best[1], best[2]
+
 def mirror(art):
     """hand-drawn art given as its left half and middle column -> the whole picture"""
     return '\n'.join(r + r[-2::-1] for r in art.strip('\n').split('\n'))

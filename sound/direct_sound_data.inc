@@ -8882,6 +8882,30 @@ Cry_Pingler:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/pingler.bin"
 .endif
+
+	.align 2
+Cry_Capstancer:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/capstancer.bin"
+.endif
+
+	.align 2
+Cry_Marmolder:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/marmolder.bin"
+.endif
+
+	.align 2
+Cry_Stubblaze:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/stubblaze.bin"
+.endif
+
+	.align 2
+Cry_Mazequill:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mazequill.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

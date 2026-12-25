@@ -86,6 +86,8 @@ MEDALS = [
     # rounds 32-33
     ('NIGHT CREW', 'Get all six night-crew signatures.', '(VarGet(VAR_ASHEN_CREW) >> 14) & 1'),
     ('GRADUATE', 'Pass all six night-school lessons.', '(VarGet(VAR_ASHEN_SCHOOL) >> 14) & 1'),
+    # Build 47: the Cinderhall originals
+    ('MOORING BOOK', 'Catch every new kind for HAWSER.', 'AshenNewcomersCount() == AshenNewcomersTotal()'),
 ]
 
 
@@ -103,6 +105,8 @@ def c_source():
 #include "constants/vars.h"
 
 u32 AshenGrottoFoundMask(void);
+u32 AshenNewcomersCount(void);
+u32 AshenNewcomersTotal(void);
 
 #define ASHEN_MEDAL_COUNT %d
 
