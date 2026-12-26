@@ -8,10 +8,14 @@ the cantor. SISTER MAELIS keeps her own sprite.
 
 Art: tools/ashen/robe_art/build.py (run in that folder; copy ashen_robe*.png / .pal into graphics/object_events/).
 
+Battle pictures: tools/ashen/robe_art/robe_pics.py draws ashen_cov_acolyte / _acolyte_f / _kindler; this script registers
+them (TRAINER_PIC_ASHEN_COV_*) and points every robed trainer at one (bosses with their own portrait keep it). Trainer
+generators write vanilla pictures back, so re-run this after them (and after gen_npc_portraits.py).
+
 Re-runnable. Map generators write their own graphics ids back, so RE-RUN THIS AFTER any generator that rewrites one of
 the maps below (like gen_cast_sprites.py / gen_npc_portraits.py). Art: graphics/object_events/pics/people/ashen_robe*.png.
 """
-import json, os
+import json, os, re
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
@@ -49,6 +53,90 @@ DRESS = {
 }
 
 
+PICS = ('COV_ACOLYTE', 'COV_ACOLYTE_F', 'COV_KINDLER')  # graphics/trainers/front_pics/ashen_cov_*.png (robe_art/robe_pics.py)
+
+
+def camel(k):
+    return ''.join(w.capitalize() for w in k.split('_'))
+
+
+def register_pics():
+    p = 'include/constants/trainers.h'
+    s = open(p).read()
+    add = ''.join('    TRAINER_PIC_ASHEN_%s,\n' % k for k in PICS if 'TRAINER_PIC_ASHEN_%s,' % k not in s)
+    if add:
+        s = s.replace('    TRAINER_PIC_COUNT,\n', add + '    TRAINER_PIC_COUNT,\n', 1)
+        open(p, 'w').write(s)
+    p = 'src/data/graphics/trainers.h'
+    s = open(p).read()
+    decl = rows = ''
+    for k in PICS:
+        if 'gTrainerFrontPic_Ashen%s[]' % camel(k) in s:
+            continue
+        decl += ('const u32 gTrainerFrontPic_Ashen%s[] = INCGFX_U32("graphics/trainers/front_pics/ashen_%s.png", ".4bpp.smol");\n'
+                 'const u16 gTrainerPalette_Ashen%s[] = INCGFX_U16("graphics/trainers/front_pics/ashen_%s.png", ".gbapal");\n'
+                 % (camel(k), k.lower(), camel(k), k.lower()))
+        rows += ('    [TRAINER_PIC_ASHEN_%s] =\n    {\n        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Ashen%s, gTrainerPalette_Ashen%s),\n    },\n'
+                 % (k, camel(k), camel(k)))
+    if decl:
+        a = 'const u32 gTrainerFrontPic_SalonMaidenAnabel[]'
+        assert s.count(a) == 1
+        s = s.replace(a, '// Ashen Requiem: the COVENANT\'s grey robes (tools/ashen/gen_covenant_robes.py)\n' + decl + a)
+        a = '    [TRAINER_PIC_SALON_MAIDEN_ANABEL] =\n'
+        assert s.count(a) == 1
+        s = s.replace(a, rows + a)
+        open(p, 'w').write(s)
+
+
+def point_trainers():
+    """every robed trainer gets a robe picture: women the female acolyte, men the acolyte, a rank the kindler.
+    Bosses with a portrait of their own (Pic: Ashen <Name>) keep it."""
+    alias = dict(re.findall(r'#define (TRAINER_\w+)\s+(TRAINER_\w+)', open('include/constants/opponents.h').read()))
+    def res(t):
+        while t in alias:
+            t = alias[t]
+        return t
+    p = 'src/data/trainers.party'
+    party = open(p).read()
+    done = 0
+    for mp, people in DRESS.items():
+        m = json.load(open(f'data/maps/{mp}/map.json'))
+        scr = open(f'data/maps/{mp}/scripts.inc').read()
+        for o in m['object_events']:
+            lid = o.get('local_id')
+            if lid not in people:
+                continue
+            i = scr.find('\n' + o['script'] + ':')
+            if i < 0:
+                continue
+            j = re.search(r'\n\w+::?\n', scr[i + 2:])
+            body = scr[i:i + 2 + (j.start() if j else 800)]
+            t = re.findall(r'trainerbattle\w*\s+(TRAINER_\w+)', body)
+            if not t:
+                continue
+            tr = res(t[0])
+            mb = re.search(r'=== %s ===\n((?:(?!===).*\n)*)' % tr, party)
+            if not mb:
+                continue
+            block = mb.group(1)
+            pic = re.search(r'\nPic: (.*)|^Pic: (.*)', block)
+            cur = (pic.group(1) or pic.group(2)) if pic else ''
+            if cur.startswith('Ashen') and not cur.startswith('Ashen Cov'):
+                continue  # a boss's own portrait
+            if people[lid] == RANK:
+                want = 'Ashen Cov Kindler'
+            elif re.search(r'Gender: Female', block):
+                want = 'Ashen Cov Acolyte F'
+            else:
+                want = 'Ashen Cov Acolyte'
+            nb = re.sub(r'(^|\n)Pic: [^\n]*', r'\1Pic: ' + want, block, count=1)
+            if nb != block:
+                party = party[:mb.start(1)] + nb + party[mb.end(1):]
+                done += 1
+    open(p, 'w').write(party)
+    print(done, 'trainers given robe pictures')
+
+
 def main():
     changed = 0
     for mp, people in DRESS.items():
@@ -68,6 +156,8 @@ def main():
             json.dump(m, f, indent=2)
             f.write('\n')
     print(changed, 'objects dressed')
+    register_pics()
+    point_trainers()
 
 
 if __name__ == '__main__':

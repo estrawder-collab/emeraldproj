@@ -244,7 +244,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_GRUNT_PETALBURG_WOODS ===
 Name: CINDRA
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -406,7 +406,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_GRUNT_RUSTURF_TUNNEL ===
 Name: ASHBY
 Class: Pokemaniac
-Pic: Pokemaniac
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -478,7 +478,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_GRUNT_MUSEUM_1 ===
 Name: EMBERT
 Class: Pokemaniac
-Pic: Pokemaniac
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -557,7 +557,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_GRUNT_MT_PYRE_2 ===
 Name: EMBER
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -575,7 +575,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 === TRAINER_GRUNT_MT_PYRE_3 ===
 Name: SOOT
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -734,7 +734,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 === TRAINER_ZANDER ===
 Name: ZANDER
 Class: Black Belt
-Pic: Black Belt
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -752,7 +752,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_SHELLY_WEATHER_INSTITUTE ===
 Name: ASHA
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -916,7 +916,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 === TRAINER_LEAH ===
 Name: LEAH
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -977,7 +977,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_FELIX ===
 Name: ASHA
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -1686,7 +1686,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_BRAXTON ===
 Name: CINDER
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -1709,7 +1709,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_VINCENT ===
 Name: BRISK
 Class: Kindler
-Pic: Kindler
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -1731,7 +1731,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_LEROY ===
 Name: ADA
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -2067,7 +2067,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_KEIRA ===
 Name: MAGDA
 Class: Kindler
-Pic: Kindler
+Pic: Ashen Cov Kindler
 Gender: Female
 Music: Intense
 Double Battle: No
@@ -2273,7 +2273,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_MICHELLE ===
 Name: BRAND
 Class: Black Belt
-Pic: Black Belt
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -2317,7 +2317,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_JULIE ===
 Name: MARL
 Class: Ruin Maniac
-Pic: Ruin Maniac
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -2692,7 +2692,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 === TRAINER_CINDY_2 ===
 Name: CASS
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -3184,7 +3184,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_MARK ===
 Name: MARK
 Class: Pokemaniac
-Pic: Pokemaniac
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Suspicious
 Double Battle: No
@@ -3313,7 +3313,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_DOMINIK ===
 Name: FINCH
 Class: Sailor
-Pic: Sailor
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Male
 Double Battle: No
@@ -3335,7 +3335,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_DOUGLAS ===
 Name: WICK
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -3832,7 +3832,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_DUDLEY ===
 Name: OREN
 Class: Black Belt
-Pic: Black Belt
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -4888,7 +4888,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 === TRAINER_BRENT ===
 Name: TALLOW
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -9941,7 +9941,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_CEDRIC ===
 Name: PYRE
 Class: Kindler
-Pic: Kindler
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -9963,7 +9963,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_IRENE ===
 Name: HUSH
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -12215,7 +12215,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_DAVIS ===
 Name: SOOTH
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -12926,7 +12926,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: ASHE
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -16804,7 +16804,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_KYRA ===
 Name: VESTA
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -19253,7 +19253,7 @@ EVs: 252 Atk / 4 Def / 252 Spe
 === TRAINER_SPENSER ===
 Name: HESTA
 Class: Hex Maniac
-Pic: Hex Maniac
+Pic: Ashen Cov Acolyte F
 Gender: Female
 Music: Suspicious
 Double Battle: No
@@ -19333,7 +19333,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_NOLAND ===
 Name: CORM
 Class: Black Belt
-Pic: Black Belt
+Pic: Ashen Cov Acolyte
 Gender: Male
 Music: Intense
 Double Battle: No

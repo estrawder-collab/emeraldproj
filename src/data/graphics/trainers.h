@@ -319,6 +319,13 @@ const u32 gTrainerFrontPic_AshenSelwyn[] = INCGFX_U32("graphics/trainers/front_p
 const u16 gTrainerPalette_AshenSelwyn[] = INCGFX_U16("graphics/trainers/front_pics/ashen_selwyn.png", ".gbapal");
 const u32 gTrainerFrontPic_AshenVale[] = INCGFX_U32("graphics/trainers/front_pics/ashen_vale.png", ".4bpp.smol");
 const u16 gTrainerPalette_AshenVale[] = INCGFX_U16("graphics/trainers/front_pics/ashen_vale.png", ".gbapal");
+// Ashen Requiem: the COVENANT's grey robes (tools/ashen/gen_covenant_robes.py)
+const u32 gTrainerFrontPic_AshenCovAcolyte[] = INCGFX_U32("graphics/trainers/front_pics/ashen_cov_acolyte.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenCovAcolyte[] = INCGFX_U16("graphics/trainers/front_pics/ashen_cov_acolyte.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenCovAcolyteF[] = INCGFX_U32("graphics/trainers/front_pics/ashen_cov_acolyte_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenCovAcolyteF[] = INCGFX_U16("graphics/trainers/front_pics/ashen_cov_acolyte_f.png", ".gbapal");
+const u32 gTrainerFrontPic_AshenCovKindler[] = INCGFX_U32("graphics/trainers/front_pics/ashen_cov_kindler.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenCovKindler[] = INCGFX_U16("graphics/trainers/front_pics/ashen_cov_kindler.png", ".gbapal");
 const u32 gTrainerFrontPic_SalonMaidenAnabel[] = INCGFX_U32("graphics/trainers/front_pics/salon_maiden_anabel.png", ".4bpp.smol");
 const u16 gTrainerPalette_SalonMaidenAnabel[] = INCGFX_U16("graphics/trainers/front_pics/salon_maiden_anabel.png", ".gbapal");
 
@@ -1156,6 +1163,18 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ASHEN_VALE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenVale, gTrainerPalette_AshenVale),
+    },
+    [TRAINER_PIC_ASHEN_COV_ACOLYTE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenCovAcolyte, gTrainerPalette_AshenCovAcolyte),
+    },
+    [TRAINER_PIC_ASHEN_COV_ACOLYTE_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenCovAcolyteF, gTrainerPalette_AshenCovAcolyteF),
+    },
+    [TRAINER_PIC_ASHEN_COV_KINDLER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenCovKindler, gTrainerPalette_AshenCovKindler),
     },
     [TRAINER_PIC_SALON_MAIDEN_ANABEL] =
     {
