@@ -326,6 +326,9 @@ const u32 gTrainerFrontPic_AshenCovAcolyteF[] = INCGFX_U32("graphics/trainers/fr
 const u16 gTrainerPalette_AshenCovAcolyteF[] = INCGFX_U16("graphics/trainers/front_pics/ashen_cov_acolyte_f.png", ".gbapal");
 const u32 gTrainerFrontPic_AshenCovKindler[] = INCGFX_U32("graphics/trainers/front_pics/ashen_cov_kindler.png", ".4bpp.smol");
 const u16 gTrainerPalette_AshenCovKindler[] = INCGFX_U16("graphics/trainers/front_pics/ashen_cov_kindler.png", ".gbapal");
+// Ashen Requiem: the COVENANT's grey robes (tools/ashen/gen_covenant_robes.py)
+const u32 gTrainerFrontPic_AshenCovKindlerF[] = INCGFX_U32("graphics/trainers/front_pics/ashen_cov_kindler_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_AshenCovKindlerF[] = INCGFX_U16("graphics/trainers/front_pics/ashen_cov_kindler_f.png", ".gbapal");
 const u32 gTrainerFrontPic_SalonMaidenAnabel[] = INCGFX_U32("graphics/trainers/front_pics/salon_maiden_anabel.png", ".4bpp.smol");
 const u16 gTrainerPalette_SalonMaidenAnabel[] = INCGFX_U16("graphics/trainers/front_pics/salon_maiden_anabel.png", ".gbapal");
 
@@ -1175,6 +1178,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ASHEN_COV_KINDLER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenCovKindler, gTrainerPalette_AshenCovKindler),
+    },
+    [TRAINER_PIC_ASHEN_COV_KINDLER_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AshenCovKindlerF, gTrainerPalette_AshenCovKindlerF),
     },
     [TRAINER_PIC_SALON_MAIDEN_ANABEL] =
     {

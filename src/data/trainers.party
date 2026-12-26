@@ -1709,7 +1709,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_VINCENT ===
 Name: BRISK
 Class: Kindler
-Pic: Ashen Cov Acolyte
+Pic: Ashen Cov Kindler
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -2067,7 +2067,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_KEIRA ===
 Name: MAGDA
 Class: Kindler
-Pic: Ashen Cov Kindler
+Pic: Ashen Cov Kindler F
 Gender: Female
 Music: Intense
 Double Battle: No

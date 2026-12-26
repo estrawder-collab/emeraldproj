@@ -6,10 +6,10 @@ they wore borrowed Hex Maniac / Pokemaniac / Black Belt sprites. OBJ_EVENT_GFX_A
 and file, OBJ_EVENT_GFX_ASHEN_ROBE_RANK (an ember stole as well) the named ranks: heralds, sisters, keepers, kindlers,
 the cantor. SISTER MAELIS keeps her own sprite.
 
-Art: tools/ashen/robe_art/build.py (run in that folder; copy ashen_robe*.png / .pal into graphics/object_events/).
-
-Battle pictures: tools/ashen/robe_art/robe_pics.py draws ashen_cov_acolyte / _acolyte_f / _kindler; this script registers
-them (TRAINER_PIC_ASHEN_COV_*) and points every robed trainer at one (bosses with their own portrait keep it). Trainer
+Art: tools/ashen/robe_art/robe_drafts.py (from the owner's AI-generator drafts in robe_art/drafts/) writes the two map
+sheets, the palette and the battle pictures ashen_cov_acolyte / _acolyte_f / _kindler (bearded) / _kindler_f; this script
+registers them (TRAINER_PIC_ASHEN_COV_*) and points every robed trainer at one: women the female acolyte, men the acolyte,
+ranks the kindler by gender (bosses with their own portrait keep it). Trainer
 generators write vanilla pictures back, so re-run this after them (and after gen_npc_portraits.py).
 
 Re-runnable. Map generators write their own graphics ids back, so RE-RUN THIS AFTER any generator that rewrites one of
@@ -48,12 +48,12 @@ DRESS = {
     'HalcyonBreakwater': {'LOCALID_BREAKWATER_FINCH': ROBE, 'LOCALID_BREAKWATER_WICK': ROBE,
                           'LOCALID_BREAKWATER_ODO': RANK},
     'HalcyonNorthStrand': {'LOCALID_CAMP_PYRE': ROBE, 'LOCALID_CAMP_HUSH': ROBE, 'LOCALID_CAMP_SELWYN': RANK},
-    'CoolingStack_Base': {'LOCALID_STACK_BRISK': ROBE, 'LOCALID_STACK_ADA': ROBE},
+    'CoolingStack_Base': {'LOCALID_STACK_BRISK': RANK, 'LOCALID_STACK_ADA': ROBE},
     'CoolingStack_Top': {'LOCALID_STACK_MAGDA': RANK},
 }
 
 
-PICS = ('COV_ACOLYTE', 'COV_ACOLYTE_F', 'COV_KINDLER')  # graphics/trainers/front_pics/ashen_cov_*.png (robe_art/robe_pics.py)
+PICS = ('COV_ACOLYTE', 'COV_ACOLYTE_F', 'COV_KINDLER', 'COV_KINDLER_F')  # graphics/trainers/front_pics/ashen_cov_*.png (robe_art/robe_drafts.py)
 
 
 def camel(k):
@@ -124,7 +124,7 @@ def point_trainers():
             if cur.startswith('Ashen') and not cur.startswith('Ashen Cov'):
                 continue  # a boss's own portrait
             if people[lid] == RANK:
-                want = 'Ashen Cov Kindler'
+                want = 'Ashen Cov Kindler F' if re.search(r'Gender: Female', block) else 'Ashen Cov Kindler'
             elif re.search(r'Gender: Female', block):
                 want = 'Ashen Cov Acolyte F'
             else:
