@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_RESIDENCE_ASHA",
-      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ROBE",
       "x": 3,
       "y": 8,
       "elevation": 3,
@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_RESIDENCE_BRAND",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ROBE",
       "x": 14,
       "y": 6,
       "elevation": 3,
@@ -45,7 +45,7 @@
     },
     {
       "local_id": "LOCALID_RESIDENCE_MARL",
-      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ROBE",
       "x": 4,
       "y": 4,
       "elevation": 3,
@@ -59,7 +59,7 @@
     },
     {
       "local_id": "LOCALID_RESIDENCE_HERALD",
-      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ROBE_RANK",
       "x": 8,
       "y": 3,
       "elevation": 3,

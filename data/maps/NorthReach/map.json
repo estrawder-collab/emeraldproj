@@ -205,7 +205,7 @@
     },
     {
       "local_id": "LOCALID_REACH_VESTA",
-      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ROBE",
       "x": 13,
       "y": 48,
       "elevation": 3,
@@ -233,7 +233,7 @@
     },
     {
       "local_id": "LOCALID_REACH_ELDER",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ROBE_RANK",
       "x": 16,
       "y": 66,
       "elevation": 3,
@@ -247,7 +247,7 @@
     },
     {
       "local_id": "LOCALID_REACH_SETTLER",
-      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ROBE",
       "x": 13,
       "y": 68,
       "elevation": 3,

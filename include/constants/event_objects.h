@@ -429,6 +429,11 @@ enum
     NUM_OBJ_EVENT_GFX,
 };
 
+// Ashen Requiem: the COVENANT's grey hooded robes reuse two FireRed-only graphics ids (unused in Emerald builds),
+// because a new id at the end of the list would move OBJ_EVENT_GFX_VARS and every VAR graphic in a saved game.
+#define OBJ_EVENT_GFX_ASHEN_ROBE       OBJ_EVENT_GFX_RED_VS_SEEKER
+#define OBJ_EVENT_GFX_ASHEN_ROBE_RANK  OBJ_EVENT_GFX_RED_VS_SEEKER_BIKE
+
 // FRLG equivalents
 // #define OBJ_EVENT_GFX_MEW OBJ_EVENT_GFX_NINJA_BOY
 // #define OBJ_EVENT_GFX_LUGIA OBJ_EVENT_GFX_NINJA_BOY
@@ -628,6 +633,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_ASHEN_RAFT     0x1178 // Ashen Requiem (gen_raft_sprite.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_EMOTE    0x1179 // Ashen Requiem (gen_emotes.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_WORKER   0x118A // Ashen Requiem: Mom and Dad in the Core flashback (FRLG worker frames)
+#define OBJ_EVENT_PAL_TAG_ASHEN_ROBE     0x118B // Ashen Requiem: the COVENANT's grey robes (gen_covenant_robes.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_FLAME    0x117A // Ashen Requiem (gen_flames.py)
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611

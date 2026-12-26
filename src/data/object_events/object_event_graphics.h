@@ -72,6 +72,10 @@ const u32 gObjectEventPic_AshenCandle[] = INCGFX_U32("graphics/object_events/pic
 const u16 gObjectEventPic_AshenMom[] = INCGFX_U16("graphics/object_events/pics/people/ashen_mom.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_AshenDad[] = INCGFX_U16("graphics/object_events/pics/people/ashen_dad.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_AshenWorker[] = INCGFX_U16("graphics/object_events/palettes/ashen_worker.pal", ".gbapal");
+// Ashen Requiem: the COVENANT's grey hooded robes (ember mask eyes; the ranked one wears an ember stole)
+const u16 gObjectEventPic_AshenRobe[] = INCGFX_U16("graphics/object_events/pics/people/ashen_robe.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_AshenRobeRank[] = INCGFX_U16("graphics/object_events/pics/people/ashen_robe_rank.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_AshenRobe[] = INCGFX_U16("graphics/object_events/palettes/ashen_robe.pal", ".gbapal");
 const u32 gObjectEventPic_AshenSiren[] = INCGFX_U32("graphics/object_events/pics/misc/ashen_siren.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_AshenFlame[] = INCGFX_U32("graphics/object_events/pics/misc/ashen_flame.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPal_AshenEmote[] = INCGFX_U16("graphics/object_events/palettes/ashen_emote.pal", ".gbapal");

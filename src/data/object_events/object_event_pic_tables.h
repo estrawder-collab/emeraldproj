@@ -351,6 +351,14 @@ static const struct SpriteFrameImage sPicTable_AshenDad[] = {
     overworld_ascending_frames(gObjectEventPic_AshenDad, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_AshenRobe[] = {
+    overworld_ascending_frames(gObjectEventPic_AshenRobe, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_AshenRobeRank[] = {
+    overworld_ascending_frames(gObjectEventPic_AshenRobeRank, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_AshenSiren[] = {
     overworld_ascending_frames(gObjectEventPic_AshenSiren, 2, 4),
 };

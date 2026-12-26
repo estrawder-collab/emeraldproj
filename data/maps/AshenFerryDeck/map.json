@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_FERRY_GRUNT_1",
-      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ROBE",
       "x": 14,
       "y": 10,
       "elevation": 3,
@@ -45,7 +45,7 @@
     },
     {
       "local_id": "LOCALID_FERRY_GRUNT_2",
-      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_ROBE",
       "x": 14,
       "y": 11,
       "elevation": 3,
