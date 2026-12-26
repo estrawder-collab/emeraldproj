@@ -2,7 +2,10 @@
 """Ashen Requiem: the COVENANT's grey robes, map sprites (round 2, Dec 2026).
 
 A person's shape: a hooded head (face in the opening), a pinch at the neck, shoulders and sleeves held a little off the
-body, a cord belt, a robe that flares at the hem. The ranked robe adds an ember stole. Writes ashen_robe.png /
+body, a cord belt, a robe that flares at the hem. The ranked robe adds an ember stole.
+Round 3: the three heads (pointed hood, face hidden in shadow, two ember eyes) are taken pixel for pixel from a Retro
+Diffusion draft (rd_animation__small_sprites, 32x32, request ea292374, $0.07; rd_hood_draft.png beside this file), rows
+7-15 of its down / up / left frames, mapped onto this palette. Writes ashen_robe.png /
 ashen_robe_rank.png / ashen_robe.pal (9 frames of 16x32: down, up, left, then two steps each) into the folder given
 (default: graphics/object_events/pics/people + palettes). `--preview out.png` writes an 8x preview instead.
 """
@@ -28,15 +31,15 @@ PAL = {
 ORDER = list(PAL)
 
 HEAD_DOWN = [
-    ".....oooooo.....",
-    "....oLWWLLMo....",
-    "...oLWLLLLMMo...",
-    "...oLHHHHHHMo...",
-    "...oLHsssskMo...",
-    "...oLHessekMo...",
-    "...oMHsskkHMo...",
-    "...oMMHkkHMMo...",
-    "....oMMMMMMo....",
+    ".......oo.......",
+    "......oWMo......",
+    ".....oWLDMo.....",
+    "....oLLooMMo....",
+    "....oMooooHo....",
+    "....ooEooEoo....",
+    "...oDoEooEoDo...",
+    "...oDooooooDo...",
+    "...oHMooooMHo...",
 ]
 BODY_DOWN = [
     "..ooDMLLLLMDoo..",
@@ -55,15 +58,15 @@ BODY_DOWN = [
     "..oooooooooooo..",
 ]
 HEAD_UP = [
-    ".....oooooo.....",
-    "....oLWWLLMo....",
-    "...oLWWLMLMMo...",
-    "...oLWLLMLMMo...",
-    "...oLLLMDMMMo...",
-    "...oMLLMDMMMo...",
-    "...oMLMDDMMMo...",
-    "...oMMMDDMMDo...",
-    "....oMMDDMDo....",
+    ".......oo.......",
+    "......oWLo......",
+    ".....oDWWMo.....",
+    ".....oDWWMo.....",
+    "....oHLWLMHo....",
+    "...oDMLWLMDHo...",
+    "...oMLLMMMMDo...",
+    "...oHHHHHHHHo...",
+    "...ooHooooHoo...",
 ]
 BODY_UP = [
     "..ooDMLLLLMDoo..",
@@ -82,15 +85,15 @@ BODY_UP = [
     "..oooooooooooo..",
 ]
 HEAD_LEFT = [
-    ".....oooooo.....",
-    "....oLWWLLMo....",
-    "...oHLWLLLMMo...",
-    "..oHHHLLLLMMo...",
-    "..osssHLLLMMo...",
-    "..oessHLLLMMo...",
-    "..osskHLLMMMo...",
-    "...okkHMMMMDo...",
-    "....oMMMMMDo....",
+    "........oooo....",
+    "......ooLWLDo...",
+    ".....oMWWWMDo...",
+    ".....ooLLWMDo...",
+    ".....oooMWMDo...",
+    ".....ooEoLMHo...",
+    ".....ooEoMHDo...",
+    ".....ooooDHo....",
+    ".....oooLDoHo...",
 ]
 BODY_LEFT = [
     "....oDLLLMDoo...",
