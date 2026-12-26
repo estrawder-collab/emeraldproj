@@ -13882,15 +13882,18 @@ static const struct LevelUpMove sBeheeyemLevelUpLearnset[] = {
 #endif //P_FAMILY_ELGYEM
 
 #if P_FAMILY_LITWICK
+// Ashen Requiem: starter rebalance. EMBER and SMOG change places so a Lv 5 starter's first slot holds an attack that
+// works in the opening fight (SMOG does nothing to a Steel type).
 static const struct LevelUpMove sLitwickLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SMOG),
+    LEVEL_UP_MOVE( 1, MOVE_EMBER),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 4, MOVE_EMBER),
+    LEVEL_UP_MOVE( 4, MOVE_SMOG),
     LEVEL_UP_MOVE( 8, MOVE_MINIMIZE),
     LEVEL_UP_MOVE(12, MOVE_CONFUSE_RAY),
     LEVEL_UP_MOVE(16, MOVE_HEX),
     LEVEL_UP_MOVE(20, MOVE_WILL_O_WISP),
     LEVEL_UP_MOVE(24, MOVE_FIRE_SPIN),
+    LEVEL_UP_MOVE(26, MOVE_FLAME_BURST), // Ashen Requiem: starter rebalance (its Fire move between EMBER and FLAMETHROWER; CORIN's LAMPENT already had it)
     LEVEL_UP_MOVE(28, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE(32, MOVE_CURSE),
     LEVEL_UP_MOVE(36, MOVE_SHADOW_BALL),
@@ -13911,6 +13914,7 @@ static const struct LevelUpMove sLampentLevelUpLearnset[] = {
     LEVEL_UP_MOVE(16, MOVE_HEX),
     LEVEL_UP_MOVE(20, MOVE_WILL_O_WISP),
     LEVEL_UP_MOVE(24, MOVE_FIRE_SPIN),
+    LEVEL_UP_MOVE(26, MOVE_FLAME_BURST), // Ashen Requiem: starter rebalance (its Fire move between EMBER and FLAMETHROWER; CORIN's LAMPENT already had it)
     LEVEL_UP_MOVE(28, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE(32, MOVE_CURSE),
     LEVEL_UP_MOVE(36, MOVE_SHADOW_BALL),
@@ -13922,8 +13926,12 @@ static const struct LevelUpMove sLampentLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
+// Ashen Requiem: starter rebalance. CHANDELURE comes by level now (Lv 40) and learns FLAMETHROWER as it evolves,
+// the way TINKATON learns GIGATON HAMMER (no TM in the game teaches it).
 static const struct LevelUpMove sChandelureLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE( 1, MOVE_EMBER),
+    LEVEL_UP_MOVE( 1, MOVE_FLAME_BURST),
     LEVEL_UP_MOVE( 1, MOVE_FIRE_SPIN),
     LEVEL_UP_MOVE( 1, MOVE_NIGHT_SHADE),
     LEVEL_UP_MOVE( 1, MOVE_MINIMIZE),
@@ -20756,14 +20764,18 @@ static const struct LevelUpMove sMabosstiffLevelUpLearnset[] = {
 #endif //P_FAMILY_MASCHIFF
 
 #if P_FAMILY_SHROODLE
+// Ashen Requiem: starter rebalance. BITE comes first (SCRATCH does nothing to a Ghost type, and CORIN's LITWICK is the
+// opening fight), SCRATCH at 5, ACID SPRAY at 8; DIG at 16 because no TM teaches it and without a Ground move the
+// line's Poison and Normal moves do nothing to the second gym's Steel types.
 static const struct LevelUpMove sShroodleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
+    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 5, MOVE_ACID_SPRAY),
-    LEVEL_UP_MOVE( 8, MOVE_BITE),
+    LEVEL_UP_MOVE( 5, MOVE_SCRATCH),
+    LEVEL_UP_MOVE( 8, MOVE_ACID_SPRAY),
     LEVEL_UP_MOVE( 8, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(11, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE(14, MOVE_POISON_FANG),
+    LEVEL_UP_MOVE(16, MOVE_DIG),
     LEVEL_UP_MOVE(18, MOVE_FLATTER),
     LEVEL_UP_MOVE(21, MOVE_SLASH),
     LEVEL_UP_MOVE(25, MOVE_U_TURN),
@@ -20775,22 +20787,26 @@ static const struct LevelUpMove sShroodleLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
+// Ashen Requiem: starter rebalance. GRAFAIAI comes at Lv 30 (was 28) and learns KNOCK OFF as it evolves (was Lv 45),
+// beside DOODLE; the early moves follow SHROODLE's list so the move relearner offers the same ones.
 static const struct LevelUpMove sGrafaiaiLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_DOODLE),
-    LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
+    LEVEL_UP_MOVE( 0, MOVE_KNOCK_OFF),
+    LEVEL_UP_MOVE( 1, MOVE_BITE),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
-    LEVEL_UP_MOVE( 5, MOVE_ACID_SPRAY),
+    LEVEL_UP_MOVE( 5, MOVE_SCRATCH),
+    LEVEL_UP_MOVE( 8, MOVE_ACID_SPRAY),
     LEVEL_UP_MOVE( 8, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(11, MOVE_SWITCHEROO),
     LEVEL_UP_MOVE(14, MOVE_POISON_FANG),
+    LEVEL_UP_MOVE(16, MOVE_DIG),
     LEVEL_UP_MOVE(18, MOVE_FLATTER),
     LEVEL_UP_MOVE(21, MOVE_SLASH),
     LEVEL_UP_MOVE(25, MOVE_U_TURN),
-    LEVEL_UP_MOVE(33, MOVE_POISON_JAB),
-    LEVEL_UP_MOVE(37, MOVE_TAUNT),
-    LEVEL_UP_MOVE(40, MOVE_SUBSTITUTE),
-    LEVEL_UP_MOVE(45, MOVE_KNOCK_OFF),
-    LEVEL_UP_MOVE(51, MOVE_GUNK_SHOT),
+    LEVEL_UP_MOVE(29, MOVE_POISON_JAB),
+    LEVEL_UP_MOVE(34, MOVE_TAUNT),
+    LEVEL_UP_MOVE(38, MOVE_SUBSTITUTE),
+    LEVEL_UP_MOVE(46, MOVE_GUNK_SHOT),
     LEVEL_UP_END
 };
 #endif //P_FAMILY_SHROODLE

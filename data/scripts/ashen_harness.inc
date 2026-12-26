@@ -21,3 +21,40 @@ EventScript_AshenHarnessPlayCry::
 	fadeinbgm 0
 	releaseall
 	end
+
+@ hl.c `script 5`: the opening fight again (starter rebalance checks). VAR_0x8004 = the starter (0 LITWICK, 1 SHROODLE,
+@ 2 TINKATINK): the party becomes that one starter at Lv 5 and CORIN's pier battle for it runs, with no heal afterwards;
+@ VAR_0x8005 = the outcome (1 won, 2 lost).
+EventScript_AshenHarnessPier::
+	lockall
+	special AshenHarnessStarterOnly
+	setvar VAR_0x8005, 0
+	switch VAR_0x8004
+	case 0, EventScript_AshenHarnessPier0
+	case 1, EventScript_AshenHarnessPier1
+	case 2, EventScript_AshenHarnessPier2
+	releaseall
+	end
+
+EventScript_AshenHarnessPier0::
+	cleartrainerflag TRAINER_CORIN_PIER_LITWICK
+	trainerbattle_earlyrival TRAINER_CORIN_PIER_LITWICK, 0, EventScript_AshenHarnessPierText, EventScript_AshenHarnessPierText
+	goto EventScript_AshenHarnessPierDone
+
+EventScript_AshenHarnessPier1::
+	cleartrainerflag TRAINER_CORIN_PIER_SHROODLE
+	trainerbattle_earlyrival TRAINER_CORIN_PIER_SHROODLE, 0, EventScript_AshenHarnessPierText, EventScript_AshenHarnessPierText
+	goto EventScript_AshenHarnessPierDone
+
+EventScript_AshenHarnessPier2::
+	cleartrainerflag TRAINER_CORIN_PIER_TINKATINK
+	trainerbattle_earlyrival TRAINER_CORIN_PIER_TINKATINK, 0, EventScript_AshenHarnessPierText, EventScript_AshenHarnessPierText
+	goto EventScript_AshenHarnessPierDone
+
+EventScript_AshenHarnessPierDone::
+	specialvar VAR_0x8005, GetBattleOutcome
+	releaseall
+	end
+
+EventScript_AshenHarnessPierText:
+	.string "…$"

@@ -168,3 +168,57 @@ TEST("Ashen teams: a new kind on a team is at a level where that form exists")
     }
     EXPECT_EQ(families, 14);
 }
+
+// The opening fight on the pier (docs/ashen_requiem/starters.md). The three starters are no clean type triangle
+// (Ghost and Normal moves do nothing to each other, Poison nothing to Steel), so each side's moves are checked here.
+static uq4_12_t MoveOnSpecies(enum Move move, enum Species species)
+{
+    enum Type t1 = GetSpeciesType(species, 0), t2 = GetSpeciesType(species, 1);
+    uq4_12_t mod = GetTypeModifier(GetMoveType(move), t1);
+
+    if (t2 != t1)
+        mod = uq4_12_multiply(mod, GetTypeModifier(GetMoveType(move), t2));
+    return mod;
+}
+
+TEST("Ashen teams: on the pier CORIN's POKeMON and each starter can hurt one another")
+{
+    static const u16 sFights[][3] = {      // the fight, your starter, CORIN's POKeMON
+        {TRAINER_CORIN_PIER_LITWICK, SPECIES_LITWICK, SPECIES_TINKATINK},
+        {TRAINER_CORIN_PIER_TINKATINK, SPECIES_TINKATINK, SPECIES_LITWICK},
+        {TRAINER_CORIN_PIER_SHROODLE, SPECIES_SHROODLE, SPECIES_LITWICK},
+    };
+    u32 i, j;
+
+    for (i = 0; i < ARRAY_COUNT(sFights); i++)
+    {
+        const struct Trainer *trainer = GameTrainer(sFights[i][0]);
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(sFights[i][1]);
+        u32 species = trainer->party[0].species, level = trainer->party[0].lvl, attacks = 0;
+        u32 size = trainer->partySize;      // a copy: EXPECT_* can't take a bit-field
+        enum Move first = learnset[0].move;
+
+        EXPECT_EQ(size, 1);
+        EXPECT_EQ(species, sFights[i][2]);
+        EXPECT_GE(level, 4);     // Lv 5 like your starter, or Lv 4 where his has the type edge
+        EXPECT_LE(level, 5);
+        // the move in your starter's first slot is an attack, and it does something to his POKeMON
+        EXPECT_EQ(learnset[0].level, 1);
+        EXPECT_NE(GetMoveCategory(first), DAMAGE_CATEGORY_STATUS);
+        EXPECT_NE(MoveOnSpecies(first, sFights[i][2]), UQ_4_12(0.0));
+        // every attack he has does something to your starter, he has at least one, and none is a stalling move
+        for (j = 0; j < MAX_MON_MOVES; j++)
+        {
+            enum Move move = trainer->party[0].moves[j];
+
+            if (move == MOVE_NONE)
+                continue;
+            EXPECT_NE(move, MOVE_MINIMIZE);
+            if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+                continue;
+            attacks++;
+            EXPECT_NE(MoveOnSpecies(move, sFights[i][1]), UQ_4_12(0.0));
+        }
+        EXPECT_GE(attacks, 1);
+    }
+}

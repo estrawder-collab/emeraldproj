@@ -3759,6 +3759,9 @@ static void AshenAppendEvolutionLine(u8 *str, enum Species species)
 {
     const struct Evolution *evos = GetSpeciesEvolutions(species);
     const struct Evolution *first = NULL;
+    const struct Evolution *byLevel = NULL;     // a plain level entry, when every way leads to the same POKeMON
+    bool32 levelOrItem = TRUE;
+    bool32 narrow = FALSE;
     u32 i, count = 0, lines = 0;
     u8 *nl = NULL, *p, *end;
     u16 arg;
@@ -3785,8 +3788,33 @@ static void AshenAppendEvolutionLine(u8 *str, enum Species species)
             ;
         *p = EOS;
         if (GetStringWidth(FONT_NORMAL, gStringVar3, 0) > 140)
-            return;
+        {
+            // a long nature name with a two-digit level ("Naughty nature, met at Lv21,") only fits in the narrow
+            // font: ten natures in 25 used to lose the evolution line that way
+            if (GetStringWidth(FONT_NARROW, gStringVar3, 0) > 140)
+                return;
+            narrow = TRUE;
+        }
         *nl = CHAR_SPACE;
+    }
+    if (narrow)
+    {
+        u8 *line2;
+
+        memmove(str + 3, str, StringLength(str) + 1);
+        str[0] = EXT_CTRL_CODE_BEGIN;
+        str[1] = EXT_CTRL_CODE_FONT;
+        str[2] = FONT_NARROW;
+        for (line2 = str + 3; *line2 != EOS && *line2 != CHAR_NEWLINE; line2++)
+            ;
+        if (*line2 == CHAR_NEWLINE)
+        {
+            line2++;
+            memmove(line2 + 3, line2, StringLength(line2) + 1);
+            line2[0] = EXT_CTRL_CODE_BEGIN;
+            line2[1] = EXT_CTRL_CODE_FONT;
+            line2[2] = FONT_NORMAL;
+        }
     }
 
     if (evos != NULL)
@@ -3804,12 +3832,25 @@ static void AshenAppendEvolutionLine(u8 *str, enum Species species)
             {
                 count++;
             }
+            // Ashen Requiem: starter rebalance. LAMPENT evolves at a level OR with its stone: name the level.
+            if (evos[i].targetSpecies != first->targetSpecies)
+                levelOrItem = FALSE;
+            else if (evos[i].method == EVO_LEVEL && evos[i].param > 1 && evos[i].params == NULL && byLevel == NULL)
+                byLevel = &evos[i];
+            else if (evos[i].method != EVO_ITEM)
+                levelOrItem = FALSE;
         }
     }
     end = str + StringLength(str);
     *end++ = CHAR_NEWLINE;
     if (first == NULL)
         StringCopy(end, COMPOUND_STRING("Fully evolved."));
+    else if (count > 1 && levelOrItem && byLevel != NULL)
+    {
+        p = StringCopy(end, COMPOUND_STRING("Evolves at Lv"));
+        p = ConvertIntToDecimalStringN(p, byLevel->param, STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringCopy(p, COMPOUND_STRING(" or by item."));
+    }
     else if (count > 1)
         StringCopy(end, COMPOUND_STRING("Evolves in several ways."));
     else if (first->method == EVO_ITEM)

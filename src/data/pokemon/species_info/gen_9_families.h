@@ -2869,17 +2869,19 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .levelUpLearnset = sShroodleLevelUpLearnset,
         .teachableLearnset = sShroodleTeachableLearnset,
         .eggMoveLearnset = sShroodleEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_GRAFAIAI}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_GRAFAIAI}), // Ashen Requiem: starter rebalance (was Lv 28)
     },
 
     [SPECIES_GRAFAIAI] =
     {
-        .baseHP        = 63,
-        .baseAttack    = 95,
-        .baseDefense   = 65,
+        // Ashen Requiem: starter rebalance. A two-stage starter ends 35 points under CHANDELURE and 21 under TINKATON,
+        // so its last form gets +30 (was 63 / 95 / 65 / 80 / 72 / 110 = 485; HP, Atk, Def, Sp.Atk, Sp.Def, Speed).
+        .baseHP        = 73,
+        .baseAttack    = 105,
+        .baseDefense   = 70,
         .baseSpeed     = 110,
         .baseSpAttack  = 80,
-        .baseSpDefense = 72,
+        .baseSpDefense = 77,
         .types = MON_TYPES(TYPE_POISON, TYPE_NORMAL),
         .catchRate = 90,
         .expYield = 170,

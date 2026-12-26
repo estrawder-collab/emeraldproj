@@ -10106,7 +10106,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sLitwickLevelUpLearnset,
         .teachableLearnset = sLitwickTeachableLearnset,
         .eggMoveLearnset = sLitwickEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 41, SPECIES_LAMPENT}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 22, SPECIES_LAMPENT}), // Ashen Requiem: starter rebalance (was Lv 41), see docs/ashen_requiem/starters.md
     },
 
     [SPECIES_LAMPENT] =
@@ -10180,7 +10180,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sLampentLevelUpLearnset,
         .teachableLearnset = sLampentTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_ITEM, ITEM_DUSK_STONE, SPECIES_CHANDELURE}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 40, SPECIES_CHANDELURE}, {EVO_ITEM, ITEM_DUSK_STONE, SPECIES_CHANDELURE}), // Ashen Requiem: starter rebalance (was the DUSK STONE alone)
     },
 
     [SPECIES_CHANDELURE] =

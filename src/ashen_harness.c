@@ -18,6 +18,19 @@ void AshenMakeScorched(struct Pokemon *mon);
 #include "wild_encounter.h"
 #include "save.h"
 #include "sound.h"
+#include "event_data.h"
+#include "starter_choose.h"
+#include "constants/items.h"
+
+// hl.c `script 5` (test only): the party becomes one Lv 5 starter, as the pier scene leaves it, so the opening fight
+// can be played again and again from a later save. gSpecialVar_0x8004 = 0 LITWICK, 1 SHROODLE, 2 TINKATINK.
+void AshenHarnessStarterOnly(void)
+{
+#if DEBUG_OVERWORLD_MENU == TRUE
+    ZeroPlayerPartyMons();
+    ScriptGiveMon(GetStarterPokemon(gSpecialVar_0x8004), 5, ITEM_NONE);
+#endif
+}
 
 #if DEBUG_OVERWORLD_MENU == TRUE
 EWRAM_DATA struct AshenHarness gAshenHarness = {0};
@@ -27,8 +40,10 @@ extern const u8 EventScript_AshenJournal[];
 extern const u8 EventScript_AshenRadio[];
 extern const u8 EventScript_AshenHarnessHatchEgg[];
 extern const u8 EventScript_AshenHarnessPlayCry[];
+extern const u8 EventScript_AshenHarnessPier[];
 static const u8 *const sAshenHarnessScripts[] = { EventScript_AshenMonTools, EventScript_AshenJournal, EventScript_AshenRadio,
-                                                  EventScript_AshenHarnessHatchEgg, EventScript_AshenHarnessPlayCry };
+                                                  EventScript_AshenHarnessHatchEgg, EventScript_AshenHarnessPlayCry,
+                                                  EventScript_AshenHarnessPier };
 
 void AshenHarness_Poll(void)
 {
