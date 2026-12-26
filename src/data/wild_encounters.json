@@ -38930,6 +38930,16 @@
                 "min_level": 66,
                 "max_level": 68,
                 "species": "SPECIES_MILOTIC"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_WEIRGEON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_WEIRGEON"
               }
             ]
           },

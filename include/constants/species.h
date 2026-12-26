@@ -1730,6 +1730,7 @@ enum __attribute__((packed)) Species
     SPECIES_LAMENTALON, // Ashen Requiem: the pallbearer crow (evolves from MOURNAVEN) (Cinderhall original)
     SPECIES_CHARBROCK, // Ashen Requiem: the old-growth badger (evolves from EMBADGER) (Cinderhall original)
     SPECIES_CHALKULA, // Ashen Requiem: the reckoning bat (evolves from NOCTALLY) (Cinderhall original)
+    SPECIES_WEIRGEON, // Ashen Requiem: the spillway sturgeon (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

@@ -60,6 +60,7 @@ POSTGAME = [
     ('TRAINER_CINDER_DREG', 'Excadrill', 'Ferrocur'), ('TRAINER_CINDER_HOLT', 'Copperajah', 'Ferrocur'),      # Old Cinderhall
     ('TRAINER_RELAY_CINDER', 'Houndstone', 'Redacrane'), ('TRAINER_RELAY_ONEIL', 'Klinklang', 'Redacrane'),   # the Relay
     ('TRAINER_BREAKWATER_FINCH', 'Sharpedo', 'Nettlebuoy'), ('TRAINER_BREAKWATER_NELL', 'Vaporeon', 'Nettlebuoy'),   # the Breakwater
+    ('TRAINER_WANTED_KOTA', 'Kingdra', 'Weirgeon'),                   # the Spillway: its engineer (a MOST WANTED signatory, both endings)
 ]
 # (trainer, the POKeMON that leaves, the new one's whole set): Level and IVs are taken from the one that leaves; the item
 # too unless the set names one

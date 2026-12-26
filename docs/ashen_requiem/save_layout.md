@@ -163,6 +163,9 @@ handed to the owner are covered too.
   slot of SLAGAPACE, FURNAPACE, NEWTRON, HEARTHULK, TOPIARCHIN and MAZEQUILL changed: a saved one keeps its slot
   and has the new ability. A saved LAMPENT at Lv 40 or more evolves at its next level (or from the party menu's
   EVOLVE). Not in a kit when this was written.
+- Then WEIRGEON the same night (`SPECIES_EGG` 1612), the Spillway's sturgeon: Pokedex number 1064 = bit 7 of the
+  fourth extra flag byte, the last bit of that byte (pinned by the same test). 39 of the 80 custom species and 32
+  of the 96 extra Pokedex numbers are used. Not in a kit when this was written.
 - Crow test ROM (24 Dec 2026, one private copy, before this layout): SaveBlock3's search-level array had one entry
   more, which put the DexNav chain counter one byte later, and an EGG in an older Hall of Fame record was shown as
   the crow. Its saves load in later builds; the chain counter can start from a leftover number once.

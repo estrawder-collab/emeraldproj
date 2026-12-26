@@ -76,6 +76,8 @@ KINDS = [
                         'Not a flake of ash on the flowers. It walks right up to you.']),
     ('NETTLEBUOY', 31, ['HAWSER: Out in HALCYON BAY a glass float slipped its net and took to swimming. Jelly now.',
                         'Crews call it luck. It only drifts. Take a raft out past the SPIRE.']),
+    ('WEIRGEON', 31, ['HAWSER: East of HALCYON BAY the SPILLWAY comes down. An old fish climbs it, plated grey as roof lead.',
+                      'Older than the CORE, the pilots say. It pays a raft no mind at all.']),
     ('NEWTRON', 39, ['HAWSER: Word from GARDENSHADE. Pale newts sit in the CORE\'s old coolant, out in MIREWOOD.',
                      'The water round them never warms. Sad-eyed things. They only watch.']),
     ('KLAXOWL', 39, ['HAWSER: An owl up in NORTH REACH has sirens for ears. Sounds them before trouble, never after.',

@@ -2715,6 +2715,78 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .teachableLearnset = sChalkulaTeachableLearnset,
     },
 
+    [SPECIES_WEIRGEON] =
+    {
+        .baseHP        = 100,
+        .baseAttack    = 100,
+        .baseDefense   = 110,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_WATER, TYPE_DRAGON),
+        .catchRate = 45,
+        .expYield = 177,
+        .evYield_Defense = 2,
+        .itemRare = ITEM_DRAGON_SCALE,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_2, EGG_GROUP_DRAGON),
+        .abilities = { ABILITY_BATTLE_ARMOR, ABILITY_LEAD_LINED, ABILITY_MARVEL_SCALE },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Weirgeon"),
+        .cryId = CRY_WEIRGEON,
+        .natDexNum = NATIONAL_DEX_WEIRGEON,
+        .categoryName = _("Outflow"),
+        .height = 21,
+        .weight = 1480,
+        .description = COMPOUND_STRING(
+            "It is older than the CORE. Its plates\n"
+            "are as dull and as heavy as lead. Every\n"
+            "year it climbs the SPILLWAY's falls to\n"
+            "the sealed tunnel and waits there."),
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 310,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_Weirgeon,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 22),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_SWING_CONVEX,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Weirgeon,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_CONVEX_DOUBLE_ARC,
+        .palette = gMonPalette_Weirgeon,
+        .shinyPalette = gMonShinyPalette_Weirgeon,
+        .iconSprite = gMonIcon_Weirgeon,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_L)
+        FOOTPRINT(Weirgeon)
+        OVERWORLD(
+            sPicTable_Weirgeon,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Weirgeon,
+            gShinyOverworldPalette_Weirgeon
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // it has outlived the CORE and takes no notice of a raft
+        .levelUpLearnset = sWeirgeonLevelUpLearnset,
+        .teachableLearnset = sWeirgeonTeachableLearnset,
+    },
+
 #ifdef __INTELLISENSE__
 };
 #endif

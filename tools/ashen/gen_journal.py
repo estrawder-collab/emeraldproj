@@ -9,6 +9,8 @@ VAR_ASHEN_LETTERS bits (AshenLetterTest), VAR_ASHEN_INQUIRY bits (AshenInquiryTe
 import re, sys
 sys.path.insert(0, 'tools/ashen')
 import gen_letters as gl
+import gen_newcomers
+NEW_KINDS = len(gen_newcomers.KINDS)      # HAWSER's list: the ledger's THE NEW KINDS line names the same number
 
 text, BLUE = gl.text, gl.BLUE
 P = 'AshenJournal'
@@ -95,7 +97,7 @@ CHAPTERS = [
         ('THE NIGHT SCHOOL', 'goto_if_eq VAR_ASHEN_SCHOOL, 0,', ['{STR_VAR_1} of ADAEZE\'s 6 lessons passed.'], 'setvar VAR_0x8004, 25\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE NIGHT CREW', 'goto_if_eq VAR_ASHEN_CREW, 0,', ['{STR_VAR_1} of the night crew\'s 6 signatures on BECK\'s roster.'], 'setvar VAR_0x8004, 24\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE LONG TRADE', 'goto_if_eq VAR_ASHEN_BARTER, 0,', ['{STR_VAR_1} of the 7 trades made.'], 'setvar VAR_0x8004, 12\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
-        ('THE NEW KINDS', 'setvar VAR_0x8005, VAR_ASHEN_TOGGLES\n\tsetvar VAR_0x8004, 2\n\tspecial AshenBitTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of the 24 new kinds caught for HAWSER\'s mooring book.'], 'special AshenNewcomersCaught\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
+        ('THE NEW KINDS', 'setvar VAR_0x8005, VAR_ASHEN_TOGGLES\n\tsetvar VAR_0x8004, 2\n\tspecial AshenBitTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of the %d new kinds caught for HAWSER\'s mooring book.' % NEW_KINDS], 'special AshenNewcomersCaught\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
     ]),
 ]
 

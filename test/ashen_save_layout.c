@@ -282,6 +282,32 @@ TEST("Ashen save: the ten evolved forms of the second round take the next ten ex
     FreeSnapshot(&snap);
 }
 
+TEST("Ashen save: WEIRGEON takes the last extra flag of the fourth byte")
+{
+    struct Snapshot snap;
+    u32 number = SpeciesToNationalPokedexNum(SPECIES_WEIRGEON);
+
+    ClearDexData();
+    TakeSnapshot(&snap);
+    EXPECT_EQ(number, ASHEN_LEGACY_DEX_NUMBERS + 32);    // 1064
+    GetSetPokedexFlag(number, FLAG_SET_SEEN);
+    GetSetPokedexFlag(number, FLAG_SET_CAUGHT);
+    // this bit is in players' saves from now on
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[0], 0);
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[1], 0);
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[2], 0);
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[3], 0x80);
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexSeen[4], 0);
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[3], 0x80);
+    EXPECT_EQ(gSaveBlock2Ptr->pokedex.ashenDexCaught[4], 0);
+    EXPECT(GetSetPokedexFlag(number, FLAG_GET_SEEN));
+    EXPECT(GetSetPokedexFlag(number, FLAG_GET_CAUGHT));
+    EXPECT_EQ(GetNationalPokedexCount(FLAG_GET_CAUGHT), 1);
+    EXPECT(memcmp(snap.sb1, gSaveBlock1Ptr, sizeof(struct SaveBlock1)) == 0);
+    EXPECT(memcmp(snap.sb3, gSaveBlock3Ptr, sizeof(struct SaveBlock3)) == 0);
+    FreeSnapshot(&snap);
+}
+
 TEST("Ashen save: a Pokedex number with no room is read as unseen and never written")
 {
     struct Snapshot snap;

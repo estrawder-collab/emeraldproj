@@ -2593,6 +2593,7 @@ enum PokemonCry
     CRY_LAMENTALON, // Ashen Requiem
     CRY_CHARBROCK, // Ashen Requiem
     CRY_CHALKULA, // Ashen Requiem
+    CRY_WEIRGEON, // Ashen Requiem
     CRY_COUNT,
 };
 

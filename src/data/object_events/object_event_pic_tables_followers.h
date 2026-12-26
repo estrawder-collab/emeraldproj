@@ -6846,4 +6846,8 @@ static const struct SpriteFrameImage sPicTable_Chalkula[] = {
     overworld_ascending_frames(gObjectEventPic_Chalkula, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Weirgeon[] = {
+    overworld_ascending_frames(gObjectEventPic_Weirgeon, 4, 4),
+};
+
 #endif //OW_POKEMON_OBJECT_EVENTS

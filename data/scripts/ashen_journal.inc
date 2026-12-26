@@ -2421,7 +2421,7 @@ AshenJournal_Text_Ch5E31:
 	.string "THE NEW KINDS$"
 
 AshenJournal_Text_Ch5N31:
-	.string "{STR_VAR_1} of the 24 new kinds\n"
+	.string "{STR_VAR_1} of the 25 new kinds\n"
 	.string "caught for HAWSER's mooring book.$"
 
 AshenJournal_Text_Ch5:

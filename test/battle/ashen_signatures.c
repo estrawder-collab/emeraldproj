@@ -93,6 +93,7 @@ TEST("Ashen signature: the species that own a signature ability have it in a slo
     EXPECT_EQ(GetSpeciesAbility(SPECIES_FURNAPACE, 0), ABILITY_LEAD_LINED);
     EXPECT_EQ(GetSpeciesAbility(SPECIES_NEWTRON, 1), ABILITY_LEAD_LINED);
     EXPECT_EQ(GetSpeciesAbility(SPECIES_HEARTHULK, 1), ABILITY_LEAD_LINED);
+    EXPECT_EQ(GetSpeciesAbility(SPECIES_WEIRGEON, 1), ABILITY_LEAD_LINED);     // it lives in the CORE's cooling outflow
     EXPECT_EQ(GetSpeciesAbility(SPECIES_TOPIARCHIN, 1), ABILITY_BRAMBLE);
     EXPECT_EQ(GetSpeciesAbility(SPECIES_MAZEQUILL, 1), ABILITY_BRAMBLE);
     EXPECT_NE(gAbilitiesInfo[ABILITY_LEAD_LINED].name[0], EOS);

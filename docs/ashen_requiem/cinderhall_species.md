@@ -45,6 +45,7 @@ the custom range at the end of `include/constants/species.h`.
 | LAMENTALON, the Pallbearer POKeMON | 1608 | 1061 | Ghost / Flying | no wild home: MOURNAVEN evolves into it at Lv 50 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
 | CHARBROCK, the Old Growth POKeMON | 1609 | 1062 | Ground / Fire | no wild home: EMBADGER evolves into it at Lv 50 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
 | CHALKULA, the Reckoning POKeMON | 1610 | 1063 | Ghost / Rock | no wild home: NOCTALLY evolves into it at Lv 50 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| WEIRGEON, the Outflow POKeMON | 1611 | 1064 | Water / Dragon | The Spillway (by RAFT from Halcyon Bay): water places 5 and 6 (4% + 4%, lv 64-66) | added the night of 25 Dec 2026: not in a kit yet |
 
 ("Build 47" = the tester kit. Its first version, of 24 Dec 2026, had the first five; it was rebuilt on 25 Dec 2026 from
 commit e7206fba with all 24 (ROM SHA-1 b8ee90874151bcb9eb943d1f1b96c59ee15c684f), and once more the same day with
@@ -232,7 +233,7 @@ level and it comes back evolved (`AshenRematchApplyToParty`).
 
 Ten more families (25 Dec 2026, after the Build 47 kit; names, numbers and levels are first drafts), made the same way
 as the first four. That leaves ten single-stage species: OHMERON, PURRVEIL, SCARABLOOM, NETTLEBUOY, SONANGLER,
-NEWTRON, KLAXOWL, FERROCUR, HEARTHULK, REDACRANE.
+NEWTRON, KLAXOWL, FERROCUR, HEARTHULK, REDACRANE (and WEIRGEON, added later the same day, makes eleven).
 
 - VITRELK -> VITRIARCH at Lv 38: 85 / 70 / 112 / 105 / 100 / 48 (520), Clear Body / Sand Veil, hidden Magic Bounce,
   1.6 m, 78.0 kg. Its antlers have closed into a wheel of glass like the cathedral's rose window (THE ROSE WINDOW).
@@ -322,6 +323,37 @@ level-up list and teachable list and nothing that a save depends on; `--refresh 
 species differ" on a clean tree). `item_rare=` / `item_common=` in `species.py` give held items. MOURNAVEN has a
 `species.py` now too (the same data its own `apply_species.py` wrote), so the refresh covers it.
 
+## WEIRGEON, the spillway sturgeon (25 Dec 2026)
+
+The Spillway had no creature of its own: its water held AZUMARILL, GOLDUCK, SWANNA, POLITOED and MILOTIC. WEIRGEON
+(id 1611, Pokedex No. 1064, the Outflow POKeMON; name and numbers are first drafts) takes the water list's two new
+places there (4% + 4%, lv 64-66), like NETTLEBUOY on the bay next door.
+
+- 100 / 100 / 110 / 60 / 80 / 55 (505), Water / Dragon, Battle Armor / LEAD LINED, hidden Marvel Scale, catch rate
+  45, 2.1 m, 148.0 kg, egg groups Water 2 + Dragon, Medium Fast, 2 Defence EVs, may hold a Dragon Scale (5%).
+  Single-stage, like the other late ones.
+- An old sturgeon plated in dull lead-grey scutes, with rust-orange fins and long barbels. "It is older than the
+  CORE... Every year it climbs the SPILLWAY's falls to the sealed tunnel and waits there" (the tunnel mouth SUICUNE
+  stands in front of). It ignores the player and the raft; second frame: a blink and a flick of the tail. Shiny:
+  old-gold plates and teal fins.
+- Moves: WATER GUN, HARDEN, TWISTER 5, MUD SHOT 9, AQUA JET 13, DRAGON BREATH 17, IRON DEFENSE 21, AQUA TAIL 25,
+  DRAGON TAIL 29, BODY SLAM 33, RAIN DANCE 37, DIVE 41, BODY PRESS 45, SCALE SHOT 49, WATERFALL 53, DRAGON DANCE
+  57, DRAGON RUSH 61, LIQUIDATION 65, OUTRAGE 69, WAVE CRASH 73. A wild one (64-66) has WATERFALL, DRAGON DANCE
+  and DRAGON RUSH with SCALE SHOT or LIQUIDATION. No signature move; LEAD LINED (its second slot) is the ability
+  the burn zone's heavy things share.
+- Art: one front and one back view from Retro Diffusion ($0.20, no reroll), small pictures drawn by hand in its
+  `art.py`. Cry: RELICANTH slowed, with a slowed DRAGONAIR tail (1.5 s; its loudest tenth of a second measures 0.325,
+  the stock cries' median is 0.35). Made without being heard.
+- HAWSER has a 25th kind (rumour from story 31, after the bay's jelly: "East of HALCYON BAY the SPILLWAY comes
+  down. An old fish climbs it, plated grey as roof lead."). ENGINEER KOTA, the MOST WANTED signatory who stands on
+  the Spillway, fields one in place of his KINGDRA (`gen_newcomer_teams.py`, POSTGAME rows).
+- Pokedex flags: bit 7 of SaveBlock2's fourth extra byte (39 of 80 custom species, 32 of 96 extra numbers used).
+  `SPECIES_EGG` is 1612.
+- Seen in play (headless, dev build): 15 of 238 wild POKeMON on the Spillway's water were WEIRGEON (6.3%); wild
+  battle, shiny, back picture, party icon, summary pages with the BASE view, Pokedex info / area / cry / size
+  pages, the follower in four directions, a catch with a real ball (the Pokedex page, the nickname prompt), the
+  save and a reload of it on the release build, HAWSER at 24 and 25 kinds.
+
 ## Where they live: the new row of land places
 
 A new species takes nobody's place. Every land (grass) list has 18 places: the classic twelve and a NEW ROW of six.
@@ -378,18 +410,19 @@ Every water list has 7 places: the classic five and TWO NEW ONES.
 - `water_homes=((map, lowest, highest), ...)` in a `species.py` puts the species on both new places of that map's
   water list (4% + 4% = 8%, like a land list's first one). A water list has room for ONE Cinderhall species.
   GASKEEL: Floodgate Road's canal. NETTLEBUOY: Halcyon Bay. SONANGLER: `MAP_HALCYON_BAY_UNDERWATER` (the seabed, with
-  the REBREATHER) and the Sunken Intake's pool.
+  the REBREATHER) and the Sunken Intake's pool. WEIRGEON: the Spillway.
 - DexNav: a map with a sixth kind of water POKeMON draws its water icons (and the cursor on them) at two thirds
   of their size, 21 pixels apart, in the box that held five (`WaterRowCompact`, `src/dexnav.c`). Every other
   map's water row is unchanged.
 - A lure mirrors the classic five (a new place counts as its partner), and a type-drawing ability counts a copy
   as no place and the species' second place as a repeat (`AshenIsWaterSlotCopy` / `AshenIsWaterSlotRepeat`), as
-  on land. Fishing lists are not touched: none of the three is fished up.
-- Tests (`test/ashen_wild_slots.c`): the water chances, every roll of every water list in the game, the four
+  on land. Fishing lists are not touched: none of the four is fished up.
+- Tests (`test/ashen_wild_slots.c`): the water chances, every roll of every water list in the game, the five
   waters with a Cinderhall species roll for roll, and that no Cinderhall species is in a classic, fishing or
   Rock Smash place anywhere.
 - Seen in play (25 Dec 2026, headless, counting every wild POKeMON that appeared): GASKEEL 8 of 49 on the canal,
-  NETTLEBUOY 7 of 116 on the bay, SONANGLER 4 of 17 in the Sunken Intake's pool and 1 of 17 on the seabed. A DexNav
+  NETTLEBUOY 7 of 116 on the bay, SONANGLER 4 of 17 in the Sunken Intake's pool and 1 of 17 on the seabed, WEIRGEON
+  15 of 238 on the Spillway. A DexNav
   search from the raft starts for GASKEEL (canal) and for SONANGLER (the Intake, lit by the STORM LANTERN).
 - The seabed is a thin place to hunt, for every species there: `HalcyonBay_Underwater` has 21 seaweed cells in all,
   wild POKeMON appear only on those, and a DexNav search can only pick a seaweed cell (it mostly answers "It
@@ -419,10 +452,11 @@ between `@ >>> newcomers` / `@ <<< newcomers` in `data/maps/SaltgateDocks/script
 | VITRELK | 11 | PURRVEIL | 30 |
 | SLAGAPACE | 11 (after the stag) | SCARABLOOM | 30 (after the cat) |
 | STOKROAK | 13 | NETTLEBUOY | 31 (the bay off the Spire) |
-| PAPYRE | 15 | NEWTRON | 39 (postgame) |
-| TREADILLO | 15 (after the moth) | KLAXOWL, FERROCUR | 39 |
-| BEACONCH | 20 | HEARTHULK, REDACRANE | 39 |
-| MOURNAVEN | 23 | SONANGLER | 39 ("you'll want the REBREATHER") |
+| PAPYRE | 15 | WEIRGEON | 31 (the Spillway, east of the bay) |
+| TREADILLO | 15 (after the moth) | NEWTRON | 39 (postgame) |
+| BEACONCH | 20 | KLAXOWL, FERROCUR | 39 |
+| MOURNAVEN | 23 | HEARTHULK, REDACRANE | 39 |
+| | | SONANGLER | 39 ("you'll want the REBREATHER") |
 
 The rows of `KINDS` are in story order and he tells the first one not caught, so a route's second species is only
 mentioned once its first is in the book ("a scarcer thing too").
@@ -435,20 +469,23 @@ look it up in `include/constants/vars_frlg.h` and grep `src/` for the FireRed na
 
 His count is of KINDS: a kind is in the book once its first form OR its grown form is caught (each of the fourteen
 that evolve has a `...HawserGrown<i>` check; `AshenNewcomersCount` in `src/ashen_newcomers.c` counts the same way
-from `src/data/ashen_newcomers.h`, which the script writes). There are 24 kinds, whatever the number of species.
+from `src/data/ashen_newcomers.h`, which the script writes). There are 25 kinds (24 until WEIRGEON), whatever the number of species.
 
-With all 24 in the book he pays once: the OVAL CHARM ("OLD GIDEON at the farmhouse nursery carved it the day his
+With all of them in the book he pays once: the OVAL CHARM ("OLD GIDEON at the farmhouse nursery carved it the day his
 first egg hatched after the ASHFALL"), `VAR_ASHEN_TOGGLES` bit 3 = paid; a full bag gets the usual message and he
-offers it again on the next talk. The FIELD JOURNAL's LEDGER has a line THE NEW KINDS ("n of the 24 new kinds caught
-for HAWSER's mooring book", special `AshenNewcomersCaught`) from the first talk on, and catching them all earns the
+offers it again on the next talk. The FIELD JOURNAL's LEDGER has a line THE NEW KINDS ("n of the 25 new kinds caught
+for HAWSER's mooring book", special `AshenNewcomersCaught`; `gen_journal.py` reads the number from
+`gen_newcomers.KINDS`, so re-run it after adding a kind) from the first talk on, and catching them all earns the
 medal MOORING BOOK (69 medals). Checked headless (`h5.py`, `j1.py`, `j2.py` in the owner's scratch folder): 23
 kinds with the crab and the vole only as grown forms, all 24, a second talk (no second charm), both endings, the
-ledger line at 23 and 24, the medal locked and earned.
+ledger line at 23 and 24, the medal locked and earned. With the 25th kind (`h7.py`): a save that was paid at 24
+hears the sturgeon's rumour and, with it caught, the last page again but gets no second charm; a save not yet paid
+gets the charm at 25.
 
 ## Who carries them: trainers' teams
 
 `tools/ashen/gen_newcomer_teams.py` (re-runnable; RUN IT AFTER ANY TRAINER GENERATOR, which writes its teams back)
-swaps one POKeMON on 49 teams for a Cinderhall species:
+swaps one POKeMON on 50 teams for a Cinderhall species:
 
 - 26 ordinary trainers on or beside each creature's home (same level, same IVs, default moves): the first forms
   near their homes (DALE's BOLLERMIT and TIMMY's VOLEMBER on the Old Rail Bridge, BRANDI's STRAWISP and DEREK's
@@ -456,8 +493,9 @@ swaps one POKeMON on 49 teams for a Cinderhall species:
   CAPSTANCER and VANESSA's VITRIARCH on Floodgate Road, LYLE's MAZEQUILL in Hollow Wood, JENNA's STUBBLAZE, DORAN's
   FURNAPACE and MARIS's MORAYDUCT on Pylon Walk, HOLM's CHARBROCK and ROOK's CHALKULA on Spire Road). No trainer in
   the opening chapter has one: BOLLERMIT's Defence is too much for a level 5 team.
-- 12 postgame-area trainers, one in each ending's cast (North Reach, Mirewood, Old Cinderhall, the Relay, the
-  Breakwater, the Undertow; the Undertow's two have full sets).
+- 13 postgame-area trainers: one in each ending's cast (North Reach, Mirewood, Old Cinderhall, the Relay, the
+  Breakwater, the Undertow; the Undertow's two have full sets) and ENGINEER KOTA on the Spillway (MOST WANTED, both
+  endings; `gen_wanted.py` writes his own team back, so run this script after it): WEIRGEON for his KINGDRA.
 - The ten leaders' rematch teams and WREN's gym team: one member swapped for the kind of their town, with a full set
   (DEX: CAPSTANCER, NADIA: FERROCUR, FERN: MAZEQUILL, BRAM: SMELTOAD, VESPER: PYRIGAMI, JUNO & TAL: PHAROPOD, OSRIC:
   LAMENTALON with a Sassy nature for his Trick Room, SKYE: OHMERON, MARA: SCARABLOOM, ILSE: PURRVEIL, WREN:
@@ -475,7 +513,8 @@ level 49 CAPSTANCER).
 ## Signature moves and abilities (25 Dec 2026)
 
 Until this pass every Cinderhall species used moves and abilities that already existed. Nine species (seven
-families) now have a move of their own and six have an ability of their own. Names and numbers are first drafts.
+families) now have a move of their own and six have an ability of their own (seven with WEIRGEON, which came
+later the same evening with LEAD LINED). Names and numbers are first drafts.
 
 Each MOVE is an existing effect under a new name and type, so the battle engine and the trainer AI already know
 what it does and the animation is borrowed (`src/data/moves_info.h`, after MALIGNANT CHAIN):
@@ -499,7 +538,7 @@ The two ABILITIES are new code:
 
 | ability | owners | what it does | where |
 | --- | --- | --- | --- |
-| LEAD LINED | SLAGAPACE, FURNAPACE (first slot, was MAGMA ARMOR), NEWTRON (second slot, was ICE BODY), HEARTHULK (second slot, was STURDY) | Radioactive held items do it no harm: no CORE SHARD burn, no HP paid for a RAD STIM, no poisoning after a RAD TONIC. The items' good halves stay | `AshenIsLeadLined` in `src/battle_hold_effects.c`, `BattleScript_AshenRadTonicClean` |
+| LEAD LINED | SLAGAPACE, FURNAPACE (first slot, was MAGMA ARMOR), NEWTRON (second slot, was ICE BODY), HEARTHULK (second slot, was STURDY), WEIRGEON (second slot, from the start) | Radioactive held items do it no harm: no CORE SHARD burn, no HP paid for a RAD STIM, no poisoning after a RAD TONIC. The items' good halves stay | `AshenIsLeadLined` in `src/battle_hold_effects.c`, `BattleScript_AshenRadTonicClean` |
 | BRAMBLE | TOPIARCHIN, MAZEQUILL (second slot, was SAP SIPPER) | Hit by a physical move, it lays a layer of SPIKES on the attacker's side (up to three) | TOXIC DEBRIS's code with plain Spikes: `ABILITY_BRAMBLE` in `src/battle_util.c`, `BattleScript_AshenBrambleActivates` |
 
 Both sit in a slot a wild POKeMON can roll (the first two), so about half of the wild ones have them. SLAGAPACE is

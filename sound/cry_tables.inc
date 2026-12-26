@@ -2590,6 +2590,7 @@ gCryTable::
 	cry Cry_Lamentalon @ Ashen Requiem
 	cry Cry_Charbrock @ Ashen Requiem
 	cry Cry_Chalkula @ Ashen Requiem
+	cry Cry_Weirgeon @ Ashen Requiem
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5184,4 +5185,5 @@ gCryTable_Reverse::
 	cry_reverse Cry_Lamentalon @ Ashen Requiem
 	cry_reverse Cry_Charbrock @ Ashen Requiem
 	cry_reverse Cry_Chalkula @ Ashen Requiem
+	cry_reverse Cry_Weirgeon @ Ashen Requiem
 .endif @ P_CRIES_ENABLED

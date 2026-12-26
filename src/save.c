@@ -144,6 +144,7 @@ STATIC_ASSERT(SPECIES_MORAYDUCT == 1607 && NATIONAL_DEX_MORAYDUCT == 1060, Ashen
 STATIC_ASSERT(SPECIES_LAMENTALON == 1608 && NATIONAL_DEX_LAMENTALON == 1061, AshenSpeciesMoved_Lamentalon);
 STATIC_ASSERT(SPECIES_CHARBROCK == 1609 && NATIONAL_DEX_CHARBROCK == 1062, AshenSpeciesMoved_Charbrock);
 STATIC_ASSERT(SPECIES_CHALKULA == 1610 && NATIONAL_DEX_CHALKULA == 1063, AshenSpeciesMoved_Chalkula);
+STATIC_ASSERT(SPECIES_WEIRGEON == 1611 && NATIONAL_DEX_WEIRGEON == 1064, AshenSpeciesMoved_Weirgeon);
 // A POKeMON's moves are saved by number (11 bits each). The engine's own list ends at 847; the Ashen signature moves
 // follow it and only ever grow at their END. (The Z-Moves and Max Moves after them are never saved.)
 STATIC_ASSERT(MOVE_MALIGNANT_CHAIN == 847 && MOVES_COUNT_ALL <= 2047, AshenMoveNumbersMoved);

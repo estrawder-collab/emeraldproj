@@ -8966,6 +8966,12 @@ Cry_Chalkula:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/chalkula.bin"
 .endif
+
+	.align 2
+Cry_Weirgeon:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/weirgeon.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE
