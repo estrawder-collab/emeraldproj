@@ -1176,6 +1176,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   unfaded palettes are kept (sAshenUnfadedKeep, field_weather.c) and put back on the fade in for every palette that still
   holds the copied colours (per-palette hash), so palettes loaded while black stay as loaded. Headless: Willa's fade at
   20:00 (brightness 72 -> 68, was 72 -> 42), Corin's double battle (target choice keeps the cursor, no marks), Maelis.
+- Fixed: OLD QUARTER GYM outline (playtest, Dec 2026, `tools/ashen/fix_oldquarter_gym_rims.py`, re-runnable): the
+  autotiler had left pieces of vanilla Dewford's room frame floating in the dark (the stage's outer frame on row 0 /
+  column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).
+  Only metatile ids change (collision kept). In this tileset 204 is a PLAQUE, not a corner: a wall block's left top end
+  stays open, its right one gets 207.
 - Done: GRAPHICS NOTES (Dec 2026): docs/ashen_requiem/GRAPHICS.md = the short art-only version of these notes (look and
   colours, GBA size/palette rules, tints and day/night, palette tags in use, which generator owns which art, run-order
   rules, bringing in AI-tool art), about 8 KB so it fits in a paste. Keep it in step when art conventions change.
