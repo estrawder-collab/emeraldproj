@@ -2,7 +2,8 @@
 """Ashen Requiem: the COVENANT's grey robes from the owner's AI-generator drafts (round 4, Dec 2026).
 
 drafts/overworld_snapped.png = the 9-frame walking sheet (down, up, left, down steps, up steps, left steps), and
-drafts/battle_snapped.png = four battle pictures (acolyte, kindler, acolyte F, bearded kindler), both already snapped
+drafts/battle_snapped.png = four battle pictures (acolyte, kindler, acolyte F, bearded kindler; the owner kept the
+bottom row, the other two are made from it), both already snapped
 from the generator's JPEGs to one pixel per art pixel (grid ~7.06 px; see snap() in the round-4 notes).
 
 Writes graphics/object_events/pics/people/ashen_robe.png (plain), ashen_robe_rank.png (derived here: charcoal robe,
@@ -222,6 +223,35 @@ def greyed(im):
     return out
 
 
+def charred(im):
+    """a kindler from an acolyte picture: the ash-grey robe turned charcoal, an ember rim round the face's opening and
+    ember cuffs on the hem row (the owner's acolyte F drawn as a rank)"""
+    pal = im.getpalette()[:48]
+    cols = [tuple(pal[i * 3:i * 3 + 3]) for i in range(16)]
+    used = set(im.get_flattened_data())
+    W, H = im.size
+    robe = sorted([i for i in used if i and cols[i][2] >= cols[i][0] and 100 < sum(cols[i]) < 600], key=lambda i: sum(cols[i]))
+    assert len(robe) == 3, robe
+    skin = [i for i in used if i and cols[i][0] > 200 and 150 < cols[i][1] < 190]
+    hair = [i for i in used if i and i not in robe and sum(cols[i]) < 200 and cols[i][0] > cols[i][2] and sum(cols[i]) > 60]
+    ember = max(used - {0}, key=lambda i: cols[i][0] - cols[i][2] if cols[i][1] < 200 else -999)
+    newc = list(cols)
+    for i, c in zip(robe, [(42, 39, 50), (62, 59, 70), (92, 89, 100)]):
+        newc[i] = c
+    face_ys = [y for y in range(H) for x in range(W) if im.getpixel((x, y)) in skin]
+    y0, y1 = min(face_ys) - 6, max(face_ys) + 1
+    out = Image.new('P', im.size, 0)
+    out.putpalette([v for c in newc for v in c])
+    for y in range(H):
+        for x in range(W):
+            i = im.getpixel((x, y))
+            if i in robe and y0 <= y <= y1 and any(0 <= x + a < W and 0 <= y + b < H and
+                    im.getpixel((x + a, y + b)) in set(skin) | set(hair) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                i = ember
+            out.putpixel((x, y), i)
+    return out
+
+
 def main():
     P, plain, out = overworld()
     P2, rank = ranked(P, plain, out)
@@ -230,10 +260,10 @@ def main():
     b, _ = sheet(P2, rank, None if pv else os.path.join(ROOT, 'graphics/object_events/pics/people/ashen_robe_rank.png'))
     assert len(pal) <= 16, len(pal)
     pics = {k: battle(k) for k in QUAD}
-    # the owner kept the two kindlers and turned down the generator's two acolytes: until new acolyte drafts come,
-    # the acolytes are the kindlers in plain ash grey (the woman from the beardless kindler, the man from the bearded)
+    # the owner kept the bottom row (acolyte F, bearded kindler) and turned down the top row: until new drafts come,
+    # the male acolyte is the bearded kindler in plain ash grey and the female kindler (MAGDA) is acolyte F in charcoal
     pics['acolyte'] = greyed(pics['kindler'])
-    pics['acolyte_f'] = greyed(pics['kindler_f'])
+    pics['kindler_f'] = charred(pics['acolyte_f'])
     if pv:
         outp = sys.argv[sys.argv.index('--preview') + 1]
         S = 6
