@@ -54,4 +54,8 @@ in ~/.config/mgba/qt.ini) and run with `MGBA_BIN=.../qt/mgba-qt MGBA_SCRIPTS=/pa
   keys (`input.get()`). A button first seen after frame N was already part of frame N's input. `debug.getinfo` gives no
   path; the working folder is the script's own. The Lua Console reopens with "Settings > Autoload with EmuHawk" and
   reloads the script with "File > Recent Scripts > Autoload Script" (both checked on 2.11.1).
+- BizHawk 2.9.1, run as the user `tester` (`BZ_USER=tester BZ_DIR=$REALEMU_DIR/bizhawk/v291`), passes all six checks
+  with the Build 47 kit's reporter file (25 Dec 2026, evening: title, field with SELECT first and with a slow R first,
+  a plain SELECT afterwards, and the wild battle with L first and with R first). A savestate made by 2.11.1 does not
+  belong to 2.9.1: move `fixtures/` aside and let `mkfix.py` make that version's own wild-battle fixture first.
 - BizHawk 2.8 does not start on Mono 6.8 (the newest Mono here), so it was not checked.
