@@ -2070,6 +2070,12 @@ static void PrintControls(void)
     CopyWindowToVram(sNamingScreen->windows[WIN_BANNER], COPYWIN_FULL);
 }
 
+// Ashen Requiem: OPTION > NAMES leaves the naming screen alone (names show as typed)
+bool32 AshenInNamingScreen(void)
+{
+    return gMain.callback2 == CB2_NamingScreen;
+}
+
 static void CB2_NamingScreen(void)
 {
     RunTasks();

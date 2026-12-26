@@ -3,6 +3,7 @@
 #include "blit.h"
 #include "dynamic_placeholder_text_util.h"
 #include "event_data.h"
+#include "pokemon.h"
 #include "field_name_box.h"
 #include "fonts.h"
 #include "m4a.h"
@@ -1326,6 +1327,202 @@ void DrawDownArrow(u8 windowId, u16 x, u16 y, u8 bgColor, bool32 drawArrow, u8 *
     }
 }
 
+
+// Ashen Requiem: OPTION > NAMES (VAR_ASHEN_TOGGLES bit 4). Off = text as written (UPPER). On = Title: every word written in
+// capitals (WREN, SALTGATE DOCKS, POKéMON) is drawn with only its first letter capital (Wren, Saltgate Docks, Pokémon), as
+// it is drawn, so no saved text changes. Acronyms in sAshenKeepCaps stay as they are; words with any small letter, and
+// one-letter words, are untouched; é counts as neither case. gAshenNameCaseSuspend draws one string as written (the
+// option's own UPPER choice); the naming screen shows names as typed.
+bool8 gAshenNameCaseSuspend;
+
+#define ASHEN_UPPER(c) ((c) >= CHAR_A && (c) <= CHAR_Z)
+#define ASHEN_LETTER(c) (ASHEN_UPPER(c) || ((c) >= CHAR_a && (c) <= CHAR_z) || (c) == CHAR_e_ACUTE)
+
+static const u8 *const sAshenKeepCaps[] =
+{
+    COMPOUND_STRING("HP"), COMPOUND_STRING("PP"), COMPOUND_STRING("TM"), COMPOUND_STRING("TMS"), COMPOUND_STRING("HM"),
+    COMPOUND_STRING("EXP"), COMPOUND_STRING("XP"), COMPOUND_STRING("EV"), COMPOUND_STRING("EVS"), COMPOUND_STRING("IV"),
+    COMPOUND_STRING("IVS"), COMPOUND_STRING("PC"), COMPOUND_STRING("OK"), COMPOUND_STRING("KO"), COMPOUND_STRING("TV"),
+    COMPOUND_STRING("ID"), COMPOUND_STRING("NPC"), COMPOUND_STRING("DNA"), COMPOUND_STRING("AI"), COMPOUND_STRING("HQ"),
+    COMPOUND_STRING("ATK"), COMPOUND_STRING("DEF"), COMPOUND_STRING("SPA"), COMPOUND_STRING("SPD"), COMPOUND_STRING("SPE"),
+    COMPOUND_STRING("SPATK"), COMPOUND_STRING("SPDEF"), COMPOUND_STRING("ACC"), COMPOUND_STRING("EVA"), COMPOUND_STRING("PW"),
+    COMPOUND_STRING("BST"), COMPOUND_STRING("STAB"), COMPOUND_STRING("OT"), COMPOUND_STRING("UB"), COMPOUND_STRING("SOS"),
+    COMPOUND_STRING("DJ"), COMPOUND_STRING("UFO"), COMPOUND_STRING("CPU"), COMPOUND_STRING("II"), COMPOUND_STRING("III"),
+    COMPOUND_STRING("VI"), COMPOUND_STRING("QOL"), COMPOUND_STRING("AM"), COMPOUND_STRING("PM"),
+    COMPOUND_STRING("LR"), COMPOUND_STRING("SFX"), COMPOUND_STRING("BGM"), COMPOUND_STRING("CP"), COMPOUND_STRING("RNG"),
+};
+
+bool32 AshenInNamingScreen(void);
+
+// 0 = draw as written, 1 = UPPER (raise POKeMON names, which the data keeps as "Bollermit"), 2 = Title
+static u32 AshenNameCaseMode(void)
+{
+    if (gAshenNameCaseSuspend || AshenInNamingScreen())
+        return 0;
+    return (VarGet(VAR_ASHEN_TOGGLES) & (1 << 4)) ? 2 : 1;
+}
+
+// A name runs over letters, é, an apostrophe or hyphen with a letter after it (Farfetch'd, Ho-Oh)
+static u32 AshenNameLength(const u8 *p)
+{
+    u32 n = 0;
+    while (ASHEN_LETTER(p[n]) || ((p[n] == CHAR_SGL_QUOTE_RIGHT || p[n] == CHAR_HYPHEN) && ASHEN_LETTER(p[n + 1])))
+        n++;
+    return n;
+}
+
+// UPPER mode: a table of the one-word species names, built the first time it's needed
+#define ASHEN_NAME_HASH_SIZE 2048
+#define ASHEN_NAME_HASH_MAGIC 0xA5E1
+EWRAM_DATA static u16 sAshenNameHash[ASHEN_NAME_HASH_SIZE] = {0};
+EWRAM_DATA static u16 sAshenNameHashMagic = 0;
+
+static u32 AshenNameHashOf(const u8 *p, u32 n)
+{
+    u32 h = 2166136261u, i;
+    for (i = 0; i < n; i++)
+        h = (h ^ p[i]) * 16777619u;
+    return h;
+}
+
+static bool32 AshenNameEquals(const u8 *p, u32 n, const u8 *name)
+{
+    u32 i;
+    for (i = 0; i < n; i++)
+        if (name[i] != p[i])
+            return FALSE;
+    return name[n] == EOS;
+}
+
+static void AshenBuildNameHash(void)
+{
+    u32 sp, i, n, h;
+    for (i = 0; i < ASHEN_NAME_HASH_SIZE; i++)
+        sAshenNameHash[i] = 0;
+    for (sp = 1; sp < NUM_SPECIES; sp++)
+    {
+        const u8 *name = gSpeciesInfo[sp].speciesName;
+        n = AshenNameLength(name);
+        if (n < 2 || name[n] != EOS) // names with a space, a dot or a symbol stay as written
+            continue;
+        h = AshenNameHashOf(name, n);
+        for (i = 0; i < ASHEN_NAME_HASH_SIZE; i++)
+        {
+            u32 slot = (h + i) & (ASHEN_NAME_HASH_SIZE - 1);
+            if (sAshenNameHash[slot] == 0)
+            {
+                sAshenNameHash[slot] = sp;
+                break;
+            }
+            if (AshenNameEquals(name, n, gSpeciesInfo[sAshenNameHash[slot]].speciesName))
+                break; // a form with the same name
+        }
+    }
+    sAshenNameHashMagic = ASHEN_NAME_HASH_MAGIC;
+}
+
+static bool32 AshenIsMonName(const u8 *p, u32 n)
+{
+    static const u8 sPokemon[] = _("Pokémon");
+    u32 h, i;
+
+    if (n < 2)
+        return FALSE;
+    if (AshenNameEquals(p, n, sPokemon))
+        return TRUE;
+    if (sAshenNameHashMagic != ASHEN_NAME_HASH_MAGIC)
+        AshenBuildNameHash();
+    h = AshenNameHashOf(p, n);
+    for (i = 0; i < ASHEN_NAME_HASH_SIZE; i++)
+    {
+        u32 sp = sAshenNameHash[(h + i) & (ASHEN_NAME_HASH_SIZE - 1)];
+        if (sp == 0)
+            return FALSE;
+        if (AshenNameEquals(p, n, gSpeciesInfo[sp].speciesName))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Title mode: TRUE when the word starting at p is written all in capitals (2+ of them) and isn't a kept acronym
+static bool32 AshenWordAllCaps(const u8 *p)
+{
+    u8 word[8];
+    u32 up = 0, n = 0, i, j;
+
+    for (;; p++)
+    {
+        if (ASHEN_UPPER(*p))
+        {
+            if (n < ARRAY_COUNT(word))
+                word[n] = *p;
+            n++;
+            up++;
+        }
+        else if (*p == CHAR_e_ACUTE)
+        {
+            n++;
+        }
+        else if (ASHEN_LETTER(*p))
+        {
+            return FALSE;
+        }
+        else if (!(*p == CHAR_SGL_QUOTE_RIGHT && ASHEN_LETTER(p[1])))
+        {
+            break;
+        }
+    }
+    if (up < 2)
+        return FALSE;
+    if (n <= ARRAY_COUNT(word))
+    {
+        for (i = 0; i < ARRAY_COUNT(sAshenKeepCaps); i++)
+        {
+            const u8 *k = sAshenKeepCaps[i];
+            for (j = 0; j < n && k[j] == word[j]; j++)
+                ;
+            if (j == n && k[n] == EOS)
+                return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+// c = the character at p; *state: 0 between words, 1 in a word kept as written, 2 in a word drawn as Title,
+// 3 in a POKeMON name drawn in capitals (UPPER)
+u16 AshenNameCaseChar(const u8 *p, u16 c, u8 *state)
+{
+    u32 mode;
+
+    if (c >= 0x100 || (mode = AshenNameCaseMode()) == 0)
+    {
+        *state = 0;
+        return c;
+    }
+    if (ASHEN_LETTER(c))
+    {
+        if (*state == 0)
+        {
+            // the first letter is drawn as written
+            if (mode == 2)
+                *state = AshenWordAllCaps(p) ? 2 : 1;
+            else
+                *state = AshenIsMonName(p, AshenNameLength(p)) ? 3 : 1;
+            return c;
+        }
+        if (*state == 2 && ASHEN_UPPER(c))
+            return c + (CHAR_a - CHAR_A);
+        if (*state == 3 && c >= CHAR_a && c <= CHAR_z)
+            return c - (CHAR_a - CHAR_A);
+        return c;
+    }
+    if ((c == CHAR_SGL_QUOTE_RIGHT && *state != 0 && ASHEN_LETTER(p[1]))
+     || (c == CHAR_HYPHEN && *state == 3 && ASHEN_LETTER(p[1])))
+        return c;
+    *state = 0;
+    return c;
+}
+
 static u16 RenderText(struct TextPrinter *textPrinter)
 {
     u16 currChar;
@@ -1580,6 +1777,21 @@ static u16 RenderText(struct TextPrinter *textPrinter)
         case EOS:
             textPrinter->isInUse = FALSE;
             return RENDER_FINISH;
+        }
+
+        // Ashen Requiem: OPTION > NAMES. padding[0] = word state, padding[1] = low byte of the last letter's address,
+        // so a control code or a line break between two letters starts a new word.
+        if (currChar < 0x100)
+        {
+            const u8 *at = textPrinter->printerTemplate.currentChar - 1;
+            if ((u8)(uintptr_t)at != (u8)(textPrinter->padding[1] + 1))
+                textPrinter->padding[0] = 0;
+            currChar = AshenNameCaseChar(at, currChar, &textPrinter->padding[0]);
+            textPrinter->padding[1] = (u8)(uintptr_t)at;
+        }
+        else
+        {
+            textPrinter->padding[0] = 0;
         }
 
         switch (textPrinter->fontId)
@@ -1844,8 +2056,11 @@ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
     lineWidth = 0;
     bufferPointer = 0;
 
+    u8 caseState = 0; // Ashen Requiem: OPTION > NAMES
     while (*str != EOS)
     {
+        if (!ASHEN_LETTER(*str) && *str != CHAR_SGL_QUOTE_RIGHT && *str != CHAR_HYPHEN)
+            caseState = 0; // a space, line break or control code ends the word
         switch (*str)
         {
         case CHAR_NEWLINE:
@@ -1871,9 +2086,11 @@ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
         case CHAR_DYNAMIC:
             if (bufferPointer == NULL)
                 bufferPointer = DynamicPlaceholderTextUtil_GetPlaceholderPtr(*++str);
+            caseState = 0;
             while (*bufferPointer != EOS)
             {
-                glyphWidth = func(*bufferPointer++, isJapanese);
+                glyphWidth = func(AshenNameCaseChar(bufferPointer, *bufferPointer, &caseState), isJapanese); // Ashen Requiem
+                bufferPointer++;
                 if (minGlyphWidth > 0)
                 {
                     if (glyphWidth < minGlyphWidth)
@@ -1970,7 +2187,7 @@ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
         case CHAR_PROMPT_CLEAR:
             break;
         default:
-            glyphWidth = func(*str, isJapanese);
+            glyphWidth = func(AshenNameCaseChar(str, *str, &caseState), isJapanese); // Ashen Requiem: OPTION > NAMES
             if (minGlyphWidth > 0)
             {
                 if (glyphWidth < minGlyphWidth)

@@ -53,6 +53,7 @@ enum
     MENUITEM_NICKNAMES,   // Ashen Requiem: ASK / SKIP the nickname prompt after a catch (round 33)
     MENUITEM_DAMAGE,      // Ashen Requiem: FIGHT menu shows damage (ON) or move power (OFF) (round 38)
     MENUITEM_FOLLOWER,    // Ashen Requiem: the lead POKeMON walks behind you (ON) or stays in its ball (OFF) (round 43)
+    MENUITEM_NAMES,       // Ashen Requiem: names in capitals as written (UPPER) or with one capital (Title)
     MENUITEM_FRAMETYPE,
     MENUITEM_SCROLLSPEED, // Ashen Requiem
     MENUITEM_GAMESPEED, // Ashen Requiem: replaces CANCEL (B leaves the menu)
@@ -107,6 +108,8 @@ static void AutoRun_DrawChoices(u8 selection);
 static void Autosave_DrawChoices(u8 selection);
 static void Nicknames_DrawChoices(u8 selection);
 static void Follower_DrawChoices(u8 selection);
+static void Names_DrawChoices(u8 selection);
+static u8 sAshenNamesTitle; // VAR_ASHEN_TOGGLES bit 4; applied as soon as it changes, so the menu shows it
 static u8 sAshenFollowerOff; // the task's data[] is full: FLAG_FOLLOWERS_OFF is read on open, written on save
 static void Damage_DrawChoices(u8 selection);
 static void DrawHeaderText(void);
@@ -156,6 +159,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_NICKNAMES]   = COMPOUND_STRING("NICKNAMES"),
     [MENUITEM_DAMAGE]      = COMPOUND_STRING("DAMAGE"),
     [MENUITEM_FOLLOWER]    = COMPOUND_STRING("FOLLOWER"),
+    [MENUITEM_NAMES]       = COMPOUND_STRING("NAMES"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
     [MENUITEM_SCROLLSPEED] = COMPOUND_STRING("SCROLL SPEED"),
     [MENUITEM_GAMESPEED]   = COMPOUND_STRING("GAME SPEED"),
@@ -317,6 +321,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tNickSkip = gSaveBlock2Ptr->ashenNicknameSkip;
         gTasks[taskId].tDmgOff = gSaveBlock2Ptr->ashenDmgPreviewOff;
         sAshenFollowerOff = FlagGet(FLAG_FOLLOWERS_OFF) ? 1 : 0;
+        sAshenNamesTitle = (VarGet(VAR_ASHEN_TOGGLES) & (1 << 4)) ? 1 : 0;
         switch (gSaveBlock2Ptr->ashenScrollSpeed)
         {
         case 1:  gTasks[taskId].tScrollSpeed = 0; break; // SLOW
@@ -475,6 +480,21 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != sAshenFollowerOff)
                 Follower_DrawChoices(sAshenFollowerOff);
             break;
+        case MENUITEM_NAMES:
+            previousOption = sAshenNamesTitle;
+            sAshenNamesTitle = BattleScene_ProcessInput(sAshenNamesTitle);
+
+            if (previousOption != sAshenNamesTitle)
+            {
+                if (sAshenNamesTitle)
+                    VarSet(VAR_ASHEN_TOGGLES, VarGet(VAR_ASHEN_TOGGLES) | (1 << 4));
+                else
+                    VarSet(VAR_ASHEN_TOGGLES, VarGet(VAR_ASHEN_TOGGLES) & ~(1 << 4));
+                DrawHeaderText();
+                DrawOptionMenuTexts();
+                DrawAllOptionChoices(taskId);
+            }
+            break;
         case MENUITEM_SCROLLSPEED:
             previousOption = gTasks[taskId].tScrollSpeed;
             gTasks[taskId].tScrollSpeed = ScrollSpeed_ProcessInput(gTasks[taskId].tScrollSpeed);
@@ -521,6 +541,10 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->ashenAutosaveOff = gTasks[taskId].tAutosaveOff;
     gSaveBlock2Ptr->ashenNicknameSkip = gTasks[taskId].tNickSkip;
     gSaveBlock2Ptr->ashenDmgPreviewOff = gTasks[taskId].tDmgOff;
+    if (sAshenNamesTitle)
+        VarSet(VAR_ASHEN_TOGGLES, VarGet(VAR_ASHEN_TOGGLES) | (1 << 4));
+    else
+        VarSet(VAR_ASHEN_TOGGLES, VarGet(VAR_ASHEN_TOGGLES) & ~(1 << 4));
     if (sAshenFollowerOff)
         FlagSet(FLAG_FOLLOWERS_OFF);
     else
@@ -910,6 +934,21 @@ static void Follower_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), y, styles[1]);
 }
 
+// Ashen Requiem: NAMES UPPER / Title. UPPER is drawn as written whatever the setting, so it always reads UPPER.
+static void Names_DrawChoices(u8 selection)
+{
+    u8 styles[2] = {0, 0};
+    s16 y = ROW_Y(MENUITEM_NAMES);
+    static const u8 sUpper[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}UPPER");
+    static const u8 sTitle[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Title");
+
+    styles[selection & 1] = 1;
+    gAshenNameCaseSuspend = TRUE;
+    DrawOptionMenuChoice(sUpper, 104, y, styles[0]);
+    gAshenNameCaseSuspend = FALSE;
+    DrawOptionMenuChoice(sTitle, GetStringRightAlignXOffset(FONT_NORMAL, sTitle, 198), y, styles[1]);
+}
+
 static void DrawAllOptionChoices(u8 taskId)
 {
     TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
@@ -924,6 +963,7 @@ static void DrawAllOptionChoices(u8 taskId)
     Nicknames_DrawChoices(gTasks[taskId].tNickSkip);
     Damage_DrawChoices(gTasks[taskId].tDmgOff);
     Follower_DrawChoices(sAshenFollowerOff);
+    Names_DrawChoices(sAshenNamesTitle);
     FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
     ScrollSpeed_DrawChoices(gTasks[taskId].tScrollSpeed);
     GameSpeed_DrawChoices(gTasks[taskId].tGameSpeed);

@@ -140,6 +140,9 @@ struct TextPrinter
 
 };
 
+extern bool8 gAshenNameCaseSuspend; // Ashen Requiem: OPTION > NAMES draws as written while set
+u16 AshenNameCaseChar(const u8 *p, u16 c, u8 *state);
+
 struct FontInfo
 {
     u16 (*fontFunction)(struct TextPrinter *x);
