@@ -113,16 +113,17 @@ Pinned so far:
 | MARMOLDER | 1598 | 1051 | Build 47 (the kit's rebuild with the grown forms, 25 Dec 2026) |
 | STUBBLAZE | 1599 | 1052 | Build 47 (the kit's rebuild with the grown forms, 25 Dec 2026) |
 | MAZEQUILL | 1600 | 1053 | Build 47 (the kit's rebuild with the grown forms, 25 Dec 2026) |
-| VITRIARCH | 1601 | 1054 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| FURNAPACE | 1602 | 1055 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| SMELTOAD | 1603 | 1056 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| PYRIGAMI | 1604 | 1057 | after the Build 47 kit of 25 Dec 2026: not in a kit yet (the first number in the FOURTH extra flag byte) |
-| TREADNOUGHT | 1605 | 1058 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| PHAROPOD | 1606 | 1059 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| MORAYDUCT | 1607 | 1060 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| LAMENTALON | 1608 | 1061 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| CHARBROCK | 1609 | 1062 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| CHALKULA | 1610 | 1063 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| VITRIARCH | 1601 | 1054 | Build 47 (the kit's third rebuild, with the ten more grown forms, 25 Dec 2026) |
+| FURNAPACE | 1602 | 1055 | Build 47 (the kit's third rebuild, with the ten more grown forms, 25 Dec 2026) |
+| SMELTOAD | 1603 | 1056 | Build 47 (the kit's third rebuild, with the ten more grown forms, 25 Dec 2026) |
+| PYRIGAMI | 1604 | 1057 | Build 47 (the kit's third rebuild, 25 Dec 2026; the first number in the FOURTH extra flag byte) |
+| TREADNOUGHT | 1605 | 1058 | Build 47 (the kit's third rebuild, with the ten more grown forms, 25 Dec 2026) |
+| PHAROPOD | 1606 | 1059 | Build 47 (the kit's third rebuild, with the ten more grown forms, 25 Dec 2026) |
+| MORAYDUCT | 1607 | 1060 | Build 47 (the kit's third rebuild, with the ten more grown forms, 25 Dec 2026) |
+| LAMENTALON | 1608 | 1061 | Build 47 (the kit's third rebuild, with the ten more grown forms, 25 Dec 2026) |
+| CHARBROCK | 1609 | 1062 | Build 47 (the kit's third rebuild, with the ten more grown forms, 25 Dec 2026) |
+| CHALKULA | 1610 | 1063 | Build 47 (the kit's third rebuild, with the ten more grown forms, 25 Dec 2026) |
+| WEIRGEON | 1611 | 1064 | added the night of 25 Dec 2026: not in a kit yet (the last number in the fourth extra flag byte) |
 
 `tools/ashen/species/add_species.py` writes a species' line into the lock as soon as it is added, so that test ROMs
 handed to the owner are covered too.
@@ -152,7 +153,8 @@ handed to the owner are covered too.
 - Then ten more grown forms the same day, VITRIARCH, FURNAPACE, SMELTOAD, PYRIGAMI, TREADNOUGHT, PHAROPOD,
   MORAYDUCT, LAMENTALON, CHARBROCK, CHALKULA (`SPECIES_EGG` 1611): Pokedex numbers 1054-1063 = bits 5 to 7 of the
   third extra flag byte and bits 0 to 6 of the fourth (pinned by the same test). 38 of the 80 custom species and 31
-  of the 96 extra Pokedex numbers are used. Not in a kit when this was written.
+  of the 96 extra Pokedex numbers are used. The Build 47 kit was rebuilt a third time with them that day (ROM SHA-1
+  f0584aa29ead83103fc3c1b8a7165a55f7f9ce88); it had still not gone out to testers.
 - The names-and-stats pass of the same day changed base stats, catch rates, Exp. and EV yields, held items and the
   level BOLLERMIT evolves at, and renamed PINGLER to SONANGLER. None of that is in a save: species are saved by id,
   and a POKeMON's stats are worked out again from its species whenever it is looked at. A caught PINGLER keeps its old

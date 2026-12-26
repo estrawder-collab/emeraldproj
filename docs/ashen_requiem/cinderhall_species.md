@@ -35,22 +35,25 @@ the custom range at the end of `include/constants/species.h`.
 | MARMOLDER, the Stoker POKeMON | 1598 | 1051 | Fire / Normal | no wild home: VOLEMBER evolves into it at Lv 28 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
 | STUBBLAZE, the Stubble Fire POKeMON | 1599 | 1052 | Grass / Fire | no wild home: STRAWISP evolves into it at Lv 34 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
 | MAZEQUILL, the Hedge Maze POKeMON | 1600 | 1053 | Grass / Ground | no wild home: TOPIARCHIN evolves into it at Lv 36 | Build 47 (from the kit's rebuild with the grown forms, 25 Dec) |
-| VITRIARCH, the Rose Window POKeMON | 1601 | 1054 | Rock / Fairy | no wild home: VITRELK evolves into it at Lv 38 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| FURNAPACE, the Crucible POKeMON | 1602 | 1055 | Fire / Rock | no wild home: SLAGAPACE evolves into it at Lv 40 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| SMELTOAD, the Blast Pipe POKeMON | 1603 | 1056 | Fire / Ground | no wild home: STOKROAK evolves into it at Lv 38 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| PYRIGAMI, the Late Edition POKeMON | 1604 | 1057 | Bug / Fire | no wild home: PAPYRE evolves into it at Lv 42 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| TREADNOUGHT, the Half-Track POKeMON | 1605 | 1058 | Ground / Steel | no wild home: TREADILLO evolves into it at Lv 42 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| PHAROPOD, the Light Keeper POKeMON | 1606 | 1059 | Water / Electric | no wild home: BEACONCH evolves into it at Lv 46 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| MORAYDUCT, the Water Main POKeMON | 1607 | 1060 | Water / Poison | no wild home: GASKEEL evolves into it at Lv 48 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| LAMENTALON, the Pallbearer POKeMON | 1608 | 1061 | Ghost / Flying | no wild home: MOURNAVEN evolves into it at Lv 50 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| CHARBROCK, the Old Growth POKeMON | 1609 | 1062 | Ground / Fire | no wild home: EMBADGER evolves into it at Lv 50 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
-| CHALKULA, the Reckoning POKeMON | 1610 | 1063 | Ghost / Rock | no wild home: NOCTALLY evolves into it at Lv 50 | after the Build 47 kit of 25 Dec 2026: not in a kit yet |
+| VITRIARCH, the Rose Window POKeMON | 1601 | 1054 | Rock / Fairy | no wild home: VITRELK evolves into it at Lv 38 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
+| FURNAPACE, the Crucible POKeMON | 1602 | 1055 | Fire / Rock | no wild home: SLAGAPACE evolves into it at Lv 40 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
+| SMELTOAD, the Blast Pipe POKeMON | 1603 | 1056 | Fire / Ground | no wild home: STOKROAK evolves into it at Lv 38 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
+| PYRIGAMI, the Late Edition POKeMON | 1604 | 1057 | Bug / Fire | no wild home: PAPYRE evolves into it at Lv 42 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
+| TREADNOUGHT, the Half-Track POKeMON | 1605 | 1058 | Ground / Steel | no wild home: TREADILLO evolves into it at Lv 42 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
+| PHAROPOD, the Light Keeper POKeMON | 1606 | 1059 | Water / Electric | no wild home: BEACONCH evolves into it at Lv 46 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
+| MORAYDUCT, the Water Main POKeMON | 1607 | 1060 | Water / Poison | no wild home: GASKEEL evolves into it at Lv 48 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
+| LAMENTALON, the Pallbearer POKeMON | 1608 | 1061 | Ghost / Flying | no wild home: MOURNAVEN evolves into it at Lv 50 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
+| CHARBROCK, the Old Growth POKeMON | 1609 | 1062 | Ground / Fire | no wild home: EMBADGER evolves into it at Lv 50 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
+| CHALKULA, the Reckoning POKeMON | 1610 | 1063 | Ghost / Rock | no wild home: NOCTALLY evolves into it at Lv 50 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
 | WEIRGEON, the Outflow POKeMON | 1611 | 1064 | Water / Dragon | The Spillway (by RAFT from Halcyon Bay): water places 5 and 6 (4% + 4%, lv 64-66) | added the night of 25 Dec 2026: not in a kit yet |
 
 ("Build 47" = the tester kit. Its first version, of 24 Dec 2026, had the first five; it was rebuilt on 25 Dec 2026 from
 commit e7206fba with all 24 (ROM SHA-1 b8ee90874151bcb9eb943d1f1b96c59ee15c684f), and once more the same day with
 the four grown forms, HAWSER's reward and the new kinds on trainers' teams (ROM SHA-1
-c5ac6101bab3fd6fb9e7cf322056a60d3318eef3). It had not gone out to testers when this was written.)
+c5ac6101bab3fd6fb9e7cf322056a60d3318eef3), and a third time that day with the ten more grown forms, the
+names-and-stats pass and the second version of the bug reporter (ROM SHA-1
+f0584aa29ead83103fc3c1b8a7165a55f7f9ce88). It had not gone out to testers when this was written. The starter
+rebalance, the signature moves and abilities and WEIRGEON came after that kit.)
 
 THE NUMBERS IN THE PARAGRAPHS BELOW ARE FIRST DRAFTS, as each species had them when it was added. The
 names-and-stats pass of 25 Dec 2026 changed many of them (and PINGLER's name: it is SONANGLER now). What the game
@@ -231,7 +234,8 @@ level and it comes back evolved (`AshenRematchApplyToParty`).
 
 ## The ten more that grow up
 
-Ten more families (25 Dec 2026, after the Build 47 kit; names, numbers and levels are first drafts), made the same way
+Ten more families (25 Dec 2026, in the Build 47 kit from its third rebuild; names, numbers and levels are first
+drafts), made the same way
 as the first four. That leaves ten single-stage species: OHMERON, PURRVEIL, SCARABLOOM, NETTLEBUOY, SONANGLER,
 NEWTRON, KLAXOWL, FERROCUR, HEARTHULK, REDACRANE (and WEIRGEON, added later the same day, makes eleven).
 
