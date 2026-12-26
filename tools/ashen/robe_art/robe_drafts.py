@@ -3,12 +3,13 @@
 
 drafts/overworld_snapped.png = the 9-frame walking sheet (down, up, left, down steps, up steps, left steps), and
 drafts/battle_snapped.png = four battle pictures (acolyte, kindler, acolyte F, bearded kindler; the owner kept the
-bottom row, the other two are made from it), both already snapped
+bottom row), both already snapped
 from the generator's JPEGs to one pixel per art pixel (grid ~7.06 px; see snap() in the round-4 notes).
 
 Writes graphics/object_events/pics/people/ashen_robe.png (plain), ashen_robe_rank.png (derived here: charcoal robe,
 ember hood rim, stole and hem), ashen_robe.pal, and graphics/trainers/front_pics/ashen_cov_{acolyte,acolyte_f,
-kindler,kindler_f}.png. `--preview out.png` writes a preview instead. Then run gen_covenant_robes.py.
+kindler,kindler_f}.png. The male acolyte and MAGDA's kindler come from drafts/acolyte_m_full.png and
+kindler_f_full.png (round 5, see full_draft). `--preview out.png` writes a preview instead. Then run gen_covenant_robes.py.
 """
 import os, sys
 from collections import Counter
@@ -180,75 +181,84 @@ def battle(name):
     return im
 
 
-def greyed(im):
-    """an acolyte from a kindler picture: the charcoal robe turned ash grey and its ember trim turned to grey cloth.
-    The flame (a warm patch with a yellow core), the eyes, skin and hair stay."""
-    pal = im.getpalette()[:48]
-    cols = [tuple(pal[i * 3:i * 3 + 3]) for i in range(16)]
-    used = set(im.get_flattened_data())
-    W, H = im.size
-    warm = lambda c: c[0] - c[2] >= 110
-    yellow = lambda c: c[1] > 200
-    seen, keep = set(), set()
+# Round 5: the male acolyte and the female kindler (MAGDA) from the owner's second set of drafts, 512x512 pictures of
+# about twice the detail a 64x64 picture holds. Cut at the knees like a Gen 3 leader picture (top 70% of the figure),
+# shrunk by taking the most common draft colour in each cell (dark outline colours win from 30% of a cell, so lines
+# stay unbroken), outlined, and the faces redrawn by hand (FACES: rows of letters over that output).
+FULL = {'acolyte': 'drafts/acolyte_m_full.png', 'kindler_f': 'drafts/kindler_f_full.png'}
+FACES = {
+    'acolyte': ('ADEHKFC', [(18, 17, 16), (222, 158, 96), (252, 201, 141), (254, 254, 254), (77, 52, 31), (185, 97, 38),
+                            (157, 157, 156)], {
+        10: (27, '???C??????'), 11: (27, '??CCC?????'), 12: (27, 'EAAEEEEAAE'), 13: (27, 'EEEEEEEEEE'),
+        14: (27, 'EAAAEEAAAE'), 15: (27, 'EHKAEEAKHE'), 16: (27, 'EEEEEEEEEE'), 17: (27, 'EEEEEDEEEE'),
+        18: (27, 'EEEEEEEEEE'), 19: (27, 'EEEEFFEEEE'), 20: (31, 'E')}),
+    'kindler_f': ('AFEJIKLBC', [(30, 29, 28), (252, 195, 132), (246, 189, 100), (234, 163, 96), (95, 45, 18),
+                                (254, 254, 254), (197, 119, 67), (239, 97, 25), (249, 155, 12)], {
+        12: (32, 'FFFFBBFF'), 13: (32, 'FFFBCCBF'), 14: (32, 'FFFFBBFF'), 15: (32, 'FFIIFFIIF'),
+        16: (32, 'FAAAFFAAAJ'), 17: (32, 'FKIAFFAIKJ'), 18: (32, 'FFFFFFFFF'), 19: (32, 'FFFFFJFFF'),
+        20: (32, 'FFFFFFFFF'), 21: (32, 'FFFFLLFFF')}),
+}
+
+
+def full_draft(name, frac=0.7, H=62, darkbias=0.3):
+    src = Image.open(os.path.join(HERE, FULL[name])).convert('RGB')
+    W0, H0 = src.size
+    bg = outside(src, (0, H0, 0, W0), 225)
+    fig = [(x, y) for y in range(H0) for x in range(W0) if (x, y) not in bg]
+    y0 = min(y for _, y in fig); y1 = max(y for _, y in fig) + 1
+    y1 = y0 + int((y1 - y0) * frac)
+    fig = [(x, y) for x, y in fig if y < y1]
+    x0 = min(x for x, _ in fig); x1 = max(x for x, _ in fig) + 1
+    figset = set(fig)
+    pal = [c for c, _ in Counter(src.getpixel(p) for p in fig).most_common(15)]
+    lum = sorted(range(len(pal)), key=lambda i: sum(pal[i]))
+    dark = set(lum[:2])
+    cache = {}
+    def idx(p):
+        c = src.getpixel(p)
+        if c not in cache:
+            cache[c] = nearest(c, pal)
+        return cache[c]
+    s = (y1 - y0) / H
+    W = int(round((x1 - x0) / s))
+    res = [[-1] * W for _ in range(H)]
     for y in range(H):
         for x in range(W):
-            i = im.getpixel((x, y))
-            if i == 0 or (x, y) in seen or not warm(cols[i]):
+            cell = [(cx, cy) for cy in range(int(y0 + y * s), int(y0 + (y + 1) * s))
+                    for cx in range(int(x0 + x * s), int(x0 + (x + 1) * s))]
+            inside = [p for p in cell if p in figset]
+            if len(inside) < 0.45 * len(cell):
                 continue
-            comp, st = [], [(x, y)]
-            while st:
-                q = st.pop()
-                if q in seen or not (0 <= q[0] < W and 0 <= q[1] < H):
-                    continue
-                j = im.getpixel(q)
-                if j == 0 or not warm(cols[j]):
-                    continue
-                seen.add(q); comp.append(q)
-                st += [(q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)]
-            if len(comp) <= 4 or sum(yellow(cols[im.getpixel(q)]) for q in comp) >= 8:
-                keep |= set(comp)
-    robe = sorted([i for i in used if i and cols[i][2] >= cols[i][0] and 100 < sum(cols[i]) < 330], key=lambda i: sum(cols[i]))
-    newc = list(cols)
-    for i, c in zip(robe, [(88, 86, 96), (124, 122, 132), (164, 162, 170)][-len(robe):] if len(robe) <= 3 else []):
-        newc[i] = c
-    assert len(robe) == 3, robe
-    out = Image.new('P', im.size, 0)
-    out.putpalette([v for c in newc for v in c])
+            c = Counter(idx(p) for p in inside)
+            dk = sum(v for k, v in c.items() if k in dark)
+            res[y][x] = max((k for k in c if k in dark), key=lambda k: c[k]) if dk >= darkbias * len(inside) \
+                else c.most_common(1)[0][0]
+    im = Image.new('RGB', (64, 64), TRANS)
+    oy, ox = 64 - H, (64 - W) // 2
     for y in range(H):
         for x in range(W):
-            i = im.getpixel((x, y))
-            if i and warm(cols[i]) and (x, y) not in keep:
-                i = robe[2] if cols[i][1] > 110 else robe[1]
-            out.putpixel((x, y), i)
-    return out
-
-
-def charred(im):
-    """a kindler from an acolyte picture: the ash-grey robe turned charcoal, an ember rim round the face's opening and
-    ember cuffs on the hem row (the owner's acolyte F drawn as a rank)"""
-    pal = im.getpalette()[:48]
-    cols = [tuple(pal[i * 3:i * 3 + 3]) for i in range(16)]
-    used = set(im.get_flattened_data())
-    W, H = im.size
-    robe = sorted([i for i in used if i and cols[i][2] >= cols[i][0] and 100 < sum(cols[i]) < 600], key=lambda i: sum(cols[i]))
-    assert len(robe) == 3, robe
-    skin = [i for i in used if i and cols[i][0] > 200 and 150 < cols[i][1] < 190]
-    hair = [i for i in used if i and i not in robe and sum(cols[i]) < 200 and cols[i][0] > cols[i][2] and sum(cols[i]) > 60]
-    ember = max(used - {0}, key=lambda i: cols[i][0] - cols[i][2] if cols[i][1] < 200 else -999)
-    newc = list(cols)
-    for i, c in zip(robe, [(42, 39, 50), (62, 59, 70), (92, 89, 100)]):
-        newc[i] = c
-    face_ys = [y for y in range(H) for x in range(W) if im.getpixel((x, y)) in skin]
-    y0, y1 = min(face_ys) - 6, max(face_ys) + 1
-    out = Image.new('P', im.size, 0)
-    out.putpalette([v for c in newc for v in c])
-    for y in range(H):
-        for x in range(W):
-            i = im.getpixel((x, y))
-            if i in robe and y0 <= y <= y1 and any(0 <= x + a < W and 0 <= y + b < H and
-                    im.getpixel((x + a, y + b)) in set(skin) | set(hair) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                i = ember
-            out.putpixel((x, y), i)
+            if res[y][x] < 0:
+                continue
+            edge = any(y + dy < H and not (0 <= y + dy < H and 0 <= x + dx < W and res[y + dy][x + dx] >= 0)
+                       for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            im.putpixel((ox + x, oy + y), pal[lum[0]] if edge else pal[res[y][x]])
+    keys, cols, rows = FACES[name]
+    for y, (fx, line) in rows.items():
+        for i, ch in enumerate(line):
+            if ch != '?':
+                im.putpixel((fx + i, y), cols[keys.index(ch)])
+    for y in range(26, 64):          # the drafts' white glints on the robes' folds
+        for x in range(1, 64):
+            if min(im.getpixel((x, y))) > 235:
+                im.putpixel((x, y), im.getpixel((x - 1, y)))
+    used = sorted({im.getpixel((x, y)) for y in range(64) for x in range(64)} - {TRANS})
+    assert len(used) <= 15, (name, len(used))
+    out = Image.new('P', (64, 64), 0)
+    out.putpalette([v for c in [TRANS] + used for v in c] + [0] * 3 * (15 - len(used)))
+    for y in range(64):
+        for x in range(64):
+            c = im.getpixel((x, y))
+            out.putpixel((x, y), 0 if c == TRANS else used.index(c) + 1)
     return out
 
 
@@ -260,10 +270,9 @@ def main():
     b, _ = sheet(P2, rank, None if pv else os.path.join(ROOT, 'graphics/object_events/pics/people/ashen_robe_rank.png'))
     assert len(pal) <= 16, len(pal)
     pics = {k: battle(k) for k in QUAD}
-    # the owner kept the bottom row (acolyte F, bearded kindler) and turned down the top row: until new drafts come,
-    # the male acolyte is the bearded kindler in plain ash grey and the female kindler (MAGDA) is acolyte F in charcoal
-    pics['acolyte'] = greyed(pics['kindler'])
-    pics['kindler_f'] = charred(pics['acolyte_f'])
+    # the owner kept the first grid's bottom row (acolyte F, bearded kindler); the other two come from his second drafts
+    for k in FULL:
+        pics[k] = full_draft(k)
     if pv:
         outp = sys.argv[sys.argv.index('--preview') + 1]
         S = 6
