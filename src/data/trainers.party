@@ -11685,7 +11685,7 @@ Ability: Cursed Body
 Nature: Sassy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 EVs: 252 HP / 252 SpD / 6 Def
-- Shadow Ball
+- Dirge
 - Hurricane
 - Will-O-Wisp
 - Roost
@@ -11775,7 +11775,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 - Crunch
 - Iron Head
 - Thunder Fang
-- Fire Fang
+- Derail
 
 Metagross @ Dim Core Shard
 Level: 79
@@ -11976,7 +11976,7 @@ EVs: 252 HP / 252 Def / 6 SpD
 
 Mazequill @ Leftovers
 Level: 79
-Ability: Rough Skin
+Ability: Bramble
 Nature: Impish
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 6 SpD
@@ -19349,13 +19349,13 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Mach Punch
 - Thunder Punch
 
-Hearthulk @ Expert Belt
+Hearthulk @ Molten Core Shard
 Level: 84
-Ability: Iron Fist
+Ability: Lead Lined
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Close Combat
-- Stone Edge
+- Scram
 - Fire Punch
 - Mach Punch
 

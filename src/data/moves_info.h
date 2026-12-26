@@ -22126,6 +22126,180 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MalignantChain,
     },
 
+    // Ashen Requiem: signature moves of the Cinderhall species. Each one is an existing effect under a new name
+    // and type, so the engine and the AI already know what it does; the animations are borrowed.
+    [MOVE_DIRGE] = // MOURNAVEN, LAMENTALON
+    {
+        .name = COMPOUND_STRING("Dirge"),
+        .description = COMPOUND_STRING(
+            "A lament that hits twice as\n"
+            "hard if an ally just fell."),
+        .effect = EFFECT_RETALIATE,
+        .power = 70,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .soundMove = TRUE,
+        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
+        .contestEffect = CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_EerieSpell,
+    },
+
+    [MOVE_REDACT] = // REDACRANE
+    {
+        .name = COMPOUND_STRING("Redact"),
+        .description = COMPOUND_STRING(
+            "Blacks out the foe's last\n"
+            "move, which loses 3 PP."),
+        .effect = EFFECT_HIT,
+        .power = 70,
+        .type = TYPE_DARK,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_LATER,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_EERIE_SPELL,
+            .chance = 100,
+        }),
+        .battleAnimScript = gBattleAnimMove_NightSlash,
+    },
+
+    [MOVE_SCRAM] = // HEARTHULK
+    {
+        .name = COMPOUND_STRING("Scram"),
+        .description = COMPOUND_STRING(
+            "Slams the rods home, wiping\n"
+            "the foe's stat changes."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_ROCK,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_CLEAR_SMOG,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_RockTomb,
+    },
+
+    [MOVE_DERAIL] = // FERROCUR
+    {
+        .name = COMPOUND_STRING("Derail"),
+        .description = COMPOUND_STRING(
+            "Throws the foe off the rails\n"
+            "to switch it or end a battle."),
+        .effect = EFFECT_HIT_SWITCH_TARGET,
+        .power = 60,
+        .type = TYPE_STEEL,
+        .accuracy = 90,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = -6,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_NEXT_APPEAL_LATER,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_IronHead,
+    },
+
+    [MOVE_COOLANT_LEAK] = // NEWTRON
+    {
+        .name = COMPOUND_STRING("Coolant Leak"),
+        .description = COMPOUND_STRING(
+            "Sprays freezing coolant.\n"
+            "May badly poison the foe."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_ICE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_TOXIC,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_FreezeDry,
+    },
+
+    [MOVE_KLAXON] = // KLAXOWL
+    {
+        .name = COMPOUND_STRING("Klaxon"),
+        .description = COMPOUND_STRING(
+            "A siren twice as strong on a\n"
+            "sleeping foe, but wakes it."),
+        .effect = EFFECT_DOUBLE_POWER_ON_ARG_STATUS,
+        .power = 70,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = { .status = STATUS1_SLEEP },
+        .soundMove = TRUE,
+        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_REMOVE_STATUS,
+        }),
+        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MONS,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_HyperVoice,
+    },
+
+    [MOVE_STUBBLE_BURN] = // STRAWISP, STUBBLAZE
+    {
+        .name = COMPOUND_STRING("Stubble Burn"),
+        .description = COMPOUND_STRING(
+            "A sweeping fire that burns\n"
+            "the terrain away."),
+        .effect = EFFECT_ICE_SPINNER,
+        .power = 65,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Incinerate,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

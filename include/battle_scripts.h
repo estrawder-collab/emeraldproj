@@ -455,6 +455,8 @@ extern const u8 BattleScript_BerserkGene[];
 extern const u8 BattleScript_AshenRadStim[];
 extern const u8 BattleScript_AshenRadStimNoCost[];
 extern const u8 BattleScript_AshenRadTonic[];
+extern const u8 BattleScript_AshenRadTonicClean[];
+extern const u8 BattleScript_AshenBrambleActivates[];
 extern const u8 BattleScript_TargetFormChangeWithStringNoPopup[];
 extern const u8 BattleScript_UltraBurst[];
 extern const u8 BattleScript_SelectingNotAllowedCurrentMove[];

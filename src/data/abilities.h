@@ -2556,4 +2556,19 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+
+    // Ashen Requiem: signature abilities of the Cinderhall species
+    [ABILITY_LEAD_LINED] = // SLAGAPACE, FURNAPACE, NEWTRON, HEARTHULK
+    {
+        .name = _("Lead Lined"),
+        .description = COMPOUND_STRING("Unharmed by radioactive items."),
+        .aiRating = 3,
+    },
+
+    [ABILITY_BRAMBLE] = // TOPIARCHIN, MAZEQUILL
+    {
+        .name = _("Bramble"),
+        .description = COMPOUND_STRING("Scatters spikes when struck."),
+        .aiRating = 4,
+    },
 };

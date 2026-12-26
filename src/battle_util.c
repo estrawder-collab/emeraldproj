@@ -4339,6 +4339,20 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         }
+        case ABILITY_BRAMBLE: // Ashen Requiem: TOPIARCHIN's line. Toxic Debris with plain Spikes.
+            if (!gBattleStruct->isSkyBattle
+             && IsBattleMovePhysical(gCurrentMove)
+             && IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
+             && gSideTimers[GetBattlerSide(GetOppositeBattler(gBattlerTarget))].spikesAmount != 3)
+            {
+                SaveBattlerTarget(gBattlerTarget);
+                SaveBattlerAttacker(gBattlerAttacker);
+                gBattlerAttacker = gBattlerTarget;
+                gBattlerTarget = GetOppositeBattler(gBattlerAttacker);
+                BattleScriptCall(BattleScript_AshenBrambleActivates);
+                effect++;
+            }
+            break;
         case ABILITY_SPICY_SPRAY:
             if (IsBattlerAlive(gBattlerAttacker)
              && !gSpecialStatuses[gBattlerAttacker].attackerInParty

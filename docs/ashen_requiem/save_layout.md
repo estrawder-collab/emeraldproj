@@ -18,6 +18,12 @@ saved may ever move, change size or change meaning. The baseline is **Build 46**
    `src/save.c`).
 5. `SPECIES_EGG` is not a fixed number (it is "one past the last species" and grows with every new species): never
    store it in the save.
+6. A POKeMON's four moves are saved by number (11 bits each, so 2047 at most). The engine's own moves end at 847;
+   the Ashen signature moves follow them (848 on, `include/constants/moves.h`) and are only ever added at the END of
+   that block. The Z-Moves and Max Moves after them move up with each addition: they are never saved. An ability is
+   saved as its slot (0-2), except MON TOOLS' "any ability", which keeps the ability's number in 9 bits (511 at
+   most): custom abilities (320 on) are added at the end too. The lock pins both (`AshenMoveNumbersMoved`,
+   `AshenSignatureMovesMoved`, `AshenAbilityNumbersMoved`).
 
 ## Where the data of each species is kept
 
@@ -151,6 +157,12 @@ handed to the owner are covered too.
   level BOLLERMIT evolves at, and renamed PINGLER to SONANGLER. None of that is in a save: species are saved by id,
   and a POKeMON's stats are worked out again from its species whenever it is looked at. A caught PINGLER keeps its old
   name as a nickname. A BOLLERMIT at Lv 22 or 23 in a save evolves at Lv 24.
+- The starter rebalance and the signature moves and abilities of the same evening: evolution levels, base stats
+  and level-up lists are not in a save. Seven moves were added as numbers 848-854 and two abilities as 320 and 321,
+  at the end of their lists; the Z-Moves and Max Moves moved up by seven, which no save can notice. One ability
+  slot of SLAGAPACE, FURNAPACE, NEWTRON, HEARTHULK, TOPIARCHIN and MAZEQUILL changed: a saved one keeps its slot
+  and has the new ability. A saved LAMPENT at Lv 40 or more evolves at its next level (or from the party menu's
+  EVOLVE). Not in a kit when this was written.
 - Crow test ROM (24 Dec 2026, one private copy, before this layout): SaveBlock3's search-level array had one entry
   more, which put the DexNav chain counter one byte later, and an EGG in an older Hall of Fame record was shown as
   the crow. Its saves load in later builds; the chain counter can start from a leftover number once.

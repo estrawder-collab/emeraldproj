@@ -472,6 +472,59 @@ its own small trainer table, so that file compiles the game's real teams from `s
 in play: DALE, MARCEL, CORM, SKIFF, DEX's rematch, and a mid-game rematch with DALE (his BOLLERMIT came back as a
 level 49 CAPSTANCER).
 
+## Signature moves and abilities (25 Dec 2026)
+
+Until this pass every Cinderhall species used moves and abilities that already existed. Nine species (seven
+families) now have a move of their own and six have an ability of their own. Names and numbers are first drafts.
+
+Each MOVE is an existing effect under a new name and type, so the battle engine and the trainer AI already know
+what it does and the animation is borrowed (`src/data/moves_info.h`, after MALIGNANT CHAIN):
+
+| move | owner (learned at) | what it is | built from |
+| --- | --- | --- | --- |
+| DIRGE | MOURNAVEN, LAMENTALON (Lv 37, in place of OMINOUS WIND) | Ghost, special, 70, sound: twice as strong the turn after an ally faints | RETALIATE's effect, EERIE SPELL's animation |
+| REDACT | REDACRANE (Lv 53, in place of PSYCHO CUT) | Dark, physical, 70, slicing (its SHARPNESS boosts it): the foe's last move loses 3 PP | EERIE SPELL's effect, NIGHT SLASH's animation |
+| SCRAM | HEARTHULK (Lv 53, in place of HEAT CRASH) | Rock, physical, 75: wipes the foe's stat changes (a SCRAM is a reactor's emergency shutdown) | CLEAR SMOG's effect, ROCK TOMB's animation |
+| DERAIL | FERROCUR (Lv 49, in place of HEAVY SLAM) | Steel, physical, 60, 90% accurate, moves last: throws the foe out (ends a wild battle) | DRAGON TAIL's effect, IRON HEAD's animation |
+| COOLANT LEAK | NEWTRON (Lv 61, in place of SLUDGE WAVE) | Ice, special, 80: badly poisons 30% of the time | POISON FANG's effect, FREEZE-DRY's animation |
+| KLAXON | KLAXOWL (Lv 53, in place of TAILWIND) | Psychic, special, 70, sound: twice as strong on a sleeping foe, and wakes it (it learns HYPNOSIS at 13) | WAKE-UP SLAP's effect, HYPER VOICE's animation |
+| STUBBLE BURN | STRAWISP, STUBBLAZE (Lv 25, in place of FLAME BURST) | Fire, special, 65: burns the terrain away. STRAWISP lives on Withered Walk, right before FERN's GRASSY TERRAIN gym; VESPER, JUNO & TAL and MARA fight on terrain too | ICE SPINNER's effect, INCINERATE's animation |
+
+Where each one sits in its list is chosen for the wild levels: a wild REDACRANE, HEARTHULK, NEWTRON, KLAXOWL or
+MOURNAVEN has its signature among its four moves; a wild FERROCUR does not have DERAIL (a move that throws your
+POKeMON out of the fight is no fun on something you are trying to catch), a trainer's or your own does. METRONOME
+never picks them (it draws from the engine's own list).
+
+The two ABILITIES are new code:
+
+| ability | owners | what it does | where |
+| --- | --- | --- | --- |
+| LEAD LINED | SLAGAPACE, FURNAPACE (first slot, was MAGMA ARMOR), NEWTRON (second slot, was ICE BODY), HEARTHULK (second slot, was STURDY) | Radioactive held items do it no harm: no CORE SHARD burn, no HP paid for a RAD STIM, no poisoning after a RAD TONIC. The items' good halves stay | `AshenIsLeadLined` in `src/battle_hold_effects.c`, `BattleScript_AshenRadTonicClean` |
+| BRAMBLE | TOPIARCHIN, MAZEQUILL (second slot, was SAP SIPPER) | Hit by a physical move, it lays a layer of SPIKES on the attacker's side (up to three) | TOXIC DEBRIS's code with plain Spikes: `ABILITY_BRAMBLE` in `src/battle_util.c`, `BattleScript_AshenBrambleActivates` |
+
+Both sit in a slot a wild POKeMON can roll (the first two), so about half of the wild ones have them. SLAGAPACE is
+the mid-game home of LEAD LINED on purpose: it lives on Glassfields, where the first radioactive items are found.
+
+Four boss teams show them off (`tools/ashen/gen_newcomer_teams.py`, which now rewrites a full set that has changed):
+OSRIC's rematch LAMENTALON has DIRGE (every one of his POKeMON you knock out makes the next one twice as strong),
+NADIA's FERROCUR has DERAIL, FERN's MAZEQUILL has BRAMBLE, and CORM's HEARTHULK in the Undertow holds a MOLTEN CORE
+SHARD with LEAD LINED and knows SCRAM.
+
+Numbers: moves 848-854 (`MOVE_DIRGE` ... `MOVE_STUBBLE_BURN`, before the Z-Moves, which move up and are never
+saved), abilities 320 and 321. A POKeMON's moves are saved by number, so new signature moves go at the END of the
+block in `include/constants/moves.h` and one that has been in a played build is never renumbered (`src/save.c` pins
+them: `AshenSignatureMovesMoved`, `AshenAbilityNumbersMoved`).
+
+Tests: `make check TESTS="Ashen signature"` (`test/battle/ashen_signatures.c`: each move against what its
+description says, the names and descriptions against their screens, the two abilities; switching the two ability
+hooks off makes five of them fail) and the boss-team test in `test/ashen_teams.c`. Checked in play on the dev
+build: all seven moves from the FIGHT menu in wild battles (names, descriptions, damage preview, animations),
+BRAMBLE's pop-up and its two layers from a DUAL CHOP, the LEAD LINED summary page.
+
+A new signature move: add `MOVE_<NAME>` at the end of the Ashen block in `moves.h`, its entry in `moves_info.h`
+(an existing `.effect` / `.additionalEffects`, an existing `gBattleAnimMove_...`), put it in the owner's
+`level_up` in its `species.py`, run `add_species.py --refresh`, add its line to the save lock and a test.
+
 ## What never changes
 
 A species id and a Pokedex number are inside saved POKeMON and Pokedex flags. Once a build with the species has

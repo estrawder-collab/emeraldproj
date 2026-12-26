@@ -2,6 +2,7 @@
 #include "test/test.h"
 #include "battle.h"
 #include "data.h"
+#include "item.h"
 #include "pokemon.h"
 #include "trainer_pools.h"
 #include "battle_transition.h"
@@ -221,4 +222,47 @@ TEST("Ashen teams: on the pier CORIN's POKeMON and each starter can hurt one ano
         }
         EXPECT_GE(attacks, 1);
     }
+}
+
+// the signature moves and abilities (test/battle/ashen_signatures.c) are shown off by four boss teams
+static const struct TrainerMon *MonOnTeam(u32 trainerId, u32 species)
+{
+    const struct Trainer *trainer = GameTrainer(trainerId);
+    u32 i;
+
+    for (i = 0; i < trainer->partySize; i++)
+    {
+        if (trainer->party[i].species == species)
+            return &trainer->party[i];
+    }
+    return NULL;
+}
+
+static bool32 TrainerMonKnows(const struct TrainerMon *mon, enum Move move)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (mon->moves[i] == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+TEST("Ashen teams: four boss teams carry a signature move or ability")
+{
+    const struct TrainerMon *crow = MonOnTeam(TRAINER_OSRIC_REMATCH, SPECIES_LAMENTALON);
+    const struct TrainerMon *hound = MonOnTeam(TRAINER_NADIA_REMATCH, SPECIES_FERROCUR);
+    const struct TrainerMon *hedge = MonOnTeam(TRAINER_FERN_REMATCH, SPECIES_MAZEQUILL);
+    const struct TrainerMon *warden = MonOnTeam(TRAINER_UNDERTOW_CORM, SPECIES_HEARTHULK);
+
+    EXPECT(crow != NULL && hound != NULL && hedge != NULL && warden != NULL);
+    EXPECT(TrainerMonKnows(crow, MOVE_DIRGE));
+    EXPECT(TrainerMonKnows(hound, MOVE_DERAIL));
+    EXPECT_EQ(hedge->ability, ABILITY_BRAMBLE);
+    // the warden: a Core Shard's boost with none of its burn
+    EXPECT_EQ(warden->ability, ABILITY_LEAD_LINED);
+    EXPECT_EQ(GetItemHoldEffect(warden->heldItem), HOLD_EFFECT_ASHEN_CORE_SHARD);
+    EXPECT(TrainerMonKnows(warden, MOVE_SCRAM));
 }

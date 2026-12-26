@@ -20,7 +20,7 @@ SPECIES = dict(
     ow_shadow='SHADOW_SIZE_M', tracks='TRACKS_FOOT',
     behaviour=('OWE_WATCH_PLAYER_NORMAL', 'it watches you across the field and does not come closer'),
     level_up=((0, 'MYSTICAL_FIRE'), (1, 'MYSTICAL_FIRE'), (1, 'EMBER'), (1, 'TAIL_WHIP'), (1, 'ABSORB'), (1, 'QUICK_ATTACK'),
-              (13, 'INCINERATE'), (17, 'MEGA_DRAIN'), (21, 'WILL_O_WISP'), (25, 'FLAME_BURST'), (29, 'LEECH_SEED'),
+              (13, 'INCINERATE'), (17, 'MEGA_DRAIN'), (21, 'WILL_O_WISP'), (25, 'STUBBLE_BURN'), (29, 'LEECH_SEED'),
               (33, 'GIGA_DRAIN'), (39, 'NASTY_PLOT'), (44, 'FLAMETHROWER'), (49, 'ENERGY_BALL'), (54, 'SUNNY_DAY'),
               (59, 'BURN_UP'), (64, 'SOLAR_BEAM'), (69, 'LEAF_STORM')),
     teachable='''AGILITY ATTRACT BABY_DOLL_EYES BATON_PASS BULLET_SEED BURNING_JEALOUSY CALM_MIND CHARM CONFIDE COVET DARK_PULSE DIG

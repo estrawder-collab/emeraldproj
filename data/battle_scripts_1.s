@@ -3569,6 +3569,18 @@ BattleScript_ToxicDebrisRet:
 	restoreattacker
 	return
 
+@ Ashen Requiem: BRAMBLE (the attacker and target were swapped by the caller, as for Toxic Debris)
+BattleScript_AshenBrambleActivates::
+	call BattleScript_AbilityPopUp
+	pause B_WAIT_TIME_SHORT
+	trysetspikes BattleScript_AshenBrambleRet
+	printstring STRINGID_SPIKESSCATTERED
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_AshenBrambleRet:
+	restoretarget
+	restoreattacker
+	return
+
 BattleScript_EarthEaterActivates::
 	call BattleScript_AbilityPopUp
 	pause B_WAIT_TIME_LONG
@@ -6335,6 +6347,16 @@ BattleScript_AshenRadTonic::
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
 	removeitem BS_SCRIPTING
 	seteffectprimary BS_SCRIPTING, BS_SCRIPTING, MOVE_EFFECT_TOXIC
+	return
+
+@ Ashen Requiem: a LEAD LINED holder is healed by the Rad Tonic and not poisoned
+BattleScript_AshenRadTonicClean::
+	call BattleScript_ItemPopUp_Scripting
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
+	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	removeitem BS_SCRIPTING
 	return
 
 BattleScript_BerserkGene_Confuse::

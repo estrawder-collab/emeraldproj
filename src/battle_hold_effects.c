@@ -116,13 +116,19 @@ static enum ItemEffect TryBerserkGene(enum BattlerId battler)
 }
 
 // Ashen Requiem: radioactive items. holdEffectParam is the tier's strength.
+// LEAD LINED (SLAGAPACE's line, NEWTRON, HEARTHULK) takes none of their harm: no burn, no HP cost, no poisoning.
+static bool32 AshenIsLeadLined(enum BattlerId battler)
+{
+    return IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_LEAD_LINED);
+}
+
 // Core Shard: moves hit harder (param %, battle_util.c); burns 1/16, 1/10 or 1/6 max HP at the end of each turn.
 static enum ItemEffect TryAshenCoreShardBurn(enum BattlerId battler, enum HoldEffect holdEffect)
 {
     u32 boost = GetBattlerHoldEffectParam(battler);
     u32 divisor = boost >= 50 ? 6 : (boost >= 35 ? 10 : 16);
 
-    if (IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD))
+    if (IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD) || AshenIsLeadLined(battler))
         return ITEM_NO_EFFECT;
     SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / divisor);
     RecordItemEffectBattle(battler, holdEffect);
@@ -146,7 +152,7 @@ static enum ItemEffect TryAshenRadStim(enum BattlerId battler)
     cost = GetNonDynamaxMaxHP(battler) / (stages >= 3 ? 3 : (stages == 2 ? 4 : 8));
     if (cost >= gBattleMons[battler].hp)
         cost = gBattleMons[battler].hp - 1;
-    if (cost <= 0 || IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+    if (cost <= 0 || IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD) || AshenIsLeadLined(battler))
     {
         BattleScriptCall(BattleScript_AshenRadStimNoCost);
     }
@@ -166,7 +172,10 @@ static enum ItemEffect TryAshenRadTonic(enum BattlerId battler, enum Item item)
      && HasEnoughHpToEatBerry(battler, GetBattlerAbility(battler), 2, item))
     {
         SetHealAmount(battler, GetNonDynamaxMaxHP(battler) * GetItemHoldEffectParam(item) / 100);
-        BattleScriptCall(BattleScript_AshenRadTonic);
+        if (AshenIsLeadLined(battler))
+            BattleScriptCall(BattleScript_AshenRadTonicClean);
+        else
+            BattleScriptCall(BattleScript_AshenRadTonic);
         return ITEM_HP_CHANGE;
     }
     return ITEM_NO_EFFECT;

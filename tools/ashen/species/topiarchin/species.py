@@ -5,7 +5,7 @@ SPECIES = dict(
     hp=65, attack=68, defense=82, speed=35, sp_attack=35, sp_defense=55,
     types=('GRASS', 'GROUND'), catch_rate=120, exp_yield=68, ev=(('Defense', 1),), item_rare='STICKY_BARB',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
-    egg_groups=('FIELD', 'GRASS'), abilities=('ROUGH_SKIN', 'SAP_SIPPER', 'SEED_SOWER'),
+    egg_groups=('FIELD', 'GRASS'), abilities=('ROUGH_SKIN', 'BRAMBLE', 'SEED_SOWER'),
     body_color='BROWN', category='Box Hedge', height=5, weight=120,
     description=("The hedge on its back was clipped square",
                  "by a gardener who never came home. It",

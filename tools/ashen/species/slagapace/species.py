@@ -5,7 +5,7 @@ SPECIES = dict(
     hp=70, attack=62, defense=98, speed=20, sp_attack=55, sp_defense=55,
     types=('FIRE', 'ROCK'), catch_rate=120, exp_yield=72, ev=(('Defense', 1),), item_rare='HEAT_ROCK',
     female=50, egg_cycles=25, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
-    egg_groups=('MONSTER', 'MINERAL'), abilities=('MAGMA_ARMOR', 'SOLID_ROCK', 'DROUGHT'),
+    egg_groups=('MONSTER', 'MINERAL'), abilities=('LEAD_LINED', 'SOLID_ROCK', 'DROUGHT'),
     body_color='BLACK', category='Slag', height=12, weight=2150,
     description=("Slag from the KILN crusted over its shell",
                  "and it never noticed. The seams between",

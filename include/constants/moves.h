@@ -907,7 +907,19 @@ enum __attribute__((packed)) Move
 
     // Add any custom moves here, not further down!
 
-    MOVES_COUNT = MOVES_COUNT_GEN9,
+    // Ashen Requiem: signature moves of the Cinderhall species (docs/ashen_requiem/cinderhall_species.md).
+    // A POKeMON's moves are saved by number: add new ones at the END of this block and never renumber one
+    // (src/save.c pins them). The Z-Moves and Max Moves below move up with every addition; they are never saved.
+    MOVE_DIRGE = MOVES_COUNT_GEN9,
+    MOVE_REDACT = 849,
+    MOVE_SCRAM = 850,
+    MOVE_DERAIL = 851,
+    MOVE_COOLANT_LEAK = 852,
+    MOVE_KLAXON = 853,
+    MOVE_STUBBLE_BURN = 854,
+    MOVES_COUNT_ASHEN,
+
+    MOVES_COUNT = MOVES_COUNT_ASHEN,
 
     // Z Moves
     FIRST_Z_MOVE = MOVES_COUNT,

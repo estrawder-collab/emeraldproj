@@ -144,6 +144,13 @@ STATIC_ASSERT(SPECIES_MORAYDUCT == 1607 && NATIONAL_DEX_MORAYDUCT == 1060, Ashen
 STATIC_ASSERT(SPECIES_LAMENTALON == 1608 && NATIONAL_DEX_LAMENTALON == 1061, AshenSpeciesMoved_Lamentalon);
 STATIC_ASSERT(SPECIES_CHARBROCK == 1609 && NATIONAL_DEX_CHARBROCK == 1062, AshenSpeciesMoved_Charbrock);
 STATIC_ASSERT(SPECIES_CHALKULA == 1610 && NATIONAL_DEX_CHALKULA == 1063, AshenSpeciesMoved_Chalkula);
+// A POKeMON's moves are saved by number (11 bits each). The engine's own list ends at 847; the Ashen signature moves
+// follow it and only ever grow at their END. (The Z-Moves and Max Moves after them are never saved.)
+STATIC_ASSERT(MOVE_MALIGNANT_CHAIN == 847 && MOVES_COUNT_ALL <= 2047, AshenMoveNumbersMoved);
+STATIC_ASSERT(MOVE_DIRGE == 848 && MOVE_REDACT == 849 && MOVE_SCRAM == 850 && MOVE_DERAIL == 851
+           && MOVE_COOLANT_LEAK == 852 && MOVE_KLAXON == 853 && MOVE_STUBBLE_BURN == 854, AshenSignatureMovesMoved);
+// An ability is saved as its slot (0-2), except MON TOOLS' "any ability", which keeps the number in 9 bits.
+STATIC_ASSERT(ABILITY_AURA_GUARD == 319 && ABILITY_LEAD_LINED == 320 && ABILITY_BRAMBLE == 321 && ABILITIES_COUNT <= 512, AshenAbilityNumbersMoved);
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;

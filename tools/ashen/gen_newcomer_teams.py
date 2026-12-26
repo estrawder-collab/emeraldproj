@@ -12,8 +12,9 @@ Until Build 47 the new kinds only lived in the wild. This script gives each of t
     their town (a full set: item, ability, nature, EVs, moves).
 STORY FIGHTS ARE NOT TOUCHED: no leader's, rival's, Elite's or boss's story team, and no gym trainer.
 
-It edits src/data/trainers.party in place: a swap that is already there is left alone, a team that has neither the
-old nor the new POKeMON stops the script. The trainer generators (gen_badge*.py, gen_postgame_*.py, gen_league.py,
+It edits src/data/trainers.party in place: a swap that is already there is left alone (a full SET is rewritten when
+this file's set has changed, e.g. a signature move or ability added), a team that has neither the old nor the new
+POKeMON stops the script. The trainer generators (gen_badge*.py, gen_postgame_*.py, gen_league.py,
 gen_bounties.py ...) write their teams back, so RUN THIS AFTER ANY OF THEM (like gen_npc_portraits.py / gen_mugshots.py).
     python3 tools/ashen/gen_newcomer_teams.py [--list]
 """
@@ -63,15 +64,15 @@ POSTGAME = [
 # (trainer, the POKeMON that leaves, the new one's whole set): Level and IVs are taken from the one that leaves; the item
 # too unless the set names one
 SETS = [
-    ('TRAINER_UNDERTOW_CORM', 'Hariyama', dict(species='Hearthulk', item='Expert Belt', ability='Iron Fist', nature='Adamant',
-        moves=('Close Combat', 'Stone Edge', 'Fire Punch', 'Mach Punch'))),
+    ('TRAINER_UNDERTOW_CORM', 'Hariyama', dict(species='Hearthulk', item='Molten Core Shard', ability='Lead Lined', nature='Adamant',     # the shard's +50% with none of its burn
+        moves=('Close Combat', 'Scram', 'Fire Punch', 'Mach Punch'))),
     ('TRAINER_UNDERTOW_SKIFF', 'Lanturn', dict(species='Sonangler', ability='Strong Jaw', nature='Adamant',
         moves=('Liquidation', 'Iron Head', 'Psychic Fangs', 'Aqua Jet'))),
     ('TRAINER_DEX_REMATCH', 'Drednaw', dict(species='Capstancer', item='Assault Vest', ability='Tough Claws', nature='Adamant',
         evs='252 HP / 252 Atk / 6 SpD', moves=('Liquidation', 'Anchor Shot', 'Knock Off', 'Bullet Punch'))),
     ('TRAINER_NADIA_REMATCH', 'Kingambit', dict(species='Ferrocur', ability='Strong Jaw', nature='Jolly',
-        evs='252 Atk / 252 Spe / 6 HP', moves=('Crunch', 'Iron Head', 'Thunder Fang', 'Fire Fang'))),
-    ('TRAINER_FERN_REMATCH', 'Ferrothorn', dict(species='Mazequill', ability='Rough Skin', nature='Impish',
+        evs='252 Atk / 252 Spe / 6 HP', moves=('Crunch', 'Iron Head', 'Thunder Fang', 'Derail'))),
+    ('TRAINER_FERN_REMATCH', 'Ferrothorn', dict(species='Mazequill', ability='Bramble', nature='Impish',
         evs='252 HP / 252 Def / 6 SpD', moves=('Horn Leech', 'Earthquake', 'Leech Seed', 'Spikes'))),
     ('TRAINER_BRAM_REMATCH', ('Magcargo', 'Stokroak'), dict(species='Smeltoad', ability='Flash Fire', nature='Modest',
         evs='252 HP / 252 SpA / 6 SpD', moves=('Lava Plume', 'Earth Power', 'Boomburst', 'Nasty Plot'))),
@@ -80,7 +81,7 @@ SETS = [
     ('TRAINER_JUNO_AND_TAL_REMATCH', ('Ampharos', 'Beaconch'), dict(species='Pharopod', ability='Lightning Rod', nature='Modest',
         evs='252 HP / 252 SpA / 6 SpD', moves=('Discharge', 'Muddy Water', 'Thunder Wave', 'Protect'))),
     ('TRAINER_OSRIC_REMATCH', ('Runerigus', 'Mournaven'), dict(species='Lamentalon', ability='Cursed Body', nature='Sassy',     # his team fights under Trick Room
-        evs='252 HP / 252 SpD / 6 Def', moves=('Shadow Ball', 'Hurricane', 'Will-O-Wisp', 'Roost'))),
+        evs='252 HP / 252 SpD / 6 Def', moves=('Dirge', 'Hurricane', 'Will-O-Wisp', 'Roost'))),
     ('TRAINER_SKYE_REMATCH', 'Kilowattrel', dict(species='Ohmeron', ability='Volt Absorb', nature='Timid',
         evs='252 SpA / 252 Spe / 6 HP', moves=('Thunderbolt', 'Hurricane', 'Tailwind', 'Roost'))),
     ('TRAINER_MARA_REMATCH', 'Togekiss', dict(species='Scarabloom', ability='Leaf Guard', nature='Modest',
@@ -112,12 +113,29 @@ def main():
             out.append((a + m.start(1), a + m.end(1), m.group(1)))
         return out
 
+    def full_set(spec, lines):
+        """the POKeMON block of a full set: Level and IVs (and the item, unless the set names one) from the block it replaces"""
+        item = lines[0].split(' @ ')[1] if ' @ ' in lines[0] else None
+        level = next(l for l in lines if l.startswith('Level: '))
+        ivs = next((l for l in lines if l.startswith('IVs: ')), IV31)
+        it = spec.get('item', item)
+        out = [spec['species'] + (' @ ' + it if it else ''), level, 'Ability: ' + spec['ability'], 'Nature: ' + spec['nature'], ivs]
+        if spec.get('evs'): out.append('EVs: ' + spec['evs'])
+        return out + ['- ' + m for m in spec['moves']]
+
     for const, old, new in ROUTE + POSTGAME + SETS:
         spec = new if isinstance(new, dict) else dict(species=new)
         assert spec['species'].upper() in names, ('not a Cinderhall species', spec['species'])
         a, b = block_span(const); ms = mons(a, b)
         name = re.search(r'Name: (.*)', s[a:b]).group(1)
-        if any(t.split('\n')[0].split(' @')[0].strip() == spec['species'] for _, _, t in ms):
+        there = [(x, y, t) for x, y, t in ms if t.split('\n')[0].split(' @')[0].strip() == spec['species']]
+        if there:
+            if 'moves' in spec:                       # a full set is this file's to keep: rewrite it if it differs
+                x, y, t = there[0]; lines = t.rstrip('\n').split('\n')
+                new_t = '\n'.join(full_set(spec, lines)) + '\n'
+                if new_t != t:
+                    s = s[:x] + new_t + s[y:]
+                    done += 1; listing.append((const, name, spec['species'], 'set updated')); continue
             already += 1; listing.append((const, name, spec['species'], 'already')); continue
         olds = old if isinstance(old, tuple) else (old,)
         hit = [(x, y, t) for x, y, t in ms if t.split('\n')[0].split(' @')[0].strip() in olds]
@@ -128,12 +146,7 @@ def main():
             assert not any(l.startswith('- ') for l in lines), ('%s has its own moves: give it a full set' % const)
             lines[0] = spec['species'] + (' @ ' + item if item else '')
         else:
-            level = next(l for l in lines if l.startswith('Level: '))
-            ivs = next((l for l in lines if l.startswith('IVs: ')), IV31)
-            it = spec.get('item', item)
-            lines = [spec['species'] + (' @ ' + it if it else ''), level, 'Ability: ' + spec['ability'], 'Nature: ' + spec['nature'], ivs]
-            if spec.get('evs'): lines.append('EVs: ' + spec['evs'])
-            lines += ['- ' + m for m in spec['moves']]
+            lines = full_set(spec, lines)
         s = s[:x] + '\n'.join(lines) + '\n' + s[y:]
         done += 1; listing.append((const, name, '%s -> %s' % (hit[0][2].split('\n')[0].split(' @')[0].strip(), spec['species']), 'swapped'))
     open(PARTY, 'w').write(s)

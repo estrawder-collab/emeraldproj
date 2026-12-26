@@ -5,7 +5,7 @@ SPECIES = dict(
     hp=100, attack=102, defense=120, speed=43, sp_attack=50, sp_defense=90,
     types=('GRASS', 'GROUND'), catch_rate=45, exp_yield=177, ev=(('Defense', 2),),
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
-    egg_groups=('FIELD', 'GRASS'), abilities=('ROUGH_SKIN', 'SAP_SIPPER', 'SEED_SOWER'),
+    egg_groups=('FIELD', 'GRASS'), abilities=('ROUGH_SKIN', 'BRAMBLE', 'SEED_SOWER'),
     body_color='GREEN', category='Hedge Maze', height=11, weight=950,
     description=("The burnt hedge on its back grew in",
                  "again, and it clips the paths itself.",

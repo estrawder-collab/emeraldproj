@@ -342,7 +342,14 @@ enum __attribute__((packed)) Ability
     ABILITY_SPICY_SPRAY = 318,
     ABILITY_AURA_GUARD = 319,
     ABILITIES_COUNT_GEN9,
-    ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
+
+    // Ashen Requiem: signature abilities of the Cinderhall species (docs/ashen_requiem/cinderhall_species.md).
+    // Add new ones at the END (MON TOOLS' "any ability" saves an ability by number; src/save.c pins these).
+    ABILITY_LEAD_LINED = ABILITIES_COUNT_GEN9, // radioactive held items do the holder no harm
+    ABILITY_BRAMBLE = 321,                     // lays Spikes on the attacker's side when hit by a physical move
+    ABILITIES_COUNT_ASHEN,
+
+    ABILITIES_COUNT = ABILITIES_COUNT_ASHEN,
 };
 
 #endif  // GUARD_CONSTANTS_ABILITIES_H

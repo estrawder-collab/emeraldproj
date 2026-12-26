@@ -5,7 +5,7 @@ SPECIES = dict(
     hp=100, attack=90, defense=135, speed=25, sp_attack=80, sp_defense=85,
     types=('FIRE', 'ROCK'), catch_rate=45, exp_yield=180, ev=(('Defense', 2),),
     female=50, egg_cycles=25, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
-    egg_groups=('MONSTER', 'MINERAL'), abilities=('MAGMA_ARMOR', 'SOLID_ROCK', 'DROUGHT'),
+    egg_groups=('MONSTER', 'MINERAL'), abilities=('LEAD_LINED', 'SOLID_ROCK', 'DROUGHT'),
     body_color='BLACK', category='Crucible', height=19, weight=4200,
     description=("It carries a crucible of melt that never",
                  "cools. The KILN's founders dip a ladle,",

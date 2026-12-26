@@ -5,7 +5,7 @@ SPECIES = dict(
     hp=100, attack=120, defense=115, speed=45, sp_attack=55, sp_defense=80,
     types=('ROCK', 'FIGHTING'), catch_rate=45, exp_yield=178, ev=(('Attack', 1), ('Defense', 1)), item_rare='HARD_STONE',
     female=50, egg_cycles=25, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
-    egg_groups=('HUMAN_LIKE', 'MINERAL'), abilities=('IRON_FIST', 'STURDY', 'THERMAL_EXCHANGE'),
+    egg_groups=('HUMAN_LIKE', 'MINERAL'), abilities=('IRON_FIST', 'LEAD_LINED', 'THERMAL_EXCHANGE'),
     body_color='GRAY', category='Core Warden', height=19, weight=3200,
     description=("It stood guard on the CORE's furnace ring",
                  "the night of the ASHFALL. Nobody came to",
@@ -21,7 +21,7 @@ SPECIES = dict(
     behaviour=('OWE_CHASE_PLAYER_SLOW', 'a warden: it walks you off its post'),
     level_up=((1, 'TACKLE'), (1, 'HARDEN'), (5, 'ROCK_THROW'), (9, 'ARM_THRUST'), (13, 'WIDE_GUARD'), (17, 'ROCK_TOMB'), (21, 'MACH_PUNCH'),
               (25, 'BULK_UP'), (29, 'FIRE_PUNCH'), (33, 'ROCK_SLIDE'), (37, 'IRON_DEFENSE'), (41, 'BODY_PRESS'), (45, 'HAMMER_ARM'),
-              (49, 'STEALTH_ROCK'), (53, 'HEAT_CRASH'), (57, 'STONE_EDGE'), (61, 'CLOSE_COMBAT'), (65, 'EARTHQUAKE'), (72, 'HEAD_SMASH')),
+              (49, 'STEALTH_ROCK'), (53, 'SCRAM'), (57, 'STONE_EDGE'), (61, 'CLOSE_COMBAT'), (65, 'EARTHQUAKE'), (72, 'HEAD_SMASH')),
     teachable='''ATTRACT BODY_PRESS BODY_SLAM BRICK_BREAK BULK_UP BULLDOZE CONFIDE DIG DOUBLE_TEAM DRAIN_PUNCH EARTHQUAKE ENDURE FACADE
 FIRE_PUNCH FLAME_CHARGE FLING FOCUS_BLAST FOCUS_PUNCH FRUSTRATION GIGA_IMPACT HEAT_CRASH HEAVY_SLAM HELPING_HAND HIDDEN_POWER
 HIGH_HORSEPOWER HYPER_BEAM ICE_PUNCH IRON_DEFENSE IRON_HEAD LOW_KICK LOW_SWEEP MEGA_PUNCH OVERHEAT POWER_UP_PUNCH PROTECT REST
