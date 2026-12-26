@@ -1410,6 +1410,57 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   reporter v2. Patch AshenRequiem.bps 26,525,183 bytes, checked on the real clean Emerald ROM. tools/ashen/AshenReport.lua
   = the kit's file. Guide, checklist and the changelog's Build 47 section updated (BizHawk 2.9 or newer). Not sent
   to testers.
+- Done: STARTER REBALANCE (25 Dec 2026, commit c14a9f89; `docs/ashen_requiem/starters.md` has the before / after).
+  LITWICK evolves at Lv 22 (was 41) and LAMPENT at Lv 40 or with a DUSK STONE (was the stone only); the line learns
+  FLAME BURST at 26 and CHANDELURE learns FLAMETHROWER on evolving. SHROODLE evolves at Lv 30 (was 28) into a stronger
+  GRAFAIAI (485 -> 515: 73 / 105 / 70 / 80 / 77 / 110), BITE is its first move, DIG comes at 16 and KNOCK OFF on
+  evolving. TINKATINK's line is unchanged (it was the yardstick). CORIN's pier teams: against LITWICK a Lv 4 TINKATINK,
+  against SHROODLE a LITWICK holding an ORAN BERRY, against TINKATINK a LITWICK with NIGHT SHADE; every starter's first
+  move works now. Real pier fights on the dev ROM: 37, 37 and 40 wins of 40. Summary screen: the first memo row falls
+  back to the narrow font when it is too wide, so the "Evolves at ..." line is never dropped, and a level-or-item
+  evolution reads "Evolves at Lv40 or by item.". `tools/ashen/starter_matchups.py` = a type tally against the 80
+  leader / Elite / Champion POKeMON. Tests: `test/ashen_starters.c`. Harness: hl `script 5` = the pier fight
+  (EventScript_AshenHarnessPier). Test POKeMON over the level cap disobey: set flags 0x86D, 0x86E, 0x20, 0x21, 0x87F.
+- Done: SIGNATURE MOVES AND ABILITIES (25 Dec 2026, commit b8575590). Seven moves, numbers 848-854 at the END of the
+  ordinary moves (`MOVE_DIRGE` ... `MOVE_STUBBLE_BURN`, before the Z-Moves; pinned in src/save.c: never renumber one
+  that has been in a played build), each an existing effect under a new name with a borrowed animation: DIRGE
+  (MOURNAVEN line: Ghost, twice as strong after an ally fainted), REDACT (REDACRANE: Dark, the foe's last move loses
+  3 PP), SCRAM (HEARTHULK: Rock, wipes the foe's stat changes), DERAIL (FERROCUR: Steel, moves last, throws the foe
+  out; a wild one does not have it), COOLANT LEAK (NEWTRON: Ice, 30% bad poison), KLAXON (KLAXOWL: Psychic sound,
+  double on a sleeper and wakes it), STUBBLE BURN (STRAWISP line: Fire, burns the terrain away). Two abilities, 320
+  and 321: LEAD LINED (SLAGAPACE line, NEWTRON, HEARTHULK, WEIRGEON: radioactive held items do it no harm;
+  `AshenIsLeadLined`, src/battle_hold_effects.c) and BRAMBLE (TOPIARCHIN line: a physical hit lays SPIKES on the
+  attacker's side; src/battle_util.c). Boss sets: OSRIC's rematch LAMENTALON has DIRGE, NADIA's FERROCUR DERAIL,
+  FERN's MAZEQUILL BRAMBLE, CORM's HEARTHULK a MOLTEN CORE SHARD with LEAD LINED and SCRAM (gen_newcomer_teams.py
+  rewrites a full set that changed). Tests: `test/battle/ashen_signatures.c` (18); the engine's animation leak tests
+  pass for the seven (scratch tree only: ANIM_TEST_START/END_MOVE and T_SHOULD_RUN_MOVE_ANIM in all_anims.c). Adding
+  one: docs/ashen_requiem/cinderhall_species.md, "Signature moves and abilities".
+- Done: WEIRGEON, the spillway sturgeon (25 Dec 2026, commit 6bad1892): id 1611, No. 1064, Water / Dragon, 100 / 100 /
+  110 / 60 / 80 / 55 (505), Battle Armor / Lead Lined / hidden Marvel Scale, single-stage, the Spillway's water places
+  5 and 6 (8%, lv 64-66). `SPECIES_EGG` is 1612. Pokedex flag = bit 7 of SaveBlock2's fourth extra byte (39 of 80
+  custom species, 32 of 96 extra numbers used). HAWSER HAS 25 KINDS now (row WEIRGEON, story 31, after the jelly);
+  `gen_journal.py` reads the ledger's total from `gen_newcomers.KINDS` (re-run it after adding a kind). ENGINEER KOTA
+  (the Spillway's MOST WANTED signatory) fields one for his KINGDRA (gen_newcomer_teams.py POSTGAME row; gen_wanted.py
+  writes his own team back, so run the teams script after it). Art: $0.20 in Retro Diffusion (balance $17.36). Seen in
+  play: 15 of 238 wild POKeMON on the Spillway's water, wild / shiny / back, summary, Pokedex pages, follower, DexNav's
+  compact water row, a catch with a real ball, the save, and a Build 46 save, a Build 47 kit save and that save
+  loading on the release ROM. Cry made without being heard. Tests: `make check TESTS="Ashen"` (76); the wider engine
+  run has the same six known failures. ROM of commit 645b877a: release SHA-1
+  792d9bf16c5b46dbcd58ee9dfddf99b0ea9848f8, 96.05% of 32 MB used. NOT IN A KIT: the Build 47 kit is still ROM f0584aa2.
+- Bug reporter: BizHawk 2.9.1 (run as the user `tester`, with a wild-battle fixture made by that version) passes all
+  six kitcheck checks with the Build 47 kit's AshenReport.lua (25 Dec 2026; tools/ashen/realemu/README.md). The
+  checklist's "Not bugs" tab names the SIGNAL FLARE in its Fly line now.
+- PROMO: cinderhall_evolutions.mp4 (75 s, 1920x1080, 60 fps): the 14 evolution scenes cut from headless recordings
+  (party-menu EVOLVE, hl `vrec` / `rec`, the scene's task state logged per frame; a 320x180 pixel canvas scaled x6;
+  the game's evolution music as the bed). Scratch: /home/claude/mons/evoclip (rec1.py, build.py, mix.py).
+- Tester kit Build 47 REBUILT A FOURTH TIME (26 Dec 2026) = ROM of commit 645b877a (release SHA-1
+  792d9bf16c5b46dbcd58ee9dfddf99b0ea9848f8): the kit before + the starter rebalance, the signature moves and
+  abilities and WEIRGEON, so the entries above are in the kit after all. Patch AshenRequiem.bps 26,538,945 bytes,
+  checked on the real clean Emerald ROM (`make_bps.py --apply` and RomPatcher.js in strict mode give the kit ROM byte
+  for byte). tools/ashen/AshenReport.lua = the kit's file (commit 995ad9ba); kitcheck passes in the real mGBA 0.10.2
+  and BizHawk 2.11.1. A Build 46 save and a save of the earlier Build 47 kit ROM load. START HERE.txt, the changelog's
+  Build 47 section, the tester guide and the checklist (429 lines) name the 25 kinds, the new moves and abilities and
+  the starter changes. Not sent to testers.
 - REGRESSION on v42 (Dec 2026, ROM cur126 = commit 91e7de5c, scripts /home/claude/play/x7: all.sh = run.sh + pg.py / pg2.py
   burn|seal): NEW GAME to the Requiem at 3x, then both endings (every postgame boss, every legendary's battle, the Breakwater,
   the Last Edition): every chapter's and postgame log matches the x5 run line for line. No game bug. Harness lesson: a copied
