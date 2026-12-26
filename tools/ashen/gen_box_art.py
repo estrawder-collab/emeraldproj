@@ -23,7 +23,23 @@ for y in range(BGY):
     t=y/BGY
     c=tuple(int(v*(0.55+0.45*t)) for v in top)
     d.line((0,y,W,y),fill=c)
-canvas.paste(big.crop((cx,0,cx+W,160*S)),(0,BGY))
+# split the title background: the sky alone (same dither as gen_title) and everything drawn over it
+raw=gt.background()
+sky=Image.new('P',(240,160)); sp=sky.load()
+bayer=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]
+for y in range(160):
+    t=max(0.0,min(1.0,y/124))**1.35*(len(gt.SKY)-1); i=int(t); f=t-i
+    for x in range(240):
+        sp[x,y]=gt.SKY[min(i+(1 if f*16>bayer[y%4][x%4] else 0),len(gt.SKY)-1)]
+fgmask=Image.new('L',(240,160),0); fm=fgmask.load(); rp=raw.load()
+for y in range(160):
+    for x in range(240):
+        if rp[x,y]!=sp[x,y]: fm[x,y]=255
+sky.putpalette([v for c in gt.P14 for v in c]); sky=sky.convert('RGB')
+skybig=sky.resize((240*S,160*S),Image.NEAREST).crop((cx,0,cx+W,160*S))
+fgbig=big.crop((cx,0,cx+W,160*S)).convert('RGBA')
+fgbig.putalpha(fgmask.resize((240*S,160*S),Image.NEAREST).crop((cx,0,cx+W,160*S)))
+canvas.paste(skybig,(0,BGY))
 groundY=BGY+160*S-6*S   # bottom of the skyline
 # ground: dark ash field
 for y in range(groundY,H):
@@ -41,9 +57,6 @@ def glow(im, cxy, r, col, a):
     g=g.filter(ImageFilter.GaussianBlur(r/10))
     return Image.alpha_composite(im,g)
 
-tower=(184*S-cx, BGY+88*S)
-canvas=glow(canvas,tower,460,(255,140,50),130)
-canvas=glow(canvas,(tower[0],tower[1]-10),170,(255,200,110),120)
 
 def rim(sp, side='right', col=(255,150,60), k=0.75):
     sp=sp.copy(); px=sp.load(); w,h=sp.size
@@ -71,9 +84,22 @@ def place(im, sp, scale, x, y, anchor='bottom'):
     layer=Image.new('RGBA',(W,H),(0,0,0,0)); layer.paste(s,pos,s)
     return Image.alpha_composite(im,layer), pos, s.size
 
-# the crow looms over the left skyline
-crow=shade(rim(mon('lamentalon'),'right',(255,130,60),0.8),(0.62,0.58,0.66))
-canvas,_,_=place(canvas,crow,10,330,groundY-40)
+# the crow, far off: flipped to face the Core, faded into the haze behind the skyline
+crow=mon('lamentalon').transpose(Image.FLIP_LEFT_RIGHT)
+crow=shade(rim(crow,'right',(255,120,60),0.55),(0.42,0.34,0.40))
+cs=crow.resize((crow.width*11,crow.height*11),Image.NEAREST); cs=cs.crop(cs.getbbox())
+a=cs.getchannel('A').point(lambda v: int(v*0.62)); cs.putalpha(a)
+cl=Image.new('RGBA',(W,H),(0,0,0,0))
+shadow=Image.new('RGBA',cs.size,(10,4,8,0)); shadow.putalpha(cs.getchannel('A').point(lambda v:int(v*0.7)))
+cpos=(400-cs.width//2, BGY+128*S-cs.height)
+cl.paste(shadow,(cpos[0]+18,cpos[1]+14),shadow); cl=cl.filter(ImageFilter.GaussianBlur(14))
+cl.alpha_composite(cs,cpos)
+canvas=Image.alpha_composite(canvas,cl)
+fl=Image.new('RGBA',(W,H),(0,0,0,0)); fl.paste(fgbig,(0,BGY),fgbig)
+canvas=Image.alpha_composite(canvas,fl)
+tower=(184*S-cx, BGY+88*S)
+canvas=glow(canvas,tower,460,(255,140,50),130)
+canvas=glow(canvas,(tower[0],tower[1]-10),170,(255,200,110),120)
 # ground shadow line under the people
 gs=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(gs).ellipse((150,groundY+250-30,1050,groundY+250+40),fill=(0,0,0,150))
 canvas=Image.alpha_composite(canvas,gs.filter(ImageFilter.GaussianBlur(18)))
