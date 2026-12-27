@@ -381,9 +381,10 @@ A new species takes nobody's place. Every land (grass) list has 18 places: the c
   PURRVEIL on Spire Road). It takes its 4 rolls from classic places 2 and 3 (10 -> 8 each);
   the list is then 16 16 8 8 10 10 5 5 4 4 1 1 for the twelve, 8 for the first and 4 for the second. A third would
   take places 16 and 17 the same way; there is no room for a fourth.
-- DexNav: a map with more than twelve kinds of land POKeMON shows a third row, and the land icons (and the cursor
-  on them) are drawn at two thirds of their size so three rows fit the box (`src/dexnav.c`, `LandRowsCompact`).
-  Every other map's screen is unchanged.
+- DexNav: a map with more than twelve kinds of land POKeMON shows its land icons at full size on two pages: page 1 =
+  the classic twelve, page 2 = the third row, drawn where the first row is; "PAGE 1/2" on the LAND banner, and the
+  cursor turns the page when it moves onto or off the third row (`src/dexnav.c`, `ShowLandPage`; the icons used to be
+  shrunk to two thirds, which looked broken). Every other map's screen is unchanged.
 - Not touched: saves (wild lists are not saved), fishing / Rock Smash / hidden lists, the daily outbreak
   (it picks from classic places 4-11), a lure (it mirrors the classic twelve; a new place counts as its partner).
 - A lead POKeMON whose ability draws a type (Flash Fire, Static, Lightning Rod, Magnet Pull, Harvest, Storm Drain)
@@ -415,8 +416,8 @@ Every water list has 7 places: the classic five and TWO NEW ONES.
   water list (4% + 4% = 8%, like a land list's first one). A water list has room for ONE Cinderhall species.
   GASKEEL: Floodgate Road's canal. NETTLEBUOY: Halcyon Bay. SONANGLER: `MAP_HALCYON_BAY_UNDERWATER` (the seabed, with
   the REBREATHER) and the Sunken Intake's pool. WEIRGEON: the Spillway.
-- DexNav: a map with a sixth kind of water POKeMON draws its water icons (and the cursor on them) at two thirds
-  of their size, 21 pixels apart, in the box that held five (`WaterRowCompact`, `src/dexnav.c`). Every other
+- DexNav: a map with a sixth kind of water POKeMON draws its water icons full size, 21 pixels apart (they
+  overlap a little), in the box that held five (`WaterRowCompact`, `src/dexnav.c`). Every other
   map's water row is unchanged.
 - A lure mirrors the classic five (a new place counts as its partner), and a type-drawing ability counts a copy
   as no place and the species' second place as a repeat (`AshenIsWaterSlotCopy` / `AshenIsWaterSlotRepeat`), as

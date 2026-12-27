@@ -85,6 +85,7 @@ enum WindowIds
 {
     WINDOW_INFO,
     WINDOW_REGISTERED,
+    WINDOW_LAND_PAGE,   // Ashen Requiem: "PAGE 1/2" on the LAND banner when there is a third row
     WINDOW_COUNT,
 };
 
@@ -136,13 +137,15 @@ struct DexNavGUI
     enum Species waterSpecies[NUM_WATER_MONS_ENCOUNTER_SLOTS];
     enum Species hiddenSpecies[NUM_HIDDEN_MONS_ENCOUNTER_SLOTS];
     u8 landNewRowCount; // Ashen Requiem: kinds in the third land row (0 = two rows, drawn as always)
-    u8 waterCount;      // Ashen Requiem: kinds of water POKeMON (more than COL_WATER_COUNT = the row is drawn small)
+    u8 waterCount;      // Ashen Requiem: kinds of water POKeMON (more than COL_WATER_COUNT = the row is drawn closer together)
     u8 cursorRow;
     u8 cursorCol;
     u8 environment;
     u8 potential;
     u8 typeIconSpriteIds[2];
     u8 starSpriteIds[3];
+    u8 landSpriteIds[NUM_LAND_MONS_ENCOUNTER_SLOTS]; // Ashen Requiem: for the land pages (0xFF = no icon)
+    u8 landPage;                                     // Ashen Requiem: 0 = the classic twelve, 1 = the third row
 };
 
 // RAM
@@ -236,6 +239,16 @@ static const struct WindowTemplate sDexNavGuiWindowTemplates[] =
         .paletteNum = 15,
         .baseBlock = 200,
     },
+    [WINDOW_LAND_PAGE] =
+    {
+        .bg = 0,
+        .tilemapLeft = 12,
+        .tilemapTop = 7,
+        .width = 8,
+        .height = 2,
+        .paletteNum = 15,
+        .baseBlock = 260,
+    },
     DUMMY_WIN_TEMPLATE
 };
 
@@ -267,7 +280,7 @@ static const struct OamData sHeldItemOam =
 static const struct OamData sCapturedAllOam =
 {
     .y = 0,
-    .affineMode = 0, // Ashen Requiem: was 1 with matrix 0, which a scaled land icon can own now
+    .affineMode = 0, // Ashen Requiem: was 1 with matrix 0 (no icon is scaled any more; 0 draws the same)
     .objMode = 0,
     .mosaic = 0,
     .bpp = 0,
@@ -1728,39 +1741,45 @@ static bool8 DexNav_LoadGraphics(void)
 
 // Ashen Requiem: a map with more than twelve kinds of land POKeMON gets a third row. The land icons (and the cursor
 // while it is on them) are drawn at two thirds of their size then, so three rows fit the box that held two.
-static const union AffineAnimCmd sAffineAnim_DexNavFullSize[] =
-{
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
-    AFFINEANIMCMD_END
-};
-
-static const union AffineAnimCmd sAffineAnim_DexNavSmall[] =
-{
-    AFFINEANIMCMD_FRAME(LAND_ICON_SMALL_SCALE, LAND_ICON_SMALL_SCALE, 0, 0),
-    AFFINEANIMCMD_END
-};
-
-static const union AffineAnimCmd *const sAffineAnims_DexNavScale[] =
-{
-    sAffineAnim_DexNavFullSize,
-    sAffineAnim_DexNavSmall,
-};
-
 static bool32 LandRowsCompact(void)
 {
     return sDexNavUiDataPtr->landNewRowCount != 0;
 }
 
+// Ashen Requiem: a map with more than twelve land kinds shows them on two pages at full size (the third row is page 2,
+// drawn where the first row is); the cursor turns the page when it moves onto or off the third row.
 static s16 LandRowIconY(u32 row)
 {
-    if (LandRowsCompact())
-        return ROW_LAND_COMPACT_ICON_Y + ROW_LAND_COMPACT_PITCH * row;
-    return ROW_LAND_TOP_ICON_Y + (ROW_LAND_BOT_ICON_Y - ROW_LAND_TOP_ICON_Y) * row;
+    return ROW_LAND_TOP_ICON_Y + (ROW_LAND_BOT_ICON_Y - ROW_LAND_TOP_ICON_Y) * (row % 2);
+}
+
+static const u8 sText_AshenLandPage[] = _("PAGE {STR_VAR_1}/2");
+
+static void ShowLandPage(u32 page)
+{
+    u32 i;
+
+    sDexNavUiDataPtr->landPage = page;
+    for (i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
+    {
+        u8 spriteId = sDexNavUiDataPtr->landSpriteIds[i];
+        if (spriteId < MAX_SPRITES)
+            gSprites[spriteId].invisible = ((i / COL_LAND_COUNT) / 2 != page);
+    }
+    if (!LandRowsCompact())
+        return;
+    FillWindowPixelBuffer(WINDOW_LAND_PAGE, PIXEL_FILL(TEXT_COLOR_TRANSPARENT));
+    ConvertIntToDecimalStringN(gStringVar1, page + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    StringExpandPlaceholders(gStringVar4, sText_AshenLandPage);
+    AddTextPrinterParameterized3(WINDOW_LAND_PAGE, FONT_SMALL, 62 - GetStringWidth(FONT_SMALL, gStringVar4, 0), 0,
+                                 sFontColor_White, 0, gStringVar4);
+    PutWindowTilemap(WINDOW_LAND_PAGE);
+    CopyWindowToVram(WINDOW_LAND_PAGE, 3);
 }
 
 // Ashen Requiem: a water list has two new places after the classic five (docs/ashen_requiem/cinderhall_species.md).
-// A map whose list holds a sixth kind draws the water icons (and the cursor on them) small, closer together, in the
-// box that held five. Every other map's water row is drawn as always.
+// A map whose list holds a sixth kind draws the water icons full size but closer together (21 px apart, they overlap a
+// little), in the box that held five. Every other map's water row is drawn as always.
 static bool32 WaterRowCompact(void)
 {
     return sDexNavUiDataPtr->waterCount > COL_WATER_COUNT;
@@ -1776,25 +1795,6 @@ static s16 WaterRowIconX(u32 col)
     if (WaterRowCompact())
         return ROW_WATER_COMPACT_ICON_X + (ROW_WATER_COMPACT_SPAN * col) / (sDexNavUiDataPtr->waterCount - 1);
     return ROW_WATER_ICON_X + 24 * col;
-}
-
-// lets a sprite be drawn small; it starts at the given size
-static void MakeSpriteScalable(u8 spriteId, bool32 small)
-{
-    struct Sprite *sprite;
-    u8 matrixNum;
-
-    if (spriteId >= MAX_SPRITES)
-        return;
-    matrixNum = AllocOamMatrix();
-    if (matrixNum == 0xFF)
-        return; // no matrix left: it stays full size
-    FreeOamMatrix(matrixNum);
-    sprite = &gSprites[spriteId];
-    sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
-    sprite->affineAnims = sAffineAnims_DexNavScale;
-    InitSpriteAffineAnim(sprite);
-    StartSpriteAffineAnim(sprite, small);
 }
 
 static u32 DexNavRowLastCol(u32 row)
@@ -1815,14 +1815,12 @@ static u32 DexNavRowLastCol(u32 row)
 static void UpdateCursorPosition(void)
 {
     u16 x, y;
-    bool32 small = FALSE;
 
     switch (sDexNavUiDataPtr->cursorRow)
     {
     case ROW_WATER:
         x = WaterRowIconX(sDexNavUiDataPtr->cursorCol);
         y = ROW_WATER_ICON_Y;
-        small = WaterRowCompact();
         sDexNavUiDataPtr->environment = ENCOUNTER_TYPE_WATER;
         break;
     case ROW_LAND_TOP: //land 1
@@ -1830,7 +1828,8 @@ static void UpdateCursorPosition(void)
     case ROW_LAND_NEW: //land 3 (Ashen Requiem)
         x = ROW_LAND_ICON_X + (24 * sDexNavUiDataPtr->cursorCol);
         y = LandRowIconY(sDexNavUiDataPtr->cursorRow - ROW_LAND_TOP);
-        small = LandRowsCompact();
+        if ((sDexNavUiDataPtr->cursorRow == ROW_LAND_NEW) != sDexNavUiDataPtr->landPage)
+            ShowLandPage(sDexNavUiDataPtr->cursorRow == ROW_LAND_NEW);
         sDexNavUiDataPtr->environment = ENCOUNTER_TYPE_LAND;
         break;
     case ROW_HIDDEN:
@@ -1844,8 +1843,6 @@ static void UpdateCursorPosition(void)
 
     gSprites[sDexNavUiDataPtr->cursorSpriteId].x = x;
     gSprites[sDexNavUiDataPtr->cursorSpriteId].y = y;
-    if ((LandRowsCompact() || WaterRowCompact()) && (gSprites[sDexNavUiDataPtr->cursorSpriteId].oam.affineMode & ST_OAM_AFFINE_ON_MASK))
-        StartSpriteAffineAnimIfDifferent(&gSprites[sDexNavUiDataPtr->cursorSpriteId], small);
 
     PrintCurrentSpeciesInfo();
 }
@@ -1866,8 +1863,6 @@ static void CreateSelectionCursor(void)
     //gSprites[spriteId].data[1] = -1;
 
     sDexNavUiDataPtr->cursorSpriteId = spriteId;
-    if (LandRowsCompact() || WaterRowCompact())
-        MakeSpriteScalable(spriteId, LandRowsCompact()); // it starts on the land rows
     UpdateCursorPosition();
 }
 
@@ -2165,6 +2160,7 @@ static void DrawSpeciesIcons(void)
         u32 row = i / COL_LAND_COUNT;
         u8 spriteId;
 
+        sDexNavUiDataPtr->landSpriteIds[i] = 0xFF;
         species = sDexNavUiDataPtr->landSpecies[i];
         // Ashen Requiem: the third row only exists on a map with more than twelve kinds, and only its filled places are drawn
         if (row >= 2 && species == SPECIES_NONE)
@@ -2172,20 +2168,16 @@ static void DrawSpeciesIcons(void)
         x = ROW_LAND_ICON_X + (24 * (i % COL_LAND_COUNT));
         y = LandRowIconY(row);
         spriteId = TryDrawIconInSlot(species, x, y);
-        if (LandRowsCompact())
-            MakeSpriteScalable(spriteId, TRUE);
+        sDexNavUiDataPtr->landSpriteIds[i] = spriteId;
     }
+    ShowLandPage(0);
 
-    for (i = 0; i < WaterRowIconCount(); i++)   // Ashen Requiem: five places as always, or every kind of a longer list, small
+    for (i = 0; i < WaterRowIconCount(); i++)   // Ashen Requiem: five places as always, or every kind of a longer list
     {
-        u8 spriteId;
-
         species = sDexNavUiDataPtr->waterSpecies[i];
         x = WaterRowIconX(i);
         y = ROW_WATER_ICON_Y;
-        spriteId = TryDrawIconInSlot(species, x, y);
-        if (WaterRowCompact())
-            MakeSpriteScalable(spriteId, TRUE);
+        TryDrawIconInSlot(species, x, y);
     }
 
     for (i = 0; i < NUM_HIDDEN_MONS_ENCOUNTER_SLOTS; i++)

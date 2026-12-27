@@ -1201,7 +1201,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   with copies (`tools/wild_encounters/wild_encounters_to_header.py`) and spawns what it always did, roll for roll
   (`AshenLandSlotFromRoll`, src/wild_encounter.c). A new species goes AFTER the twelfth entry of a map's land list (skip
   a place with `{"species": "SPECIES_NONE"}`): MOURNAVEN = Hollow Road places 12 and 13 (8%), Murkrow keeps its own
-  place. DexNav shows a third row, land icons at two thirds of their size, only on a map with more than twelve kinds
+  place. DexNav shows the land icons on two pages (page 2 = the third row; ShowLandPage, Dec 2026: they were shrunk to two thirds before, which looked broken), only on a map with more than twelve kinds
   (`LandRowsCompact`, src/dexnav.c). The daily outbreak picks from classic places 4-11; a lure mirrors the classic
   twelve. `make check TESTS="Ashen wild"` (test/ashen_wild_slots.c). A generator that rewrites Hollow Road's land list
   drops the crow: that test says so.
@@ -1297,7 +1297,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   with copies and gives what it always did, roll for roll (`AshenWaterSlotFromRoll`; land and water share
   `AshenSlotFromRoll` / `AshenIsSlotCopy` / `AshenIsSlotRepeat` in src/wild_encounter.c). `water_homes=((map, lo, hi),
   ...)` in a species.py = both new places (8%); a water list has room for ONE Cinderhall species; fishing lists are
-  untouched. DexNav: a map with a sixth water kind draws the water icons + cursor at two thirds size in the same box
+  untouched. DexNav: a map with a sixth water kind draws the water icons full size, 21 px apart, in the same box
   (`WaterRowCompact`, src/dexnav.c). HAWSER has 24 kinds (Topiarchin 7, Gaskeel 23, Scarabloom 30, Nettlebuoy 31,
   Hearthulk / Redacrane / Pingler 39). Tests: `make check TESTS="Ashen"` (30). Cries were made without being heard.
   Counted in play (dev ROM): Hearthulk 11 of 103, Redacrane 10 of 98, Topiarchin 2 of 86, Scarabloom 6 of 144, Gaskeel 8
