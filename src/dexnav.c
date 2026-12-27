@@ -243,7 +243,7 @@ static const struct WindowTemplate sDexNavGuiWindowTemplates[] =
     {
         .bg = 0,
         .tilemapLeft = 12,
-        .tilemapTop = 7,
+        .tilemapTop = 6,    // the text prints 3 px down so it sits on the LAND label's rows (55-61)
         .width = 8,
         .height = 2,
         .paletteNum = 15,
@@ -1771,7 +1771,7 @@ static void ShowLandPage(u32 page)
     FillWindowPixelBuffer(WINDOW_LAND_PAGE, PIXEL_FILL(TEXT_COLOR_TRANSPARENT));
     ConvertIntToDecimalStringN(gStringVar1, page + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
     StringExpandPlaceholders(gStringVar4, sText_AshenLandPage);
-    AddTextPrinterParameterized3(WINDOW_LAND_PAGE, FONT_SMALL, 62 - GetStringWidth(FONT_SMALL, gStringVar4, 0), 0,
+    AddTextPrinterParameterized3(WINDOW_LAND_PAGE, FONT_SMALL, 62 - GetStringWidth(FONT_SMALL, gStringVar4, 0), 3,
                                  sFontColor_White, 0, gStringVar4);
     PutWindowTilemap(WINDOW_LAND_PAGE);
     CopyWindowToVram(WINDOW_LAND_PAGE, 3);
