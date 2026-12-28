@@ -1454,6 +1454,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   loading on the release ROM. Cry made without being heard. Tests: `make check TESTS="Ashen"` (76); the wider engine
   run has the same six known failures. ROM of commit 645b877a: release SHA-1
   792d9bf16c5b46dbcd58ee9dfddf99b0ea9848f8, 96.05% of 32 MB used. NOT IN A KIT: the Build 47 kit is still ROM f0584aa2.
+- Tester kit Build 47 REBUILT A FIFTH TIME (28 Dec 2026) = release ROM of commit 44b7776c (SHA-1
+  2a3b8432ed9479465de1492c7aee86acb03210e5): the kit before + the grey robes, OPTION > NAMES, the Old Quarter gym
+  outline fix and the DexNav LAND pages. Patch AshenRequiem.bps 26,526,405 bytes (make_bps.py with the real clean
+  Emerald base, `--apply` gives the ROM byte for byte). BUILD THE KIT'S RELEASE ROM WITH `make release
+  USE_LTO_ON_RELEASE=0`: an LTO map has no per-file sections and gen_report_lua.py stops (KeyError ('script', 'bss')).
+  gen_report_lua.py reads pokeemerald.gba / .map: copy the release pair over them, run it, put the dev pair back.
+  kitcheck (mGBA 0.10.2) passed with a postgame save as play/dale.sav (its field check names the old Old Rail Bridge
+  save, so it reads FAIL on another save; the report itself was right); no wild-battle fixture. A story-39 save from an
+  earlier build loads. Kit = bps, START HERE.txt, guide + passwords PDFs, checklist .xlsx (438 lines), Bug Reporter.
+  Not sent to testers.
 - Bug reporter: BizHawk 2.9.1 (run as the user `tester`, with a wild-battle fixture made by that version) passes all
   six kitcheck checks with the Build 47 kit's AshenReport.lua (25 Dec 2026; tools/ashen/realemu/README.md). The
   checklist's "Not bugs" tab names the SIGNAL FLARE in its Fly line now.
