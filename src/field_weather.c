@@ -2,6 +2,7 @@
 #include "constants/songs.h"
 #include "constants/weather.h"
 #include "constants/rgb.h"
+#include "constants/rtc.h"
 #include "util.h"
 #include "decompress.h"
 #include "event_object_movement.h"
@@ -467,8 +468,23 @@ static bool32 IsSpritePalTagBlendImmune(u32 palIndex)
     return (palIndex >= 16 && IS_BLEND_IMMUNE_TAG(GetSpritePaletteTagByPaletteNum(palIndex - 16)));
 }
 
+// Ashen Requiem: rain and SHADE darken the screen with a contrast colour map (index 1-3). At night that came on top of
+// the night blend and crushed the burn-zone towns nearly to black (Rustline, Dec 2026), so the darkening steps down
+// with the light: none at night, the lightest map in the morning and evening. Lightning (4+) and drought (<0) are kept.
+static s8 AshenTimeColorMap(s8 colorMapIndex)
+{
+    if (colorMapIndex <= 0 || colorMapIndex > 3 || !MapHasNaturalLight(gMapHeader.mapType))
+        return colorMapIndex;
+    if (gTimeOfDay == TIME_NIGHT)
+        return 0;
+    if (gTimeOfDay == TIME_EVENING || gTimeOfDay == TIME_MORNING)
+        return 1;
+    return colorMapIndex;
+}
+
 static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
 {
+    colorMapIndex = AshenTimeColorMap(colorMapIndex);
     u16 curPalIndex;
     u16 palOffset;
     const u8 *colorMap;
@@ -581,6 +597,7 @@ static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMap
 
     palOffset = PLTT_ID(startPalIndex);
     numPalettes += startPalIndex;
+    colorMapIndex = AshenTimeColorMap(colorMapIndex);   // Ashen Requiem: 0 = no colour map (night)
     colorMapIndex--;
     curPalIndex = startPalIndex;
 
@@ -589,7 +606,7 @@ static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMap
         UpdateAltBgPalettes((1 << (palOffset >> 4)) & PALETTES_BG);
         CpuFastCopy(gPlttBufferUnfaded + palOffset, gPlttBufferFaded + palOffset, 16 * sizeof(u16));
         UpdatePalettesWithTime(1 << (palOffset >> 4)); // Apply TOD blend
-        if (sPaletteColorMapTypes[curPalIndex] == COLOR_MAP_NONE || IsSpritePalTagBlendImmune(curPalIndex))
+        if (colorMapIndex < 0 || sPaletteColorMapTypes[curPalIndex] == COLOR_MAP_NONE || IsSpritePalTagBlendImmune(curPalIndex))
         {
             // No color map. Simply blend the colors.
             BlendPalettesFine(1, gPlttBufferFaded + palOffset, gPlttBufferFaded + palOffset, blendCoeff, blendColor);
