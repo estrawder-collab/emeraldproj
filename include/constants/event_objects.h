@@ -434,6 +434,36 @@ enum
 #define OBJ_EVENT_GFX_ASHEN_ROBE       OBJ_EVENT_GFX_RED_VS_SEEKER
 #define OBJ_EVENT_GFX_ASHEN_ROBE_RANK  OBJ_EVENT_GFX_RED_VS_SEEKER_BIKE
 
+// Ashen Requiem: leaders, Elites, bosses and faction uniforms in their battle pictures' colours
+// (tools/ashen/gen_ow_match.py), in more FireRed-only slots for the same reason.
+#define OBJ_EVENT_GFX_ASHEN_OW_DEX           OBJ_EVENT_GFX_SPEAROW
+#define OBJ_EVENT_GFX_ASHEN_OW_NADIA         OBJ_EVENT_GFX_CUBONE
+#define OBJ_EVENT_GFX_ASHEN_OW_FERN          OBJ_EVENT_GFX_POLIWRATH
+#define OBJ_EVENT_GFX_ASHEN_OW_BRAM          OBJ_EVENT_GFX_CLEFAIRY
+#define OBJ_EVENT_GFX_ASHEN_OW_VESPER        OBJ_EVENT_GFX_PIDGEOT
+#define OBJ_EVENT_GFX_ASHEN_OW_MOIRA         OBJ_EVENT_GFX_JIGGLYPUFF
+#define OBJ_EVENT_GFX_ASHEN_OW_JUNO          OBJ_EVENT_GFX_PIDGEY
+#define OBJ_EVENT_GFX_ASHEN_OW_TAL           OBJ_EVENT_GFX_CHANSEY
+#define OBJ_EVENT_GFX_ASHEN_OW_OSRIC         OBJ_EVENT_GFX_OMANYTE
+#define OBJ_EVENT_GFX_ASHEN_OW_SKYE          OBJ_EVENT_GFX_KANGASKHAN
+#define OBJ_EVENT_GFX_ASHEN_OW_SABLE         OBJ_EVENT_GFX_NIDORAN_F
+#define OBJ_EVENT_GFX_ASHEN_OW_VERA          OBJ_EVENT_GFX_NIDORAN_M
+#define OBJ_EVENT_GFX_ASHEN_OW_VARRICK       OBJ_EVENT_GFX_NIDORINO
+#define OBJ_EVENT_GFX_ASHEN_OW_CALLOWAY      OBJ_EVENT_GFX_MEOWTH
+#define OBJ_EVENT_GFX_ASHEN_OW_HOLLIS        OBJ_EVENT_GFX_SEEL
+#define OBJ_EVENT_GFX_ASHEN_OW_VALE          OBJ_EVENT_GFX_VOLTORB
+#define OBJ_EVENT_GFX_ASHEN_OW_HASK          OBJ_EVENT_GFX_SLOWPOKE
+#define OBJ_EVENT_GFX_ASHEN_OW_PELL          OBJ_EVENT_GFX_SLOWBRO
+#define OBJ_EVENT_GFX_ASHEN_OW_VOSS          OBJ_EVENT_GFX_MACHOP
+#define OBJ_EVENT_GFX_ASHEN_OW_QUENT         OBJ_EVENT_GFX_WIGGLYTUFF
+#define OBJ_EVENT_GFX_ASHEN_OW_REIN          OBJ_EVENT_GFX_DODUO
+#define OBJ_EVENT_GFX_ASHEN_OW_LIORA         OBJ_EVENT_GFX_FEAROW
+#define OBJ_EVENT_GFX_ASHEN_OW_HALCYON_M     OBJ_EVENT_GFX_MACHOKE
+#define OBJ_EVENT_GFX_ASHEN_OW_HALCYON_F     OBJ_EVENT_GFX_LAPRAS
+#define OBJ_EVENT_GFX_ASHEN_OW_HALCYON_SCI   OBJ_EVENT_GFX_ZAPDOS
+#define OBJ_EVENT_GFX_ASHEN_OW_HALCYON_SCI2  OBJ_EVENT_GFX_MOLTRES
+#define OBJ_EVENT_GFX_ASHEN_OW_COV_HEX       OBJ_EVENT_GFX_ARTICUNO
+
 // FRLG equivalents
 // #define OBJ_EVENT_GFX_MEW OBJ_EVENT_GFX_NINJA_BOY
 // #define OBJ_EVENT_GFX_LUGIA OBJ_EVENT_GFX_NINJA_BOY
@@ -634,6 +664,33 @@ enum
 #define OBJ_EVENT_PAL_TAG_ASHEN_EMOTE    0x1179 // Ashen Requiem (gen_emotes.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_WORKER   0x118A // Ashen Requiem: Mom and Dad in the Core flashback (FRLG worker frames)
 #define OBJ_EVENT_PAL_TAG_ASHEN_ROBE     0x118B // Ashen Requiem: the COVENANT's grey robes (gen_covenant_robes.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_DEX           0x118C // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_NADIA         0x118D // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_FERN          0x118E // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_BRAM          0x118F // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_VESPER        0x1190 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_MOIRA         0x1191 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_JUNO          0x1192 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_TAL           0x1193 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_OSRIC         0x1194 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_SKYE          0x1195 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_SABLE         0x1196 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_VERA          0x1197 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_VARRICK       0x1198 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_CALLOWAY      0x1199 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_HOLLIS        0x119A // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_VALE          0x119B // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_HASK          0x119C // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_PELL          0x119D // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_VOSS          0x119E // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_QUENT         0x119F // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_REIN          0x11A0 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_LIORA         0x11A1 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_HALCYON_M     0x11A2 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_HALCYON_F     0x11A3 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_HALCYON_SCI   0x11A4 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_HALCYON_SCI2  0x11A5 // Ashen Requiem (gen_ow_match.py)
+#define OBJ_EVENT_PAL_TAG_ASHEN_OW_COV_HEX       0x11A6 // Ashen Requiem (gen_ow_match.py)
 #define OBJ_EVENT_PAL_TAG_ASHEN_FLAME    0x117A // Ashen Requiem (gen_flames.py)
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611

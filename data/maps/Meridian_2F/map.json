@@ -19,7 +19,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_MERIDIAN_MOIRA",
-      "graphics_id": "OBJ_EVENT_GFX_PHOEBE",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_MOIRA",
       "x": 20,
       "y": 2,
       "elevation": 3,

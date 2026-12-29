@@ -73,7 +73,7 @@
     },
     {
       "local_id": "LOCALID_KILN_GYM_BRAM",
-      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_BRAM",
       "x": 9,
       "y": 2,
       "elevation": 3,

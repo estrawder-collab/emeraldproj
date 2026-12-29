@@ -58,7 +58,8 @@ Two colour rules stay cool on purpose: the male gender symbol, and a nature's lo
 0x1178 raft, 0x1179 emote bubbles, 0x117A flames/candles/sirens, 0x117B embers, 0x117C ash footprints, 0x117D fireflies,
 0x117E shiny glint, 0x117F Geiger marks, 0x1180 moon glints, 0x1181 scorched POKéMON, 0x1182 chimney smoke,
 0x1183 leaves, 0x1184 heat shimmer, 0x1185 neon, 0x1186 quest "!", 0x1187 autosave badge, 0x1188 not-caught mark,
-0x1189 unbeaten-trainer pip, 0x118A Mom/Dad, 0x118B the COVENANT robes (gen_covenant_robes.py). **0x118C+ are free.** There are only 16 sprite palette slots on screen at once, so share a palette
+0x1189 unbeaten-trainer pip, 0x118A Mom/Dad, 0x118B the COVENANT robes (gen_covenant_robes.py), 0x118C-0x11A6 the
+leaders' / Elites' / bosses' map sprites and the HALCYON / Covenant uniforms (gen_ow_match.py). **0x11A7+ are free.** There are only 16 sprite palette slots on screen at once, so share a palette
 where you can.
 
 Decorative sprites (0x117B-0x1185) are capped: they only spawn with 46 or fewer of the 64 sprite slots in use, and are
@@ -69,7 +70,9 @@ Almost all art is made by re-runnable Python generators, not hand-edited files. 
 vanilla file, so re-running them doesn't stack changes.
 - **Characters**: `gen_cast_sprites.py` + `gen_cast_portraits.py` (Wren, Corin, Ilse, Mara, Maelis, Aurel: recoloured
   vanilla bases + hand pixel edits), `gen_npc_portraits.py` (leaders, Elites, bosses), `gen_trainer_pics.py` (41 generic
-  trainer pictures by colour family), `gen_townsfolk.py`, `gen_clinic_people.py`, `gen_alt_look.py` (the GO-GOGGLES
+  trainer pictures by colour family), `gen_ow_match.py` (map sprites in their battle pictures' colours: the four shared
+  NPC palettes get gen_trainer_pics' town rule, each recoloured leader / Elite / boss and the faction uniforms get a sprite
+  of their own in a FireRed-only graphics id), `gen_townsfolk.py`, `gen_clinic_people.py`, `gen_alt_look.py` (the GO-GOGGLES
   alternate player look), `gen_cine_riders.py` (the intro/credits bike riders + Town Map heads).
 - **UI**: `gen_ui_theme.py` (window frames, party, summary, bag, battle text box: HSV remap cool -> warm), `gen_text_tint.py`
   (ink + parchment fill), `gen_battle_menu.py`, `gen_battle_hud.py` (HP boxes), `gen_dex_screens.py`, `gen_box_wallpapers.py`,
@@ -91,8 +94,10 @@ vanilla file, so re-running them doesn't stack changes.
   `gen_player_look.py`, `gen_bike_sprite.py`, `gen_fishing_art.py` or `gen_map_icons.py`: each rewrites player art from
   the old Brendan / May sheets. If one is needed for its other output, restore the player files from git afterwards
   (and re-run `gen_cine_riders.py` after `gen_map_icons.py`).
-- Trainer and map generators write vanilla pictures/graphics back: re-run `gen_npc_portraits.py` and
-  `gen_cast_sprites.py` after any of them.
+- Trainer and map generators write vanilla pictures/graphics back: re-run `gen_npc_portraits.py`,
+  `gen_cast_sprites.py`, `gen_covenant_robes.py` and then `gen_ow_match.py` after any of them.
+- New graphics ids can't go at the end of the list (saved VAR graphics would move): alias a FireRed-only id, as the
+  robes and gen_ow_match.py do (the FRLG Pokemon dolls; check the id is unused in src/ and data/scripts first).
 - Lit windows: clear the seam tiles -> `gen_window_lights.py` -> `gen_seam_tiles.py` -> `gen_border_subst.py` ->
   `gen_edge_extend.py` -> `restore_lost_metas.py` scan. `gen_seam_tiles` fills every free tile slot, so anything that
   needs tile room must run before it.

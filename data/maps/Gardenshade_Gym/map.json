@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_GARDENSHADE_GYM_FERN",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_FERN",
       "x": 10,
       "y": 2,
       "elevation": 3,

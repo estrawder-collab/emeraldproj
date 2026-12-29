@@ -261,7 +261,7 @@
     },
     {
       "local_id": "LOCALID_REACH_CALLOWAY_BURN",
-      "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_CALLOWAY",
       "x": 13,
       "y": 7,
       "elevation": 3,
@@ -317,7 +317,7 @@
     },
     {
       "local_id": "LOCALID_REACH_OKORO",
-      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_HALCYON_SCI",
       "x": 9,
       "y": 22,
       "elevation": 3,
@@ -359,7 +359,7 @@
     },
     {
       "local_id": "LOCALID_REACH_CALLOWAY_SEAL",
-      "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_CALLOWAY",
       "x": 13,
       "y": 7,
       "elevation": 3,

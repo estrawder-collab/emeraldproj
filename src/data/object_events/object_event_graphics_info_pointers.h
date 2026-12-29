@@ -418,6 +418,34 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenSiren;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenSirenOn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCandleUnlit;
 
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwDex;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwNadia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwFern;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwBram;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwVesper;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwMoira;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwJuno;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwTal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwOsric;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwSkye;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwSable;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwVera;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwVarrick;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwCalloway;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwHollis;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwVale;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwHask;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwPell;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwVoss;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwQuent;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwRein;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwLiora;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwHalcyonM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwHalcyonF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwHalcyonSci;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwHalcyonSci2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwCovHex;
+
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
@@ -444,6 +472,33 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     // Ashen Requiem: the robes sit in two FireRed-only slots, so no graphics id after them moves (saved objects keep theirs)
     [OBJ_EVENT_GFX_ASHEN_ROBE] = &gObjectEventGraphicsInfo_AshenRobe,
     [OBJ_EVENT_GFX_ASHEN_ROBE_RANK] = &gObjectEventGraphicsInfo_AshenRobeRank,
+    [OBJ_EVENT_GFX_ASHEN_OW_DEX] = &gObjectEventGraphicsInfo_AshenOwDex,
+    [OBJ_EVENT_GFX_ASHEN_OW_NADIA] = &gObjectEventGraphicsInfo_AshenOwNadia,
+    [OBJ_EVENT_GFX_ASHEN_OW_FERN] = &gObjectEventGraphicsInfo_AshenOwFern,
+    [OBJ_EVENT_GFX_ASHEN_OW_BRAM] = &gObjectEventGraphicsInfo_AshenOwBram,
+    [OBJ_EVENT_GFX_ASHEN_OW_VESPER] = &gObjectEventGraphicsInfo_AshenOwVesper,
+    [OBJ_EVENT_GFX_ASHEN_OW_MOIRA] = &gObjectEventGraphicsInfo_AshenOwMoira,
+    [OBJ_EVENT_GFX_ASHEN_OW_JUNO] = &gObjectEventGraphicsInfo_AshenOwJuno,
+    [OBJ_EVENT_GFX_ASHEN_OW_TAL] = &gObjectEventGraphicsInfo_AshenOwTal,
+    [OBJ_EVENT_GFX_ASHEN_OW_OSRIC] = &gObjectEventGraphicsInfo_AshenOwOsric,
+    [OBJ_EVENT_GFX_ASHEN_OW_SKYE] = &gObjectEventGraphicsInfo_AshenOwSkye,
+    [OBJ_EVENT_GFX_ASHEN_OW_SABLE] = &gObjectEventGraphicsInfo_AshenOwSable,
+    [OBJ_EVENT_GFX_ASHEN_OW_VERA] = &gObjectEventGraphicsInfo_AshenOwVera,
+    [OBJ_EVENT_GFX_ASHEN_OW_VARRICK] = &gObjectEventGraphicsInfo_AshenOwVarrick,
+    [OBJ_EVENT_GFX_ASHEN_OW_CALLOWAY] = &gObjectEventGraphicsInfo_AshenOwCalloway,
+    [OBJ_EVENT_GFX_ASHEN_OW_HOLLIS] = &gObjectEventGraphicsInfo_AshenOwHollis,
+    [OBJ_EVENT_GFX_ASHEN_OW_VALE] = &gObjectEventGraphicsInfo_AshenOwVale,
+    [OBJ_EVENT_GFX_ASHEN_OW_HASK] = &gObjectEventGraphicsInfo_AshenOwHask,
+    [OBJ_EVENT_GFX_ASHEN_OW_PELL] = &gObjectEventGraphicsInfo_AshenOwPell,
+    [OBJ_EVENT_GFX_ASHEN_OW_VOSS] = &gObjectEventGraphicsInfo_AshenOwVoss,
+    [OBJ_EVENT_GFX_ASHEN_OW_QUENT] = &gObjectEventGraphicsInfo_AshenOwQuent,
+    [OBJ_EVENT_GFX_ASHEN_OW_REIN] = &gObjectEventGraphicsInfo_AshenOwRein,
+    [OBJ_EVENT_GFX_ASHEN_OW_LIORA] = &gObjectEventGraphicsInfo_AshenOwLiora,
+    [OBJ_EVENT_GFX_ASHEN_OW_HALCYON_M] = &gObjectEventGraphicsInfo_AshenOwHalcyonM,
+    [OBJ_EVENT_GFX_ASHEN_OW_HALCYON_F] = &gObjectEventGraphicsInfo_AshenOwHalcyonF,
+    [OBJ_EVENT_GFX_ASHEN_OW_HALCYON_SCI] = &gObjectEventGraphicsInfo_AshenOwHalcyonSci,
+    [OBJ_EVENT_GFX_ASHEN_OW_HALCYON_SCI2] = &gObjectEventGraphicsInfo_AshenOwHalcyonSci2,
+    [OBJ_EVENT_GFX_ASHEN_OW_COV_HEX] = &gObjectEventGraphicsInfo_AshenOwCovHex,
 #endif
     [OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT] = &gObjectEventGraphicsInfo_AshenCandleUnlit,
     [OBJ_EVENT_GFX_BOY_2] =                    &gObjectEventGraphicsInfo_Boy2,

@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_BRINE_GYM_JUNO",
-      "graphics_id": "OBJ_EVENT_GFX_LIZA",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_JUNO",
       "x": 5,
       "y": 2,
       "elevation": 3,
@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_BRINE_GYM_TAL",
-      "graphics_id": "OBJ_EVENT_GFX_TATE",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_TAL",
       "x": 6,
       "y": 2,
       "elevation": 3,

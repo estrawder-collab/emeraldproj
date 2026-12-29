@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_SPIRE_4F_KAGE",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_HALCYON_M",
       "x": 15,
       "y": 6,
       "elevation": 3,
@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_SPIRE_4F_SASHA",
-      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_HALCYON_M",
       "x": 3,
       "y": 8,
       "elevation": 3,

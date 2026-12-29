@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_RAILCAR_ASSESSOR",
-      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_VOSS",
       "x": 4,
       "y": 3,
       "elevation": 3,
@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_RAILCAR_NADIA",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_NADIA",
       "x": 6,
       "y": 4,
       "elevation": 3,

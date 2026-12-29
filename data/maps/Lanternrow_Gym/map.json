@@ -16,7 +16,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_PHOEBE",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_VESPER",
       "x": 23,
       "y": 7,
       "elevation": 0,
@@ -121,7 +121,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_COV_HEX",
       "x": 25,
       "y": 18,
       "elevation": 3,
@@ -160,7 +160,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_COV_HEX",
       "x": 24,
       "y": 22,
       "elevation": 3,

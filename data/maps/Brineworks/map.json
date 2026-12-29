@@ -61,7 +61,7 @@
     },
     {
       "local_id": "LOCALID_BRINE_JUNO",
-      "graphics_id": "OBJ_EVENT_GFX_LIZA",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_JUNO",
       "x": 33,
       "y": 11,
       "elevation": 3,
@@ -75,7 +75,7 @@
     },
     {
       "local_id": "LOCALID_BRINE_TAL",
-      "graphics_id": "OBJ_EVENT_GFX_TATE",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_TAL",
       "x": 33,
       "y": 13,
       "elevation": 3,
@@ -229,7 +229,7 @@
     },
     {
       "local_id": "LOCALID_BRINE_POST_JUNO",
-      "graphics_id": "OBJ_EVENT_GFX_LIZA",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_JUNO",
       "x": 11,
       "y": 12,
       "elevation": 3,
@@ -243,7 +243,7 @@
     },
     {
       "local_id": "LOCALID_BRINE_POST_TAL",
-      "graphics_id": "OBJ_EVENT_GFX_TATE",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_TAL",
       "x": 14,
       "y": 12,
       "elevation": 3,

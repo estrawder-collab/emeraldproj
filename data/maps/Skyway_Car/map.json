@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_CAR_CALLOWAY",
-      "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_CALLOWAY",
       "x": 9,
       "y": 4,
       "elevation": 3,

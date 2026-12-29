@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_GYM_DEX",
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_DEX",
       "x": 11,
       "y": 4,
       "elevation": 3,

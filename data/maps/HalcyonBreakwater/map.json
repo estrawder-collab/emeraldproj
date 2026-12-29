@@ -65,7 +65,7 @@
     },
     {
       "local_id": "LOCALID_BREAKWATER_NELL",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_HALCYON_F",
       "x": 20,
       "y": 17,
       "elevation": 3,
@@ -93,7 +93,7 @@
     },
     {
       "local_id": "LOCALID_BREAKWATER_QUENT",
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_OW_QUENT",
       "x": 19,
       "y": 7,
       "elevation": 3,
