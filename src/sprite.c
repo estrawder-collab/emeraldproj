@@ -432,6 +432,7 @@ static void SortSprites(u32 *spritePriorities, s32 n)
 }
 
 void AshenFreeDecorSprites(void);
+bool32 AshenFreeDecorPalette(void); // ashen_field_embers.c
 
 // Ashen Requiem: a crowded map (Old Cinderhall rebuilt in the BURN ending: people, shadows and 20 ash flakes) could run
 // out of slots while the weather made its sprites, and the assert stopped the game. Now the decor sprites (embers, smoke,
@@ -1680,6 +1681,9 @@ u32 LoadSpritePalette(const struct SpritePalette *palette)
                     break;
             }
         }
+        // Ashen Requiem: then the decor palettes (embers, glints, marks) give their slots up
+        while (index == 0xFF && AshenFreeDecorPalette())
+            index = IndexOfSpritePaletteTag(TAG_NONE);
         
         if (index == 0xFF)
             return 0xFF;

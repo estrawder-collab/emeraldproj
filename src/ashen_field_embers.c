@@ -13,6 +13,7 @@ bool32 AshenDecorHasRoom(void);
 
 u8 UpdateSpritePaletteWithTime(u8 paletteNum); // overworld.c
 
+u32 AshenLoadDecorPalette(const struct SpritePalette *palette);
 #define TAG_ASHEN_FIELD_EMBER 0x117B
 #define MAX_FIELD_EMBERS 8
 
@@ -90,7 +91,7 @@ void AshenFieldEmbersUpdate(void)
         return;
     if (IndexOfSpritePaletteTag(TAG_ASHEN_FIELD_EMBER) == 0xFF)
     {
-        if (LoadSpritePalette(&sEmberPalette) == 0xFF)
+        if (AshenLoadDecorPalette(&sEmberPalette) == 0xFF)
             return;
         UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_FIELD_EMBER));
     }
@@ -275,7 +276,7 @@ void AshenFirefliesUpdate(void)
         return;
     if (IndexOfSpritePaletteTag(TAG_ASHEN_FIREFLY) == 0xFF)
     {
-        if (LoadSpritePalette(&sFireflyPalette) == 0xFF)
+        if (AshenLoadDecorPalette(&sFireflyPalette) == 0xFF)
             return;
         UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_FIREFLY));
     }
@@ -357,7 +358,7 @@ void AshenShinyGlintUpdate(void)
             continue;
         if (GetSpriteTileStartByTag(TAG_ASHEN_GLINT) == 0xFFFF && LoadSpriteSheet(&sGlintSheet) == 0)
             return;
-        if (IndexOfSpritePaletteTag(TAG_ASHEN_GLINT) == 0xFF && LoadSpritePalette(&sGlintPalette) == 0xFF)
+        if (IndexOfSpritePaletteTag(TAG_ASHEN_GLINT) == 0xFF && AshenLoadDecorPalette(&sGlintPalette) == 0xFF)
             return;
         if (!AshenDecorHasRoom())
             return;
@@ -499,7 +500,7 @@ void AshenGeigerUpdate(void)
             return;
         if (IndexOfSpritePaletteTag(TAG_ASHEN_GEIGER) == 0xFF)
         {
-            if (LoadSpritePalette(&sGeigerPalette) == 0xFF)
+            if (AshenLoadDecorPalette(&sGeigerPalette) == 0xFF)
                 return;
             UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_GEIGER));
         }
@@ -608,7 +609,7 @@ void AshenMoonGlintsUpdate(void)
         return;
     if (IndexOfSpritePaletteTag(TAG_ASHEN_MOONGLINT) == 0xFF)
     {
-        if (LoadSpritePalette(&sMoonGlintPalette) == 0xFF)
+        if (AshenLoadDecorPalette(&sMoonGlintPalette) == 0xFF)
             return;
         UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_MOONGLINT));
     }
@@ -729,7 +730,7 @@ void AshenChimneySmokeUpdate(void)
             return;
         if (IndexOfSpritePaletteTag(TAG_ASHEN_SMOKE) == 0xFF)
         {
-            if (LoadSpritePalette(&sSmokePalette) == 0xFF)
+            if (AshenLoadDecorPalette(&sSmokePalette) == 0xFF)
                 return;
             UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_SMOKE));
         }
@@ -790,6 +791,50 @@ void AshenFreeDecorSprites(void)
         if (sp->inUse && sp->template != NULL && IsDecorTag(sp->template->tileTag))
             DestroySprite(sp);
     }
+}
+
+// Ashen Requiem: decor sprites never take the last object palette slots. On a busy night map (follower, wild POKeMON,
+// townsfolk, embers, moon glints, trainer pips...) all 16 slots filled up, and the next palette the game itself needed
+// (a trainer walking up, the follower coming back, a person stepping into view) failed to load: the sprite then drew
+// with slot 15's colours (black, washed out, or another sprite's). Decor palettes load only with 3 slots free, and
+// LoadSpritePalette (sprite.c) frees them, least important first, when the game needs a slot.
+static const u16 sAshenDecorPalTags[] = {
+    0x1180, 0x117D, 0x1183, 0x1184, 0x1182, 0x117B, 0x1181, 0x117E, 0x1185, // glints, fireflies, leaves, shimmer, smoke, embers, scorch, shiny, neon
+    0x1188, 0x1189, 0x1186, 0x117F,                                         // uncaught marks, trainer pips, quest marks, Geiger
+};
+
+bool32 AshenFreeDecorPalette(void)
+{
+    u32 k, i, idx;
+    for (k = 0; k < ARRAY_COUNT(sAshenDecorPalTags); k++)
+    {
+        u16 tag = sAshenDecorPalTags[k];
+        idx = IndexOfSpritePaletteTag(tag);
+        if (idx == 0xFF)
+            continue;
+        for (i = 0; i < MAX_SPRITES; i++)
+        {
+            struct Sprite *sp = &gSprites[i];
+            if (sp->inUse && sp->template != NULL && sp->template->paletteTag == tag && sp->oam.paletteNum == idx)
+                DestroySprite(sp);
+        }
+        FreeSpritePaletteByTag(tag);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u32 AshenLoadDecorPalette(const struct SpritePalette *palette)
+{
+    u32 i, freeSlots = 0;
+    u32 idx = IndexOfSpritePaletteTag(palette->tag);
+    if (idx != 0xFF)
+        return idx;
+    for (i = 0; i < 16; i++)
+        freeSlots += GetSpritePaletteTagByPaletteNum(i) == TAG_NONE;
+    if (freeSlots < 3)
+        return 0xFF;
+    return LoadSpritePalette(palette);
 }
 
 bool32 AshenDecorHasRoom(void)
@@ -900,7 +945,7 @@ void AshenLeavesUpdate(void)
         return;
     if (IndexOfSpritePaletteTag(TAG_ASHEN_LEAF) == 0xFF)
     {
-        if (LoadSpritePalette(&sLeafPalette) == 0xFF)
+        if (AshenLoadDecorPalette(&sLeafPalette) == 0xFF)
             return;
         UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_LEAF));
     }
@@ -1024,7 +1069,7 @@ void AshenHeatShimmerUpdate(void)
         return;
     if (IndexOfSpritePaletteTag(TAG_ASHEN_SHIMMER) == 0xFF)
     {
-        if (LoadSpritePalette(&sShimmerPalette) == 0xFF)
+        if (AshenLoadDecorPalette(&sShimmerPalette) == 0xFF)
             return;
         UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_SHIMMER));
     }
@@ -1158,7 +1203,7 @@ void AshenNeonUpdate(void)
             return;
         if (IndexOfSpritePaletteTag(TAG_ASHEN_NEON) == 0xFF)
         {
-            if (LoadSpritePalette(&sNeonPalette) == 0xFF)
+            if (AshenLoadDecorPalette(&sNeonPalette) == 0xFF)
                 return;
             UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_NEON));
         }
@@ -1277,7 +1322,7 @@ void AshenUncaughtMarkUpdate(void)
             return;
         if (IndexOfSpritePaletteTag(TAG_ASHEN_UNCAUGHT) == 0xFF)
         {
-            if (LoadSpritePalette(&sUncaughtPalette) == 0xFF)
+            if (AshenLoadDecorPalette(&sUncaughtPalette) == 0xFF)
                 return;
             UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_UNCAUGHT));
         }
@@ -1394,7 +1439,7 @@ void AshenTrainerPipUpdate(void)
             return;
         if (IndexOfSpritePaletteTag(TAG_ASHEN_TRAINER_PIP) == 0xFF)
         {
-            if (LoadSpritePalette(&sTrainerPipPalette) == 0xFF)
+            if (AshenLoadDecorPalette(&sTrainerPipPalette) == 0xFF)
                 return;
             UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_TRAINER_PIP));
         }

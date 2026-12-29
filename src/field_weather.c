@@ -890,6 +890,9 @@ void UpdateSpritePaletteWithWeather(u8 spritePaletteIndex, bool8 allowFog)
     u16 paletteIndex = 16 + spritePaletteIndex;
     u16 i;
 
+    if (spritePaletteIndex >= 16) // Ashen Requiem: a failed palette load (0xFF) wrote past the palette buffers
+        return;
+
     switch (gWeatherPtr->palProcessingState)
     {
     case WEATHER_PAL_STATE_SCREEN_FADING_IN:

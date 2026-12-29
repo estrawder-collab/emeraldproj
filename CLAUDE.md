@@ -1196,6 +1196,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   gyms of Nadia, Dex, Bram, Vesper, Skye, Osric, the twins at the tower, the Spire 4F scientists, Liora, Fern's lab.
   Known before this change: `make check TESTS="Ashen"` has two failing edge tests (ashen_tilesets.c: the docks' beach past
   the bottom edge, Old Rail Bridge look-alikes from Saltgate Docks); they fail on the code before it too.
+- Fixed: SPRITES IN THE WRONG COLOURS after a trainer walked up or a scene ran (playtest, 28 Dec 2026: a black person at
+  night, a washed-out follower or townsperson). On a busy night map the 16 object palette slots filled up (follower,
+  wild POKeMON, townsfolk, field effects + the decor palettes: embers, glints, fireflies, trainer pips, uncaught marks),
+  so the next palette the game needed failed to load and the sprite drew with slot 15's colours. Decor palettes now load
+  only with 3 slots free (AshenLoadDecorPalette, ashen_field_embers.c; every decor spawner uses it), and LoadSpritePalette
+  (sprite.c) frees them, least important first (AshenFreeDecorPalette, its sprites go too), after the wild POKeMON.
+  UpdateSpritePaletteWithWeather ignores a failed load (0xFF wrote past the palette buffers). NEW DECOR SPRITES: load
+  their palette with AshenLoadDecorPalette and add the tag to sAshenDecorPalTags. Headless: Withered Walk night trainer
+  approach (follower + trainer fine), six night routes walked with checks (old ROM 8 broken sprites, new 0).
 - Fixed: OLD QUARTER GYM outline (playtest, Dec 2026, `tools/ashen/fix_oldquarter_gym_rims.py`, re-runnable): the
   autotiler had left pieces of vanilla Dewford's room frame floating in the dark (the stage's outer frame on row 0 /
   column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).

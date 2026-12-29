@@ -20,6 +20,7 @@
 #define ASHEN_SCORCHED_ONE_IN 40
 #endif
 
+u32 AshenLoadDecorPalette(const struct SpritePalette *palette); // ashen_field_embers.c
 bool32 AshenDecorHasRoom(void); // ashen_field_embers.c
 bool8 gAshenScorchedBattle;
 static u32 sScorchedPid;
@@ -130,7 +131,7 @@ void AshenScorchedGlintUpdate(void)
             return;
         if (IndexOfSpritePaletteTag(TAG_ASHEN_SCORCH) == 0xFF)
         {
-            if (LoadSpritePalette(&sScorchPalette) == 0xFF)
+            if (AshenLoadDecorPalette(&sScorchPalette) == 0xFF)
                 return;
             UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_SCORCH));
         }

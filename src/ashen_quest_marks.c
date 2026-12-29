@@ -15,6 +15,7 @@
 #include "constants/rgb.h"
 #include "constants/vars.h"
 
+u32 AshenLoadDecorPalette(const struct SpritePalette *palette); // ashen_field_embers.c
 bool32 AshenDecorHasRoom(void);
 
 static u32 CountUsedSprites(void)
@@ -166,7 +167,7 @@ void AshenQuestMarksUpdate(void)
             return;
         if (IndexOfSpritePaletteTag(TAG_ASHEN_QUEST_MARK) == 0xFF)
         {
-            if (LoadSpritePalette(&sMarkPalette) == 0xFF)
+            if (AshenLoadDecorPalette(&sMarkPalette) == 0xFF)
                 return;
             UpdateSpritePaletteWithTime(IndexOfSpritePaletteTag(TAG_ASHEN_QUEST_MARK));
         }
