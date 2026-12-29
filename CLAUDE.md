@@ -1220,6 +1220,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   dev build. It returns MOVE_NONE now (the caller keeps the first move). Old ROM 19 of 25 searches at level 60 hit it,
   new 0 of 25. The search level of a custom species = SaveBlock2 + 0x18 + 0x28 + (species - 1573). hl.c: HL_LOG=1 prints
   mGBA's error messages (MGBA lines).
+- Fixed: SALTGATE's HARBOR MASTER office lit the wrong pixels at night (playtest, 29 Dec 2026): gen_window_lights' HOUSE
+  glass test took its pale grey-blue wall panels (the house-window colours) for glass, so the diamond band, a wall plate and
+  half the left porthole turned lamp-gold while the portholes stayed dark. Saltgate's entry now lights only the two
+  portholes (268 / 2bd, 26d / 269) with the STRICT test (new per-town `strict` list in TOWNS) and `normal_ok` (268 / 269
+  are NORMAL with a top layer; solid wall cells). Re-run with --only LAYOUT_SALTGATE_DOCKS in the usual order; lamps kept.
 - Fixed: OLD QUARTER GYM outline (playtest, Dec 2026, `tools/ashen/fix_oldquarter_gym_rims.py`, re-runnable): the
   autotiler had left pieces of vanilla Dewford's room frame floating in the dark (the stage's outer frame on row 0 /
   column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).

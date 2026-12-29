@@ -38,7 +38,10 @@ GYM = (0x1c1, 0x1c2, 0x1c3, 0x1c4, 0x1cd)   # the gym building's window bands (G
 STRICT = lambda c: sky_glass(c, 0.35, 0.55)   # their pale blue wall shades aren't glass
 HOUSE = lambda c: sky_glass(c, 0.15, 0.55)
 TOWNS = {
-    'LAYOUT_SALTGATE_DOCKS': dict(only=(0x13, 0x27c, 0x2d1, 0x268, 0x269, 0x2b5, 0x2b6, 0x2b7, 0x2bd, 0x266)),
+    # the HARBOR MASTER's office: only its two portholes (268/2bd left, 26d/269 right) and only their saturated blue;
+    # its pale grey-blue wall panels are the house-window colours, so HOUSE lit the walls and the diamond band (Dec 2026)
+    'LAYOUT_SALTGATE_DOCKS': dict(normal_ok=True, only=(0x13, 0x27c, 0x2d1, 0x268, 0x2bd, 0x26d, 0x269),
+                                  strict=(0x268, 0x2bd, 0x26d, 0x269)),
     # (the wrecked cars 250-256 stay dark)
     'LAYOUT_RUSTLINE': dict(only=(0x226, 0x228, 0x229, 0x277, 0x279, 0x27a, 0x20c, 0x20d, 0x20e, 0x210, 0x211),
                             glass=lambda c: c in ((40, 56, 96), (136, 184, 224))),
@@ -56,7 +59,7 @@ TOWNS = {
 
 
 def glass_of(lid, m):
-    if m in CLINIC or m in GYM:
+    if m in CLINIC or m in GYM or m in TOWNS[lid].get('strict', ()):
         return STRICT
     return TOWNS[lid].get('glass', HOUSE)
 
