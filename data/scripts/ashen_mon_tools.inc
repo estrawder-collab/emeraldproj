@@ -7,6 +7,7 @@
 	.set PICK_MOVE, 1
 	.set PICK_ABILITY, 2
 	.set PICK_ABILITY_SLOT, 3
+	.set PICK_ITEM, 4
 	.set OTHER_ABILITY_SLOT, 3
 
 EventScript_AshenMonTools::
@@ -15,7 +16,7 @@ AshenMT_EventScript_Main::
 	setvar VAR_0x8009, 0
 	message AshenMT_Text_WhatToDo
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_HealParty, AshenMT_Text_StatEditor, AshenMT_Text_Moves, AshenMT_Text_Ability, AshenMT_Text_AnyMove, AshenMT_Text_Customize, AshenMT_Text_AddMon, AshenMT_Text_Friendship, AshenMT_Text_Field, AshenMT_Text_WonderTrade, AshenMT_Text_ReleaseBox, AshenMT_Text_Exit
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_HealParty, AshenMT_Text_StatEditor, AshenMT_Text_Moves, AshenMT_Text_Ability, AshenMT_Text_AnyMove, AshenMT_Text_Customize, AshenMT_Text_AddMon, AshenMT_Text_AddItems, AshenMT_Text_Friendship, AshenMT_Text_Field, AshenMT_Text_WonderTrade, AshenMT_Text_ReleaseBox, AshenMT_Text_Exit
 	switch VAR_RESULT
 	case 0, AshenMT_EventScript_HealParty
 	case 1, AshenMT_EventScript_StatEditor
@@ -24,10 +25,11 @@ AshenMT_EventScript_Main::
 	case 4, AshenMT_EventScript_AnyMove
 	case 5, AshenMT_EventScript_Customize
 	case 6, AshenMT_EventScript_AddMon
-	case 7, AshenMT_EventScript_Friendship
-	case 8, AshenMT_EventScript_Field
-	case 9, AshenMT_EventScript_WonderTrade
-	case 10, AshenMT_EventScript_ReleaseBox
+	case 7, AshenMT_EventScript_AddItems
+	case 8, AshenMT_EventScript_Friendship
+	case 9, AshenMT_EventScript_Field
+	case 10, AshenMT_EventScript_WonderTrade
+	case 11, AshenMT_EventScript_ReleaseBox
 AshenMT_EventScript_Close::
 	setvar VAR_0x8009, 0
 	closemessage
@@ -391,6 +393,79 @@ AshenMT_EventScript_NoRoom::
 	msgbox AshenMT_Text_NoRoom, MSGBOX_DEFAULT
 	goto AshenMT_EventScript_Main
 
+@ ---------------------------------------------------------------- Add items
+@ VAR_0x800A = group (order of the menu below = the ITEMS_* enum in ashen_mon_tools.c),
+@ VAR_0x800B = first letter (0xFF = whole list), VAR_0x8009 = the entry to reopen the list on.
+	.set ITEM_GROUP_COUNT, 15
+	.set ITEM_LETTER_ALL, 0xFF
+	.set ITEM_LIST_LONG, 40   @ longer lists ask for the first letter first
+
+AshenMT_EventScript_AddItems::
+	message AshenMT_Text_ItemGroup
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_GroupBattle, AshenMT_Text_GroupHeal, AshenMT_Text_GroupStatus, AshenMT_Text_GroupHold, AshenMT_Text_GroupBerries, AshenMT_Text_GroupKey, AshenMT_Text_GroupBalls, AshenMT_Text_GroupTMs, AshenMT_Text_GroupEvolution, AshenMT_Text_GroupTraining, AshenMT_Text_GroupMega, AshenMT_Text_GroupZ, AshenMT_Text_GroupTera, AshenMT_Text_GroupRadioactive, AshenMT_Text_GroupOther, AshenMT_Text_Back
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_Main
+	goto_if_ge VAR_RESULT, ITEM_GROUP_COUNT, AshenMT_EventScript_Main
+	copyvar VAR_0x800A, VAR_RESULT
+	setvar VAR_0x800B, ITEM_LETTER_ALL
+	setvar VAR_0x8009, 0
+	special AshenMT_CountItems
+	goto_if_eq VAR_RESULT, 0, AshenMT_EventScript_NoItems
+	goto_if_le VAR_RESULT, ITEM_LIST_LONG, AshenMT_EventScript_ItemList
+AshenMT_EventScript_ItemLetter::
+	setvar VAR_0x8009, 0
+	message AshenMT_Text_FirstLetter
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, AshenMT_Text_LetterA, AshenMT_Text_LetterB, AshenMT_Text_LetterC, AshenMT_Text_LetterD, AshenMT_Text_LetterE, AshenMT_Text_LetterF, AshenMT_Text_LetterG, AshenMT_Text_LetterH, AshenMT_Text_LetterI, AshenMT_Text_LetterJ, AshenMT_Text_LetterK, AshenMT_Text_LetterL, AshenMT_Text_LetterM, AshenMT_Text_LetterN, AshenMT_Text_LetterO, AshenMT_Text_LetterP, AshenMT_Text_LetterQ, AshenMT_Text_LetterR, AshenMT_Text_LetterS, AshenMT_Text_LetterT, AshenMT_Text_LetterU, AshenMT_Text_LetterV, AshenMT_Text_LetterW, AshenMT_Text_LetterX, AshenMT_Text_LetterY, AshenMT_Text_LetterZ
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenMT_EventScript_AddItems
+	copyvar VAR_0x800B, VAR_RESULT
+AshenMT_EventScript_ItemList::
+	setvar VAR_0x8005, PICK_ITEM
+	special AshenMT_PushItems
+	goto_if_eq VAR_RESULT, 0, AshenMT_EventScript_NoItemsWithLetter
+	message AshenMT_Text_PickItem
+	waitmessage
+	dynmultistack 0, 0, FALSE, 4, FALSE, VAR_0x8009, DYN_MULTICHOICE_CB_ASHEN_INFO
+	special AshenMT_TakePick
+	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_ItemListBack
+	special AshenMT_PrepareItemCount
+	goto_if_eq VAR_RESULT, 0, AshenMT_EventScript_ItemNoRoom
+	goto_if_eq VAR_RESULT, 1, AshenMT_EventScript_ItemGive
+	bufferitemname STR_VAR_2, VAR_0x8006
+	message AshenMT_Text_HowMany
+	waitmessage
+	special AshenMT_ChooseItemCount
+	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_ItemList
+AshenMT_EventScript_ItemGive::
+	special AshenMT_GiveItem
+	goto_if_eq VAR_RESULT, FALSE, AshenMT_EventScript_ItemNoRoom
+	playse SE_SUCCESS
+	msgbox AshenMT_Text_ItemAdded, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x800A, 5, AshenMT_EventScript_ItemAfterKey
+	goto AshenMT_EventScript_ItemList
+@ a key item leaves the list once it's in the bag
+AshenMT_EventScript_ItemAfterKey::
+	setvar VAR_0x8009, 0
+	special AshenMT_CountItems
+	goto_if_eq VAR_RESULT, 0, AshenMT_EventScript_AddItems
+	goto AshenMT_EventScript_ItemList
+AshenMT_EventScript_ItemListBack::
+	goto_if_eq VAR_0x800B, ITEM_LETTER_ALL, AshenMT_EventScript_AddItems
+	goto AshenMT_EventScript_ItemLetter
+AshenMT_EventScript_ItemNoRoom::
+	msgbox AshenMT_Text_ItemNoRoom, MSGBOX_DEFAULT
+	goto AshenMT_EventScript_ItemList
+AshenMT_EventScript_NoItems::
+	goto_if_eq VAR_0x800A, 5, AshenMT_EventScript_NoKeyItems
+	msgbox AshenMT_Text_NoItems, MSGBOX_DEFAULT
+	goto AshenMT_EventScript_AddItems
+AshenMT_EventScript_NoKeyItems::
+	msgbox AshenMT_Text_NoKeyItems, MSGBOX_DEFAULT
+	goto AshenMT_EventScript_AddItems
+AshenMT_EventScript_NoItemsWithLetter::
+	msgbox AshenMT_Text_NoneWithLetter, MSGBOX_DEFAULT
+	goto AshenMT_EventScript_ItemLetter
+
 @ ---------------------------------------------------------------- Friendship
 AshenMT_EventScript_Friendship::
 	call AshenMT_EventScript_PickMon
@@ -509,6 +584,52 @@ AshenMT_Text_Customize:
 	.string "Customize$"
 AshenMT_Text_AddMon:
 	.string "Add POKéMON$"
+AshenMT_Text_AddItems:
+	.string "Add items$"
+AshenMT_Text_ItemGroup:
+	.string "Which kind of item?$"
+AshenMT_Text_GroupBattle:
+	.string "Battle items$"
+AshenMT_Text_GroupHeal:
+	.string "Heal items$"
+AshenMT_Text_GroupStatus:
+	.string "Status items$"
+AshenMT_Text_GroupHold:
+	.string "Hold items$"
+AshenMT_Text_GroupBerries:
+	.string "Berries$"
+AshenMT_Text_GroupKey:
+	.string "Key items$"
+AshenMT_Text_GroupBalls:
+	.string "POKé BALLS$"
+AshenMT_Text_GroupTMs:
+	.string "TMs and HMs$"
+AshenMT_Text_GroupEvolution:
+	.string "Evolution items$"
+AshenMT_Text_GroupTraining:
+	.string "Training items$"
+AshenMT_Text_GroupMega:
+	.string "Mega Stones$"
+AshenMT_Text_GroupZ:
+	.string "Z-Crystals$"
+AshenMT_Text_GroupTera:
+	.string "Tera Shards$"
+AshenMT_Text_GroupRadioactive:
+	.string "Radioactive items$"
+AshenMT_Text_GroupOther:
+	.string "Everything else$"
+AshenMT_Text_PickItem:
+	.string "Which item?$"
+AshenMT_Text_HowMany:
+	.string "How many {STR_VAR_2}?$"
+AshenMT_Text_ItemAdded:
+	.string "{STR_VAR_1} {STR_VAR_2} went into\nthe BAG.$"
+AshenMT_Text_ItemNoRoom:
+	.string "The BAG has no room for that.$"
+AshenMT_Text_NoItems:
+	.string "There's nothing of that kind.$"
+AshenMT_Text_NoKeyItems:
+	.string "You already hold every key item\nyou've earned so far.$"
 AshenMT_Text_Friendship:
 	.string "Friendship$"
 AshenMT_Text_Field:

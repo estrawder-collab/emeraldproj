@@ -304,6 +304,11 @@ gSpecials::
 	def_special AshenHideBadgePopup
 	def_special AshenMT_PushNames
 	def_special AshenMT_TakePick
+	def_special AshenMT_ChooseItemCount, waitstate=1
+	def_special AshenMT_CountItems
+	def_special AshenMT_PushItems
+	def_special AshenMT_PrepareItemCount
+	def_special AshenMT_GiveItem
 	def_special AshenMT_BufferMon
 	def_special AshenMT_PushAbilitySlots
 	def_special AshenMT_SetAbilitySlot

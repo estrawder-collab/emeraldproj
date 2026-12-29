@@ -62,6 +62,7 @@ enum
     PICK_MOVE,
     PICK_ABILITY,
     PICK_ABILITY_SLOT, // the species' own abilities (AshenMT_PushAbilitySlots); only used by the info panel
+    PICK_ITEM,         // Add items (AshenMT_PushItems); only used by the info panel
 };
 
 #define OTHER_ABILITY_SLOT 3 // the "Other ability..." entry in the ability slot list
@@ -408,18 +409,21 @@ void AshenMT_SetLevel(void)
     AshenMT_BufferMon();
 }
 
-// Number picker (used for levels): Up/Down +-1, Left/Right +-10, A = OK, B = cancel.
+// Number picker (levels, item counts): Up/Down +-1, Left/Right +-10, A = OK, B = cancel.
 // VAR_0x8007 = start value and result; VAR_RESULT = TRUE on A. Special with waitstate.
 #define tValue    data[0]
 #define tWindowId data[1]
+#define tMax      data[2]
+#define tCount    data[3] // TRUE = an item count ("x 12"), FALSE = a level ("Lv. 12")
 
 static const u8 sText_LevelPicker[] = _("{UP_ARROW}Lv. {STR_VAR_1}{DOWN_ARROW}");
+static const u8 sText_CountPicker[] = _("{UP_ARROW}x {STR_VAR_1}{DOWN_ARROW}");
 
 static void PrintLevelPicker(u8 taskId)
 {
     u8 windowId = gTasks[taskId].tWindowId;
     ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tValue, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    StringExpandPlaceholders(gStringVar4, sText_LevelPicker);
+    StringExpandPlaceholders(gStringVar4, gTasks[taskId].tCount ? sText_CountPicker : sText_LevelPicker);
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar4, 4, 1, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(windowId, COPYWIN_GFX);
@@ -428,6 +432,7 @@ static void PrintLevelPicker(u8 taskId)
 static void Task_LevelPicker(u8 taskId)
 {
     s16 value = gTasks[taskId].tValue;
+    s16 max = gTasks[taskId].tMax;
 
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
@@ -453,23 +458,24 @@ static void Task_LevelPicker(u8 taskId)
     else
         return;
 
-    if (value > MAX_LEVEL)
-        value = (gTasks[taskId].tValue == MAX_LEVEL) ? 1 : MAX_LEVEL;
+    if (value > max)
+        value = (gTasks[taskId].tValue == max) ? 1 : max;
     else if (value < 1)
-        value = (gTasks[taskId].tValue == 1) ? MAX_LEVEL : 1;
+        value = (gTasks[taskId].tValue == 1) ? max : 1;
     PlaySE(SE_SELECT);
     gTasks[taskId].tValue = value;
     PrintLevelPicker(taskId);
 }
 
-void AshenMT_ChooseLevel(void)
+static void StartNumberPicker(u32 value, u32 max, bool32 count)
 {
     u8 taskId = CreateTask(Task_LevelPicker, 80);
-    u32 value = gSpecialVar_0x8007;
 
-    if (value < 1 || value > MAX_LEVEL)
-        value = 5;
+    if (value < 1 || value > max)
+        value = 1;
     gTasks[taskId].tValue = value;
+    gTasks[taskId].tMax = max;
+    gTasks[taskId].tCount = count;
     LoadMessageBoxAndBorderGfx();
     gTasks[taskId].tWindowId = CreateWindowFromRect(20, 9, 8, 2);
     SetStandardWindowBorderStyle(gTasks[taskId].tWindowId, FALSE);
@@ -478,8 +484,295 @@ void AshenMT_ChooseLevel(void)
     CopyWindowToVram(gTasks[taskId].tWindowId, COPYWIN_FULL);
 }
 
+void AshenMT_ChooseLevel(void)
+{
+    u32 value = gSpecialVar_0x8007;
+
+    if (value < 1 || value > MAX_LEVEL)
+        value = 5;
+    StartNumberPicker(value, MAX_LEVEL, FALSE);
+}
+
+// Item count: VAR_0x8007 = start, VAR_0x8008 = the most that fits in the bag (AshenMT_PrepareItemCount).
+void AshenMT_ChooseItemCount(void)
+{
+    StartNumberPicker(gSpecialVar_0x8007, gSpecialVar_0x8008, TRUE);
+}
+
+#undef tMax
+#undef tCount
 #undef tValue
 #undef tWindowId
+
+// ---------------------------------------------------------------------------
+// Add items. VAR_0x800A = group (the order of the script's group menu), VAR_0x800B = first letter
+// (0 = A ... 25 = Z, 0xFF = all), VAR_0x8006 = the item picked.
+
+enum
+{
+    ITEMS_BATTLE,
+    ITEMS_HEAL,
+    ITEMS_STATUS,
+    ITEMS_HOLD,
+    ITEMS_BERRIES,
+    ITEMS_KEY,
+    ITEMS_BALLS,
+    ITEMS_TMS,
+    ITEMS_EVOLUTION,
+    ITEMS_TRAINING,
+    ITEMS_MEGA,
+    ITEMS_Z,
+    ITEMS_TERA,
+    ITEMS_RADIOACTIVE,
+    ITEMS_OTHER,
+    ITEM_GROUP_COUNT,
+};
+
+#define ITEM_LETTER_ALL 0xFF
+
+static bool32 IsRadioactiveItem(enum Item item)
+{
+    return item >= ITEM_DIM_CORE_SHARD && item <= ITEM_MOLTEN_ASH_CANDY;
+}
+
+static u32 GetItemGroup(enum Item item)
+{
+    const u8 *name = GetItemName(item);
+
+    if (item == ITEM_NONE || name == NULL || name[0] == EOS || name[0] == CHAR_QUESTION_MARK)
+        return ITEM_GROUP_COUNT;
+    if (IsRadioactiveItem(item))
+        return ITEMS_RADIOACTIVE;
+    switch (GetItemPocket(item))
+    {
+    case POCKET_KEY_ITEMS: return ITEMS_KEY;
+    case POCKET_BERRIES:   return ITEMS_BERRIES;
+    case POCKET_POKE_BALLS: return ITEMS_BALLS;
+    case POCKET_TM_HM:     return ITEMS_TMS;
+    case POCKET_ITEMS:     break;
+    default:               return ITEM_GROUP_COUNT;
+    }
+    switch (item)
+    {
+    case ITEM_ABILITY_CAPSULE:
+    case ITEM_ABILITY_PATCH:
+    case ITEM_BOTTLE_CAP:
+    case ITEM_GOLD_BOTTLE_CAP:
+        return ITEMS_TRAINING;
+    default:
+        break;
+    }
+    switch (gItemsInfo[item].sortType)
+    {
+    case ITEM_TYPE_X_ITEM:
+    case ITEM_TYPE_BATTLE_ITEM:
+    case ITEM_TYPE_AUX_ITEM:
+        return ITEMS_BATTLE;
+    case ITEM_TYPE_HEALTH_RECOVERY:
+    case ITEM_TYPE_PP_RECOVERY:
+        return ITEMS_HEAL;
+    case ITEM_TYPE_STATUS_RECOVERY:
+        return ITEMS_STATUS;
+    case ITEM_TYPE_HELD_ITEM:
+    case ITEM_TYPE_TYPE_BOOST_HELD_ITEM:
+    case ITEM_TYPE_SPECIAL_HELD_ITEM:
+    case ITEM_TYPE_EV_BOOST_HELD_ITEM:
+    case ITEM_TYPE_INCENSE:
+    case ITEM_TYPE_PLATE:
+    case ITEM_TYPE_MEMORY:
+    case ITEM_TYPE_DRIVE:
+    case ITEM_TYPE_GEM:
+        return ITEMS_HOLD;
+    case ITEM_TYPE_EVOLUTION_ITEM:
+    case ITEM_TYPE_EVOLUTION_STONE:
+        return ITEMS_EVOLUTION;
+    case ITEM_TYPE_STAT_BOOST_DRINK:
+    case ITEM_TYPE_STAT_BOOST_FEATHER:
+    case ITEM_TYPE_STAT_BOOST_MOCHI:
+    case ITEM_TYPE_LEVEL_UP_ITEM:
+    case ITEM_TYPE_NATURE_MINT:
+        return ITEMS_TRAINING;
+    case ITEM_TYPE_MEGA_STONE:
+        return ITEMS_MEGA;
+    case ITEM_TYPE_Z_CRYSTAL:
+        return ITEMS_Z;
+    case ITEM_TYPE_TERA_SHARD:
+        return ITEMS_TERA;
+    default:
+        return ITEMS_OTHER;
+    }
+}
+
+static u32 CountVarBits(u16 var, u32 first, u32 last)
+{
+    u32 i, n = 0, value = VarGet(var);
+    for (i = first; i <= last; i++)
+        n += (value >> i) & 1;
+    return n;
+}
+
+// The key items this game hands out, and when the player has earned each one. A key item that isn't
+// listed here (vanilla ones the story never gives) never shows.
+static bool32 KeyItemEarned(enum Item item)
+{
+    u32 story = VarGet(VAR_ASHEN_STORY);
+
+    switch (item)
+    {
+    case ITEM_GO_GOGGLES:      return TRUE;
+    case ITEM_MON_TOOLS:       return FlagGet(FLAG_RECEIVED_MON_TOOLS);
+    case ITEM_TOWN_MAP:
+    case ITEM_FIELD_JOURNAL:
+    case ITEM_BOX_LINK:        return story >= 3;
+    case ITEM_REPEL_CENSER:    return story >= 4;
+    case ITEM_OLD_ROD:         return FlagGet(FLAG_RECEIVED_OLD_ROD_SALTGATE);
+    case ITEM_MACH_BIKE:       return story >= 7;
+    case ITEM_MACHETE:         return FlagGet(FLAG_BADGE03_GET);
+    case ITEM_DOWSING_MACHINE: return story >= 11;
+    case ITEM_SLEDGEHAMMER:
+    case ITEM_HAUL_GLOVES:
+    case ITEM_MINERS_LINE:     return FlagGet(FLAG_BADGE04_GET);
+    case ITEM_STORM_LANTERN:   return story >= 17;
+    case ITEM_PRESS_CAMERA:    return (VarGet(VAR_ASHEN_SAFARI) >> 12) & 1;
+    case ITEM_GOOD_ROD:        return FlagGet(FLAG_RECEIVED_GOOD_ROD);
+    case ITEM_RAFT:            return FlagGet(FLAG_BADGE06_GET);
+    case ITEM_SIGNAL_FLARE:    return FlagGet(FLAG_BADGE08_GET);
+    case ITEM_SUPER_ROD:       return FlagGet(FLAG_RECEIVED_SUPER_ROD);
+    case ITEM_GRAPPLE_WINCH:
+    case ITEM_REBREATHER:      return FlagGet(FLAG_RECEIVED_DIVE_TOOLS);
+    case ITEM_PIRATE_RADIO:    return (VarGet(VAR_ASHEN_RETURN) >> 12) & 1;
+    case ITEM_CATCHING_CHARM:  return (VarGet(VAR_ASHEN_RETURN) >> 14) & 1;
+    case ITEM_EXP_CHARM:       return CountVarBits(VAR_ASHEN_STRAYS, 8, 13) >= 5;
+    case ITEM_OVAL_CHARM:      return (VarGet(VAR_ASHEN_TOGGLES) >> 3) & 1;
+    case ITEM_SHINY_CHARM:     return FlagGet(FLAG_ASHEN_FINALE_DONE) || FlagGet(FLAG_ASHEN_PW_GOT_SHINY_CHARM);
+    case ITEM_EXP_SHARE:       return FlagGet(FLAG_ASHEN_PW_GOT_EXP_SHARE);
+    default:                   return FALSE;
+    }
+}
+
+static bool32 IsListedItem(enum Item item, u32 group)
+{
+    if (GetItemGroup(item) != group)
+        return FALSE;
+    // key items: only ones earned and not already in the bag (it holds one of each)
+    if (group == ITEMS_KEY)
+        return KeyItemEarned(item) && !CheckBagHasItem(item, 1);
+    return TRUE;
+}
+
+// The name a list entry starts with: a TM / HM is listed by its move.
+static const u8 *ItemSortName(enum Item item)
+{
+    enum Move move = GetItemTMHMMoveId(item);
+    return move != MOVE_NONE ? GetMoveName(move) : GetItemName(item);
+}
+
+// A-Z order for the lists: case ignored, and a name that is the start of another comes first
+// (StringCompare puts it last: EOS is 0xFF).
+static u32 SortKey(u8 c)
+{
+    if (c >= CHAR_a && c <= CHAR_z)
+        return c - CHAR_a + CHAR_A;
+    if (c == EOS)
+        return 0;
+    return c;
+}
+
+static s32 CompareNames(const u8 *a, const u8 *b)
+{
+    while (*a != EOS && SortKey(*a) == SortKey(*b))
+        a++, b++;
+    return (s32)SortKey(*a) - (s32)SortKey(*b);
+}
+
+// VAR_0x800A = group. VAR_RESULT = how many items it lists (all letters).
+void AshenMT_CountItems(void)
+{
+    u32 i, n = 0, group = gSpecialVar_0x800A;
+    for (i = 1; i < ITEMS_COUNT; i++)
+        n += IsListedItem(i, group);
+    gSpecialVar_Result = n;
+}
+
+// VAR_0x800A = group, VAR_0x800B = letter or ITEM_LETTER_ALL. Pushes the items A-Z (TMs as "Focus Punch  TM01").
+// VAR_RESULT = how many were pushed.
+void AshenMT_PushItems(void)
+{
+    u32 i, j, n = 0, group = gSpecialVar_0x800A, letter = gSpecialVar_0x800B;
+    u16 *ids = Alloc(sizeof(u16) * ITEMS_COUNT);
+    u8 suffix[16];
+
+    gSpecialVar_Result = 0;
+    if (ids == NULL)
+        return;
+    for (i = 1; i < ITEMS_COUNT; i++)
+    {
+        if (!IsListedItem(i, group))
+            continue;
+        if (letter != ITEM_LETTER_ALL && FirstLetterIndex(ItemSortName(i)) != (s32)letter)
+            continue;
+        // insertion sort by name (lists are at most a few hundred long)
+        for (j = n; j > 0 && CompareNames(ItemSortName(ids[j - 1]), ItemSortName(i)) > 0; j--)
+            ids[j] = ids[j - 1];
+        ids[j] = i;
+        n++;
+    }
+    for (i = 0; i < n; i++)
+    {
+        if (GetItemTMHMMoveId(ids[i]) != MOVE_NONE)
+        {
+            u8 *end = StringCopy(suffix, COMPOUND_STRING("  "));
+            StringCopy(end, GetItemName(ids[i]));
+            PushEntry(ItemSortName(ids[i]), suffix, ids[i]);
+        }
+        else
+        {
+            PushEntry(GetItemName(ids[i]), NULL, ids[i]);
+        }
+    }
+    Free(ids);
+    gSpecialVar_Result = n;
+}
+
+// VAR_0x8006 = item. VAR_RESULT: 0 = no room in the bag, 1 = one only (key items, TMs), 2 = ask how many
+// (VAR_0x8008 = the most that fits, up to 999; VAR_0x8007 = 1). VAR_0x8009 = the list entry to reopen on.
+void AshenMT_PrepareItemCount(void)
+{
+    enum Item item = gSpecialVar_0x8006;
+    u32 lo = 0, hi = MAX_BAG_ITEM_CAPACITY;
+
+    gSpecialVar_0x8009 = item + PICK_OFFSET;
+    gSpecialVar_0x8007 = 1;
+    while (lo < hi) // the largest count that still fits
+    {
+        u32 mid = (lo + hi + 1) / 2;
+        if (CheckBagHasSpace(item, mid))
+            lo = mid;
+        else
+            hi = mid - 1;
+    }
+    gSpecialVar_0x8008 = lo;
+    if (lo == 0)
+        gSpecialVar_Result = 0;
+    else if (GetItemPocket(item) == POCKET_KEY_ITEMS || GetItemPocket(item) == POCKET_TM_HM || lo == 1)
+        gSpecialVar_Result = 1;
+    else
+        gSpecialVar_Result = 2;
+}
+
+// VAR_0x8006 = item, VAR_0x8007 = count. VAR_RESULT = TRUE if it went in.
+// STR_VAR_1 = count, STR_VAR_2 = item name (plural when more than one).
+void AshenMT_GiveItem(void)
+{
+    enum Item item = gSpecialVar_0x8006;
+    u32 count = gSpecialVar_0x8007;
+
+    if (count == 0)
+        count = 1;
+    gSpecialVar_Result = AddBagItem(item, count);
+    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 3);
+    CopyItemNameHandlePlural(item, gStringVar2, count);
+}
 
 // ---------------------------------------------------------------------------
 // Customize
@@ -930,6 +1223,20 @@ static void PrintAbilityInfo(enum Ability ability)
     AddTextPrinterParameterized(sInfoWindowId, FONT_NORMAL, gStringVar4, 4, 17, TEXT_SKIP_DRAW, NULL);
 }
 
+static void PrintItemInfo(enum Item item)
+{
+    enum Move move = GetItemTMHMMoveId(item);
+
+    if (move != MOVE_NONE)
+    {
+        PrintMoveInfo(move);
+        return;
+    }
+    AddTextPrinterParameterized(sInfoWindowId, FONT_NORMAL, GetItemName(item), 4, 1, TEXT_SKIP_DRAW, NULL);
+    WrapDescription(GetItemDescription(item));
+    AddTextPrinterParameterized(sInfoWindowId, FONT_NORMAL, gStringVar4, 4, 17, TEXT_SKIP_DRAW, NULL);
+}
+
 void AshenMT_InfoPanelShow(s32 itemId)
 {
     u32 id;
@@ -955,6 +1262,10 @@ void AshenMT_InfoPanelShow(s32 itemId)
                 PrintAbilityInfo(GetSpeciesAbility(GetMonData(SelectedMon(), MON_DATA_SPECIES), id));
             else
                 AddTextPrinterParameterized(sInfoWindowId, FONT_NORMAL, sText_AnyAbilityInfo, 4, 1, TEXT_SKIP_DRAW, NULL);
+            break;
+        case PICK_ITEM:
+            if (id < ITEMS_COUNT)
+                PrintItemInfo(id);
             break;
         }
     }
