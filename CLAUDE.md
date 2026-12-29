@@ -1208,6 +1208,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Fixed: NADIA'S GYM electric gates flashed bright cyan / dark navy every 2 frames (vanilla Mauville; a photosensitivity
   risk, and screenshots caught a black scribble). `tools/ashen/gen_gate_shimmer.py` (re-runnable) rebuilds anim frame 1
   as frame 0's bright beam with a third of its pixels shaded; TilesetAnim_MauvilleGym swaps frames every 8 frames.
+- Fixed: DEXNAV POKeMON IN CAVES GOT AWAY (playtest, 29 Dec 2026, Furnace Tunnels under the Kiln): upstream made a cave or
+  water POKeMON hop to a new spot (up to twice) once you came within 2 tiles, and ended the search ("got away") when no
+  spot turned up, so walking up never reached it (old ROM 0 of 6 searches, new 5 of 6; the sixth met a crew trainer). Now a
+  cave POKeMON stays put; a water one hops once and stays where it was if no spot turns up (OnStep_DexNavSearch). Also the
+  tile pick read the elevation of gObjectEvents[gPlayerAvatar.spriteId] (a sprite id) instead of objectEventId. Harness:
+  sDexNavSearchDataPtr's tileX / tileY (offsets 18 / 20) are map coords + 7.
 - Fixed: OLD QUARTER GYM outline (playtest, Dec 2026, `tools/ashen/fix_oldquarter_gym_rims.py`, re-runnable): the
   autotiler had left pieces of vanilla Dewford's room frame floating in the dark (the stage's outer frame on row 0 /
   column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).

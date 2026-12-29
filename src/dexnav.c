@@ -726,7 +726,7 @@ static bool8 DexNavPickTile(enum EncounterType environment, u8 areaX, u8 areaY, 
                     if (currMapType == MAP_TYPE_UNDERGROUND)
                     {
                         // inside (cave)
-                        if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.spriteId].currentElevation, topX, topY))
+                        if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.objectEventId].currentElevation, topX, topY))
                             break; //occurs at same z coord
 
                         scale = 440 - (smallScan * 200) - (GetPlayerDistance(topX, topY) / 2)  - (2 * (topX + topY));
@@ -744,7 +744,7 @@ static bool8 DexNavPickTile(enum EncounterType environment, u8 areaX, u8 areaY, 
                 if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehaviour))
                 {
                     u8 scale = 320 - (smallScan * 200) - (GetPlayerDistance(topX, topY) / 2);
-                    if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.spriteId].currentElevation, topX, topY))
+                    if (IsElevationMismatchAt(gObjectEvents[gPlayerAvatar.objectEventId].currentElevation, topX, topY))
                         break;
 
                     weight = (Random() % scale <= 1) && !MapGridGetCollisionAt(topX, topY);
@@ -1217,20 +1217,44 @@ bool32 OnStep_DexNavSearch(void)
         return FALSE;
     }
 
-    //Caves and water the Pokémon moves around
-    if ((sDexNavSearchDataPtr->environment == ENCOUNTER_TYPE_WATER || GetCurrentMapType() == MAP_TYPE_UNDERGROUND)
-        && sDexNavSearchDataPtr->proximity < GetMovementProximityBySearchLevel() && sDexNavSearchDataPtr->movementCount < 2
+    // Ashen Requiem: a POKeMON on the water bobs away once when you close in, then waits; one in a cave stays put.
+    // Upstream moved cave and water POKeMON twice, and when no new spot turned up it "got away", so in the Furnace
+    // Tunnels a sneaking player could never reach one. If no new spot turns up it stays where it was.
+    if (sDexNavSearchDataPtr->environment == ENCOUNTER_TYPE_WATER
+        && sDexNavSearchDataPtr->proximity < GetMovementProximityBySearchLevel() && sDexNavSearchDataPtr->movementCount < 1
         && !sDexNavSearchDataPtr->hiddenSearch)
     {
-        FieldEffectStop(&gSprites[sDexNavSearchDataPtr->fldEffSpriteId], sDexNavSearchDataPtr->fldEffId);
-
-        if (!TryStartHiddenMonFieldEffect(sDexNavSearchDataPtr->environment, 10, 10, TRUE))
-        {
-            EndDexNavSearchSetupScript(EventScript_PokemonGotAway);
-            return TRUE;
-        }
+        s16 oldX = sDexNavSearchDataPtr->tileX, oldY = sDexNavSearchDataPtr->tileY;
+        u8 oldSprite = sDexNavSearchDataPtr->fldEffSpriteId, oldFldEff = sDexNavSearchDataPtr->fldEffId;
 
         sDexNavSearchDataPtr->movementCount++;
+        if (DexNavPickTile(sDexNavSearchDataPtr->environment, 10, 10, TRUE))
+        {
+            s16 newX = sDexNavSearchDataPtr->tileX, newY = sDexNavSearchDataPtr->tileY;
+            FieldEffectStop(&gSprites[oldSprite], oldFldEff);
+            sDexNavSearchDataPtr->tileX = newX;
+            sDexNavSearchDataPtr->tileY = newY;
+            gFieldEffectArguments[0] = newX;
+            gFieldEffectArguments[1] = newY;
+            gFieldEffectArguments[2] = 0xFF;
+            gFieldEffectArguments[3] = 2;
+            sDexNavSearchDataPtr->fldEffSpriteId = FieldEffectStart(oldFldEff);
+            if (sDexNavSearchDataPtr->fldEffSpriteId == MAX_SPRITES)
+            {
+                // no sprite for the new ripple: stay at the old spot
+                sDexNavSearchDataPtr->tileX = oldX;
+                sDexNavSearchDataPtr->tileY = oldY;
+                gFieldEffectArguments[0] = oldX;
+                gFieldEffectArguments[1] = oldY;
+                sDexNavSearchDataPtr->fldEffSpriteId = FieldEffectStart(oldFldEff);
+            }
+            DexNavProximityUpdate();
+        }
+        else
+        {
+            sDexNavSearchDataPtr->tileX = oldX;
+            sDexNavSearchDataPtr->tileY = oldY;
+        }
     }
     return FALSE;
 }
