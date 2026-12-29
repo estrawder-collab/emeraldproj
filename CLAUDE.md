@@ -1214,6 +1214,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   cave POKeMON stays put; a water one hops once and stays where it was if no spot turns up (OnStep_DexNavSearch). Also the
   tile pick read the elevation of gObjectEvents[gPlayerAvatar.spriteId] (a sprite id) instead of objectEventId. Harness:
   sDexNavSearchDataPtr's tileX / tileY (offsets 18 / 20) are map coords + 7.
+- Fixed: DEXNAV CRASH on a high search level (playtest, 29 Dec 2026, a TREADILLO search on the Old Highway): from search
+  level 5 a find may carry an egg move (21-83%), and GetRandomEggMove (dexnav.c) picked one of ZERO for a species with no
+  egg moves (every Cinderhall species): a random-address read in a release build (crash), random.c's assert screen in a
+  dev build. It returns MOVE_NONE now (the caller keeps the first move). Old ROM 19 of 25 searches at level 60 hit it,
+  new 0 of 25. The search level of a custom species = SaveBlock2 + 0x18 + 0x28 + (species - 1573). hl.c: HL_LOG=1 prints
+  mGBA's error messages (MGBA lines).
 - Fixed: OLD QUARTER GYM outline (playtest, Dec 2026, `tools/ashen/fix_oldquarter_gym_rims.py`, re-runnable): the
   autotiler had left pieces of vanilla Dewford's room frame floating in the dark (the stage's outer frame on row 0 /
   column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).

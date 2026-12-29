@@ -16,6 +16,16 @@
 #include <stdlib.h>
 #include <string.h>
 #include <fcntl.h>
+#include <stdarg.h>
+#include <mgba/core/log.h>
+// HL_LOG=1: print the emulator's error-level messages (invalid jumps, undefined instructions, bad memory) as "MGBA ..." lines.
+static void hlLog(struct mLogger *l, int cat, enum mLogLevel lvl, const char *fmt, va_list args)
+{
+    (void)l;
+    if (!(lvl & (mLOG_ERROR | mLOG_FATAL | mLOG_GAME_ERROR | mLOG_WARN))) return;
+    printf("MGBA %s %d: ", mLogCategoryName(cat), lvl); vprintf(fmt, args); printf("\n"); fflush(stdout);
+}
+static struct mLogger sHlLogger = { .log = hlLog };
 #define W 240
 #define H 160
 #define HARN 0x02000004
@@ -195,6 +205,7 @@ int main(int argc, char **argv)
     MOVECUR = mapsym("gMoveSelectionCursor", MOVECUR); mapobj("src/party_menu.o");
     SB1PTR = mapsym("gSaveBlock1Ptr", SB1PTR);
     PARTYIDX = mapsym("gBattlerPartyIndexes", PARTYIDX); AVATAR = mapsym("gPlayerAvatar", AVATAR); OBJS = mapsym("gObjectEvents", OBJS);
+    if (getenv("HL_LOG")) mLogSetDefaultLogger(&sHlLogger);
     core = mCoreFind(argv[1]); core->init(core); mCoreInitConfig(core, NULL);
     core->setVideoBuffer(core, fb, W); mCoreLoadFile(core, argv[1]);
     core->loadSave(core, VFileOpen(argv[2], O_RDWR)); core->reset(core);

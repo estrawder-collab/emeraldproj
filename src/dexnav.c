@@ -1354,6 +1354,11 @@ static enum Move GetRandomEggMove(enum Species species)
     for (u32 i = 0; eggMoveLearnset[i] != MOVE_UNAVAILABLE; i++)
         numEggMoves++;
 
+    // Ashen Requiem: the Cinderhall species (and some others) have no egg moves. Picking one of zero read a random
+    // address (a crash in a release build, the random.c assert screen in a dev build) once the search level was 5+.
+    if (numEggMoves == 0)
+        return MOVE_NONE;
+
     enum Move result = *(const u16 *)(RandomElementArray(RNG_DEXNAV_RANDOM_EGG_MOVE, eggMoveLearnset, sizeof(u16), numEggMoves));
     return result;
 }
