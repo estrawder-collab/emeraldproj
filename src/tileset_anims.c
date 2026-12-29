@@ -1065,8 +1065,10 @@ static void QueueAnimTiles_Slateport_Balloons(u16 timer)
 
 static void TilesetAnim_MauvilleGym(u16 timer)
 {
-    if (timer % 2 == 0)
-        QueueAnimTiles_MauvilleGym_ElectricGates(timer / 2);
+    // Ashen Requiem: a slow shimmer (frame 1 = the bright beam, partly shaded; tools/ashen/gen_gate_shimmer.py)
+    // instead of a bright / dark flash every 2 frames
+    if (timer % 8 == 0)
+        QueueAnimTiles_MauvilleGym_ElectricGates(timer / 8);
 }
 
 static void TilesetAnim_SootopolisGym(u16 timer)

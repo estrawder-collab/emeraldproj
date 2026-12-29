@@ -1205,6 +1205,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   UpdateSpritePaletteWithWeather ignores a failed load (0xFF wrote past the palette buffers). NEW DECOR SPRITES: load
   their palette with AshenLoadDecorPalette and add the tag to sAshenDecorPalTags. Headless: Withered Walk night trainer
   approach (follower + trainer fine), six night routes walked with checks (old ROM 8 broken sprites, new 0).
+- Fixed: NADIA'S GYM electric gates flashed bright cyan / dark navy every 2 frames (vanilla Mauville; a photosensitivity
+  risk, and screenshots caught a black scribble). `tools/ashen/gen_gate_shimmer.py` (re-runnable) rebuilds anim frame 1
+  as frame 0's bright beam with a third of its pixels shaded; TilesetAnim_MauvilleGym swaps frames every 8 frames.
 - Fixed: OLD QUARTER GYM outline (playtest, Dec 2026, `tools/ashen/fix_oldquarter_gym_rims.py`, re-runnable): the
   autotiler had left pieces of vanilla Dewford's room frame floating in the dark (the stage's outer frame on row 0 /
   column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).
