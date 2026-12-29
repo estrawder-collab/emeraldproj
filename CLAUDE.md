@@ -1773,7 +1773,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Mega Stones / Z-Crystals / Tera Shards / radioactive / everything else, by pocket + gItemsInfo sortType in GetItemGroup;
   lists A-Z (CompareNames), TMs by move "Calm Mind  TM04", lists over 40 ask the first letter, item info panel (TMs show the
   move's), count picker 1 to what fits (key items and TMs 1); KEY ITEMS only those earned and not in the bag: KeyItemEarned
-  in ashen_mon_tools.c names each key item the game gives and its story / flag condition, add a case for a new one; group
+  in ashen_mon_tools.c names each key item the game gives and its story / flag condition, add a case for a new one; expansion
+  placeholders are left out: TM slots with no move (TM52-TM100) and items whose text is "?????"; group
   in VAR_0x800A, letter VAR_0x800B), Friendship, Field (wild encounters on/off = FLAG_ASHEN_NO_WILD via WE_FLAG_NO_ENCOUNTER;
   time of day via RtcCalcLocalTimeOffset, forward only; outdoors the script then reloads the map in place with
   AshenMT_RefreshMapInPlace (silent warp, keeps surf/bike + facing) so the new light shows at once), Wonder Trade, Release Box. Long lists = first letter then a

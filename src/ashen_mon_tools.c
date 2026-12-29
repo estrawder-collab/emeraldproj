@@ -539,7 +539,14 @@ static u32 GetItemGroup(enum Item item)
 {
     const u8 *name = GetItemName(item);
 
+    const u8 *desc = GetItemDescription(item);
+
     if (item == ITEM_NONE || name == NULL || name[0] == EOS || name[0] == CHAR_QUESTION_MARK)
+        return ITEM_GROUP_COUNT;
+    // expansion placeholders: TM slots with no move (TM52-TM100 here) and items whose text is still "?????"
+    if (GetItemPocket(item) == POCKET_TM_HM && GetItemTMHMMoveId(item) == MOVE_NONE)
+        return ITEM_GROUP_COUNT;
+    if (desc == NULL || desc[0] == EOS || (desc[0] == CHAR_QUESTION_MARK && desc[1] == CHAR_QUESTION_MARK))
         return ITEM_GROUP_COUNT;
     if (IsRadioactiveItem(item))
         return ITEMS_RADIOACTIVE;
