@@ -112,7 +112,7 @@ AshenMT_EventScript_Relearn::
 	setmoverelearnerstate MOVE_RELEARNER_LEVEL_UP_MOVES
 	chooseboxmon SELECT_PC_MON_MOVE_RELEARNER
 	waitstate
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, AshenMT_EventScript_Moves
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, AshenMT_EventScript_Moves
 	special IsSelectedMonEgg
 	goto_if_eq VAR_RESULT, TRUE, AshenMT_EventScript_MovesEgg
 	special AshenMT_SetRelearnAll
@@ -167,7 +167,7 @@ AshenMT_EventScript_AskMoveViewCancel::
 AshenMT_EventScript_Forget::
 	chooseboxmon SELECT_PC_MON_MOVE_DELETER
 	waitstate
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, AshenMT_EventScript_Moves
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, AshenMT_EventScript_Moves
 	special IsSelectedMonEgg
 	goto_if_eq VAR_RESULT, TRUE, AshenMT_EventScript_MovesEgg
 	special GetNumMovesSelectedMonHas

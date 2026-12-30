@@ -8,13 +8,14 @@
 // whatever else is filed there later. The engine also knows that number as FireRed's Safari Zone gate scene and used
 // to clear it, whatever the build, after Fly, Teleport, an escape rope, a whiteout and on CONTINUE (src/overworld.c):
 // the counter and the censer went out without a word. (The whiteout and CONTINUE paths are checked in the running
-// game: they load a map.)
+// game: they load a map.) Since expansion 1.18.0 the FireRed names are 0 in an Emerald build and the engine no longer
+// clears that var; the second test keeps watching the resets.
 
 TEST("Ashen toggles: the number is not FireRed's Safari gate scene by accident")
 {
-    // if either define moves, this test and ResetSafariZoneEntranceScene (src/overworld.c) want another look
     EXPECT_EQ(VAR_ASHEN_TOGGLES, 0x406E);
-    EXPECT_EQ(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, VAR_ASHEN_TOGGLES);
+    EXPECT(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE != VAR_ASHEN_TOGGLES);
+    EXPECT(VAR_SAFARI_WARP_STATE != VAR_ASHEN_TOGGLES);
     EXPECT_EQ(IS_FRLG, 0);
 }
 

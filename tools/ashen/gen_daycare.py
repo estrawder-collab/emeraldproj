@@ -73,7 +73,7 @@ def main():
     b += P + 'Give::\n\tspecialvar VAR_RESULT, CountPartyNonEggMons\n\tgoto_if_eq VAR_RESULT, 1, %sOnlyOne\n' % P
     b += '\tspecialvar VAR_RESULT, CountPartyAliveNonEggMons\n\tgoto_if_eq VAR_RESULT, 2, %sOnlyTwoAlive\n' % P
     b += '\tmsgbox %sWhich, MSGBOX_DEFAULT\n\tchooseboxmon SELECT_PC_MON_DAYCARE\n\twaitstate\n' % T
-    b += '\tgoto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, %sBye\n' % P
+    b += '\tgoto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, %sBye\n' % P
     b += '\tspecialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot\n\tgoto_if_eq VAR_RESULT, 0, %sNoneAlive\n' % P
     b += '\tspecialvar VAR_0x8005, GetSelectedMonNicknameAndSpecies\n\twaitse\n\tplaymoncry VAR_0x8005, CRY_MODE_NORMAL\n'
     b += '\tmsgbox %sWellRaise, MSGBOX_DEFAULT\n\twaitmoncry\n\tspecial StoreSelectedPokemonInDaycare\n' % T
@@ -167,7 +167,7 @@ def main():
     b += '\tmsgbox %sJemAsk, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, %sBye\n' % (T, J)
     b += J + 'Choose::\n\tsetmoverelearnerstate MOVE_RELEARNER_EGG_MOVES\n\tmsgbox %sJemWhich, MSGBOX_DEFAULT\n' % T
     b += '\tchooseboxmon SELECT_PC_MON_MOVE_RELEARNER\n\twaitstate\n'
-    b += '\tgoto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, %sBye\n' % J
+    b += '\tgoto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, %sBye\n' % J
     b += '\tspecial IsSelectedMonEgg\n\tgoto_if_eq VAR_RESULT, TRUE, %sEgg\n' % J
     b += '\tspecial Special_HasMoveToRelearn\n\tgoto_if_eq VAR_RESULT, FALSE, %sNone\n' % J
     b += '\tmsgbox %sJemTeach, MSGBOX_DEFAULT\n\tspecial TeachMoveRelearnerMove\n' % T

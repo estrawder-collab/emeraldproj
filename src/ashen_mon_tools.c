@@ -109,7 +109,7 @@ static bool32 IsPickableSpecies(enum Species species)
     return species != SPECIES_NONE
         && species != SPECIES_EGG
         && IsSpeciesEnabled(species)
-        && GET_BASE_SPECIES_ID(species) == species;
+        && GetBaseSpecies(species) == species;
 }
 
 static bool32 IsPickableMove(enum Move move)

@@ -3,7 +3,8 @@ enum
     PAGE_ASHEN_TITLE,       // Ashen Requiem: three pages up front; the per-page hold in credits.c is shortened so the
     PAGE_ASHEN_STORY,       // whole roll still ends on the last beat of MUS_CREDITS (see ASHEN_PAGE_HOLD).
     PAGE_ASHEN_TESTERS,     // playtesters: up to four names a page; add PAGE_ASHEN_TESTERS_2 etc. as the list grows
-    PAGE_ASHEN_ENGINE,
+    PAGE_ASHEN_ENGINE,      // RHH asks: "Based off RHH's pokeemerald-expansion <version> <link>" (its README)
+    PAGE_ASHEN_ENGINE_2,
     PAGE_TITLE,
     PAGE_DIRECTOR,
     PAGE_ART_DIRECTOR,
@@ -74,9 +75,13 @@ static const u8 sCreditsText_StoryScriptsCode[]               = _("Story, Script
 static const u8 sCreditsText_ClaudeAnthropic[]                = _("Claude (Anthropic)");
 static const u8 sCreditsText_WithDemonQuingar91[]             = _("with Demon{UNDERSCORE}Quingar91");
 static const u8 sCreditsText_Playtesting[]                    = _("Playtesting");
-static const u8 sCreditsText_BuiltOn[]                        = _("Built on");
-static const u8 sCreditsText_PokeemeraldExpansion[]           = _("pokeemerald-expansion");
-static const u8 sCreditsText_RhhCommunity[]                   = _("Rom Hacking Hideout");
+static const u8 sCreditsText_BuiltOn[]                        = _("Based off RHH's");
+static const u8 sCreditsText_PokeemeraldExpansion[]           = _("pokeemerald-expansion 1.18.0");
+static const u8 sCreditsText_RhhLink1[]                       = _("github.com/rh-hideout/");
+static const u8 sCreditsText_RhhLink2[]                       = _("pokeemerald-expansion");
+static const u8 sCreditsText_RhhContributors[]                = _("and all its contributors");
+static const u8 sCreditsText_Decomp[]                         = _("Built on the decompilation");
+static const u8 sCreditsText_Pret[]                           = _("pret (pokeemerald)");
 static const u8 sCreditsText_StatEditor[]                     = _("Stat Editor");
 static const u8 sCreditsText_Iriv24[]                         = _("iriv24 (Emerald Imperium)");
 static const u8 sCreditsText_PkmnEmeraldVersion[]             = _("POKéMON EMERALD VERSION");
@@ -247,7 +252,11 @@ static const struct CreditsEntry sCreditsEntry_WithDemonQuingar91               
 static const struct CreditsEntry sCreditsEntry_Playtesting                      = { 0,  TRUE, sCreditsText_Playtesting};
 static const struct CreditsEntry sCreditsEntry_BuiltOn                          = { 0,  TRUE, sCreditsText_BuiltOn};
 static const struct CreditsEntry sCreditsEntry_PokeemeraldExpansion             = { 0, FALSE, sCreditsText_PokeemeraldExpansion};
-static const struct CreditsEntry sCreditsEntry_RhhCommunity                     = { 0, FALSE, sCreditsText_RhhCommunity};
+static const struct CreditsEntry sCreditsEntry_RhhLink1                         = { 0, FALSE, sCreditsText_RhhLink1};
+static const struct CreditsEntry sCreditsEntry_RhhLink2                         = { 0, FALSE, sCreditsText_RhhLink2};
+static const struct CreditsEntry sCreditsEntry_RhhContributors                  = { 0, FALSE, sCreditsText_RhhContributors};
+static const struct CreditsEntry sCreditsEntry_Decomp                           = { 0,  TRUE, sCreditsText_Decomp};
+static const struct CreditsEntry sCreditsEntry_Pret                             = { 0, FALSE, sCreditsText_Pret};
 static const struct CreditsEntry sCreditsEntry_StatEditor                       = { 0,  TRUE, sCreditsText_StatEditor};
 static const struct CreditsEntry sCreditsEntry_Iriv24                           = { 0, FALSE, sCreditsText_Iriv24};
 static const struct CreditsEntry sCreditsEntry_PkmnEmeraldVersion               = { 7,  TRUE, sCreditsText_PkmnEmeraldVersion};
@@ -437,9 +446,16 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
     [PAGE_ASHEN_ENGINE] = {
         &sCreditsEntry_BuiltOn,
         &sCreditsEntry_PokeemeraldExpansion,
-        &sCreditsEntry_RhhCommunity,
+        &sCreditsEntry_RhhLink1,
+        &sCreditsEntry_RhhLink2,
+        &sCreditsEntry_RhhContributors,
+    },
+    [PAGE_ASHEN_ENGINE_2] = {
+        &sCreditsEntry_Decomp,
+        &sCreditsEntry_Pret,
         &sCreditsEntry_StatEditor,
         &sCreditsEntry_Iriv24,
+        _,
     },
     [PAGE_TITLE] = {
         _,

@@ -76,11 +76,11 @@ void AshenHarness_Poll(void)
         if (h->item == 1)
         {
             bool8 shiny = TRUE;
-            SetMonData(&gEnemyParty[0], MON_DATA_IS_SHINY, &shiny);
+            SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY, &shiny);
         }
         else if (h->item == 2) // a SCORCHED wild POKeMON (ashen_scorched.c)
         {
-            AshenMakeScorched(&gEnemyParty[0]);
+            AshenMakeScorched(&gParties[B_TRAINER_OPPONENT_A][0]);
             gAshenScorchedBattle = TRUE;
         }
         BattleSetup_StartWildBattle();

@@ -597,7 +597,7 @@ FloodgateRoad_EventScript_Weighmaster::
 	msgbox FloodgateRoad_Text_WeighmasterPick, MSGBOX_DEFAULT
 	special ChoosePartyMon
 	waitstate
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, FloodgateRoad_EventScript_WeighmasterBye
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, FloodgateRoad_EventScript_WeighmasterBye
 	special AshenFishToday
 	special AshenFishWeigh
 	goto_if_eq VAR_RESULT, 0, FloodgateRoad_EventScript_WeighmasterEgg

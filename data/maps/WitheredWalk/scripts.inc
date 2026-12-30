@@ -610,7 +610,7 @@ WitheredWalk_EventScript_NurseryGive::
 	msgbox WitheredWalk_Text_NurseryWhich, MSGBOX_DEFAULT
 	chooseboxmon SELECT_PC_MON_DAYCARE
 	waitstate
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, WitheredWalk_EventScript_NurseryBye
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, WitheredWalk_EventScript_NurseryBye
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
 	goto_if_eq VAR_RESULT, 0, WitheredWalk_EventScript_NurseryNoneAlive
 	specialvar VAR_0x8005, GetSelectedMonNicknameAndSpecies
@@ -951,7 +951,7 @@ WitheredWalk_EventScript_NurseryJemChoose::
 	msgbox WitheredWalk_Text_NurseryJemWhich, MSGBOX_DEFAULT
 	chooseboxmon SELECT_PC_MON_MOVE_RELEARNER
 	waitstate
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, WitheredWalk_EventScript_NurseryJemBye
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, WitheredWalk_EventScript_NurseryJemBye
 	special IsSelectedMonEgg
 	goto_if_eq VAR_RESULT, TRUE, WitheredWalk_EventScript_NurseryJemEgg
 	special Special_HasMoveToRelearn

@@ -102,7 +102,7 @@ void AshenFishWeigh(void)
         gSpecialVar_Result = 0;
         return;
     }
-    if (GET_BASE_SPECIES_ID(species) != GET_BASE_SPECIES_ID(today))
+    if (GetBaseSpecies(species) != GetBaseSpecies(today))
     {
         gSpecialVar_Result = 1;
         return;

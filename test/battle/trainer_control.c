@@ -97,7 +97,7 @@ TEST("CreateNPCTrainerPartyForTrainer generates customized Pokémon")
 
 // Ashen Requiem: a trainer POKeMON without a "Tera Type:" line never Terastallizes, Smart Tera AI or not
 // (AI_FLAG_SMART_TRAINER includes SMART_TERA; trainer_util.c)
-TEST("CreateNPCTrainerPartyForTrainer sets mystery tera type even when Smart Tera AI flag is set")
+TEST("CreateNPCTrainerPartyForTrainer sets mystery tera type when a mon has no explicit Tera type but the trainer has the Smart Tera AI flag set")
 {
     struct Pokemon *testParty = Alloc(6 * sizeof(struct Pokemon));
     u32 currTrainer = 15;

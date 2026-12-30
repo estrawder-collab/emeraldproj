@@ -183,7 +183,7 @@ def wire_code():
                     '    .tileTag = TAG_NONE,\n    .paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_FLAME,\n'
                     '    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,\n    .size = 128,\n    .width = 16,\n    .height = 16,\n'
                     '    .paletteSlot = PALSLOT_NPC_1,\n    .shadowSize = SHADOW_SIZE_NONE,\n    .inanimate = TRUE,\n'
-                    '    .compressed = FALSE,\n    .tracks = TRACKS_NONE,\n    .oam = &gObjectEventBaseOam_16x16,\n'
+                    '    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,\n    .tracks = TRACKS_NONE,\n    .oam = &gObjectEventBaseOam_16x16,\n'
                     '    .subspriteTables = sOamTables_16x16,\n    .anims = sAnimTable_AshenFlame,\n    .images = sPicTable_Ashen%s,\n};\n\n') % (n, n)
         s = s.rstrip('\n') + '\n' + add
         open(p, 'w').write(s)
@@ -227,7 +227,7 @@ def wire_code():
                 '    .tileTag = TAG_NONE,\n    .paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_FLAME,\n'
                 '    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,\n    .size = 128,\n    .width = 16,\n    .height = 16,\n'
                 '    .paletteSlot = PALSLOT_NPC_1,\n    .shadowSize = SHADOW_SIZE_NONE,\n    .inanimate = TRUE,\n'
-                '    .compressed = FALSE,\n    .tracks = TRACKS_NONE,\n    .oam = &gObjectEventBaseOam_16x16,\n'
+                '    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,\n    .tracks = TRACKS_NONE,\n    .oam = &gObjectEventBaseOam_16x16,\n'
                 '    .subspriteTables = sOamTables_16x16,\n    .anims = sAnimTable_AshenUnlit,\n    .images = sPicTable_AshenCandle,\n};\n')
         open(p, 'w').write(s)
     p = 'src/data/object_events/object_event_graphics_info_pointers.h'; s = open(p).read()

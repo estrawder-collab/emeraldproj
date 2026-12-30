@@ -57,7 +57,7 @@ def main():
 	msgbox %(T)sPick, MSGBOX_DEFAULT
 	special ChoosePartyMon
 	waitstate
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, %(S)sBye
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, %(S)sBye
 	special AshenFishToday
 	special AshenFishWeigh
 	goto_if_eq VAR_RESULT, 0, %(S)sEgg

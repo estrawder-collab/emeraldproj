@@ -24,7 +24,7 @@ Lanternrow_Tutor_EventScript_ChooseMon::
 	setmoverelearnerstate MOVE_RELEARNER_LEVEL_UP_MOVES
 	chooseboxmon SELECT_PC_MON_MOVE_RELEARNER
 	waitstate
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, Lanternrow_Tutor_EventScript_Bye
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, Lanternrow_Tutor_EventScript_Bye
 	special IsSelectedMonEgg
 	goto_if_eq VAR_RESULT, TRUE, Lanternrow_Tutor_EventScript_Egg
 	special Special_HasMoveToRelearn

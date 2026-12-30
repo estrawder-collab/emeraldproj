@@ -137,7 +137,7 @@ def wire_code():
                     '    .tileTag = TAG_NONE,\n    .paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_FLAME,\n'
                     '    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,\n    .size = 256,\n    .width = 16,\n    .height = 32,\n'
                     '    .paletteSlot = PALSLOT_NPC_1,\n    .shadowSize = SHADOW_SIZE_S,\n    .inanimate = TRUE,\n'
-                    '    .compressed = FALSE,\n    .tracks = TRACKS_NONE,\n    .oam = &gObjectEventBaseOam_16x32,\n'
+                    '    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,\n    .tracks = TRACKS_NONE,\n    .oam = &gObjectEventBaseOam_16x32,\n'
                     '    .subspriteTables = sOamTables_16x32,\n    .anims = %s,\n    .images = sPicTable_AshenSiren,\n};\n\n') % (n, anims)
         s = s.rstrip('\n') + '\n' + add
         open(p, 'w').write(s)
