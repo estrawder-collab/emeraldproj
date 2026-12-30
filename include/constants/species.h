@@ -1731,6 +1731,14 @@ enum __attribute__((packed)) Species
     SPECIES_CHARBROCK, // Ashen Requiem: the old-growth badger (evolves from EMBADGER) (Cinderhall original)
     SPECIES_CHALKULA, // Ashen Requiem: the reckoning bat (evolves from NOCTALLY) (Cinderhall original)
     SPECIES_WEIRGEON, // Ashen Requiem: the spillway sturgeon (Cinderhall original)
+    SPECIES_LAMENTALON_MEGA, // Ashen Requiem: Mega form of LAMENTALON (battle only)
+    SPECIES_CHARBROCK_MEGA, // Ashen Requiem: Mega form of CHARBROCK (battle only)
+    SPECIES_TREADNOUGHT_MEGA, // Ashen Requiem: Mega form of TREADNOUGHT (battle only)
+    SPECIES_PHAROPOD_MEGA, // Ashen Requiem: Mega form of PHAROPOD (battle only)
+    SPECIES_HEARTHULK_GMAX, // Ashen Requiem: Gigantamax form of HEARTHULK (battle only)
+    SPECIES_KLAXOWL_GMAX, // Ashen Requiem: Gigantamax form of KLAXOWL (battle only)
+    SPECIES_OHMERON_GMAX, // Ashen Requiem: Gigantamax form of OHMERON (battle only)
+    SPECIES_WEIRGEON_GMAX, // Ashen Requiem: Gigantamax form of WEIRGEON (battle only)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

@@ -569,6 +569,31 @@ A new signature move: add `MOVE_<NAME>` at the end of the Ashen block in `moves.
 (an existing `.effect` / `.additionalEffects`, an existing `gBattleAnimMove_...`), put it in the owner's
 `level_up` in its `species.py`, run `add_species.py --refresh`, add its line to the save lock and a test.
 
+## Mega Evolutions and Gigantamax forms (30 Dec 2026)
+
+Eight battle forms, drawn in Retro Diffusion (fronts + backs, each back from its approved front) and built by
+`tools/ashen/species/gimmick_forms/gen.py` from `forms.py` (re-runnable; art from `gimmick_forms/src/`). A form is a
+copy of its base's data block with its own pictures (64x64, one 15-colour palette for front + back, the shiny moved
+the way the base's shiny moves), the base's cry, menu icon, footprint and learnsets, and no map sprite (battle only).
+
+| form | id | what changes | how |
+| --- | --- | --- | --- |
+| MEGA LAMENTALON | 1612 | 80/70/82/120/155/108 (615), TINTED LENS | holding LAMENTALONITE (902), found on HOLLOW ROAD |
+| MEGA CHARBROCK | 1613 | 105/145/140/60/65/105 (620), DROUGHT | holding CHARBROCKITE (903), found in HOLLOW WOOD |
+| MEGA TREADNOUGHT | 1614 | 85/135/165/90/40/90 (605), FILTER | holding TREADNOUGHTITE (904), found on the OLD HIGHWAY |
+| MEGA PHAROPOD | 1615 | 100/55/145/35/150/130 (615), DRIZZLE | holding PHAROPODITE (905), found on FLOODGATE ROAD |
+| G-MAX HEARTHULK | 1616 | stats as the base; Rock moves = G-MAX ASHFALL (traps foes in heat, Centiferno's effect) | Gigantamax factor (MAX SOUP) |
+| G-MAX KLAXOWL | 1617 | Psychic moves = G-MAX SIREN (confuses foes, Smite's effect) | Gigantamax factor |
+| G-MAX OHMERON | 1618 | Electric moves = G-MAX LIVE WIRE (paralyzes foes, Volt Crash's effect) | Gigantamax factor |
+| G-MAX WEIRGEON | 1619 | Water moves = G-MAX FLOODGATE (lowers foes' Speed, Foam Burst's effect) | Gigantamax factor |
+
+The stones are HALCYON specimen cases (`tools/ashen/gen_mega_stones.py`; VAR_ASHEN_TOGGLES bits 5-8). Who uses the
+forms (`tools/ashen/gen_gimmick_teams.py`): OSRIC's rematch (Mega Lamentalon), HOLM on Spire Road (Mega Charbrock),
+WREN's postgame gym (Mega Treadnought), JUNO & TAL's rematch (Mega Pharopod), CORM in the Undertow (G-Max Hearthulk),
+VESTA / OKORO on North Reach (G-Max Klaxowl), SKYE's rematch (G-Max Ohmeron), KOTA on the Spillway (G-Max Weirgeon).
+`gen_newcomer_teams.py` keeps a Mega Stone and gimmick lines when it rewrites a full set. Names: Melmetal already owns
+"G-Max Meltdown", so HEARTHULK's is ASHFALL. Tests: `test/battle/ashen_gimmick_forms.c`.
+
 ## What never changes
 
 A species id and a Pokedex number are inside saved POKeMON and Pokedex flags. Once a build with the species has

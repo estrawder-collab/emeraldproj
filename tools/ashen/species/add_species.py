@@ -51,6 +51,13 @@ def grown_forms(const):
         sp = load(n); e = sp.get('evolves_from')
         if e and e[0] == const: out.append((sp['id'], e[1], sp['const']))
     return [(lv, c) for _, lv, c in sorted(out)]
+def battle_forms(const):
+    """the Mega / Gigantamax forms of a species (gimmick_forms/forms.py, added by gimmick_forms/gen.py)"""
+    p = os.path.join(HERE, 'gimmick_forms', 'forms.py')
+    if not os.path.isfile(p): return []
+    spec = importlib.util.spec_from_file_location('ashen_forms', p)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.of_base(const)
 def level_up_text(sp):
     return ('\nstatic const struct LevelUpMove s%sLevelUpLearnset[] = {\n' % sp['name']
             + ''.join('    LEVEL_UP_MOVE(%2d, MOVE_%s),\n' % lm for lm in sp['level_up']) + '    LEVEL_UP_END\n};\n')
@@ -66,6 +73,8 @@ def data_block(sp):
     note = ' // ' + sp['back_y_note'] if sp.get('back_y_note') else ''
     evos = grown_forms(C)
     evo = '        .evolutions = EVOLUTION(%s),\n' % ', '.join('{EVO_LEVEL, %d, SPECIES_%s}' % e for e in evos) if evos else ''
+    if battle_forms(C):        # a Mega / Gigantamax form (gimmick_forms/forms.py): the base carries the form tables
+        evo += '        .formSpeciesIdTable = s%sFormSpeciesIdTable,\n        .formChangeTable = s%sFormChangeTable,\n' % (N, N)
     return f'''    [SPECIES_{C}] =
     {{
         .baseHP        = {sp['hp']},

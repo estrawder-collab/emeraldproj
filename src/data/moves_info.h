@@ -23977,4 +23977,87 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .ignoresProtect = TRUE,
         .battleAnimScript = gBattleAnimMove_GMaxRapidFlow,
     },
+
+    // Ashen Requiem: the Cinderhall G-Max moves (tools/ashen/species/gimmick_forms/)
+    [MOVE_G_MAX_ASHFALL] =
+    {
+        .name = COMPOUND_STRING("G-Max Ashfall"),
+        .description = COMPOUND_STRING(
+            "G-Max Hearthulk attack.\n"
+            "Traps foes in searing heat."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 10,
+        .type = TYPE_ROCK,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GMaxCentiferno,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FIRE_SPIN_SIDE,
+        }),
+    },
+
+    [MOVE_G_MAX_SIREN] =
+    {
+        .name = COMPOUND_STRING("G-Max Siren"),
+        .description = COMPOUND_STRING(
+            "G-Max Klaxowl attack.\n"
+            "Confuses opponents."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 10,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GMaxSmite,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_CONFUSE_SIDE,
+        }),
+    },
+
+    [MOVE_G_MAX_LIVE_WIRE] =
+    {
+        .name = COMPOUND_STRING("G-Max Live Wire"),
+        .description = COMPOUND_STRING(
+            "G-Max Ohmeron attack.\n"
+            "Paralyzes opponents."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 10,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GMaxVoltCrash,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PARALYZE_SIDE,
+        }),
+    },
+
+    [MOVE_G_MAX_FLOODGATE] =
+    {
+        .name = COMPOUND_STRING("G-Max Floodgate"),
+        .description = COMPOUND_STRING(
+            "G-Max Weirgeon attack.\n"
+            "Harshly lowers foes' Speed."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 10,
+        .type = TYPE_WATER,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GMaxFoamBurst,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .speed = 1,
+            .onSide = TRUE,
+        }),
+    },
 };

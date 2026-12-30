@@ -1,5 +1,7 @@
 #include "global.h"
 #include "test/test.h"
+// Ashen Requiem: the Mega / Gigantamax forms (gimmick_forms/) are battle-only copies, not kinds of their own
+#define IS_BATTLE_FORM(sp) (gSpeciesInfo[sp].isMegaEvolution || gSpeciesInfo[sp].isGigantamax)
 #include "daycare.h"
 #include "pokedex.h"
 #include "pokemon.h"
@@ -21,7 +23,7 @@ TEST("Ashen species: every Cinderhall species has all of its data")
     u32 first = 0;
 
     for (enum Species i = SPECIES_CUSTOM_START + 1; i < SPECIES_CUSTOM_END; i++)
-        PARAMETRIZE_LABEL("ID:%d - %S", i, GetSpeciesName(i)) { species = i; }
+        if (!IS_BATTLE_FORM(i)) PARAMETRIZE_LABEL("ID:%d - %S", i, GetSpeciesName(i)) { species = i; }
 
     if (species == SPECIES_NONE)
         return; // no Cinderhall species in this build
@@ -83,7 +85,7 @@ TEST("Ashen species: each one can be taught a TM (PROTECT) and nothing outside i
     enum Species species = SPECIES_NONE;
 
     for (enum Species i = SPECIES_CUSTOM_START + 1; i < SPECIES_CUSTOM_END; i++)
-        PARAMETRIZE_LABEL("ID:%d - %S", i, GetSpeciesName(i)) { species = i; }
+        if (!IS_BATTLE_FORM(i)) PARAMETRIZE_LABEL("ID:%d - %S", i, GetSpeciesName(i)) { species = i; }
 
     if (species == SPECIES_NONE)
         return;
@@ -159,7 +161,7 @@ TEST("Ashen species: the fourteen that evolve do so by level, and an egg gives t
     }
     // ... and nobody else among the Cinderhall species evolves
     for (sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
-        lines += GetSpeciesEvolutions(sp) != NULL;
+        if (!IS_BATTLE_FORM(sp)) lines += GetSpeciesEvolutions(sp) != NULL;
     EXPECT_EQ(lines, ARRAY_COUNT(sLines));
 }
 
@@ -169,6 +171,8 @@ TEST("Ashen species: a first form is weaker and easier to catch than a Cinderhal
 
     for (sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
     {
+        if (IS_BATTLE_FORM(sp))
+            continue;
         if (GetSpeciesEvolutions(sp) != NULL)
         {
             EXPECT_LE(GetSpeciesBaseStatTotal(sp), 420);

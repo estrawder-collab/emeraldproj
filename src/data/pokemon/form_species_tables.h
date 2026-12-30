@@ -2568,3 +2568,53 @@ static const u16 sTerapagosFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_TERAPAGOS
+
+// Ashen Requiem: the Cinderhall battle forms (tools/ashen/species/gimmick_forms/)
+static const u16 sLamentalonFormSpeciesIdTable[] = {
+    SPECIES_LAMENTALON,
+    SPECIES_LAMENTALON_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sCharbrockFormSpeciesIdTable[] = {
+    SPECIES_CHARBROCK,
+    SPECIES_CHARBROCK_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sTreadnoughtFormSpeciesIdTable[] = {
+    SPECIES_TREADNOUGHT,
+    SPECIES_TREADNOUGHT_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPharopodFormSpeciesIdTable[] = {
+    SPECIES_PHAROPOD,
+    SPECIES_PHAROPOD_MEGA,
+    FORM_SPECIES_END,
+};
+
+static const u16 sHearthulkFormSpeciesIdTable[] = {
+    SPECIES_HEARTHULK,
+    SPECIES_HEARTHULK_GMAX,
+    FORM_SPECIES_END,
+};
+
+static const u16 sKlaxowlFormSpeciesIdTable[] = {
+    SPECIES_KLAXOWL,
+    SPECIES_KLAXOWL_GMAX,
+    FORM_SPECIES_END,
+};
+
+static const u16 sOhmeronFormSpeciesIdTable[] = {
+    SPECIES_OHMERON,
+    SPECIES_OHMERON_GMAX,
+    FORM_SPECIES_END,
+};
+
+static const u16 sWeirgeonFormSpeciesIdTable[] = {
+    SPECIES_WEIRGEON,
+    SPECIES_WEIRGEON_GMAX,
+    FORM_SPECIES_END,
+};
+

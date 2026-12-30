@@ -225,6 +225,7 @@ FloodgateRoad_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 FloodgateRoad_OnTransitionStray::
+	call FloodgateRoad_OnTransitionMegaStone
 	call FloodgateRoad_OnTransitionRecipe
 	call FloodgateRoad_OnTransitionStorm
 	call FloodgateRoad_OnTransitionRoamer
@@ -823,3 +824,40 @@ FloodgateRoad_Text_Recipe:
 	.string "LANTERN.”$"
 
 @ <<< recipes
+
+@ >>> megastones (tools/ashen/gen_strays.py)
+FloodgateRoad_OnTransitionMegaStone::
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 8
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, FloodgateRoad_OnTransitionMegaStoneHide
+	clearflag FLAG_TEMP_14
+	return
+FloodgateRoad_OnTransitionMegaStoneHide::
+	setflag FLAG_TEMP_14
+	return
+
+FloodgateRoad_EventScript_MegaStone::
+	lock
+	msgbox FloodgateRoad_Text_MegaStone, MSGBOX_DEFAULT
+	giveitem ITEM_PHAROPODITE
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_EventScript_MegaStoneFull
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 8
+	special AshenBitSet
+	removeobject LOCALID_MEGASTONE_FLOODGATE_ROAD
+	setflag FLAG_TEMP_14
+	release
+	end
+FloodgateRoad_EventScript_MegaStoneFull::
+	call Common_EventScript_BagIsFull
+	release
+	end
+
+FloodgateRoad_Text_MegaStone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON specimen case, dented\n"
+	.string "and full of ash. The tag reads:\l"
+	.string "“MEGA STONE - PHAROPOD, canal\l"
+	.string "snail. Keep away from storms.”$"
+
+@ <<< megastones

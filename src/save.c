@@ -145,6 +145,19 @@ STATIC_ASSERT(SPECIES_LAMENTALON == 1608 && NATIONAL_DEX_LAMENTALON == 1061, Ash
 STATIC_ASSERT(SPECIES_CHARBROCK == 1609 && NATIONAL_DEX_CHARBROCK == 1062, AshenSpeciesMoved_Charbrock);
 STATIC_ASSERT(SPECIES_CHALKULA == 1610 && NATIONAL_DEX_CHALKULA == 1063, AshenSpeciesMoved_Chalkula);
 STATIC_ASSERT(SPECIES_WEIRGEON == 1611 && NATIONAL_DEX_WEIRGEON == 1064, AshenSpeciesMoved_Weirgeon);
+// The battle forms (Mega / Gigantamax, Dec 2026): never saved, pinned so the ids after them stay put.
+STATIC_ASSERT(SPECIES_LAMENTALON_MEGA == 1612, AshenSpeciesMoved_LamentalonMega);
+STATIC_ASSERT(SPECIES_CHARBROCK_MEGA == 1613, AshenSpeciesMoved_CharbrockMega);
+STATIC_ASSERT(SPECIES_TREADNOUGHT_MEGA == 1614, AshenSpeciesMoved_TreadnoughtMega);
+STATIC_ASSERT(SPECIES_PHAROPOD_MEGA == 1615, AshenSpeciesMoved_PharopodMega);
+STATIC_ASSERT(SPECIES_HEARTHULK_GMAX == 1616, AshenSpeciesMoved_HearthulkGmax);
+STATIC_ASSERT(SPECIES_KLAXOWL_GMAX == 1617, AshenSpeciesMoved_KlaxowlGmax);
+STATIC_ASSERT(SPECIES_OHMERON_GMAX == 1618, AshenSpeciesMoved_OhmeronGmax);
+STATIC_ASSERT(SPECIES_WEIRGEON_GMAX == 1619, AshenSpeciesMoved_WeirgeonGmax);
+STATIC_ASSERT(ITEM_LAMENTALONITE == 902, AshenItemMoved_Lamentalonite);
+STATIC_ASSERT(ITEM_CHARBROCKITE == 903, AshenItemMoved_Charbrockite);
+STATIC_ASSERT(ITEM_TREADNOUGHTITE == 904, AshenItemMoved_Treadnoughtite);
+STATIC_ASSERT(ITEM_PHAROPODITE == 905, AshenItemMoved_Pharopodite);
 // A POKeMON's moves are saved by number (11 bits each). The engine's own list ends at 847; the Ashen signature moves
 // follow it and only ever grow at their END. (The Z-Moves and Max Moves after them are never saved.)
 STATIC_ASSERT(MOVE_MALIGNANT_CHAIN == 847 && MOVES_COUNT_ALL <= 2047, AshenMoveNumbersMoved);

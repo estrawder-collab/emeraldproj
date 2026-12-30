@@ -397,6 +397,7 @@ HollowRoad_Text_BountyEarly:
 
 @ >>> vigil (tools/ashen/gen_strays.py)
 HollowRoad_OnTransitionVigil::
+	call HollowRoad_OnTransitionMegaStone
 	call HollowRoad_OnTransitionRoamer
 	call HollowRoad_OnTransitionGlass
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ASHEN_CANDLE_UNLIT
@@ -635,3 +636,41 @@ HollowRoad_Text_GrottoGapAsk:
 	.string "Squeeze through the roots?$"
 
 @ <<< grotto
+
+@ >>> megastones (tools/ashen/gen_strays.py)
+HollowRoad_OnTransitionMegaStone::
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 5
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, HollowRoad_OnTransitionMegaStoneHide
+	clearflag FLAG_TEMP_13
+	return
+HollowRoad_OnTransitionMegaStoneHide::
+	setflag FLAG_TEMP_13
+	return
+
+HollowRoad_EventScript_MegaStone::
+	lock
+	msgbox HollowRoad_Text_MegaStone, MSGBOX_DEFAULT
+	giveitem ITEM_LAMENTALONITE
+	goto_if_eq VAR_RESULT, FALSE, HollowRoad_EventScript_MegaStoneFull
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 5
+	special AshenBitSet
+	removeobject LOCALID_MEGASTONE_HOLLOW_ROAD
+	setflag FLAG_TEMP_13
+	release
+	end
+HollowRoad_EventScript_MegaStoneFull::
+	call Common_EventScript_BagIsFull
+	release
+	end
+
+HollowRoad_Text_MegaStone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON specimen case, dented\n"
+	.string "and full of ash. The tag reads:\l"
+	.string "“MEGA STONE - LAMENTALON, OLD\l"
+	.string "QUARTER corvid. Reacts at\l"
+	.string "funerals.”$"
+
+@ <<< megastones

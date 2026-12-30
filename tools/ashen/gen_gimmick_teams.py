@@ -39,13 +39,16 @@ ROWS = [
     ('BRENDAN_ROUTE_119_TREECKO', 'Houndoom', 'Houndoominite', [], None),
     # The twins: badge 6 (double)
     ('MAXIE_MOSSDEEP', 'Ampharos', 'Ampharosite', [], None),
-    ('MAY_ROUTE_110_TORCHIC', 'Toxtricity', None, ['Gigantamax: Yes', 'Dynamax Level: 10'], None),
+    ('MAY_ROUTE_110_TORCHIC', 'Toxtricity', None, [], None),                       # rematch: Mega PHAROPOD instead
+    ('MAY_ROUTE_110_TORCHIC', 'Pharopod', 'Pharopodite', [], None),
     # Osric: badge 7
     ('ARCHIE', 'Golurk', None, ['Tera Type: Ghost'], None),
-    ('MAY_ROUTE_119_MUDKIP', 'Golurk', 'Golurkite', [], None),
+    ('MAY_ROUTE_119_MUDKIP', 'Golurk', 'Leftovers', [], None),                     # rematch: Mega LAMENTALON instead
+    ('MAY_ROUTE_119_MUDKIP', 'Lamentalon', 'Lamentalonite', [], None),
     # Skye: badge 8
     ('TABITHA_MAGMA_HIDEOUT', 'Corviknight', None, ['Gigantamax: Yes', 'Dynamax Level: 8'], None),
-    ('MAY_ROUTE_119_TREECKO', 'Corviknight', None, ['Gigantamax: Yes', 'Dynamax Level: 10'], None),
+    ('MAY_ROUTE_119_TREECKO', 'Corviknight', None, [], None),                     # rematch: G-Max OHMERON instead
+    ('MAY_ROUTE_119_TREECKO', 'Ohmeron', None, ['Gigantamax: Yes', 'Dynamax Level: 10'], None),
     # Calloway, Spire 5F (story 33) and his postgame fights
     ('MATT', 'Metagross', 'Metagrossite', [], None),
     ('LENNY', 'Metagross', 'Metagrossite', [], None),
@@ -73,6 +76,13 @@ ROWS = [
     # Aurel: the Champion and the Meridian roof
     ('WALLACE', 'Magnezone', None, ['Dynamax Level: 10'], None),
     ('PAXTON', 'Magnezone', None, ['Dynamax Level: 10'], None),
+    # The Cinderhall battle forms (tools/ashen/species/gimmick_forms/): route / postgame fighters of their own kind
+    ('FREDRICK', 'Charbrock', 'Charbrockite', [], None),                           # HOLM, Spire Road
+    ('MAY_LILYCOVE_MUDKIP', 'Treadnought', 'Treadnoughtite', [], None),            # WREN, the Brineworks gym (postgame)
+    ('NOLAND', 'Hearthulk', None, ['Gigantamax: Yes', 'Dynamax Level: 10'], None),  # CORM, the Undertow (Burn)
+    ('KYRA', 'Klaxowl', None, ['Gigantamax: Yes', 'Dynamax Level: 10'], None),     # VESTA, North Reach (Burn)
+    ('MARLENE', 'Klaxowl', None, ['Gigantamax: Yes', 'Dynamax Level: 10'], None),  # OKORO, North Reach (Seal)
+    ('ATSUSHI', 'Weirgeon', None, ['Gigantamax: Yes', 'Dynamax Level: 10'], None), # KOTA, the Spillway (Most Wanted)
 ]
 
 GIMMICK_KEYS = ('Tera Type:', 'Dynamax Level:', 'Gigantamax:')

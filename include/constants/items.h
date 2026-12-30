@@ -1088,6 +1088,10 @@ enum __attribute__((packed)) Item
     ITEM_MINERS_LINE = 899, // Ashen Requiem: reusable Escape Rope (round 24, Bram after badge 4)
     ITEM_BOX_LINK = 900, // Ashen Requiem: PC storage anywhere (round 32, the landlady)
     ITEM_MAX_SOUP = 901, // Ashen Requiem: gives / takes away the Gigantamax factor (Dec 2026)
+    ITEM_LAMENTALONITE = 902, // Ashen Requiem: Lamentalon's Mega Stone (gimmick_forms)
+    ITEM_CHARBROCKITE = 903, // Ashen Requiem: Charbrock's Mega Stone (gimmick_forms)
+    ITEM_TREADNOUGHTITE = 904, // Ashen Requiem: Treadnought's Mega Stone (gimmick_forms)
+    ITEM_PHAROPODITE = 905, // Ashen Requiem: Pharopod's Mega Stone (gimmick_forms)
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

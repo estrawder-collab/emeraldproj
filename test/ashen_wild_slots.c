@@ -146,6 +146,8 @@ TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nob
     // new places of a water list (5 and 6), 8 times in a hundred.
     for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_CUSTOM_END; species++)
     {
+        if (gSpeciesInfo[species].isMegaEvolution || gSpeciesInfo[species].isGigantamax)
+            continue;       // battle forms (gimmick_forms/) live nowhere
         homes = 0;
         for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
         {

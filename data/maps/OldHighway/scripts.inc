@@ -350,6 +350,7 @@ OldHighway_Text_GaleDone:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 OldHighway_OnTransitionPhoto::
+	call OldHighway_OnTransitionMegaStone
 	call OldHighway_OnTransitionFlareRun
 	call OldHighway_OnTransitionRecipe
 	call OldHighway_OnTransitionGhost
@@ -1134,3 +1135,41 @@ OldHighway_Text_FlareRunBye:
 	.string "VESNA: Same time tomorrow?$"
 
 @ <<< flare run
+
+@ >>> megastones (tools/ashen/gen_strays.py)
+OldHighway_OnTransitionMegaStone::
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 7
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldHighway_OnTransitionMegaStoneHide
+	clearflag FLAG_TEMP_13
+	return
+OldHighway_OnTransitionMegaStoneHide::
+	setflag FLAG_TEMP_13
+	return
+
+OldHighway_EventScript_MegaStone::
+	lock
+	msgbox OldHighway_Text_MegaStone, MSGBOX_DEFAULT
+	giveitem ITEM_TREADNOUGHTITE
+	goto_if_eq VAR_RESULT, FALSE, OldHighway_EventScript_MegaStoneFull
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 7
+	special AshenBitSet
+	removeobject LOCALID_MEGASTONE_OLD_HIGHWAY
+	setflag FLAG_TEMP_13
+	release
+	end
+OldHighway_EventScript_MegaStoneFull::
+	call Common_EventScript_BagIsFull
+	release
+	end
+
+OldHighway_Text_MegaStone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON specimen case, dented\n"
+	.string "and full of ash. The tag reads:\l"
+	.string "“MEGA STONE - TREADNOUGHT,\l"
+	.string "highway armadillo. Do not stand\l"
+	.string "in front.”$"
+
+@ <<< megastones

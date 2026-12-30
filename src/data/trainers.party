@@ -665,7 +665,7 @@ Machamp
 Level: 59
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Charbrock
+Charbrock @ Charbrockite
 Level: 58
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -4259,6 +4259,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Weirgeon
 Level: 84
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Gigantamax: Yes
+Dynamax Level: 10
 
 Electivire @ Expert Belt
 Level: 84
@@ -11686,7 +11688,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 - Trick Room
 - Nasty Plot
 
-Lamentalon @ Leftovers
+Lamentalon @ Lamentalonite
 Level: 80
 Ability: Cursed Body
 Nature: Sassy
@@ -11717,7 +11719,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 - Earthquake
 - Trick Room
 
-Golurk @ Golurkite
+Golurk @ Leftovers
 Level: 83
 Ability: No Guard
 Nature: Brave
@@ -11912,6 +11914,8 @@ Ability: Volt Absorb
 Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 252 Spe / 6 HP
+Gigantamax: Yes
+Dynamax Level: 10
 - Thunderbolt
 - Hurricane
 - Tailwind
@@ -11953,8 +11957,6 @@ Ability: Mirror Armor
 Nature: Impish
 EVs: 252 HP / 6 Atk / 252 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Gigantamax: Yes
-Dynamax Level: 10
 - Brave Bird
 - Body Press
 - Iron Defense
@@ -12070,7 +12072,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Play Rough
 - Spark
 
-Pharopod @ Glowing Rad Tonic
+Pharopod @ Pharopodite
 Level: 80
 Ability: Lightning Rod
 Nature: Modest
@@ -12108,8 +12110,6 @@ Ability: Punk Rock
 Nature: Modest
 EVs: 252 SpA / 252 Spe / 6 HP
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Gigantamax: Yes
-Dynamax Level: 10
 - Overdrive
 - Sludge Bomb
 - Boomburst
@@ -15217,7 +15217,7 @@ EVs: 252 HP / 252 SpD / 6 Def
 - Recover
 - Foul Play
 
-Treadnought @ Molten Rad Tonic
+Treadnought @ Treadnoughtite
 Level: 81
 Ability: Speed Boost
 Nature: Adamant
@@ -16832,6 +16832,8 @@ AI: Smart Trainer
 Klaxowl
 Level: 78
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Gigantamax: Yes
+Dynamax Level: 10
 
 Houndstone
 Level: 78
@@ -16969,6 +16971,8 @@ AI: Smart Trainer
 Klaxowl
 Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Gigantamax: Yes
+Dynamax Level: 10
 
 Tsareena
 Level: 80
@@ -19373,6 +19377,8 @@ Level: 84
 Ability: Lead Lined
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Gigantamax: Yes
+Dynamax Level: 10
 - Close Combat
 - Scram
 - Fire Punch

@@ -28306,6 +28306,46 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_LamentalonMega[] = INCGFX_U32("graphics/pokemon/lamentalon/mega/front.png", ".4bpp.smol");
+    const u16 gMonPalette_LamentalonMega[] = INCGFX_U16("graphics/pokemon/lamentalon/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_LamentalonMega[] = INCGFX_U32("graphics/pokemon/lamentalon/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_LamentalonMega[] = INCGFX_U16("graphics/pokemon/lamentalon/mega/shiny.pal", ".gbapal");
+
+    const u32 gMonFrontPic_CharbrockMega[] = INCGFX_U32("graphics/pokemon/charbrock/mega/front.png", ".4bpp.smol");
+    const u16 gMonPalette_CharbrockMega[] = INCGFX_U16("graphics/pokemon/charbrock/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_CharbrockMega[] = INCGFX_U32("graphics/pokemon/charbrock/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_CharbrockMega[] = INCGFX_U16("graphics/pokemon/charbrock/mega/shiny.pal", ".gbapal");
+
+    const u32 gMonFrontPic_TreadnoughtMega[] = INCGFX_U32("graphics/pokemon/treadnought/mega/front.png", ".4bpp.smol");
+    const u16 gMonPalette_TreadnoughtMega[] = INCGFX_U16("graphics/pokemon/treadnought/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_TreadnoughtMega[] = INCGFX_U32("graphics/pokemon/treadnought/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_TreadnoughtMega[] = INCGFX_U16("graphics/pokemon/treadnought/mega/shiny.pal", ".gbapal");
+
+    const u32 gMonFrontPic_PharopodMega[] = INCGFX_U32("graphics/pokemon/pharopod/mega/front.png", ".4bpp.smol");
+    const u16 gMonPalette_PharopodMega[] = INCGFX_U16("graphics/pokemon/pharopod/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_PharopodMega[] = INCGFX_U32("graphics/pokemon/pharopod/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_PharopodMega[] = INCGFX_U16("graphics/pokemon/pharopod/mega/shiny.pal", ".gbapal");
+
+    const u32 gMonFrontPic_HearthulkGmax[] = INCGFX_U32("graphics/pokemon/hearthulk/gmax/front.png", ".4bpp.smol");
+    const u16 gMonPalette_HearthulkGmax[] = INCGFX_U16("graphics/pokemon/hearthulk/gmax/normal.pal", ".gbapal");
+    const u32 gMonBackPic_HearthulkGmax[] = INCGFX_U32("graphics/pokemon/hearthulk/gmax/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_HearthulkGmax[] = INCGFX_U16("graphics/pokemon/hearthulk/gmax/shiny.pal", ".gbapal");
+
+    const u32 gMonFrontPic_KlaxowlGmax[] = INCGFX_U32("graphics/pokemon/klaxowl/gmax/front.png", ".4bpp.smol");
+    const u16 gMonPalette_KlaxowlGmax[] = INCGFX_U16("graphics/pokemon/klaxowl/gmax/normal.pal", ".gbapal");
+    const u32 gMonBackPic_KlaxowlGmax[] = INCGFX_U32("graphics/pokemon/klaxowl/gmax/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_KlaxowlGmax[] = INCGFX_U16("graphics/pokemon/klaxowl/gmax/shiny.pal", ".gbapal");
+
+    const u32 gMonFrontPic_OhmeronGmax[] = INCGFX_U32("graphics/pokemon/ohmeron/gmax/front.png", ".4bpp.smol");
+    const u16 gMonPalette_OhmeronGmax[] = INCGFX_U16("graphics/pokemon/ohmeron/gmax/normal.pal", ".gbapal");
+    const u32 gMonBackPic_OhmeronGmax[] = INCGFX_U32("graphics/pokemon/ohmeron/gmax/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_OhmeronGmax[] = INCGFX_U16("graphics/pokemon/ohmeron/gmax/shiny.pal", ".gbapal");
+
+    const u32 gMonFrontPic_WeirgeonGmax[] = INCGFX_U32("graphics/pokemon/weirgeon/gmax/front.png", ".4bpp.smol");
+    const u16 gMonPalette_WeirgeonGmax[] = INCGFX_U16("graphics/pokemon/weirgeon/gmax/normal.pal", ".gbapal");
+    const u32 gMonBackPic_WeirgeonGmax[] = INCGFX_U32("graphics/pokemon/weirgeon/gmax/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_WeirgeonGmax[] = INCGFX_U16("graphics/pokemon/weirgeon/gmax/shiny.pal", ".gbapal");
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");

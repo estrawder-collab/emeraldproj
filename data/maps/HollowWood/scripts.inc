@@ -83,6 +83,7 @@ HollowWood_Text_Sign2:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 HollowWood_OnTransitionStray::
+	call HollowWood_OnTransitionMegaStone
 	call HollowWood_OnTransitionRecipe
 	call HollowWood_OnTransitionGhost
 	call HollowWood_OnTransitionVigil
@@ -667,3 +668,41 @@ HollowWood_Text_Recipe:
 	.string "It is signed “MUM - THE LANTERN.”$"
 
 @ <<< recipes
+
+@ >>> megastones (tools/ashen/gen_strays.py)
+HollowWood_OnTransitionMegaStone::
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 6
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, HollowWood_OnTransitionMegaStoneHide
+	clearflag FLAG_TEMP_13
+	return
+HollowWood_OnTransitionMegaStoneHide::
+	setflag FLAG_TEMP_13
+	return
+
+HollowWood_EventScript_MegaStone::
+	lock
+	msgbox HollowWood_Text_MegaStone, MSGBOX_DEFAULT
+	giveitem ITEM_CHARBROCKITE
+	goto_if_eq VAR_RESULT, FALSE, HollowWood_EventScript_MegaStoneFull
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 6
+	special AshenBitSet
+	removeobject LOCALID_MEGASTONE_HOLLOW_WOOD
+	setflag FLAG_TEMP_13
+	release
+	end
+HollowWood_EventScript_MegaStoneFull::
+	call Common_EventScript_BagIsFull
+	release
+	end
+
+HollowWood_Text_MegaStone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON specimen case, dented\n"
+	.string "and full of ash. The tag reads:\l"
+	.string "“MEGA STONE - CHARBROCK,\l"
+	.string "burn-zone mustelid. Stone runs\l"
+	.string "hot.”$"
+
+@ <<< megastones

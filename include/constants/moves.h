@@ -1018,7 +1018,11 @@ enum __attribute__((packed)) Move
     MOVE_G_MAX_DEPLETION,
     MOVE_G_MAX_ONE_BLOW,
     MOVE_G_MAX_RAPID_FLOW,
-    LAST_MAX_MOVE = MOVE_G_MAX_RAPID_FLOW,
+    MOVE_G_MAX_ASHFALL, // Ashen Requiem: G-Max Ashfall
+    MOVE_G_MAX_SIREN, // Ashen Requiem: G-Max Siren
+    MOVE_G_MAX_LIVE_WIRE, // Ashen Requiem: G-Max Live Wire
+    MOVE_G_MAX_FLOODGATE, // Ashen Requiem: G-Max Floodgate
+    LAST_MAX_MOVE = MOVE_G_MAX_FLOODGATE,
     MOVES_COUNT_DYNAMAX,
     MOVES_COUNT_ALL = MOVES_COUNT_DYNAMAX,
 };

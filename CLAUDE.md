@@ -1265,6 +1265,20 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: GRAPHICS NOTES (Dec 2026): docs/ashen_requiem/GRAPHICS.md = the short art-only version of these notes (look and
   colours, GBA size/palette rules, tints and day/night, palette tags in use, which generator owns which art, run-order
   rules, bringing in AI-tool art), about 8 KB so it fits in a paste. Keep it in step when art conventions change.
+- Done: MEGA + GIGANTAMAX FORMS of Cinderhall species (30 Dec 2026, `tools/ashen/species/gimmick_forms/gen.py` + forms.py,
+  re-runnable; art = Retro Diffusion drafts in gimmick_forms/src/, fronts + backs approved by the owner). SPECIES_<BASE>_MEGA /
+  _GMAX = 1612-1619 after WEIRGEON (`SPECIES_EGG` 1620, pinned in save.c): MEGA LAMENTALON (Tinted Lens), CHARBROCK (Drought),
+  TREADNOUGHT (Filter), PHAROPOD (Drizzle), +100 stats each; G-MAX HEARTHULK / KLAXOWL / OHMERON / WEIRGEON with new G-Max moves
+  ASHFALL (Rock, traps; Melmetal owns "Meltdown") / SIREN (Psychic, confuses) / LIVE WIRE (Electric, paralyzes) / FLOODGATE
+  (Water, -Speed), copies of vanilla G-Max moves added after G-Max Rapid Flow (LAST_MAX_MOVE moved). A form borrows its base's
+  cry, icon, footprint and learnsets, no map sprite. Stones LAMENTALONITE / CHARBROCKITE / TREADNOUGHTITE / PHAROPODITE =
+  items 902-905 (vanilla stone icons), HALCYON specimen cases from `tools/ashen/gen_mega_stones.py` on HOLLOW ROAD, HOLLOW WOOD,
+  the OLD HIGHWAY, FLOODGATE ROAD (VAR_ASHEN_TOGGLES bits 5-8, FLAG_TEMP_13 / _14 on transition). Users (gen_gimmick_teams.py):
+  OSRIC rematch (Golurkite moved off: Golurk holds Leftovers), HOLM, WREN's gym, JUNO & TAL rematch (Toxtricity no longer
+  Gigantamaxes), CORM, VESTA, OKORO, SKYE rematch (Corviknight no longer Gigantamaxes), KOTA. gen_newcomer_teams.py keeps a Mega
+  Stone and gimmick lines in full sets; add_species.py keeps the base's form-table lines (battle_forms()). Docs: the species
+  notes' "Mega Evolutions and Gigantamax forms". Tests: test/battle/ashen_gimmick_forms.c. Headless: every form's front and back
+  in battle, Drought / Drizzle on entry, a real Mega Evolution from the FIGHT menu (START) with the stone. hl `give SP LV ITEM`.
 - SAVE LAYOUT is locked to Build 46 (ROUND 44, Dec 2026, commit 34539380): never move, resize or reorder a saved field,
   and add species only at the END of species.h / pokedex.h. Rules and where new species' Pokedex / DexNav data lives:
   `docs/ashen_requiem/save_layout.md`; after touching a saved structure run `python3 tools/ashen/check_save_layout.py`

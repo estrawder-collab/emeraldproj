@@ -80,6 +80,8 @@ vanilla file, so re-running them doesn't stack changes.
   `gen_screen_polish.py` (berry tag, summary fills), `gen_map_popups.py`, `gen_mugshots.py` (VS bands), `gen_transitions.py`,
   `gen_type_icons.py`, `gen_item_icons.py` (24x24 icons drawn from shapes), `gen_badges.py`, `gen_title.py`,
   `gen_summary_kit_page.py` (the summary's BATTLE FILE page tilemap, cut from the MOVES page's).
+- **Battle forms**: `species/gimmick_forms/gen.py` (the four Megas and four Gigantamax forms of Cinderhall species:
+  64x64 front + back on one 15-colour palette, shiny follows the base's shiny; drafts in `gimmick_forms/src/`).
 - **World**: town/route generators (`gen_saltgate.py`, `gen_rustline.py`, ...), `gen_ruins.py` -> `gen_boards.py` ->
   `gen_scars.py` (wrecked buildings, boarded doors, burn scars), `gen_window_lights.py` (lit windows + street lamps),
   `gen_halcyon_logo.py` -> `gen_roof_colors.py` -> `gen_house_weather.py` -> `gen_gym_exterior.py`, `gen_gym_statues.py`

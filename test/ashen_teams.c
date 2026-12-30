@@ -32,7 +32,8 @@ static const struct Trainer *GameTrainer(u32 trainerId)
 
 static bool32 IsCinderhall(u32 species)
 {
-    return species > SPECIES_CUSTOM_START && species < SPECIES_CUSTOM_END;
+    return species > SPECIES_CUSTOM_START && species < SPECIES_CUSTOM_END
+        && !gSpeciesInfo[species].isMegaEvolution && !gSpeciesInfo[species].isGigantamax;   // battle forms are not kinds
 }
 
 static u32 CountOnTeam(u32 trainerId, u32 species)
@@ -67,6 +68,8 @@ TEST("Ashen teams: every Cinderhall species is on at least one trainer's team")
 
     for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_CUSTOM_END; species++)
     {
+        if (!IsCinderhall(species))
+            continue;
         teams = 0;
         for (id = 1; id < TRAINERS_COUNT; id++)
             teams += CountOnTeam(id, species) != 0;

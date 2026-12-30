@@ -94,11 +94,15 @@ SETS = [
 ]
 
 
+STONES = ('Lamentalonite', 'Charbrockite', 'Treadnoughtite', 'Pharopodite')   # gimmick_forms/forms.py
+
+
 def main():
     s = open(PARTY).read()
     opp = open('include/constants/opponents.h').read()
     alias = dict(re.findall(r'#define (TRAINER_\w+)\s+(TRAINER_\w+)\s*(?://.*)?$', opp, flags=re.M))
     names = set(re.findall(r'^\s*\[SPECIES_(\w+)\]', open('src/data/pokemon/species_info/ashen_families.h').read(), flags=re.M))
+    names = {n for n in names if not n.endswith(('_MEGA', '_GMAX'))}     # battle forms (gimmick_forms/) are not kinds
     done = already = 0; listing = []
 
     def block_span(const):
@@ -120,8 +124,10 @@ def main():
         level = next(l for l in lines if l.startswith('Level: '))
         ivs = next((l for l in lines if l.startswith('IVs: ')), IV31)
         it = spec.get('item', item)
+        if item in STONES: it = item              # gen_gimmick_teams.py gave it its Mega Stone: keep it
         out = [spec['species'] + (' @ ' + it if it else ''), level, 'Ability: ' + spec['ability'], 'Nature: ' + spec['nature'], ivs]
         if spec.get('evs'): out.append('EVs: ' + spec['evs'])
+        out += [l for l in lines if l.startswith(('Tera Type:', 'Dynamax Level:', 'Gigantamax:'))]   # and its gimmick lines
         return out + ['- ' + m for m in spec['moves']]
 
     for const, old, new in ROUTE + POSTGAME + SETS:

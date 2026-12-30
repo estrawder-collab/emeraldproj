@@ -168,6 +168,12 @@ handed to the owner are covered too.
 - Then WEIRGEON the same night (`SPECIES_EGG` 1612), the Spillway's sturgeon: Pokedex number 1064 = bit 7 of the
   fourth extra flag byte, the last bit of that byte (pinned by the same test). 39 of the 80 custom species and 32
   of the 96 extra Pokedex numbers are used. Not in a kit when this was written.
+- The battle forms (30 Dec 2026, `SPECIES_EGG` 1620): MEGA LAMENTALON 1612, MEGA CHARBROCK 1613, MEGA TREADNOUGHT
+  1614, MEGA PHAROPOD 1615, G-MAX HEARTHULK 1616, G-MAX KLAXOWL 1617, G-MAX OHMERON 1618, G-MAX WEIRGEON 1619. A form
+  is never saved (it turns back at the end of every battle) and has no Pokedex number of its own; its id is pinned
+  anyway so the ids after it stay put. They take 8 of the 80 custom species slots (47 used). Mega Stones = items
+  902-905 (pinned); the G-Max moves came after G-Max Rapid Flow (Max Moves are never saved). VAR_ASHEN_TOGGLES
+  bits 5-8 = the stones taken. Not in a kit when this was written.
 - Crow test ROM (24 Dec 2026, one private copy, before this layout): SaveBlock3's search-level array had one entry
   more, which put the DexNav chain counter one byte later, and an EGG in an older Hall of Fame record was shown as
   the crow. Its saves load in later builds; the chain counter can start from a leftover number once.
