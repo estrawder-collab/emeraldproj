@@ -1280,6 +1280,10 @@
     "Lanternrow_LowerTown",
     "Rustline_Hall",
     "Lanternrow_Hall",
-    "TheKiln_Hall"
+    "TheKiln_Hall",
+    "WitheredWalk_Preserve",
+    "SafariPreserve_Meadow",
+    "SafariPreserve_Wildwood",
+    "SafariPreserve_Lakeside"
   ]
 }

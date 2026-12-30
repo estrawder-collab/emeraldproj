@@ -79,10 +79,15 @@ void EnterSafariMode(enum SafariEvents safariId)
     VarSet(VAR_SAFARI_WARP_STATE, SAFARI_WARP_ENTERING);
     sActiveSafari = safariId;
     sNumSafariBalls = sSafariZones[safariId].startingBalls;
+    // Ashen Requiem: the step counter is set first. 1.18.0 had it straight after the assertf below, which made it that
+    // assertf's failure block: it was only set when the ball count failed the check, so a safari started at 0 steps
+    // and the first step wrapped it round to 65535 (no step limit at all).
+    sSafariZoneStepCounter = sSafariZones[safariId].startingSteps;
     assertf(sNumSafariBalls < 100, "\nStarting Safari Ball count set to %d\n"
                                     "UI was not designed to support 3 digit values for safari ball count",
                                     sNumSafariBalls)
-    sSafariZoneStepCounter = sSafariZones[safariId].startingSteps;
+    {
+    }
 }
 
 void SetSafariExitWarp(void)

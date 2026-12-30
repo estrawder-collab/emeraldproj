@@ -1,6 +1,7 @@
 @ Ashen Requiem: Withered Walk (Route 117 layout). The flower road between Rustline and Gardenshade.
 
 WitheredWalk_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, WitheredWalk_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, WitheredWalk_OnTransitionStray
 	.byte 0
 
@@ -58,6 +59,7 @@ WitheredWalk_EventScript_DayCareSign::
 	end
 
 WitheredWalk_EventScript_DayCareDoor::
+	goto_if_ge VAR_ASHEN_STORY, 39, WitheredWalk_EventScript_PreserveDoor  @ preserve
 	msgbox WitheredWalk_Text_DayCareDoor, MSGBOX_SIGN
 	end
 
@@ -1080,3 +1082,20 @@ WitheredWalk_Text_Recipe:
 	.string "THE LANTERN.”$"
 
 @ <<< recipes
+
+@ >>> preserve (tools/ashen/gen_preserve.py)
+WitheredWalk_OnLoad:
+	goto_if_lt VAR_ASHEN_STORY, 39, WitheredWalk_OnLoadEnd
+	setmetatile 38, 5, 0x260, TRUE
+WitheredWalk_OnLoadEnd:
+	end
+
+WitheredWalk_EventScript_PreserveDoor::
+	msgbox WitheredWalk_Text_PreserveDoor, MSGBOX_SIGN
+	end
+
+WitheredWalk_Text_PreserveDoor:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The boards are off the farmhouse\n"
+	.string "door. A new sign: THE BREEDERS'\l"
+	.string "PRESERVE. ASK FOR MAGGIE.$"
+@ <<< preserve

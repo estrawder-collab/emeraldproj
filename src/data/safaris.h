@@ -22,4 +22,19 @@ static const struct SafariData sSafariZones[SAFARI_EVENT_COUNT] = {
             .warpId = 0
         }
     },
+    // >>> ashen preserve (tools/ashen/gen_preserve.py)
+    [SAFARI_EVENT_ASHEN] = {
+        .actions = SAFARI_ACTIONS_FRLG,
+        .startingBalls = 30,
+        .startingSteps = 600,
+        .catchMultiplier = 150,
+        .noEscape = TRUE,
+        .exitWarpOnWhiteout = TRUE,
+        .exitWarp = {
+            .mapGroup = MAP_GROUP(MAP_WITHERED_WALK_PRESERVE),
+            .mapNum = MAP_NUM(MAP_WITHERED_WALK_PRESERVE),
+            .warpId = 0
+        }
+    },
+    // <<< ashen preserve
 };

@@ -5,6 +5,7 @@
 // Like the RAFT, a tool works without the gym badge that unlocks the HM, and the field effects skip the
 // POKéMON cut-in when their mon slot is PARTY_SIZE.
 #include "global.h"
+#include "safari_zone.h"
 #include "ashen_field_tools.h"
 #include "event_data.h"
 #include "item.h"
@@ -20,6 +21,8 @@ COMMON_DATA bool8 gAshenFlyTool = 0;   // not EWRAM: the harness mailbox must st
 
 bool32 AshenCanUseSignalFlare(void)
 {
+    if (GetSafariZoneFlag() && CannotEscapeSafari())   // the BREEDERS' PRESERVE: no flares
+        return FALSE;
     return CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE) && Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType);
 }
 

@@ -10434,6 +10434,50 @@
       "border_filepath": "data/layouts/Lanternrow_LowerTown/border.bin",
       "blockdata_filepath": "data/layouts/Lanternrow_LowerTown/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WITHERED_WALK__PRESERVE",
+      "name": "WitheredWalk_Preserve_Layout",
+      "width": 12,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/WitheredWalk_Preserve/border.bin",
+      "blockdata_filepath": "data/layouts/WitheredWalk_Preserve/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SAFARI_PRESERVE_MEADOW",
+      "name": "SafariPreserve_Meadow_Layout",
+      "width": 40,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/SafariPreserve_Meadow/border.bin",
+      "blockdata_filepath": "data/layouts/SafariPreserve_Meadow/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SAFARI_PRESERVE_WILDWOOD",
+      "name": "SafariPreserve_Wildwood_Layout",
+      "width": 40,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/SafariPreserve_Wildwood/border.bin",
+      "blockdata_filepath": "data/layouts/SafariPreserve_Wildwood/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SAFARI_PRESERVE_LAKESIDE",
+      "name": "SafariPreserve_Lakeside_Layout",
+      "width": 40,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/SafariPreserve_Lakeside/border.bin",
+      "blockdata_filepath": "data/layouts/SafariPreserve_Lakeside/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
