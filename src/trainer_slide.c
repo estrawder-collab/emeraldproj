@@ -61,6 +61,268 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
 {
     [DIFFICULTY_NORMAL] =
     {
+        // >>> ashen slides (tools/ashen/gen_trainer_slides.py)
+        [TRAINER_DEX_HARROW_1] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("The tide's going out on me.\nOne more cast, then.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_NADIA_KURZ_1] =
+        {
+            [TRAINER_SLIDE_SELF_Z_MOVE] = COMPOUND_STRING("Every rivet in this yard,\nall at once!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Down to the last girder.\nIt'll hold. It has to.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_FERN_OKONKWO_1] =
+        {
+            [TRAINER_SLIDE_SELF_Z_MOVE] = COMPOUND_STRING("Roots under ash still grow.\nWatch them push through!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("One bed left. I've coaxed\ngreen out of worse soil.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_BRAM_HOLLOWAY_1] =
+        {
+            [TRAINER_SLIDE_SELF_DYNAMAX] = COMPOUND_STRING("Stoke it! Let the whole\nKILN see this fire!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last coal in the furnace.\nIt burns the hottest.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CORIN_LANTERN_TINKATUFF] =
+        {
+            [TRAINER_SLIDE_SELF_TERA] = COMPOUND_STRING("Don't look at me like that.\nI'm not done yet!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CORIN_LANTERN_LAMPENT] =
+        {
+            [TRAINER_SLIDE_SELF_TERA] = COMPOUND_STRING("Don't look at me like that.\nI'm not done yet!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_VESPER_LANE_1] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("I read this turn a week ago.\nIt ends the same way.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("The cards are thin now.\nOne left to turn.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CORIN_TOWER_TINKATON] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("The COVENANT says burn it.\nMaybe they're right!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CORIN_TOWER_CHANDELURE] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("The COVENANT says burn it.\nMaybe they're right!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_JUNO_AND_TAL_1] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("JUNO: Full current!\nTAL: Every line live!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("TAL: Last circuit.\nJUNO: Then we overload it!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_FATHER_OSRIC_1] =
+        {
+            [TRAINER_SLIDE_SELF_TERA] = COMPOUND_STRING("Let the vigil candle\nburn through the dark.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("One soul still kneels.\nThe vigil isn't over.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SKYE_ARDEN_1] =
+        {
+            [TRAINER_SLIDE_SELF_DYNAMAX] = COMPOUND_STRING("Full throttle! Clear the\nsky over the SKYWAY!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last plane in the air.\nI've landed on less.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SPIRE_CALLOWAY] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("The DIRECTOR pays for the\nbest. Let me show you why.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MARA_THANE_1] =
+        {
+            [TRAINER_SLIDE_SELF_TERA] = COMPOUND_STRING("My father built this city.\nI'll be the one to mend it.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last bloom on the roof.\nIt's still standing.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CORIN_CORE_TINKATON] =
+        {
+            [TRAINER_SLIDE_SELF_DYNAMAX] = COMPOUND_STRING("If the CORE goes, I go with\nit. Hit me with everything!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last one. Don't you dare\nhold back. Not now.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CORIN_CORE_CHANDELURE] =
+        {
+            [TRAINER_SLIDE_SELF_DYNAMAX] = COMPOUND_STRING("If the CORE goes, I go with\nit. Hit me with everything!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last one. Don't you dare\nhold back. Not now.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_ILSE_MARROW_1] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("I signed that report. I won't\nsign away this fight.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("That's my last. Whatever\nhappens, you've earned it.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_ELITE_SABLE] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("The badge says stand down.\nI don't take orders from it.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last one left on patrol.\nNo backup is coming.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_ELITE_MOIRA] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("Four hundred and twelve.\nI signed every one.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("One more name to write.\nDon't let it be yours.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_ELITE_VERA] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("One key, one lock. I kept it\nsimple. That was the flaw.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Down to the last seal.\nIt holds. It always held.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_ELITE_VARRICK] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("I cleared the sky that night.\nNow I'll clear this field.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last wing in the air.\nHold formation.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CHAMPION_AUREL] =
+        {
+            [TRAINER_SLIDE_SELF_DYNAMAX] = COMPOUND_STRING("HALCYON doesn't lose.\nIt outlasts.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("One left. CINDERHALL was\nbuilt on less than this.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MERIDIAN_SABLE] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("Off duty or not,\nI still hit hard.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MERIDIAN_MOIRA] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("The ledger's closed.\nI'm still counting.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MERIDIAN_VERA] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("I rebuilt the safety.\nTwo keys this time.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MERIDIAN_VARRICK] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("No orders up here.\nJust the wind and me.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MERIDIAN_AUREL] =
+        {
+            [TRAINER_SLIDE_SELF_DYNAMAX] = COMPOUND_STRING("The siren never sounded.\nHear this instead!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last card, at the top\nof the mast.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_DEX_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Rain's back in SALTGATE.\nSo am I. Last cast!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_NADIA_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("The yard's got new steel.\nLast girder going up!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_FERN_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("MIREWOOD is still black.\nI'll make it green yet.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_BRAM_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Fires out at the KILN?\nNot this one.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_VESPER_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("I didn't read you right\nthe first time. Now I do.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("The last card. I never\nlike turning it over.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_JUNO_AND_TAL_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("JUNO: Grid's still live!\nTAL: For one more round!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("TAL: Last circuit.\nJUNO: Then we overload it!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_OSRIC_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("Every candle is lit now.\nOne more vigil.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("One soul still kneels.\nThe vigil isn't over.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SKYE_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_DYNAMAX] = COMPOUND_STRING("Last run before landing.\nStrap in!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MARA_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_TERA] = COMPOUND_STRING("My father's gone.\nThe garden stays.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last bloom on the roof.\nIt's still standing.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_ILSE_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("An old woman's last stand.\nDon't you dare go easy.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("That's my last. Make\nit count.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CORIN_TINKATON_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("The pipes can wait.\nThis can't!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CORIN_CHANDELURE_REMATCH] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("The pipes can wait.\nThis can't!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_WREN_1] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last bit of scrap in the heap.\nI can build anything from it.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CALLOWAY_REACH_BURN] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("Still the best money\ncan buy. Watch.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Nowhere left to run.\nSo I'll stand.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CALLOWAY_REACH_SEAL] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("Still the best money\ncan buy. Watch.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Nowhere left to run.\nSo I'll stand.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MIRE_MAELIS] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("The fire wants one more.\nI'll give it.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MIRE_VOSS] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Decon protocol says fall\nback. I'm not falling back.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CINDER_EMBRY] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("The keeper's flame doesn't\ngo out. Not tonight.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CINDER_PELL] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("The demolition order stands.\nOne more signature.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_RELAY_KINDLE] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Burn the drives.\nBurn all of it!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_RELAY_HASK] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("One partition left.\nI'll wipe it myself.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_UNDERTOW_VARN] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("The ground remembers the\nheat. So do I.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_UNDERTOW_REIN] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Counsel moves for\na final motion.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_RESIDENCE_HERALD] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Hear me, little ember!\nOne more sermon!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_RESIDENCE_HOLLIS] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("One asset left. I'll\nliquidate it myself.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_BREAKWATER_ODO] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Last lamp on the\nbreakwater. Keep it lit.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_BREAKWATER_QUENT] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("The harbor closes at dusk.\nYou're out of time.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CAMP_SELWYN] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Detainee 214, last verse.\nSing it with me.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CAMP_VALE] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Name, number, release.\nYou're not released yet.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_STACK_MAGDA] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Stoke the stack!\nOne more burn!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_STACK_TARRANT] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Three failed inspections.\nThis one I'll pass.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CIRCUIT_LIORA] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Final bout of the set!\nGive the crowd a show!{PAUSE_UNTIL_PRESS}"),
+        },
+        // <<< ashen slides
     },
 };
 

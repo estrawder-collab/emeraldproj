@@ -1615,6 +1615,20 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (B_SHOW_WEATHER_INDICATOR) was already on. MAKE_AUTO_UPDATE_ACTIVE FALSE. FIX: 1.18 draws POKeMON menu icons rl-fast
   compressed (".4bpp.rlfast"); our species' icons were raw ".4bpp" (add_species.py writes .rlfast now; upstream's Staraptor
   Mega too). hl `script 6` = the mining minigame.
+- Done: 1.18 FEATURES round 2 (30 Dec 2026). ITEM DESCRIPTIONS ON PICKUP: OW_SHOW_ITEM_DESCRIPTIONS = ALWAYS, but the box only
+  shows for an item that was NOT in the bag before (AddBagItem records gAshenLastAddedItem / gAshenLastAddedWasNew, read by
+  GetSetItemObtained in overworld.c); FIRST_TIME needs a SaveBlock3 array (save layout is locked). Owned items show the icon only.
+  TYPE ICONS in battle: B_SHOW_TYPES = SHOW_TYPES_SEEN ("?" for an unseen species). TRAINER SLIDES (`tools/ashen/gen_trainer_slides.py`,
+  re-runnable, block in src/trainer_slide.c's sTrainerSlides; lines checked to fit 2 x 208 px): 59 trainers, 83 lines, a line when
+  they send their LAST POKeMON and when they Mega / Z / Dynamax / Tera (leaders, Corin, Calloway, Ilse, Elites, Aurel, rematches,
+  postgame bosses, Liora). 1.18 names them TRAINER_SLIDE_SELF_*. CIRCUIT INVERSE (`tools/ashen/gen_circuit_inverse.py`, run after
+  gen_circuit_pick.py): LIORA's sixth mode, VAR_TEMP_7 = 5, B_FLAG_INVERSE_BATTLE = FLAG_ASHEN_INVERSE (0x93E, daily range, set
+  for the run, cleared at the end and on transition), best streak VAR_CIRCUIT_BEST_INVERSE = VAR_RECYCLE_GOODS (0x4020, unused).
+  TRAINER POOLS (`tools/ashen/gen_trainer_pools.py`, run after gen_postgame_circuit.py / gen_challenge.py): LIORA draws six of
+  eleven (one Ace of Dragonite / Garchomp / Baxcalibur last), ORLEN's four DAILY BOUT teams draw 3 / 4 / 3 / 4 of seven.
+  hl `script 7` = two giveitems (new + owned), `8` = Liora, `9` = Aurel. Headless: the description box (new) and icon only
+  (owned), type icons in the FIGHT menu, Aurel's Dynamax and last lines, Liora's lead differing between two fights, the INVERSE
+  menu, text and flag set in its first bout.
 - Done: THE BREEDERS' PRESERVE, postgame Safari Zone (`tools/ashen/gen_preserve.py`, re-runnable; NOT gen_safari.py, which
   is the Photo Safari). From story 39 Withered Walk's farmhouse door (38,5; new door metatile 0x260 in
   gTileset_WitheredWalk set by WitheredWalk_OnLoad, warp 0) leads to WitheredWalk_Preserve: WARDEN MAGGIE (Granny Fay's

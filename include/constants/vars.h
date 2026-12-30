@@ -131,6 +131,7 @@
 #define VAR_ASHEN_GROTTOS                                0x4061 // Ashen Requiem: HIDDEN GROTTOS (met 0-2, item 4-6, found 8-10)
 #define VAR_CIRCUIT_BEST_RENTAL                          0x4062 // Ashen Requiem: best Ashen Circuit rental streak
 #define VAR_CIRCUIT_BEST_PICK                            VAR_JAGGED_PASS_STATE // Ashen Requiem: best PICK THREE streak (0x40C8; only vanilla Jagged Pass's scripts used it)
+#define VAR_CIRCUIT_BEST_INVERSE                         VAR_RECYCLE_GOODS     // Ashen Requiem: best INVERSE streak (0x4020; nothing reads or writes it in this build)
 #define VAR_ROUTE104_STATE                               0x4063
 #define VAR_ASHEN_CREW                                   0x4063 // Ashen Requiem: THE NIGHT CREW (signed 0-5, paid 8-13, done 14, started 15; only Route 104 used it)
 #define VAR_ASHEN_ROAMER                                 0x4064 // Ashen Requiem: roaming legend (route 0-3, placed 4, caught 5, visited 6)

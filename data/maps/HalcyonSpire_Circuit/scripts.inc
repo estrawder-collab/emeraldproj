@@ -6,6 +6,7 @@ HalcyonSpire_Circuit_MapScripts::
 HalcyonSpire_Circuit_OnTransition:
 	setflag FLAG_HIDE_CIRCUIT_FOE
 	clearflag FLAG_ASHEN_CIRCUIT_NO_WHITEOUT
+	clearflag FLAG_ASHEN_INVERSE  @ inverse
 	end
 
 HalcyonSpire_Circuit_EventScript_Host::
@@ -270,6 +271,7 @@ HalcyonSpire_Circuit_EventScript_After::
 	goto_if_eq VAR_TEMP_7, 2, HalcyonSpire_Circuit_EventScript_BestRental
 	goto_if_eq VAR_TEMP_7, 1, HalcyonSpire_Circuit_EventScript_BestDoubles
 	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_BestPick  @ pick
+	goto_if_eq VAR_TEMP_7, 5, HalcyonSpire_Circuit_EventScript_BestInverse  @ inverse
 	goto_if_le VAR_TEMP_2, VAR_CIRCUIT_BEST, HalcyonSpire_Circuit_EventScript_AfterBest
 	copyvar VAR_CIRCUIT_BEST, VAR_TEMP_2
 	goto HalcyonSpire_Circuit_EventScript_AfterBest
@@ -366,6 +368,8 @@ HalcyonSpire_Circuit_EventScript_Lost::
 
 HalcyonSpire_Circuit_EventScript_End::
 	clearflag FLAG_ASHEN_CIRCUIT_NO_WHITEOUT
+	clearflag FLAG_ASHEN_INVERSE  @ inverse
+	call_if_eq VAR_TEMP_7, 5, HalcyonSpire_Circuit_EventScript_BufferBestInverse  @ inverse
 	buffernumberstring STR_VAR_1, VAR_TEMP_2
 	buffernumberstring STR_VAR_2, VAR_CIRCUIT_BEST
 	call_if_eq VAR_TEMP_7, 1, HalcyonSpire_Circuit_EventScript_BufferBestDoubles
@@ -673,12 +677,14 @@ HalcyonSpire_Circuit_EventScript_Mode::
 	dynmultipush HalcyonSpire_Circuit_Text_Doubles, 1
 	dynmultipush HalcyonSpire_Circuit_Text_Rental, 2
 	dynmultipush HalcyonSpire_Circuit_Text_Pick, 4  @ pick
+	dynmultipush HalcyonSpire_Circuit_Text_Inverse, 5  @ inverse
 	call_if_set FLAG_ASHEN_FINALE_DONE, HalcyonSpire_Circuit_EventScript_PushGauntlet
 	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HalcyonSpire_Circuit_EventScript_ModeEnd
 	goto_if_eq VAR_RESULT, 0, HalcyonSpire_Circuit_EventScript_ModeEnd
 	goto_if_eq VAR_RESULT, 2, HalcyonSpire_Circuit_EventScript_Rental
 	goto_if_eq VAR_RESULT, 4, HalcyonSpire_Circuit_EventScript_PickMode  @ pick
+	goto_if_eq VAR_RESULT, 5, HalcyonSpire_Circuit_EventScript_InverseMode  @ inverse
 	goto_if_eq VAR_RESULT, 3, HalcyonSpire_Circuit_EventScript_Gauntlet
 	special AshenCircuitCanDouble
 	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_Circuit_EventScript_NeedTwo
@@ -1714,3 +1720,34 @@ HalcyonSpire_Circuit_Text_PickNeedSix:
 	.string "LIORA: PICK THREE is six against\n"
 	.string "six. Come back with a full team.$"
 @ <<< circuit pick
+
+@ >>> circuit inverse (tools/ashen/gen_circuit_inverse.py)
+HalcyonSpire_Circuit_EventScript_InverseMode::
+	setvar VAR_TEMP_7, 5
+	setflag FLAG_ASHEN_INVERSE
+	buffernumberstring STR_VAR_1, VAR_CIRCUIT_BEST_INVERSE
+	msgbox HalcyonSpire_Circuit_Text_InverseOn, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 5
+	return
+
+HalcyonSpire_Circuit_EventScript_BestInverse::
+	goto_if_le VAR_TEMP_2, VAR_CIRCUIT_BEST_INVERSE, HalcyonSpire_Circuit_EventScript_AfterBest
+	copyvar VAR_CIRCUIT_BEST_INVERSE, VAR_TEMP_2
+	goto HalcyonSpire_Circuit_EventScript_AfterBest
+
+HalcyonSpire_Circuit_EventScript_BufferBestInverse::
+	buffernumberstring STR_VAR_2, VAR_CIRCUIT_BEST_INVERSE
+	return
+
+HalcyonSpire_Circuit_Text_Inverse:
+	.string "INVERSE$"
+
+HalcyonSpire_Circuit_Text_InverseOn:
+	.string "LIORA: The chart's upside down\n"
+	.string "tonight. FIRE burns out on GRASS,\l"
+	.string "and nothing is immune to anything.\p"
+	.string "What hits hard is weak, and what\n"
+	.string "was weak hits hard. Even NORMAL\l"
+	.string "moves hit GHOSTS now, and hard.\p"
+	.string "Best streak so far: {STR_VAR_1}.$"
+@ <<< circuit inverse

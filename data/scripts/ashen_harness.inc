@@ -66,3 +66,24 @@ EventScript_AshenHarnessMining::
 	waitstate
 	releaseall
 	end
+
+@ hl.c `script 7`: item descriptions on pickup: a new item (box + icon), then one already in the bag (icon only)
+EventScript_AshenHarnessGiveItems::
+	lockall
+	giveitem ITEM_AMULET_COIN
+	giveitem ITEM_POTION
+	releaseall
+	end
+
+@ hl.c `script 8`: LIORA's pool team (and her last-POKeMON line); `script 9`: AUREL (Dynamax line + last line)
+EventScript_AshenHarnessLiora::
+	cleartrainerflag TRAINER_CIRCUIT_LIORA
+	trainerbattle_no_intro TRAINER_CIRCUIT_LIORA, EventScript_AshenHarnessPierText
+	releaseall
+	end
+
+EventScript_AshenHarnessAurel::
+	cleartrainerflag TRAINER_CHAMPION_AUREL
+	trainerbattle_no_intro TRAINER_CHAMPION_AUREL, EventScript_AshenHarnessPierText
+	releaseall
+	end

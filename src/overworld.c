@@ -3790,6 +3790,11 @@ bool8 GetSetItemObtained(enum Item item, enum ItemObtainFlags caseId)
         gSaveBlock3Ptr->itemFlags[index] |= mask;
         return TRUE;
     }
+#elif OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_ALWAYS
+    // Ashen Requiem: "obtained before" = it was already in the bag before this pickup (see AddBagItem)
+    if (caseId == FLAG_GET_ITEM_OBTAINED)
+        return !(gAshenLastAddedItem == item && gAshenLastAddedWasNew);
+    return TRUE;
 #endif
     return FALSE;
 }

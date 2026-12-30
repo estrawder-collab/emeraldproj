@@ -341,9 +341,16 @@ static bool32 NONNULL BagPocket_AddItem(struct BagPocket *pocket, enum Item item
     return count == 0;
 }
 
+// Ashen Requiem: item descriptions on pickup (Dec 2026). The engine's "first time" mode needs a SaveBlock3 array we can't
+// add (save layout is locked), so a description box shows when the item was not in the bag before this pickup.
+enum Item gAshenLastAddedItem;
+bool8 gAshenLastAddedWasNew;
+
 bool32 AddBagItem(enum Item itemId, u16 count)
 {
     itemId = SanitizeBagItemId(itemId);
+    gAshenLastAddedItem = itemId;
+    gAshenLastAddedWasNew = (itemId != ITEM_NONE && !CheckBagHasItem(itemId, 1));
     if (itemId == ITEM_NONE)
         return FALSE;
 

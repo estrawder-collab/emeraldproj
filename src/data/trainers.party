@@ -3078,6 +3078,7 @@ Gender: Male
 Music: Intense
 Double Battle: No
 AI: Smart Trainer
+Party Size: 3 /* pool */
 
 Arcanine
 Level: 40
@@ -3090,6 +3091,24 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Breloom
 Level: 40
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+/* >>> pool (tools/ashen/gen_trainer_pools.py) */
+Lucario
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Mienshao
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Gyarados
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Toxapex
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+/* <<< pool */
 
 === TRAINER_WINSTON_2 ===
 Name: WINSTON
@@ -3294,6 +3313,7 @@ Gender: Male
 Music: Intense
 Double Battle: No
 AI: Smart Trainer
+Party Size: 4 /* pool */
 
 Gyarados
 Level: 40
@@ -3310,6 +3330,20 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Hippowdon
 Level: 40
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+/* >>> pool (tools/ashen/gen_trainer_pools.py) */
+Excadrill
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Chandelure
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Vaporeon
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+/* <<< pool */
 
 === TRAINER_DOMINIK ===
 Name: FINCH
@@ -3560,6 +3594,7 @@ Gender: Male
 Music: Intense
 Double Battle: No
 AI: Smart Trainer
+Party Size: 3 /* pool */
 
 Houndoom
 Level: 40
@@ -3573,6 +3608,24 @@ Ferrothorn
 Level: 40
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
+/* >>> pool (tools/ashen/gen_trainer_pools.py) */
+Scizor
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Gardevoir
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Swampert
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Weavile
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+/* <<< pool */
+
 /* Ashen Requiem: recycled as TRAINER_CHALLENGE_D (gen_challenge.py) */
 === TRAINER_ROLAND ===
 Name: ORLEN
@@ -3582,6 +3635,7 @@ Gender: Male
 Music: Intense
 Double Battle: No
 AI: Smart Trainer
+Party Size: 4 /* pool */
 
 Togekiss
 Level: 40
@@ -3598,6 +3652,20 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Mamoswine
 Level: 40
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+/* >>> pool (tools/ashen/gen_trainer_pools.py) */
+Bisharp
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Arcanine
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Amoonguss
+Level: 40
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+/* <<< pool */
 
 === TRAINER_NOLEN ===
 Name: NOLEN
@@ -19205,6 +19273,8 @@ Gender: Female
 Music: Cool
 Double Battle: No
 AI: Smart Trainer
+Party Size: 6 /* pool */
+Pool Rules: Basic /* pool */
 
 Volcarona @ Heavy-Duty Boots
 Level: 89
@@ -19252,6 +19322,7 @@ EVs: 252 HP / 252 Atk / 4 Def
 
 Dragonite @ Weakness Policy
 Level: 90
+Tags: Ace /* pool */
 Ability: Multiscale
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -19263,6 +19334,7 @@ EVs: 252 Atk / 4 Def / 252 Spe
 
 Garchomp @ Life Orb
 Level: 90
+Tags: Ace /* pool */
 Ability: Rough Skin
 Nature: Jolly
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -19271,6 +19343,64 @@ EVs: 252 Atk / 4 Def / 252 Spe
 - Earthquake
 - Dragon Claw
 - Stone Edge
+
+/* >>> pool (tools/ashen/gen_trainer_pools.py) */
+Hydreigon @ Choice Specs
+Level: 89
+Ability: Levitate
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Draco Meteor
+- Dark Pulse
+- Flash Cannon
+- Fire Blast
+
+Kingambit @ Black Glasses
+Level: 89
+Ability: Supreme Overlord
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Rotom-Wash @ Leftovers
+Level: 89
+Ability: Levitate
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 SpA / 252 Def
+- Hydro Pump
+- Volt Switch
+- Will-O-Wisp
+- Pain Split
+
+Corviknight @ Leftovers
+Level: 89
+Ability: Mirror Armor
+Nature: Impish
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Atk / 252 Def
+- Brave Bird
+- Body Press
+- Roost
+- Iron Defense
+
+Baxcalibur @ Loaded Dice
+Level: 90
+Ability: Thermal Exchange
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+Tags: Ace
+- Icicle Spear
+- Glaive Rush
+- Earthquake
+- Dragon Dance
+/* <<< pool */
 
 /* Ashen Requiem: recycled as TRAINER_UNDERTOW_HESTA */
 === TRAINER_SPENSER ===
