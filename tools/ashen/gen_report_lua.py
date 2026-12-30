@@ -138,7 +138,9 @@ A = dict(
     STRVAR4=S('gStringVar4'), BATTLESTR=S('gDisplayedStringBattle'), OBJEVENTS=S('gObjectEvents'), BATTLEMONS=S('gBattleMons'), BATTLERS=S('gBattlersCount'),
     BATTLETYPE=S('gBattleTypeFlags'), TRAINERPARAM=S('gTrainerBattleParameter'), LASTTALKED=S('gSpecialVar_LastTalked'),
     PARTYPTR=rom32(S('gPlayerPartyPtr')), PARTYCOUNTPTR=rom32(S('gPlayerPartyCountPtr')),
-    ENEMYPTR=rom32(S('gEnemyPartyPtr')), ENEMYCOUNTPTR=rom32(S('gEnemyPartyCountPtr')),
+    # expansion 1.18 removed gEnemyParty: the first opponent's party is gParties[B_TRAINER_OPPONENT_A] (100-byte mons)
+    ENEMYPTR=(rom32(S('gEnemyPartyPtr')) if 'gEnemyPartyPtr' in syms else S('gParties') + 6 * 100),
+    ENEMYCOUNTPTR=(rom32(S('gEnemyPartyCountPtr')) if 'gEnemyPartyCountPtr' in syms else S('gPartiesCount') + 1),
     SCRIPTCTX=SCRIPT_CTX, CB2_OVERWORLD=S('CB2_Overworld') | 1, CB2_BATTLE=S('BattleMainCB2') | 1,
 )
 addr_lines = '\n'.join('A.%s = 0x%08x' % (k, v) for k, v in A.items())

@@ -1,6 +1,6 @@
 # Ashen Requiem (ROM hack) — working notes
 
-Original Reborn-inspired story on pokeemerald-expansion 1.17.3. Author credit: Demon_Quingar91.
+Original Reborn-inspired story on pokeemerald-expansion 1.18.0 (was 1.17.3 until 30 Dec 2026). Author credit: Demon_Quingar91.
 All work is on the `ashen-requiem` branch. Story bible (premise, cast, 10 gyms, chapter outline):
 https://claude.ai/code/artifact/02960dca-3487-4c52-a5b5-2ad9002744f4
 
@@ -1567,6 +1567,37 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   28 Dec kit ROM loads (headless, party intact). Checklist 456 lines (18 new, the five COVERAGE / BASE / summary lines
   now name the BATTLE FILE); guide, changelog's Build 47 section and START HERE.txt updated; passwords PDF unchanged.
   Kit folder /home/claude/kit48. Not sent to testers.
+- Done: EXPANSION 1.18.0 (30 Dec 2026, merge 03c77dba on side branch ashen-1.18, fast-forwarded into ashen-requiem).
+  Merged with `git merge expansion/1.18.0` (tag fetched from rh-hideout; never push or open anything there). 20 files
+  conflicted, resolved keeping our hooks beside upstream's: sprite.c AddSpriteCopyRequest now takes upstream's
+  compressedFast + index (newest request per VRAM spot still wins), the Safari rework removed the FireRed var 0x406E
+  clears (our ResetSafariZoneEntranceScene is gone; FireRed var names are 0 in an Emerald build now), whiteout keeps the
+  landlady scene after upstream's Safari check, the box sort messages after upstream's list, summary ability text under
+  BXPY_ShouldHideEnemyAbility. 1.18 renames we hit: ObjectEventGraphicsInfo `.compressed` -> `.compressionMode =
+  OBJECT_EVENT_COMPRESSION_NONE` (gen_flames.py / gen_sirens.py write it now), PARTY_NOTHING_CHOSEN -> PARTY_SLOT_CANCEL
+  (scripts and generators), PartyMenuInternal chooseHalf -> chooseNumber, GET_BASE_SPECIES_ID -> GetBaseSpecies,
+  gEnemyParty -> gParties[B_TRAINER_OPPONENT_A] (gen_report_lua.py falls back to gParties + 600 / gPartiesCount + 1),
+  TryHideLastUsedBall -> TryHideLastUsedBallAndBattleInfoMenu, BattleScript_ItemPopUp_Scripting -> ItemPopUpScripting,
+  MOVE_EFFECT_CONFUSE_SIDE / PARALYZE_SIDE -> MOVE_EFFECT_CONFUSION / PARALYSIS + `.onSide = TRUE`, NamingScreenTemplate
+  lost `.unused`, trysetspikes is gone (BRAMBLE sets spikesAmount + PushHazardTypeToQueue in C like Toxic Debris), a
+  case fallthrough needs `[[fallthrough]];` (-Wimplicit-fallthrough), `typeof` can't take a bit-field (cast in tests).
+  Configs: OW_GFX_COMPRESS = OGC_NONE (new enum; was FALSE), B_TERA_ORB_ALWAYS_CHARGED TRUE kept, B_INFO_ENABLED FALSE
+  (upstream's Battle Info opens on L, our run-from-wild key; START is our field info): ask the owner before turning it
+  on. 1.18 adds errorf checks that stop a DEBUG build: applymovement on an object not spawned (scenes move people still
+  off screen, e.g. the Skyway car's second agent) is a DebugPrintf now (scrcmd.c), and EventSnippet_RevealTrainer skips
+  when VAR_LAST_TALKED is 0 (battles a scene starts). Release builds compile errorf out. check_save_layout.py accepts an
+  integer -> enum change with the same bits (Apprentice moveSlot u8 -> enum MoveSlot). Credits: PAGE_ASHEN_ENGINE =
+  "Based off RHH's / pokeemerald-expansion 1.18.0 / github.com/rh-hideout/ / pokeemerald-expansion / and all its
+  contributors" (README's request), PAGE_ASHEN_ENGINE_2 = pret's decompilation + the stat editor. On a future update,
+  change the version line in src/data/credits.h. ROM 94.5% of 32 MB (was 96.2%). Checked: build, Ashen tests (92 pass,
+  the 2 known edge tests fail as before), save layout, check_maps, the full regression (/home/claude/play/x9 = x8 on the
+  new ROM: new game to the Requiem, both endings' postgames, every postgame log line the same as x8's), a 28 Dec kit save
+  on the release ROM, the credit pages. Not new in play: 1.18's Battle Info, Rock Smash items, mining game are off.
+- Tester kit BUILD 48 (30 Dec 2026) = release ROM of commit 126d08b3 (SHA-1 df8a07c38de912f914b4206def3fbe5d94ced17a),
+  the first kit on expansion 1.18.0. Patch 26,588,555 bytes (make_bps.py with the real clean base, --apply byte for byte).
+  AshenReport.lua "Build 48"; kitcheck mGBA 0.10.2: report right (the field check names the old Old Rail Bridge save, so
+  it reads FAIL on dale.sav as before); BizHawk not run (no install in the workspace). Checklist 461 lines (5 engine
+  lines), changelog Build 48 section, guide, START HERE. Kit folder /home/claude/kit49. Sent to the owner (v71 = dev ROM).
 - Bug reporter: BizHawk 2.9.1 (run as the user `tester`, with a wild-battle fixture made by that version) passes all
   six kitcheck checks with the Build 47 kit's AshenReport.lua (25 Dec 2026; tools/ashen/realemu/README.md). The
   checklist's "Not bugs" tab names the SIGNAL FLARE in its Fly line now.
