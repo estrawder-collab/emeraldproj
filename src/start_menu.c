@@ -181,7 +181,7 @@ static const struct WindowTemplate sWindowTemplate_AshenDaily = {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 9,
-    .width = 13,
+    .width = 17,   // Ashen Requiem: 13 -> 17 for a fourth column (SEAM)
     .height = 4,
     .paletteNum = 15,
     .baseBlock = 0x8 + 15 * 6 + 19 * 4
@@ -549,6 +549,7 @@ struct AshenDaily { const u8 *name; u16 flag; u8 story; };
 static const struct AshenDaily sAshenDailies[] = {
     {COMPOUND_STRING("CODE"),   FLAG_DAILY_ASHEN_CODE,          5},
     {COMPOUND_STRING("DIG"),    FLAG_DAILY_ASHEN_DIG,          12},
+    {COMPOUND_STRING("SEAM"),   FLAG_DAILY_ASHEN_SEAM,         12},
     {COMPOUND_STRING("SEED"),   FLAG_DAILY_ASHEN_GREENHOUSE,   11},
     {COMPOUND_STRING("RAFFLE"), FLAG_DAILY_PICKED_LOTO_TICKET, 15},
     {COMPOUND_STRING("JOB"),    FLAG_DAILY_ASHEN_JOB,          17},
@@ -580,7 +581,7 @@ static void ShowAshenDailyWindow(void)
             DrawStdWindowFrame(sAshenDailyWindowId, FALSE);
             FillWindowPixelBuffer(sAshenDailyWindowId, PIXEL_FILL(1));
         }
-        AddTextPrinterParameterized3(sAshenDailyWindowId, FONT_SMALL_NARROW, 2 + (n / 3) * 34, 1 + (n % 3) * 10,
+        AddTextPrinterParameterized3(sAshenDailyWindowId, FONT_SMALL_NARROW, 2 + (n / 3) * 33, 1 + (n % 3) * 10,
                                      FlagGet(sAshenDailies[i].flag) ? sDone : sOpen, TEXT_SKIP_DRAW, sAshenDailies[i].name);
         n++;
     }

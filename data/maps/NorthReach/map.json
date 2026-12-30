@@ -103,7 +103,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_RockSmash",
-      "flag": "FLAG_TEMP_11"
+      "flag": "FLAG_TEMP_11",
+      "rock_smash_item_table": "ROCK_SMASH_ITEM_TABLE_DEFAULT"
     },
     {
       "local_id": "LOCALID_REACH_MAX_REVIVE",

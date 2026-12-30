@@ -1067,3 +1067,58 @@ Glassfields_Text_Recipe:
 	.string "“MUM - THE LANTERN.”$"
 
 @ <<< recipes
+
+@ >>> seam (tools/ashen/gen_seam.py)
+Glassfields_EventScript_Seam::
+	lockall
+	goto_if_lt VAR_ASHEN_STORY, 12, Glassfields_EventScript_SeamShut
+	goto_if_set FLAG_DAILY_ASHEN_SEAM, Glassfields_EventScript_SeamDone
+	msgbox Glassfields_Text_SeamAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Glassfields_EventScript_SeamNo
+	setflag FLAG_DAILY_ASHEN_SEAM
+	msgbox Glassfields_Text_SeamGo, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special StartMining
+	releaseall
+	end
+
+Glassfields_EventScript_SeamShut::
+	msgbox Glassfields_Text_SeamShut, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Glassfields_EventScript_SeamDone::
+	msgbox Glassfields_Text_SeamDone, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Glassfields_EventScript_SeamNo::
+	msgbox Glassfields_Text_SeamNo, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Glassfields_Text_SeamShut:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A seam of old rock shows through\n"
+	.string "the glass crust.$"
+
+Glassfields_Text_SeamAsk:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A seam of old rock shows through\n"
+	.string "the glass crust. HETTY's hammer\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}and pick lean against it, and a\n"
+	.string "chalk note: “ONE GO A DAY. MIND\l"
+	.string "THE WALL, IT COMES DOWN.”\p"
+	.string "Work the seam?$"
+
+Glassfields_Text_SeamGo:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You take up the hammer.$"
+
+Glassfields_Text_SeamDone:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The seam is chipped raw. HETTY's\n"
+	.string "note: “ONE GO A DAY.” Tomorrow.$"
+
+Glassfields_Text_SeamNo:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You leave the tools where they\n"
+	.string "are.$"
+
+@ <<< seam

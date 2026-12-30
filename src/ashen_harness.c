@@ -41,9 +41,10 @@ extern const u8 EventScript_AshenRadio[];
 extern const u8 EventScript_AshenHarnessHatchEgg[];
 extern const u8 EventScript_AshenHarnessPlayCry[];
 extern const u8 EventScript_AshenHarnessPier[];
+extern const u8 EventScript_AshenHarnessMining[];
 static const u8 *const sAshenHarnessScripts[] = { EventScript_AshenMonTools, EventScript_AshenJournal, EventScript_AshenRadio,
                                                   EventScript_AshenHarnessHatchEgg, EventScript_AshenHarnessPlayCry,
-                                                  EventScript_AshenHarnessPier };
+                                                  EventScript_AshenHarnessPier, EventScript_AshenHarnessMining };
 
 void AshenHarness_Poll(void)
 {

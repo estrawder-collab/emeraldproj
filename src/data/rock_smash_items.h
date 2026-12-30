@@ -41,15 +41,16 @@ static const struct RockSmashItemTable sRockSmashTables[ROCK_SMASH_ITEM_TABLE_CO
 
 #elif OW_ROCK_SMASH_ITEMS >= GEN_4
 
+// Ashen Requiem: what a SLAG LUMP breaks open on (every rock of ours uses the default table)
 static const enum Item sGen4DefaultSmashTable[] = {
-    ITEM_MAX_ETHER,     //25
+    ITEM_HARD_STONE,    //25
     ITEM_REVIVE,        //20
-    ITEM_HEART_SCALE,   //10
-    ITEM_RED_SHARD,
-    ITEM_GREEN_SHARD,
-    ITEM_BLUE_SHARD,
-    ITEM_YELLOW_SHARD,
-    ITEM_STAR_PIECE,    //5
+    ITEM_CHARCOAL,      //10
+    ITEM_HEART_SCALE,
+    ITEM_MAX_ETHER,
+    ITEM_DIM_ASH_CANDY,
+    ITEM_STAR_PIECE,
+    ITEM_NUGGET,        //5
 };
 
 static const enum Item sGen4RuinsOfAlphSmashTable[] = {

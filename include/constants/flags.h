@@ -1601,8 +1601,8 @@
 #define FLAG_DAILY_ASHEN_BOUNTY_5 (DAILY_FLAGS_START + 0x19) // Ashen Requiem: a rehired assessor beaten today
 #define FLAG_DAILY_ASHEN_BOUNTY_6 (DAILY_FLAGS_START + 0x1A) // Ashen Requiem: a rehired assessor beaten today
 #define FLAG_DAILY_ASHEN_BOUNTY_7 (DAILY_FLAGS_START + 0x1B) // Ashen Requiem: a rehired assessor beaten today
-#define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
-#define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
+#define FLAG_DAILY_ASHEN_SEAM                       (DAILY_FLAGS_START + 0x1C) // Ashen Requiem: Hetty's seam = the mining minigame (gen_seam.py)
+#define FLAG_ASHEN_BXPY                             (DAILY_FLAGS_START + 0x1D) // Ashen Requiem: B_FLAG_BXPY (set only during a Bring X Pick Y battle; a daily clear is harmless)
 #define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
 #define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
 #define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag

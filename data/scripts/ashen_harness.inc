@@ -58,3 +58,11 @@ EventScript_AshenHarnessPierDone::
 
 EventScript_AshenHarnessPierText:
 	.string "…$"
+
+@ hl.c `script 6`: the mining minigame (expansion 1.18) straight from the field
+EventScript_AshenHarnessMining::
+	lockall
+	special StartMining
+	waitstate
+	releaseall
+	end
