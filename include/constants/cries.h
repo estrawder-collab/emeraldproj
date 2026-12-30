@@ -2594,6 +2594,12 @@ enum PokemonCry
     CRY_CHARBROCK, // Ashen Requiem
     CRY_CHALKULA, // Ashen Requiem
     CRY_WEIRGEON, // Ashen Requiem
+    CRY_BLOSSALOPE, // Ashen Requiem
+    CRY_LOAMOLE, // Ashen Requiem
+    CRY_MANAGROVE, // Ashen Requiem
+    CRY_SAPLYNX, // Ashen Requiem
+    CRY_NECTRILL, // Ashen Requiem
+    CRY_BEVELDAM, // Ashen Requiem
     CRY_COUNT,
 };
 

@@ -90,6 +90,19 @@ KINDS = [
                        'Red stamp on the wing. Gone the moment they see you. Go soft.']),
     ('SONANGLER', 39, ['HAWSER: Deep under HALCYON BAY something pings. A fish in a recorder case, lamp on a stalk.',
                      'It comes for any light. You\'ll want the REBREATHER to meet it.']),
+    # the BREEDERS' PRESERVE behind the WITHERED WALK farmhouse (tools/ashen/gen_preserve.py): open from the Requiem
+    ('BLOSSALOPE', 39, ['HAWSER: GRANNY FAY\'s granddaughter keeps a PRESERVE behind the farmhouse now. Fee at the gate.',
+                        'In its meadow a hare wears antlers in flower. Thumps once and it\'s gone. Come at it sideways.']),
+    ('LOAMOLE', 39, ['HAWSER: The same meadow has a mole that tills as it digs. Sprout on its head like a flag.',
+                     'Scarcer than the hare. It never looks up from the dirt.']),
+    ('SAPLYNX', 39, ['HAWSER: Up in the PRESERVE\'s wildwood a lynx stands so still you\'d take it for bark.',
+                     'Moss for a ruff. Move and it comes after you. Slowly, at first.']),
+    ('NECTRILL', 39, ['HAWSER: Same wood, scarcer: a bird no bigger than a thumb, petals on its head.',
+                      'Faster than you can follow. It flits off from anything bigger than a flower.']),
+    ('BEVELDAM', 39, ['HAWSER: The PRESERVE\'s pond is held back by a dam. A beaver built it, they say, in a week.',
+                      'Bark strapped round its fists like a boxer. It walks right up to see what you\'re about.']),
+    ('MANAGROVE', 39, ['HAWSER: Take a raft on that pond and you\'ll meet a sea-cow with a grove on its back.',
+                       'Birds nest in the branches. It drifts on, garden and all, and never minds you.']),
 ]
 
 INTRO = ['Forty years I\'ve made boats fast to this bollard. Now I count them every morning.',

@@ -1623,7 +1623,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   VAR_SAFARI_WARP_STATE). Three 40x30 grounds on General pieces (gTileset_Fortree secondary), untinted:
   SafariPreserve_Meadow (arrive 19,25; KEEPER ABE 20,26 = safari_exit), _Wildwood (up), _Lakeside (right; lake, RAFT, all
   rods). Wild tables = species nowhere else in Cinderhall (the 27 starters, pseudo-legends' first stages, regional forms,
-  babies; lv 52-59) + a DexNav hidden row each. Six new Cinderhall species are being drawn for it (see the species notes).
+  babies; lv 52-59) + a DexNav hidden row each. SIX CINDERHALL SPECIES live only here (ids 1620-1625, No. 1065-1070, `SPECIES_EGG` 1626): BLOSSALOPE Grass/Fairy jackalope + LOAMOLE Ground/Normal mole (Meadow), SAPLYNX Grass/Dark lynx + NECTRILL Fairy/Flying hummingbird (Wildwood), BEVELDAM Water/Fighting beaver (Lakeside land) + MANAGROVE Water/Grass manatee (Lakeside water); graphics by `tools/ashen/species/safari_kit.py` (map sprite + icon shrunk from the drafts, no digit art); on no trainer's team; HAWSER 31 kinds. add_species.py: 1.18's pokedex_orders.h says `const enum NationalDexOrder`.
   FIX (expansion 1.18.0 bug): EnterSafariMode set the step counter as the failure block of an assertf, so every safari
   started at 0 steps and wrapped to 65535; the Signal Flare is refused in a no-escape safari (AshenCanUseSignalFlare).
   Saving is off in a safari (OW_ALLOW_SAFARI_SAVING FALSE). Headless: door, fee, BAIT / ROCK battle, steps, time up,

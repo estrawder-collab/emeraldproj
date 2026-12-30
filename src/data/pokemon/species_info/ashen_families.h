@@ -3271,6 +3271,431 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .formChangeTable = sWeirgeonFormChangeTable,
     },
 
+    [SPECIES_BLOSSALOPE] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 70,
+        .baseDefense   = 70,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 95,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_FAIRY),
+        .catchRate = 45,
+        .expYield = 178,
+        .evYield_SpAttack = 1,
+        .evYield_Speed = 1,
+        .itemRare = ITEM_MIRACLE_SEED,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_FAIRY),
+        .abilities = { ABILITY_CHLOROPHYLL, ABILITY_FLOWER_VEIL, ABILITY_NATURAL_CURE },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Blossalope"),
+        .cryId = CRY_BLOSSALOPE,
+        .natDexNum = NATIONAL_DEX_BLOSSALOPE,
+        .categoryName = _("Blossom"),
+        .height = 9,
+        .weight = 240,
+        .description = COMPOUND_STRING(
+            "Its antlers flower again each spring.\n"
+            "The farmhouse breeders raised a herd\n"
+            "from three hares that hid out the ash in\n"
+            "a cold frame. It thumps when it is glad."),
+        .pokemonScale = 338,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Blossalope,
+        .frontPicSize = MON_COORDS_SIZE(40, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 16),
+        ),
+        .frontAnimId = ANIM_V_JUMPS_SMALL,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Blossalope,
+        .backPicSize = MON_COORDS_SIZE(40, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_V_STRETCH,
+        .palette = gMonPalette_Blossalope,
+        .shinyPalette = gMonShinyPalette_Blossalope,
+        .iconSprite = gMonIcon_Blossalope,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(0, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Blossalope)
+        OVERWORLD(
+            sPicTable_Blossalope,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Blossalope,
+            gShinyOverworldPalette_Blossalope
+        )
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // a hare first: it bolts if you come straight at it
+        .levelUpLearnset = sBlossalopeLevelUpLearnset,
+        .teachableLearnset = sBlossalopeTeachableLearnset,
+    },
+
+    [SPECIES_LOAMOLE] =
+    {
+        .baseHP        = 100,
+        .baseAttack    = 110,
+        .baseDefense   = 95,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_GROUND, TYPE_NORMAL),
+        .catchRate = 60,
+        .expYield = 172,
+        .evYield_Attack = 2,
+        .itemRare = ITEM_SOFT_SAND,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_HARVEST, ABILITY_TOUGH_CLAWS, ABILITY_SAP_SIPPER },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Loamole"),
+        .cryId = CRY_LOAMOLE,
+        .natDexNum = NATIONAL_DEX_LOAMOLE,
+        .categoryName = _("Tilling"),
+        .height = 8,
+        .weight = 410,
+        .description = COMPOUND_STRING(
+            "It turns the soil as it digs. The\n"
+            "breeders let LOAMOLE loose in the\n"
+            "PRESERVE's beds first: where it has\n"
+            "tunnelled, the seed comes up green."),
+        .pokemonScale = 366,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Loamole,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 24),
+            ANIMCMD_FRAME(1, 12),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_LOW_TWICE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Loamole,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 5,
+        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
+        .palette = gMonPalette_Loamole,
+        .shinyPalette = gMonShinyPalette_Loamole,
+        .iconSprite = gMonIcon_Loamole,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(1, 8, SHADOW_SIZE_L)
+        FOOTPRINT(Loamole)
+        OVERWORLD(
+            sPicTable_Loamole,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Loamole,
+            gShinyOverworldPalette_Loamole
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // nose in the dirt, it barely looks up
+        .levelUpLearnset = sLoamoleLevelUpLearnset,
+        .teachableLearnset = sLoamoleTeachableLearnset,
+    },
+
+    [SPECIES_MANAGROVE] =
+    {
+        .baseHP        = 130,
+        .baseAttack    = 60,
+        .baseDefense   = 85,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 100,
+        .types = MON_TYPES(TYPE_WATER, TYPE_GRASS),
+        .catchRate = 45,
+        .expYield = 172,
+        .evYield_HP = 2,
+        .itemRare = ITEM_BIG_ROOT,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_WATER_ABSORB, ABILITY_GRASS_PELT, ABILITY_REGENERATOR },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Managrove"),
+        .cryId = CRY_MANAGROVE,
+        .natDexNum = NATIONAL_DEX_MANAGROVE,
+        .categoryName = _("Mangrove"),
+        .height = 28,
+        .weight = 3900,
+        .description = COMPOUND_STRING(
+            "A grove takes root on its back while it\n"
+            "dozes in the shallows. Small POKeMON\n"
+            "nest there. The breeders count the\n"
+            "LAKESIDE's young by its passengers."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 300,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Managrove,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 26),
+            ANIMCMD_FRAME(1, 18),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_SLIDE_WOBBLE_SMALL,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Managrove,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 4,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Managrove,
+        .shinyPalette = gMonShinyPalette_Managrove,
+        .iconSprite = gMonIcon_Managrove,
+        .iconPalIndex = 4,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 8, SHADOW_SIZE_L)
+        FOOTPRINT(Managrove)
+        OVERWORLD(
+            sPicTable_Managrove,
+            SIZE_32x32,
+            SHADOW_SIZE_L,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Managrove,
+            gShinyOverworldPalette_Managrove
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // it drifts on, garden and all
+        .levelUpLearnset = sManagroveLevelUpLearnset,
+        .teachableLearnset = sManagroveTeachableLearnset,
+    },
+
+    [SPECIES_SAPLYNX] =
+    {
+        .baseHP        = 70,
+        .baseAttack    = 115,
+        .baseDefense   = 65,
+        .baseSpeed     = 120,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 65,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_DARK),
+        .catchRate = 45,
+        .expYield = 172,
+        .evYield_Speed = 2,
+        .itemRare = ITEM_BLACK_GLASSES,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_SUPER_LUCK, ABILITY_SNIPER, ABILITY_INFILTRATOR },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Saplynx"),
+        .cryId = CRY_SAPLYNX,
+        .natDexNum = NATIONAL_DEX_SAPLYNX,
+        .categoryName = _("Bark"),
+        .height = 10,
+        .weight = 320,
+        .description = COMPOUND_STRING(
+            "Its fur is striped like bark and its\n"
+            "ruff is moss. In the WILDWOOD it stands\n"
+            "so still against a trunk that the\n"
+            "breeders lose it for days at a time."),
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Saplynx,
+        .frontPicSize = MON_COORDS_SIZE(64, 48),
+        .frontPicYOffset = 6,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 22),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 16),
+        ),
+        .frontAnimId = ANIM_H_SLIDE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Saplynx,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 5,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Saplynx,
+        .shinyPalette = gMonShinyPalette_Saplynx,
+        .iconSprite = gMonIcon_Saplynx,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(1, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Saplynx)
+        OVERWORLD(
+            sPicTable_Saplynx,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Saplynx,
+            gShinyOverworldPalette_Saplynx
+        )
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // a hunter: it stalks anything that moves
+        .levelUpLearnset = sSaplynxLevelUpLearnset,
+        .teachableLearnset = sSaplynxTeachableLearnset,
+    },
+
+    [SPECIES_NECTRILL] =
+    {
+        .baseHP        = 60,
+        .baseAttack    = 55,
+        .baseDefense   = 55,
+        .baseSpeed     = 135,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_FAIRY, TYPE_FLYING),
+        .catchRate = 60,
+        .expYield = 170,
+        .evYield_Speed = 2,
+        .itemRare = ITEM_HONEY,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING, EGG_GROUP_FAIRY),
+        .abilities = { ABILITY_SWEET_VEIL, ABILITY_TRIAGE, ABILITY_SERENE_GRACE },
+        .bodyColor = BODY_COLOR_PINK,
+        .speciesName = _("Nectrill"),
+        .cryId = CRY_NECTRILL,
+        .natDexNum = NATIONAL_DEX_NECTRILL,
+        .categoryName = _("Nectar"),
+        .height = 3,
+        .weight = 8,
+        .description = COMPOUND_STRING(
+            "It carries pollen from bloom to bloom\n"
+            "faster than the eye can follow. The\n"
+            "PRESERVE's flowers set seed again the\n"
+            "first spring a NECTRILL came back."),
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Nectrill,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 7,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_H_VIBRATE,
+        .enemyMonElevation = 8,
+        .backPic = gMonBackPic_Nectrill,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_SHRINK_GROW,
+        .palette = gMonPalette_Nectrill,
+        .shinyPalette = gMonShinyPalette_Nectrill,
+        .iconSprite = gMonIcon_Nectrill,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 8, SHADOW_SIZE_S)
+        FOOTPRINT(Nectrill)
+        OVERWORLD(
+            sPicTable_Nectrill,
+            SIZE_32x32,
+            SHADOW_SIZE_S,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Nectrill,
+            gShinyOverworldPalette_Nectrill
+        )
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // it darts away from anything bigger than a flower
+        .levelUpLearnset = sNectrillLevelUpLearnset,
+        .teachableLearnset = sNectrillTeachableLearnset,
+    },
+
+    [SPECIES_BEVELDAM] =
+    {
+        .baseHP        = 90,
+        .baseAttack    = 120,
+        .baseDefense   = 100,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 70,
+        .types = MON_TYPES(TYPE_WATER, TYPE_FIGHTING),
+        .catchRate = 45,
+        .expYield = 173,
+        .evYield_Attack = 2,
+        .itemRare = ITEM_MYSTIC_WATER,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SWIFT_SWIM, ABILITY_STURDY, ABILITY_IRON_FIST },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Beveldam"),
+        .cryId = CRY_BEVELDAM,
+        .natDexNum = NATIONAL_DEX_BEVELDAM,
+        .categoryName = _("Dam"),
+        .height = 12,
+        .weight = 620,
+        .description = COMPOUND_STRING(
+            "It wraps its fists in bark strips and\n"
+            "fells a sapling with three blows. The\n"
+            "LAKESIDE's pond is held back by a dam\n"
+            "that a single BEVELDAM built in a week."),
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Beveldam,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_LOW_TWICE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Beveldam,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
+        .palette = gMonPalette_Beveldam,
+        .shinyPalette = gMonShinyPalette_Beveldam,
+        .iconSprite = gMonIcon_Beveldam,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(1, 8, SHADOW_SIZE_M)
+        FOOTPRINT(Beveldam)
+        OVERWORLD(
+            sPicTable_Beveldam,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Beveldam,
+            gShinyOverworldPalette_Beveldam
+        )
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // it comes over to see what you are building
+        .levelUpLearnset = sBeveldamLevelUpLearnset,
+        .teachableLearnset = sBeveldamTeachableLearnset,
+    },
+
 #ifdef __INTELLISENSE__
 };
 #endif

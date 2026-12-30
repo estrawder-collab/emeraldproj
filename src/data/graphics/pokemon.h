@@ -28351,6 +28351,102 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_WeirgeonGmax[] = INCGFX_U32("graphics/pokemon/weirgeon/gmax/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_WeirgeonGmax[] = INCGFX_U16("graphics/pokemon/weirgeon/gmax/shiny.pal", ".gbapal");
 
+    const u32 gMonFrontPic_Blossalope[] = INCGFX_U32("graphics/pokemon/blossalope/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Blossalope[] = INCGFX_U16("graphics/pokemon/blossalope/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Blossalope[] = INCGFX_U32("graphics/pokemon/blossalope/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Blossalope[] = INCGFX_U16("graphics/pokemon/blossalope/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Blossalope[] = INCGFX_U8("graphics/pokemon/blossalope/icon.png", ".4bpp.rlfast");  // 1.18: icons are rl-fast compressed
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Blossalope[] = INCGFX_U8("graphics/pokemon/blossalope/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Blossalope[] = INCGFX_COMP("graphics/pokemon/blossalope/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Blossalope[] = INCGFX_U16("graphics/pokemon/blossalope/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Blossalope[] = INCGFX_U16("graphics/pokemon/blossalope/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_Loamole[] = INCGFX_U32("graphics/pokemon/loamole/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Loamole[] = INCGFX_U16("graphics/pokemon/loamole/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Loamole[] = INCGFX_U32("graphics/pokemon/loamole/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Loamole[] = INCGFX_U16("graphics/pokemon/loamole/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Loamole[] = INCGFX_U8("graphics/pokemon/loamole/icon.png", ".4bpp.rlfast");  // 1.18: icons are rl-fast compressed
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Loamole[] = INCGFX_U8("graphics/pokemon/loamole/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Loamole[] = INCGFX_COMP("graphics/pokemon/loamole/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Loamole[] = INCGFX_U16("graphics/pokemon/loamole/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Loamole[] = INCGFX_U16("graphics/pokemon/loamole/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_Managrove[] = INCGFX_U32("graphics/pokemon/managrove/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Managrove[] = INCGFX_U16("graphics/pokemon/managrove/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Managrove[] = INCGFX_U32("graphics/pokemon/managrove/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Managrove[] = INCGFX_U16("graphics/pokemon/managrove/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Managrove[] = INCGFX_U8("graphics/pokemon/managrove/icon.png", ".4bpp.rlfast");  // 1.18: icons are rl-fast compressed
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Managrove[] = INCGFX_U8("graphics/pokemon/managrove/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Managrove[] = INCGFX_COMP("graphics/pokemon/managrove/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Managrove[] = INCGFX_U16("graphics/pokemon/managrove/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Managrove[] = INCGFX_U16("graphics/pokemon/managrove/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_Saplynx[] = INCGFX_U32("graphics/pokemon/saplynx/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Saplynx[] = INCGFX_U16("graphics/pokemon/saplynx/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Saplynx[] = INCGFX_U32("graphics/pokemon/saplynx/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Saplynx[] = INCGFX_U16("graphics/pokemon/saplynx/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Saplynx[] = INCGFX_U8("graphics/pokemon/saplynx/icon.png", ".4bpp.rlfast");  // 1.18: icons are rl-fast compressed
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Saplynx[] = INCGFX_U8("graphics/pokemon/saplynx/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Saplynx[] = INCGFX_COMP("graphics/pokemon/saplynx/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Saplynx[] = INCGFX_U16("graphics/pokemon/saplynx/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Saplynx[] = INCGFX_U16("graphics/pokemon/saplynx/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_Nectrill[] = INCGFX_U32("graphics/pokemon/nectrill/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Nectrill[] = INCGFX_U16("graphics/pokemon/nectrill/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Nectrill[] = INCGFX_U32("graphics/pokemon/nectrill/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Nectrill[] = INCGFX_U16("graphics/pokemon/nectrill/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Nectrill[] = INCGFX_U8("graphics/pokemon/nectrill/icon.png", ".4bpp.rlfast");  // 1.18: icons are rl-fast compressed
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Nectrill[] = INCGFX_U8("graphics/pokemon/nectrill/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Nectrill[] = INCGFX_COMP("graphics/pokemon/nectrill/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Nectrill[] = INCGFX_U16("graphics/pokemon/nectrill/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Nectrill[] = INCGFX_U16("graphics/pokemon/nectrill/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_Beveldam[] = INCGFX_U32("graphics/pokemon/beveldam/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Beveldam[] = INCGFX_U16("graphics/pokemon/beveldam/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Beveldam[] = INCGFX_U32("graphics/pokemon/beveldam/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Beveldam[] = INCGFX_U16("graphics/pokemon/beveldam/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Beveldam[] = INCGFX_U8("graphics/pokemon/beveldam/icon.png", ".4bpp.rlfast");  // 1.18: icons are rl-fast compressed
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Beveldam[] = INCGFX_U8("graphics/pokemon/beveldam/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Beveldam[] = INCGFX_COMP("graphics/pokemon/beveldam/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Beveldam[] = INCGFX_U16("graphics/pokemon/beveldam/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Beveldam[] = INCGFX_U16("graphics/pokemon/beveldam/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp.rlfast");

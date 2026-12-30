@@ -46,6 +46,12 @@ the custom range at the end of `include/constants/species.h`.
 | CHARBROCK, the Old Growth POKeMON | 1609 | 1062 | Ground / Fire | no wild home: EMBADGER evolves into it at Lv 50 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
 | CHALKULA, the Reckoning POKeMON | 1610 | 1063 | Ghost / Rock | no wild home: NOCTALLY evolves into it at Lv 50 | Build 47 (from the kit's third rebuild, with the ten more grown forms, 25 Dec) |
 | WEIRGEON, the Outflow POKeMON | 1611 | 1064 | Water / Dragon | The Spillway (by RAFT from Halcyon Bay): water places 5 and 6 (4% + 4%, lv 64-66) | added the night of 25 Dec 2026: not in a kit yet |
+| BLOSSALOPE, the Blossom POKeMON | 1620 | 1065 | Grass / Fairy | The Breeders' Preserve, MEADOW: land places 12 and 13 (8%, lv 55-56) | 30 Dec 2026: not in a kit yet |
+| LOAMOLE, the Tilling POKeMON | 1621 | 1066 | Ground / Normal | The Preserve's MEADOW: land places 14 and 15 (4%, lv 55-56) | 30 Dec 2026: not in a kit yet |
+| MANAGROVE, the Mangrove POKeMON | 1622 | 1067 | Water / Grass | The Preserve's LAKESIDE pond (RAFT): water places 5 and 6 (8%, lv 57-58) | 30 Dec 2026: not in a kit yet |
+| SAPLYNX, the Bark POKeMON | 1623 | 1068 | Grass / Dark | The Preserve's WILDWOOD: land places 12 and 13 (8%, lv 56-57) | 30 Dec 2026: not in a kit yet |
+| NECTRILL, the Nectar POKeMON | 1624 | 1069 | Fairy / Flying | The Preserve's WILDWOOD: land places 14 and 15 (4%, lv 56-57) | 30 Dec 2026: not in a kit yet |
+| BEVELDAM, the Dam POKeMON | 1625 | 1070 | Water / Fighting | The Preserve's LAKESIDE: land places 12 and 13 (8%, lv 57-58) | 30 Dec 2026: not in a kit yet |
 
 ("Build 47" = the tester kit. Its first version, of 24 Dec 2026, had the first five; it was rebuilt on 25 Dec 2026 from
 commit e7206fba with all 24 (ROM SHA-1 b8ee90874151bcb9eb943d1f1b96c59ee15c684f), and once more the same day with
@@ -593,6 +599,21 @@ WREN's postgame gym (Mega Treadnought), JUNO & TAL's rematch (Mega Pharopod), CO
 VESTA / OKORO on North Reach (G-Max Klaxowl), SKYE's rematch (G-Max Ohmeron), KOTA on the Spillway (G-Max Weirgeon).
 `gen_newcomer_teams.py` keeps a Mega Stone and gimmick lines when it rewrites a full set. Names: Melmetal already owns
 "G-Max Meltdown", so HEARTHULK's is ASHFALL. Tests: `test/battle/ashen_gimmick_forms.c`.
+
+## The Breeders' Preserve six (30 Dec 2026)
+
+The postgame Safari Zone behind the WITHERED WALK farmhouse (`tools/ashen/gen_preserve.py`) has six species of its
+own, single-stage, ids 1620-1625 after the Mega / Gigantamax forms (`SPECIES_EGG` 1626), Pokedex numbers 1065-1070.
+Their front and back drafts are Retro Diffusion pictures the owner picked from three rounds (round 1's lamb, koi and
+dove were too close to WOOLOO, WEIRGEON and PIDGEY; round 2's beetle was BOMBARDIER and its fox a copy of the lynx).
+NEW: `tools/ashen/species/safari_kit.py` builds every graphic from the two drafts, the small pictures included (the
+map sprite = the front drawing for south and west and the back drawing for north, shrunk to about 22 px with the
+outline kept, the menu icon the same at 24 px), so these six have no hand-drawn digit art. NECTRILL's back draft was
+emerald where its front is rose: its art.py maps the green shades onto the front's rose ones.
+Stats total 485-510 (the grown forms' range), catch rate 45-60, Exp. 0.35 x total, 2 EVs. They are on no trainer's
+team (test/ashen_teams.c skips them): the Preserve is the only place to meet them. HAWSER has six rows for them at
+story 39 (31 kinds); his OVAL CHARM now needs them too. Cries were made without being heard. Headless: all six in
+battle, a SAPLYNX / NECTRILL / MANAGROVE walking in their grounds, BLOSSALOPE caught with a SAFARI BALL.
 
 ## What never changes
 

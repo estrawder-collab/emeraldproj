@@ -62,13 +62,17 @@ static u32 CinderhallOnTeam(u32 trainerId)
     return n;
 }
 
-TEST("Ashen teams: every Cinderhall species is on at least one trainer's team")
+TEST("Ashen teams: every Cinderhall species but the PRESERVE's is on at least one trainer's team")
 {
     u32 species, id, teams;
 
     for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_CUSTOM_END; species++)
     {
         if (!IsCinderhall(species))
+            continue;
+        // the BREEDERS' PRESERVE species (Dec 2026) live behind the farmhouse and nowhere else: no trainer has one
+        if (species == SPECIES_BLOSSALOPE || species == SPECIES_LOAMOLE || species == SPECIES_MANAGROVE
+         || species == SPECIES_SAPLYNX || species == SPECIES_NECTRILL || species == SPECIES_BEVELDAM)
             continue;
         teams = 0;
         for (id = 1; id < TRAINERS_COUNT; id++)

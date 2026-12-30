@@ -8972,6 +8972,42 @@ Cry_Weirgeon:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/weirgeon.bin"
 .endif
+
+	.align 2
+Cry_Blossalope:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/blossalope.bin"
+.endif
+
+	.align 2
+Cry_Loamole:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/loamole.bin"
+.endif
+
+	.align 2
+Cry_Managrove:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/managrove.bin"
+.endif
+
+	.align 2
+Cry_Saplynx:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/saplynx.bin"
+.endif
+
+	.align 2
+Cry_Nectrill:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/nectrill.bin"
+.endif
+
+	.align 2
+Cry_Beveldam:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/beveldam.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

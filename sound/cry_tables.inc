@@ -2591,6 +2591,12 @@ gCryTable::
 	cry Cry_Charbrock @ Ashen Requiem
 	cry Cry_Chalkula @ Ashen Requiem
 	cry Cry_Weirgeon @ Ashen Requiem
+	cry Cry_Blossalope @ Ashen Requiem
+	cry Cry_Loamole @ Ashen Requiem
+	cry Cry_Managrove @ Ashen Requiem
+	cry Cry_Saplynx @ Ashen Requiem
+	cry Cry_Nectrill @ Ashen Requiem
+	cry Cry_Beveldam @ Ashen Requiem
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5186,4 +5192,10 @@ gCryTable_Reverse::
 	cry_reverse Cry_Charbrock @ Ashen Requiem
 	cry_reverse Cry_Chalkula @ Ashen Requiem
 	cry_reverse Cry_Weirgeon @ Ashen Requiem
+	cry_reverse Cry_Blossalope @ Ashen Requiem
+	cry_reverse Cry_Loamole @ Ashen Requiem
+	cry_reverse Cry_Managrove @ Ashen Requiem
+	cry_reverse Cry_Saplynx @ Ashen Requiem
+	cry_reverse Cry_Nectrill @ Ashen Requiem
+	cry_reverse Cry_Beveldam @ Ashen Requiem
 .endif @ P_CRIES_ENABLED

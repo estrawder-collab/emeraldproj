@@ -39729,6 +39729,26 @@
                 "min_level": 56,
                 "max_level": 59,
                 "species": "SPECIES_DRATINI"
+              },
+              {
+                "min_level": 55,
+                "max_level": 56,
+                "species": "SPECIES_BLOSSALOPE"
+              },
+              {
+                "min_level": 55,
+                "max_level": 56,
+                "species": "SPECIES_BLOSSALOPE"
+              },
+              {
+                "min_level": 55,
+                "max_level": 56,
+                "species": "SPECIES_LOAMOLE"
+              },
+              {
+                "min_level": 55,
+                "max_level": 56,
+                "species": "SPECIES_LOAMOLE"
               }
             ]
           },
@@ -39818,6 +39838,26 @@
                 "min_level": 56,
                 "max_level": 59,
                 "species": "SPECIES_JANGMO_O"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_SAPLYNX"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_SAPLYNX"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_NECTRILL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 57,
+                "species": "SPECIES_NECTRILL"
               }
             ]
           },
@@ -39907,6 +39947,16 @@
                 "min_level": 56,
                 "max_level": 59,
                 "species": "SPECIES_FRIGIBAX"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_BEVELDAM"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_BEVELDAM"
               }
             ]
           },
@@ -39937,6 +39987,16 @@
                 "min_level": 56,
                 "max_level": 59,
                 "species": "SPECIES_QUAXLY"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_MANAGROVE"
+              },
+              {
+                "min_level": 57,
+                "max_level": 58,
+                "species": "SPECIES_MANAGROVE"
               }
             ]
           },

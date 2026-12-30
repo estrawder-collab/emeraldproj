@@ -1567,11 +1567,29 @@ SaltgateDocks_EventScript_Hawser::
 	getcaughtmon SPECIES_SONANGLER
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss24
+	getcaughtmon SPECIES_BLOSSALOPE
+	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss25
+	getcaughtmon SPECIES_LOAMOLE
+	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss26
+	getcaughtmon SPECIES_SAPLYNX
+	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss27
+	getcaughtmon SPECIES_NECTRILL
+	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss28
+	getcaughtmon SPECIES_BEVELDAM
+	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss29
+	getcaughtmon SPECIES_MANAGROVE
+	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss30
 	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
 	setvar VAR_0x8004, 2
 	special AshenBitTest
 	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserIntro
-	goto_if_eq VAR_0x8008, 25, SaltgateDocks_EventScript_HawserAll
+	goto_if_eq VAR_0x8008, 31, SaltgateDocks_EventScript_HawserAll
 	goto_if_eq VAR_0x8008, 0, SaltgateDocks_EventScript_HawserNoneCaught
 	buffernumberstring STR_VAR_1, VAR_0x8008
 	msgbox SaltgateDocks_Text_HawserCount, MSGBOX_DEFAULT
@@ -1585,7 +1603,7 @@ SaltgateDocks_EventScript_HawserIntro::
 	goto_if_eq VAR_0x8008, 0, SaltgateDocks_EventScript_HawserRumour
 	buffernumberstring STR_VAR_1, VAR_0x8008
 	msgbox SaltgateDocks_Text_HawserAlready, MSGBOX_DEFAULT
-	goto_if_eq VAR_0x8008, 25, SaltgateDocks_EventScript_HawserAll
+	goto_if_eq VAR_0x8008, 31, SaltgateDocks_EventScript_HawserAll
 	goto SaltgateDocks_EventScript_HawserRumour
 
 SaltgateDocks_EventScript_HawserNoneCaught::
@@ -1618,6 +1636,12 @@ SaltgateDocks_EventScript_HawserRumour::
 	goto_if_eq VAR_0x800A, 22, SaltgateDocks_EventScript_HawserRumour22
 	goto_if_eq VAR_0x800A, 23, SaltgateDocks_EventScript_HawserRumour23
 	goto_if_eq VAR_0x800A, 24, SaltgateDocks_EventScript_HawserRumour24
+	goto_if_eq VAR_0x800A, 25, SaltgateDocks_EventScript_HawserRumour25
+	goto_if_eq VAR_0x800A, 26, SaltgateDocks_EventScript_HawserRumour26
+	goto_if_eq VAR_0x800A, 27, SaltgateDocks_EventScript_HawserRumour27
+	goto_if_eq VAR_0x800A, 28, SaltgateDocks_EventScript_HawserRumour28
+	goto_if_eq VAR_0x800A, 29, SaltgateDocks_EventScript_HawserRumour29
+	goto_if_eq VAR_0x800A, 30, SaltgateDocks_EventScript_HawserRumour30
 	msgbox SaltgateDocks_Text_HawserNoneYet, MSGBOX_DEFAULT
 	goto SaltgateDocks_EventScript_HawserCoda
 
@@ -1719,6 +1743,30 @@ SaltgateDocks_EventScript_HawserRumour23::
 
 SaltgateDocks_EventScript_HawserRumour24::
 	msgbox SaltgateDocks_Text_HawserRumour24, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_HawserCoda
+
+SaltgateDocks_EventScript_HawserRumour25::
+	msgbox SaltgateDocks_Text_HawserRumour25, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_HawserCoda
+
+SaltgateDocks_EventScript_HawserRumour26::
+	msgbox SaltgateDocks_Text_HawserRumour26, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_HawserCoda
+
+SaltgateDocks_EventScript_HawserRumour27::
+	msgbox SaltgateDocks_Text_HawserRumour27, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_HawserCoda
+
+SaltgateDocks_EventScript_HawserRumour28::
+	msgbox SaltgateDocks_Text_HawserRumour28, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_HawserCoda
+
+SaltgateDocks_EventScript_HawserRumour29::
+	msgbox SaltgateDocks_Text_HawserRumour29, MSGBOX_DEFAULT
+	goto SaltgateDocks_EventScript_HawserCoda
+
+SaltgateDocks_EventScript_HawserRumour30::
+	msgbox SaltgateDocks_Text_HawserRumour30, MSGBOX_DEFAULT
 	goto SaltgateDocks_EventScript_HawserCoda
 
 SaltgateDocks_EventScript_HawserAll::
@@ -1906,6 +1954,42 @@ SaltgateDocks_EventScript_HawserMiss24::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
 	goto_if_lt VAR_ASHEN_STORY, 39, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 24
+	return
+
+SaltgateDocks_EventScript_HawserMiss25::
+	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 39, SaltgateDocks_EventScript_HawserReturn
+	setvar VAR_0x800A, 25
+	return
+
+SaltgateDocks_EventScript_HawserMiss26::
+	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 39, SaltgateDocks_EventScript_HawserReturn
+	setvar VAR_0x800A, 26
+	return
+
+SaltgateDocks_EventScript_HawserMiss27::
+	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 39, SaltgateDocks_EventScript_HawserReturn
+	setvar VAR_0x800A, 27
+	return
+
+SaltgateDocks_EventScript_HawserMiss28::
+	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 39, SaltgateDocks_EventScript_HawserReturn
+	setvar VAR_0x800A, 28
+	return
+
+SaltgateDocks_EventScript_HawserMiss29::
+	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 39, SaltgateDocks_EventScript_HawserReturn
+	setvar VAR_0x800A, 29
+	return
+
+SaltgateDocks_EventScript_HawserMiss30::
+	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 39, SaltgateDocks_EventScript_HawserReturn
+	setvar VAR_0x800A, 30
 	return
 
 SaltgateDocks_EventScript_HawserReturn::
@@ -2216,5 +2300,54 @@ SaltgateDocks_Text_HawserRumour24:
 	.string "recorder case, lamp on a stalk.\p"
 	.string "It comes for any light. You'll\n"
 	.string "want the REBREATHER to meet it.$"
+
+SaltgateDocks_Text_HawserRumour25:
+	.string "HAWSER: GRANNY FAY's\n"
+	.string "granddaughter keeps a PRESERVE\l"
+	.string "behind the farmhouse now. Fee at\l"
+	.string "the gate.\p"
+	.string "In its meadow a hare wears\n"
+	.string "antlers in flower. Thumps once\l"
+	.string "and it's gone. Come at it\l"
+	.string "sideways.$"
+
+SaltgateDocks_Text_HawserRumour26:
+	.string "HAWSER: The same meadow has a\n"
+	.string "mole that tills as it digs.\l"
+	.string "Sprout on its head like a flag.\p"
+	.string "Scarcer than the hare. It never\n"
+	.string "looks up from the dirt.$"
+
+SaltgateDocks_Text_HawserRumour27:
+	.string "HAWSER: Up in the PRESERVE's\n"
+	.string "wildwood a lynx stands so still\l"
+	.string "you'd take it for bark.\p"
+	.string "Moss for a ruff. Move and it\n"
+	.string "comes after you. Slowly, at\l"
+	.string "first.$"
+
+SaltgateDocks_Text_HawserRumour28:
+	.string "HAWSER: Same wood, scarcer: a\n"
+	.string "bird no bigger than a thumb,\l"
+	.string "petals on its head.\p"
+	.string "Faster than you can follow. It\n"
+	.string "flits off from anything bigger\l"
+	.string "than a flower.$"
+
+SaltgateDocks_Text_HawserRumour29:
+	.string "HAWSER: The PRESERVE's pond is\n"
+	.string "held back by a dam. A beaver\l"
+	.string "built it, they say, in a week.\p"
+	.string "Bark strapped round its fists\n"
+	.string "like a boxer. It walks right up\l"
+	.string "to see what you're about.$"
+
+SaltgateDocks_Text_HawserRumour30:
+	.string "HAWSER: Take a raft on that pond\n"
+	.string "and you'll meet a sea-cow with a\l"
+	.string "grove on its back.\p"
+	.string "Birds nest in the branches. It\n"
+	.string "drifts on, garden and all, and\l"
+	.string "never minds you.$"
 
 @ <<< newcomers

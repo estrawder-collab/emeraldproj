@@ -187,12 +187,12 @@ TEST("Ashen species: a first form is weaker and easier to catch than a Cinderhal
     }
 }
 
-TEST("Ashen species: HAWSER's count takes a kind as caught in either form, and there are 25 kinds")
+TEST("Ashen species: HAWSER's count takes a kind as caught in either form, and there are 31 kinds")
 {
     memset(gSaveBlock1Ptr->dexSeen, 0, sizeof(gSaveBlock1Ptr->dexSeen));
     memset(gSaveBlock1Ptr->dexCaught, 0, sizeof(gSaveBlock1Ptr->dexCaught));
     memset(&gSaveBlock2Ptr->pokedex, 0, sizeof(gSaveBlock2Ptr->pokedex));
-    EXPECT_EQ(AshenNewcomersTotal(), 25);      // 24 until WEIRGEON of the SPILLWAY
+    EXPECT_EQ(AshenNewcomersTotal(), 31);      // 24 until WEIRGEON of the SPILLWAY, 25 until the BREEDERS' PRESERVE's six
     EXPECT_EQ(AshenNewcomersCount(), 0);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_CAPSTANCER), FLAG_SET_CAUGHT);   // the grown form alone
     EXPECT_EQ(AshenNewcomersCount(), 1);
@@ -202,5 +202,5 @@ TEST("Ashen species: HAWSER's count takes a kind as caught in either form, and t
     EXPECT_EQ(AshenNewcomersCount(), 2);
     for (enum Species sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(sp), FLAG_SET_CAUGHT);
-    EXPECT_EQ(AshenNewcomersCount(), 25);
+    EXPECT_EQ(AshenNewcomersCount(), 31);
 }

@@ -218,7 +218,7 @@ def add(name):
     def orders(s):
         lines = s.split('\n')
         def bounds(name):
-            a = next(i for i, l in enumerate(lines) if l.startswith('const u16 ' + name))
+            a = next(i for i, l in enumerate(lines) if l.startswith('const ') and (' ' + name + '[') in l)   # 1.18: const enum NationalDexOrder
             return a, next(i for i in range(a, len(lines)) if lines[i].startswith('};'))
         entry = '    NATIONAL_DEX_%s,' % C
         # alphabetical: before the first name that sorts after it

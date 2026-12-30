@@ -1739,6 +1739,12 @@ enum __attribute__((packed)) Species
     SPECIES_KLAXOWL_GMAX, // Ashen Requiem: Gigantamax form of KLAXOWL (battle only)
     SPECIES_OHMERON_GMAX, // Ashen Requiem: Gigantamax form of OHMERON (battle only)
     SPECIES_WEIRGEON_GMAX, // Ashen Requiem: Gigantamax form of WEIRGEON (battle only)
+    SPECIES_BLOSSALOPE, // Ashen Requiem: the blossom-antler jackalope (Cinderhall original)
+    SPECIES_LOAMOLE, // Ashen Requiem: the tilling mole (Cinderhall original)
+    SPECIES_MANAGROVE, // Ashen Requiem: the mangrove manatee (Cinderhall original)
+    SPECIES_SAPLYNX, // Ashen Requiem: the bark-striped lynx (Cinderhall original)
+    SPECIES_NECTRILL, // Ashen Requiem: the petal-crested hummingbird (Cinderhall original)
+    SPECIES_BEVELDAM, // Ashen Requiem: the dam-builder beaver (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,
