@@ -256,7 +256,7 @@ SINGLE_BATTLE_TEST("Ashen signature: STUBBLE BURN burns every kind of terrain aw
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STUBBLE_BURN, player);
         HP_BAR(opponent);
     } THEN {
-        EXPECT_EQ(gFieldTimers.terrain, B_TERRAIN_NONE);
+        EXPECT_EQ((u32)gFieldTimers.terrain, (u32)B_TERRAIN_NONE);
     }
 }
 
