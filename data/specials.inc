@@ -178,6 +178,7 @@ gSpecials::
 	def_special OpenAshenStatEditor, waitstate=1
 	def_special AshenCircuitPrepare
 	def_special AshenCircuitCanDouble
+	def_special AshenCircuitCanPick
 	def_special AshenCircuitRentalDraw
 	def_special AshenCircuitRentalIn
 	def_special AshenCircuitRentalOut

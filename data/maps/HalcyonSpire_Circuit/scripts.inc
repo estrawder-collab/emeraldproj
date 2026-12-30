@@ -85,6 +85,7 @@ HalcyonSpire_Circuit_EventScript_Fight0::
 	msgbox HalcyonSpire_Circuit_Text_Intro0, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_DEX_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick0  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_DEX_REMATCH, HalcyonSpire_Circuit_Text_Defeat0
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -94,6 +95,7 @@ HalcyonSpire_Circuit_EventScript_Fight1::
 	msgbox HalcyonSpire_Circuit_Text_Intro1, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_NADIA_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick1  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_NADIA_REMATCH, HalcyonSpire_Circuit_Text_Defeat1
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -103,6 +105,7 @@ HalcyonSpire_Circuit_EventScript_Fight2::
 	msgbox HalcyonSpire_Circuit_Text_Intro2, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_FERN_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick2  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_FERN_REMATCH, HalcyonSpire_Circuit_Text_Defeat2
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -112,6 +115,7 @@ HalcyonSpire_Circuit_EventScript_Fight3::
 	msgbox HalcyonSpire_Circuit_Text_Intro3, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_BRAM_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick3  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_BRAM_REMATCH, HalcyonSpire_Circuit_Text_Defeat3
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -121,6 +125,7 @@ HalcyonSpire_Circuit_EventScript_Fight4::
 	msgbox HalcyonSpire_Circuit_Text_Intro4, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_VESPER_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick4  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_VESPER_REMATCH, HalcyonSpire_Circuit_Text_Defeat4
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -130,6 +135,7 @@ HalcyonSpire_Circuit_EventScript_Fight5::
 	msgbox HalcyonSpire_Circuit_Text_Intro5, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_OSRIC_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick5  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_OSRIC_REMATCH, HalcyonSpire_Circuit_Text_Defeat5
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -139,6 +145,7 @@ HalcyonSpire_Circuit_EventScript_Fight6::
 	msgbox HalcyonSpire_Circuit_Text_Intro6, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_SKYE_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick6  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_SKYE_REMATCH, HalcyonSpire_Circuit_Text_Defeat6
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -148,6 +155,7 @@ HalcyonSpire_Circuit_EventScript_Fight7::
 	msgbox HalcyonSpire_Circuit_Text_Intro7, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MARA_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick7  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MARA_REMATCH, HalcyonSpire_Circuit_Text_Defeat7
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -157,6 +165,7 @@ HalcyonSpire_Circuit_EventScript_Fight8::
 	msgbox HalcyonSpire_Circuit_Text_Intro8, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_ILSE_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick8  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_ILSE_REMATCH, HalcyonSpire_Circuit_Text_Defeat8
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -167,6 +176,7 @@ HalcyonSpire_Circuit_EventScript_Fight9::
 	closemessage
 	goto_if_ne VAR_STARTER_MON, 0, HalcyonSpire_Circuit_EventScript_Fight9B
 	cleartrainerflag TRAINER_CORIN_TINKATON_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick9  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_CORIN_TINKATON_REMATCH, HalcyonSpire_Circuit_Text_Defeat9
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -174,6 +184,7 @@ HalcyonSpire_Circuit_EventScript_Fight9::
 
 HalcyonSpire_Circuit_EventScript_Fight9B::
 	cleartrainerflag TRAINER_CORIN_CHANDELURE_REMATCH
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick9B  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_CORIN_CHANDELURE_REMATCH, HalcyonSpire_Circuit_Text_Defeat9
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -183,6 +194,7 @@ HalcyonSpire_Circuit_EventScript_Fight10::
 	msgbox HalcyonSpire_Circuit_Text_Intro10, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_WREN_1
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick10  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_WREN_1, HalcyonSpire_Circuit_Text_Defeat10
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -192,6 +204,7 @@ HalcyonSpire_Circuit_EventScript_Fight11::
 	msgbox HalcyonSpire_Circuit_Text_Intro11, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MERIDIAN_SABLE
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick11  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MERIDIAN_SABLE, HalcyonSpire_Circuit_Text_Defeat11
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -201,6 +214,7 @@ HalcyonSpire_Circuit_EventScript_Fight12::
 	msgbox HalcyonSpire_Circuit_Text_Intro12, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MERIDIAN_MOIRA
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick12  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MERIDIAN_MOIRA, HalcyonSpire_Circuit_Text_Defeat12
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -210,6 +224,7 @@ HalcyonSpire_Circuit_EventScript_Fight13::
 	msgbox HalcyonSpire_Circuit_Text_Intro13, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MERIDIAN_VERA
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick13  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MERIDIAN_VERA, HalcyonSpire_Circuit_Text_Defeat13
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -219,6 +234,7 @@ HalcyonSpire_Circuit_EventScript_Fight14::
 	msgbox HalcyonSpire_Circuit_Text_Intro14, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_MERIDIAN_VARRICK
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick14  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_MERIDIAN_VARRICK, HalcyonSpire_Circuit_Text_Defeat14
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -228,6 +244,7 @@ HalcyonSpire_Circuit_EventScript_Fight15::
 	msgbox HalcyonSpire_Circuit_Text_Intro15, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_CIRCUIT_LIORA
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_Pick15  @ pick
 	special AshenCircuitRentalIn
 	trainerbattle_no_intro TRAINER_CIRCUIT_LIORA, HalcyonSpire_Circuit_Text_Defeat15
 	goto HalcyonSpire_Circuit_EventScript_After
@@ -252,6 +269,7 @@ HalcyonSpire_Circuit_EventScript_After::
 	goto_if_eq VAR_TEMP_7, 3, HalcyonSpire_Circuit_EventScript_GauntletWon
 	goto_if_eq VAR_TEMP_7, 2, HalcyonSpire_Circuit_EventScript_BestRental
 	goto_if_eq VAR_TEMP_7, 1, HalcyonSpire_Circuit_EventScript_BestDoubles
+	goto_if_eq VAR_TEMP_7, 4, HalcyonSpire_Circuit_EventScript_BestPick  @ pick
 	goto_if_le VAR_TEMP_2, VAR_CIRCUIT_BEST, HalcyonSpire_Circuit_EventScript_AfterBest
 	copyvar VAR_CIRCUIT_BEST, VAR_TEMP_2
 	goto HalcyonSpire_Circuit_EventScript_AfterBest
@@ -654,11 +672,13 @@ HalcyonSpire_Circuit_EventScript_Mode::
 	dynmultipush HalcyonSpire_Circuit_Text_Singles, 0
 	dynmultipush HalcyonSpire_Circuit_Text_Doubles, 1
 	dynmultipush HalcyonSpire_Circuit_Text_Rental, 2
+	dynmultipush HalcyonSpire_Circuit_Text_Pick, 4  @ pick
 	call_if_set FLAG_ASHEN_FINALE_DONE, HalcyonSpire_Circuit_EventScript_PushGauntlet
 	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HalcyonSpire_Circuit_EventScript_ModeEnd
 	goto_if_eq VAR_RESULT, 0, HalcyonSpire_Circuit_EventScript_ModeEnd
 	goto_if_eq VAR_RESULT, 2, HalcyonSpire_Circuit_EventScript_Rental
+	goto_if_eq VAR_RESULT, 4, HalcyonSpire_Circuit_EventScript_PickMode  @ pick
 	goto_if_eq VAR_RESULT, 3, HalcyonSpire_Circuit_EventScript_Gauntlet
 	special AshenCircuitCanDouble
 	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_Circuit_EventScript_NeedTwo
@@ -1592,3 +1612,105 @@ HalcyonSpire_Circuit_Text_CpBye:
 	.string "you are.$"
 
 @ <<< cpshop
+
+@ >>> circuit pick (tools/ashen/gen_circuit_pick.py)
+HalcyonSpire_Circuit_EventScript_PickMode::
+	special AshenCircuitCanPick
+	goto_if_eq VAR_RESULT, FALSE, HalcyonSpire_Circuit_EventScript_PickNeedSix
+	setvar VAR_TEMP_7, 4
+	buffernumberstring STR_VAR_1, VAR_CIRCUIT_BEST_PICK
+	msgbox HalcyonSpire_Circuit_Text_PickOn, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 4
+	return
+
+HalcyonSpire_Circuit_EventScript_PickNeedSix::
+	msgbox HalcyonSpire_Circuit_Text_PickNeedSix, MSGBOX_DEFAULT
+	setvar VAR_RESULT, MULTI_B_PRESSED
+	return
+
+HalcyonSpire_Circuit_EventScript_BestPick::
+	goto_if_le VAR_TEMP_2, VAR_CIRCUIT_BEST_PICK, HalcyonSpire_Circuit_EventScript_AfterBest
+	copyvar VAR_CIRCUIT_BEST_PICK, VAR_TEMP_2
+	goto HalcyonSpire_Circuit_EventScript_AfterBest
+
+HalcyonSpire_Circuit_EventScript_Pick0::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_DEX_REMATCH, HalcyonSpire_Circuit_Text_Defeat0
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick1::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_NADIA_REMATCH, HalcyonSpire_Circuit_Text_Defeat1
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick2::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_FERN_REMATCH, HalcyonSpire_Circuit_Text_Defeat2
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick3::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_BRAM_REMATCH, HalcyonSpire_Circuit_Text_Defeat3
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick4::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_VESPER_REMATCH, HalcyonSpire_Circuit_Text_Defeat4
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick5::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_OSRIC_REMATCH, HalcyonSpire_Circuit_Text_Defeat5
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick6::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_SKYE_REMATCH, HalcyonSpire_Circuit_Text_Defeat6
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick7::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_MARA_REMATCH, HalcyonSpire_Circuit_Text_Defeat7
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick8::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_ILSE_REMATCH, HalcyonSpire_Circuit_Text_Defeat8
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick9::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_CORIN_TINKATON_REMATCH, HalcyonSpire_Circuit_Text_Defeat9
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick9B::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_CORIN_CHANDELURE_REMATCH, HalcyonSpire_Circuit_Text_Defeat9
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick10::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_WREN_1, HalcyonSpire_Circuit_Text_Defeat10
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick11::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_MERIDIAN_SABLE, HalcyonSpire_Circuit_Text_Defeat11
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick12::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_MERIDIAN_MOIRA, HalcyonSpire_Circuit_Text_Defeat12
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick13::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_MERIDIAN_VERA, HalcyonSpire_Circuit_Text_Defeat13
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick14::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_MERIDIAN_VARRICK, HalcyonSpire_Circuit_Text_Defeat14
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_EventScript_Pick15::
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_CIRCUIT_LIORA, HalcyonSpire_Circuit_Text_Defeat15
+	goto HalcyonSpire_Circuit_EventScript_After
+
+HalcyonSpire_Circuit_Text_Pick:
+	.string "PICK THREE$"
+
+HalcyonSpire_Circuit_Text_PickOn:
+	.string "LIORA: Team sheets! You both bring\n"
+	.string "six, look over each other's, and\l"
+	.string "send out three.\p"
+	.string "Best streak so far: {STR_VAR_1}.$"
+
+HalcyonSpire_Circuit_Text_PickNeedSix:
+	.string "LIORA: PICK THREE is six against\n"
+	.string "six. Come back with a full team.$"
+@ <<< circuit pick

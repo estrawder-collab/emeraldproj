@@ -193,7 +193,7 @@ def add(name):
     const u16 gMonPalette_{N}[] = INCGFX_U16("graphics/pokemon/{F}/normal.pal", ".gbapal");
     const u32 gMonBackPic_{N}[] = INCGFX_U32("graphics/pokemon/{F}/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_{N}[] = INCGFX_U16("graphics/pokemon/{F}/shiny.pal", ".gbapal");
-    const u8 gMonIcon_{N}[] = INCGFX_U8("graphics/pokemon/{F}/icon.png", ".4bpp");
+    const u8 gMonIcon_{N}[] = INCGFX_U8("graphics/pokemon/{F}/icon.png", ".4bpp.rlfast");  // 1.18: icons are rl-fast compressed
 #if P_FOOTPRINTS
     const u8 gMonFootprint_{N}[] = INCGFX_U8("graphics/pokemon/{F}/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS

@@ -179,7 +179,7 @@ GFX = '''
     const u16 gMonPalette_Mournaven[] = INCGFX_U16("graphics/pokemon/mournaven/normal.pal", ".gbapal");
     const u32 gMonBackPic_Mournaven[] = INCGFX_U32("graphics/pokemon/mournaven/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Mournaven[] = INCGFX_U16("graphics/pokemon/mournaven/shiny.pal", ".gbapal");
-    const u8 gMonIcon_Mournaven[] = INCGFX_U8("graphics/pokemon/mournaven/icon.png", ".4bpp");
+    const u8 gMonIcon_Mournaven[] = INCGFX_U8("graphics/pokemon/mournaven/icon.png", ".4bpp.rlfast");  // 1.18: icons are rl-fast compressed
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Mournaven[] = INCGFX_U8("graphics/pokemon/mournaven/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS

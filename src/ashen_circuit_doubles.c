@@ -25,3 +25,16 @@ void AshenCircuitCanDouble(void)
     }
     gSpecialVar_Result = (n >= 2);
 }
+
+// Ashen Requiem: the Circuit's PICK THREE mode (Bring X Pick Y, gen_circuit_pick.py) needs six POKeMON, no eggs
+void AshenCircuitCanPick(void)
+{
+    u32 i, n = 0;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG))
+            n++;
+    }
+    gSpecialVar_Result = (n >= PARTY_SIZE);
+}
