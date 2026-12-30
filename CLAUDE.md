@@ -1557,6 +1557,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   save, so it reads FAIL on another save; the report itself was right); no wild-battle fixture. A story-39 save from an
   earlier build loads. Kit = bps, START HERE.txt, guide + passwords PDFs, checklist .xlsx (438 lines), Bug Reporter.
   Not sent to testers.
+- Tester kit Build 47 REBUILT A SIXTH TIME (30 Dec 2026) = release ROM of commit 568a3b0b (SHA-1
+  a3cca86ced86ba19c70c4cdad4e7fb4eb2796a0f, 96.18% of 32 MB): the kit before + map sprites in their battle pictures'
+  colours, the sprite-colour / night / DexNav / Nadia's-gates fixes, MON TOOLS Add items, the battle gimmicks in the
+  story + BATTLE FILE page, and the Mega / Gigantamax forms. Patch AshenRequiem.bps 26,557,010 bytes (make_bps.py with
+  the real clean base, `--apply` gives the ROM byte for byte). tools/ashen/AshenReport.lua = the kit's file. kitcheck
+  in the real mGBA 0.10.2: the report is right, the field check reads FAIL only because dale.sav is the postgame save
+  (as on 28 Dec); BizHawk was NOT re-run (the workspace's BizHawk install and the `tester` user are gone). A save of the
+  28 Dec kit ROM loads (headless, party intact). Checklist 456 lines (18 new, the five COVERAGE / BASE / summary lines
+  now name the BATTLE FILE); guide, changelog's Build 47 section and START HERE.txt updated; passwords PDF unchanged.
+  Kit folder /home/claude/kit48. Not sent to testers.
 - Bug reporter: BizHawk 2.9.1 (run as the user `tester`, with a wild-battle fixture made by that version) passes all
   six kitcheck checks with the Build 47 kit's AshenReport.lua (25 Dec 2026; tools/ashen/realemu/README.md). The
   checklist's "Not bugs" tab names the SIGNAL FLARE in its Fly line now.
