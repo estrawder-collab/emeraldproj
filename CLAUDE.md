@@ -1598,6 +1598,36 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   AshenReport.lua "Build 48"; kitcheck mGBA 0.10.2: report right (the field check names the old Old Rail Bridge save, so
   it reads FAIL on dale.sav as before); BizHawk not run (no install in the workspace). Checklist 461 lines (5 engine
   lines), changelog Build 48 section, guide, START HERE. Kit folder /home/claude/kit49. Sent to the owner (v71 = dev ROM).
+  BUG IN IT (found 30 Dec, fixed in f54e3e21): a Cinderhall species' menu icon (party, PC, team sheet) stops the dev ROM
+  on a decompress error and is garbage in the release ROM (see 1.18 FEATURES below). Rebuild the kit.
+- Done: 1.18 FEATURES (30 Dec 2026). The owner kept Battle Info OFF. ROCK SMASH LOOT: OW_ROCK_SMASH_ITEMS GEN_4, chance
+  25%, our table in src/data/rock_smash_items.h (Hard Stone, Revive, Charcoal, Heart Scale, Max Ether, Dim Ash Candy, Star
+  Piece, Nugget); `tools/ashen/gen_slag.py` (re-runnable) puts 11 slag lumps (breakable rocks, no flag: back on every load)
+  on open ground in the Glassfields, the Kiln, the Furnace Tunnels, the Old Highway, each with
+  `rock_smash_item_table: ROCK_SMASH_ITEM_TABLE_DEFAULT` (without a table the engine asserts: dev builds stop). HETTY'S
+  SEAM (`tools/ashen/gen_seam.py`): bg sign Glassfields 28,84 opens expansion's mining minigame (special StartMining) once
+  a day from story 12, FLAG_DAILY_ASHEN_SEAM 0x93C; the start menu's daily list has a fourth column (window 17 wide, columns
+  33 px). PICK THREE (`tools/ashen/gen_circuit_pick.py`, run after the other circuit generators; `gen_bxpy_theme.py` =
+  the team-sheet screen's colours): LIORA's fifth mode, VAR_TEMP_7 = 4, every bout `bringxpicky BXPY_BATTLE_SINGLE, 6, 3`
+  (needs six POKeMON: special AshenCircuitCanPick), best streak VAR_CIRCUIT_BEST_PICK = VAR_JAGGED_PASS_STATE (0x40C8,
+  only vanilla Jagged Pass used it); B_FLAG_BXPY = FLAG_ASHEN_BXPY 0x93D (a daily-range slot: set only for one battle),
+  clauses off, BXPY_RETAIN_CHANGES FALSE (the party is as it was after each bout), MUS_ASHEN_CIRCUIT. The weather indicator
+  (B_SHOW_WEATHER_INDICATOR) was already on. MAKE_AUTO_UPDATE_ACTIVE FALSE. FIX: 1.18 draws POKeMON menu icons rl-fast
+  compressed (".4bpp.rlfast"); our species' icons were raw ".4bpp" (add_species.py writes .rlfast now; upstream's Staraptor
+  Mega too). hl `script 6` = the mining minigame.
+- Done: THE BREEDERS' PRESERVE, postgame Safari Zone (`tools/ashen/gen_preserve.py`, re-runnable; NOT gen_safari.py, which
+  is the Photo Safari). From story 39 Withered Walk's farmhouse door (38,5; new door metatile 0x260 in
+  gTileset_WitheredWalk set by WitheredWalk_OnLoad, warp 0) leads to WitheredWalk_Preserve: WARDEN MAGGIE (Granny Fay's
+  granddaughter) 6,3, fee 2000 = 30 SAFARI BALLS + 600 steps, SAFARI_EVENT_ASHEN in src/data/safaris.h (FRLG BAIT / ROCK,
+  catch x1.5, noEscape, a whiteout ends at the gate; exit warp = the gate's warp 0; gate OnFrame handles
+  VAR_SAFARI_WARP_STATE). Three 40x30 grounds on General pieces (gTileset_Fortree secondary), untinted:
+  SafariPreserve_Meadow (arrive 19,25; KEEPER ABE 20,26 = safari_exit), _Wildwood (up), _Lakeside (right; lake, RAFT, all
+  rods). Wild tables = species nowhere else in Cinderhall (the 27 starters, pseudo-legends' first stages, regional forms,
+  babies; lv 52-59) + a DexNav hidden row each. Six new Cinderhall species are being drawn for it (see the species notes).
+  FIX (expansion 1.18.0 bug): EnterSafariMode set the step counter as the failure block of an assertf, so every safari
+  started at 0 steps and wrapped to 65535; the Signal Flare is refused in a no-escape safari (AshenCanUseSignalFlare).
+  Saving is off in a safari (OW_ALLOW_SAFARI_SAVING FALSE). Headless: door, fee, BAIT / ROCK battle, steps, time up,
+  keeper exit.
 - Bug reporter: BizHawk 2.9.1 (run as the user `tester`, with a wild-battle fixture made by that version) passes all
   six kitcheck checks with the Build 47 kit's AshenReport.lua (25 Dec 2026; tools/ashen/realemu/README.md). The
   checklist's "Not bugs" tab names the SIGNAL FLARE in its Fly line now.
