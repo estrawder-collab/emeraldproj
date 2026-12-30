@@ -125,6 +125,9 @@ def compare(ref, cur):
                 new = [f for f in cb['fields'] if off <= f[0] < off + size and not (f[0] == off and f[2] > size)]
                 note.append('%s: free bytes 0x%X-0x%X (%s) now hold: %s' % (b, off, off + size - 1, leaf, ', '.join('%s (%d)' % (f[1].rsplit('.', 1)[-1], f[2]) for f in new) or 'nothing named'))
                 continue
+            if hits and (typ.startswith('enum ') or hits[0][4].startswith('enum ')):
+                # same offset, size and bits, only the C type's name (u8 -> enum MoveSlot in expansion 1.18): the bytes read the same
+                note.append('%s: %s same bits, type %s -> %s' % (b, path, typ, hits[0][4])); continue
             if hits: err.append('%s: %s changed type: %s -> %s' % (b, path, typ, hits[0][4]))
             else:
                 moved = [f for f in cb['fields'] if f[1] == path]

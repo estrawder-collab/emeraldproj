@@ -149,8 +149,12 @@ EventSnippet_TrainerApproach::
 	return
 
 EventSnippet_RevealTrainer::
+	@ Ashen Requiem: a battle a story scene starts has no talked-to object (VAR_LAST_TALKED 0); since expansion 1.18
+	@ applymovement on a missing object stops a debug build, so skip the reveal there
+	goto_if_eq VAR_LAST_TALKED, LOCALID_NONE, EventSnippet_RevealTrainerEnd
 	applymovement VAR_LAST_TALKED, Movement_RevealTrainer
 	waitmovement 0
+EventSnippet_RevealTrainerEnd:
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	return
 

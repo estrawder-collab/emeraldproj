@@ -1286,7 +1286,9 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
 
     if (TryGetObjectEventIdByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId))
     {
-        errorf("Trying to apply movement for local id %d on current map but no object found", localId);
+        // Ashen Requiem: scenes move people who may not be spawned yet (off screen); 1.17 skipped them quietly, so log
+        // it instead of stopping a debug build (a release build skips the check either way)
+        DebugPrintf("Trying to apply movement for local id %d on current map but no object found", localId);
         return FALSE;
     }
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
@@ -1321,7 +1323,7 @@ bool8 ScrCmd_applymovementat(struct ScriptContext *ctx)
 
     if (TryGetObjectEventIdByLocalIdAndMap(localId, mapNum, mapGroup, &objectEventId))
     {
-        errorf("Trying to apply movement for local id %d on map %d but no object found", localId, (mapNum | mapGroup << 8));
+        DebugPrintf("Trying to apply movement for local id %d on map %d but no object found", localId, (mapNum | mapGroup << 8)); // Ashen Requiem: as above
         return FALSE;
     }
 

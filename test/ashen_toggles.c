@@ -11,10 +11,9 @@
 // game: they load a map.) Since expansion 1.18.0 the FireRed names are 0 in an Emerald build and the engine no longer
 // clears that var; the second test keeps watching the resets.
 
-TEST("Ashen toggles: the number is not FireRed's Safari gate scene by accident")
+TEST("Ashen toggles: the number is not the Safari warp state by accident")
 {
     EXPECT_EQ(VAR_ASHEN_TOGGLES, 0x406E);
-    EXPECT(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE != VAR_ASHEN_TOGGLES);
     EXPECT(VAR_SAFARI_WARP_STATE != VAR_ASHEN_TOGGLES);
     EXPECT_EQ(IS_FRLG, 0);
 }
