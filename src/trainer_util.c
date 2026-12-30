@@ -97,8 +97,7 @@ bool32 SetCorrectAbilityNum(struct Pokemon *mon, enum Species species, enum Abil
 void MakeTrainerGenerator(struct TrainerGenerator *trainerGen, const struct Trainer *trainer)
 {
     trainerGen->gender = trainer->gender;
-    if (trainer->aiFlags & AI_FLAG_SMART_TERA)
-        trainerGen->smartTera = TRUE;
+    trainerGen->smartTera = (trainer->aiFlags & AI_FLAG_SMART_TERA) != 0; // Ashen Requiem: set either way (a partner's generator is on the stack)
     trainerGen->isFrontier = FALSE;
     StringCopyN(trainerGen->name, trainer->trainerName, TRAINER_NAME_LENGTH + 1);
     trainerGen->trainerClass = trainer->trainerClass;
@@ -110,8 +109,7 @@ void MakePartnerGenerator(struct TrainerGenerator *trainerGen, const struct Trai
 {
     u32 otID;
     trainerGen->gender = partner->gender;
-    if (partner->aiFlags & AI_FLAG_SMART_TERA)
-        trainerGen->smartTera = TRUE;
+    trainerGen->smartTera = (partner->aiFlags & AI_FLAG_SMART_TERA) != 0; // Ashen Requiem: see MakeTrainerGenerator
     trainerGen->isFrontier = FALSE;
     StringCopyN(trainerGen->name, partner->trainerName, TRAINER_NAME_LENGTH + 1);
     trainerGen->trainerClass = partner->trainerClass;
@@ -214,7 +212,8 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
         data = trainerMon->teraType;
         SetMonData(mon, MON_DATA_TERA_TYPE, &data);
     }
-    else if (!trainer->smartTera)
+    else // Ashen Requiem: only a POKeMON with a "Tera Type:" line Terastallizes (AI_FLAG_SMART_TRAINER includes SMART_TERA,
+         // which used to leave every smart trainer's POKeMON its natural Tera type: Bram's Magcargo, Dec 2026)
     {
         data = TYPE_MYSTERY;
         SetMonData(mon, MON_DATA_TERA_TYPE, &data);

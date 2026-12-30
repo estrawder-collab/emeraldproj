@@ -732,6 +732,57 @@ static bool32 CanSelectBattler(enum MoveTarget target)
     return FALSE;
 }
 
+// Ashen Requiem: the player carries the MEGA RING, Z-POWER RING, DYNAMAX BAND and TERA ORB at once, but the engine
+// picks only the first gimmick that can be used (AssignUsableGimmicks). These let START move on to the next one.
+static bool32 AshenPlayerGimmickReady(enum BattlerId battler, enum Gimmick gimmick, struct ChooseMoveStruct *moveInfo)
+{
+    if (!CanActivateGimmick(battler, gimmick) || HasTrainerUsedGimmick(battler, gimmick))
+        return FALSE;
+    if (gimmick == GIMMICK_Z_MOVE && GetUsableZMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]) == MOVE_NONE)
+        return FALSE;
+    return TRUE;
+}
+
+static void AshenSwapGimmickTrigger(enum BattlerId battler, enum Gimmick gimmick, u32 anim)
+{
+    gBattleStruct->gimmick.usableGimmick[battler] = gimmick;
+    DestroyGimmickTriggerSprite();
+    CreateGimmickTriggerSprite(battler);
+    if (gBattleStruct->gimmick.triggerSpriteId != 0xFF)
+        ChangeGimmickTriggerSprite(gBattleStruct->gimmick.triggerSpriteId, anim);
+}
+
+static bool32 AshenNextPlayerGimmick(enum BattlerId battler, struct ChooseMoveStruct *moveInfo)
+{
+    enum Gimmick g;
+
+    for (g = gBattleStruct->gimmick.usableGimmick[battler] + 1; g < GIMMICKS_COUNT; g++)
+    {
+        if (AshenPlayerGimmickReady(battler, g, moveInfo))
+        {
+            AshenSwapGimmickTrigger(battler, g, TRUE);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// back to the first gimmick that can be used, so the next START starts the round again
+static void AshenFirstPlayerGimmick(enum BattlerId battler)
+{
+    enum Gimmick g;
+
+    for (g = 0; g < GIMMICKS_COUNT; g++)
+    {
+        if (CanActivateGimmick(battler, g) && !HasTrainerUsedGimmick(battler, g))
+        {
+            if (g != gBattleStruct->gimmick.usableGimmick[battler])
+                AshenSwapGimmickTrigger(battler, g, FALSE);
+            return;
+        }
+    }
+}
+
 void HandleInputChooseMove(enum BattlerId battler)
 {
     u32 canSelectTarget = 0;
@@ -965,12 +1016,21 @@ void HandleInputChooseMove(enum BattlerId battler)
     }
     else if (JOY_NEW(START_BUTTON))
     {
-        if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE
+        // Ashen Requiem: with more than one gimmick at hand (the player has all four), START steps through them:
+        // off -> the first one -> the next one ... -> off
+        if (gBattleStruct->gimmick.playerSelect && AshenNextPlayerGimmick(battler, moveInfo))
+        {
+            ReloadMoveNames(battler);
+            PlaySE(SE_SELECT);
+        }
+        else if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE
             && !HasTrainerUsedGimmick(battler, gBattleStruct->gimmick.usableGimmick[battler])
             && !(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE
                  && GetUsableZMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]) == MOVE_NONE))
         {
             gBattleStruct->gimmick.playerSelect ^= 1;
+            if (!gBattleStruct->gimmick.playerSelect)
+                AshenFirstPlayerGimmick(battler);
             ReloadMoveNames(battler);
             ChangeGimmickTriggerSprite(gBattleStruct->gimmick.triggerSpriteId, gBattleStruct->gimmick.playerSelect);
             PlaySE(SE_SELECT);

@@ -1001,6 +1001,13 @@ void ItemUseOutOfBattle_DynamaxCandy(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+// Ashen Requiem: MAX SOUP (party_menu.c ItemUseCB_AshenMaxSoup)
+void ItemUseOutOfBattle_MaxSoup(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_AshenMaxSoup;
+    SetUpItemUseCallback(taskId);
+}
+
 void ItemUseOutOfBattle_TMHM(u8 taskId)
 {
     if (GetItemTMHMIndex(gSpecialVar_ItemId) > NUM_TECHNICAL_MACHINES)

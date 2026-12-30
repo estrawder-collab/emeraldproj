@@ -30,10 +30,12 @@ TheKiln_EventScript_Wren::
 
 TheKiln_EventScript_WrenManifest::
 	msgbox TheKiln_Text_WrenManifest, MSGBOX_DEFAULT
+	call EventScript_AshenGiveBand   @ Dec 2026: Voss's bag
 	release
 	end
 
 TheKiln_EventScript_WrenAfterBadge::
+	call EventScript_AshenGiveBand   @ Dec 2026: Voss's bag
 	msgbox TheKiln_Text_WrenAfterBadge, MSGBOX_DEFAULT
 	release
 	end

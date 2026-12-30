@@ -2062,7 +2062,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Dynamax Candy"),
         .pluralName = ITEM_PLURAL_NAME("Dynamax Candies"),
-        .price = 0,
+        .price = 3000,
         .description = COMPOUND_STRING(
             "Raises the Dynamax\n"
             "Level of a single\n"
@@ -16520,6 +16520,22 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_BoxLink,
         .iconPic = gItemIcon_AshenBoxLink,
         .iconPalette = gItemIconPalette_AshenBoxLink,
+    },
+
+    [ITEM_MAX_SOUP] =
+    {
+        .name = ITEM_NAME("Max Soup"),
+        .price = 8000,
+        .description = COMPOUND_STRING(
+            "Core-stewed Max\n"
+            "Mushrooms. Wakes or\n"
+            "stills Gigantamax."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_LEVEL_UP_ITEM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_MaxSoup,
+        .iconPic = gItemIcon_MaxMushrooms,
+        .iconPalette = gItemIconPalette_MaxMushrooms,
     },
 };
 

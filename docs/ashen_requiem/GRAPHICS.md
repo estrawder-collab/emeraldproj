@@ -78,7 +78,8 @@ vanilla file, so re-running them doesn't stack changes.
   (ink + parchment fill), `gen_battle_menu.py`, `gen_battle_hud.py` (HP boxes), `gen_dex_screens.py`, `gen_box_wallpapers.py`,
   `gen_party_bg.py` (charred-ash pattern, also behind the move relearner and the egg hatch), `gen_stat_editor_theme.py`,
   `gen_screen_polish.py` (berry tag, summary fills), `gen_map_popups.py`, `gen_mugshots.py` (VS bands), `gen_transitions.py`,
-  `gen_type_icons.py`, `gen_item_icons.py` (24x24 icons drawn from shapes), `gen_badges.py`, `gen_title.py`.
+  `gen_type_icons.py`, `gen_item_icons.py` (24x24 icons drawn from shapes), `gen_badges.py`, `gen_title.py`,
+  `gen_summary_kit_page.py` (the summary's BATTLE FILE page tilemap, cut from the MOVES page's).
 - **World**: town/route generators (`gen_saltgate.py`, `gen_rustline.py`, ...), `gen_ruins.py` -> `gen_boards.py` ->
   `gen_scars.py` (wrecked buildings, boarded doors, burn scars), `gen_window_lights.py` (lit windows + street lamps),
   `gen_halcyon_logo.py` -> `gen_roof_colors.py` -> `gen_house_weather.py` -> `gen_gym_exterior.py`, `gen_gym_statues.py`

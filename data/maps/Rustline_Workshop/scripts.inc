@@ -25,15 +25,18 @@ Rustline_Workshop_EventScript_WrenEnd::
 Rustline_Workshop_EventScript_WrenAfterDepot::
 	special BufferPlayerSurname
 	msgbox Rustline_Workshop_Text_WrenAfterDepot, MSGBOX_DEFAULT
+	call EventScript_AshenGiveRings   @ Dec 2026: the HALCYON field kit
 	release
 	end
 
 Rustline_Workshop_EventScript_WrenAfterBadge::
+	call EventScript_AshenGiveRings   @ Dec 2026: the HALCYON field kit
 	msgbox Rustline_Workshop_Text_WrenAfterBadge, MSGBOX_DEFAULT
 	release
 	end
 
 Rustline_Workshop_EventScript_Uncle::
+	call EventScript_AshenUncleGimmicks   @ Dec 2026: HALCYON kit for saves that missed Wren
 	call_if_ge VAR_ASHEN_STORY, 7, Rustline_Workshop_EventScript_TryGiveBike   @ bike
 	goto_if_ge VAR_ASHEN_STORY, 39, EventScript_AshenShuttleUncle   @ shuttle
 	msgbox Rustline_Workshop_Text_Uncle, MSGBOX_NPC

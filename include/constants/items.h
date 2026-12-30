@@ -1087,6 +1087,7 @@ enum __attribute__((packed)) Item
     ITEM_REPEL_CENSER = 898, // Ashen Requiem: endless repel toggle (round 23, VAR_ASHEN_TOGGLES bit 1)
     ITEM_MINERS_LINE = 899, // Ashen Requiem: reusable Escape Rope (round 24, Bram after badge 4)
     ITEM_BOX_LINK = 900, // Ashen Requiem: PC storage anywhere (round 32, the landlady)
+    ITEM_MAX_SOUP = 901, // Ashen Requiem: gives / takes away the Gigantamax factor (Dec 2026)
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

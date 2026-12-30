@@ -825,7 +825,19 @@ const u8 *GetItemName(enum Item itemId)
 
 u32 GetItemPrice(enum Item itemId)
 {
-    return gItemsInfo[SanitizeItemId(itemId)].price;
+    u32 price = gItemsInfo[SanitizeItemId(itemId)].price;
+
+    // Ashen Requiem: Mega Stones and Z-Crystals are sold at HALCYON surplus stalls (expansion gives them no price)
+    if (price == 0)
+    {
+        switch (gItemsInfo[SanitizeItemId(itemId)].sortType)
+        {
+        case ITEM_TYPE_MEGA_STONE: return 6000;
+        case ITEM_TYPE_Z_CRYSTAL:  return 4000;
+        default: break;
+        }
+    }
+    return price;
 }
 
 static bool32 DoesItemHavePluralName(enum Item itemId)

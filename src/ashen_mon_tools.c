@@ -653,6 +653,10 @@ static bool32 KeyItemEarned(enum Item item)
     case ITEM_OVAL_CHARM:      return (VarGet(VAR_ASHEN_TOGGLES) >> 3) & 1;
     case ITEM_SHINY_CHARM:     return FlagGet(FLAG_ASHEN_FINALE_DONE) || FlagGet(FLAG_ASHEN_PW_GOT_SHINY_CHARM);
     case ITEM_EXP_SHARE:       return FlagGet(FLAG_ASHEN_PW_GOT_EXP_SHARE);
+    case ITEM_MEGA_RING:
+    case ITEM_Z_POWER_RING:    return story >= 6;    // Wren, Rustline (data/scripts/ashen_gimmicks.inc)
+    case ITEM_TERA_ORB:
+    case ITEM_DYNAMAX_BAND:    return story >= 14;   // Wren, the Kiln
     default:                   return FALSE;
     }
 }

@@ -84,7 +84,8 @@ bool32 CanDynamax(enum BattlerId battler)
     {
         if (!CheckBagHasItem(ITEM_DYNAMAX_BAND, 1))
             return FALSE;
-        if (B_FLAG_DYNAMAX_BATTLE == 0 || (B_FLAG_DYNAMAX_BATTLE != 0 && !FlagGet(B_FLAG_DYNAMAX_BATTLE)))
+        // Ashen Requiem: the DYNAMAX BAND alone turns it on (no B_FLAG_DYNAMAX_BATTLE flag is set aside for it)
+        if (B_FLAG_DYNAMAX_BATTLE != 0 && !FlagGet(B_FLAG_DYNAMAX_BATTLE))
             return FALSE;
     }
 

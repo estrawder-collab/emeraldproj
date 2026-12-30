@@ -1051,7 +1051,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   8-13, done 14, started 15. LEDGER case 26. gen_cafe.py no longer re-places MARGO in Lanternrow (she lives in the cafe).
   Headless: EVOLVE by level (Charmander 40) and by Thunder Stone (Pikachu, YES/NO, back to the party menu), the whole recipe
   round (var 0xff3f, menu shows the three new dishes, CINDER TEA bought = meal type 5), field notes cap, a hall sign read.
-- Done: ROUND 36 (Dec 2026). COVERAGE CALCULATOR (like the IronMON tracker's; pokemon_summary_screen.c AshenShowCoverage /
+- Done: ROUND 36 (Dec 2026; MOVED to the BATTLE FILE page, see BATTLE GIMMICKS). COVERAGE CALCULATOR (like the IronMON tracker's; pokemon_summary_screen.c AshenShowCoverage /
   AshenCoverageCompute / AshenDrawCoverageList): SELECT on the battle moves page (hint "SELECT COVERAGE" on the DESCRIPTION
   bar = sPageMovesTemplate[PSS_DATA_WINDOW_MOVE_ASHEN_HINT], 11x2 at 18,13, baseBlock 700) lays a 20x9 window (10,4,
   baseBlock 823, palette 7 like the BASE view) over the move list: for every POKeMON (FULLY EVOLVED by default, A = EVERY
@@ -1236,6 +1236,32 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).
   Only metatile ids change (collision kept). In this tileset 204 is a PLAQUE, not a corner: a wall block's left top end
   stays open, its right one gets 207.
+- Done: BATTLE GIMMICKS + THE BATTLE FILE PAGE (Dec 2026). STORY: the four gimmicks are HALCYON field kit WREN lifts
+  (data/scripts/ashen_gimmicks.inc): MEGA RING + Z-POWER RING + a Z-Crystal by starter (Ghostium / Poisonium / Fairium) +
+  Normalium Z from Wren in the Rustline workshop after the depot (story 6, before Nadia's gym), TERA ORB + DYNAMAX BAND +
+  Dynamax Candy x3 + MAX SOUP from Wren in the Kiln after Voss (story 14, before Bram's gym); Wren's UNCLE gives whatever a
+  later save is missing (EventScript_AshenUncleGimmicks). Dynamax needs only the band (battle_dynamax.c gate),
+  B_TERA_ORB_ALWAYS_CHARGED TRUE. KeyItemEarned lists the four for MON TOOLS. START in the FIGHT menu steps through every
+  gimmick that can be used (off -> Mega / Z / Dynamax / Tera -> off; AshenNextPlayerGimmick, battle_controller_player.c:
+  the engine itself only offers the first one). MAX SOUP = ITEM_MAX_SOUP 901 (Max Mushrooms icon, ItemUseCB_AshenMaxSoup:
+  toggles the Gigantamax factor of a species with a G-Max form). Dynamax Candy ¥3000; Mega Stones ¥6000 and Z-Crystals
+  ¥4000 (GetItemPrice fallback, item.c). The Lanternrow stall's clerk asks SUPPLIES / HALCYON SURPLUS (candy, soup, 18
+  crystals, 82 non-legendary Mega Stones). TRAINERS: `tools/ashen/gen_gimmick_teams.py` (re-runnable, `--check`; RUN IT
+  AFTER ANY TRAINER GENERATOR, after gen_newcomer_teams.py): one gimmick a fight for each leader from Nadia on (story +
+  rematch), Corin (Tera Lanternrow, Mega Houndoom tower, Dynamax Tyranitar rim, Mega Tyranitar postgame), Calloway (Mega
+  Metagross), Ilse (Mega Lucario / rematch Garchomp), the Elites (Mega Absol / Gengar / Abomasnow / Salamence) and Aurel
+  (Dynamax Magnezone); a Z holder is checked for a move of its type. FIX: AI_FLAG_SMART_TRAINER includes SMART_TERA, which
+  left every smart trainer's POKeMON its natural Tera type, so leaders Terastallized at random (Bram's Magcargo); a trainer
+  POKeMON Terastallizes only with a "Tera Type:" line now (trainer_util.c). SUMMARY: CONDITION and MOVES are vanilla again
+  (P_SUMMARY_SCREEN_IV_EV_INFO FALSE, no SELECT coverage, no move overview). Page 4 = BATTLE FILE (the hidden CONTEST
+  MOVES slot, IS_ASHEN_KIT_PAGE; tilemap graphics/summary_screen/page_ashen_kit.bin from tools/ashen/gen_summary_kit_page.py):
+  A cycles KIT (Dynamax Level pips, Gigantamax, Tera type, Mega stone, held Z-Crystal + the move it powers) / IVs (+ Hidden
+  Power type) / EVs / BASE (+ EV yield) / MOVES (pow, acc, category, contact, priority beside the type icons) / COVERAGE
+  (SELECT = fully evolved / every / team, START = abilities, L/R = bucket; list in the bottom box). Other views put two
+  NOTES lines in the bottom box. Windows: view = sAshenCovWindow (823-1002), bottom box = windowIds[2] (617), header bars =
+  windowIds[4] / [5] (722 / 760). Not reachable in SELECT_MOVE mode (max page = MOVES) or while moving moves.
+  Headless: both hand-outs and the uncle path, a wild battle cycling Dynamax -> Tera -> off -> Tera (Terastallized), Bram's
+  G-Max Centiskorch (no stray Tera), Max Soup on and off, the BATTLE FILE views on two POKeMON.
 - Done: GRAPHICS NOTES (Dec 2026): docs/ashen_requiem/GRAPHICS.md = the short art-only version of these notes (look and
   colours, GBA size/palette rules, tints and day/night, palette tags in use, which generator owns which art, run-order
   rules, bringing in AI-tool art), about 8 KB so it fits in a paste. Keep it in step when art conventions change.

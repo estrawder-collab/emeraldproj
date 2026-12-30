@@ -720,7 +720,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Ice Beam
 - Nasty Plot
 
-Metagross @ Sitrus Berry
+Metagross @ Metagrossite
 Level: 61
 Ability: Clear Body
 Nature: Adamant
@@ -798,7 +798,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Ice Fang
 - Dragon Dance
 
-Lucario @ Life Orb
+Lucario @ Lucarionite
 Level: 66
 Ability: Inner Focus
 Nature: Modest
@@ -907,6 +907,7 @@ Ability: No Guard
 Nature: Brave
 EVs: 252 HP / 252 Atk / 6 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Tera Type: Ghost
 - Poltergeist
 - High Horsepower
 - Ice Punch
@@ -3769,7 +3770,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Spirit Break
 - Thunder Wave
 
-Absol @ Dim Core Shard
+Absol @ Absolite
 Level: 87
 Ability: Super Luck
 Nature: Adamant
@@ -4040,7 +4041,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Stone Edge
 
-Salamence @ Dim Core Shard
+Salamence @ Salamencite
 Level: 88
 Ability: Intimidate
 Nature: Adamant
@@ -5648,7 +5649,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Protect
 - Psychic Fangs
 
-Absol @ Scope Lens
+Absol @ Absolite
 Level: 71
 Ability: Super Luck
 Nature: Jolly
@@ -5690,7 +5691,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Spikes
 - Destiny Bond
 
-Gengar @ Life Orb
+Gengar @ Gengarite
 Level: 71
 Ability: Cursed Body
 Nature: Timid
@@ -5742,7 +5743,7 @@ Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
 
-Abomasnow @ Light Clay
+Abomasnow @ Abomasite
 Level: 72
 Ability: Snow Warning
 Nature: Quiet
@@ -5844,7 +5845,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Earthquake
 - Dragon Dance
 
-Salamence @ Life Orb
+Salamence @ Salamencite
 Level: 74
 Ability: Intimidate
 Nature: Modest
@@ -7389,6 +7390,7 @@ Ability: Sturdy
 Nature: Modest
 EVs: 252 HP / 252 SpA / 6 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 - Thunderbolt
 - Flash Cannon
 - Body Press
@@ -7677,7 +7679,7 @@ Music: Elite Four
 Double Battle: No
 AI: Smart Trainer
 
-Abomasnow @ Light Clay
+Abomasnow @ Abomasite
 Level: 86
 Ability: Snow Warning
 Nature: Modest
@@ -8597,7 +8599,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Headbutt
 - Stun Spore
 
-Lilligant-Hisui @ Miracle Seed
+Lilligant-Hisui @ Grassium Z
 Level: 26
 Ability: Leaf Guard
 Nature: Jolly
@@ -9616,7 +9618,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 - Will-O-Wisp
 
-Gengar @ Life Orb
+Gengar @ Gengarite
 Level: 86
 Ability: Cursed Body
 Nature: Timid
@@ -10920,6 +10922,7 @@ Ability: Mold Breaker
 Nature: Adamant
 EVs: 252 HP / 252 Atk / 6 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Tera Type: Fairy
 - Gigaton Hammer
 - Play Rough
 - Knock Off
@@ -11096,7 +11099,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Recover
 - Haze
 
-Garchomp @ Choice Scarf
+Garchomp @ Garchompite
 Level: 84
 Ability: Rough Skin
 Nature: Jolly
@@ -11155,6 +11158,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Tinkatuff @ Sitrus Berry
 Level: 35
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Tera Type: Fairy
 - Brutal Swing
 - Metal Claw
 - Fairy Wind
@@ -11179,7 +11183,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Haze
 - Sucker Punch
 
-Houndoom @ Charcoal
+Houndoom @ Houndoominite
 Level: 40
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Flamethrower
@@ -11273,7 +11277,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Knock Off
 - Swords Dance
 
-Tyranitar @ Leftovers
+Tyranitar @ Tyranitarite
 Level: 85
 Ability: Sand Stream
 Nature: Adamant
@@ -11322,6 +11326,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Lampent @ Sitrus Berry
 Level: 35
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Tera Type: Ghost
 - Flame Burst
 - Hex
 - Will-O-Wisp
@@ -11346,7 +11351,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Haze
 - Sucker Punch
 
-Houndoom @ Charcoal
+Houndoom @ Houndoominite
 Level: 40
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Flamethrower
@@ -11440,7 +11445,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Energy Ball
 - Trick
 
-Tyranitar @ Leftovers
+Tyranitar @ Tyranitarite
 Level: 85
 Ability: Sand Stream
 Nature: Adamant
@@ -11609,6 +11614,8 @@ Ability: Steam Engine
 Nature: Quiet
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Def / 6 SpD
+Gigantamax: Yes
+Dynamax Level: 10
 - Heat Wave
 - Rapid Spin
 - Will-O-Wisp
@@ -11710,7 +11717,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
 - Earthquake
 - Trick Room
 
-Golurk @ Molten Core Shard
+Golurk @ Golurkite
 Level: 83
 Ability: No Guard
 Nature: Brave
@@ -11755,7 +11762,7 @@ EVs: 252 SpA / 252 Spe / 6 HP
 - Volt Switch
 - Body Press
 
-Scizor @ Choice Band
+Scizor @ Scizorite
 Level: 79
 Ability: Technician
 Nature: Adamant
@@ -11822,7 +11829,7 @@ EVs: 252 SpA / 252 Spe / 6 HP
 - Psychic
 - Quiver Dance
 
-Medicham @ Choice Band
+Medicham @ Medichamite
 Level: 80
 Ability: Pure Power
 Nature: Jolly
@@ -11946,6 +11953,8 @@ Ability: Mirror Armor
 Nature: Impish
 EVs: 252 HP / 6 Atk / 252 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Gigantamax: Yes
+Dynamax Level: 10
 - Brave Bird
 - Body Press
 - Iron Defense
@@ -12007,7 +12016,7 @@ EVs: 252 Atk / 252 Spe / 6 HP
 - Rock Tomb
 - Spore
 
-Venusaur @ Dim Rad Stim
+Venusaur @ Venusaurite
 Level: 80
 Ability: Chlorophyll
 Nature: Modest
@@ -12099,6 +12108,8 @@ Ability: Punk Rock
 Nature: Modest
 EVs: 252 SpA / 252 Spe / 6 HP
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Gigantamax: Yes
+Dynamax Level: 10
 - Overdrive
 - Sludge Bomb
 - Boomburst
@@ -12173,6 +12184,7 @@ Ability: Mold Breaker
 Nature: Adamant
 EVs: 252 HP / 252 Atk / 6 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Tera Type: Fairy
 - Gigaton Hammer
 - Play Rough
 - Knock Off
@@ -13449,6 +13461,7 @@ Level: 90
 Ability: Magnet Pull
 Nature: Modest
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 - Thunderbolt
 - Flash Cannon
 - Volt Switch
@@ -13611,7 +13624,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Calm Mind
 - Rest
 
-Medicham @ Black Belt
+Medicham @ Medichamite
 Level: 36
 Ability: Pure Power
 Nature: Jolly
@@ -13688,6 +13701,8 @@ Level: 31
 Ability: Flash Fire
 Nature: Adamant
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Gigantamax: Yes
+Dynamax Level: 5
 - Fire Lash
 - Bug Bite
 - Coil
@@ -14239,7 +14254,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Nasty Plot
 
-Metagross @ Sitrus Berry
+Metagross @ Metagrossite
 Level: 85
 Ability: Clear Body
 Nature: Adamant
@@ -15065,6 +15080,7 @@ Ability: Sand Stream
 Nature: Adamant
 EVs: 252 HP / 252 Atk / 6 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 - Stone Edge
 - Crunch
 - Earthquake
@@ -15137,6 +15153,7 @@ Ability: Sand Stream
 Nature: Adamant
 EVs: 252 HP / 252 Atk / 6 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Dynamax Level: 10
 - Stone Edge
 - Crunch
 - Earthquake
@@ -16475,6 +16492,8 @@ Ability: Mirror Armor
 Nature: Impish
 EVs: 252 HP / 6 Atk / 252 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Gigantamax: Yes
+Dynamax Level: 8
 - Brave Bird
 - Body Press
 - Iron Defense
@@ -16530,7 +16549,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Play Rough
 - Spark
 
-Ampharos @ Leftovers
+Ampharos @ Ampharosite
 Level: 42
 Ability: Static
 Nature: Modest
@@ -16883,7 +16902,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Nasty Plot
 
-Metagross @ Sitrus Berry
+Metagross @ Metagrossite
 Level: 85
 Ability: Clear Body
 Nature: Adamant
@@ -19012,7 +19031,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fury Cutter
 - Scary Face
 
-Klang @ Eviolite
+Klang @ Steelium Z
 Level: 20
 Ability: Clear Body
 Nature: Adamant

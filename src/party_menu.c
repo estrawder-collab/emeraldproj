@@ -6630,6 +6630,36 @@ void ItemUseCB_DynamaxCandy(u8 taskId, TaskFunc task)
 #undef tDynamaxLevel
 #undef tOldFunc
 
+// Ashen Requiem: MAX SOUP gives a species that has a Gigantamax form its factor, or takes it away again.
+void ItemUseCB_AshenMaxSoup(u8 taskId, TaskFunc task)
+{
+    static const u8 sText_On[] = _("{STR_VAR_1} can Gigantamax now!{PAUSE_UNTIL_PRESS}");
+    static const u8 sText_Off[] = _("{STR_VAR_1} will no longer\nGigantamax.{PAUSE_UNTIL_PRESS}");
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    bool8 factor;
+
+    if (GetMonData(mon, MON_DATA_IS_EGG) || !DoesSpeciesHaveFormChangeMethod(species, FORM_CHANGE_BATTLE_GIGANTAMAX))
+    {
+        gPartyMenuUseExitCallback = FALSE;
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = task;
+        return;
+    }
+    factor = !GetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR);
+    SetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR, &factor);
+    RemoveBagItem(gSpecialVar_ItemId, 1);
+    gPartyMenuUseExitCallback = TRUE;
+    PlaySE(SE_USE_ITEM);
+    GetMonNickname(mon, gStringVar1);
+    StringExpandPlaceholders(gStringVar4, factor ? sText_On : sText_Off);
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = task;
+}
+
 #define tUsedOnSlot   data[0]
 #define tHadEffect    data[1]
 #define tLastSlotUsed data[2]
