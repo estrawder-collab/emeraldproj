@@ -1600,6 +1600,14 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   lines), changelog Build 48 section, guide, START HERE. Kit folder /home/claude/kit49. Sent to the owner (v71 = dev ROM).
   BUG IN IT (found 30 Dec, fixed in f54e3e21): a Cinderhall species' menu icon (party, PC, team sheet) stops the dev ROM
   on a decompress error and is garbage in the release ROM (see 1.18 FEATURES below). Rebuild the kit.
+- Tester kit BUILD 50 (1 Jan 2027) = release ROM of commit 5ba1f168 (SHA-1 e5a92ed719b1079e2a2c750174a3f785e027fc18):
+  Build 49 + the eight third stages / first forms, night POKeMON, the Ashfall Vigil, berry mutations, the HGSS Pokedex and
+  the longer entries. Patch 26,872,976 bytes (make_bps.py with the real clean base, round trip OK). AshenReport.lua "Build
+  50"; kitcheck mGBA 0.10.2: report right, the field check FAILs only because dale.sav is postgame (kitcheck and mg.py load
+  the ROM from /home/claude/mons/realemu/play/AshenRequiem.gba: copy the release ROM THERE, not to /home/claude/play).
+  A Build 49-era save loads on the release ROM (Continue, party). Checklist 485 lines (12 new; dropdowns and colour rules
+  extended to row 485), changelog Build 50 section, guide (Build 50, Pokedex / night / vigil / berries bullets), START
+  HERE. Kit folder /home/claude/kit51. Lampent's HGSS EVO page shows both ways (Lv 40, Dusk Stone).
 - Done: HGSS POKEDEX + LONGER ENTRIES (1 Jan 2027). POKEDEX_PLUS_HGSS TRUE (include/config/pokedex_plus_hgss.h): pages INFO /
   AREA / STATS (base stats, abilities, every move: level, egg, TM, tutor; Up/Down) / EVO (each evolution with its method) /
   CRY / SIZE; STATS and EVO open only for a caught species. The list, the national-from-the-start hook, list wrap and the
