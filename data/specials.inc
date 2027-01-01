@@ -230,6 +230,9 @@ gSpecials::
 	def_special AshenBitSet
 	def_special AshenBitCount
 	def_special AshenWeatherLogCheck
+	def_special AshenMuralFind
+	def_special AshenMuralMissing
+	def_special AshenMuralPainted
 	def_special AshenBufferClockTime
 	def_special AshenDustStormNow
 	def_special AshenThunderNow

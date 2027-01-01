@@ -1255,6 +1255,17 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (Mystic Water). VAR_ASHEN_WEATHER 0x40A2 (aliases VAR_SEAFLOOR_CAVERN_STATE, only Seafloor Cavern used it): read 0-5, paid
   8-13, done 14, started 15. Quest "!" over AUDRA (MARK_FOUND_PAID), LEDGER case 27. Headless: intro, all six stations (dust
   storm at 10:00, thunder at 01:00, Spire Road shut by day / open at 22:00), payment and CASTFORM.
+- Done: THE COLOR WALL, mid-game side quest (`tools/ashen/gen_mural.py`, re-runnable; then gen_journal.py, check_text.py).
+  LUCE (sign painter, Artist sprite, RUSTLINE EAST YARD 15,10 facing the rusted boxcar) paints the city as it was before the
+  ASHFALL; the ash gives her grey / brown / black / white, the other six she matches from a party POKeMON of that Pokedex body
+  colour (gSpeciesInfo.bodyColor): RED YELLOW GREEN BLUE PINK PURPLE, any order, several per talk; pays Fire / Thunder / Leaf /
+  Water / Moon / Dusk Stone; all six = KECLEON lv 30 (Silk Scarf). PINK is the late one (MUNNA, Old Highway). The wall = bg
+  signs 16-18,9 (primed + colours so far / finished mural). VAR_ASHEN_MURAL 0x40D2 (aliases VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE,
+  only vanilla Slateport / Mauville scripts; FireRed name is the plain VAR_0x40D2): painted 0-5, done 14, started 15.
+  src/ashen_mural.c (AshenMuralFind / Missing / Painted, AshenMuralReady = quest "!" MARK_MURAL while a needed colour is in the
+  party). LEDGER case 28. Headless: intro, five colours one by one with their stones, the hint line, the finale + KECLEON, wall.
+  Harness lesson: mailbox `give` twice in a row lands only the last one (talk in between); to free party slots, poke zeros over
+  gParties + 100*slot (100 bytes) and set gPartiesCount.
 - Fixed: the two failing edge tests in test/ashen_tilesets.c read cells of the old Saltgate (60 rows; now 44x52) and Old Rail
   Bridge layouts. Now: "Rustline strip uses look-alikes from the Old Rail Bridge" (Rustline 15,20 metatile 573 -> 517 seen
   from the bridge; Saltgate and the bridge meet on primary pieces only) and "the docks' forest carries on past the right edge"
