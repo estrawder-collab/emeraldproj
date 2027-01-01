@@ -111,32 +111,36 @@ TEST("Ashen: Old Rail Bridge tiles load with a nearly full heap")
     Free(hog);
 }
 
-// A connected map's strip is drawn with the current map's tilesets: Old Rail Bridge's burnt tree (metatile 568) seen
-// from Saltgate Docks must come out as a Slateport-tileset look-alike (gen_border_subst.py), not as garbage.
-TEST("Ashen: Old Rail Bridge strip uses look-alikes from Saltgate Docks")
+// A connected map's strip is drawn with the current map's tilesets: Rustline's rail-car piece (metatile 573, cell 15,20)
+// seen from the Old Rail Bridge must come out as a look-alike from the bridge's own tileset (gen_border_subst.py, 517),
+// not as garbage. (Saltgate Docks and the bridge meet on primary pieces only since their redesigns.)
+TEST("Ashen: Rustline strip uses look-alikes from the Old Rail Bridge")
 {
-    const struct MapLayout *bridge;
-    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_SALTGATE_DOCKS), MAP_NUM(MAP_SALTGATE_DOCKS));
+    const struct MapLayout *rustline;
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_OLD_RAIL_BRIDGE), MAP_NUM(MAP_OLD_RAIL_BRIDGE));
     InitMap();
-    bridge = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_OLD_RAIL_BRIDGE), MAP_NUM(MAP_OLD_RAIL_BRIDGE))->mapLayout;
-    // bridge cell (11, height - 2) sits at backup (MAP_OFFSET + 11, MAP_OFFSET - 2)
-    EXPECT_EQ(bridge->map[bridge->width * (bridge->height - 2) + 11] & MAPGRID_METATILE_ID_MASK, 568);
-    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 11, MAP_OFFSET - 2), 198);
-    // Saltgate's own cells are untouched
+    rustline = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_RUSTLINE), MAP_NUM(MAP_RUSTLINE))->mapLayout;
+    // Rustline (up, offset 0) cell (15, height - 2) sits at backup (MAP_OFFSET + 15, MAP_OFFSET - 2)
+    EXPECT_EQ(rustline->map[rustline->width * (rustline->height - 2) + 15] & MAPGRID_METATILE_ID_MASK, 573);
+    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 15, MAP_OFFSET - 2), 517);
+    // the bridge's own cells are untouched
     EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 3, MAP_OFFSET + 3),
               gMapHeader.mapLayout->map[gMapHeader.mapLayout->width * 3 + 3] & MAPGRID_METATILE_ID_MASK);
 }
 
-TEST("Ashen: the docks' beach carries on past the bottom edge")
+// Saltgate's east forest carries on past the right edge (gen_edge_extend.py), and the sea past its south-east corner.
+TEST("Ashen: the docks' forest carries on past the right edge")
 {
+    s32 w;
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_SALTGATE_DOCKS), MAP_NUM(MAP_SALTGATE_DOCKS));
     InitMap();
-    // sand at the bottom edge (x 10, y 59): the cells past it are sand too, not the water border
-    EXPECT_EQ(gMapHeader.mapLayout->map[gMapHeader.mapLayout->width * 59 + 10] & MAPGRID_METATILE_ID_MASK, 292);
-    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 10, MAP_OFFSET + 60), 292);
-    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 10, MAP_OFFSET + 64), 292);
+    w = gMapHeader.mapLayout->width;
+    // forest at the right edge (row 20): the cells past it are forest too, not the water border
+    EXPECT_EQ(gMapHeader.mapLayout->map[w * 20 + w - 1] & MAPGRID_METATILE_ID_MASK, 198);
+    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + w, MAP_OFFSET + 20), 198);
+    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + w + 4, MAP_OFFSET + 20), 198);
     // still impassable: it's only drawn
-    EXPECT_EQ(MapGridGetCollisionAt(MAP_OFFSET + 10, MAP_OFFSET + 60), 1);
-    // water at the bottom-left corner stays water
-    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + 0, MAP_OFFSET + 61), 368);
+    EXPECT_EQ(MapGridGetCollisionAt(MAP_OFFSET + w, MAP_OFFSET + 20), 1);
+    // water by the south-east corner stays water
+    EXPECT_EQ(MapGridGetMetatileIdAt(MAP_OFFSET + w + 2, MAP_OFFSET + 50), 368);
 }

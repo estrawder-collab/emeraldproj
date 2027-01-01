@@ -1194,8 +1194,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   would move OBJ_EVENT_GFX_VARS, so every new sprite ALIASES a FireRed-only id (the FRLG Pokemon dolls SPEAROW ... ARTICUNO,
   unused in src/ and data/scripts), like the robes; palette tags 0x118C-0x11A6. 85 map objects changed. Seen in play: the
   gyms of Nadia, Dex, Bram, Vesper, Skye, Osric, the twins at the tower, the Spire 4F scientists, Liora, Fern's lab.
-  Known before this change: `make check TESTS="Ashen"` has two failing edge tests (ashen_tilesets.c: the docks' beach past
-  the bottom edge, Old Rail Bridge look-alikes from Saltgate Docks); they fail on the code before it too.
+  (The two edge tests that failed then tested cells of the pre-redesign Saltgate / Old Rail Bridge; rewritten 1 Jan 2027, see
+  the WEATHER LOG round: `make check TESTS="Ashen"` is 95 of 95.)
 - Fixed: SPRITES IN THE WRONG COLOURS after a trainer walked up or a scene ran (playtest, 28 Dec 2026: a black person at
   night, a washed-out follower or townsperson). On a busy night map the 16 object palette slots filled up (follower,
   wild POKeMON, townsfolk, field effects + the decor palettes: embers, glints, fireflies, trainer pips, uncaught marks),
@@ -1255,6 +1255,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (Mystic Water). VAR_ASHEN_WEATHER 0x40A2 (aliases VAR_SEAFLOOR_CAVERN_STATE, only Seafloor Cavern used it): read 0-5, paid
   8-13, done 14, started 15. Quest "!" over AUDRA (MARK_FOUND_PAID), LEDGER case 27. Headless: intro, all six stations (dust
   storm at 10:00, thunder at 01:00, Spire Road shut by day / open at 22:00), payment and CASTFORM.
+- Fixed: the two failing edge tests in test/ashen_tilesets.c read cells of the old Saltgate (60 rows; now 44x52) and Old Rail
+  Bridge layouts. Now: "Rustline strip uses look-alikes from the Old Rail Bridge" (Rustline 15,20 metatile 573 -> 517 seen
+  from the bridge; Saltgate and the bridge meet on primary pieces only) and "the docks' forest carries on past the right edge"
+  (Saltgate row 20, edge strip 198; sea past the south-east corner). `make check TESTS="Ashen"`: 95 of 95 pass.
 - Fixed: OLD QUARTER GYM outline (playtest, Dec 2026, `tools/ashen/fix_oldquarter_gym_rims.py`, re-runnable): the
   autotiler had left pieces of vanilla Dewford's room frame floating in the dark (the stage's outer frame on row 0 /
   column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).
