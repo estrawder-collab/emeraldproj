@@ -1608,6 +1608,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   A Build 49-era save loads on the release ROM (Continue, party). Checklist 485 lines (12 new; dropdowns and colour rules
   extended to row 485), changelog Build 50 section, guide (Build 50, Pokedex / night / vigil / berries bullets), START
   HERE. Kit folder /home/claude/kit51. Lampent's HGSS EVO page shows both ways (Lv 40, Dusk Stone).
+- Tester kit BUILD 51 (1 Jan 2027) = release ROM of commit adbd8d17 (SHA-1 d0a65e8f20a1710a5308998fb4dadcf3b1a77ece): Build 50 + area
+  progress, repel steps, field sketches + marker, every Pokedex page for seen species, the walk-round trigger fixes. Patch 26,885,245
+  bytes (round trip OK). kitcheck mGBA 0.10.2: report right (field check FAIL = dale.sav postgame). Checklist 492 lines (7 new;
+  the online Sheets copy still has 480), changelog Build 51, guide, START HERE. Kit folder /home/claude/kit52.
 - Done: HGSS POKEDEX + LONGER ENTRIES (1 Jan 2027). POKEDEX_PLUS_HGSS TRUE (include/config/pokedex_plus_hgss.h): pages INFO /
   AREA / STATS (base stats, abilities, every move: level, egg, TM, tutor; Up/Down) / EVO (each evolution with its method) /
   CRY / SIZE; every page opens for a seen species too (playtest, 1 Jan 2027: a seen-only one stopped on AREA; the gates in
