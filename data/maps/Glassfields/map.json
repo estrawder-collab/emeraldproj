@@ -539,6 +539,51 @@
     {
       "type": "trigger",
       "x": 4,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_HIGHWAY_STATE",
+      "var_value": "0",
+      "script": "Glassfields_EventScript_Roadblock"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_HIGHWAY_STATE",
+      "var_value": "0",
+      "script": "Glassfields_EventScript_Roadblock"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_HIGHWAY_STATE",
+      "var_value": "0",
+      "script": "Glassfields_EventScript_Roadblock"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_HIGHWAY_STATE",
+      "var_value": "0",
+      "script": "Glassfields_EventScript_Roadblock"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_HIGHWAY_STATE",
+      "var_value": "0",
+      "script": "Glassfields_EventScript_Roadblock"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
       "y": 8,
       "elevation": 3,
       "var": "VAR_HIGHWAY_STATE",
