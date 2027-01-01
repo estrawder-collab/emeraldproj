@@ -1,0 +1,15 @@
+=== ASHEN REQUIEM REPORT #001 ===
+When: 2027-01-01 05:42:04   (emulator frame 756)
+Build: Build 51  (matches this ROM)
+Screen: the intro   (cb2 0816CA91). No game is being played yet: everything below is read from the save file.
+Map: another map (102.0)   x 211, y -5632   facing ?
+Story: 0 (ferry)   Badges 0/10   Requiem: not chosen yet
+Player:     Money 0   Played 0:00:00   Game speed 1x   Game clock 00:00
+Script: none   pointer 00000000   last talked to local id 0
+Last message shown (can be an older one): ""
+
+Party:
+
+People on screen (local id, graphics id, map, x, y):
+
+Raw: SB1 00000000 SB2 02018378 story var 0

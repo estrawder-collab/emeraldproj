@@ -1,0 +1,22 @@
+=== ASHEN REQUIEM REPORT #003 ===
+When: 2027-01-01 05:42:47   (emulator frame 2669)
+Build: Build 51  (matches this ROM)
+Map: Lanternrow (75.28)   x 10, y 17   facing down
+Story: 39 (Requiem choice made)   Badges 10/10   Requiem: BURN
+Player: Kai Vale   Money 186440   Played 1:39:23   Game speed 3x   Game clock 11:42
+Screen: CB2_Overworld   (cb1 081A0F55 cb2 081A3B89)
+Script: none   pointer 00000000   last talked to local id 0
+Last message shown (can be an older one): "BADGES"
+
+Party:
+  1. Mewtwo     (Mewtwo) Lv 100  HP 355/355
+  2. Grafaiai   (Grafaiai) Lv 98  HP 237/237  holds Mystic Water
+  3. Pikachu    (Pikachu) Lv 91  HP 185/185
+
+People on screen (local id, graphics id, map, x, y):
+  id 4  gfx 8  Lanternrow  8,11
+  id 6  gfx 39  Lanternrow  6,11
+  id 8  gfx 26  Lanternrow  13,18
+  id 9  gfx 20  Lanternrow  6,14
+
+Raw: SB1 02014680 SB2 020183D0 story var 39
