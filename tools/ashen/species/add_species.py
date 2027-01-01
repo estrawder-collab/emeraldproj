@@ -252,8 +252,10 @@ def add(name):
         for home, lo, hi in homes:
             s = rd('src/data/wild_encounters.json')
             assert '"classic_slots"' in s[s.index('"type": "%s"' % kind):s.index('"encounter_rates"', s.index('"type": "%s"' % kind))], 'this build has no new places in ' + kind
-            assert s.count('"map": "%s"' % home) == 1, (home, 'is in the wild lists %d times' % s.count('"map": "%s"' % home))
-            a = s.index('"map": "%s"' % home); nxt = s.find('"map":', a + 1); nxt = len(s) if nxt < 0 else nxt
+            # a route's night list (gen_night_wild.py, label *_Night) is skipped: re-run gen_night_wild.py afterwards
+            day = [m.start() for m in re.finditer(r'"map": "%s",\s*"base_label": "(?![^"]*_Night")' % home, s)]
+            assert len(day) == 1, (home, 'is in the wild lists %d times' % len(day))
+            a = day[0]; nxt = s.find('"map":', a + 1); nxt = len(s) if nxt < 0 else nxt
             k = s.find('"%s"' % kind, a)
             assert 0 <= k < nxt, (home, 'has no', kind)
             b = s.index(']', s.index('"mons"', k))

@@ -1600,6 +1600,18 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   lines), changelog Build 48 section, guide, START HERE. Kit folder /home/claude/kit49. Sent to the owner (v71 = dev ROM).
   BUG IN IT (found 30 Dec, fixed in f54e3e21): a Cinderhall species' menu icon (party, PC, team sheet) stops the dev ROM
   on a decompress error and is garbage in the release ROM (see 1.18 FEATURES below). Rebuild the kit.
+- Done: NIGHT WILD POKeMON (1 Jan 2027, `tools/ashen/gen_night_wild.py`, re-runnable, `--check`; RUN IT AFTER any generator that
+  rewrites a route's land list: add_species.py, gen_wild_review.py, map generators). OW_TIME_OF_DAY_ENCOUNTERS TRUE: a
+  `<label>_Night` entry is a route's TIME_NIGHT land list; every other time (and water, fishing, Rock Smash, the DexNav hidden
+  row) falls back to OW_TIME_OF_DAY_FALLBACK = TIME_MORNING = the plain label. Nine routes: Saltgate (Hoothoot, Alolan
+  Rattata, Spinarak, Gastly), Old Rail Bridge (Hoothoot, Noibat, Duskull, Misdreavus, Gastly), Withered Walk (Volbeat,
+  Illumise, Hoothoot, Morelull), Glassfields (Galarian Yamask, Sableye, Golett), Old Highway (Drifloon, Noibat, Houndour,
+  Murkrow, Misdreavus), Floodgate Road (Stunky, Purrloin, Inkay, Dusclops), Hollow Wood (Gourgeist, Dusclops, Spiritomb 1%),
+  Pylon Walk (Noivern, Honchkrow, Drifblim), Spire Road (Morgrem, Hattrem, Sableye, Mismagius). A night list = the day list
+  with a few classic places (0-11) swapped, levels kept; the Cinderhall places and the Return species (Budew, Cacnea, Natu,
+  Shinx, Swablu, Phantump) never change (test "Ashen wild night"). Pokedex AREA page: keeps the no-time layout
+  (ASHEN_AREA_TIMES FALSE in pokedex_area_screen.c) and counts a map if the species is on ANY of its time lists
+  (AshenMapHasSpeciesAnyTime). add_species.py skips *_Night entries. Headless: Old Highway DexNav by day vs night.
 - Tester kit BUILD 49 (1 Jan 2027) = release ROM of commit 119f4d29 (SHA-1 a7b15b53a410d703252585d7c8b33d4120ec3eb3):
   Build 48 + the menu-icon fix, the Breeders' Preserve and its six species, Rock Smash loot, Hetty's seam, PICK THREE,
   INVERSE, item descriptions, type icons, trainer slides, trainer pools. Patch 26,683,405 bytes (make_bps.py with the real

@@ -485,3 +485,35 @@ TEST("Ashen wild slots: the Battle Pike and Pyramid tables are filled up with co
         }
     }
 }
+
+// Ashen Requiem: night lists (tools/ashen/gen_night_wild.py). The day list is the TIME_MORNING fallback.
+TEST("Ashen wild night: night lists keep the day's Cinderhall places and the Return species")
+{
+    u32 i, s, nights = 0;
+
+    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        const struct WildPokemonInfo *day = gWildMonHeaders[i].encounterTypes[OW_TIME_OF_DAY_FALLBACK].landMonsInfo;
+        const struct WildPokemonInfo *night = gWildMonHeaders[i].encounterTypes[TIME_NIGHT].landMonsInfo;
+        u32 changed = 0;
+        if (day == NULL || night == NULL || day == night)
+            continue;
+        nights++;
+        for (s = 0; s < NUM_LAND_MONS_ENCOUNTER_SLOTS; s++)
+        {
+            u16 d = day->wildPokemon[s].species;
+            EXPECT_EQ(night->wildPokemon[s].minLevel, day->wildPokemon[s].minLevel);
+            EXPECT_EQ(night->wildPokemon[s].maxLevel, day->wildPokemon[s].maxLevel);
+            // a new-row place that only copies its classic partner follows that partner's night species
+            if (s >= NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS && d == day->wildPokemon[s - NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS].species)
+                EXPECT_EQ(night->wildPokemon[s].species, night->wildPokemon[s - NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS].species);
+            else if (s >= NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS || d == SPECIES_BUDEW || d == SPECIES_CACNEA || d == SPECIES_NATU
+             || d == SPECIES_SHINX || d == SPECIES_SWABLU || d == SPECIES_PHANTUMP)
+                EXPECT_EQ(night->wildPokemon[s].species, d);
+            else if (night->wildPokemon[s].species != d)
+                changed++;
+        }
+        EXPECT_GT(changed, 0);
+    }
+    EXPECT_EQ(nights, 9);
+}

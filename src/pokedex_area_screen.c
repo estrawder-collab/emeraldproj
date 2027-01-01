@@ -123,6 +123,11 @@ static void SetSpecialMapHasMon(u16, u16);
 static mapsec_u16_t GetRegionMapSectionId(u8, u8);
 static bool8 MapHasSpecies(const struct WildEncounterTypes *, u32, enum Species);
 static bool8 MonListHasSpecies(const struct WildPokemonInfo *, enum Species, u16);
+
+// Ashen Requiem: night lists (OW_TIME_OF_DAY_ENCOUNTERS). The AREA page keeps its one-map layout (no time labels, which
+// would sit on the WHERE TO FIND line) and counts a map when the species is on any of its time lists.
+#define ASHEN_AREA_TIMES FALSE
+static bool8 AshenMapHasSpeciesAnyTime(const struct WildPokemonHeader *header, u32 headerSectionId, enum Species species);
 static void DoAreaGlow(void);
 static void Task_ShowPokedexAreaScreen(u8 taskId);
 static void Task_UpdatePokedexAreaScreen(u8 taskId);
@@ -339,7 +344,7 @@ static void FindMapsWithMon(enum Species species)
 
         (void)currentRegionMapType;   // Ashen Requiem: one region
 
-        if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], headerSectionId, species))
+        if (AshenMapHasSpeciesAnyTime(&gWildMonHeaders[i], headerSectionId, species))
         {
             // Ashen Requiem: only our maps count; the three vanilla tables the SEAL ending borrows stand for our maps.
             u32 g = gWildMonHeaders[i].mapGroup, n = gWildMonHeaders[i].mapNum;
@@ -472,6 +477,17 @@ static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSect
         return TRUE;
     if (MonListHasSpecies(info->rockSmashMonsInfo, species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
         return TRUE;
+    return FALSE;
+}
+
+static bool8 AshenMapHasSpeciesAnyTime(const struct WildPokemonHeader *header, u32 headerSectionId, enum Species species)
+{
+    u32 t;
+    for (t = 0; t < TIMES_OF_DAY_COUNT; t++)
+    {
+        if (MapHasSpecies(&header->encounterTypes[t], headerSectionId, species))
+            return TRUE;
+    }
     return FALSE;
 }
 
@@ -858,11 +874,11 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
         CreateAreaMarkerSprites();
         break;
     case 7:
-        if (!OW_TIME_OF_DAY_ENCOUNTERS)
+        if (!ASHEN_AREA_TIMES)
             LoadAreaUnknownGraphics();
         break;
     case 8:
-        if (!OW_TIME_OF_DAY_ENCOUNTERS)
+        if (!ASHEN_AREA_TIMES)
             CreateAreaUnknownSprites();
         break;
     case 9:
@@ -871,7 +887,7 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
     case 10:
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_ALL);
         StartAreaGlow();
-        if (OW_TIME_OF_DAY_ENCOUNTERS)
+        if (ASHEN_AREA_TIMES)
         {
             AddTimeOfDayLabels();
             ShowEncounterInfoLabel();
@@ -985,14 +1001,14 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
             gTasks[taskId].data[1] = 2;
             PlaySE(SE_DEX_PAGE);
         }
-        else if (JOY_NEW(DPAD_UP) && OW_TIME_OF_DAY_ENCOUNTERS == TRUE)
+        else if (JOY_NEW(DPAD_UP) && ASHEN_AREA_TIMES == TRUE)
         {
             gTasks[taskId].data[1] = 3;
             gAreaTimeOfDay = TryDecrementTimeOfDay(gAreaTimeOfDay);
             sPokedexAreaScreen->areaState = DEX_UPDATE_AREA_SCREEN;
             PlaySE(SE_DEX_PAGE);
         }
-        else if (JOY_NEW(DPAD_DOWN) && OW_TIME_OF_DAY_ENCOUNTERS == TRUE)
+        else if (JOY_NEW(DPAD_DOWN) && ASHEN_AREA_TIMES == TRUE)
         {
             gTasks[taskId].data[1] = 3;
             gAreaTimeOfDay = TryIncrementTimeOfDay(gAreaTimeOfDay);
@@ -1015,7 +1031,7 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
             return;
         DestroyAreaScreenSprites();
         AshenAreaListClose();
-        if (OW_TIME_OF_DAY_ENCOUNTERS)
+        if (ASHEN_AREA_TIMES)
         {
             ClearAreaWindowLabel(DEX_AREA_LABEL_TIME_OF_DAY);
             ClearAreaWindowLabel(DEX_AREA_LABEL_AREA_UNKNOWN);
@@ -1079,7 +1095,7 @@ static void DestroyAreaScreenSprites(void)
     for (i = 0; i < sPokedexAreaScreen->numAreaMarkerSprites; i++)
         DestroySprite(sPokedexAreaScreen->areaMarkerSprites[i]);
 
-    if (!OW_TIME_OF_DAY_ENCOUNTERS)
+    if (!ASHEN_AREA_TIMES)
     {
         // Destroy "Area Unknown" sprites
         FreeSpriteTilesByTag(TAG_AREA_UNKNOWN);
