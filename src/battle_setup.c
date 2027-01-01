@@ -64,6 +64,8 @@
 #include "fishing.h"
 #include "bxpy.h"
 
+void AshenScaleTrainerParty(struct Pokemon *party, u32 count, const struct Trainer *trainer, const u32 *monIndices); // ashen_scaling.c
+
 enum TransitionType
 {
     TRANSITION_TYPE_NORMAL,
@@ -2334,6 +2336,8 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     Free(trainerGen);
     if (party != gParties[B_TRAINER_PLAYER] && party != gParties[B_TRAINER_PARTNER])
         AshenPW_AdjustTrainerParty(party, monsCount);   // Ashen Requiem: password (litemode, fullevs, leveloffset...)
+    if (party != gParties[B_TRAINER_PLAYER] && party != gParties[B_TRAINER_PARTNER])
+        AshenScaleTrainerParty(party, monsCount, trainer, monIndices);   // Ashen Requiem: OPTION > LEVELS (ashen_scaling.c)
     if (party != gParties[B_TRAINER_PLAYER] && party != gParties[B_TRAINER_PARTNER])
         AshenRematchApplyToParty(party, monsCount);   // Ashen Requiem: mid-game rematch (ashen_rematch.c)
 }

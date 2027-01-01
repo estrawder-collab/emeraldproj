@@ -103,6 +103,7 @@ void AshenRematchArm(void)
     gAshenRematchLevel = RematchTarget();
 }
 
+enum Species AshenEvolveForLevel(enum Species species, u32 level);
 static enum Species EvolveForLevel(enum Species species, u32 level)
 {
     u32 step, i;
@@ -174,4 +175,10 @@ void AshenRematchApplyToParty(struct Pokemon *party, u32 count)
         hp = GetMonData(mon, MON_DATA_MAX_HP);
         SetMonData(mon, MON_DATA_HP, &hp);
     }
+}
+
+// shared with ashen_scaling.c
+enum Species AshenEvolveForLevel(enum Species species, u32 level)
+{
+    return EvolveForLevel(species, level);
 }

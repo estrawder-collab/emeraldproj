@@ -235,6 +235,7 @@
 #define VAR_JAGGED_PASS_ASH_WEATHER                      0x40BD
 #define VAR_GLASS_WORKSHOP_STATE                         0x40BE
 #define VAR_METEOR_FALLS_STATE                           0x40BF
+#define VAR_ASHEN_SETTINGS                               0x40BF // Ashen Requiem: bits 0-1 OPTION > LEVELS (0 FIXED, 1 BADGES, 2 TEAM); only vanilla Meteor Falls used it
 #define VAR_SOOTOPOLIS_MYSTERY_EVENTS_STATE              0x40C0
 #define VAR_TRICK_HOUSE_PRIZE_PICKUP                     0x40C1
 #define VAR_PACIFIDLOG_TM_RECEIVED_DAY                   0x40C2

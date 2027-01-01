@@ -1266,6 +1266,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   party). LEDGER case 28. Headless: intro, five colours one by one with their stones, the hint line, the finale + KECLEON, wall.
   Harness lesson: mailbox `give` twice in a row lands only the last one (talk in between); to free party slots, poke zeros over
   gParties + 100*slot (100 bytes) and set gPartiesCount.
+- Done: LEVEL SCALING (Jan 2027, src/ashen_scaling.c; OPTION > LEVELS, 17 rows, row after NAMES). VAR_ASHEN_SETTINGS 0x40BF
+  (aliases VAR_METEOR_FALLS_STATE, only vanilla Meteor Falls; FireRed name VAR_0x40BF) bits 0-1: 0 FIXED (as built), 1 BADGES
+  (raise only: ordinary trainers' top to cap - 3, leader / Elite / rival / admin / SISTER classes to the cap; wild lists so their
+  top = cap - 5), 2 TEAM (trainers' top = your top level (held to the cap) - 2, bosses + 1; wild top = yours - 3; up or down, min
+  2). Trainers keep their own gaps; a raised mon evolves like a rematch one (AshenEvolveForLevel, ashen_rematch.c) and, if its
+  moves weren't hand-picked in trainers.party, gets its new level's moves. Hooks: AshenScaleTrainerParty in
+  CreateNPCTrainerPartyFromTrainer (before AshenRematchApplyToParty) and ChooseWildMonLevel (wild_encounter.c, whole list moved
+  by one shift; OWEs go through it too). Off when gAshenRematchLevel is armed (rematches, the daily bout), after FLAG_IS_CHAMPION
+  and off our map group. Static legendaries / givemon keep their levels. Test test/ashen_scaling.c; headless: BOONE's Lv 6
+  Poochyena = Lv 20 Mightyena on BADGES (3 badges), Lv 21 on TEAM.
 - Fixed: the two failing edge tests in test/ashen_tilesets.c read cells of the old Saltgate (60 rows; now 44x52) and Old Rail
   Bridge layouts. Now: "Rustline strip uses look-alikes from the Old Rail Bridge" (Rustline 15,20 metatile 573 -> 517 seen
   from the bridge; Saltgate and the bridge meet on primary pieces only) and "the docks' forest carries on past the right edge"

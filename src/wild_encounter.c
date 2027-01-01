@@ -428,7 +428,29 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
     return wildMonIndex;
 }
 
+u32 AshenScaleWildLevel(u32 level, u32 tableMax); // ashen_scaling.c
+static u8 ChooseWildMonLevelUnscaled(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area);
+
+// Ashen Requiem: OPTION > LEVELS moves the whole list by the same amount, so it keeps its spread
 u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
+{
+    u32 level = ChooseWildMonLevelUnscaled(wildPokemon, wildMonIndex, area), i, n = 0, top = 0;
+    switch (area)
+    {
+    case WILD_AREA_LAND:  n = NUM_LAND_MONS_ENCOUNTER_SLOTS; break;
+    case WILD_AREA_WATER: n = NUM_WATER_MONS_ENCOUNTER_SLOTS; break;
+    case WILD_AREA_ROCKS: n = NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS; break;
+    default: break;
+    }
+    for (i = 0; i < n; i++)
+        if (wildPokemon[i].species != SPECIES_NONE && wildPokemon[i].maxLevel > top)
+            top = wildPokemon[i].maxLevel;
+    if (top == 0)
+        top = max(wildPokemon[wildMonIndex].maxLevel, wildPokemon[wildMonIndex].minLevel);
+    return AshenScaleWildLevel(level, top);
+}
+
+static u8 ChooseWildMonLevelUnscaled(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
 {
     u8 min;
     u8 max;
