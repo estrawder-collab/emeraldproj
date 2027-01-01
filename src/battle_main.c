@@ -5776,6 +5776,7 @@ void SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler, enum Ability
     gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
     gBattleStruct->battlerState[battler].ateBoost = FALSE;
     gSpecialStatuses[battler].gemBoost = FALSE;
+    gSpecialStatuses[battler].ashenRadStim = FALSE;
 
     enum Type moveType = GetDynamicMoveType(
                               GetBattlerMon(battler),
@@ -5804,6 +5805,10 @@ void SetTypeBeforeUsingMove(enum Move move, enum BattlerId battler, enum Ability
         gSpecialStatuses[battler].gemParam = GetBattlerHoldEffectParam(battler);
         gSpecialStatuses[battler].gemBoost = TRUE;
     }
+    // Ashen Requiem: a RAD STIM fires when its holder, at half HP or less, uses a damaging move
+    if (holdEffect == HOLD_EFFECT_ASHEN_RAD_STIM && !IsBattleMoveStatus(move)
+     && gBattleMons[battler].hp * 2 <= gBattleMons[battler].maxHP)
+        gSpecialStatuses[battler].ashenRadStim = TRUE;
 }
 
 // Queues stat boosts for a given battler for totem battles

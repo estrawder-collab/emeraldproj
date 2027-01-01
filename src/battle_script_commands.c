@@ -6927,6 +6927,16 @@ void RestoreBattlerOrderIndex(void)
     gBattlerOrderIndex = gBattleStruct->savedBattlerOrderIndex[gBattleStruct->savedBattlerOrderIndexCount];
 }
 
+// Ashen Requiem: the Core Shard's aura loop (BattleScript_AshenCoreShardAura): jump past a target it doesn't hurt
+void BS_AshenCoreShardAuraTarget(void)
+{
+    NATIVE_ARGS(const u8 *skipInstr);
+    if (!AshenCoreShardAuraHits(gBattlerTarget))
+        gBattlescriptCurrInstr = cmd->skipInstr;
+    else
+        gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_SaveTarget(void)
 {
     NATIVE_ARGS();

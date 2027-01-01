@@ -136,7 +136,8 @@ struct SpecialStatus
     u8 critMessagePrinted:1;
     u8 protectMessagePrinted:1;
     u8 ateBerry:1;
-    u8 padding:4;
+    u8 ashenRadStim:1; // Ashen Requiem: a Rad Stim powers this move (like gemBoost)
+    u8 padding:3;
 
     u8 gemParam:7;
     u8 gemBoost:1;

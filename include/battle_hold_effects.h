@@ -50,4 +50,7 @@ bool32 IsBoosterEnergyActivation(enum HoldEffect holdEffect);
 bool32 IsOrbsWhiteHerbActivation(enum HoldEffect holdEffect);
 bool32 IsJabocaRowapActivation(enum HoldEffect holdEffect);
 
+bool32 AshenRadStimActivate(enum BattlerId battler); // Ashen Requiem
+bool32 AshenCoreShardAuraHits(enum BattlerId target); // Ashen Requiem
+
 #endif // GUARD_BATTLE_HOLD_EFFECTS

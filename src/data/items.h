@@ -16190,9 +16190,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_ASHEN_CORE_SHARD,
         .holdEffectParam = 20,
         .description = COMPOUND_STRING(
-            "Moves hit 20%\n"
-            "harder, but burns\n"
-            "1/16 HP each turn."),
+            "Special, Fire and\n"
+            "Poison +20%. Sears\n"
+            "all: 1/16 a turn."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16209,9 +16209,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_ASHEN_CORE_SHARD,
         .holdEffectParam = 35,
         .description = COMPOUND_STRING(
-            "Moves hit 35%\n"
-            "harder, but burns\n"
-            "1/10 HP each turn."),
+            "Special, Fire and\n"
+            "Poison +35%. Sears\n"
+            "all: 1/12 a turn."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16228,9 +16228,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_ASHEN_CORE_SHARD,
         .holdEffectParam = 50,
         .description = COMPOUND_STRING(
-            "Moves hit 50%\n"
-            "harder, but burns\n"
-            "1/6 HP each turn."),
+            "Special, Fire and\n"
+            "Poison +50%. Sears\n"
+            "all: 1/8 a turn."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16247,9 +16247,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_ASHEN_RAD_STIM,
         .holdEffectParam = 1,
         .description = COMPOUND_STRING(
-            "On entry: Atk and\n"
-            "Sp. Atk +1. Costs\n"
-            "1/8 of max HP."),
+            "At half HP: attack\n"
+            "x1.2, Atk/SpA/Spe\n"
+            "+1, then poisons."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16266,9 +16266,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_ASHEN_RAD_STIM,
         .holdEffectParam = 2,
         .description = COMPOUND_STRING(
-            "On entry: Atk and\n"
-            "Sp. Atk +2. Costs\n"
-            "1/4 of max HP."),
+            "At half HP: attack\n"
+            "x1.3, Atk/SpA/Spe\n"
+            "+1, then poisons."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16285,9 +16285,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_ASHEN_RAD_STIM,
         .holdEffectParam = 3,
         .description = COMPOUND_STRING(
-            "On entry: Atk and\n"
-            "Sp. Atk +3. Costs\n"
-            "1/3 of max HP."),
+            "At half HP: attack\n"
+            "x1.3, Atk/SpA/Spe\n"
+            "+2, then poisons."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16302,11 +16302,11 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dim Rad Tonic"),
         .price = 1000,
         .holdEffect = HOLD_EFFECT_ASHEN_RAD_TONIC,
-        .holdEffectParam = 40,
+        .holdEffectParam = 35,
         .description = COMPOUND_STRING(
-            "At half HP: heals\n"
-            "40% HP, then badly\n"
-            "poisons holder."),
+            "At 1/4 HP: heals\n"
+            "35%, cures status,\n"
+            "Def/Sp.Def -1."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16321,11 +16321,11 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Glowing Rad Tonic"),
         .price = 2000,
         .holdEffect = HOLD_EFFECT_ASHEN_RAD_TONIC,
-        .holdEffectParam = 60,
+        .holdEffectParam = 50,
         .description = COMPOUND_STRING(
-            "At half HP: heals\n"
-            "60% HP, then badly\n"
-            "poisons holder."),
+            "At 1/4 HP: heals\n"
+            "50%, cures status,\n"
+            "Def/Sp.Def -1."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
@@ -16340,11 +16340,11 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Molten Rad Tonic"),
         .price = 4000,
         .holdEffect = HOLD_EFFECT_ASHEN_RAD_TONIC,
-        .holdEffectParam = 100,
+        .holdEffectParam = 65,
         .description = COMPOUND_STRING(
-            "At half HP: heals\n"
-            "all HP, then badly\n"
-            "poisons holder."),
+            "At 1/4 HP: heals\n"
+            "65%, cures status,\n"
+            "Def/Sp.Def -1."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,

@@ -873,14 +873,18 @@ void FieldEffectScript_LoadFadedPalette(u8 **script)
     struct SpritePalette *palette = (struct SpritePalette *)FieldEffectScript_ReadWord(script);
     u32 paletteSlot = LoadSpritePalette(palette);
     (*script) += 4;
-    SetPaletteColorMapType(paletteSlot + 16, T1_READ_8(*script));
+    if (paletteSlot != 0xFF) // Ashen Requiem: no slot free, nothing to colour
+        SetPaletteColorMapType(paletteSlot + 16, T1_READ_8(*script));
     (*script)++;
-    UpdateSpritePaletteWithWeather(paletteSlot, ShouldFieldEffectBeFogBlended(*script));
+    if (paletteSlot != 0xFF)
+        UpdateSpritePaletteWithWeather(paletteSlot, ShouldFieldEffectBeFogBlended(*script));
 }
 
 void FieldEffect_LoadFadedPalette(struct SpritePalette *palette, enum ColorMapType colorMap)
 {
     u32 paletteSlot = LoadSpritePalette(palette);
+    if (paletteSlot == 0xFF) // Ashen Requiem: no slot free, nothing to colour
+        return;
     SetPaletteColorMapType(paletteSlot + 16, colorMap);
     UpdateSpritePaletteWithWeather(paletteSlot, TRUE);
 }

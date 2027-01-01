@@ -7679,6 +7679,20 @@ static inline uq4_12_t GetDefenderPartnerAbilitiesModifier(struct DamageContext 
     return UQ_4_12(1.0);
 }
 
+// Ashen Requiem: radioactive items. A CORE SHARD adds its param % to special moves and to Poison / Fire moves;
+// a RAD STIM that fired this move (gSpecialStatuses.ashenRadStim) adds 20% (Dim) or 30% (Glowing, Molten).
+static inline uq4_12_t GetAshenRadioModifier(struct DamageContext *ctx)
+{
+    uq4_12_t modifier = UQ_4_12(1.0);
+    enum BattlerId atk = ctx->battlerAtk;
+    if (ctx->holdEffects[atk] == HOLD_EFFECT_ASHEN_CORE_SHARD
+     && (GetBattleMoveCategory(ctx->move) == DAMAGE_CATEGORY_SPECIAL || ctx->moveType == TYPE_POISON || ctx->moveType == TYPE_FIRE))
+        modifier = PercentToUQ4_12(100 + GetBattlerHoldEffectParam(atk));
+    if (gSpecialStatuses[atk].ashenRadStim && ctx->holdEffects[atk] == HOLD_EFFECT_ASHEN_RAD_STIM)
+        modifier = uq4_12_multiply(modifier, GetBattlerHoldEffectParam(atk) <= 1 ? UQ_4_12(1.2) : UQ_4_12(1.3));
+    return modifier;
+}
+
 static inline uq4_12_t GetAttackerItemsModifier(enum BattlerId battlerAtk, uq4_12_t typeEffectivenessModifier, enum HoldEffect holdEffectAtk)
 {
     u32 metronomeTurns;
@@ -7698,9 +7712,6 @@ static inline uq4_12_t GetAttackerItemsModifier(enum BattlerId battlerAtk, uq4_1
         break;
     case HOLD_EFFECT_LIFE_ORB:
         return UQ_4_12_FLOORED(1.3);
-        break;
-    case HOLD_EFFECT_ASHEN_CORE_SHARD: // Ashen Requiem: +param% to every move
-        return PercentToUQ4_12(100 + GetBattlerHoldEffectParam(battlerAtk));
         break;
     default:
         break;
@@ -7760,6 +7771,7 @@ uq4_12_t GetOtherModifiers(struct DamageContext *ctx)
         DAMAGE_MULTIPLY_MODIFIER(GetDefenderAbilitiesModifier(ctx));
         DAMAGE_MULTIPLY_MODIFIER(GetDefenderPartnerAbilitiesModifier(ctx));
         DAMAGE_MULTIPLY_MODIFIER(GetAttackerItemsModifier(ctx->battlerAtk, ctx->typeEffectivenessModifier, ctx->holdEffects[ctx->battlerAtk]));
+        DAMAGE_MULTIPLY_MODIFIER(GetAshenRadioModifier(ctx));
         DAMAGE_MULTIPLY_MODIFIER(GetDefenderItemsModifier(ctx));
     }
     else
@@ -7769,6 +7781,7 @@ uq4_12_t GetOtherModifiers(struct DamageContext *ctx)
         DAMAGE_MULTIPLY_MODIFIER(GetAttackerAbilitiesModifier(ctx->battlerAtk, ctx->typeEffectivenessModifier, ctx->isCrit, ctx->abilities[ctx->battlerAtk]));
         DAMAGE_MULTIPLY_MODIFIER(GetDefenderItemsModifier(ctx));
         DAMAGE_MULTIPLY_MODIFIER(GetAttackerItemsModifier(ctx->battlerAtk, ctx->typeEffectivenessModifier, ctx->holdEffects[ctx->battlerAtk]));
+        DAMAGE_MULTIPLY_MODIFIER(GetAshenRadioModifier(ctx));
     }
     return finalModifier;
 }

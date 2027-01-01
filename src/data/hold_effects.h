@@ -594,7 +594,7 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
 
     [HOLD_EFFECT_ASHEN_RAD_STIM] =
     {
-        .onSwitchIn = TRUE,
+        // fires before a damaging move at half HP (SetTypeBeforeUsingMove + the canceler), like a Gem
     },
 
     [HOLD_EFFECT_ASHEN_RAD_TONIC] =

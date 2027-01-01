@@ -728,6 +728,7 @@ enum StringID
     STRINGID_LOSTSOMEOFITSHP,
     STRINGID_BELCHCANTUSE,
     STRINGID_ASHENRADSTIMHURT,      // Ashen Requiem: Rad Stim's HP cost
+    STRINGID_ASHENCORESHARDAURA,    // Ashen Requiem: the Core Shard's aura
     STRINGID_COUNT
 };
 

@@ -310,7 +310,7 @@ SINGLE_BATTLE_TEST("Ashen signature: BRAMBLE's SPIKES hurt the attacker's next P
     }
 }
 
-SINGLE_BATTLE_TEST("Ashen signature: LEAD LINED takes no burn from a Core Shard and still gets its boost", s16 damage)
+SINGLE_BATTLE_TEST("Ashen signature: LEAD LINED takes no burn from a Core Shard", s16 damage)
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_IRON_FIST; }
@@ -325,45 +325,42 @@ SINGLE_BATTLE_TEST("Ashen signature: LEAD LINED takes no burn from a Core Shard 
         if (ability == ABILITY_LEAD_LINED) {
             NONE_OF { HP_BAR(player); }
         } else {
-            HP_BAR(player, damage: 26);
+            HP_BAR(player, damage: 20);
         }
     } FINALLY {
-        EXPECT_EQ(results[0].damage, results[1].damage);    // the shard's +50% is there with either ability
+        EXPECT_EQ(results[0].damage, results[1].damage);    // the ability changes nothing else
     }
 }
 
-SINGLE_BATTLE_TEST("Ashen signature: LEAD LINED pays no HP for a Rad Stim")
+SINGLE_BATTLE_TEST("Ashen signature: LEAD LINED pays nothing for a Rad Stim")
 {
     GIVEN {
-        PLAYER(SPECIES_SLAGAPACE) { Ability(ABILITY_LEAD_LINED); MaxHP(160); HP(160); Item(ITEM_MOLTEN_RAD_STIM); }
+        PLAYER(SPECIES_SLAGAPACE) { Ability(ABILITY_LEAD_LINED); MaxHP(160); HP(80); Item(ITEM_MOLTEN_RAD_STIM); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN {}
+        TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        NONE_OF { HP_BAR(player); }
+        NONE_OF { STATUS_ICON(player, poison: TRUE); }
     } THEN {
-        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 3);
-        EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 3);
-        EXPECT_EQ(player->hp, 160);
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 2);
+        EXPECT_EQ(player->status1, STATUS1_NONE);
         EXPECT_EQ(player->item, ITEM_NONE);
     }
 }
 
-SINGLE_BATTLE_TEST("Ashen signature: LEAD LINED is healed by a Rad Tonic and not poisoned")
+SINGLE_BATTLE_TEST("Ashen signature: LEAD LINED is healed by a Rad Tonic and keeps its defences")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_FURNAPACE, 0) != TYPE_POISON && GetSpeciesType(SPECIES_FURNAPACE, 1) != TYPE_POISON);
-        ASSUME(GetSpeciesType(SPECIES_FURNAPACE, 0) != TYPE_STEEL && GetSpeciesType(SPECIES_FURNAPACE, 1) != TYPE_STEEL);
-        PLAYER(SPECIES_FURNAPACE) { Ability(ABILITY_LEAD_LINED); MaxHP(160); HP(80); Item(ITEM_GLOWING_RAD_TONIC); }
+        PLAYER(SPECIES_FURNAPACE) { Ability(ABILITY_LEAD_LINED); MaxHP(160); HP(40); Item(ITEM_GLOWING_RAD_TONIC); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN {}
     } SCENE {
         HP_BAR(player, damage: -80);
-        NONE_OF { STATUS_ICON(player, badPoison: TRUE); }
     } THEN {
-        EXPECT_EQ(player->status1, STATUS1_NONE);
+        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
         EXPECT_EQ(player->item, ITEM_NONE);
     }
 }

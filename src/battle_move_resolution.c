@@ -2824,6 +2824,13 @@ static enum CancelerResult CancelerDamageCalc(struct BattleCalcValues *cv)
         return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
     }
 
+    // Ashen Requiem: the RAD STIM goes off (ashen_radioactive in battle_hold_effects.c)
+    if (gSpecialStatuses[cv->battlerAtk].ashenRadStim
+     && GetBattlerHoldEffect(cv->battlerAtk) == HOLD_EFFECT_ASHEN_RAD_STIM
+     && IsAnyTargetAffected()
+     && AshenRadStimActivate(cv->battlerAtk))
+        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
+
     return CANCELER_RESULT_SUCCESS;
 }
 

@@ -906,6 +906,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_CRITICALHITONDEF]                     = COMPOUND_STRING("A critical hit on {B_SCR_NAME_WITH_PREFIX2}!"),
     [STRINGID_S]                                    = COMPOUND_STRING("s"),
     [STRINGID_LOSTSOMEOFITSHP]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"),
+    [STRINGID_ASHENCORESHARDAURA]                   = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} was hurt by the radiation!"),
     [STRINGID_ASHENRADSTIMHURT]                     = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} was scorched by the radiation!"),
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
 };

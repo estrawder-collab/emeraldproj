@@ -1709,10 +1709,19 @@ u32 LoadSpritePalette(const struct SpritePalette *palette)
 
     if (index == 0xFF)
     {
-        if (gMain.callback2 == CB2_Overworld)
+        // Ashen Requiem: the decor palettes (embers, glints, marks) give their slots up first: freeing them has no side
+        // effects. Removing a wild POKeMON plays its despawn puff, which loads a palette of its own; with every slot still
+        // full that load removed the next POKeMON, whose puff loaded again... an endless recursion that ran the stack
+        // down over gIntrTable / gMain (crash on the Old Highway, playtest 1 Jan 2027). So OWEs are removed only from
+        // the outermost call.
+        static bool8 sRemovingOWEs = FALSE;
+        while (index == 0xFF && AshenFreeDecorPalette())
+            index = IndexOfSpritePaletteTag(TAG_NONE);
+        if (index == 0xFF && gMain.callback2 == CB2_Overworld && !sRemovingOWEs)
         {
             u32 count = GetNumberOfActiveOWEs(OWE_GENERATED);
 
+            sRemovingOWEs = TRUE;
             for (; count > 0; count--)
             {
                 RemoveOldestGeneratedOWE();
@@ -1720,10 +1729,8 @@ u32 LoadSpritePalette(const struct SpritePalette *palette)
                 if (index != 0xFF)
                     break;
             }
+            sRemovingOWEs = FALSE;
         }
-        // Ashen Requiem: then the decor palettes (embers, glints, marks) give their slots up
-        while (index == 0xFF && AshenFreeDecorPalette())
-            index = IndexOfSpritePaletteTag(TAG_NONE);
         
         if (index == 0xFF)
             return 0xFF;

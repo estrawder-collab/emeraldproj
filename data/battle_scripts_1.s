@@ -4892,24 +4892,55 @@ BattleScript_AshenRadStimNoCost::
 	removeitem BS_SCRIPTING
 	return
 
+@ Ashen Requiem: the Rad Stim's price is poison
+BattleScript_AshenRadStimPoison::
+	call BattleScript_ItemPopUpScripting
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT, sB_ANIM_ARG1
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_ITEM
+	removeitem BS_SCRIPTING
+	seteffectprimary BS_SCRIPTING, BS_SCRIPTING, MOVE_EFFECT_POISON
+	return
+
 BattleScript_AshenRadTonic::
 	call BattleScript_ItemPopUpScripting
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
 	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
 	healthbarupdate BS_SCRIPTING
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	updatestatusicon BS_SCRIPTING
 	removeitem BS_SCRIPTING
-	seteffectprimary BS_SCRIPTING, BS_SCRIPTING, MOVE_EFFECT_TOXIC
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_ITEM
 	return
 
-@ Ashen Requiem: a LEAD LINED holder is healed by the Rad Tonic and not poisoned
+@ Ashen Requiem: a LEAD LINED holder is healed and cured by the Rad Tonic and loses no defence
 BattleScript_AshenRadTonicClean::
 	call BattleScript_ItemPopUpScripting
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
 	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
 	healthbarupdate BS_SCRIPTING
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	updatestatusicon BS_SCRIPTING
 	removeitem BS_SCRIPTING
+	return
+
+@ Ashen Requiem: the Core Shard hurts its holder, then the foes
+BattleScript_AshenCoreShardBoth::
+	call BattleScript_ItemHurtWithAnim
+	jumpifhasnohp BS_ATTACKER, BattleScript_AshenCoreShardAuraEnd
+BattleScript_AshenCoreShardAura::
+	setbyte gBattlerTarget, 0
+BattleScript_AshenCoreShardAuraLoop:
+	callnative BS_AshenCoreShardAuraTarget
+	.4byte BattleScript_AshenCoreShardAuraNext
+	printstring STRINGID_ASHENCORESHARDAURA
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET, ASSURANCE_DOUBLE
+	tryfaintmon BS_TARGET
+BattleScript_AshenCoreShardAuraNext:
+	addbyte gBattlerTarget, 1
+	jumpifbytenotequal gBattlerTarget, gBattlersCount, BattleScript_AshenCoreShardAuraLoop
+BattleScript_AshenCoreShardAuraEnd:
 	return
 
 BattleScript_BerserkGene_Confuse::

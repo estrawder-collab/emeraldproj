@@ -124,60 +124,123 @@ static bool32 AshenIsLeadLined(enum BattlerId battler)
     return IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_LEAD_LINED);
 }
 
-// Core Shard: moves hit harder (param %, battle_util.c); burns 1/16, 1/10 or 1/6 max HP at the end of each turn.
-static enum ItemEffect TryAshenCoreShardBurn(enum BattlerId battler, enum HoldEffect holdEffect)
+// Ashen Requiem: radiation harms nothing that is Poison or Steel, LEAD LINED, or (for the aura) MAGIC GUARD.
+static bool32 AshenRadImmune(enum BattlerId battler)
 {
-    u32 boost = GetBattlerHoldEffectParam(battler);
-    u32 divisor = boost >= 50 ? 6 : (boost >= 35 ? 10 : 16);
-
-    if (IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD) || AshenIsLeadLined(battler))
-        return ITEM_NO_EFFECT;
-    SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / divisor);
-    RecordItemEffectBattle(battler, holdEffect);
-    BattleScriptCall(BattleScript_ItemHurtWithAnim);
-    return ITEM_HP_CHANGE;
+    return IS_BATTLER_OF_TYPE(battler, TYPE_POISON) || IS_BATTLER_OF_TYPE(battler, TYPE_STEEL) || AshenIsLeadLined(battler)
+        || IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD);
 }
 
-// Rad Stim (consumed on entry): Attack and Sp. Atk +param stages for 1/8, 1/4 or 1/3 max HP (never fatal).
-static enum ItemEffect TryAshenRadStim(enum BattlerId battler)
+// Core Shard (the owner's Jan 2027 design): special moves and Poison / Fire moves +param % (battle_util.c); at the end of
+// each turn the holder and every foe on the field take 1/16, 1/12 or 1/8 max HP by tier, unless immune (AshenRadImmune).
+static u8 sAshenAuraDivisor, sAshenAuraHolder;
+
+static u32 CoreShardDivisor(enum BattlerId battler)
 {
-    enum Ability ability = GetBattlerAbility(battler);
-    u32 stages = GetBattlerHoldEffectParam(battler);
-    s32 cost;
+    u32 boost = GetBattlerHoldEffectParam(battler);
+    return boost >= 50 ? 8 : (boost >= 35 ? 12 : 16);
+}
 
-    if (CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_EQUAL, ability)
-     && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_EQUAL, ability))
-        return ITEM_NO_EFFECT;
+static bool32 AuraHitsFoe(enum BattlerId holder, enum BattlerId target)
+{
+    return IsBattlerAlive(target) && !IsBattlerAlly(holder, target) && !AshenRadImmune(target);
+}
 
-    SetStatChange(battler, STAT_ATK, stages);
-    SetStatChange(battler, STAT_SPATK, stages);
-    cost = GetNonDynamaxMaxHP(battler) / (stages >= 3 ? 3 : (stages == 2 ? 4 : 8));
-    if (cost >= gBattleMons[battler].hp)
-        cost = gBattleMons[battler].hp - 1;
-    if (cost <= 0 || IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD) || AshenIsLeadLined(battler))
+static enum ItemEffect TryAshenCoreShardBurn(enum BattlerId battler, enum HoldEffect holdEffect)
+{
+    u32 i, div = CoreShardDivisor(battler);
+    bool32 foes = FALSE, self = !AshenRadImmune(battler);
+
+    for (i = 0; i < gBattlersCount; i++)
     {
-        BattleScriptCall(BattleScript_AshenRadStimNoCost);
+        if (AuraHitsFoe(battler, i))
+            foes = TRUE;
+    }
+    if (!self && !foes)
+        return ITEM_NO_EFFECT;
+    sAshenAuraDivisor = div;
+    sAshenAuraHolder = battler;
+    RecordItemEffectBattle(battler, holdEffect);
+    if (self)
+    {
+        SetPassiveDamageAmount(battler, max(1, GetNonDynamaxMaxHP(battler) / div));
+        BattleScriptCall(foes ? BattleScript_AshenCoreShardBoth : BattleScript_ItemHurtWithAnim);
     }
     else
     {
-        SetPassiveDamageAmount(battler, cost);
-        BattleScriptCall(BattleScript_AshenRadStim);
+        gBattleScripting.battler = battler;
+        BattleScriptCall(BattleScript_AshenCoreShardAura);
     }
-    return ITEM_STATS_CHANGE;
+    return ITEM_HP_CHANGE;
 }
 
-// Rad Tonic (consumed at half HP): heals param% max HP, then badly poisons the holder (if it can be poisoned).
+// battle script helper (BS_AshenCoreShardAuraTarget, battle_script_commands.c): TRUE and the damage set if the Core
+// Shard's aura hurts this target
+bool32 AshenCoreShardAuraHits(enum BattlerId target)
+{
+    if (!AuraHitsFoe(sAshenAuraHolder, target))
+        return FALSE;
+    SetPassiveDamageAmount(target, max(1, GetNonDynamaxMaxHP(target) / sAshenAuraDivisor));
+    return TRUE;
+}
+
+// Rad Stim (the owner's design): when the holder, at half HP or less, uses a damaging move, the move hits 20% (Dim) or 30%
+// harder (battle_util.c), the Stim raises Attack, Sp. Atk and Speed by 1 (Molten: 2) and is used up, and the holder is
+// poisoned; one that can't be poisoned (Poison / Steel types, a status already) loses 1/4 max HP instead (never fatal).
+// LEAD LINED pays nothing. Called from the canceler after the damage is worked out (battle_move_resolution.c).
+bool32 AshenRadStimActivate(enum BattlerId battler)
+{
+    u32 stages = GetBattlerHoldEffectParam(battler) >= 3 ? 2 : 1;
+    s32 cost;
+
+    gBattleScripting.battler = battler;
+    gLastUsedItem = gBattleMons[battler].item;
+    SetStatChange(battler, STAT_ATK, stages);
+    SetStatChange(battler, STAT_SPATK, stages);
+    SetStatChange(battler, STAT_SPEED, stages);
+    if (AshenIsLeadLined(battler))
+    {
+        BattleScriptCall(BattleScript_AshenRadStimNoCost);
+        return TRUE;
+    }
+    if (!IS_BATTLER_OF_TYPE(battler, TYPE_POISON) && !IS_BATTLER_OF_TYPE(battler, TYPE_STEEL)
+     && !(gBattleMons[battler].status1 & STATUS1_ANY)
+     && !IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_IMMUNITY))
+    {
+        BattleScriptCall(BattleScript_AshenRadStimPoison);
+        return TRUE;
+    }
+    cost = GetNonDynamaxMaxHP(battler) / 4;
+    if (cost >= gBattleMons[battler].hp)
+        cost = gBattleMons[battler].hp - 1;
+    if (cost <= 0 || IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD))
+    {
+        BattleScriptCall(BattleScript_AshenRadStimNoCost);
+        return TRUE;
+    }
+    SetPassiveDamageAmount(battler, cost);
+    BattleScriptCall(BattleScript_AshenRadStim);
+    return TRUE;
+}
+
+// Rad Tonic (the owner's design): at a quarter HP or less it heals param % (35 / 50 / 65 by tier), cures any status and
+// lowers Defense and Sp. Def by 1 (LEAD LINED: no drop). Used up.
 static enum ItemEffect TryAshenRadTonic(enum BattlerId battler, enum Item item)
 {
     if (gBattleMons[battler].hp < gBattleMons[battler].maxHP
      && !(GetConfig(B_HEAL_BLOCKING) >= GEN_5 && gBattleMons[battler].volatiles.healBlockTimer)
-     && HasEnoughHpToEatBerry(battler, GetBattlerAbility(battler), 2, item))
+     && HasEnoughHpToEatBerry(battler, GetBattlerAbility(battler), 4, item))
     {
         SetHealAmount(battler, GetNonDynamaxMaxHP(battler) * GetItemHoldEffectParam(item) / 100);
+        gBattleMons[battler].status1 = 0;
         if (AshenIsLeadLined(battler))
             BattleScriptCall(BattleScript_AshenRadTonicClean);
         else
+        {
+            SetStatChange(battler, STAT_DEF, -1);
+            SetStatChange(battler, STAT_SPDEF, -1);
             BattleScriptCall(BattleScript_AshenRadTonic);
+        }
         return ITEM_HP_CHANGE;
     }
     return ITEM_NO_EFFECT;
@@ -1125,9 +1188,6 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_ASHEN_CORE_SHARD:
         effect = TryAshenCoreShardBurn(itemBattler, holdEffect);
-        break;
-    case HOLD_EFFECT_ASHEN_RAD_STIM:
-        effect = TryAshenRadStim(itemBattler);
         break;
     case HOLD_EFFECT_ASHEN_RAD_TONIC:
         effect = TryAshenRadTonic(itemBattler, item);

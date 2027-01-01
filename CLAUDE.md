@@ -78,9 +78,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Rematch teams (and Wren) hold radioactive items by town tier (RAD dict in gen_postgame_rematch.py; Wren's in gen_postgame_wren.py).
 - Done: radioactive items (double-edged, three tiers: Dim far from the Core, Glowing in the burn zone, Molten near it).
   Items 882-893 (`include/constants/items.h`, data in `src/data/items.h`, holdEffectParam = tier strength):
-  CORE SHARD (held: moves +20/35/50%, burns 1/16, 1/10, 1/6 max HP each turn; Magic Guard blocks the burn),
-  RAD STIM (held, used on entry: Atk + Sp.Atk +1/+2/+3 for 1/8, 1/4, 1/3 max HP, never fatal),
-  RAD TONIC (held, used at half HP: heals 40/60/100%, then MOVE_EFFECT_TOXIC on the holder),
+  CORE SHARD / RAD STIM / RAD TONIC: REDESIGNED Jan 2027, see "RADIOACTIVE ITEMS REDESIGNED" below,
   ASH CANDY (bag: 10k/30k/100k Exp. via the Exp. Candy path, EXP_100000 added; scars one random IV by 4/8/12,
   `AshenApplyAshCandyScar` in party_menu.c). Hold effects HOLD_EFFECT_ASHEN_* in `src/battle_hold_effects.c` + damage
   modifier in `GetAttackerItemsModifier` (battle_util.c); battle scripts BattleScript_AshenRadStim/RadTonic; tests in
@@ -1312,6 +1310,26 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   spec's generic specials CheckSpeciesCaught / CheckExactSpeciesOwned (VAR_0x8004 = species). Headless: a Glassfields
   hotspot (2 Glowing Ash Candy, the ash refill on the next try), the Lanternrow distiller (Field Still, recipes, Dim Rad Stim
   made: 5 -> 3 candies, Tamato used).
+- Fixed: CRASH ON BUSY MAPS (playtest, 1 Jan 2027, the owner's save on the Old Highway; "game crashed" in Pizza Boy, in builds
+  since late Dec). With all 16 object palette slots full, LoadSpritePalette (sprite.c) removed the oldest wild POKeMON; its
+  despawn puff (FldEff_OWE_SpawnAnim -> FieldEffect_LoadFadedPalette) loaded a palette, found no slot, removed the next
+  POKeMON, whose puff loaded again... endless recursion down the IWRAM stack over gIntrTable / gMain, then the next interrupt
+  jumped into ROM data. Now decor palettes are freed FIRST (no side effects), OWEs are removed only from the outermost call
+  (static sRemovingOWEs), and FieldEffect_LoadFadedPalette / FieldEffectScript_LoadFadedPalette skip colouring a failed load
+  (slot 0xFF indexed past the colour-map table). Headless on the owner's save: old ROMs crashed every run, the new one 0 of 5.
+  Harness lesson: the harness frame counter (gAshenHarness+20) only ticks in the overworld, so a battle looks "frozen";
+  a real crash shows pc outside code (085ee890 = inside gFieldEffectScriptFuncs) and garbage in gIntrTable.
+- Done: RADIOACTIVE ITEMS REDESIGNED (Jan 2027, the owner's spec; tiers still scale). CORE SHARD: +20/35/50% to SPECIAL moves
+  and to Poison / Fire moves only (GetAshenRadioModifier, battle_util.c); at the end of each turn it sears the holder AND every
+  foe on the field for 1/16, 1/12, 1/8 max HP (min 1), sparing Poison / Steel types, LEAD LINED and MAGIC GUARD
+  (AshenRadImmune; BattleScript_AshenCoreShardBoth / _Aura loop with BS_AshenCoreShardAuraTarget, message "X was hurt by the
+  radiation!"). RAD STIM: no longer on entry; like a Gem it fires when the holder, at half HP or less, uses a damaging move
+  (gSpecialStatuses.ashenRadStim set in SetTypeBeforeUsingMove; AshenRadStimActivate from the canceler after the damage calc):
+  that move x1.2 (Dim) / x1.3, Atk / Sp.Atk / Speed +1 (Molten +2), used up, holder POISONED; a Poison / Steel type, an
+  already-statused holder or IMMUNITY loses 1/4 max HP instead (never fatal); LEAD LINED pays nothing. RAD TONIC: at 1/4 HP
+  (was half) heals 35 / 50 / 65 % (params changed), cures any status, Def and Sp.Def -1 (LEAD LINED: no drop); no more poison.
+  Descriptions rewritten. Tests: test/battle/hold_effect/ashen_radioactive.c (11) + the LEAD LINED ones in ashen_signatures.c;
+  `make check TESTS="Ashen"` 103 pass.
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)
