@@ -1600,6 +1600,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   lines), changelog Build 48 section, guide, START HERE. Kit folder /home/claude/kit49. Sent to the owner (v71 = dev ROM).
   BUG IN IT (found 30 Dec, fixed in f54e3e21): a Cinderhall species' menu icon (party, PC, team sheet) stops the dev ROM
   on a decompress error and is garbage in the release ROM (see 1.18 FEATURES below). Rebuild the kit.
+- Done: HGSS POKEDEX + LONGER ENTRIES (1 Jan 2027). POKEDEX_PLUS_HGSS TRUE (include/config/pokedex_plus_hgss.h): pages INFO /
+  AREA / STATS (base stats, abilities, every move: level, egg, TM, tutor; Up/Down) / EVO (each evolution with its method) /
+  CRY / SIZE; STATS and EVO open only for a caught species. The list, the national-from-the-start hook, list wrap and the
+  AREA page's where-to-find are still pokedex.c / pokedex_area_screen.c (shared). `tools/ashen/gen_hgss_theme.py` (from git
+  REV) = ash colours on graphics/pokedex/hgss/*.pal and LOCAL for HOENN in tileset_interface(_DECA).png. A level-0 move
+  (learned on evolving) reads EVO instead of LVL 0 (pokedex_plus_hgss.c). ENTRIES: every note in dex_*_notes.py now fills
+  the page (4 lines, about 150-165 characters; the wild notes no longer leave room for "Found on ..."). gen_dex_entries.py's
+  wrap() writes a species name in mixed case ("Absol") in capitals, because OPTION > NAMES UPPER draws POKeMON names in
+  capitals and GetStringWidth measures them that way (the test "Species dex entries fit on Pokedex Screen" caught 225-228 px
+  lines, four vanilla forms too: rewrapped by hand). That test passes now.
 - Done: THIRD STAGES + FIRST FORMS (1 Jan 2027). Eight species, ids 1626-1633 / No. 1071-1078 (`SPECIES_EGG` 1634), art =
   Retro Diffusion drafts picked by the owner (fronts, then backs from the fronts; backs face up-right like the rest: two
   were mirrored), graphics by safari_kit.py. THIRD STAGES: BOLLERMIT -> CAPSTANCER (Lv 20) -> DERRICLAW (Lv 38, harbour

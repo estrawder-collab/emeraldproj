@@ -132,10 +132,27 @@ DEX = {
 }
 
 
+_NAMES = None
+
+
+def species_caps(w):
+    """a species name written in mixed case ("Absol", "Volcarona's") is written in capitals, the way the game draws
+    POKeMON names with OPTION > NAMES UPPER (and Title turns them back into "Absol"), so the width check is right"""
+    global _NAMES
+    if _NAMES is None:
+        _NAMES = set()
+        for f in glob.glob('src/data/pokemon/species_info/*.h'):
+            _NAMES.update(n.lower() for n in re.findall(r'\.speciesName = _\("([A-Za-z]+)"\)', open(f).read()))
+    m = re.match(r"([A-Z][a-z]+)(.*)$", w)
+    if m and m.group(1).lower() in _NAMES:
+        return m.group(1).upper() + m.group(2)
+    return w
+
+
 def wrap(words, width=42):
     """greedy lines of at most `width` characters and PAGE_PX pixels"""
     lines, cur = [], ''
-    for w in words.split(' '):
+    for w in map(species_caps, words.split(' ')):
         t = (cur + ' ' + w) if cur else w
         if cur and (len(t) > width or px(t) > PAGE_PX):
             lines.append(cur); cur = w
