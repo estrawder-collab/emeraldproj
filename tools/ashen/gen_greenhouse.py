@@ -160,7 +160,8 @@ def main():
                              'WILLA: Look at that. Plant anything you like here. I\'ll keep the weeds off.'])
     blk += text(T + 'Later', ['WILLA: When you\'ve the time, then.'])
     blk += text(T + 'SeedIntro', ['WILLA: I saved seeds from the old greenhouse. One a day, and they\'re the rare ones.'])
-    blk += text(T + 'Plant', ['WILLA: Plant it in my beds and it\'ll come up strong.'])
+    blk += text(T + 'Plant', ['WILLA: Plant it in my beds and it\'ll come up strong.',
+                            'Put two kinds side by side, and now and then the plants cross. A LUM next to a SITRUS, say. You never know what comes up.'])
     blk += text(T + 'Tomorrow', ['WILLA: That\'s today\'s seed gone. The beds are yours, though. Water them!'])
     gs.put_block(M, blk)
     # the seed of the day

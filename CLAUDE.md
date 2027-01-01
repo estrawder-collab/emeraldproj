@@ -1625,6 +1625,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   man, Lanternrow lantern seller, Brineworks old hand, Old Quarter bell-ringer + sister, Hollow Road mourner, Skyway boy,
   Spire old couple, Core survivor). Harness: poke gAshenAshfallForce 1 (IWRAM) = any day is the day. Headless: off/on,
   Marta's gift and repeat, newsboy, bell-ringer.
+- Done: BERRY MUTATIONS (1 Jan 2027): OW_BERRY_MUTATIONS TRUE (25%); the mutation bits already sit in the berry tree save data, so
+  the save layout is unchanged. Two different berries side by side can cross (expansion's sBerryMutations, berry.c: e.g. Lum +
+  Sitrus -> Tamato, Ganlon + Liechi -> Kee, Salac + Petaya -> Maranga, all seeds WILLA's greenhouse gives); WILLA says so when
+  she hands out a seed (gen_greenhouse.py 'Plant' line). Not grown in play yet (it takes real hours).
 - Tester kit BUILD 49 (1 Jan 2027) = release ROM of commit 119f4d29 (SHA-1 a7b15b53a410d703252585d7c8b33d4120ec3eb3):
   Build 48 + the menu-icon fix, the Breeders' Preserve and its six species, Rock Smash loot, Hetty's seam, PICK THREE,
   INVERSE, item descriptions, type icons, trainer slides, trainer pools. Patch 26,683,405 bytes (make_bps.py with the real

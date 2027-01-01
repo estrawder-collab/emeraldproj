@@ -1146,6 +1146,30 @@ Gardenshade_Text_SirenOn:
 
 @ <<< sirens
 
+@ >>> hallsign (tools/ashen/gen_strays.py)
+Gardenshade_EventScript_HallSign_Gardenshade_Hall::
+	msgbox Gardenshade_Text_HallSign_Gardenshade_Hall, MSGBOX_SIGN
+	end
+
+Gardenshade_Text_HallSign_Gardenshade_Hall:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}GROWERS' HALL - DOOR OPEN.\p"
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Seed swaps, the toy teacher and\n"
+	.string "the grove's growers.$"
+
+@ <<< hallsign
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+Gardenshade_EventScript_GardenerAshfall::
+	msgbox Gardenshade_Text_GardenerAshfall, MSGBOX_NPC
+	end
+
+Gardenshade_Text_GardenerAshfall:
+	.string "GARDENER: We plant something\n"
+	.string "every year today. Something has\l"
+	.string "to come up out of all that ash.$"
+
+@ <<< ashfall
+
 @ >>> greenhouse (tools/ashen/gen_strays.py)
 Gardenshade_OnLoadGreenhouse::
 	call Gardenshade_GreenhouseTest
@@ -1336,7 +1360,11 @@ Gardenshade_Text_WillaSeedIntro:
 
 Gardenshade_Text_WillaPlant:
 	.string "WILLA: Plant it in my beds and\n"
-	.string "it'll come up strong.$"
+	.string "it'll come up strong.\p"
+	.string "Put two kinds side by side, and\n"
+	.string "now and then the plants cross. A\l"
+	.string "LUM next to a SITRUS, say. You\l"
+	.string "never know what comes up.$"
 
 Gardenshade_Text_WillaTomorrow:
 	.string "WILLA: That's today's seed gone.\n"
@@ -1344,27 +1372,3 @@ Gardenshade_Text_WillaTomorrow:
 	.string "them!$"
 
 @ <<< greenhouse
-
-@ >>> hallsign (tools/ashen/gen_strays.py)
-Gardenshade_EventScript_HallSign_Gardenshade_Hall::
-	msgbox Gardenshade_Text_HallSign_Gardenshade_Hall, MSGBOX_SIGN
-	end
-
-Gardenshade_Text_HallSign_Gardenshade_Hall:
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}GROWERS' HALL - DOOR OPEN.\p"
-	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Seed swaps, the toy teacher and\n"
-	.string "the grove's growers.$"
-
-@ <<< hallsign
-
-@ >>> ashfall (tools/ashen/gen_strays.py)
-Gardenshade_EventScript_GardenerAshfall::
-	msgbox Gardenshade_Text_GardenerAshfall, MSGBOX_NPC
-	end
-
-Gardenshade_Text_GardenerAshfall:
-	.string "GARDENER: We plant something\n"
-	.string "every year today. Something has\l"
-	.string "to come up out of all that ash.$"
-
-@ <<< ashfall
