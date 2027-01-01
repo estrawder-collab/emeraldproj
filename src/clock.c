@@ -44,9 +44,12 @@ void UpdateDailySeed(void)
     gSaveBlock1Ptr->dailySeed = Random32();
 }
 
+void AshenSuspicionDaily(u32 days);
+
 void DoDailyEvents(u32 daysSince)
 {
     ClearDailyFlags();
+    AshenSuspicionDaily(daysSince); // Ashen Requiem: the HALCYON file cools (ashen_suspicion.c)
     UpdateDailySeed();
     UpdateMassOutbreakDaysLeft(daysSince);
     UpdateDewfordTrendPerDay(daysSince);

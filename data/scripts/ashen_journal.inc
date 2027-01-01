@@ -513,13 +513,17 @@ AshenJournal_Ch5Skip31:
 	dynmultipush AshenJournal_Text_Ch5E32, 32
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip32:
-	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
-	setvar VAR_0x8004, 2
-	special AshenBitTest
-	goto_if_eq VAR_RESULT, FALSE AshenJournal_Ch5Skip33
+	goto_if_lt VAR_ASHEN_STORY, 4, AshenJournal_Ch5Skip33
 	dynmultipush AshenJournal_Text_Ch5E33, 33
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip33:
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE AshenJournal_Ch5Skip34
+	dynmultipush AshenJournal_Text_Ch5E34, 34
+	addvar VAR_0x8009, 1
+AshenJournal_Ch5Skip34:
 	goto_if_eq VAR_0x8009, 0, AshenJournal_Empty
 	message AshenJournal_Text_Ch5
 	waitmessage
@@ -559,6 +563,7 @@ AshenJournal_Ch5Skip33:
 	goto_if_eq VAR_RESULT, 31, AshenJournal_Ch5Read31
 	goto_if_eq VAR_RESULT, 32, AshenJournal_Ch5Read32
 	goto_if_eq VAR_RESULT, 33, AshenJournal_Ch5Read33
+	goto_if_eq VAR_RESULT, 34, AshenJournal_Ch5Read34
 	goto AshenJournal_Chapters
 
 AshenJournal_Ch5Read0::
@@ -786,9 +791,14 @@ AshenJournal_Ch5Read32::
 	goto AshenJournal_Ch5
 
 AshenJournal_Ch5Read33::
+	special AshenSuspicionBuffer
+	msgbox AshenJournal_Text_Ch5N33, MSGBOX_DEFAULT
+	goto AshenJournal_Ch5
+
+AshenJournal_Ch5Read34::
 	special AshenNewcomersCaught
 	buffernumberstring STR_VAR_1, VAR_RESULT
-	msgbox AshenJournal_Text_Ch5N33, MSGBOX_DEFAULT
+	msgbox AshenJournal_Text_Ch5N34, MSGBOX_DEFAULT
 	goto AshenJournal_Ch5
 
 AshenJournal_Empty::
@@ -2456,9 +2466,18 @@ AshenJournal_Text_Ch5N32:
 	.string "{STR_VAR_1} of the 7 trades made.$"
 
 AshenJournal_Text_Ch5E33:
-	.string "THE NEW KINDS$"
+	.string "HALCYON FILE$"
 
 AshenJournal_Text_Ch5N33:
+	.string "What HALCYON NET has on you:\n"
+	.string "{STR_VAR_3}. Digging and\l"
+	.string "distilling leave marks; quiet\l"
+	.string "days fade them.$"
+
+AshenJournal_Text_Ch5E34:
+	.string "THE NEW KINDS$"
+
+AshenJournal_Text_Ch5N34:
 	.string "{STR_VAR_1} of the 31 new kinds\n"
 	.string "caught for HAWSER's mooring book.$"
 

@@ -1339,6 +1339,18 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   OVERCOAT / SAFETY GOGGLES (acid rain). The battle FIELD info (START) lists RADIATION / ACID RAIN. gAshenZoneForce (IWRAM,
   1 + zone) forces a zone for tests / the harness. Tests test/battle/ashen_zones.c. Headless: Furnace Tunnels wild battle
   (message, Mewtwo 342 -> 321, Poison Zubat untouched).
+- Done: SUSPICION, the HALCYON file (Jan 2027, src/ashen_suspicion.c, data/scripts/ashen_suspicion.inc). A hidden 0-100 count in
+  VAR_ASHEN_SUSPICION 0x409E (aliases the vanilla-only VAR_MOSSDEEP_SPACE_CENTER_STAIR_GUARD_STATE; FireRed name is the plain
+  VAR_0x409E), live only while story < 37 and not Champion. Rises: a Geiger hotspot dug +4 (AshenHotspotRoll), a rig / FIELD STILL
+  brew +3 (AshenRigMake), a bounty cashed at the Press +6 (special AshenSuspicionBounty in each AshenBounty_PayN; gen_bounties.py
+  writes it). Falls: -10 a new day (AshenSuspicionDaily from DoDailyEvents, clock.c), -20 per clinic screening fee, 0 when the
+  STATIC OPERATOR (Lanternrow_Press; gen_static.py HOOK) "loses" it for ¥3000. Tiers CLEAR < 40 <= WATCHED < 70 <= FLAGGED.
+  WATCHED: mart buy prices +25% (AshenSuspicionPrice around AshenChampionPrice in shop.c's five spots), the nurse warns.
+  FLAGGED: +50%; the nurse asks a screening fee (¥500 + ¥250 a badge) before healing, and heals anyway if you can't pay (no
+  soft-lock); NO = no heal. Hook: Common_EventScript_PkmnCenterNurse calls EventScript_AshenNurseSuspicion after the Champion
+  check. FIELD JOURNAL ledger row HALCYON FILE (CLEAR / WATCHED / FLAGGED / CLOSED, AshenSuspicionBuffer). Patrols that battle on
+  sight and Rustbreaker camps come with the factions. Test test/ashen_suspicion.c; headless: flagged nurse + fee (80 -> 60),
+  WATCHED mart (Great Ball 750), the STATIC's scrub (50 -> 0).
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)

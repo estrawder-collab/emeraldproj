@@ -167,6 +167,7 @@ static const struct YesNoFuncTable sShopPurchaseYesNoFuncs =
 
 static void Task_AshenSellAll(u8 taskId);
 u32 AshenChampionPrice(u32 price); // Ashen Requiem: champion discount (ashen_champion.c)
+u32 AshenSuspicionPrice(u32 price); // Ashen Requiem: the HALCYON file marks prices up (ashen_suspicion.c)
 static const u8 sText_AshenSellAll[] = _("SELL ALL");
 
 static const struct MenuAction sShopMenuActions_BuySellQuit[] =
@@ -760,7 +761,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
         {
             ConvertIntToDecimalStringN(
                 gStringVar1,
-                AshenChampionPrice(GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)),
+                AshenSuspicionPrice(AshenChampionPrice(GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT))),
                 STR_CONV_MODE_LEFT_ALIGN,
                 6);
         }
@@ -1133,7 +1134,7 @@ static void Task_BuyMenu(u8 taskId)
             BuyMenuPrintCursor(tListTaskId, COLORID_GRAY_CURSOR);
 
             if (sMartInfo.martType == MART_TYPE_NORMAL)
-                sShopData->totalCost = AshenChampionPrice(GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT));
+                sShopData->totalCost = AshenSuspicionPrice(AshenChampionPrice(GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)));
             else
                 sShopData->totalCost = gDecorations[itemId].price;
 
@@ -1153,7 +1154,7 @@ static void Task_BuyMenu(u8 taskId)
                         ConvertIntToDecimalStringN(gStringVar2, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, 6);
                         StringExpandPlaceholders(gStringVar4, gText_YouWantedVar1ThatllBeVar2);
                         tItemCount = 1;
-                        sShopData->totalCost = AshenChampionPrice(GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+                        sShopData->totalCost = AshenSuspicionPrice(AshenChampionPrice(GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT))) * tItemCount;
                         BuyMenuDisplayMessage(taskId, gStringVar4, BuyMenuConfirmPurchase);
                     }
                     else if (GetItemPocket(itemId) == POCKET_TM_HM)
@@ -1236,13 +1237,13 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
         {
             tItemCount = want;
             PlaySE(SE_SELECT);
-            sShopData->totalCost = AshenChampionPrice(GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+            sShopData->totalCost = AshenSuspicionPrice(AshenChampionPrice(GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT))) * tItemCount;
             BuyMenuPrintItemQuantityAndPrice(taskId);
         }
     }
     else if (AdjustQuantityAccordingToDPadInput(&tItemCount, sShopData->maxQuantity) == TRUE)
     {
-        sShopData->totalCost = AshenChampionPrice(GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT)) * tItemCount;
+        sShopData->totalCost = AshenSuspicionPrice(AshenChampionPrice(GetItemPrice(tItemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT))) * tItemCount;
         BuyMenuPrintItemQuantityAndPrice(taskId);
     }
     else

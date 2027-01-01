@@ -285,6 +285,12 @@ gSpecials::
 	def_special AshenRigMake
 	def_special AshenRigPushRecipes
 	def_special AshenHotspotRoll
+	def_special AshenSuspicionTier
+	def_special AshenSuspicionBounty
+	def_special AshenSuspicionFee
+	def_special AshenSuspicionPayFee
+	def_special AshenSuspicionScrub
+	def_special AshenSuspicionBuffer
 	def_special AshenHotspotCheck
 	def_special AshenChallengeCheck
 	def_special AshenChallengeArm

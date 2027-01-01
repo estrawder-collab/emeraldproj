@@ -4,6 +4,8 @@ Common_EventScript_PkmnCenterNurse::
 	setvar VAR_0x8004, 0
 	@ Ashen Requiem: CHAMPION PERKS (gen_champion.py): heal at once
 	goto_if_set FLAG_IS_CHAMPION, EventScript_PkmnCenterNurse_Champion
+	@ Ashen Requiem: SUSPICION (ashen_suspicion.inc): a marked HALCYON file
+	call EventScript_AshenNurseSuspicion
 .if !IS_FRLG
 	specialvar VAR_RESULT, CountPlayerTrainerStars
 	goto_if_eq VAR_RESULT, 4, EventScript_PkmnCenterNurse_GoldCard

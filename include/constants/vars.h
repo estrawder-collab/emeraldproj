@@ -201,6 +201,7 @@
 #define VAR_ELITE_4_STATE                                0x409C
 #define VAR_KILN_STATE                                    0x409D // Ashen Requiem: 0 north gate shut, 1 gate open, 2 furnace door open
 #define VAR_MOSSDEEP_SPACE_CENTER_STAIR_GUARD_STATE      0x409E
+#define VAR_ASHEN_SUSPICION                              0x409E // Ashen Requiem: the HALCYON file 0-100 (ashen_suspicion.c); aliases the vanilla-only Space Center guard var
 #define VAR_MOSSDEEP_SPACE_CENTER_STATE                  0x409F
 #define VAR_SLATEPORT_HARBOR_STATE                       0x40A0
 #define VAR_HIGHWAY_STATE                                 0x40A1 // Ashen Requiem: 0 old highway blocked, 1 open (badge 4)

@@ -229,7 +229,7 @@ for i, b in enumerate(B):
     out.append('AshenBounty_Pay%d::\n' % n)
     out.append('\tgoto_if_set FLAG_ASHEN_BOUNTY_%d, AshenBounty_Ret\n' % n)
     out.append('\tgoto_if_not_defeated %s, AshenBounty_Ret\n' % alias)
-    out.append('\tsetflag FLAG_ASHEN_BOUNTY_%d\n\taddvar VAR_0x8004, 1\n' % n)
+    out.append('\tsetflag FLAG_ASHEN_BOUNTY_%d\n\taddvar VAR_0x8004, 1\n\tspecial AshenSuspicionBounty\n' % n)  # ashen_suspicion.c
     out.append('\tmsgbox AshenBounty_Text_Paid%d, MSGBOX_DEFAULT\n' % n)
     out.append('\taddmoney %d\n\tplayse SE_SHOP\n\twaitse\n' % money)
     out.append('\tgiveitem %s, %d\n\treturn\n\n' % (item, qty))

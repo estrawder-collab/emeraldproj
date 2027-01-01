@@ -408,7 +408,11 @@ Lanternrow_Press_Text_EditorHint5:
 
 @ >>> static (tools/ashen/gen_static.py)
 Lanternrow_Press_EventScript_Static::
-	msgbox Lanternrow_Press_Text_Static, MSGBOX_NPC
+	lock
+	faceplayer
+	call EventScript_AshenStaticScrub
+	msgbox Lanternrow_Press_Text_Static, MSGBOX_DEFAULT
+	release
 	end
 
 Lanternrow_Press_Text_Static:

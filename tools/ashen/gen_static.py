@@ -117,6 +117,9 @@ NPCS = {
 }
 
 # map -> paragraphs once the Requiem choice is made (story 39); these members point at the postgame HALCYON RELAY.
+# the STATIC OPERATOR also 'loses' a marked HALCYON file (data/scripts/ashen_suspicion.inc)
+HOOK = {'Lanternrow_Press': 'EventScript_AshenStaticScrub'}
+
 POST = {
  'HalcyonSpire': [
     "The STATIC is making its last move. HALCYON NET's relay sits under the old harbor door, down by the water.",
@@ -190,6 +193,8 @@ for m, (gfx, target, paras, late) in NPCS.items():
         blk += '%s_Late::\n\tmsgbox %s_Text_StaticLate, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (script, m)
         if m in POST:
             blk += '%s_Post::\n\tmsgbox %s_Text_StaticPost, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (script, m)
+    elif m in HOOK:
+        blk += '\tlock\n\tfaceplayer\n\tcall %s\n\tmsgbox %s_Text_Static, MSGBOX_DEFAULT\n\trelease\n\tend\n\n' % (HOOK[m], m)
     else:
         blk += '\tmsgbox %s_Text_Static, MSGBOX_NPC\n\tend\n\n' % m
     blk += text('%s_Text_Static' % m, [esc(q) for q in paras])

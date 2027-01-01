@@ -46,6 +46,7 @@ AshenBounty_Pay1::
 	goto_if_not_defeated TRAINER_BOUNTY_KELL, AshenBounty_Ret
 	setflag FLAG_ASHEN_BOUNTY_1
 	addvar VAR_0x8004, 1
+	special AshenSuspicionBounty
 	msgbox AshenBounty_Text_Paid1, MSGBOX_DEFAULT
 	addmoney 3000
 	playse SE_SHOP
@@ -63,6 +64,7 @@ AshenBounty_Pay2::
 	goto_if_not_defeated TRAINER_BOUNTY_ODA, AshenBounty_Ret
 	setflag FLAG_ASHEN_BOUNTY_2
 	addvar VAR_0x8004, 1
+	special AshenSuspicionBounty
 	msgbox AshenBounty_Text_Paid2, MSGBOX_DEFAULT
 	addmoney 4000
 	playse SE_SHOP
@@ -80,6 +82,7 @@ AshenBounty_Pay3::
 	goto_if_not_defeated TRAINER_BOUNTY_FENWICK, AshenBounty_Ret
 	setflag FLAG_ASHEN_BOUNTY_3
 	addvar VAR_0x8004, 1
+	special AshenSuspicionBounty
 	msgbox AshenBounty_Text_Paid3, MSGBOX_DEFAULT
 	addmoney 5000
 	playse SE_SHOP
@@ -97,6 +100,7 @@ AshenBounty_Pay4::
 	goto_if_not_defeated TRAINER_BOUNTY_LYSANDRA, AshenBounty_Ret
 	setflag FLAG_ASHEN_BOUNTY_4
 	addvar VAR_0x8004, 1
+	special AshenSuspicionBounty
 	msgbox AshenBounty_Text_Paid4, MSGBOX_DEFAULT
 	addmoney 6000
 	playse SE_SHOP
@@ -114,6 +118,7 @@ AshenBounty_Pay5::
 	goto_if_not_defeated TRAINER_BOUNTY_BRANNOCK, AshenBounty_Ret
 	setflag FLAG_ASHEN_BOUNTY_5
 	addvar VAR_0x8004, 1
+	special AshenSuspicionBounty
 	msgbox AshenBounty_Text_Paid5, MSGBOX_DEFAULT
 	addmoney 8000
 	playse SE_SHOP
@@ -131,6 +136,7 @@ AshenBounty_Pay6::
 	goto_if_not_defeated TRAINER_BOUNTY_MERRIT, AshenBounty_Ret
 	setflag FLAG_ASHEN_BOUNTY_6
 	addvar VAR_0x8004, 1
+	special AshenSuspicionBounty
 	msgbox AshenBounty_Text_Paid6, MSGBOX_DEFAULT
 	addmoney 10000
 	playse SE_SHOP
@@ -148,6 +154,7 @@ AshenBounty_Pay7::
 	goto_if_not_defeated TRAINER_BOUNTY_QUILL, AshenBounty_Ret
 	setflag FLAG_ASHEN_BOUNTY_7
 	addvar VAR_0x8004, 1
+	special AshenSuspicionBounty
 	msgbox AshenBounty_Text_Paid7, MSGBOX_DEFAULT
 	addmoney 12000
 	playse SE_SHOP

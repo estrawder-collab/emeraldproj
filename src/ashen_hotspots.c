@@ -100,6 +100,8 @@ void AshenHotspotCheck(void)
 
 // VAR_0x8004 = hotspot. Marks it dug and rolls: VAR_RESULT 0 = Ash Candy, 1 = Rad Stim / Tonic (item VAR_0x8005, count
 // VAR_0x8006), 2 = a wild POKeMON is set up for dowildbattle
+void AshenSuspicionAdd(u32 n);
+
 void AshenHotspotRoll(void)
 {
     u32 i = gSpecialVar_0x8004, tier, roll;
@@ -110,6 +112,7 @@ void AshenHotspotRoll(void)
         i = 0;
     tier = sAshenHotspots[i].tier;
     FlagSet(FLAG_DAILY_ASHEN_NODE_01 + i);
+    AshenSuspicionAdd(4); // Ashen Requiem: illegal salvage goes on your HALCYON file (ashen_suspicion.c)
     roll = Random() % 10;
     header = GetCurrentMapWildMonHeaderId();
     if (header != HEADER_NONE)
@@ -233,6 +236,7 @@ void AshenRigMake(void)
     RemoveBagItem(sCandy[r % 3], sRecipes[r / 3].candies);
     RemoveBagItem(sRecipes[r / 3].other, 1);
     gSpecialVar_0x8005 = (r / 3 == 0) ? sStim[r % 3] : (r / 3 == 1) ? sTonic[r % 3] : sShard[r % 3];
+    AshenSuspicionAdd(3); // Ashen Requiem: unlicensed distilling (ashen_suspicion.c)
     gSpecialVar_Result = TRUE;
 }
 
