@@ -57,28 +57,29 @@ static bool32 KindCaught(u32 kind, u32 *firstCaught)
     return FALSE;
 }
 
+static u32 SketchTodayKind(u32 *species)
+{
+    u32 i, n = AshenNewcomersCount(), pick;
+
+    if (n == 0)
+        return 0xFF;
+    RtcCalcLocalTime();
+    pick = (gLocalTime.days * 7u + 3) % n;
+    for (i = 0; i < ARRAY_COUNT(sAshenNewcomerKinds); i++)
+        if (KindCaught(i, species) && pick-- == 0)
+            return i;
+    return 0xFF;
+}
+
 // special AshenSketchToday: VAR_RESULT = today's kind (an index into the kinds) among the caught ones, 0xFF if none;
 // STR_VAR_1 = the first of its forms you've caught
 void AshenSketchToday(void)
 {
-    u32 i, n = AshenNewcomersCount(), pick, species = SPECIES_NONE;
+    u32 species = SPECIES_NONE;
 
-    gSpecialVar_Result = 0xFF;
-    if (n == 0)
-        return;
-    RtcCalcLocalTime();
-    pick = (gLocalTime.days * 7u + 3) % n;
-    for (i = 0; i < ARRAY_COUNT(sAshenNewcomerKinds); i++)
-    {
-        if (!KindCaught(i, &species))
-            continue;
-        if (pick-- == 0)
-        {
-            gSpecialVar_Result = i;
-            StringCopy(gStringVar1, GetSpeciesName(species));
-            return;
-        }
-    }
+    gSpecialVar_Result = SketchTodayKind(&species);
+    if (gSpecialVar_Result != 0xFF)
+        StringCopy(gStringVar1, GetSpeciesName(species));
 }
 
 // special AshenSketchPartyHas: VAR_0x8004 = kind -> VAR_RESULT = TRUE if a party POKeMON (not an egg) is any of its forms
@@ -120,4 +121,24 @@ void AshenSketchAdd(void)
         }
     }
     VarSet(VAR_ASHEN_SKETCHES, (v & ~0xFF) | count | (1 << 15));
+}
+
+// For the quest marker: today's sketch isn't drawn yet and a POKeMON of today's kind is in the party
+bool32 AshenSketchReady(void)
+{
+    u32 species, kind, i, j;
+
+    if (FlagGet(FLAG_DAILY_ASHEN_SKETCH))
+        return FALSE;
+    kind = SketchTodayKind(&species);
+    if (kind == 0xFF)
+        return FALSE;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        for (j = 0; j < ARRAY_COUNT(sAshenNewcomerKinds[0]); j++)
+            if (species != SPECIES_NONE && species == sAshenNewcomerKinds[kind][j])
+                return TRUE;
+    }
+    return FALSE;
 }

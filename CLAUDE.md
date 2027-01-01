@@ -1630,7 +1630,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (any form, in the party): a prize a day (Rare Candy, PP Up, Nugget, Rare Candy x2, Ability Capsule, Bottle Cap) and
   extras at 5 / 15 / 30 sketches (Ability Patch, Gold Bottle Cap, Master Ball). VAR_ASHEN_SKETCHES 0x40DE (was the
   never-read VAR_GIFT_UNUSED_1; no longer cleared with the Mystery Gift vars), FLAG_DAILY_ASHEN_SKETCH 0x93F; SKETCH in the
-  daily list. hl `script 10` = Town Map, `script 100` = fly map. REGRESSION x10 (Build 50 ROM): new game to the Requiem and
+  daily list; a quest "!" over her (MARK_SKETCH, AshenSketchReady) while today's sketch is undrawn and today's kind is in the
+  party. hl `script 10` = Town Map, `script 100` = fly map. REGRESSION x10 (Build 50 ROM): new game to the Requiem and
   both postgames, same as x9.
 - Done: THIRD STAGES + FIRST FORMS (1 Jan 2027). Eight species, ids 1626-1633 / No. 1071-1078 (`SPECIES_EGG` 1634), art =
   Retro Diffusion drafts picked by the owner (fronts, then backs from the fronts; backs face up-right like the rest: two

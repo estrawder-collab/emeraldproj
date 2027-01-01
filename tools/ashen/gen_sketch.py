@@ -60,6 +60,7 @@ def plumbing():
         open(p, 'w').write(s)
 
 
+# First version only: the specials now live (and were changed) in src/ashen_newcomers.c; main() adds this block only if it is missing.
 C_CODE = r'''
 // Ashen Requiem: FIELD SKETCHES (tools/ashen/gen_sketch.py). NATURALIST WYNNE sketches one caught kind a day.
 static bool32 KindCaught(u32 kind, u32 *firstCaught)

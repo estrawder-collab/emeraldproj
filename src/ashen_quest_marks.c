@@ -30,7 +30,8 @@ u8 UpdateSpritePaletteWithTime(u8 paletteNum); // overworld.c
 
 #define TAG_ASHEN_QUEST_MARK 0x1186
 
-enum { MARK_FOUND_PAID, MARK_INES, MARK_RETURN };
+enum { MARK_FOUND_PAID, MARK_INES, MARK_RETURN, MARK_SKETCH };
+bool32 AshenSketchReady(void); // ashen_newcomers.c
 
 struct AshenQuestGiver {
     u16 map;
@@ -51,6 +52,7 @@ static const struct AshenQuestGiver sAshenQuestGivers[] = {
     {MAP_HALCYON_SPIRE_MUSEUM, LOCALID_EXHIBIT_TOMAS, MARK_FOUND_PAID, VAR_ASHEN_EXHIBITS},
     {MAP_RUSTLINE_HALL,            LOCALID_RETURN_ODALYS, MARK_RETURN,     VAR_ASHEN_RETURN},
     {MAP_RUSTLINE_HALL,       LOCALID_CREW_BECK,     MARK_FOUND_PAID, VAR_ASHEN_CREW},
+    {MAP_SALTGATE_DOCKS_HALL, LOCALID_SKETCH_WYNNE,  MARK_SKETCH,     VAR_ASHEN_SKETCHES},
 };
 
 // bits 0-5 found, 8-13 paid, 14 done: something to collect when a find isn't paid, or all six are in without the prize
@@ -79,6 +81,8 @@ static bool32 GiverHasSomething(const struct AshenQuestGiver *g)
     }
     case MARK_RETURN:
         return AshenReturnHasUnpaid();
+    case MARK_SKETCH:
+        return AshenSketchReady();
     }
     return FALSE;
 }
