@@ -1083,6 +1083,13 @@ static bool32 DecompressTilesetDirectToVram(struct Tileset const *tileset, u16 n
     dest = BG_CHAR_ADDR(GetBgAttribute(2, BG_ATTR_CHARBASEINDEX))
          + (GetBgAttribute(2, BG_ATTR_BASETILE) + offset) * TILE_SIZE_4BPP;
     DecompressDataWithHeaderVram(tileset->tiles, (void *)dest);
+    // A tileset with fewer tiles than its part of VRAM (gTileset_Building has 502 of 512) leaves the rest as it was, and
+    // some metatiles point there. After CONTINUE that was the main menu's graphics: magenta blocks in Fern's lab.
+    {
+        u32 size = GetDecompressedDataSize(tileset->tiles);
+        if (size < numTiles * TILE_SIZE_4BPP)
+            CpuFill32(0, (void *)(dest + size), numTiles * TILE_SIZE_4BPP - size);
+    }
     return TRUE;
 }
 

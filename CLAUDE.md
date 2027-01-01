@@ -1276,6 +1276,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   by one shift; OWEs go through it too). Off when gAshenRematchLevel is armed (rematches, the daily bout), after FLAG_IS_CHAMPION
   and off our map group. Static legendaries / givemon keep their levels. Test test/ashen_scaling.c; headless: BOONE's Lv 6
   Poochyena = Lv 20 Mightyena on BADGES (3 badges), Lv 21 on TEAM.
+- Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
+  has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
+  lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)
 - Fixed: the two failing edge tests in test/ashen_tilesets.c read cells of the old Saltgate (60 rows; now 44x52) and Old Rail
   Bridge layouts. Now: "Rustline strip uses look-alikes from the Old Rail Bridge" (Rustline 15,20 metatile 573 -> 517 seen
   from the bridge; Saltgate and the bridge meet on primary pieces only) and "the docks' forest carries on past the right edge"
