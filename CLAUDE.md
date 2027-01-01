@@ -1367,6 +1367,19 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   six HALCYON PAPERS entries + ledger row THE ARCHIVE. MON TOOLS lists the keycard once tier > 0. Mutant-sample gates
   (CheckExactSpeciesOwned) wait for the mutant forms. Headless: keycard from the STATIC, both tier-1 partitions, the clerk's
   stonewall (+15) and confession (tier 2).
+- Done: WYNNE'S NOTES + the SANITIZED POKeDEX (Jan 2027, `tools/ashen/gen_wynne_notes.py`, re-runnable; writes
+  src/data/ashen_wynne_notes.h, read by src/ashen_wynne_notes.c; then gen_journal.py). On a CAUGHT Cinderhall POKeMON's HGSS
+  INFO page (pokedex_plus_hgss.c PrintMonInfo / TryHandleInfoScreenInput_HGSS) a small "SELECT NOTES" hint sits under the
+  picture; SELECT swaps the entry for NATURALIST WYNNE's field notes (category line reads WYNNE'S NOTES, hint SELECT ENTRY),
+  reset on every page load (sAshenShowWynneNotes). Seen-only = SE_BOO, no hint. One note per family (31, every form of the
+  species folders' evolves_from chain, 53 species; Mega / G-Max forms have none). A new Cinderhall family NEEDS a NOTES row
+  (the script refuses to run without it). EVIDENCE: RIVETPUP (clue 0 shuttle), STRAWISP (1 soil), MOURNAVEN (2 airspace),
+  KLAXOWL (3 sirens), HEARTHULK (4 Spire feed), NEWTRON (5 outfall): until that VAR_ASHEN_ARCHIVE bit is set the entry is a
+  "HALCYON REGISTRY" cover story (AshenWynneOfficialText) and the notes a torn-out page. FIELD JOURNAL: chapter UNREDACTED
+  LOG (one entry per restored family, with HALCYON's old line) and ledger row WYNNE'S NOTES (special AshenWynneNotesReadable
+  = families with a form caught and the pages not torn out). WYNNE's sketch lines point at SELECT (gen_sketch.py). Test
+  test/ashen_wynne_notes.c. Headless: BOLLERMIT toggle + reset on Up, RIVETPUP before / after the shuttle log, the journal.
+  Harness: the dex list opens at sLastSelectedPokemon (EWRAM, `nm pokeemerald.elf`); on a Champion save index = dex No. - 25.
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)

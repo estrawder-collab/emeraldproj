@@ -96,7 +96,11 @@ EventScript_AshenSketch_Text_Drawing:
 	.string "ridge of the back, the way it\l"
 	.string "stands.\p"
 	.string "Nobody drew these before the\n"
-	.string "ASHFALL. Nobody had the chance.$"
+	.string "ASHFALL. Nobody had the chance.\p"
+	.string "My notes go in your POKéDEX as\n"
+	.string "well. Press SELECT on its page\l"
+	.string "for what HALCYON's entry leaves\l"
+	.string "out.$"
 
 EventScript_AshenSketch_Text_Done:
 	.string "That's {STR_VAR_2} pages now.\n"
@@ -123,7 +127,10 @@ EventScript_AshenSketch_Text_None:
 	.string "guide.\p"
 	.string "Catch one of them, the ones\n"
 	.string "HAWSER on the quay talks about,\l"
-	.string "and show me. I'll draw it.$"
+	.string "and show me. I'll draw it.\p"
+	.string "Whatever you catch, my notes on\n"
+	.string "it are in your POKéDEX. Press\l"
+	.string "SELECT on its page.$"
 
 EventScript_AshenSketch_Text_Burn:
 	.string "Since the burn the guide has a\n"

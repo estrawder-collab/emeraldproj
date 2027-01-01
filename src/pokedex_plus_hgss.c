@@ -23,6 +23,7 @@
 #include "palette.h"
 #include "party_menu.h"
 #include "pokedex.h"
+#include "ashen_wynne_notes.h"
 #include "pokedex_common.h"
 #include "pokedex_plus_hgss.h"
 #include "pokedex_area_screen.h"
@@ -209,6 +210,11 @@ static bool8 LoadPokedexListPage(u8);
 static void CreateInterfaceSprites(u8);
 static void LoadScreenSelectBarMain(u16);
 static void PrintMonInfo(u32 num, u32, u32 owned, u32 newEntry);
+// Ashen Requiem: SELECT on the INFO page swaps the entry for WYNNE's notes (src/ashen_wynne_notes.c)
+static bool8 sAshenShowWynneNotes;
+static const u8 sText_AshenWynneNotes[] = _("WYNNE'S NOTES");
+static const u8 sText_AshenNotesHint[] = _("SELECT NOTES");
+static const u8 sText_AshenEntryHint[] = _("SELECT ENTRY");
 static void SetSpriteInvisibility(u8 spriteArrayId, bool8 invisible);
 static void CreateTypeIconSprites(void);
 
@@ -1339,6 +1345,7 @@ bool32 Task_TryLoadInfoScreen_HGSS(u8 taskId)
         gMain.state++;
         break;
     case 4:
+        sAshenShowWynneNotes = FALSE;
         PrintMonInfo(sPokedexListItem->dexNum, sPokedexView->dexMode == DEX_MODE_HOENN ? FALSE : TRUE, sPokedexListItem->owned, 0);
         if (!sPokedexListItem->owned)
             LoadPalette(gPlttBufferUnfaded + 1, BG_PLTT_ID(3) + 1, PLTT_SIZEOF(16 - 1));
@@ -1407,6 +1414,21 @@ bool32 TryHandleInfoScreenInput_HGSS(u8 taskId)
     if (!POKEDEX_PLUS_HGSS)
         return FALSE;
 
+    if (JOY_NEW(SELECT_BUTTON) && AshenWynneNoteFor(NationalPokedexNumToSpeciesForm(sPokedexListItem->dexNum)) != NULL)
+    {
+        // Ashen Requiem: WYNNE's notes, only for a POKeMON you've caught
+        if (!sPokedexListItem->owned)
+        {
+            PlaySE(SE_BOO);
+            return TRUE;
+        }
+        sAshenShowWynneNotes = !sAshenShowWynneNotes;
+        FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
+        PrintMonInfo(sPokedexListItem->dexNum, sPokedexView->dexMode == DEX_MODE_HOENN ? FALSE : TRUE, sPokedexListItem->owned, 0);
+        CopyWindowToVram(WIN_INFO, COPYWIN_GFX);
+        PlaySE(SE_DEX_PAGE);
+        return TRUE;
+    }
     if (POKEDEX_PLUS_HGSS && ((JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))))
     {
         sPokedexView->selectedScreen = AREA_SCREEN;
@@ -1752,6 +1774,7 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
     const u8 *name;
     const u8 *category;
     const u8 *description;
+    const struct AshenWynneNote *note;
     u8 digitCount = (NATIONAL_DEX_COUNT > 999 && value != 0) ? 4 : 3;
 
     if (value == 0)
@@ -1766,6 +1789,9 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
     else
         name = sText_TenDashes;
     PrintInfoScreenTextWhite(name, 139 + (6 * digitCount), 17);
+    note = (owned && !newEntry) ? AshenWynneNoteFor(species) : NULL;
+    if (note == NULL)
+        sAshenShowWynneNotes = FALSE;
     if (owned)
     {
         CopyMonCategoryText(species, str2);
@@ -1775,12 +1801,18 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
     {
         category = gText_5MarksPokemon;
     }
+    if (sAshenShowWynneNotes)
+        category = sText_AshenWynneNotes;
     PrintInfoScreenText(category, 123, 31);
     PrintMonMeasurements(species,owned);
     if (owned)
-        description = GetSpeciesPokedexDescription(species);
+        description = AshenWynneOfficialText(species, GetSpeciesPokedexDescription(species));
     else
         description = sExpandedPlaceholder_PokedexDescription;
+    if (sAshenShowWynneNotes)
+        description = AshenWynneNoteText(note);
+    if (note != NULL)
+        PrintInfoScreenTextSmall(sAshenShowWynneNotes ? sText_AshenEntryHint : sText_AshenNotesHint, FONT_SMALL, 4, 78);
     PrintInfoScreenText(description, GetStringCenterAlignXOffset(FONT_NORMAL, description, 0xF0), 93);
 
     //Type Icon(s)

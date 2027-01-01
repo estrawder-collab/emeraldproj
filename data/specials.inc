@@ -294,6 +294,7 @@ gSpecials::
 	def_special AshenSuspicionStonewall
 	def_special AshenArchiveTier
 	def_special AshenArchiveClues
+	def_special AshenWynneNotesReadable
 	def_special AshenArchiveEvidence
 	def_special AshenArchiveSetTier
 	def_special AshenHotspotCheck

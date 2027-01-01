@@ -10,6 +10,7 @@ import re, sys
 sys.path.insert(0, 'tools/ashen')
 import gen_letters as gl
 import gen_newcomers
+import gen_wynne_notes
 NEW_KINDS = len(gen_newcomers.KINDS)      # HAWSER's list: the ledger's THE NEW KINDS line names the same number
 
 text, BLUE = gl.text, gl.BLUE
@@ -67,6 +68,10 @@ CHAPTERS = [
         ('Deep outfall', 'setvar VAR_0x8005, VAR_ASHEN_ARCHIVE\n\tsetvar VAR_0x8004, 5\n\tspecial AshenBitTest\n\tgoto_if_eq VAR_RESULT, FALSE,', ['HALCYON drained the swamp to keep whatever sleeps in the CORE asleep.']),
         ('Thane\'s letter', flag('FLAG_ASHEN_RESIDENCE_LETTER'), ['Unsent, in the THANE RESIDENCE. Addressed to MARA.']),
     ]),
+    ('UNREDACTED LOG', [   # the sanitized POKeDEX (gen_wynne_notes.py): an entry comes back with its ARCHIVE partition
+    ] + [(fam, 'setvar VAR_0x8005, VAR_ASHEN_ARCHIVE\n\tsetvar VAR_0x8004, %d\n\tspecial AshenBitTest\n\tgoto_if_eq VAR_RESULT, FALSE,' % clue,
+          ['POK\u00e9DEX entry restored from the %s. HALCYON had it as: "%s"' % (gen_wynne_notes.CLUE_FILE[clue].lower(), reg.split(': ', 1)[1])])
+         for clue, fam, reg in sorted(gen_wynne_notes.RESTORED)]),
     ('THE NAMES', [
         ('Chalk lists', 'special AshenJournalNamesCount\n\tgoto_if_eq VAR_RESULT, 0,',
          ['Lists of the dead chalked on walls across the burn zone. You have copied {STR_VAR_1} of the twelve.']),
@@ -107,6 +112,7 @@ CHAPTERS = [
         ('THE LONG TRADE', 'goto_if_eq VAR_ASHEN_BARTER, 0,', ['{STR_VAR_1} of the 7 trades made.'], 'setvar VAR_0x8004, 12\n\tspecial AshenLedgerCount\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE ARCHIVE', 'goto_if_eq VAR_ASHEN_ARCHIVE, 0,', ['{STR_VAR_1} of 6 HALCYON partitions decrypted.'], 'special AshenArchiveClues\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('HALCYON FILE', story(4), ['What HALCYON NET has on you: {STR_VAR_3}. Digging and distilling leave marks; quiet days fade them.'], 'special AshenSuspicionBuffer'),
+        ('WYNNE\'S NOTES', 'special AshenWynneNotesReadable\n\tgoto_if_eq VAR_RESULT, 0,', ['{STR_VAR_1} of WYNNE\'s %d field notes readable in your POK\u00e9DEX. SELECT on an entry.' % len(gen_wynne_notes.NOTES)], 'special AshenWynneNotesReadable\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
         ('THE NEW KINDS', 'setvar VAR_0x8005, VAR_ASHEN_TOGGLES\n\tsetvar VAR_0x8004, 2\n\tspecial AshenBitTest\n\tgoto_if_eq VAR_RESULT, FALSE', ['{STR_VAR_1} of the %d new kinds caught for HAWSER\'s mooring book.' % NEW_KINDS], 'special AshenNewcomersCaught\n\tbuffernumberstring STR_VAR_1, VAR_RESULT'),
     ]),
 ]
