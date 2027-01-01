@@ -1231,6 +1231,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   ApplyColorMap and ApplyColorMapWithBlend) drops maps 1-3 to 0 at night and to 1 in the morning / evening; lightning and
   drought maps are kept. BG about 17% brighter at night there. The tester's phone showed far darker than the game draws (his
   save in mGBA: ground RGB 33,49,57; his Pizza Boy screenshot 0,2,15): his emulator crushes dark colours on top.
+- Fixed: THE KILN's ROCK RIM (playtest, 1 Jan 2027, `tools/ashen/fix_kiln_rim.py`, re-runnable, then gen_border_subst): gen_kiln
+  had walled the bowl with Lavaridge's boulder-MOUND pieces (0x268-0x27F), which only tile as a lone mound (ridged strips,
+  floating corners, a jut at x 2-3 rows 3-6). The rim (x <= 3, x >= 27, y <= 2, y >= 20) is now the General mountain
+  autotiler (same rules as gen_northreach), the jut is ground, border = 0x071. The clinic's and mart's top rows (Lavaridge
+  roofs drawn over rock) are General roof tops 048/049 and 028/029 with mirrored right ends (new Lavaridge metatiles).
+  Re-running gen_kiln.py brings the mound walls back: run fix_kiln_rim.py after it.
 - Fixed: OLD QUARTER GYM outline (playtest, Dec 2026, `tools/ashen/fix_oldquarter_gym_rims.py`, re-runnable): the
   autotiler had left pieces of vanilla Dewford's room frame floating in the dark (the stage's outer frame on row 0 /
   column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).
