@@ -1094,6 +1094,12 @@ enum __attribute__((packed)) Item
     ITEM_PHAROPODITE = 905, // Ashen Requiem: Pharopod's Mega Stone (gimmick_forms)
     ITEM_FIELD_STILL = 906, // Ashen Requiem: portable distillation rig (gen_hotspots.py)
     ITEM_DECRYPTION_KEYCARD = 907, // Ashen Requiem: THE ARCHIVE keycard, tier in VAR_ASHEN_ARCHIVE (gen_terminals.py)
+    ITEM_LEAD_LINED_VEST = 908, // Ashen Requiem: wasteland items (src/ashen_wasteland_items.c)
+    ITEM_OVERCLOCKED_CAPACITOR = 909,
+    ITEM_SPORE_FILTER = 910,
+    ITEM_CONTRABAND_INHIBITOR = 911,
+    ITEM_FILTERED_RATIONS = 912,
+    ITEM_DECON_SPRAY = 913,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

@@ -24,19 +24,22 @@ from gen_strays import add_transition
 CAMPS = [
     ('Rustline_EastYard', (24, 17), 'MAGGS', 'OBJ_EVENT_GFX_HIKER', 'PATCH', 'OBJ_EVENT_GFX_WOMAN_2',
      ['ITEM_TM_THIEF', 'ITEM_TM_TORMENT', 'ITEM_TM_SNATCH', 'ITEM_FULL_HEAL', 'ITEM_ESCAPE_ROPE', 'ITEM_SAFETY_GOGGLES',
-      'ITEM_DIM_RAD_TONIC', 'ITEM_DIM_RAD_STIM', 'ITEM_DIM_ASH_CANDY'], 0,
+      'ITEM_DIM_RAD_TONIC', 'ITEM_DIM_RAD_STIM', 'ITEM_DIM_ASH_CANDY', 'ITEM_DECON_SPRAY', 'ITEM_FILTERED_RATIONS',
+      'ITEM_LEAD_LINED_VEST'], 0,
      'MAGGS: RUSTBREAKERS. We strip what HALCYON left in the yards and sell it back to the people it belonged to.|'
      'Nobody here asks to see your file. Buying?',
      'Pulled this off a HALCYON ops terminal we cut out of the depot. It still has the night shift\'s orders on it.'),
     ('Glassfields', (22, 105), 'KESTREL', 'OBJ_EVENT_GFX_EXPERT_F', 'SOLDER', 'OBJ_EVENT_GFX_MAN_3',
      ['ITEM_TM_DIG', 'ITEM_TM_ROCK_TOMB', 'ITEM_TM_SANDSTORM', 'ITEM_TM_SLUDGE_BOMB', 'ITEM_HYPER_POTION', 'ITEM_FULL_HEAL',
-      'ITEM_SAFETY_GOGGLES', 'ITEM_GLOWING_RAD_TONIC', 'ITEM_GLOWING_RAD_STIM', 'ITEM_GLOWING_ASH_CANDY'], 1,
+      'ITEM_SAFETY_GOGGLES', 'ITEM_GLOWING_RAD_TONIC', 'ITEM_GLOWING_RAD_STIM', 'ITEM_GLOWING_ASH_CANDY', 'ITEM_DECON_SPRAY',
+      'ITEM_FILTERED_RATIONS', 'ITEM_OVERCLOCKED_CAPACITOR'], 1,
      'KESTREL: You walked past three HALCYON markers to get here. Good. Nobody else bothers.|'
      'This camp is RUSTBREAKER ground. We sell what the glass gives up. Buying?',
      'A WELLNESS OFFICE courier dropped this in the sand. Soil figures. The real ones.'),
     ('OldHighway', (88, 14), 'DOYLE', 'OBJ_EVENT_GFX_MANIAC', 'BRACE', 'OBJ_EVENT_GFX_WOMAN_4',
      ['ITEM_TM_SHADOW_BALL', 'ITEM_TM_GIGA_DRAIN', 'ITEM_TM_FIRE_BLAST', 'ITEM_TM_BLIZZARD', 'ITEM_TM_THUNDER',
-      'ITEM_MAX_POTION', 'ITEM_FULL_RESTORE', 'ITEM_SAFETY_GOGGLES', 'ITEM_GLOWING_CORE_SHARD', 'ITEM_GLOWING_ASH_CANDY'], 2,
+      'ITEM_MAX_POTION', 'ITEM_FULL_RESTORE', 'ITEM_SAFETY_GOGGLES', 'ITEM_GLOWING_CORE_SHARD', 'ITEM_GLOWING_ASH_CANDY',
+      'ITEM_DECON_SPRAY', 'ITEM_FILTERED_RATIONS', 'ITEM_LEAD_LINED_VEST', 'ITEM_OVERCLOCKED_CAPACITOR'], 2,
      'DOYLE: Every wreck on this highway had something in the boot. We got there before HALCYON\'s trucks.|'
      'RUSTBREAKER prices. No file, no questions. Buying?',
      'From a HALCYON flight van that never made it off the highway. A flight order, timed.'),
@@ -231,7 +234,10 @@ for p, (m, target, const, alias, name, gfx, pic, gender, face, team, intro, defe
     s += '%sHide::\n\tsetflag %s\n\treturn\n\n' % (P, flag)
     s += '%s::\n\ttrainerbattle_single %s, %s_Text_PatrolIntro, %s_Text_PatrolDefeat, %sWon\n' % (P, alias, m, m, P)
     s += '\tmsgbox %s_Text_PatrolAfter, MSGBOX_AUTOCLOSE\n\tend\n\n' % m
-    s += '%sWon::\n\tsetvar VAR_0x8004, %d\n\tspecial AshenPatrolBeaten\n' % (P, p)
+    # the first time any officer loses, they drop a CONTRABAND INHIBITOR (HALCYON seals mutants with them)
+    s += '%sWon::\n\tsetvar VAR_0x8005, VAR_ASHEN_FACTIONS\n\tsetvar VAR_0x8004, %d\n\tspecial AshenBitTest\n' % (P, 9 + p)
+    s += '\tcall_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_PatrolDrop\n'
+    s += '\tsetvar VAR_0x8004, %d\n\tspecial AshenPatrolBeaten\n' % p
     s += '\tmsgbox %s_Text_PatrolAfter, MSGBOX_DEFAULT\n\tfadescreen FADE_TO_BLACK\n\tremoveobject %s\n' % (m, lid)
     s += '\tsetflag %s\n\tfadescreen FADE_FROM_BLACK\n\treleaseall\n\tend\n\n' % flag
     s += textblock('%s_Text_PatrolIntro' % m, intro)
@@ -269,6 +275,8 @@ for c in range(3):
     out.append('\tmsgbox AshenRust_Text_ClerkThanks, MSGBOX_DEFAULT\n\trelease\n\tend\n\n')
 out.append('AshenRust_EventScript_ClerkNo::\n\tmsgbox AshenRust_Text_ClerkNo, MSGBOX_DEFAULT\n\treturn\n\n')
 out.append('AshenRust_Ret::\n\treturn\n\n')
+out.append('AshenRust_EventScript_PatrolDrop::\n\tmsgbox AshenRust_Text_PatrolDrop, MSGBOX_DEFAULT\n'
+           '\tgiveitem ITEM_CONTRABAND_INHIBITOR\n\treturn\n\n')
 out.append('AshenRust_Text_Trade:\n\t.string "TRADE$"\n\nAshenRust_Text_Drive:\n\t.string "DATA DRIVE$"\n\n')
 for c in range(3):
     out.append('AshenRust_Text_Where%d:\n\t.string "%s$"\n\n' % (c, CAMP_WHERE[c].replace("'", "'")))
@@ -287,6 +295,7 @@ T = {
     'ClerkWhich': 'CLERK: Where?',
     'ClerkThanks': 'CLERK: Your file will reflect your cooperation.',
     'ClerkNo': 'CLERK: Pity. The offer stands.',
+    'PatrolDrop': BLUE + 'The officer dropped a sealed HALCYON case in the scuffle. It holds an INHIBITOR SEAL.',
 }
 for k, v in T.items():
     out.append(textblock('AshenRust_Text_%s' % k, v))

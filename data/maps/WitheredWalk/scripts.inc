@@ -1183,6 +1183,10 @@ WitheredWalk_EventScript_Patrol::
 	end
 
 WitheredWalk_EventScript_PatrolWon::
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 9
+	special AshenBitTest
+	call_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_PatrolDrop
 	setvar VAR_0x8004, 0
 	special AshenPatrolBeaten
 	msgbox WitheredWalk_Text_PatrolAfter, MSGBOX_DEFAULT

@@ -7137,6 +7137,8 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
     }
 }
 
+u32 AshenRationsHeal(struct Pokemon *mon, enum Item item, u32 amount);
+
 void BS_ItemRestoreHP(void)
 {
     NATIVE_ARGS(const u8 *alreadyMaxHpInstr, const u8 *restoreBattlerInstr);
@@ -7183,7 +7185,7 @@ void BS_ItemRestoreHP(void)
             healAmount = maxHP / 4;
             break;
         default:
-            healAmount = healParam;
+            healAmount = AshenRationsHeal(&party[gBattleStruct->itemPartyIndex[gBattlerAttacker]], gLastUsedItem, healParam); // Ashen Requiem
             break;
         }
         if (hp + healAmount > maxHP)

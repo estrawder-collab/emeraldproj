@@ -177,6 +177,9 @@ Rustline_EastYard_RustStock:
 	.2byte ITEM_DIM_RAD_TONIC
 	.2byte ITEM_DIM_RAD_STIM
 	.2byte ITEM_DIM_ASH_CANDY
+	.2byte ITEM_DECON_SPRAY
+	.2byte ITEM_FILTERED_RATIONS
+	.2byte ITEM_LEAD_LINED_VEST
 	pokemartlistend
 
 Rustline_EastYard_Text_RustIntro:

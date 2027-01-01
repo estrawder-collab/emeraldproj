@@ -63,6 +63,16 @@ const u8 gItemEffect_FreshWater[7] = {
     [6] = I_HEALTH_RECOVERY >= GEN_7 ? 30 : 50, // Amount of HP to recover
 };
 
+// Ashen Requiem: wasteland items (FILTERED RATIONS = 60 HP, 100 for Poison / Steel: AshenRationsHeal)
+const u8 gItemEffect_AshenRations[7] = {
+    [4] = ITEM4_HEAL_HP,
+    [6] = 60,
+};
+
+const u8 gItemEffect_AshenDeconSpray[6] = {
+    [3] = ITEM3_POISON | ITEM3_BURN | ITEM3_CONFUSION,
+};
+
 const u8 gItemEffect_SodaPop[7] = {
     [4] = ITEM4_HEAL_HP,
     [6] = I_HEALTH_RECOVERY >= GEN_7 ? 50 : 60, // Amount of HP to recover

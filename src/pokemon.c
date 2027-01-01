@@ -3475,6 +3475,8 @@ const u32 sExpCandyExperienceTable[] = {
 };
 
 // Returns TRUE if the item has no effect on the Pokémon, FALSE otherwise
+u32 AshenRationsHeal(struct Pokemon *mon, enum Item item, u32 amount);
+
 bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartySlot partyIndex, enum MoveSlot moveIndex, bool8 usedByAI)
 {
     u32 dataUnsigned;
@@ -3721,6 +3723,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartySlot 
                                 dataUnsigned = 1;
                             break;
                         }
+                        dataUnsigned = AshenRationsHeal(mon, item, dataUnsigned); // Ashen Requiem: FILTERED RATIONS
 
                         // Only restore HP if not at max health
                         if (maxHP != currentHP)

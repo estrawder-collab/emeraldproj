@@ -1283,6 +1283,9 @@ Glassfields_RustStock:
 	.2byte ITEM_GLOWING_RAD_TONIC
 	.2byte ITEM_GLOWING_RAD_STIM
 	.2byte ITEM_GLOWING_ASH_CANDY
+	.2byte ITEM_DECON_SPRAY
+	.2byte ITEM_FILTERED_RATIONS
+	.2byte ITEM_OVERCLOCKED_CAPACITOR
 	pokemartlistend
 
 Glassfields_Text_RustIntro:

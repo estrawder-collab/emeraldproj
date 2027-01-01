@@ -128,6 +128,7 @@ static bool32 AshenIsLeadLined(enum BattlerId battler)
 static bool32 AshenRadImmune(enum BattlerId battler)
 {
     return IS_BATTLER_OF_TYPE(battler, TYPE_POISON) || IS_BATTLER_OF_TYPE(battler, TYPE_STEEL) || AshenIsLeadLined(battler)
+        || GetBattlerHoldEffect(battler) == HOLD_EFFECT_ASHEN_LEAD_VEST
         || IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD);
 }
 
@@ -666,6 +667,24 @@ static enum ItemEffect TryLifeOrb(enum BattlerId battlerAtk)
     }
 
     return effect;
+}
+
+// Ashen Requiem: OVERCLOCKED CAPACITOR. Like a Life Orb, but 1/16 and only after an Electric or Steel hit.
+static enum ItemEffect TryAshenCapacitor(enum BattlerId battlerAtk)
+{
+    enum Type type = GetBattleMoveType(gCurrentMove);
+    if (type != TYPE_ELECTRIC && type != TYPE_STEEL)
+        return ITEM_NO_EFFECT;
+    if (!gBattleStruct->unableToUseMove
+     && gBattleStruct->battlerState[battlerAtk].originalBattlerPartyId == PARTY_SIZE
+     && IsAnyTargetTurnDamaged(battlerAtk, INCLUDING_SUBSTITUTES)
+     && !IsAbilityAndRecord(battlerAtk, GetBattlerAbility(battlerAtk), ABILITY_MAGIC_GUARD))
+    {
+        SetPassiveDamageAmount(battlerAtk, max(1, GetNonDynamaxMaxHP(battlerAtk) / 16));
+        BattleScriptCall(BattleScript_LifeOrbActivates);
+        return ITEM_HP_CHANGE;
+    }
+    return ITEM_NO_EFFECT;
 }
 
 static enum ItemEffect TryStickyBarbOnTargetHit(enum BattlerId battlerDef, enum BattlerId battlerAtk, enum Item item)
@@ -1254,6 +1273,14 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_LIFE_ORB:
         effect = TryLifeOrb(itemBattler);
+        break;
+    case HOLD_EFFECT_ASHEN_CAPACITOR: // Ashen Requiem: 1/16 recoil after an Electric / Steel hit
+        effect = TryAshenCapacitor(itemBattler);
+        break;
+    case HOLD_EFFECT_ASHEN_SPORE_FILTER: // Ashen Requiem: cures sleep or poison once, then it's spent
+        effect = TryCureSleep(itemBattler);
+        if (effect == ITEM_NO_EFFECT)
+            effect = TryCurePoison(itemBattler);
         break;
     case HOLD_EFFECT_STICKY_BARB:
         if (timing == IsOnTargetHitActivation)

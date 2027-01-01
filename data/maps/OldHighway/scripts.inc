@@ -1272,6 +1272,10 @@ OldHighway_RustStock:
 	.2byte ITEM_SAFETY_GOGGLES
 	.2byte ITEM_GLOWING_CORE_SHARD
 	.2byte ITEM_GLOWING_ASH_CANDY
+	.2byte ITEM_DECON_SPRAY
+	.2byte ITEM_FILTERED_RATIONS
+	.2byte ITEM_LEAD_LINED_VEST
+	.2byte ITEM_OVERCLOCKED_CAPACITOR
 	pokemartlistend
 
 OldHighway_Text_RustIntro:
@@ -1313,6 +1317,10 @@ OldHighway_EventScript_Patrol::
 	end
 
 OldHighway_EventScript_PatrolWon::
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 10
+	special AshenBitTest
+	call_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_PatrolDrop
 	setvar VAR_0x8004, 1
 	special AshenPatrolBeaten
 	msgbox OldHighway_Text_PatrolAfter, MSGBOX_DEFAULT

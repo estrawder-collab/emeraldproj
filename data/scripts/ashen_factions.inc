@@ -81,6 +81,11 @@ AshenRust_EventScript_ClerkNo::
 AshenRust_Ret::
 	return
 
+AshenRust_EventScript_PatrolDrop::
+	msgbox AshenRust_Text_PatrolDrop, MSGBOX_DEFAULT
+	giveitem ITEM_CONTRABAND_INHIBITOR
+	return
+
 AshenRust_Text_Trade:
 	.string "TRADE$"
 
@@ -167,4 +172,9 @@ AshenRust_Text_ClerkThanks:
 
 AshenRust_Text_ClerkNo:
 	.string "CLERK: Pity. The offer stands.$"
+
+AshenRust_Text_PatrolDrop:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The officer dropped a sealed\n"
+	.string "HALCYON case in the scuffle. It\l"
+	.string "holds an INHIBITOR SEAL.$"
 

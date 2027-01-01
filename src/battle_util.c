@@ -4928,6 +4928,10 @@ enum Ability GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMold
     if (gBattleMons[battler].volatiles.gastroAcid)
         return ABILITY_NONE;
 
+    // Ashen Requiem: a CONTRABAND INHIBITOR holds its holder's ability down
+    if (!hasAbilityShield && GetItemHoldEffect(gBattleMons[battler].item) == HOLD_EFFECT_ASHEN_INHIBITOR)
+        return ABILITY_NONE;
+
     if (!hasAbilityShield
      && IsNeutralizingGasOnField()
      && (gBattleMons[battler].ability != ABILITY_NEUTRALIZING_GAS || gBattleMons[battler].volatiles.gastroAcid))
@@ -7362,6 +7366,9 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         if (!usesDefStat)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
         break;
+    case HOLD_EFFECT_ASHEN_INHIBITOR: // Ashen Requiem: Def and Sp.Def x1.2 (the ability is suppressed)
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.2));
+        break;
     case HOLD_EFFECT_SOUL_DEW:
         if (B_SOUL_DEW_BOOST < GEN_7
          && (gBattleMons[battlerDef].species == SPECIES_LATIAS || gBattleMons[battlerDef].species == SPECIES_LATIOS)
@@ -7683,6 +7690,9 @@ static inline uq4_12_t GetDefenderPartnerAbilitiesModifier(struct DamageContext 
 // a RAD STIM that fired this move (gSpecialStatuses.ashenRadStim) adds 20% (Dim) or 30% (Glowing, Molten).
 static inline uq4_12_t GetAshenRadioModifier(struct DamageContext *ctx)
 {
+    // Ashen Requiem: OVERCLOCKED CAPACITOR, Electric / Steel x1.25 (recoil in battle_hold_effects.c)
+    if (ctx->holdEffects[ctx->battlerAtk] == HOLD_EFFECT_ASHEN_CAPACITOR)
+        return (ctx->moveType == TYPE_ELECTRIC || ctx->moveType == TYPE_STEEL) ? UQ_4_12(1.25) : UQ_4_12(1.0);
     uq4_12_t modifier = UQ_4_12(1.0);
     enum BattlerId atk = ctx->battlerAtk;
     if (ctx->holdEffects[atk] == HOLD_EFFECT_ASHEN_CORE_SHARD
@@ -7723,6 +7733,10 @@ static inline uq4_12_t GetDefenderItemsModifier(struct DamageContext *ctx)
 {
     switch (ctx->holdEffects[ctx->battlerDef])
     {
+    case HOLD_EFFECT_ASHEN_LEAD_VEST: // Ashen Requiem: Poison moves do 20% less
+        if (ctx->moveType == TYPE_POISON)
+            return UQ_4_12(0.8);
+        break;
     case HOLD_EFFECT_RESIST_BERRY:
         if (IsUnnerveBlocked(ctx->battlerDef, gBattleMons[ctx->battlerDef].item))
             return UQ_4_12(1.0);
@@ -10977,7 +10991,7 @@ bool32 IsAffectedByPowderMove(enum BattlerId battler, enum Ability ability, enum
         return FALSE;
     if (GetConfig(B_POWDER_GRASS) >= GEN_6 && IS_BATTLER_OF_TYPE(battler, TYPE_GRASS))
         return FALSE;
-    if (holdEffect == HOLD_EFFECT_SAFETY_GOGGLES)
+    if (holdEffect == HOLD_EFFECT_SAFETY_GOGGLES || holdEffect == HOLD_EFFECT_ASHEN_SPORE_FILTER)
         return FALSE;
     return TRUE;
 }

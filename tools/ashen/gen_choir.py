@@ -68,7 +68,7 @@ CANTOR = ('TRAINER_RICHARD', 'TRAINER_CHOIR_CANTOR', 'HYSSOP', 'OBJ_EVENT_GFX_OL
            mon('Shiinotic', 59), mon('Toedscruel', 59, itm='Leftovers'), mon('Breloom', 60, itm='Toxic Orb', ab='Poison Heal'),
            mon('Scarabloom', 61, iv=25, itm='Miracle Seed')])
 TENDER_STOCK = ['ITEM_ENERGY_POWDER', 'ITEM_ENERGY_ROOT', 'ITEM_HEAL_POWDER', 'ITEM_REVIVAL_HERB', 'ITEM_TINY_MUSHROOM',
-                'ITEM_BIG_ROOT', 'ITEM_MIRACLE_SEED', 'ITEM_ABSORB_BULB', 'ITEM_SAFETY_GOGGLES', 'ITEM_LEAF_STONE']
+                'ITEM_BIG_ROOT', 'ITEM_MIRACLE_SEED', 'ITEM_ABSORB_BULB', 'ITEM_SPORE_FILTER', 'ITEM_SAFETY_GOGGLES', 'ITEM_LEAF_STONE']
 CANTOR_PRIZE = 'ITEM_COVERT_CLOAK'
 ALIASES = [s[5] for s in SABOTEURS] + [CANTOR[1]]
 

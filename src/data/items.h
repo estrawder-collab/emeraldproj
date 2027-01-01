@@ -16554,6 +16554,117 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_DevonScope,
     },
 
+    [ITEM_LEAD_LINED_VEST] =
+    {
+        .name = ITEM_NAME("Lead-Lined Vest"),
+        .price = 8000,
+        .holdEffect = HOLD_EFFECT_ASHEN_LEAD_VEST,
+        .description = COMPOUND_STRING(
+            "Blocks weather and\n"
+            "radiation. Poison\n"
+            "-20%. Speed -10%."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_AssaultVest,
+        .iconPalette = gItemIconPalette_AssaultVest,
+    },
+
+    [ITEM_OVERCLOCKED_CAPACITOR] =
+    {
+        .name = ITEM_NAME("Overclock Cell"),
+        .price = 8000,
+        .holdEffect = HOLD_EFFECT_ASHEN_CAPACITOR,
+        .description = COMPOUND_STRING(
+            "Electric and Steel\n"
+            "moves x1.25, but the\n"
+            "user takes 1/16 HP."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_CellBattery,
+        .iconPalette = gItemIconPalette_CellBattery,
+    },
+
+    [ITEM_SPORE_FILTER] =
+    {
+        .name = ITEM_NAME("Spore Filter"),
+        .price = 4000,
+        .holdEffect = HOLD_EFFECT_ASHEN_SPORE_FILTER,
+        .description = COMPOUND_STRING(
+            "Blocks powders.\n"
+            "Cures sleep or\n"
+            "poison once."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_SafetyGoggles,
+        .iconPalette = gItemIconPalette_SafetyGoggles,
+    },
+
+    [ITEM_CONTRABAND_INHIBITOR] =
+    {
+        .name = ITEM_NAME("Inhibitor Seal"),
+        .price = 6000,
+        .holdEffect = HOLD_EFFECT_ASHEN_INHIBITOR,
+        .description = COMPOUND_STRING(
+            "HALCYON seal. Shuts\n"
+            "off the holder's\n"
+            "ability. Defs x1.2."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_AbilityShield,
+        .iconPalette = gItemIconPalette_AbilityShield,
+    },
+
+    [ITEM_FILTERED_RATIONS] =
+    {
+        .name = ITEM_NAME("Filtered Rations"),
+        .price = 400,
+        .holdEffectParam = 60,
+        .description = COMPOUND_STRING(
+            "Canned and clean.\n"
+            "Restores 60 HP, or\n"
+            "100 to Poison/Steel."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HEALTH_RECOVERY,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Medicine,
+        .battleUsage = EFFECT_ITEM_RESTORE_HP,
+        .effect = gItemEffect_AshenRations,
+        .flingPower = 30,
+        .iconPic = gItemIcon_BerryJuice,
+        .iconPalette = gItemIconPalette_BerryJuice,
+    },
+
+    [ITEM_DECON_SPRAY] =
+    {
+        .name = ITEM_NAME("Decon Spray"),
+        .price = 350,
+        .description = COMPOUND_STRING(
+            "Rustbreaker mix.\n"
+            "Cures poison, burns\n"
+            "and confusion."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_STATUS_RECOVERY,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Medicine,
+        .battleUsage = EFFECT_ITEM_CURE_STATUS,
+        .effect = gItemEffect_AshenDeconSpray,
+        .flingPower = 30,
+        .iconPic = gItemIcon_FullHeal,
+        .iconPalette = gItemIconPalette_FullHeal,
+    },
+
     [ITEM_MAX_SOUP] =
     {
         .name = ITEM_NAME("Max Soup"),

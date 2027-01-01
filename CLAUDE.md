@@ -1411,6 +1411,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   terminal is busy (gen_terminals.py CHOIR_GUARD adds `call EventScript_AshenChoirGuard_N`). VAR_ASHEN_FACTIONS bits 12-14
   saboteurs, 15 CANTOR. Ledger row THE CHOIR (AshenChoirBuffer). gen_terminals.py now puts its interrogation hook AFTER the
   camp report. Headless: the lab saboteur (busy terminal, battle, bit), the Cantor's Burn line and duel.
+- Done: WASTELAND ITEMS round 1 (Jan 2027, items 908-913, src/ashen_wasteland_items.c header lists every hook; tests
+  test/battle/hold_effect/ashen_wasteland.c, `make check TESTS="Ashen"` 119 pass). Held: LEAD-LINED VEST (HOLD_EFFECT_ASHEN_LEAD_VEST:
+  no sand / hail chip, no radiation / acid-rain zone, no CORE SHARD sear, Poison moves x0.8, Speed x0.9), OVERCLOCK CELL =
+  ITEM_OVERCLOCKED_CAPACITOR (Electric / Steel x1.25 in GetAshenRadioModifier, 1/16 recoil after such a hit, TryAshenCapacitor),
+  SPORE FILTER (powder immune; cures sleep or poison once, then spent), INHIBITOR SEAL = ITEM_CONTRABAND_INHIBITOR (20-char
+  name limit; ability off in GetBattlerAbilityInternal unless Ability Shield, Def / Sp.Def x1.2). Bag: FILTERED RATIONS 60 HP /
+  100 for Poison or Steel (AshenRationsHeal in PokemonUseItemEffects + BS_ItemRestoreHP), DECON SPRAY (poison, burn,
+  confusion). Vanilla icons (Assault Vest, Cell Battery, Safety Goggles, Ability Shield, Berry Juice, Full Heal). Sold: Rustbreaker
+  dealers (vest / cell / spray / rations), Choir TENDER (Spore Filter); an officer's first loss drops an INHIBITOR SEAL
+  (AshenRust_EventScript_PatrolDrop). Still to come: bootleg TMs, Isotope Shard (needs the mutant forms).
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)

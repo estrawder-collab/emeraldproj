@@ -793,6 +793,7 @@ HollowWood_ChoirStock:
 	.2byte ITEM_BIG_ROOT
 	.2byte ITEM_MIRACLE_SEED
 	.2byte ITEM_ABSORB_BULB
+	.2byte ITEM_SPORE_FILTER
 	.2byte ITEM_SAFETY_GOGGLES
 	.2byte ITEM_LEAF_STONE
 	pokemartlistend

@@ -72,6 +72,8 @@ bool32 AshenZoneHurts(enum BattlerId battler, enum Ability ability, enum HoldEff
     if (gBattleMons[battler].volatiles.semiInvulnerable == STATE_UNDERGROUND
      || gBattleMons[battler].volatiles.semiInvulnerable == STATE_UNDERWATER)
         return FALSE;
+    if (holdEffect == HOLD_EFFECT_ASHEN_LEAD_VEST) // Ashen Requiem: the vest keeps out radiation and acid rain
+        return FALSE;
     if (sAshenZone == ASHEN_ZONE_RADIATION)
         return ability != ABILITY_LEAD_LINED;
     return ability != ABILITY_OVERCOAT && holdEffect != HOLD_EFFECT_SAFETY_GOGGLES;

@@ -602,4 +602,23 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
         .onSwitchIn = TRUE,
         .onHpThreshold = TRUE,
     },
+
+    [HOLD_EFFECT_ASHEN_LEAD_VEST] =
+    {
+    },
+
+    [HOLD_EFFECT_ASHEN_CAPACITOR] =
+    {
+        .lifeOrbShellBell = TRUE,
+    },
+
+    [HOLD_EFFECT_ASHEN_SPORE_FILTER] =
+    {
+        .onSwitchIn = TRUE,
+        .onStatusChange = TRUE,
+    },
+
+    [HOLD_EFFECT_ASHEN_INHIBITOR] =
+    {
+    },
 };

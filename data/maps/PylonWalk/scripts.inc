@@ -553,6 +553,10 @@ PylonWalk_EventScript_Patrol::
 	end
 
 PylonWalk_EventScript_PatrolWon::
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 11
+	special AshenBitTest
+	call_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_PatrolDrop
 	setvar VAR_0x8004, 2
 	special AshenPatrolBeaten
 	msgbox PylonWalk_Text_PatrolAfter, MSGBOX_DEFAULT
