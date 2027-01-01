@@ -22883,6 +22883,85 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Incinerate,
     },
 
+    [MOVE_ISOTOPE_VENT] = // CINDERHALL WEEZING (planned)
+    {
+        .name = COMPOUND_STRING("Isotope Vent"),
+        .description = COMPOUND_STRING(
+            "Hits Steel super-effectively.\n"
+            "May badly poison the foe."),
+        .effect = EFFECT_SUPER_EFFECTIVE_ON_ARG,
+        .power = 85,
+        .type = TYPE_POISON,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = { .type = TYPE_STEEL },
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_TOXIC,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_SludgeBomb,
+    },
+
+    [MOVE_PACKET_LOSS] = // CINDERHALL PORYGON-Z (planned)
+    {
+        .name = COMPOUND_STRING("Packet Loss"),
+        .description = COMPOUND_STRING(
+            "Flips the foe's stat changes\n"
+            "and taunts it."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_TOPSY_TURVY,
+            .chance = 100,
+        },
+        {
+            .moveEffect = MOVE_EFFECT_TAUNT,
+            .chance = 100,
+        }),
+        .contestEffect = CONTEST_EFFECT_STARTLE_MON_WITH_JUDGES_ATTENTION,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Hex,
+    },
+
+    [MOVE_SLAG_BURST] = // LEAD-SHELLED TORKOAL (planned)
+    {
+        .name = COMPOUND_STRING("Slag Burst"),
+        .description = COMPOUND_STRING(
+            "Hurls molten slag. Leaves\n"
+            "stones around the foe."),
+        .effect = EFFECT_STONE_AXE,
+        .power = 90,
+        .type = TYPE_STEEL,
+        .accuracy = 95,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .sheerForceOverride = TRUE,
+        }),
+        .contestEffect = CONTEST_EFFECT_MAKE_FOLLOWING_MONS_NERVOUS,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_StoneAxe,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

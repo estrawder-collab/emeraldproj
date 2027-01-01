@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/battle.h"
+#include "battle_util.h"
 #include "text.h"
 #include "constants/characters.h"
 
@@ -15,6 +16,9 @@ ASSUMPTIONS
     ASSUME(MoveHasAdditionalEffect(MOVE_COOLANT_LEAK, MOVE_EFFECT_TOXIC));
     ASSUME(GetMoveEffect(MOVE_KLAXON) == EFFECT_DOUBLE_POWER_ON_ARG_STATUS);
     ASSUME(GetMoveEffect(MOVE_STUBBLE_BURN) == EFFECT_ICE_SPINNER);
+    ASSUME(GetMoveEffect(MOVE_ISOTOPE_VENT) == EFFECT_SUPER_EFFECTIVE_ON_ARG);
+    ASSUME(MoveHasAdditionalEffect(MOVE_PACKET_LOSS, MOVE_EFFECT_TOPSY_TURVY));
+    ASSUME(GetMoveEffect(MOVE_SLAG_BURST) == EFFECT_STONE_AXE);
     ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
     ASSUME(GetMoveCategory(MOVE_SWIFT) == DAMAGE_CATEGORY_SPECIAL);
 }
@@ -361,5 +365,67 @@ SINGLE_BATTLE_TEST("Ashen signature: LEAD LINED is healed by a Rad Tonic and not
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
         EXPECT_EQ(player->item, ITEM_NONE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Ashen signature: ISOTOPE VENT hits Steel super-effectively")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_REGISTEEL);
+    } WHEN {
+        TURN { MOVE(player, MOVE_ISOTOPE_VENT); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ISOTOPE_VENT, player);
+        HP_BAR(opponent);
+        MESSAGE("It's super effective!");
+    }
+}
+
+SINGLE_BATTLE_TEST("Ashen signature: ISOTOPE VENT badly poisons the target 30% of the time")
+{
+    PASSES_RANDOMLY(30, 100, RNG_SECONDARY_EFFECT);
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_ISOTOPE_VENT); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ISOTOPE_VENT, player);
+        HP_BAR(opponent);
+        STATUS_ICON(opponent, badPoison: TRUE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Ashen signature: PACKET LOSS flips the target's stat changes and taunts it")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_SWORDS_DANCE); }
+        TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_PACKET_LOSS); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SWORDS_DANCE, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_PACKET_LOSS, player);
+        HP_BAR(opponent);
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 2);
+        EXPECT_NE((u32)opponent->volatiles.tauntTimer, 0);
+    }
+}
+
+SINGLE_BATTLE_TEST("Ashen signature: SLAG BURST leaves STEALTH ROCK on the target's side")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SLAG_BURST); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SLAG_BURST, player);
+        HP_BAR(opponent);
+    } THEN {
+        EXPECT(IsHazardOnSide(B_SIDE_OPPONENT, HAZARDS_STEALTH_ROCK));
     }
 }

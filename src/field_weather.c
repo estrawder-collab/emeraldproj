@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_data.h"
 #include "constants/songs.h"
 #include "constants/weather.h"
 #include "constants/rgb.h"
@@ -1063,8 +1064,48 @@ void Weather_SetBlendCoeffs(u8 eva, u8 evb)
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(eva, evb));
 }
 
+// Ashen Requiem: with the GO-GOGGLES on (FLAG_ASHEN_ALT_LOOK) ash, fog and sand draw half as thick.
+static u8 sAshenRawEva, sAshenRawEvb;
+
+static bool32 AshenGogglesThinWeather(void)
+{
+    switch (gWeatherPtr->currWeather)
+    {
+    case WEATHER_VOLCANIC_ASH:
+    case WEATHER_FOG_HORIZONTAL:
+    case WEATHER_FOG_DIAGONAL:
+    case WEATHER_SANDSTORM:
+        return FlagGet(FLAG_ASHEN_ALT_LOOK);
+    default:
+        return FALSE;
+    }
+}
+
+// called after the goggles are toggled: aim the weather overlay at its new thickness
+void AshenGogglesRefreshWeather(void)
+{
+    switch (gWeatherPtr->currWeather)
+    {
+    case WEATHER_VOLCANIC_ASH:
+    case WEATHER_FOG_HORIZONTAL:
+    case WEATHER_FOG_DIAGONAL:
+    case WEATHER_SANDSTORM:
+        if (sAshenRawEva != 0)
+            Weather_SetTargetBlendCoeffs(sAshenRawEva, sAshenRawEvb, 1);
+        break;
+    }
+}
+
 void Weather_SetTargetBlendCoeffs(u8 eva, u8 evb, int delay)
 {
+    sAshenRawEva = eva;
+    sAshenRawEvb = evb;
+    if (eva != 0 && AshenGogglesThinWeather())
+    {
+        u8 cut = eva / 2;
+        eva -= cut;
+        evb = (evb + cut > 16) ? 16 : evb + cut;
+    }
     gWeatherPtr->targetBlendEVA = eva;
     gWeatherPtr->targetBlendEVB = evb;
     gWeatherPtr->blendDelay = delay;

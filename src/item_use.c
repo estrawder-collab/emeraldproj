@@ -279,6 +279,7 @@ void ItemUseOutOfBattle_ExpShare(u8 taskId)
 // Ashen Requiem: the GO-GOGGLES switch the protagonist's ALTERNATE LOOK on and off (FLAG_ASHEN_ALT_LOOK; the art and
 // data are tools/ashen/gen_alt_look.py).  He swaps his goggles for sunglasses; she pushes a pair up onto her hair.
 // Map sprites, battle pictures and the trainer card all follow the flag.
+void AshenGogglesRefreshWeather(void);
 void ItemUseOutOfBattle_GoGoggles(u8 taskId)
 {
     static const u8 sText_HeOn[] = _("You stow the goggles and put on\nyour sunglasses.{PAUSE_UNTIL_PRESS}");
@@ -287,6 +288,7 @@ void ItemUseOutOfBattle_GoGoggles(u8 taskId)
     static const u8 sText_SheOff[] = _("You take the goggles off and\nstow them.{PAUSE_UNTIL_PRESS}");
     const u8 *text;
     FlagToggle(FLAG_ASHEN_ALT_LOOK);
+    AshenGogglesRefreshWeather(); // ash, fog and sand draw thinner through the goggles
     if (FlagGet(FLAG_ASHEN_ALT_LOOK))
         text = (gSaveBlock2Ptr->playerGender == MALE) ? sText_HeOn : sText_SheOn;
     else
