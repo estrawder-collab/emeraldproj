@@ -280,6 +280,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HollowWood_EventScript_MegaStone",
       "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_CHOIR_CANTOR",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 23,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HollowWood_EventScript_ChoirCantor",
+      "flag": "FLAG_TEMP_14"
+    },
+    {
+      "local_id": "LOCALID_CHOIR_TENDER",
+      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+      "x": 25,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HollowWood_EventScript_ChoirTender",
+      "flag": "FLAG_TEMP_14"
     }
   ],
   "warp_events": [

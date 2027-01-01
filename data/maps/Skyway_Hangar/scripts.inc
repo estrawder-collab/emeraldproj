@@ -7,6 +7,7 @@ Skyway_Hangar_MapScripts::
 	.byte 0
 
 Skyway_Hangar_OnTransition:
+	call Skyway_Hangar_EventScript_ChoirTransition
 	call_if_eq VAR_ASHEN_STORY, 28, Skyway_Hangar_EventScript_HideFollower
 	end
 
@@ -160,3 +161,56 @@ Skyway_Hangar_Text_RadioAfter:
 	.string "“...a tragic maintenance fault on\n"
 	.string "the old SKYWAY line. The car was\l"
 	.string "empty. No one was hurt.”$"
+
+@ >>> choir
+Skyway_Hangar_EventScript_ChoirTransition::
+	call Skyway_Hangar_EventScript_ChoirShow
+	return
+
+Skyway_Hangar_EventScript_ChoirShow::
+	setvar VAR_0x8004, 1
+	specialvar VAR_RESULT, AshenChoirSaboteurHere
+	goto_if_eq VAR_RESULT, FALSE, Skyway_Hangar_EventScript_ChoirHide
+	clearflag FLAG_TEMP_11
+	cleartrainerflag TRAINER_CHOIR_HANGAR
+	return
+Skyway_Hangar_EventScript_ChoirHide::
+	setflag FLAG_TEMP_11
+	return
+
+Skyway_Hangar_EventScript_Choir::
+	trainerbattle_single TRAINER_CHOIR_HANGAR, Skyway_Hangar_Text_ChoirIntro, Skyway_Hangar_Text_ChoirDefeat, Skyway_Hangar_EventScript_ChoirWon
+	msgbox Skyway_Hangar_Text_ChoirAfter, MSGBOX_AUTOCLOSE
+	end
+
+Skyway_Hangar_EventScript_ChoirWon::
+	setvar VAR_0x8004, 1
+	special AshenChoirSaboteurBeaten
+	msgbox Skyway_Hangar_Text_ChoirAfter, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_CHOIR_SKYWAY_HANGAR
+	setflag FLAG_TEMP_11
+	fadescreen FADE_FROM_BLACK
+	msgbox AshenChoir_Text_Left, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Skyway_Hangar_Text_ChoirIntro:
+	.string "TANSY: A pilot's logbook. Dates,\n"
+	.string "times, who closed the sky. More\l"
+	.string "proof for the SPIRE to bargain\l"
+	.string "with.\p"
+	.string "The sky was closed so the fever\n"
+	.string "could burn. Let it stay closed in\l"
+	.string "here too.$"
+
+Skyway_Hangar_Text_ChoirDefeat:
+	.string "The CANTOR said you hear the\n"
+	.string "wrong song...$"
+
+Skyway_Hangar_Text_ChoirAfter:
+	.string "TANSY: Keep your logbook. The\n"
+	.string "moss grows over paper faster than\l"
+	.string "over wounds.$"
+
+@ <<< choir

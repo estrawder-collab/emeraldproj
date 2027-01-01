@@ -1,6 +1,7 @@
 @ Ashen Requiem: Okonkwo Botanical Lab (Wanda's house layout). Fern explains the plants died of radiation.
 
 Gardenshade_Lab_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Gardenshade_Lab_EventScript_ChoirTransition
 	.byte 0
 
 Gardenshade_Lab_EventScript_Fern::
@@ -527,3 +528,56 @@ Gardenshade_Lab_Text_NaomiNoRoom:
 	.string "do.$"
 
 @ <<< fossils
+
+@ >>> choir
+Gardenshade_Lab_EventScript_ChoirTransition::
+	call Gardenshade_Lab_EventScript_ChoirShow
+	return
+
+Gardenshade_Lab_EventScript_ChoirShow::
+	setvar VAR_0x8004, 0
+	specialvar VAR_RESULT, AshenChoirSaboteurHere
+	goto_if_eq VAR_RESULT, FALSE, Gardenshade_Lab_EventScript_ChoirHide
+	clearflag FLAG_TEMP_11
+	cleartrainerflag TRAINER_CHOIR_LAB
+	return
+Gardenshade_Lab_EventScript_ChoirHide::
+	setflag FLAG_TEMP_11
+	return
+
+Gardenshade_Lab_EventScript_Choir::
+	trainerbattle_single TRAINER_CHOIR_LAB, Gardenshade_Lab_Text_ChoirIntro, Gardenshade_Lab_Text_ChoirDefeat, Gardenshade_Lab_EventScript_ChoirWon
+	msgbox Gardenshade_Lab_Text_ChoirAfter, MSGBOX_AUTOCLOSE
+	end
+
+Gardenshade_Lab_EventScript_ChoirWon::
+	setvar VAR_0x8004, 0
+	special AshenChoirSaboteurBeaten
+	msgbox Gardenshade_Lab_Text_ChoirAfter, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_CHOIR_GARDENSHADE_LAB
+	setflag FLAG_TEMP_11
+	fadescreen FADE_FROM_BLACK
+	msgbox AshenChoir_Text_Left, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Gardenshade_Lab_Text_ChoirIntro:
+	.string "ANISE: Shh. I'm almost done. This\n"
+	.string "machine has been whispering soil\l"
+	.string "numbers for years.\p"
+	.string "The woods don't need a record of\n"
+	.string "how they died. They need to be\l"
+	.string "left alone. Step back.$"
+
+Gardenshade_Lab_Text_ChoirDefeat:
+	.string "The spores will settle either\n"
+	.string "way...$"
+
+Gardenshade_Lab_Text_ChoirAfter:
+	.string "ANISE: Read it, then. The CHOIR\n"
+	.string "will remember that you chose the\l"
+	.string "machine's memory over the\l"
+	.string "forest's.$"
+
+@ <<< choir

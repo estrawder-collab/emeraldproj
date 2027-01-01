@@ -2,6 +2,7 @@
 @ Built by tools/ashen/gen_postgame_mire.py. A medic heals the party in both endings.
 
 Mirewood_PumpHouse_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Mirewood_PumpHouse_EventScript_ChoirTransition
 	.byte 0
 
 Mirewood_PumpHouse_EventScript_Medic::
@@ -97,3 +98,54 @@ Mirewood_PumpHouse_Text_Log:
 Mirewood_PumpHouse_Text_LogVoss:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}Under it is a newer notebook.\n"
 	.string "Every drum, every night. Signed V.$"
+
+@ >>> choir
+Mirewood_PumpHouse_EventScript_ChoirTransition::
+	call Mirewood_PumpHouse_EventScript_ChoirShow
+	return
+
+Mirewood_PumpHouse_EventScript_ChoirShow::
+	setvar VAR_0x8004, 2
+	specialvar VAR_RESULT, AshenChoirSaboteurHere
+	goto_if_eq VAR_RESULT, FALSE, Mirewood_PumpHouse_EventScript_ChoirHide
+	clearflag FLAG_TEMP_11
+	cleartrainerflag TRAINER_CHOIR_PUMP
+	return
+Mirewood_PumpHouse_EventScript_ChoirHide::
+	setflag FLAG_TEMP_11
+	return
+
+Mirewood_PumpHouse_EventScript_Choir::
+	trainerbattle_single TRAINER_CHOIR_PUMP, Mirewood_PumpHouse_Text_ChoirIntro, Mirewood_PumpHouse_Text_ChoirDefeat, Mirewood_PumpHouse_EventScript_ChoirWon
+	msgbox Mirewood_PumpHouse_Text_ChoirAfter, MSGBOX_AUTOCLOSE
+	end
+
+Mirewood_PumpHouse_EventScript_ChoirWon::
+	setvar VAR_0x8004, 2
+	special AshenChoirSaboteurBeaten
+	msgbox Mirewood_PumpHouse_Text_ChoirAfter, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_CHOIR_MIREWOOD_PUMP_HOUSE
+	setflag FLAG_TEMP_11
+	fadescreen FADE_FROM_BLACK
+	msgbox AshenChoir_Text_Left, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Mirewood_PumpHouse_Text_ChoirIntro:
+	.string "BURDOCK: This log says where\n"
+	.string "HALCYON poured the coolant. The\l"
+	.string "MIRE already knows. It drank it.\p"
+	.string "The woods are healing around the\n"
+	.string "poison. Dig it up and you poison\l"
+	.string "them twice.$"
+
+Mirewood_PumpHouse_Text_ChoirDefeat:
+	.string "Rot... is patient.$"
+
+Mirewood_PumpHouse_Text_ChoirAfter:
+	.string "BURDOCK: Go on. The MIRE will\n"
+	.string "keep its own count, whatever that\l"
+	.string "log says.$"
+
+@ <<< choir

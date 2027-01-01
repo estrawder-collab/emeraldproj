@@ -18,6 +18,9 @@ sys.path.insert(0, 'tools/ashen')
 from gen_letters import text
 
 # n: (map, bg script to wrap, tier, clue title, partition text)
+# archive clue -> MYCELIAL CHOIR saboteur site (gen_choir.py: the lab, the hangar, the pump house)
+CHOIR_GUARD = {1: 0, 2: 1, 5: 2}
+
 TERMINALS = [
     ('Rustline_RailCar', 'Rustline_RailCar_EventScript_Wreckage', 1, 'Shuttle log', [
         'The car\'s black box still has a partition. KEYCARD TIER 1 opens it.',
@@ -83,6 +86,8 @@ def main():
     for n, (m, orig, tier, title, pages) in enumerate(TERMINALS):
         L = 'EventScript_AshenTerminal_%d' % n
         inc.append('%s::\n\tlockall\n' % L)
+        if n in CHOIR_GUARD:       # a MYCELIAL CHOIR saboteur may be at this terminal (gen_choir.py)
+            inc.append('\tcall EventScript_AshenChoirGuard_%d\n' % CHOIR_GUARD[n])
         inc.append('\tspecialvar VAR_RESULT, AshenArchiveTier\n\tgoto_if_eq VAR_RESULT, 0, %s_Public\n' % L)
         inc.append(bits(n) + '\tgoto_if_eq VAR_RESULT, TRUE, %s_Again\n' % L)
         inc.append('\tspecialvar VAR_RESULT, AshenArchiveTier\n\tgoto_if_lt VAR_RESULT, %d, %s_Locked\n' % (tier, L))
@@ -163,7 +168,10 @@ def main():
         s = re.sub(r'\tcall EventScript_AshenInterrogate_\d+ @ >>> archive\n', '', s)
         head = label + '::\n'
         assert head in s, label
-        s = s.replace(head, head + '\tcall EventScript_AshenInterrogate_%d @ >>> archive\n' % k, 1)
+        # after the RUSTBREAKER camp report if gen_factions.py put one there (the report asks first)
+        rep = head + '\tcall EventScript_AshenCampReport @ >>> factions\n'
+        at = rep if rep in s else head
+        s = s.replace(at, at + '\tcall EventScript_AshenInterrogate_%d @ >>> archive\n' % k, 1)
         open(p, 'w').write(s)
     print('archive: %d terminals, %d officials' % (len(TERMINALS), len(OFFICIALS)))
 

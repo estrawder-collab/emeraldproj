@@ -1106,6 +1106,10 @@
 #define TRAINER_PATROL_WITHERED            TRAINER_NOLEN
 #define TRAINER_PATROL_HIGHWAY             TRAINER_STAN
 #define TRAINER_PATROL_PYLON               TRAINER_BARRY
+#define TRAINER_CHOIR_LAB                  TRAINER_GWEN
+#define TRAINER_CHOIR_HANGAR               TRAINER_AUSTINA
+#define TRAINER_CHOIR_PUMP                 TRAINER_DEAN
+#define TRAINER_CHOIR_CANTOR               TRAINER_RICHARD
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

@@ -251,3 +251,7 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_NOLEN | TRAINER_PATROL_WITHERED | WitheredWalk (HALCYON quarantine patrol, gen_factions.py) |
 | TRAINER_STAN | TRAINER_PATROL_HIGHWAY | OldHighway (HALCYON quarantine patrol, gen_factions.py) |
 | TRAINER_BARRY | TRAINER_PATROL_PYLON | PylonWalk (HALCYON quarantine patrol, gen_factions.py) |
+| TRAINER_GWEN | TRAINER_CHOIR_LAB | Gardenshade_Lab (MYCELIAL CHOIR saboteur, gen_choir.py) |
+| TRAINER_AUSTINA | TRAINER_CHOIR_HANGAR | Skyway_Hangar (MYCELIAL CHOIR saboteur, gen_choir.py) |
+| TRAINER_DEAN | TRAINER_CHOIR_PUMP | Mirewood_PumpHouse (MYCELIAL CHOIR saboteur, gen_choir.py) |
+| TRAINER_RICHARD | TRAINER_CHOIR_CANTOR | HollowWood (MYCELIAL CHOIR CANTOR, gen_choir.py) |

@@ -69,6 +69,7 @@ Text_AshenTerminal_0:
 
 EventScript_AshenTerminal_1::
 	lockall
+	call EventScript_AshenChoirGuard_0
 	specialvar VAR_RESULT, AshenArchiveTier
 	goto_if_eq VAR_RESULT, 0, EventScript_AshenTerminal_1_Public
 	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
@@ -119,6 +120,7 @@ Text_AshenTerminal_1:
 
 EventScript_AshenTerminal_2::
 	lockall
+	call EventScript_AshenChoirGuard_1
 	specialvar VAR_RESULT, AshenArchiveTier
 	goto_if_eq VAR_RESULT, 0, EventScript_AshenTerminal_2_Public
 	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
@@ -268,6 +270,7 @@ Text_AshenTerminal_4:
 
 EventScript_AshenTerminal_5::
 	lockall
+	call EventScript_AshenChoirGuard_2
 	specialvar VAR_RESULT, AshenArchiveTier
 	goto_if_eq VAR_RESULT, 0, EventScript_AshenTerminal_5_Public
 	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE

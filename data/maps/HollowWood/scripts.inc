@@ -83,6 +83,7 @@ HollowWood_Text_Sign2:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 HollowWood_OnTransitionStray::
+	call HollowWood_EventScript_ChoirTransition
 	call HollowWood_OnTransitionMegaStone
 	call HollowWood_OnTransitionRecipe
 	call HollowWood_OnTransitionGhost
@@ -706,3 +707,179 @@ HollowWood_Text_MegaStone:
 	.string "hot.”$"
 
 @ <<< megastones
+
+@ >>> choir
+HollowWood_EventScript_ChoirTransition::
+	call HollowWood_EventScript_ChoirShow
+	return
+
+HollowWood_EventScript_ChoirShow::
+	goto_if_lt VAR_ASHEN_STORY, 23, HollowWood_EventScript_ChoirHide
+	clearflag FLAG_TEMP_14
+	cleartrainerflag TRAINER_CHOIR_CANTOR
+	return
+HollowWood_EventScript_ChoirHide::
+	setflag FLAG_TEMP_14
+	return
+
+HollowWood_EventScript_ChoirCantor::
+	lock
+	faceplayer
+	goto_if_set FLAG_REQUIEM_BURN, HollowWood_EventScript_ChoirCantorBurn
+	goto_if_set FLAG_REQUIEM_SEAL, HollowWood_EventScript_ChoirCantorSeal
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, HollowWood_EventScript_ChoirCantorAfter
+	goto_if_ge VAR_ASHEN_STORY, 30, HollowWood_EventScript_ChoirCantorDuel
+	msgbox HollowWood_Text_ChoirCreed, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_ChoirCantorDuel::
+	special AshenChoirBuffer
+	msgbox HollowWood_Text_ChoirDuelAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HollowWood_EventScript_ChoirCantorNo
+	trainerbattle_single TRAINER_CHOIR_CANTOR, HollowWood_Text_ChoirCantorIntro, HollowWood_Text_ChoirCantorDefeat, HollowWood_EventScript_ChoirCantorWon
+	release
+	end
+
+HollowWood_EventScript_ChoirCantorNo::
+	msgbox HollowWood_Text_ChoirCantorNo, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_ChoirCantorWon::
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 15
+	special AshenBitSet
+	msgbox HollowWood_Text_ChoirCantorWon, MSGBOX_DEFAULT
+	giveitem ITEM_COVERT_CLOAK
+	msgbox HollowWood_Text_ChoirSiphon, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_ChoirCantorAfter::
+	msgbox HollowWood_Text_ChoirCantorAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_ChoirCantorBurn::
+	msgbox HollowWood_Text_ChoirBurn, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_ChoirCantorSeal::
+	msgbox HollowWood_Text_ChoirSeal, MSGBOX_DEFAULT
+	release
+	end
+
+HollowWood_EventScript_ChoirTender::
+	lock
+	faceplayer
+	msgbox HollowWood_Text_ChoirTender, MSGBOX_DEFAULT
+	pokemart HollowWood_ChoirStock
+	msgbox HollowWood_Text_ChoirTenderBye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HollowWood_ChoirStock:
+	.2byte ITEM_ENERGY_POWDER
+	.2byte ITEM_ENERGY_ROOT
+	.2byte ITEM_HEAL_POWDER
+	.2byte ITEM_REVIVAL_HERB
+	.2byte ITEM_TINY_MUSHROOM
+	.2byte ITEM_BIG_ROOT
+	.2byte ITEM_MIRACLE_SEED
+	.2byte ITEM_ABSORB_BULB
+	.2byte ITEM_SAFETY_GOGGLES
+	.2byte ITEM_LEAF_STONE
+	pokemartlistend
+
+HollowWood_Text_ChoirCreed:
+	.string "HYSSOP: Hush, child of the city.\n"
+	.string "Listen to the wood. Under the ash\l"
+	.string "it is singing.\p"
+	.string "We are the CHOIR. The ASHFALL was\n"
+	.string "no accident and no crime. It was\l"
+	.string "a fever. The world burned out\l"
+	.string "what was killing it.\p"
+	.string "Every log you dig up, every\n"
+	.string "partition you crack, feeds the\l"
+	.string "machine. Proof means blame, blame\l"
+	.string "means money, and money means they\l"
+	.string "light the CORE again.\p"
+	.string "So we wipe what they wrote and\n"
+	.string "let the moss write over it. And\l"
+	.string "we keep the changed ones safe,\l"
+	.string "the new kinds the wood made.$"
+
+HollowWood_Text_ChoirDuelAsk:
+	.string "HYSSOP: My choristers tell me you\n"
+	.string "keep reaching the terminals\l"
+	.string "before them. {STR_VAR_1} of 3 songs you have\l"
+	.string "cut short.\p"
+	.string "Then let the wood judge between\n"
+	.string "us. Will you face the CHOIR?$"
+
+HollowWood_Text_ChoirCantorIntro:
+	.string "HYSSOP: Then hear us. Every spore\n"
+	.string "in this hollow knows your name by\l"
+	.string "now.$"
+
+HollowWood_Text_ChoirCantorDefeat:
+	.string "The song... carries on without\n"
+	.string "me.$"
+
+HollowWood_Text_ChoirCantorNo:
+	.string "HYSSOP: The wood is patient. So\n"
+	.string "am I.$"
+
+HollowWood_Text_ChoirCantorWon:
+	.string "HYSSOP: You fight like something\n"
+	.string "that wants to live. Perhaps the\l"
+	.string "wood can use that. Take this: a\l"
+	.string "cloak our tenders weave from\l"
+	.string "spore silk. Nothing clings to it.$"
+
+HollowWood_Text_ChoirSiphon:
+	.string "HYSSOP: A last thing, since you\n"
+	.string "carry so much truth about. The\l"
+	.string "SPIRE's lights never dim. Ask\l"
+	.string "yourself what feeds them now the\l"
+	.string "CORE is cold.\p"
+	.string "When that light goes out, the\n"
+	.string "woods will walk into the crater\l"
+	.string "and take it back. When the day\l"
+	.string "comes, you will have to choose\l"
+	.string "who you stand with.$"
+
+HollowWood_Text_ChoirCantorAfter:
+	.string "HYSSOP: Keep digging, then. But\n"
+	.string "when you find the root of it,\l"
+	.string "remember the wood was here first.$"
+
+HollowWood_Text_ChoirBurn:
+	.string "HYSSOP: You let the fire finish\n"
+	.string "its work. The ash is soil now. We\l"
+	.string "will plant in it, and we will not\l"
+	.string "forget who struck the match.$"
+
+HollowWood_Text_ChoirSeal:
+	.string "HYSSOP: You closed the wound.\n"
+	.string "Good. A sealed wound heals. Go\l"
+	.string "gently in the woods, and let the\l"
+	.string "moss do the rest.$"
+
+HollowWood_Text_ChoirTender:
+	.string "MALLOW: Remedies from the hollow.\n"
+	.string "Bitter, but honest. The CHOIR\l"
+	.string "keeps no files, so no one counts\l"
+	.string "what you buy.$"
+
+HollowWood_Text_ChoirTenderBye:
+	.string "MALLOW: Mind the spores on the\n"
+	.string "way out. They like you.$"
+
+@ <<< choir

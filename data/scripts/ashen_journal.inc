@@ -676,22 +676,26 @@ AshenJournal_Ch6Skip33:
 	dynmultipush AshenJournal_Text_Ch6E34, 34
 	addvar VAR_0x8009, 1
 AshenJournal_Ch6Skip34:
-	goto_if_lt VAR_ASHEN_STORY, 4, AshenJournal_Ch6Skip35
+	goto_if_lt VAR_ASHEN_STORY, 23, AshenJournal_Ch6Skip35
 	dynmultipush AshenJournal_Text_Ch6E35, 35
 	addvar VAR_0x8009, 1
 AshenJournal_Ch6Skip35:
-	special AshenWynneNotesReadable
-	goto_if_eq VAR_RESULT, 0, AshenJournal_Ch6Skip36
+	goto_if_lt VAR_ASHEN_STORY, 4, AshenJournal_Ch6Skip36
 	dynmultipush AshenJournal_Text_Ch6E36, 36
 	addvar VAR_0x8009, 1
 AshenJournal_Ch6Skip36:
-	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
-	setvar VAR_0x8004, 2
-	special AshenBitTest
-	goto_if_eq VAR_RESULT, FALSE AshenJournal_Ch6Skip37
+	special AshenWynneNotesReadable
+	goto_if_eq VAR_RESULT, 0, AshenJournal_Ch6Skip37
 	dynmultipush AshenJournal_Text_Ch6E37, 37
 	addvar VAR_0x8009, 1
 AshenJournal_Ch6Skip37:
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE AshenJournal_Ch6Skip38
+	dynmultipush AshenJournal_Text_Ch6E38, 38
+	addvar VAR_0x8009, 1
+AshenJournal_Ch6Skip38:
 	goto_if_eq VAR_0x8009, 0, AshenJournal_Empty
 	message AshenJournal_Text_Ch6
 	waitmessage
@@ -735,6 +739,7 @@ AshenJournal_Ch6Skip37:
 	goto_if_eq VAR_RESULT, 35, AshenJournal_Ch6Read35
 	goto_if_eq VAR_RESULT, 36, AshenJournal_Ch6Read36
 	goto_if_eq VAR_RESULT, 37, AshenJournal_Ch6Read37
+	goto_if_eq VAR_RESULT, 38, AshenJournal_Ch6Read38
 	goto AshenJournal_Chapters
 
 AshenJournal_Ch6Read0::
@@ -973,20 +978,25 @@ AshenJournal_Ch6Read34::
 	goto AshenJournal_Ch6
 
 AshenJournal_Ch6Read35::
-	special AshenSuspicionBuffer
+	special AshenChoirBuffer
 	msgbox AshenJournal_Text_Ch6N35, MSGBOX_DEFAULT
 	goto AshenJournal_Ch6
 
 AshenJournal_Ch6Read36::
-	special AshenWynneNotesReadable
-	buffernumberstring STR_VAR_1, VAR_RESULT
+	special AshenSuspicionBuffer
 	msgbox AshenJournal_Text_Ch6N36, MSGBOX_DEFAULT
 	goto AshenJournal_Ch6
 
 AshenJournal_Ch6Read37::
-	special AshenNewcomersCaught
+	special AshenWynneNotesReadable
 	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox AshenJournal_Text_Ch6N37, MSGBOX_DEFAULT
+	goto AshenJournal_Ch6
+
+AshenJournal_Ch6Read38::
+	special AshenNewcomersCaught
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox AshenJournal_Text_Ch6N38, MSGBOX_DEFAULT
 	goto AshenJournal_Ch6
 
 AshenJournal_Empty::
@@ -2788,26 +2798,34 @@ AshenJournal_Text_Ch6N34:
 	.string "to HALCYON.$"
 
 AshenJournal_Text_Ch6E35:
-	.string "HALCYON FILE$"
+	.string "THE CHOIR$"
 
 AshenJournal_Text_Ch6N35:
+	.string "{STR_VAR_1} of 3 terminals saved\n"
+	.string "from the MYCELIAL CHOIR.\l"
+	.string "{STR_VAR_2}$"
+
+AshenJournal_Text_Ch6E36:
+	.string "HALCYON FILE$"
+
+AshenJournal_Text_Ch6N36:
 	.string "What HALCYON NET has on you:\n"
 	.string "{STR_VAR_3}. Digging and\l"
 	.string "distilling leave marks; quiet\l"
 	.string "days fade them.$"
 
-AshenJournal_Text_Ch6E36:
+AshenJournal_Text_Ch6E37:
 	.string "WYNNE'S NOTES$"
 
-AshenJournal_Text_Ch6N36:
+AshenJournal_Text_Ch6N37:
 	.string "{STR_VAR_1} of WYNNE's 31 field\n"
 	.string "notes readable in your POKéDEX.\l"
 	.string "SELECT on an entry.$"
 
-AshenJournal_Text_Ch6E37:
+AshenJournal_Text_Ch6E38:
 	.string "THE NEW KINDS$"
 
-AshenJournal_Text_Ch6N37:
+AshenJournal_Text_Ch6N38:
 	.string "{STR_VAR_1} of the 31 new kinds\n"
 	.string "caught for HAWSER's mooring book.$"
 

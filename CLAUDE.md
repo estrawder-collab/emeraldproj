@@ -1400,6 +1400,17 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   the drive (clue 0 read), PATCH's heal, the clerk's report (file 85 -> 55, east yard empty), KESTREL's refusal, HARGROVE's
   sight + battle + leaving (file 85 -> 70). Harness: other sight trainers on Withered Walk spot you first (setflag 0x500 + id).
   THE MYCELIAL CHOIR is round 2.
+- Done: FACTIONS round 2, THE MYCELIAL CHOIR (Jan 2027, `tools/ashen/gen_choir.py`, re-runnable; then gen_npc_portraits.py,
+  gen_journal.py, check_text.py; logic at the end of src/ashen_factions.c, shared data/scripts/ashen_choir.inc, map blocks
+  `@ >>> choir`). Eco-cult, not the Covenant: the ASHFALL was the world's fever; proof keeps the machine alive, so they wipe
+  evidence and guard the new kinds. GROVE in HOLLOW WOOD from story 23 (FLAG_TEMP_14): CANTOR HYSSOP 23,17 (creed; from story
+  30 a duel, TRAINER_CHOIR_CANTOR = recycled RICHARD, lv 58-61, SCARABLOOM ace; win = COVERT CLOAK + the siphon hint; Burn /
+  Seal lines) and TENDER MALLOW 25,18 (herbal shop). SABOTEURS (class TAMER_FRLG renamed CHOIR): ANISE Gardenshade_Lab 5,2
+  (clue 1, story 23, GWEN), TANSY Skyway_Hangar 7,2 (clue 2, story 30, AUSTINA), BURDOCK Mirewood_PumpHouse 3,2 (clue 5, story
+  39, DEAN); shown while that ARCHIVE partition is unread and they're unbeaten (AshenChoirSaboteurHere); while there the
+  terminal is busy (gen_terminals.py CHOIR_GUARD adds `call EventScript_AshenChoirGuard_N`). VAR_ASHEN_FACTIONS bits 12-14
+  saboteurs, 15 CANTOR. Ledger row THE CHOIR (AshenChoirBuffer). gen_terminals.py now puts its interrogation hook AFTER the
+  camp report. Headless: the lab saboteur (busy terminal, battle, bit), the Cantor's Burn line and duel.
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)

@@ -295,6 +295,9 @@ gSpecials::
 	def_special AshenArchiveTier
 	def_special AshenArchiveClues
 	def_special AshenFactionsBuffer
+	def_special AshenChoirBuffer
+	def_special AshenChoirSaboteurBeaten
+	def_special AshenChoirSaboteurHere
 	def_special AshenPatrolBeaten
 	def_special AshenPatrolOut
 	def_special AshenBlackMarketClose
