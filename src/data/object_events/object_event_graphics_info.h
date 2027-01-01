@@ -8289,3 +8289,22 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenOwCovHex = {
     .anims = sAnimTable_Standard,
     .images = sPicTable_HexManiac,
 };
+
+// Ashen Requiem: THE WEATHER LOG (tools/ashen/gen_weather_log.py)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenGauge = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ASHEN_FLAME,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_AshenGauge,
+    .images = sPicTable_AshenGauge,
+};

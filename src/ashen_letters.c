@@ -848,6 +848,7 @@ void AshenLedgerCount(void)
     case 24: r = AshenLedgerBits(VarGet(VAR_ASHEN_CREW), 6); break;
     case 25: r = AshenLedgerBits(VarGet(VAR_ASHEN_SCHOOL), 6); break;
     case 26: r = AshenLedgerBits(VarGet(VAR_ASHEN_RECIPES) >> 8, 6); break;
+    case 27: r = AshenLedgerBits(VarGet(VAR_ASHEN_WEATHER), 6); break;
     }
     gSpecialVar_Result = r;
 }

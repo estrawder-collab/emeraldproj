@@ -431,6 +431,7 @@ enum
 
 // Ashen Requiem: the COVENANT's grey hooded robes reuse two FireRed-only graphics ids (unused in Emerald builds),
 // because a new id at the end of the list would move OBJ_EVENT_GFX_VARS and every VAR graphic in a saved game.
+#define OBJ_EVENT_GFX_ASHEN_GAUGE      OBJ_EVENT_GFX_TRAINER_TIPS  // Ashen Requiem: THE WEATHER LOG
 #define OBJ_EVENT_GFX_ASHEN_ROBE       OBJ_EVENT_GFX_RED_VS_SEEKER
 #define OBJ_EVENT_GFX_ASHEN_ROBE_RANK  OBJ_EVENT_GFX_RED_VS_SEEKER_BIKE
 

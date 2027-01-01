@@ -1099,3 +1099,63 @@ WitheredWalk_Text_PreserveDoor:
 	.string "door. A new sign: THE BREEDERS'\l"
 	.string "PRESERVE. ASK FOR MAGGIE.$"
 @ <<< preserve
+
+@ >>> weather (tools/ashen/gen_strays.py)
+WitheredWalk_EventScript_WeatherStation::
+	lock
+	setvar VAR_0x8005, VAR_ASHEN_WEATHER
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_EventScript_WeatherStationIdle
+	setvar VAR_0x8005, VAR_ASHEN_WEATHER
+	setvar VAR_0x8004, 1
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, WitheredWalk_EventScript_WeatherStationAgain
+	setvar VAR_0x8004, 1
+	special AshenWeatherLogCheck
+	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_EventScript_WeatherStationAsleep
+	playse SE_PIN
+	msgbox WitheredWalk_Text_WeatherStationWake, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_WEATHER
+	setvar VAR_0x8004, 1
+	special AshenBitSet
+	playse SE_SUCCESS
+	msgbox WitheredWalk_Text_WeatherStationCard, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_WeatherStationAgain::
+	msgbox WitheredWalk_Text_WeatherStationCard, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_WeatherStationAsleep::
+	msgbox WitheredWalk_Text_WeatherStationAsleep, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_EventScript_WeatherStationIdle::
+	msgbox WitheredWalk_Text_WeatherStationIdle, MSGBOX_DEFAULT
+	release
+	end
+
+WitheredWalk_Text_WeatherStationIdle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON weather station. The\n"
+	.string "cups turn in the wind. A plate on\l"
+	.string "the logger reads: NO OPERATOR\l"
+	.string "ASSIGNED.$"
+
+WitheredWalk_Text_WeatherStationWake:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The logger clicks awake. A card\n"
+	.string "feeds out of the slot, printed\l"
+	.string "the night of the ASHFALL.$"
+
+WitheredWalk_Text_WeatherStationCard:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}STATION 2 - WITHERED WALK.\n"
+	.string "“03:20. WIND EAST. SOOT ON THE\l"
+	.string "COLLECTOR, 4 MM. CROPS COVERED.”$"
+
+WitheredWalk_Text_WeatherStationAsleep:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The logger is asleep.$"
+
+@ <<< weather

@@ -1237,6 +1237,24 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   autotiler (same rules as gen_northreach), the jut is ground, border = 0x071. The clinic's and mart's top rows (Lavaridge
   roofs drawn over rock) are General roof tops 048/049 and 028/029 with mirrored right ends (new Lavaridge metatiles).
   Re-running gen_kiln.py brings the mound walls back: run fix_kiln_rim.py after it.
+- Fixed: TOWN ART SWEEP (1 Jan 2027, after the Kiln rim): every outdoor map rendered and looked over. `tools/ashen/fix_roof_tops.py`
+  (re-runnable; after the town generators): the clinic / mart top rows in Lanternrow, Brineworks, Gardenshade, Halcyon Spire,
+  the Old Quarter and Saltgate were the stamped city's own roof pieces (a brown or blue strip, rock behind) or missing (Old
+  Quarter mart); now General 048 049 04a 04b / 028 029 029 02b over the town's ground, and on paved towns the body rows' grass
+  corners show the town's ground (new metatiles per secondary; a re-run reuses them). `fix_glassfields_stamps.py`: the sealed
+  ruins' floating corner rocks and dune outline, the oasis' rock column / rock tops / the survey station's rock plinth corners
+  = plain sand. `fix_route_art.py`: Withered Walk's dead grove edge halves and a green leaf, Pylon Walk's lone tree top over the
+  Skyway road and two trunks with no top. Left as drawn: gen_ruins' black roof holes (Skyway tree houses, Old Highway), the
+  charred 2x2 clumps in the Fallarbor ash woods. Then gen_seam_tiles / gen_border_subst / gen_edge_extend.
+- Done: THE WEATHER LOG, mid-game side quest (`tools/ashen/gen_weather_log.py`, re-runnable; then gen_journal.py, check_text.py).
+  FORECASTER AUDRA (Old Rail Bridge 8,83, by SIGNAL BOX 3) read the wind for HALCYON: at 03:12 it blew east over the city, the
+  log says west. Six weather stations (OBJ_EVENT_GFX_ASHEN_GAUGE = alias of the FireRed-only OBJ_EVENT_GFX_TRAINER_TIPS, 16x32,
+  cups turn, gen_flames' palette): Old Rail Bridge 11,43 and Withered Walk 30,5 any time, Glassfields 26,7 a dust storm,
+  Floodgate Road 39,4 rain, Brineworks 37,21 a thunderstorm, Spire Road 25,12 after dark (special AshenWeatherLogCheck,
+  ashen_field_embers.c). Pays Heat / Smooth / Damp / Icy Rock, Rare Candy x2, Ability Capsule; all six = CASTFORM lv 30
+  (Mystic Water). VAR_ASHEN_WEATHER 0x40A2 (aliases VAR_SEAFLOOR_CAVERN_STATE, only Seafloor Cavern used it): read 0-5, paid
+  8-13, done 14, started 15. Quest "!" over AUDRA (MARK_FOUND_PAID), LEDGER case 27. Headless: intro, all six stations (dust
+  storm at 10:00, thunder at 01:00, Spire Road shut by day / open at 22:00), payment and CASTFORM.
 - Fixed: OLD QUARTER GYM outline (playtest, Dec 2026, `tools/ashen/fix_oldquarter_gym_rims.py`, re-runnable): the
   autotiler had left pieces of vanilla Dewford's room frame floating in the dark (the stage's outer frame on row 0 /
   column 0, the double frame down column 17, frame corners 231 with a 20f stub under them, 207 / 20f stubs, 21b ticks).

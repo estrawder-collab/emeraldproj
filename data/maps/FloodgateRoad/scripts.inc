@@ -861,3 +861,64 @@ FloodgateRoad_Text_MegaStone:
 	.string "snail. Keep away from storms.”$"
 
 @ <<< megastones
+
+@ >>> weather (tools/ashen/gen_strays.py)
+FloodgateRoad_EventScript_WeatherStation::
+	lock
+	setvar VAR_0x8005, VAR_ASHEN_WEATHER
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_EventScript_WeatherStationIdle
+	setvar VAR_0x8005, VAR_ASHEN_WEATHER
+	setvar VAR_0x8004, 3
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, FloodgateRoad_EventScript_WeatherStationAgain
+	setvar VAR_0x8004, 3
+	special AshenWeatherLogCheck
+	goto_if_eq VAR_RESULT, FALSE, FloodgateRoad_EventScript_WeatherStationAsleep
+	playse SE_PIN
+	msgbox FloodgateRoad_Text_WeatherStationWake, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_WEATHER
+	setvar VAR_0x8004, 3
+	special AshenBitSet
+	playse SE_SUCCESS
+	msgbox FloodgateRoad_Text_WeatherStationCard, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_WeatherStationAgain::
+	msgbox FloodgateRoad_Text_WeatherStationCard, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_WeatherStationAsleep::
+	msgbox FloodgateRoad_Text_WeatherStationAsleep, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_EventScript_WeatherStationIdle::
+	msgbox FloodgateRoad_Text_WeatherStationIdle, MSGBOX_DEFAULT
+	release
+	end
+
+FloodgateRoad_Text_WeatherStationIdle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON weather station. The\n"
+	.string "cups turn in the wind. A plate on\l"
+	.string "the logger reads: NO OPERATOR\l"
+	.string "ASSIGNED.$"
+
+FloodgateRoad_Text_WeatherStationWake:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The logger clicks awake. A card\n"
+	.string "feeds out of the slot, printed\l"
+	.string "the night of the ASHFALL.$"
+
+FloodgateRoad_Text_WeatherStationCard:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}STATION 4 - FLOODGATE ROAD.\n"
+	.string "“03:40. RAIN, GREY. ACID READING\l"
+	.string "4.1. RUNOFF TO THE CANAL.”$"
+
+FloodgateRoad_Text_WeatherStationAsleep:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The rain gauge is dry. It only\n"
+	.string "logs while it rains.$"
+
+@ <<< weather

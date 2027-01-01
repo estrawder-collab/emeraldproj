@@ -414,6 +414,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenAurel;
 
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCandle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenFlame;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenGauge;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenSiren;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenSirenOn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AshenCandleUnlit;
@@ -470,6 +471,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ASHEN_DAD] = &gObjectEventGraphicsInfo_AshenDad,
 #if !IS_FRLG
     // Ashen Requiem: the robes sit in two FireRed-only slots, so no graphics id after them moves (saved objects keep theirs)
+    [OBJ_EVENT_GFX_ASHEN_GAUGE] = &gObjectEventGraphicsInfo_AshenGauge,
     [OBJ_EVENT_GFX_ASHEN_ROBE] = &gObjectEventGraphicsInfo_AshenRobe,
     [OBJ_EVENT_GFX_ASHEN_ROBE_RANK] = &gObjectEventGraphicsInfo_AshenRobeRank,
     [OBJ_EVENT_GFX_ASHEN_OW_DEX] = &gObjectEventGraphicsInfo_AshenOwDex,

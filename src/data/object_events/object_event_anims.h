@@ -1256,6 +1256,18 @@ static const union AnimCmd *const sAnimTable_AshenSirenOn[] = {
     sAnim_AshenSirenOn,
 };
 
+// Ashen Requiem: the weather stations (tools/ashen/gen_weather_log.py): the cups turn
+static const union AnimCmd sAnim_AshenGauge[] =
+{
+    ANIMCMD_FRAME(0, 18),
+    ANIMCMD_FRAME(1, 18),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_AshenGauge[] = {
+    sAnim_AshenGauge,
+};
+
 static const union AnimCmd *const sAnimTable_Inanimate[] = {
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };

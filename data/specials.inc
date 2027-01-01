@@ -229,6 +229,7 @@ gSpecials::
 	def_special AshenBitTest
 	def_special AshenBitSet
 	def_special AshenBitCount
+	def_special AshenWeatherLogCheck
 	def_special AshenBufferClockTime
 	def_special AshenDustStormNow
 	def_special AshenThunderNow

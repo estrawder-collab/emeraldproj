@@ -53,6 +53,7 @@ static const struct AshenQuestGiver sAshenQuestGivers[] = {
     {MAP_RUSTLINE_HALL,            LOCALID_RETURN_ODALYS, MARK_RETURN,     VAR_ASHEN_RETURN},
     {MAP_RUSTLINE_HALL,       LOCALID_CREW_BECK,     MARK_FOUND_PAID, VAR_ASHEN_CREW},
     {MAP_SALTGATE_DOCKS_HALL, LOCALID_SKETCH_WYNNE,  MARK_SKETCH,     VAR_ASHEN_SKETCHES},
+    {MAP_OLD_RAIL_BRIDGE,     LOCALID_WEATHER_AUDRA, MARK_FOUND_PAID, VAR_ASHEN_WEATHER},
 };
 
 // bits 0-5 found, 8-13 paid, 14 done: something to collect when a find isn't paid, or all six are in without the prize

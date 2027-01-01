@@ -1102,6 +1102,25 @@ void AshenIsNightNow(void)
     gSpecialVar_Result = tod == TIME_EVENING || tod == TIME_NIGHT;
 }
 
+
+
+
+
+// Ashen Requiem: THE WEATHER LOG (tools/ashen/gen_weather_log.py). VAR_0x8004 = station -> VAR_RESULT = TRUE when its
+// logger wakes in the current weather: 2 dust storm, 3 rain, 4 thunderstorm, 5 after dark, else any time.
+void AshenWeatherLogCheck(void)
+{
+    u32 w = GetCurrentWeather(), tod = GetTimeOfDay();
+    switch (gSpecialVar_0x8004)
+    {
+    case 2: gSpecialVar_Result = (w == WEATHER_SANDSTORM); break;
+    case 3: gSpecialVar_Result = (w == WEATHER_RAIN || w == WEATHER_RAIN_THUNDERSTORM || w == WEATHER_DOWNPOUR); break;
+    case 4: gSpecialVar_Result = (w == WEATHER_RAIN_THUNDERSTORM || w == WEATHER_DOWNPOUR); break;
+    case 5: gSpecialVar_Result = (tod == TIME_EVENING || tod == TIME_NIGHT); break;
+    default: gSpecialVar_Result = TRUE; break;
+    }
+}
+
 // special: VAR_RESULT = TRUE when TEXT SPEED is INSTANT (the clinic then heals without the machine and jingle)
 void AshenIsTextInstant(void)
 {

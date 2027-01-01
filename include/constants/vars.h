@@ -205,6 +205,7 @@
 #define VAR_SLATEPORT_HARBOR_STATE                       0x40A0
 #define VAR_HIGHWAY_STATE                                 0x40A1 // Ashen Requiem: 0 old highway blocked, 1 open (badge 4)
 #define VAR_SEAFLOOR_CAVERN_STATE                        0x40A2
+#define VAR_ASHEN_WEATHER                                0x40A2 // Ashen Requiem: THE WEATHER LOG (read 0-5, paid 8-13, done 14, started 15; only Seafloor Cavern used it)
 #define VAR_CABLE_CAR_STATION_STATE                      0x40A3
 #define VAR_SAFARI_WARP_STATE                            0x40A4 // see include/constants/safaris.h
 #define VAR_TRICK_HOUSE_BEING_WATCHED_STATE              0x40A5

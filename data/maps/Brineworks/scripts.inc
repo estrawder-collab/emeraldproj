@@ -1470,3 +1470,66 @@ Brineworks_Text_OldHandAshfall:
 	.string "the noise ever was.$"
 
 @ <<< ashfall
+
+@ >>> weather (tools/ashen/gen_strays.py)
+Brineworks_EventScript_WeatherStation::
+	lock
+	setvar VAR_0x8005, VAR_ASHEN_WEATHER
+	setvar VAR_0x8004, 15
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_EventScript_WeatherStationIdle
+	setvar VAR_0x8005, VAR_ASHEN_WEATHER
+	setvar VAR_0x8004, 4
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_EventScript_WeatherStationAgain
+	setvar VAR_0x8004, 4
+	special AshenWeatherLogCheck
+	goto_if_eq VAR_RESULT, FALSE, Brineworks_EventScript_WeatherStationAsleep
+	playse SE_PIN
+	msgbox Brineworks_Text_WeatherStationWake, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_WEATHER
+	setvar VAR_0x8004, 4
+	special AshenBitSet
+	playse SE_SUCCESS
+	msgbox Brineworks_Text_WeatherStationCard, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_WeatherStationAgain::
+	msgbox Brineworks_Text_WeatherStationCard, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_WeatherStationAsleep::
+	msgbox Brineworks_Text_WeatherStationAsleep, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_EventScript_WeatherStationIdle::
+	msgbox Brineworks_Text_WeatherStationIdle, MSGBOX_DEFAULT
+	release
+	end
+
+Brineworks_Text_WeatherStationIdle:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}A HALCYON weather station. The\n"
+	.string "cups turn in the wind. A plate on\l"
+	.string "the logger reads: NO OPERATOR\l"
+	.string "ASSIGNED.$"
+
+Brineworks_Text_WeatherStationWake:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The logger clicks awake. A card\n"
+	.string "feeds out of the slot, printed\l"
+	.string "the night of the ASHFALL.$"
+
+Brineworks_Text_WeatherStationCard:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}STATION 5 - BRINEWORKS. “03:52.\n"
+	.string "LIGHTNING, NINE STRIKES ON THE\l"
+	.string "TOWER. WIND EAST, 40 KM/H.”$"
+
+Brineworks_Text_WeatherStationAsleep:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}This logger counts lightning. It\n"
+	.string "wakes in a thunderstorm; they\l"
+	.string "roll in over the BRINEWORKS about\l"
+	.string "one hour in three.$"
+
+@ <<< weather
