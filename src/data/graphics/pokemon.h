@@ -28578,3 +28578,126 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp.rlfast");
+
+// >>> ashen forms (tools/ashen/gen_form_gfx.py)
+    const u32 gMonFrontPic_MournavenMega[] = INCGFX_U32("graphics/pokemon/mournaven/mega/front.png", ".4bpp.smol");
+    const u16 gMonPalette_MournavenMega[] = INCGFX_U16("graphics/pokemon/mournaven/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MournavenMega[] = INCGFX_U32("graphics/pokemon/mournaven/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MournavenMega[] = INCGFX_U16("graphics/pokemon/mournaven/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MournavenMega[] = INCGFX_U8("graphics/pokemon/mournaven/mega/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_WeirgeonMega[] = INCGFX_U32("graphics/pokemon/weirgeon/mega/front.png", ".4bpp.smol");
+    const u16 gMonPalette_WeirgeonMega[] = INCGFX_U16("graphics/pokemon/weirgeon/mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_WeirgeonMega[] = INCGFX_U32("graphics/pokemon/weirgeon/mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_WeirgeonMega[] = INCGFX_U16("graphics/pokemon/weirgeon/mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_WeirgeonMega[] = INCGFX_U8("graphics/pokemon/weirgeon/mega/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_WeezingCinderhall[] = INCGFX_U32("graphics/pokemon/weezing/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_WeezingCinderhall[] = INCGFX_U16("graphics/pokemon/weezing/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_WeezingCinderhall[] = INCGFX_U32("graphics/pokemon/weezing/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_WeezingCinderhall[] = INCGFX_U16("graphics/pokemon/weezing/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_WeezingCinderhall[] = INCGFX_U8("graphics/pokemon/weezing/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_WeezingCinderhallMega[] = INCGFX_U32("graphics/pokemon/weezing/cinderhall_mega/front.png", ".4bpp.smol");
+    const u16 gMonPalette_WeezingCinderhallMega[] = INCGFX_U16("graphics/pokemon/weezing/cinderhall_mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_WeezingCinderhallMega[] = INCGFX_U32("graphics/pokemon/weezing/cinderhall_mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_WeezingCinderhallMega[] = INCGFX_U16("graphics/pokemon/weezing/cinderhall_mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_WeezingCinderhallMega[] = INCGFX_U8("graphics/pokemon/weezing/cinderhall_mega/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_GrimerCinderhall[] = INCGFX_U32("graphics/pokemon/grimer/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_GrimerCinderhall[] = INCGFX_U16("graphics/pokemon/grimer/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_GrimerCinderhall[] = INCGFX_U32("graphics/pokemon/grimer/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_GrimerCinderhall[] = INCGFX_U16("graphics/pokemon/grimer/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_GrimerCinderhall[] = INCGFX_U8("graphics/pokemon/grimer/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_MukCinderhall[] = INCGFX_U32("graphics/pokemon/muk/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_MukCinderhall[] = INCGFX_U16("graphics/pokemon/muk/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MukCinderhall[] = INCGFX_U32("graphics/pokemon/muk/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MukCinderhall[] = INCGFX_U16("graphics/pokemon/muk/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MukCinderhall[] = INCGFX_U8("graphics/pokemon/muk/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_MukCinderhallGmax[] = INCGFX_U32("graphics/pokemon/muk/cinderhall_gmax/front.png", ".4bpp.smol");
+    const u16 gMonPalette_MukCinderhallGmax[] = INCGFX_U16("graphics/pokemon/muk/cinderhall_gmax/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MukCinderhallGmax[] = INCGFX_U32("graphics/pokemon/muk/cinderhall_gmax/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MukCinderhallGmax[] = INCGFX_U16("graphics/pokemon/muk/cinderhall_gmax/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MukCinderhallGmax[] = INCGFX_U8("graphics/pokemon/muk/cinderhall_gmax/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_ParasectCinderhall[] = INCGFX_U32("graphics/pokemon/parasect/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_ParasectCinderhall[] = INCGFX_U16("graphics/pokemon/parasect/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_ParasectCinderhall[] = INCGFX_U32("graphics/pokemon/parasect/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_ParasectCinderhall[] = INCGFX_U16("graphics/pokemon/parasect/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_ParasectCinderhall[] = INCGFX_U8("graphics/pokemon/parasect/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_ParasectCinderhallGmax[] = INCGFX_U32("graphics/pokemon/parasect/cinderhall_gmax/front.png", ".4bpp.smol");
+    const u16 gMonPalette_ParasectCinderhallGmax[] = INCGFX_U16("graphics/pokemon/parasect/cinderhall_gmax/normal.pal", ".gbapal");
+    const u32 gMonBackPic_ParasectCinderhallGmax[] = INCGFX_U32("graphics/pokemon/parasect/cinderhall_gmax/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_ParasectCinderhallGmax[] = INCGFX_U16("graphics/pokemon/parasect/cinderhall_gmax/shiny.pal", ".gbapal");
+    const u8 gMonIcon_ParasectCinderhallGmax[] = INCGFX_U8("graphics/pokemon/parasect/cinderhall_gmax/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_RookideeCinderhall[] = INCGFX_U32("graphics/pokemon/rookidee/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_RookideeCinderhall[] = INCGFX_U16("graphics/pokemon/rookidee/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_RookideeCinderhall[] = INCGFX_U32("graphics/pokemon/rookidee/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_RookideeCinderhall[] = INCGFX_U16("graphics/pokemon/rookidee/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_RookideeCinderhall[] = INCGFX_U8("graphics/pokemon/rookidee/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_SkarmoryCinderhall[] = INCGFX_U32("graphics/pokemon/skarmory/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_SkarmoryCinderhall[] = INCGFX_U16("graphics/pokemon/skarmory/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_SkarmoryCinderhall[] = INCGFX_U32("graphics/pokemon/skarmory/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_SkarmoryCinderhall[] = INCGFX_U16("graphics/pokemon/skarmory/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_SkarmoryCinderhall[] = INCGFX_U8("graphics/pokemon/skarmory/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_TangelaCinderhall[] = INCGFX_U32("graphics/pokemon/tangela/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_TangelaCinderhall[] = INCGFX_U16("graphics/pokemon/tangela/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_TangelaCinderhall[] = INCGFX_U32("graphics/pokemon/tangela/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_TangelaCinderhall[] = INCGFX_U16("graphics/pokemon/tangela/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_TangelaCinderhall[] = INCGFX_U8("graphics/pokemon/tangela/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_TangrowthCinderhall[] = INCGFX_U32("graphics/pokemon/tangrowth/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_TangrowthCinderhall[] = INCGFX_U16("graphics/pokemon/tangrowth/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_TangrowthCinderhall[] = INCGFX_U32("graphics/pokemon/tangrowth/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_TangrowthCinderhall[] = INCGFX_U16("graphics/pokemon/tangrowth/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_TangrowthCinderhall[] = INCGFX_U8("graphics/pokemon/tangrowth/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_TangrowthCinderhallGmax[] = INCGFX_U32("graphics/pokemon/tangrowth/cinderhall_gmax/front.png", ".4bpp.smol");
+    const u16 gMonPalette_TangrowthCinderhallGmax[] = INCGFX_U16("graphics/pokemon/tangrowth/cinderhall_gmax/normal.pal", ".gbapal");
+    const u32 gMonBackPic_TangrowthCinderhallGmax[] = INCGFX_U32("graphics/pokemon/tangrowth/cinderhall_gmax/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_TangrowthCinderhallGmax[] = INCGFX_U16("graphics/pokemon/tangrowth/cinderhall_gmax/shiny.pal", ".gbapal");
+    const u8 gMonIcon_TangrowthCinderhallGmax[] = INCGFX_U8("graphics/pokemon/tangrowth/cinderhall_gmax/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_ChinchouCinderhall[] = INCGFX_U32("graphics/pokemon/chinchou/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_ChinchouCinderhall[] = INCGFX_U16("graphics/pokemon/chinchou/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_ChinchouCinderhall[] = INCGFX_U32("graphics/pokemon/chinchou/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_ChinchouCinderhall[] = INCGFX_U16("graphics/pokemon/chinchou/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_ChinchouCinderhall[] = INCGFX_U8("graphics/pokemon/chinchou/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_LanturnCinderhall[] = INCGFX_U32("graphics/pokemon/lanturn/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_LanturnCinderhall[] = INCGFX_U16("graphics/pokemon/lanturn/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_LanturnCinderhall[] = INCGFX_U32("graphics/pokemon/lanturn/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_LanturnCinderhall[] = INCGFX_U16("graphics/pokemon/lanturn/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_LanturnCinderhall[] = INCGFX_U8("graphics/pokemon/lanturn/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_LanturnCinderhallGmax[] = INCGFX_U32("graphics/pokemon/lanturn/cinderhall_gmax/front.png", ".4bpp.smol");
+    const u16 gMonPalette_LanturnCinderhallGmax[] = INCGFX_U16("graphics/pokemon/lanturn/cinderhall_gmax/normal.pal", ".gbapal");
+    const u32 gMonBackPic_LanturnCinderhallGmax[] = INCGFX_U32("graphics/pokemon/lanturn/cinderhall_gmax/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_LanturnCinderhallGmax[] = INCGFX_U16("graphics/pokemon/lanturn/cinderhall_gmax/shiny.pal", ".gbapal");
+    const u8 gMonIcon_LanturnCinderhallGmax[] = INCGFX_U8("graphics/pokemon/lanturn/cinderhall_gmax/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_MarowakCinderhall[] = INCGFX_U32("graphics/pokemon/marowak/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_MarowakCinderhall[] = INCGFX_U16("graphics/pokemon/marowak/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MarowakCinderhall[] = INCGFX_U32("graphics/pokemon/marowak/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MarowakCinderhall[] = INCGFX_U16("graphics/pokemon/marowak/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MarowakCinderhall[] = INCGFX_U8("graphics/pokemon/marowak/cinderhall/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_MarowakCinderhallMega[] = INCGFX_U32("graphics/pokemon/marowak/cinderhall_mega/front.png", ".4bpp.smol");
+    const u16 gMonPalette_MarowakCinderhallMega[] = INCGFX_U16("graphics/pokemon/marowak/cinderhall_mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_MarowakCinderhallMega[] = INCGFX_U32("graphics/pokemon/marowak/cinderhall_mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_MarowakCinderhallMega[] = INCGFX_U16("graphics/pokemon/marowak/cinderhall_mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_MarowakCinderhallMega[] = INCGFX_U8("graphics/pokemon/marowak/cinderhall_mega/icon.png", ".4bpp.rlfast");
+
+    const u32 gMonFrontPic_PorygonZCinderhall[] = INCGFX_U32("graphics/pokemon/porygon_z/cinderhall/front.png", ".4bpp.smol");
+    const u16 gMonPalette_PorygonZCinderhall[] = INCGFX_U16("graphics/pokemon/porygon_z/cinderhall/normal.pal", ".gbapal");
+    const u32 gMonBackPic_PorygonZCinderhall[] = INCGFX_U32("graphics/pokemon/porygon_z/cinderhall/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_PorygonZCinderhall[] = INCGFX_U16("graphics/pokemon/porygon_z/cinderhall/shiny.pal", ".gbapal");
+    const u8 gMonIcon_PorygonZCinderhall[] = INCGFX_U8("graphics/pokemon/porygon_z/cinderhall/icon.png", ".4bpp.rlfast");
+
+// <<< ashen forms

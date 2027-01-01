@@ -1430,6 +1430,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   PURGE PROTOCOL = Fire 85 special, x1.5 vs Poison / Grass, ends only Grassy / Misty (ICE_SPINNER case in
   battle_move_resolution.c); DATA WIPE = Ghost status Gastro Acid + resets the foe's stat changes (ability stays off until it
   switches, not 3 turns). Power hooks at the top of CalcMoveBasePowerAfterModifiers. Headless: MAGGS's menu, list, picker.
+- Done: FORM GRAPHICS WIRING (Jan 2027, owner's spec; `tools/ashen/gen_form_gfx.py`, re-runnable): 20 folders graphics/pokemon/<base>/<sub>/
+  (mournaven/mega, weirgeon/mega, <line>/cinderhall for weezing grimer muk parasect rookidee skarmory tangela tangrowth chinchou
+  lanturn marowak porygon_z, weezing + marowak cinderhall_mega, muk / parasect / tangrowth / lanturn cinderhall_gmax) with front /
+  back / normal.pal / shiny.pal / icon.png and gMon*_<Sym> arrays in the `// >>> ashen forms` block at the end of
+  src/data/graphics/pokemon.h. Missing files are PLACEHOLDERS copied from the base species (a real file is never overwritten):
+  drop the finished art in and rebuild. No externs (1.18 includes the graphics file from species_info); no species entries yet.
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)
