@@ -10,7 +10,13 @@
       "MOVE_RETURN",
       "MOVE_SECRET_POWER",
       "MOVE_SUBSTITUTE",
-      "MOVE_TERA_BLAST"
+      "MOVE_TERA_BLAST",
+      "MOVE_JURY_RIG",
+      "MOVE_ACID_WASH",
+      "MOVE_BLACKOUT_PULSE",
+      "MOVE_SCAVENGE",
+      "MOVE_PURGE_PROTOCOL",
+      "MOVE_DATA_WIPE"
     ],
   "signatureTeachables":
     [
@@ -32,6 +38,11 @@
     ],
   "extraTutors":
     [
-      
+      "MOVE_JURY_RIG",
+      "MOVE_ACID_WASH",
+      "MOVE_BLACKOUT_PULSE",
+      "MOVE_SCAVENGE",
+      "MOVE_PURGE_PROTOCOL",
+      "MOVE_DATA_WIPE"
     ]
 }

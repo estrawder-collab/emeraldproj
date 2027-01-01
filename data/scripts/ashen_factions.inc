@@ -92,6 +92,80 @@ AshenRust_Text_Trade:
 AshenRust_Text_Drive:
 	.string "DATA DRIVE$"
 
+AshenRust_Text_Burner:
+	.string "MOVE BURNER$"
+
+AshenRust_EventScript_Burner::
+	msgbox AshenRust_Text_BurnerHello, MSGBOX_DEFAULT
+AshenRust_EventScript_BurnerList::
+	dynmultipush AshenRust_Text_Burn0, 4954
+	dynmultipush AshenRust_Text_Burn1, 4955
+	dynmultipush AshenRust_Text_Burn2, 4956
+	dynmultipush AshenRust_Text_Burn3, 4957
+	dynmultipush AshenRust_Text_Burn4, 4958
+	dynmultipush AshenRust_Text_Burn5, 4959
+	dynmultipush gText_Cancel2, 99
+	setvar VAR_0x8005, 1
+	message AshenRust_Text_BurnerWhich
+	waitmessage
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_ASHEN_INFO
+	goto_if_lt VAR_RESULT, 0x1000, AshenRust_Ret
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenRust_Ret
+	subvar VAR_RESULT, 0x1000
+	copyvar VAR_0x8009, VAR_RESULT
+	checkmoney 3000
+	goto_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_BurnerBroke
+	buffermovename STR_VAR_2, VAR_0x8009
+	msgbox AshenRust_Text_BurnerWho, MSGBOX_DEFAULT
+	copyvar VAR_0x8005, VAR_0x8009
+	call MoveTutor_EventScript_OpenBox
+	goto_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_BurnerList
+	removemoney 3000
+	playse SE_SHOP
+	waitse
+	msgbox AshenRust_Text_BurnerDone, MSGBOX_DEFAULT
+	return
+
+AshenRust_EventScript_BurnerBroke::
+	msgbox AshenRust_Text_NoMoney, MSGBOX_DEFAULT
+	return
+
+AshenRust_Text_Burn0:
+	.string "JURY-RIG$"
+
+AshenRust_Text_Burn1:
+	.string "ACID WASH$"
+
+AshenRust_Text_Burn2:
+	.string "BLACKOUT PULSE$"
+
+AshenRust_Text_Burn3:
+	.string "SCAVENGE$"
+
+AshenRust_Text_Burn4:
+	.string "PURGE PROTOCOL$"
+
+AshenRust_Text_Burn5:
+	.string "DATA WIPE$"
+
+AshenRust_Text_BurnerHello:
+	.string "Bootleg move discs. We cut them\n"
+	.string "off HALCYON crew tech: they burn\l"
+	.string "straight into any POKeMON, no TM\l"
+	.string "licence needed.\p"
+	.string "¥3000 a burn, and only if it\n"
+	.string "takes.$"
+
+AshenRust_Text_BurnerWhich:
+	.string "Which disc?$"
+
+AshenRust_Text_BurnerWho:
+	.string "{STR_VAR_2}. Which POKeMON gets it?$"
+
+AshenRust_Text_BurnerDone:
+	.string "Burned clean. Don't tell HALCYON\n"
+	.string "where you got it.$"
+
 AshenRust_Text_Where0:
 	.string "RUSTLINE's east yard$"
 

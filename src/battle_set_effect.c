@@ -490,10 +490,22 @@ static void HandleSetEffectClearSmog(struct BattleCalcValues *cv, struct SetEffe
         if (gBattleMons[se->effectBattler].statStages[stat] != DEFAULT_STAT_STAGE)
             break;
     }
+    // Ashen Requiem: ACID WASH strips only the foe's boosts.
+    if (cv->move == MOVE_ACID_WASH)
+    {
+        for (stat = 0; stat < NUM_BATTLE_STATS; stat++)
+        {
+            if (gBattleMons[se->effectBattler].statStages[stat] > DEFAULT_STAT_STAGE)
+                break;
+        }
+    }
     if (IsBattlerTurnDamaged(se->effectBattler, EXCLUDING_SUBSTITUTES) && stat != NUM_BATTLE_STATS)
     {
         for (u32 i = 0; i < NUM_BATTLE_STATS; i++)
-            gBattleMons[se->effectBattler].statStages[i] = DEFAULT_STAT_STAGE;
+        {
+            if (cv->move != MOVE_ACID_WASH || gBattleMons[se->effectBattler].statStages[i] > DEFAULT_STAT_STAGE)
+                gBattleMons[se->effectBattler].statStages[i] = DEFAULT_STAT_STAGE;
+        }
         BattleScriptPush(se->script);
         gBattlescriptCurrInstr = BattleScript_MoveEffectClearSmog;
     }
@@ -3075,7 +3087,11 @@ static void HandleSetEffectPowerTrick(struct BattleCalcValues *cv, struct SetEff
 
 static void HandleSetEffectGastroAcid(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    bool32 had = gBattleMons[se->effectBattler].volatiles.gastroAcid;
     SetGastroAcid(cv, se);
+    // Ashen Requiem: DATA WIPE also erases the foe's stat changes.
+    if (cv->move == MOVE_DATA_WIPE && !cv->onlyChecking && !had && gBattleMons[se->effectBattler].volatiles.gastroAcid)
+        TryResetBattlerStatChanges(se->effectBattler);
 }
 
 static void HandleSetEffectLuckyChant(struct BattleCalcValues *cv, struct SetEffect *se)

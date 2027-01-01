@@ -1215,10 +1215,11 @@ Glassfields_EventScript_RustDealer::
 Glassfields_EventScript_RustMenu::
 	message Glassfields_Text_RustWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, AshenRust_Text_Trade, AshenRust_Text_Drive, gText_Cancel2
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, AshenRust_Text_Trade, AshenRust_Text_Drive, AshenRust_Text_Burner, gText_Cancel2
 	switch VAR_RESULT
 	case 0, Glassfields_EventScript_RustTrade
 	case 1, Glassfields_EventScript_RustDrive
+	case 2, Glassfields_EventScript_RustBurner
 	msgbox AshenRust_Text_Bye, MSGBOX_DEFAULT
 	release
 	end
@@ -1229,6 +1230,10 @@ Glassfields_EventScript_RustTrade::
 	special AshenBlackMarketOpen
 	pokemart Glassfields_RustStock
 	special AshenBlackMarketClose
+	goto Glassfields_EventScript_RustMenu
+
+Glassfields_EventScript_RustBurner::
+	call AshenRust_EventScript_Burner
 	goto Glassfields_EventScript_RustMenu
 
 Glassfields_EventScript_RustDrive::

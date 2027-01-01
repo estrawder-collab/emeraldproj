@@ -110,10 +110,11 @@ Rustline_EastYard_EventScript_RustDealer::
 Rustline_EastYard_EventScript_RustMenu::
 	message Rustline_EastYard_Text_RustWhat
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, AshenRust_Text_Trade, AshenRust_Text_Drive, gText_Cancel2
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, AshenRust_Text_Trade, AshenRust_Text_Drive, AshenRust_Text_Burner, gText_Cancel2
 	switch VAR_RESULT
 	case 0, Rustline_EastYard_EventScript_RustTrade
 	case 1, Rustline_EastYard_EventScript_RustDrive
+	case 2, Rustline_EastYard_EventScript_RustBurner
 	msgbox AshenRust_Text_Bye, MSGBOX_DEFAULT
 	release
 	end
@@ -124,6 +125,10 @@ Rustline_EastYard_EventScript_RustTrade::
 	special AshenBlackMarketOpen
 	pokemart Rustline_EastYard_RustStock
 	special AshenBlackMarketClose
+	goto Rustline_EastYard_EventScript_RustMenu
+
+Rustline_EastYard_EventScript_RustBurner::
+	call AshenRust_EventScript_Burner
 	goto Rustline_EastYard_EventScript_RustMenu
 
 Rustline_EastYard_EventScript_RustDrive::

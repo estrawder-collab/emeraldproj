@@ -22962,6 +22962,154 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_StoneAxe,
     },
 
+    [MOVE_JURY_RIG] = // Rustbreaker bootleg tutor
+    {
+        .name = COMPOUND_STRING("Jury-Rig"),
+        .description = COMPOUND_STRING(
+            "Patches up: raises Defense\n"
+            "sharply, clears own hazards."),
+        .effect = EFFECT_TIDY_UP,
+        .power = 0,
+        .type = TYPE_STEEL,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .defense = 2,
+        }),
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_IronDefense,
+    },
+
+    [MOVE_ACID_WASH] = // Rustbreaker bootleg tutor
+    {
+        .name = COMPOUND_STRING("Acid Wash"),
+        .description = COMPOUND_STRING(
+            "Hits Steel super-effectively\n"
+            "and wipes the foe's boosts."),
+        .effect = EFFECT_SUPER_EFFECTIVE_ON_ARG,
+        .power = 70,
+        .type = TYPE_POISON,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = { .type = TYPE_STEEL },
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_CLEAR_SMOG,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_AcidSpray,
+    },
+
+    [MOVE_BLACKOUT_PULSE] = // Rustbreaker bootleg tutor
+    {
+        .name = COMPOUND_STRING("Blackout Pulse"),
+        .description = COMPOUND_STRING(
+            "Double power on a foe with\n"
+            "an item. Ends any terrain."),
+        .effect = EFFECT_ICE_SPINNER,
+        .power = 65,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Discharge,
+    },
+
+    [MOVE_SCAVENGE] = // Rustbreaker bootleg tutor
+    {
+        .name = COMPOUND_STRING("Scavenge"),
+        .description = COMPOUND_STRING(
+            "Rummages the foe: takes its\n"
+            "item if the user has none."),
+        .effect = EFFECT_STEAL_ITEM,
+        .power = 60,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .meFirstBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Thief,
+    },
+
+    [MOVE_PURGE_PROTOCOL] = // Rustbreaker bootleg tutor
+    {
+        .name = COMPOUND_STRING("Purge Protocol"),
+        .description = COMPOUND_STRING(
+            "x1.5 on Poison and Grass.\n"
+            "Burns off Grassy/Misty ground."),
+        .effect = EFFECT_ICE_SPINNER,
+        .power = 85,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Flamethrower,
+    },
+
+    [MOVE_DATA_WIPE] = // Rustbreaker bootleg tutor
+    {
+        .name = COMPOUND_STRING("Data Wipe"),
+        .description = COMPOUND_STRING(
+            "Erases the foe's stat changes\n"
+            "and shuts off its Ability."),
+        .effect = EFFECT_GASTRO_ACID,
+        .power = 0,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_SPD_UP_1 },
+        .magicCoatAffected = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_GASTRO_ACID,
+        }),
+        .contestEffect = CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Spite,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

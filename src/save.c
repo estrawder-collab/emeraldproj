@@ -177,7 +177,9 @@ STATIC_ASSERT(ITEM_PHAROPODITE == 905, AshenItemMoved_Pharopodite);
 STATIC_ASSERT(MOVE_MALIGNANT_CHAIN == 847 && MOVES_COUNT_ALL <= 2047, AshenMoveNumbersMoved);
 STATIC_ASSERT(MOVE_DIRGE == 848 && MOVE_REDACT == 849 && MOVE_SCRAM == 850 && MOVE_DERAIL == 851
            && MOVE_COOLANT_LEAK == 852 && MOVE_KLAXON == 853 && MOVE_STUBBLE_BURN == 854
-           && MOVE_ISOTOPE_VENT == 855 && MOVE_PACKET_LOSS == 856 && MOVE_SLAG_BURST == 857, AshenSignatureMovesMoved);
+           && MOVE_ISOTOPE_VENT == 855 && MOVE_PACKET_LOSS == 856 && MOVE_SLAG_BURST == 857
+           && MOVE_JURY_RIG == 858 && MOVE_ACID_WASH == 859 && MOVE_BLACKOUT_PULSE == 860
+           && MOVE_SCAVENGE == 861 && MOVE_PURGE_PROTOCOL == 862 && MOVE_DATA_WIPE == 863, AshenSignatureMovesMoved);
 // An ability is saved as its slot (0-2), except MON TOOLS' "any ability", which keeps the number in 9 bits.
 STATIC_ASSERT(ABILITY_AURA_GUARD == 319 && ABILITY_LEAD_LINED == 320 && ABILITY_BRAMBLE == 321 && ABILITIES_COUNT <= 512, AshenAbilityNumbersMoved);
 

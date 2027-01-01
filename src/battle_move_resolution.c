@@ -5845,6 +5845,10 @@ static enum MoveEndResult MoveEndThirdMoveBlock(struct BattleCalcValues *cv)
         }
         break;
     case EFFECT_ICE_SPINNER:
+        // Ashen Requiem: PURGE PROTOCOL only burns off Grassy / Misty Terrain.
+        if (cv->move == MOVE_PURGE_PROTOCOL
+         && gFieldTimers.terrain != B_TERRAIN_GRASSY && gFieldTimers.terrain != B_TERRAIN_MISTY)
+            break;
         if (gFieldTimers.terrain != B_TERRAIN_NONE
          && IsAnyTargetTurnDamaged(cv->battlerAtk, INCLUDING_SUBSTITUTES))
         {

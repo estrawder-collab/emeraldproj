@@ -4494,6 +4494,13 @@ bool32 TryTidyUpClear(bool32 clear)
     u32 i;
     u32 clearFound = FALSE;
 
+    // Ashen Requiem: JURY-RIG only sweeps the user's own side and leaves substitutes alone.
+    if (gCurrentMove == MOVE_JURY_RIG)
+    {
+        gBattleScripting.battler = gBattlerAttacker;
+        return DefogClearHazards(GetBattlerSide(gBattlerAttacker), clear);
+    }
+
     for (i = 0; i < NUM_BATTLE_SIDES; i++)
     {
         gBattleScripting.battler = i;

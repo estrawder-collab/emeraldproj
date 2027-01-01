@@ -6573,6 +6573,12 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     uq4_12_t modifier = UQ_4_12(1.0);
     u32 atkSide = GetBattlerSide(battlerAtk);
 
+    // Ashen Requiem: bootleg tutor moves.
+    if (move == MOVE_BLACKOUT_PULSE && gBattleMons[battlerDef].item != ITEM_NONE)
+        modifier = uq4_12_multiply(modifier, UQ_4_12(2.0));
+    else if (move == MOVE_PURGE_PROTOCOL && (IS_BATTLER_OF_TYPE(battlerDef, TYPE_POISON) || IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS)))
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+
     // move effect
     switch (moveEffect)
     {

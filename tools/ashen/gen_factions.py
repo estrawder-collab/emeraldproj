@@ -46,6 +46,12 @@ CAMPS = [
 ]
 CAMP_STORY = [6, 12, 16]          # = sCampOpen in src/ashen_factions.c
 DRIVE_PRICE = 2000
+# Bootleg move burner: every dealer writes these six moves into any POKeMON (universal moves in
+# special_movesets.json); paid only if the move takes.
+BURNER_PRICE = 3000
+BURNER = ['JURY_RIG', 'ACID_WASH', 'BLACKOUT_PULSE', 'SCAVENGE', 'PURGE_PROTOCOL', 'DATA_WIPE']
+BURNER_NAMES = ['JURY-RIG', 'ACID WASH', 'BLACKOUT PULSE', 'SCAVENGE', 'PURGE PROTOCOL', 'DATA WIPE']
+MOVE_IDS = {'JURY_RIG': 858, 'ACID_WASH': 859, 'BLACKOUT_PULSE': 860, 'SCAVENGE': 861, 'PURGE_PROTOCOL': 862, 'DATA_WIPE': 863}
 REPORT_PAY = 5000
 
 # ---------------- patrols ----------------
@@ -194,11 +200,12 @@ for c, (m, target, dname, dgfx, mname, mgfx, stock, clue, intro, driveline) in e
     s += '\tsetvar VAR_0x8004, %d\n\tspecial AshenCampFound\n' % c
     s += '\tmsgbox %s_Text_RustIntro, MSGBOX_DEFAULT\n' % m
     s += '%sMenu::\n\tmessage %s_Text_RustWhat\n\twaitmessage\n' % (P, m)
-    s += ('\tdynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, AshenRust_Text_Trade, AshenRust_Text_Drive, gText_Cancel2\n'
-          '\tswitch VAR_RESULT\n\tcase 0, %sTrade\n\tcase 1, %sDrive\n' % (P, P))
+    s += ('\tdynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, AshenRust_Text_Trade, AshenRust_Text_Drive, AshenRust_Text_Burner, gText_Cancel2\n'
+          '\tswitch VAR_RESULT\n\tcase 0, %sTrade\n\tcase 1, %sDrive\n\tcase 2, %sBurner\n' % (P, P, P))
     s += '\tmsgbox AshenRust_Text_Bye, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'
     s += ('%sTrade::\n\tmessage AshenRust_Text_Stock\n\twaitmessage\n\tspecial AshenBlackMarketOpen\n'
           '\tpokemart %s_RustStock\n\tspecial AshenBlackMarketClose\n\tgoto %sMenu\n\n') % (P, m, P)
+    s += '%sBurner::\n\tcall AshenRust_EventScript_Burner\n\tgoto %sMenu\n\n' % (P, P)
     s += '%sDrive::\n\tsetvar VAR_0x8005, VAR_ASHEN_FACTIONS\n\tsetvar VAR_0x8004, %d\n\tspecial AshenBitTest\n' % (P, 6 + c)
     s += '\tgoto_if_eq VAR_RESULT, TRUE, %sDriveAgain\n' % P
     s += '\tspecialvar VAR_RESULT, AshenCampSnitch\n\tgoto_if_eq VAR_RESULT, TRUE, AshenRust_EventScript_Snitch\n'
@@ -277,7 +284,30 @@ out.append('AshenRust_EventScript_ClerkNo::\n\tmsgbox AshenRust_Text_ClerkNo, MS
 out.append('AshenRust_Ret::\n\treturn\n\n')
 out.append('AshenRust_EventScript_PatrolDrop::\n\tmsgbox AshenRust_Text_PatrolDrop, MSGBOX_DEFAULT\n'
            '\tgiveitem ITEM_CONTRABAND_INHIBITOR\n\treturn\n\n')
-out.append('AshenRust_Text_Trade:\n\t.string "TRADE$"\n\nAshenRust_Text_Drive:\n\t.string "DATA DRIVE$"\n\n')
+out.append('AshenRust_Text_Trade:\n\t.string "TRADE$"\n\nAshenRust_Text_Drive:\n\t.string "DATA DRIVE$"\n\n'
+           'AshenRust_Text_Burner:\n\t.string "MOVE BURNER$"\n\n')
+# Shared burner: pick one of the six (move info panel), teach through the tutor path, pay if it took.
+out.append('AshenRust_EventScript_Burner::\n\tmsgbox AshenRust_Text_BurnerHello, MSGBOX_DEFAULT\n'
+           'AshenRust_EventScript_BurnerList::\n')
+for k, mv in enumerate(BURNER):
+    out.append('\tdynmultipush AshenRust_Text_Burn%d, %d\n' % (k, 0x1000 + MOVE_IDS[mv]))
+out.append('\tdynmultipush gText_Cancel2, 99\n\tsetvar VAR_0x8005, 1\n\tmessage AshenRust_Text_BurnerWhich\n\twaitmessage\n'
+           '\tdynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_ASHEN_INFO\n'
+           '\tgoto_if_lt VAR_RESULT, 0x1000, AshenRust_Ret\n\tgoto_if_eq VAR_RESULT, MULTI_B_PRESSED, AshenRust_Ret\n'
+           '\tsubvar VAR_RESULT, 0x1000\n\tcopyvar VAR_0x8009, VAR_RESULT\n'
+           '\tcheckmoney %d\n\tgoto_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_BurnerBroke\n'
+           '\tbuffermovename STR_VAR_2, VAR_0x8009\n\tmsgbox AshenRust_Text_BurnerWho, MSGBOX_DEFAULT\n'
+           '\tcopyvar VAR_0x8005, VAR_0x8009\n\tcall MoveTutor_EventScript_OpenBox\n'
+           '\tgoto_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_BurnerList\n'
+           '\tremovemoney %d\n\tplayse SE_SHOP\n\twaitse\n\tmsgbox AshenRust_Text_BurnerDone, MSGBOX_DEFAULT\n\treturn\n\n' % (BURNER_PRICE, BURNER_PRICE))
+out.append('AshenRust_EventScript_BurnerBroke::\n\tmsgbox AshenRust_Text_NoMoney, MSGBOX_DEFAULT\n\treturn\n\n')
+for k, nm in enumerate(BURNER_NAMES):
+    out.append('AshenRust_Text_Burn%d:\n\t.string "%s$"\n\n' % (k, nm))
+out.append(textblock('AshenRust_Text_BurnerHello', 'Bootleg move discs. We cut them off HALCYON crew tech: they burn straight into any POKeMON, no TM licence needed.|¥%d a burn, and only if it takes.' % BURNER_PRICE))
+out.append(textblock('AshenRust_Text_BurnerWhich', 'Which disc?'))
+out.append(textblock('AshenRust_Text_BurnerWho', '{STR_VAR_2}. Which POKeMON gets it?'))
+out.append(textblock('AshenRust_Text_BurnerDone', 'Burned clean. Don\'t tell HALCYON where you got it.'))
+
 for c in range(3):
     out.append('AshenRust_Text_Where%d:\n\t.string "%s$"\n\n' % (c, CAMP_WHERE[c].replace("'", "'")))
     out.append(textblock('AshenRust_Text_Reported%d' % c,

@@ -32,7 +32,8 @@ TEST("Ashen signature: every signature move has a name, a description, a type an
         EXPECT_NE(GetMoveName(move)[0], EOS);
         EXPECT_NE(GetMoveDescription(move)[0], EOS);
         EXPECT_NE(GetMoveType(move), TYPE_NONE);
-        EXPECT_GT(GetMovePower(move), 0);
+        if (GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
+            EXPECT_GT(GetMovePower(move), 0);
         EXPECT_GT(GetMovePP(move), 0);
         EXPECT(gMovesInfo[move].battleAnimScript != NULL);
         EXPECT_NE(GetMoveEffect(move), EFFECT_PLACEHOLDER);
