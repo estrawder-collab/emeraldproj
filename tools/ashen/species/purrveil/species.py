@@ -1,7 +1,7 @@
 """PURRVEIL, the camera cat: its game data (read by tools/ashen/species/add_species.py)."""
 SPECIES = dict(
     const='PURRVEIL', name='Purrveil', folder='purrveil', what='the camera cat',
-    id=1576, dex=1029,
+    id=1576, dex=1029, evolves_from=('SHUTTABBY', 30),
     hp=75, attack=80, defense=90, speed=90, sp_attack=75, sp_defense=80,
     types=('STEEL', 'NORMAL'), catch_rate=60, exp_yield=166, ev=(('Defense', 1), ('Speed', 1)), item_rare='ZOOM_LENS',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',

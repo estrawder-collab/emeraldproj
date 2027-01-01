@@ -214,16 +214,18 @@ TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nob
                 }
             }
         }
-        // a first form is met somewhere; a grown form (CAPSTANCER, MARMOLDER, STUBBLAZE, MAZEQUILL) is only ever
-        // raised from its first form, so it has no place in any list
-        if (GetEggSpecies(species) == species)
+        // a first form is met somewhere; a grown form (CAPSTANCER, DERRICLAW, ...) is only ever raised from its first
+        // form, so it has no place in any list. The four late species that got a first form of their own (Jan 2027)
+        // keep their old homes: FERROCUR, PURRVEIL, OHMERON and SCARABLOOM are met both ways.
+        if (GetEggSpecies(species) == species || species == SPECIES_FERROCUR || species == SPECIES_PURRVEIL
+         || species == SPECIES_OHMERON || species == SPECIES_SCARABLOOM)
             EXPECT_GE(homes, 1);
         else
             EXPECT_EQ(homes, 0);
     }
 }
 
-TEST("Ashen wild slots: four routes have a second, rarer Cinderhall species")
+TEST("Ashen wild slots: eight routes have a second, rarer Cinderhall species")
 {
     static const struct { u16 mapGroup, mapNum, first, second; } sRoutes[] =
     {
@@ -231,6 +233,11 @@ TEST("Ashen wild slots: four routes have a second, rarer Cinderhall species")
         {MAP_GROUP(MAP_GLASSFIELDS), MAP_NUM(MAP_GLASSFIELDS), SPECIES_VITRELK, SPECIES_SLAGAPACE},
         {MAP_GROUP(MAP_WITHERED_WALK), MAP_NUM(MAP_WITHERED_WALK), SPECIES_STRAWISP, SPECIES_TOPIARCHIN},
         {MAP_GROUP(MAP_SPIRE_ROAD), MAP_NUM(MAP_SPIRE_ROAD), SPECIES_PURRVEIL, SPECIES_SCARABLOOM},
+        // the first forms of four late species (Jan 2027)
+        {MAP_GROUP(MAP_SALTGATE_DOCKS), MAP_NUM(MAP_SALTGATE_DOCKS), SPECIES_BOLLERMIT, SPECIES_SHUTTABBY},
+        {MAP_GROUP(MAP_OLD_RAIL_BRIDGE), MAP_NUM(MAP_OLD_RAIL_BRIDGE), SPECIES_VOLEMBER, SPECIES_RIVETPUP},
+        {MAP_GROUP(MAP_FLOODGATE_ROAD), MAP_NUM(MAP_FLOODGATE_ROAD), SPECIES_BEACONCH, SPECIES_FUSELING},
+        {MAP_GROUP(MAP_HOLLOW_WOOD), MAP_NUM(MAP_HOLLOW_WOOD), SPECIES_EMBADGER, SPECIES_JARVA},
     };
     u32 r, roll, slot, first, second, classic[NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS];
     // what the classic twelve keep when places 12-15 are taken: the four commonest give up 4 4 2 2

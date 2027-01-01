@@ -29,6 +29,8 @@ IV31 = 'IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe'
 ROUTE = [
     ('TRAINER_RAILBRIDGE_DALE', 'Tentacool', 'Bollermit'),            # Old Rail Bridge, the fisherman
     ('TRAINER_RAILBRIDGE_TIMMY', 'Joltik', 'Volember'),
+    ('TRAINER_RAILBRIDGE_EDWARD', 'Voltorb', 'Rivetpup'),            # FERROCUR's pup, where it lives (Jan 2027)
+    ('TRAINER_RAILBRIDGE_KALEB', 'Roggenrola', 'Shuttabby'),          # PURRVEIL's kitten, come up from SALTGATE
     ('TRAINER_WITHERED_BRANDI', 'Skiploom', 'Strawisp'),              # Withered Walk
     ('TRAINER_WITHERED_DEREK', 'Foongus', 'Topiarchin'),
     ('TRAINER_GLASS_CELINA', 'Nosepass', 'Vitrelk'),                  # Glassfields
@@ -36,23 +38,28 @@ ROUTE = [
     ('TRAINER_FURNACE_CREW_2', 'Slugma', 'Stokroak'),                 # Furnace Tunnels
     ('TRAINER_HIGHWAY_LUNG', 'Ninjask', 'Papyre'),                    # Old Highway
     ('TRAINER_HIGHWAY_WYATT', 'Lairon', 'Treadillo'),
-    ('TRAINER_HIGHWAY_JAYLEN', 'Spinda', 'Marmolder'),                # VOLEMBER grown up (lv 28)
+    ('TRAINER_HIGHWAY_JAYLEN', 'Spinda', 'Marmolder'),                # VOLEMBER half grown (lv 22)
+    ('TRAINER_HIGHWAY_SOPHIE', 'Cherrim', 'Stubblaze'),               # STRAWISP half grown (lv 26)
     ('TRAINER_FLOOD_PAT', 'Lanturn', 'Beaconch'),                     # Floodgate Road
     ('TRAINER_FLOOD_MYLES', 'Quagsire', 'Gaskeel'),
-    ('TRAINER_FLOOD_MARCEL', 'Floatzel', 'Capstancer'),               # BOLLERMIT grown up (lv 24)
+    ('TRAINER_FLOOD_MARCEL', ('Floatzel', 'Capstancer'), 'Derriclaw'),   # BOLLERMIT fully grown (lv 38, just evolved)
+    ('TRAINER_FLOOD_CALE', 'Masquerain', 'Fuseling'),               # OHMERON's chick
+    ('TRAINER_FLOOD_TAMMY', 'Misdreavus', 'Capstancer'),             # BOLLERMIT half grown (lv 20)
     ('TRAINER_FLOOD_VANESSA', 'Pachirisu', 'Vitriarch'),              # VITRELK grown up (lv 38)
     ('TRAINER_HOLLOW_DARIAN', 'Banette', 'Mournaven'),                # Hollow Road
+    ('TRAINER_HOLLOW_BILLY', 'Ariados', 'Jarva'),                     # SCARABLOOM's grub, from HOLLOW WOOD
     ('TRAINER_HOLLOW_WOOD_SCOUT', 'Houndoom', 'Embadger'),            # Hollow Wood
     ('TRAINER_HOLLOW_WOOD_LYLE', 'Shiinotic', 'Mazequill'),           # TOPIARCHIN grown up (lv 36)
     ('TRAINER_CATACOMB_MARK', 'Dusclops', 'Noctally'),                # Catacombs
     ('TRAINER_PYLON_PHIL', 'Noctowl', 'Ohmeron'),                     # Pylon Walk
-    ('TRAINER_PYLON_JENNA', 'Tropius', 'Stubblaze'),                  # STRAWISP grown up (lv 34)
+    ('TRAINER_PYLON_JENNA', ('Tropius', 'Stubblaze'), 'Wickervix'),     # STRAWISP fully grown (lv 44)
     ('TRAINER_PYLON_DORAN', 'Metang', 'Furnapace'),                   # SLAGAPACE grown up (lv 40): HALCYON's foundry stock
     ('TRAINER_PYLON_MARIS', 'Klefki', 'Morayduct'),                   # GASKEEL grown up (lv 48): HALCYON's waterworks
     ('TRAINER_SPIRE_ROAD_KIRA', 'Bronzong', 'Purrveil'),              # Spire Road: HALCYON's camera cat
     ('TRAINER_SPIRE_ROAD_HAYATE', 'Accelgor', 'Scarabloom'),
     ('TRAINER_SPIRE_ROAD_HOLM', 'Mienshao', 'Charbrock'),             # EMBADGER grown up (lv 50)
     ('TRAINER_SPIRE_ROAD_ROOK', 'Staraptor', 'Chalkula'),             # NOCTALLY grown up (lv 50)
+    ('TRAINER_SPIRE_ROAD_ELISE', 'Primarina', 'Kilnchuck'),           # VOLEMBER fully grown (lv 40)
 ]
 POSTGAME = [
     ('TRAINER_REACH_VESTA', 'Mismagius', 'Klaxowl'), ('TRAINER_REACH_OKORO', 'Florges', 'Klaxowl'),           # North Reach, Burn / Seal
@@ -69,12 +76,12 @@ SETS = [
         moves=('Close Combat', 'Scram', 'Fire Punch', 'Mach Punch'))),
     ('TRAINER_UNDERTOW_SKIFF', 'Lanturn', dict(species='Sonangler', ability='Strong Jaw', nature='Adamant',
         moves=('Liquidation', 'Iron Head', 'Psychic Fangs', 'Aqua Jet'))),
-    ('TRAINER_DEX_REMATCH', 'Drednaw', dict(species='Capstancer', item='Assault Vest', ability='Tough Claws', nature='Adamant',
-        evs='252 HP / 252 Atk / 6 SpD', moves=('Liquidation', 'Anchor Shot', 'Knock Off', 'Bullet Punch'))),
+    ('TRAINER_DEX_REMATCH', ('Drednaw', 'Capstancer'), dict(species='Derriclaw', item='Assault Vest', ability='Tough Claws', nature='Adamant',
+        evs='252 HP / 252 Atk / 6 SpD', moves=('Liquidation', 'Heavy Slam', 'Knock Off', 'Bullet Punch'))),
     ('TRAINER_NADIA_REMATCH', 'Kingambit', dict(species='Ferrocur', ability='Strong Jaw', nature='Jolly',
         evs='252 Atk / 252 Spe / 6 HP', moves=('Crunch', 'Iron Head', 'Thunder Fang', 'Derail'))),
-    ('TRAINER_FERN_REMATCH', 'Ferrothorn', dict(species='Mazequill', ability='Bramble', nature='Impish',
-        evs='252 HP / 252 Def / 6 SpD', moves=('Horn Leech', 'Earthquake', 'Leech Seed', 'Spikes'))),
+    ('TRAINER_FERN_REMATCH', ('Ferrothorn', 'Mazequill'), dict(species='Labyrinthorn', ability='Bramble', nature='Impish',
+        evs='252 HP / 252 Def / 6 SpD', moves=('Horn Leech', 'Earthquake', 'Leech Seed', 'Spiky Shield'))),
     ('TRAINER_BRAM_REMATCH', ('Magcargo', 'Stokroak'), dict(species='Smeltoad', ability='Flash Fire', nature='Modest',
         evs='252 HP / 252 SpA / 6 SpD', moves=('Lava Plume', 'Earth Power', 'Boomburst', 'Nasty Plot'))),
     ('TRAINER_VESPER_REMATCH', ('Xatu', 'Papyre'), dict(species='Pyrigami', ability='Tinted Lens', nature='Timid',

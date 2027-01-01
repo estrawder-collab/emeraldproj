@@ -42,8 +42,12 @@ NONE = 255
 KINDS = [
     ('BOLLERMIT', 0, ['HAWSER: Start right here. The bollard crabs keep to that long grass by the quay.',
                       'They\'ll come at you, slow and cross. Mind the claw.']),
+    ('SHUTTABBY', 0, ['HAWSER: A kitten\'s taken up with the quay as well. Its eyes click like a camera when it stares.',
+                      'Grows into one of them HALCYON lens cats, I\'m told. For now it only potters about.']),
     ('VOLEMBER', 4, ['HAWSER: North of the gate, a vole black with soot nests under the OLD RAIL BRIDGE.',
                      'Keeps a coal alive on its tail. Comes right up to anything warm.']),
+    ('RIVETPUP', 4, ['HAWSER: The OLD RAIL BRIDGE has a pup that chews the rivets off the rails. Scarcer than the vole.',
+                     'Iron plates growing on its back. Walk the line and it trots right up to you.']),
     ('STRAWISP', 7, ['HAWSER: A WITHERED WALK farmer swore to me the last straw of his harvest got up and walked off.',
                      'A fox of chaff, tail still smouldering. It watches you from the stubble.']),
     ('TOPIARCHIN', 7, ['HAWSER: WITHERED WALK hides a scarcer one. A hedgehog under a square of burnt hedge.',
@@ -60,20 +64,18 @@ KINDS = [
                        'It rolls off the moment you come near. Watch for its tail lamp.']),
     ('BEACONCH', 20, ['HAWSER: Bargemen on the FLOODGATE canal steer by a snail. Lamp in its shell, turning all night.',
                       'Look along the banks of FLOODGATE ROAD. It goes its own slow way.']),
+    ('FUSELING', 20, ['HAWSER: FLOODGATE ROAD has a scarcer one. Little grey chicks in broken insulator caps.',
+                      'They perch on the dead lines waiting for the power. Hop off, crackling, if you come near.']),
     ('MOURNAVEN', 23, ['HAWSER: Down HOLLOW ROAD a crow sits on the chalked lists of the dead and won\'t be moved.',
                        'An ember in its chest. It\'ll watch you the whole way past.']),
     ('EMBADGER', 23, ['HAWSER: In HOLLOW WOOD a badger wears a burnt log and waters the sprout on top every morning.',
                       'Step too near that sprout and it comes for you. Slowly, mind.']),
+    ('JARVA', 23, ['HAWSER: HOLLOW WOOD\'s got a grub carrying a shard of broken jar. One seedling under the glass.',
+                   'Scarcer than the badger. It only inches along the leaf litter.']),
     ('GASKEEL', 23, ['HAWSER: With a raft you\'d find an eel in the old pipes under the FLOODGATE canal.',
                      'Red gasket round its neck. Paddle past and it comes out for a look.']),
     ('NOCTALLY', 24, ['HAWSER: In the CATACOMBS under the OLD QUARTER a bat counts the dead in chalk. One stroke each.',
                       'It flits off the moment it\'s seen. Bring a light.']),
-    ('OHMERON', 26, ['HAWSER: On PYLON WALK a heron stands on legs like pylons, a spark hanging from its beak.',
-                     'Only light that road\'s had in eight years. It won\'t even turn its head for you.']),
-    ('PURRVEIL', 30, ['HAWSER: On SPIRE ROAD there\'s a cat with a HALCYON lens for an eye. Never blinks.',
-                      'It turns to follow you. I\'d not ask who gets the pictures.']),
-    ('SCARABLOOM', 30, ['HAWSER: SPIRE ROAD has a scarcer one. A beetle with a garden on its back, under a glass dome.',
-                        'Not a flake of ash on the flowers. It walks right up to you.']),
     ('NETTLEBUOY', 31, ['HAWSER: Out in HALCYON BAY a glass float slipped its net and took to swimming. Jelly now.',
                         'Crews call it luck. It only drifts. Take a raft out past the SPIRE.']),
     ('WEIRGEON', 31, ['HAWSER: East of HALCYON BAY the SPILLWAY comes down. An old fish climbs it, plated grey as roof lead.',
@@ -82,8 +84,6 @@ KINDS = [
                      'The water round them never warms. Sad-eyed things. They only watch.']),
     ('KLAXOWL', 39, ['HAWSER: An owl up in NORTH REACH has sirens for ears. Sounds them before trouble, never after.',
                      'It keeps you in sight the whole time. Let it. It\'s only on watch.']),
-    ('FERROCUR', 39, ['HAWSER: In OLD CINDERHALL a yard dog still walks the lines. Rail iron grew right over it.',
-                      'It\'ll see you off its street, at a walk. I\'d let it.']),
     ('HEARTHULK', 39, ['HAWSER: The CORE had wardens. Stone, a furnace ring in the chest. One walks the UNDERTOW.',
                        'Nobody relieved it, see. It\'ll march you off its post. Slowly.']),
     ('REDACRANE', 39, ['HAWSER: In the RELAY under the SPIRE, HALCYON\'s shredded files fold themselves into cranes.',
@@ -126,12 +126,19 @@ PAID = ('VAR_ASHEN_TOGGLES', 3)       # the next one: his thanks for a full book
 
 
 def evolved():
-    """{first form: the form it grows into}, read from the species' data files"""
+    """{a form: the form it grows into}, read from the species' data files (a line can have three forms)"""
     import glob, importlib.util
     out = {}
     for f in sorted(glob.glob('tools/ashen/species/*/species.py')):
         spec = importlib.util.spec_from_file_location('sp', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         if m.SPECIES.get('evolves_from'): out[m.SPECIES['evolves_from'][0]] = m.SPECIES['const']
+    return out
+
+
+def chain(sp):
+    """the later forms of a kind, in order: [] for a single-stage species"""
+    e, out = evolved(), []
+    while sp in e: sp = e[sp]; out.append(sp)
     return out
 
 
@@ -196,7 +203,7 @@ def main():
     EVO = evolved()
     for i, (sp, story, _) in enumerate(KINDS):
         b += '\tgetcaughtmon SPECIES_%s\n' % sp
-        if sp in EVO: b += '\tcall_if_eq VAR_RESULT, FALSE, %sGrown%d      @ or the form it grows into\n' % (S, i)
+        for j, _ in enumerate(chain(sp)): b += '\tcall_if_eq VAR_RESULT, FALSE, %sGrown%d_%d      @ or a form it grows into\n' % (S, i, j)
         b += '''	call_if_eq VAR_RESULT, TRUE, %(S)sCaught
 	call_if_eq VAR_RESULT, FALSE, %(S)sMiss%(i)d
 ''' % {'S': S, 'sp': sp, 'i': i}
@@ -264,20 +271,20 @@ def main():
         b += '\tsetvar VAR_0x800A, %d\n\treturn\n\n' % i
     b += '%sReturn::\n\treturn\n\n' % S
     for i, (sp, story, _) in enumerate(KINDS):
-        if sp in EVO: b += '%sGrown%d::\n\tgetcaughtmon SPECIES_%s\n\treturn\n\n' % (S, i, EVO[sp])
+        for j, g in enumerate(chain(sp)): b += '%sGrown%d_%d::\n\tgetcaughtmon SPECIES_%s\n\treturn\n\n' % (S, i, j, g)
     b += text(T + 'Intro', INTRO) + text(T + 'Already', ALREADY) + text(T + 'NoneCaught', NONE_CAUGHT) + text(T + 'Count', COUNT)
     b += text(T + 'NoneYet', NONE_YET) + text(T + 'All', ALL) + text(T + 'Thanks', THANKS) + text(T + 'Burn', BURN) + text(T + 'Seal', SEAL)
     for i, (sp, story, paras) in enumerate(KINDS): b += text(T + 'Rumour%d' % i, paras)
     put_block(b)
-    h = ('// Ashen Requiem: the Cinderhall kinds HAWSER logs (tools/ashen/gen_newcomers.py): { first form, the form it grows into }\n'
-         'static const u16 sAshenNewcomerKinds[][2] =\n{\n'
-         + ''.join('    {SPECIES_%s, %s},\n' % (sp, 'SPECIES_' + EVO[sp] if sp in EVO else 'SPECIES_NONE') for sp, _, _ in KINDS) + '};\n')
+    h = ('// Ashen Requiem: the Cinderhall kinds HAWSER logs (tools/ashen/gen_newcomers.py): { first form, the forms it grows into }\n'
+         'static const u16 sAshenNewcomerKinds[][3] =\n{\n'
+         + ''.join('    {%s},\n' % ', '.join('SPECIES_' + f for f in ([sp] + chain(sp) + ['NONE', 'NONE'])[:3]) for sp, _, _ in KINDS) + '};\n')
     open('src/data/ashen_newcomers.h', 'w').write(h)
     p = 'data/specials.inc'; t = open(p).read()
     if 'AshenNewcomersCaught' not in t:
         t = t.replace('\tdef_special AshenLedgerCount\n', '\tdef_special AshenLedgerCount\n\tdef_special AshenNewcomersCaught\n', 1)
         assert 'AshenNewcomersCaught' in t; open(p, 'w').write(t)
-    print('HAWSER written: %d kinds, %d of them with a grown form' % (N, len(EVO)))
+    print('HAWSER written: %d kinds, %d of them with a grown form' % (N, sum(1 for k in KINDS if chain(k[0]))))
 
 
 if __name__ == '__main__':

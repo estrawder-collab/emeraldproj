@@ -276,7 +276,7 @@ Manectric
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Capstancer
+Derriclaw
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -2060,7 +2060,7 @@ Gardevoir
 Level: 58
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Primarina
+Kilnchuck
 Level: 58
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -2521,7 +2521,7 @@ Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Misdreavus
+Capstancer
 Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -5175,7 +5175,7 @@ Magnemite
 Level: 15
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Voltorb
+Rivetpup
 Level: 15
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -7109,7 +7109,7 @@ Noctowl
 Level: 44
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Ariados
+Jarva
 Level: 44
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -11612,14 +11612,14 @@ EVs: 252 SpA / 252 Spe / 6 HP
 - Ice Beam
 - Focus Blast
 
-Capstancer @ Assault Vest
+Derriclaw @ Assault Vest
 Level: 79
 Ability: Tough Claws
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 Atk / 6 SpD
 - Liquidation
-- Anchor Shot
+- Heavy Slam
 - Knock Off
 - Bullet Punch
 
@@ -12053,7 +12053,7 @@ EVs: 252 HP / 252 Def / 6 SpD
 - Strength Sap
 - Sleep Powder
 
-Mazequill @ Leftovers
+Labyrinthorn @ Leftovers
 Level: 79
 Ability: Bramble
 Nature: Impish
@@ -12062,7 +12062,7 @@ EVs: 252 HP / 252 Def / 6 SpD
 - Horn Leech
 - Earthquake
 - Leech Seed
-- Spikes
+- Spiky Shield
 
 Victreebel @ Dim Core Shard
 Level: 79
@@ -12808,7 +12808,7 @@ Braviary
 Level: 52
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Stubblaze
+Wickervix
 Level: 51
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16010,7 +16010,7 @@ Music: Hiker
 Double Battle: No
 AI: Basic Trainer
 
-Roggenrola
+Shuttabby
 Level: 13
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -16155,7 +16155,7 @@ Grumpig
 Level: 33
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Cherrim
+Stubblaze
 Level: 33
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
@@ -17308,7 +17308,7 @@ Galvantula
 Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-Masquerain
+Fuseling
 Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 

@@ -1,9 +1,9 @@
 """MAZEQUILL, the hedge-maze hog, TOPIARCHIN's evolution: its game data (read by tools/ashen/species/add_species.py)."""
 SPECIES = dict(
     const='MAZEQUILL', name='Mazequill', folder='mazequill', what='the hedge-maze hog (evolves from TOPIARCHIN)',
-    id=1600, dex=1053, evolves_from=('TOPIARCHIN', 36),
-    hp=100, attack=102, defense=120, speed=43, sp_attack=50, sp_defense=90,
-    types=('GRASS', 'GROUND'), catch_rate=45, exp_yield=177, ev=(('Defense', 2),),
+    id=1600, dex=1053, evolves_from=('TOPIARCHIN', 28),
+    hp=90, attack=92, defense=108, speed=38, sp_attack=42, sp_defense=80,   # 450 (the third-stages pass, Jan 2027)
+    types=('GRASS', 'GROUND'), catch_rate=90, exp_yield=158, ev=(('Defense', 2),),
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('FIELD', 'GRASS'), abilities=('ROUGH_SKIN', 'BRAMBLE', 'SEED_SOWER'),
     body_color='GREEN', category='Hedge Maze', height=11, weight=950,

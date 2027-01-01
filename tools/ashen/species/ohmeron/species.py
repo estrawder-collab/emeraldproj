@@ -1,7 +1,7 @@
 """OHMERON, the pylon heron: its game data (read by tools/ashen/species/add_species.py)."""
 SPECIES = dict(
     const='OHMERON', name='Ohmeron', folder='ohmeron', what='the pylon heron',
-    id=1580, dex=1033,                      # the first Pokedex number kept in SaveBlock2's extra flags (1033-1128)
+    id=1580, dex=1033, evolves_from=('FUSELING', 46),                      # the first Pokedex number kept in SaveBlock2's extra flags (1033-1128)
     hp=75, attack=60, defense=80, speed=80, sp_attack=110, sp_defense=80,
     types=('ELECTRIC', 'FLYING'), catch_rate=60, exp_yield=168, ev=(('SpAttack', 2),), item_rare='CELL_BATTERY',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',

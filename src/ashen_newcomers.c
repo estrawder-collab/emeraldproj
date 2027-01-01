@@ -18,7 +18,7 @@ u32 AshenNewcomersCount(void)
 
     for (i = 0; i < ARRAY_COUNT(sAshenNewcomerKinds); i++)
     {
-        for (j = 0; j < 2; j++)
+        for (j = 0; j < ARRAY_COUNT(sAshenNewcomerKinds[0]); j++)
         {
             u32 species = sAshenNewcomerKinds[i][j];
             if (species != SPECIES_NONE && GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))

@@ -108,64 +108,86 @@ TEST("Ashen species: no two Cinderhall species share a Pokedex number")
     }
 }
 
-// Fourteen of them grow up (the evolved forms were added after the first 24; ids and Pokedex numbers at the end).
+// Twenty-two lines of growth: the fourteen two-form families, the four that grow a third form (Jan 2027) and the
+// four late species that got a first form of their own (ids and Pokedex numbers at the end).
 u32 AshenNewcomersCount(void);
 u32 AshenNewcomersTotal(void);
 
-TEST("Ashen species: the fourteen that evolve do so by level, and an egg gives the first form")
+static const u16 sAshenLines[][3] = {
+    {SPECIES_BOLLERMIT, 20, SPECIES_CAPSTANCER},
+    {SPECIES_CAPSTANCER, 38, SPECIES_DERRICLAW},
+    {SPECIES_VOLEMBER, 22, SPECIES_MARMOLDER},
+    {SPECIES_MARMOLDER, 40, SPECIES_KILNCHUCK},
+    {SPECIES_STRAWISP, 26, SPECIES_STUBBLAZE},
+    {SPECIES_STUBBLAZE, 44, SPECIES_WICKERVIX},
+    {SPECIES_TOPIARCHIN, 28, SPECIES_MAZEQUILL},
+    {SPECIES_MAZEQUILL, 46, SPECIES_LABYRINTHORN},
+    {SPECIES_VITRELK, 38, SPECIES_VITRIARCH},
+    {SPECIES_STOKROAK, 38, SPECIES_SMELTOAD},
+    {SPECIES_SLAGAPACE, 40, SPECIES_FURNAPACE},
+    {SPECIES_PAPYRE, 42, SPECIES_PYRIGAMI},
+    {SPECIES_TREADILLO, 42, SPECIES_TREADNOUGHT},
+    {SPECIES_BEACONCH, 46, SPECIES_PHAROPOD},
+    {SPECIES_GASKEEL, 48, SPECIES_MORAYDUCT},
+    {SPECIES_MOURNAVEN, 50, SPECIES_LAMENTALON},
+    {SPECIES_EMBADGER, 50, SPECIES_CHARBROCK},
+    {SPECIES_NOCTALLY, 50, SPECIES_CHALKULA},
+    {SPECIES_RIVETPUP, 36, SPECIES_FERROCUR},
+    {SPECIES_SHUTTABBY, 30, SPECIES_PURRVEIL},
+    {SPECIES_FUSELING, 46, SPECIES_OHMERON},
+    {SPECIES_JARVA, 50, SPECIES_SCARABLOOM},
+};
+
+static bool32 AshenIsGrownForm(enum Species sp)
 {
-    static const u16 sLines[][3] = {
-        {SPECIES_BOLLERMIT, 24, SPECIES_CAPSTANCER},
-        {SPECIES_VOLEMBER, 28, SPECIES_MARMOLDER},
-        {SPECIES_STRAWISP, 34, SPECIES_STUBBLAZE},
-        {SPECIES_TOPIARCHIN, 36, SPECIES_MAZEQUILL},
-        {SPECIES_VITRELK, 38, SPECIES_VITRIARCH},
-        {SPECIES_STOKROAK, 38, SPECIES_SMELTOAD},
-        {SPECIES_SLAGAPACE, 40, SPECIES_FURNAPACE},
-        {SPECIES_PAPYRE, 42, SPECIES_PYRIGAMI},
-        {SPECIES_TREADILLO, 42, SPECIES_TREADNOUGHT},
-        {SPECIES_BEACONCH, 46, SPECIES_PHAROPOD},
-        {SPECIES_GASKEEL, 48, SPECIES_MORAYDUCT},
-        {SPECIES_MOURNAVEN, 50, SPECIES_LAMENTALON},
-        {SPECIES_EMBADGER, 50, SPECIES_CHARBROCK},
-        {SPECIES_NOCTALLY, 50, SPECIES_CHALKULA},
-    };
+    for (u32 i = 0; i < ARRAY_COUNT(sAshenLines); i++)
+        if (sAshenLines[i][2] == sp) return TRUE;
+    return FALSE;
+}
+
+static enum Species AshenFirstForm(enum Species sp)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sAshenLines); i++)
+        if (sAshenLines[i][2] == sp) return AshenFirstForm(sAshenLines[i][0]);
+    return sp;
+}
+
+TEST("Ashen species: the lines that evolve do so by level, and an egg gives the first form")
+{
     u32 i, lines = 0;
     enum Species sp;
 
-    for (i = 0; i < ARRAY_COUNT(sLines); i++)
+    for (i = 0; i < ARRAY_COUNT(sAshenLines); i++)
     {
-        const struct Evolution *evos = GetSpeciesEvolutions(sLines[i][0]);
+        const struct Evolution *evos = GetSpeciesEvolutions(sAshenLines[i][0]);
         u32 method, level, target;      // copies: EXPECT_* can't take a bit-field
+        enum Species from = sAshenLines[i][0], to = sAshenLines[i][2];
 
         EXPECT(evos != NULL);
         if (evos == NULL)
             continue;
         method = evos[0].method; level = evos[0].param; target = evos[0].targetSpecies;
         EXPECT_EQ(method, EVO_LEVEL);
-        EXPECT_EQ(level, sLines[i][1]);
-        EXPECT_EQ(target, sLines[i][2]);
+        EXPECT_EQ(level, sAshenLines[i][1]);
+        EXPECT_EQ(target, to);
         EXPECT_EQ(evos[1].method, EVOLUTIONS_END);                 // one way to evolve, one form to grow into
-        EXPECT(GetSpeciesEvolutions(sLines[i][2]) == NULL);        // the grown form is the last stage
-        EXPECT_EQ(GetEggSpecies(sLines[i][2]), sLines[i][0]);
-        EXPECT_EQ(GetEggSpecies(sLines[i][0]), sLines[i][0]);
+        EXPECT_EQ(GetEggSpecies(to), AshenFirstForm(to));
+        EXPECT_EQ(GetEggSpecies(from), AshenFirstForm(from));
         // the grown form is the stronger one
-        EXPECT_GT(GetSpeciesBaseStatTotal(sLines[i][2]), GetSpeciesBaseStatTotal(sLines[i][0]));
+        EXPECT_GT(GetSpeciesBaseStatTotal(to), GetSpeciesBaseStatTotal(from));
         // one family, one growth rate: a POKeMON keeps its Exp. when it evolves, so its level must not jump
-        EXPECT_EQ(gSpeciesInfo[sLines[i][0]].growthRate, gSpeciesInfo[sLines[i][2]].growthRate);
-        EXPECT_EQ(gSpeciesInfo[sLines[i][0]].genderRatio, gSpeciesInfo[sLines[i][2]].genderRatio);
-        EXPECT_EQ(gSpeciesInfo[sLines[i][0]].types[0], gSpeciesInfo[sLines[i][2]].types[0]);
-        EXPECT_EQ(gSpeciesInfo[sLines[i][0]].types[1], gSpeciesInfo[sLines[i][2]].types[1]);
-        // the grown form's first move is the one it learns on evolving (level 0)
-        EXPECT_EQ(GetSpeciesLevelUpLearnset(sLines[i][2])[0].level, 0);
+        EXPECT_EQ(gSpeciesInfo[from].growthRate, gSpeciesInfo[to].growthRate);
+        EXPECT_EQ(gSpeciesInfo[from].genderRatio, gSpeciesInfo[to].genderRatio);
+        EXPECT_EQ(gSpeciesInfo[from].types[0], gSpeciesInfo[to].types[0]);
+        EXPECT_EQ(gSpeciesInfo[from].types[1], gSpeciesInfo[to].types[1]);
     }
     // ... and nobody else among the Cinderhall species evolves
     for (sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
         if (!IS_BATTLE_FORM(sp)) lines += GetSpeciesEvolutions(sp) != NULL;
-    EXPECT_EQ(lines, ARRAY_COUNT(sLines));
+    EXPECT_EQ(lines, ARRAY_COUNT(sAshenLines));
 }
 
-TEST("Ashen species: a first form is weaker and easier to catch than a Cinderhall species with no evolution")
+TEST("Ashen species: first forms are weak and easy to catch, middle forms between, the rest 470-540")
 {
     enum Species sp;
 
@@ -173,11 +195,17 @@ TEST("Ashen species: a first form is weaker and easier to catch than a Cinderhal
     {
         if (IS_BATTLE_FORM(sp))
             continue;
-        if (GetSpeciesEvolutions(sp) != NULL)
+        if (GetSpeciesEvolutions(sp) != NULL && !AshenIsGrownForm(sp))
         {
-            EXPECT_LE(GetSpeciesBaseStatTotal(sp), 420);
+            EXPECT_LE(GetSpeciesBaseStatTotal(sp), 420);             // a first form
             EXPECT_GE(gSpeciesInfo[sp].catchRate, 90);
             EXPECT_NE(gSpeciesInfo[sp].itemRare, ITEM_NONE);      // each first form may hold something worth a look
+        }
+        else if (GetSpeciesEvolutions(sp) != NULL)
+        {
+            EXPECT_GE(GetSpeciesBaseStatTotal(sp), 430);             // a middle form of a three-form line
+            EXPECT_LE(GetSpeciesBaseStatTotal(sp), 469);
+            EXPECT_GE(gSpeciesInfo[sp].catchRate, 60);
         }
         else
         {
@@ -194,7 +222,7 @@ TEST("Ashen species: HAWSER's count takes a kind as caught in either form, and t
     memset(&gSaveBlock2Ptr->pokedex, 0, sizeof(gSaveBlock2Ptr->pokedex));
     EXPECT_EQ(AshenNewcomersTotal(), 31);      // 24 until WEIRGEON of the SPILLWAY, 25 until the BREEDERS' PRESERVE's six
     EXPECT_EQ(AshenNewcomersCount(), 0);
-    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_CAPSTANCER), FLAG_SET_CAUGHT);   // the grown form alone
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_DERRICLAW), FLAG_SET_CAUGHT);    // the last form alone
     EXPECT_EQ(AshenNewcomersCount(), 1);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_BOLLERMIT), FLAG_SET_CAUGHT);    // both forms: still one kind
     EXPECT_EQ(AshenNewcomersCount(), 1);

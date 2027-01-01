@@ -1475,6 +1475,85 @@ SaltgateDocks_Text_HallSign_SaltgateDocks_Hall:
 
 @ <<< hallsign
 
+@ >>> ashfall (tools/ashen/gen_strays.py)
+SaltgateDocks_OnTransitionAshfall::
+	setflag FLAG_TEMP_14
+	special AshenAshfallDay
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionAshfallEnd
+	clearflag FLAG_TEMP_14
+SaltgateDocks_OnTransitionAshfallEnd::
+	return
+
+SaltgateDocks_EventScript_AshfallWarden::
+	lock
+	faceplayer
+	special AshenAshfallGiftDue
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_AshfallWardenGiven
+	msgbox SaltgateDocks_Text_AshfallWarden, MSGBOX_DEFAULT
+	giveitem ITEM_SACRED_ASH
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_AshfallWardenFull
+	special AshenAshfallGiftMark
+	msgbox SaltgateDocks_Text_AshfallWardenAfter, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_AshfallWardenGiven::
+	msgbox SaltgateDocks_Text_AshfallWardenGiven, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_AshfallWardenFull::
+	msgbox SaltgateDocks_Text_AshfallWardenFull, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_AshfallWarden:
+	.string "CANDLE-WARDEN MARTA: You came\n"
+	.string "down to the fountain. Good.\l"
+	.string "Nobody should keep this night\l"
+	.string "alone.\p"
+	.string "I light the candles every year:\n"
+	.string "here, at the OLD QUARTER, by the\l"
+	.string "crater in LANTERNROW, and up in\l"
+	.string "OLD CINDERHALL once they let us\l"
+	.string "back in.\p"
+	.string "Four hundred and twelve names. I\n"
+	.string "knew nine of them. Take this, for\l"
+	.string "the POKeMON who walked out of the\l"
+	.string "ash with us.$"
+
+SaltgateDocks_Text_AshfallWardenAfter:
+	.string "MARTA: SACRED ASH. They say it\n"
+	.string "came from a bird that flies over\l"
+	.string "burned places and brings them\l"
+	.string "back.\p"
+	.string "Come again next year, if you're\n"
+	.string "passing. I'll be here.$"
+
+SaltgateDocks_Text_AshfallWardenGiven:
+	.string "MARTA: The candles burn till\n"
+	.string "morning. Go and see the others,\l"
+	.string "if you can. Stand a minute at\l"
+	.string "each.$"
+
+SaltgateDocks_Text_AshfallWardenFull:
+	.string "MARTA: Your bag's too full to\n"
+	.string "carry it. Make a little room and\l"
+	.string "come back tonight.$"
+
+SaltgateDocks_EventScript_DockworkerAshfall::
+	msgbox SaltgateDocks_Text_DockworkerAshfall, MSGBOX_NPC
+	end
+
+SaltgateDocks_Text_DockworkerAshfall:
+	.string "DOCKWORKER: Every ship in the\n"
+	.string "harbour sounds its horn at 03:12\l"
+	.string "tonight. One long blast. You can\l"
+	.string "hear it all the way up the rail\l"
+	.string "bridge.$"
+
+@ <<< ashfall
+
 @ >>> newcomers (tools/ashen/gen_newcomers.py)
 SaltgateDocks_EventScript_Hawser::
 	lock
@@ -1482,83 +1561,91 @@ SaltgateDocks_EventScript_Hawser::
 	setvar VAR_0x8008, 0            @ kinds caught
 	setvar VAR_0x800A, 255          @ the first kind not caught whose home the story has opened
 	getcaughtmon SPECIES_BOLLERMIT
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown0      @ or the form it grows into
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown0_0      @ or a form it grows into
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown0_1      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss0
-	getcaughtmon SPECIES_VOLEMBER
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown1      @ or the form it grows into
+	getcaughtmon SPECIES_SHUTTABBY
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown1_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss1
-	getcaughtmon SPECIES_STRAWISP
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown2      @ or the form it grows into
+	getcaughtmon SPECIES_VOLEMBER
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown2_0      @ or a form it grows into
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown2_1      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss2
-	getcaughtmon SPECIES_TOPIARCHIN
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown3      @ or the form it grows into
+	getcaughtmon SPECIES_RIVETPUP
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown3_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss3
-	getcaughtmon SPECIES_VITRELK
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown4      @ or the form it grows into
+	getcaughtmon SPECIES_STRAWISP
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown4_0      @ or a form it grows into
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown4_1      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss4
-	getcaughtmon SPECIES_SLAGAPACE
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown5      @ or the form it grows into
+	getcaughtmon SPECIES_TOPIARCHIN
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown5_0      @ or a form it grows into
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown5_1      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss5
-	getcaughtmon SPECIES_STOKROAK
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown6      @ or the form it grows into
+	getcaughtmon SPECIES_VITRELK
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown6_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss6
-	getcaughtmon SPECIES_PAPYRE
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown7      @ or the form it grows into
+	getcaughtmon SPECIES_SLAGAPACE
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown7_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss7
-	getcaughtmon SPECIES_TREADILLO
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown8      @ or the form it grows into
+	getcaughtmon SPECIES_STOKROAK
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown8_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss8
-	getcaughtmon SPECIES_BEACONCH
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown9      @ or the form it grows into
+	getcaughtmon SPECIES_PAPYRE
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown9_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss9
-	getcaughtmon SPECIES_MOURNAVEN
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown10      @ or the form it grows into
+	getcaughtmon SPECIES_TREADILLO
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown10_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss10
-	getcaughtmon SPECIES_EMBADGER
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown11      @ or the form it grows into
+	getcaughtmon SPECIES_BEACONCH
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown11_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss11
-	getcaughtmon SPECIES_GASKEEL
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown12      @ or the form it grows into
+	getcaughtmon SPECIES_FUSELING
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown12_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss12
-	getcaughtmon SPECIES_NOCTALLY
-	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown13      @ or the form it grows into
+	getcaughtmon SPECIES_MOURNAVEN
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown13_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss13
-	getcaughtmon SPECIES_OHMERON
+	getcaughtmon SPECIES_EMBADGER
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown14_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss14
-	getcaughtmon SPECIES_PURRVEIL
+	getcaughtmon SPECIES_JARVA
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown15_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss15
-	getcaughtmon SPECIES_SCARABLOOM
+	getcaughtmon SPECIES_GASKEEL
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown16_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss16
-	getcaughtmon SPECIES_NETTLEBUOY
+	getcaughtmon SPECIES_NOCTALLY
+	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserGrown17_0      @ or a form it grows into
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss17
-	getcaughtmon SPECIES_WEIRGEON
+	getcaughtmon SPECIES_NETTLEBUOY
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss18
-	getcaughtmon SPECIES_NEWTRON
+	getcaughtmon SPECIES_WEIRGEON
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss19
-	getcaughtmon SPECIES_KLAXOWL
+	getcaughtmon SPECIES_NEWTRON
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss20
-	getcaughtmon SPECIES_FERROCUR
+	getcaughtmon SPECIES_KLAXOWL
 	call_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_HawserCaught
 	call_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_HawserMiss21
 	getcaughtmon SPECIES_HEARTHULK
@@ -1817,103 +1904,102 @@ SaltgateDocks_EventScript_HawserMiss0::
 
 SaltgateDocks_EventScript_HawserMiss1::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 4, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 1
 	return
 
 SaltgateDocks_EventScript_HawserMiss2::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 7, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 4, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 2
 	return
 
 SaltgateDocks_EventScript_HawserMiss3::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 7, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 4, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 3
 	return
 
 SaltgateDocks_EventScript_HawserMiss4::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 11, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 7, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 4
 	return
 
 SaltgateDocks_EventScript_HawserMiss5::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 11, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 7, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 5
 	return
 
 SaltgateDocks_EventScript_HawserMiss6::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 13, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 11, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 6
 	return
 
 SaltgateDocks_EventScript_HawserMiss7::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 15, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 11, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 7
 	return
 
 SaltgateDocks_EventScript_HawserMiss8::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 15, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 13, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 8
 	return
 
 SaltgateDocks_EventScript_HawserMiss9::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 20, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 15, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 9
 	return
 
 SaltgateDocks_EventScript_HawserMiss10::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 23, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 15, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 10
 	return
 
 SaltgateDocks_EventScript_HawserMiss11::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 23, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 20, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 11
 	return
 
 SaltgateDocks_EventScript_HawserMiss12::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 23, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 20, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 12
 	return
 
 SaltgateDocks_EventScript_HawserMiss13::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 24, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 23, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 13
 	return
 
 SaltgateDocks_EventScript_HawserMiss14::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 26, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 23, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 14
 	return
 
 SaltgateDocks_EventScript_HawserMiss15::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 30, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 23, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 15
 	return
 
 SaltgateDocks_EventScript_HawserMiss16::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 30, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 23, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 16
 	return
 
 SaltgateDocks_EventScript_HawserMiss17::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 31, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 24, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 17
 	return
 
@@ -1925,7 +2011,7 @@ SaltgateDocks_EventScript_HawserMiss18::
 
 SaltgateDocks_EventScript_HawserMiss19::
 	goto_if_ne VAR_0x800A, 255, SaltgateDocks_EventScript_HawserReturn
-	goto_if_lt VAR_ASHEN_STORY, 39, SaltgateDocks_EventScript_HawserReturn
+	goto_if_lt VAR_ASHEN_STORY, 31, SaltgateDocks_EventScript_HawserReturn
 	setvar VAR_0x800A, 19
 	return
 
@@ -1998,59 +2084,91 @@ SaltgateDocks_EventScript_HawserMiss30::
 SaltgateDocks_EventScript_HawserReturn::
 	return
 
-SaltgateDocks_EventScript_HawserGrown0::
+SaltgateDocks_EventScript_HawserGrown0_0::
 	getcaughtmon SPECIES_CAPSTANCER
 	return
 
-SaltgateDocks_EventScript_HawserGrown1::
+SaltgateDocks_EventScript_HawserGrown0_1::
+	getcaughtmon SPECIES_DERRICLAW
+	return
+
+SaltgateDocks_EventScript_HawserGrown1_0::
+	getcaughtmon SPECIES_PURRVEIL
+	return
+
+SaltgateDocks_EventScript_HawserGrown2_0::
 	getcaughtmon SPECIES_MARMOLDER
 	return
 
-SaltgateDocks_EventScript_HawserGrown2::
+SaltgateDocks_EventScript_HawserGrown2_1::
+	getcaughtmon SPECIES_KILNCHUCK
+	return
+
+SaltgateDocks_EventScript_HawserGrown3_0::
+	getcaughtmon SPECIES_FERROCUR
+	return
+
+SaltgateDocks_EventScript_HawserGrown4_0::
 	getcaughtmon SPECIES_STUBBLAZE
 	return
 
-SaltgateDocks_EventScript_HawserGrown3::
+SaltgateDocks_EventScript_HawserGrown4_1::
+	getcaughtmon SPECIES_WICKERVIX
+	return
+
+SaltgateDocks_EventScript_HawserGrown5_0::
 	getcaughtmon SPECIES_MAZEQUILL
 	return
 
-SaltgateDocks_EventScript_HawserGrown4::
+SaltgateDocks_EventScript_HawserGrown5_1::
+	getcaughtmon SPECIES_LABYRINTHORN
+	return
+
+SaltgateDocks_EventScript_HawserGrown6_0::
 	getcaughtmon SPECIES_VITRIARCH
 	return
 
-SaltgateDocks_EventScript_HawserGrown5::
+SaltgateDocks_EventScript_HawserGrown7_0::
 	getcaughtmon SPECIES_FURNAPACE
 	return
 
-SaltgateDocks_EventScript_HawserGrown6::
+SaltgateDocks_EventScript_HawserGrown8_0::
 	getcaughtmon SPECIES_SMELTOAD
 	return
 
-SaltgateDocks_EventScript_HawserGrown7::
+SaltgateDocks_EventScript_HawserGrown9_0::
 	getcaughtmon SPECIES_PYRIGAMI
 	return
 
-SaltgateDocks_EventScript_HawserGrown8::
+SaltgateDocks_EventScript_HawserGrown10_0::
 	getcaughtmon SPECIES_TREADNOUGHT
 	return
 
-SaltgateDocks_EventScript_HawserGrown9::
+SaltgateDocks_EventScript_HawserGrown11_0::
 	getcaughtmon SPECIES_PHAROPOD
 	return
 
-SaltgateDocks_EventScript_HawserGrown10::
+SaltgateDocks_EventScript_HawserGrown12_0::
+	getcaughtmon SPECIES_OHMERON
+	return
+
+SaltgateDocks_EventScript_HawserGrown13_0::
 	getcaughtmon SPECIES_LAMENTALON
 	return
 
-SaltgateDocks_EventScript_HawserGrown11::
+SaltgateDocks_EventScript_HawserGrown14_0::
 	getcaughtmon SPECIES_CHARBROCK
 	return
 
-SaltgateDocks_EventScript_HawserGrown12::
+SaltgateDocks_EventScript_HawserGrown15_0::
+	getcaughtmon SPECIES_SCARABLOOM
+	return
+
+SaltgateDocks_EventScript_HawserGrown16_0::
 	getcaughtmon SPECIES_MORAYDUCT
 	return
 
-SaltgateDocks_EventScript_HawserGrown13::
+SaltgateDocks_EventScript_HawserGrown17_0::
 	getcaughtmon SPECIES_CHALKULA
 	return
 
@@ -2127,13 +2245,29 @@ SaltgateDocks_Text_HawserRumour0:
 	.string "cross. Mind the claw.$"
 
 SaltgateDocks_Text_HawserRumour1:
+	.string "HAWSER: A kitten's taken up with\n"
+	.string "the quay as well. Its eyes click\l"
+	.string "like a camera when it stares.\p"
+	.string "Grows into one of them HALCYON\n"
+	.string "lens cats, I'm told. For now it\l"
+	.string "only potters about.$"
+
+SaltgateDocks_Text_HawserRumour2:
 	.string "HAWSER: North of the gate, a vole\n"
 	.string "black with soot nests under the\l"
 	.string "OLD RAIL BRIDGE.\p"
 	.string "Keeps a coal alive on its tail.\n"
 	.string "Comes right up to anything warm.$"
 
-SaltgateDocks_Text_HawserRumour2:
+SaltgateDocks_Text_HawserRumour3:
+	.string "HAWSER: The OLD RAIL BRIDGE has a\n"
+	.string "pup that chews the rivets off the\l"
+	.string "rails. Scarcer than the vole.\p"
+	.string "Iron plates growing on its back.\n"
+	.string "Walk the line and it trots right\l"
+	.string "up to you.$"
+
+SaltgateDocks_Text_HawserRumour4:
 	.string "HAWSER: A WITHERED WALK farmer\n"
 	.string "swore to me the last straw of his\l"
 	.string "harvest got up and walked off.\p"
@@ -2141,7 +2275,7 @@ SaltgateDocks_Text_HawserRumour2:
 	.string "smouldering. It watches you from\l"
 	.string "the stubble.$"
 
-SaltgateDocks_Text_HawserRumour3:
+SaltgateDocks_Text_HawserRumour5:
 	.string "HAWSER: WITHERED WALK hides a\n"
 	.string "scarcer one. A hedgehog under a\l"
 	.string "square of burnt hedge.\p"
@@ -2149,14 +2283,14 @@ SaltgateDocks_Text_HawserRumour3:
 	.string "trundles off the moment you come\l"
 	.string "close.$"
 
-SaltgateDocks_Text_HawserRumour4:
+SaltgateDocks_Text_HawserRumour6:
 	.string "HAWSER: The GLASSFIELDS ring in\n"
 	.string "an ash storm. Stags, they say,\l"
 	.string "with antlers of glass.\p"
 	.string "They bolt if you come close.\n"
 	.string "Tread soft.$"
 
-SaltgateDocks_Text_HawserRumour5:
+SaltgateDocks_Text_HawserRumour7:
 	.string "HAWSER: The GLASSFIELDS hide a\n"
 	.string "scarcer thing too. A tortoise\l"
 	.string "under a crust of KILN slag.\p"
@@ -2164,7 +2298,7 @@ SaltgateDocks_Text_HawserRumour5:
 	.string "glow. It plods on, whoever is\l"
 	.string "about. Hands off the shell.$"
 
-SaltgateDocks_Text_HawserRumour6:
+SaltgateDocks_Text_HawserRumour8:
 	.string "HAWSER: The KILN's furnace crews\n"
 	.string "kept a toad by every hearth.\l"
 	.string "Belly like a bellows.\p"
@@ -2172,7 +2306,7 @@ SaltgateDocks_Text_HawserRumour6:
 	.string "TUNNELS, minding the fires. They\l"
 	.string "won't even look at you.$"
 
-SaltgateDocks_Text_HawserRumour7:
+SaltgateDocks_Text_HawserRumour9:
 	.string "HAWSER: On the OLD HIGHWAY\n"
 	.string "there's a moth with wings like\l"
 	.string "newsprint and a belly that glows.\p"
@@ -2180,72 +2314,64 @@ SaltgateDocks_Text_HawserRumour7:
 	.string "LANTERNROW's night shift reads by\l"
 	.string "its glow.$"
 
-SaltgateDocks_Text_HawserRumour8:
+SaltgateDocks_Text_HawserRumour10:
 	.string "HAWSER: A truck shed a tyre on\n"
 	.string "the OLD HIGHWAY once. It grew\l"
 	.string "ears. Scarcer than the moth.\p"
 	.string "It rolls off the moment you come\n"
 	.string "near. Watch for its tail lamp.$"
 
-SaltgateDocks_Text_HawserRumour9:
+SaltgateDocks_Text_HawserRumour11:
 	.string "HAWSER: Bargemen on the FLOODGATE\n"
 	.string "canal steer by a snail. Lamp in\l"
 	.string "its shell, turning all night.\p"
 	.string "Look along the banks of FLOODGATE\n"
 	.string "ROAD. It goes its own slow way.$"
 
-SaltgateDocks_Text_HawserRumour10:
+SaltgateDocks_Text_HawserRumour12:
+	.string "HAWSER: FLOODGATE ROAD has a\n"
+	.string "scarcer one. Little grey chicks\l"
+	.string "in broken insulator caps.\p"
+	.string "They perch on the dead lines\n"
+	.string "waiting for the power. Hop off,\l"
+	.string "crackling, if you come near.$"
+
+SaltgateDocks_Text_HawserRumour13:
 	.string "HAWSER: Down HOLLOW ROAD a crow\n"
 	.string "sits on the chalked lists of the\l"
 	.string "dead and won't be moved.\p"
 	.string "An ember in its chest. It'll\n"
 	.string "watch you the whole way past.$"
 
-SaltgateDocks_Text_HawserRumour11:
+SaltgateDocks_Text_HawserRumour14:
 	.string "HAWSER: In HOLLOW WOOD a badger\n"
 	.string "wears a burnt log and waters the\l"
 	.string "sprout on top every morning.\p"
 	.string "Step too near that sprout and it\n"
 	.string "comes for you. Slowly, mind.$"
 
-SaltgateDocks_Text_HawserRumour12:
+SaltgateDocks_Text_HawserRumour15:
+	.string "HAWSER: HOLLOW WOOD's got a grub\n"
+	.string "carrying a shard of broken jar.\l"
+	.string "One seedling under the glass.\p"
+	.string "Scarcer than the badger. It only\n"
+	.string "inches along the leaf litter.$"
+
+SaltgateDocks_Text_HawserRumour16:
 	.string "HAWSER: With a raft you'd find an\n"
 	.string "eel in the old pipes under the\l"
 	.string "FLOODGATE canal.\p"
 	.string "Red gasket round its neck. Paddle\n"
 	.string "past and it comes out for a look.$"
 
-SaltgateDocks_Text_HawserRumour13:
+SaltgateDocks_Text_HawserRumour17:
 	.string "HAWSER: In the CATACOMBS under\n"
 	.string "the OLD QUARTER a bat counts the\l"
 	.string "dead in chalk. One stroke each.\p"
 	.string "It flits off the moment it's\n"
 	.string "seen. Bring a light.$"
 
-SaltgateDocks_Text_HawserRumour14:
-	.string "HAWSER: On PYLON WALK a heron\n"
-	.string "stands on legs like pylons, a\l"
-	.string "spark hanging from its beak.\p"
-	.string "Only light that road's had in\n"
-	.string "eight years. It won't even turn\l"
-	.string "its head for you.$"
-
-SaltgateDocks_Text_HawserRumour15:
-	.string "HAWSER: On SPIRE ROAD there's a\n"
-	.string "cat with a HALCYON lens for an\l"
-	.string "eye. Never blinks.\p"
-	.string "It turns to follow you. I'd not\n"
-	.string "ask who gets the pictures.$"
-
-SaltgateDocks_Text_HawserRumour16:
-	.string "HAWSER: SPIRE ROAD has a scarcer\n"
-	.string "one. A beetle with a garden on\l"
-	.string "its back, under a glass dome.\p"
-	.string "Not a flake of ash on the\n"
-	.string "flowers. It walks right up to\l"
-	.string "you.$"
-
-SaltgateDocks_Text_HawserRumour17:
+SaltgateDocks_Text_HawserRumour18:
 	.string "HAWSER: Out in HALCYON BAY a\n"
 	.string "glass float slipped its net and\l"
 	.string "took to swimming. Jelly now.\p"
@@ -2253,7 +2379,7 @@ SaltgateDocks_Text_HawserRumour17:
 	.string "drifts. Take a raft out past the\l"
 	.string "SPIRE.$"
 
-SaltgateDocks_Text_HawserRumour18:
+SaltgateDocks_Text_HawserRumour19:
 	.string "HAWSER: East of HALCYON BAY the\n"
 	.string "SPILLWAY comes down. An old fish\l"
 	.string "climbs it, plated grey as roof\l"
@@ -2262,26 +2388,19 @@ SaltgateDocks_Text_HawserRumour18:
 	.string "say. It pays a raft no mind at\l"
 	.string "all.$"
 
-SaltgateDocks_Text_HawserRumour19:
+SaltgateDocks_Text_HawserRumour20:
 	.string "HAWSER: Word from GARDENSHADE.\n"
 	.string "Pale newts sit in the CORE's old\l"
 	.string "coolant, out in MIREWOOD.\p"
 	.string "The water round them never warms.\n"
 	.string "Sad-eyed things. They only watch.$"
 
-SaltgateDocks_Text_HawserRumour20:
+SaltgateDocks_Text_HawserRumour21:
 	.string "HAWSER: An owl up in NORTH REACH\n"
 	.string "has sirens for ears. Sounds them\l"
 	.string "before trouble, never after.\p"
 	.string "It keeps you in sight the whole\n"
 	.string "time. Let it. It's only on watch.$"
-
-SaltgateDocks_Text_HawserRumour21:
-	.string "HAWSER: In OLD CINDERHALL a yard\n"
-	.string "dog still walks the lines. Rail\l"
-	.string "iron grew right over it.\p"
-	.string "It'll see you off its street, at\n"
-	.string "a walk. I'd let it.$"
 
 SaltgateDocks_Text_HawserRumour22:
 	.string "HAWSER: The CORE had wardens.\n"
@@ -2354,82 +2473,3 @@ SaltgateDocks_Text_HawserRumour30:
 	.string "never minds you.$"
 
 @ <<< newcomers
-
-@ >>> ashfall (tools/ashen/gen_strays.py)
-SaltgateDocks_OnTransitionAshfall::
-	setflag FLAG_TEMP_14
-	special AshenAshfallDay
-	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionAshfallEnd
-	clearflag FLAG_TEMP_14
-SaltgateDocks_OnTransitionAshfallEnd::
-	return
-
-SaltgateDocks_EventScript_AshfallWarden::
-	lock
-	faceplayer
-	special AshenAshfallGiftDue
-	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_AshfallWardenGiven
-	msgbox SaltgateDocks_Text_AshfallWarden, MSGBOX_DEFAULT
-	giveitem ITEM_SACRED_ASH
-	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_AshfallWardenFull
-	special AshenAshfallGiftMark
-	msgbox SaltgateDocks_Text_AshfallWardenAfter, MSGBOX_DEFAULT
-	release
-	end
-
-SaltgateDocks_EventScript_AshfallWardenGiven::
-	msgbox SaltgateDocks_Text_AshfallWardenGiven, MSGBOX_DEFAULT
-	release
-	end
-
-SaltgateDocks_EventScript_AshfallWardenFull::
-	msgbox SaltgateDocks_Text_AshfallWardenFull, MSGBOX_DEFAULT
-	release
-	end
-
-SaltgateDocks_Text_AshfallWarden:
-	.string "CANDLE-WARDEN MARTA: You came\n"
-	.string "down to the fountain. Good.\l"
-	.string "Nobody should keep this night\l"
-	.string "alone.\p"
-	.string "I light the candles every year:\n"
-	.string "here, at the OLD QUARTER, by the\l"
-	.string "crater in LANTERNROW, and up in\l"
-	.string "OLD CINDERHALL once they let us\l"
-	.string "back in.\p"
-	.string "Four hundred and twelve names. I\n"
-	.string "knew nine of them. Take this, for\l"
-	.string "the POKeMON who walked out of the\l"
-	.string "ash with us.$"
-
-SaltgateDocks_Text_AshfallWardenAfter:
-	.string "MARTA: SACRED ASH. They say it\n"
-	.string "came from a bird that flies over\l"
-	.string "burned places and brings them\l"
-	.string "back.\p"
-	.string "Come again next year, if you're\n"
-	.string "passing. I'll be here.$"
-
-SaltgateDocks_Text_AshfallWardenGiven:
-	.string "MARTA: The candles burn till\n"
-	.string "morning. Go and see the others,\l"
-	.string "if you can. Stand a minute at\l"
-	.string "each.$"
-
-SaltgateDocks_Text_AshfallWardenFull:
-	.string "MARTA: Your bag's too full to\n"
-	.string "carry it. Make a little room and\l"
-	.string "come back tonight.$"
-
-SaltgateDocks_EventScript_DockworkerAshfall::
-	msgbox SaltgateDocks_Text_DockworkerAshfall, MSGBOX_NPC
-	end
-
-SaltgateDocks_Text_DockworkerAshfall:
-	.string "DOCKWORKER: Every ship in the\n"
-	.string "harbour sounds its horn at 03:12\l"
-	.string "tonight. One long blast. You can\l"
-	.string "hear it all the way up the rail\l"
-	.string "bridge.$"
-
-@ <<< ashfall

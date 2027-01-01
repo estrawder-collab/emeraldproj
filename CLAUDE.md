@@ -1600,6 +1600,21 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   lines), changelog Build 48 section, guide, START HERE. Kit folder /home/claude/kit49. Sent to the owner (v71 = dev ROM).
   BUG IN IT (found 30 Dec, fixed in f54e3e21): a Cinderhall species' menu icon (party, PC, team sheet) stops the dev ROM
   on a decompress error and is garbage in the release ROM (see 1.18 FEATURES below). Rebuild the kit.
+- Done: THIRD STAGES + FIRST FORMS (1 Jan 2027). Eight species, ids 1626-1633 / No. 1071-1078 (`SPECIES_EGG` 1634), art =
+  Retro Diffusion drafts picked by the owner (fronts, then backs from the fronts; backs face up-right like the rest: two
+  were mirrored), graphics by safari_kit.py. THIRD STAGES: BOLLERMIT -> CAPSTANCER (Lv 20) -> DERRICLAW (Lv 38, harbour
+  crane crab), VOLEMBER -> MARMOLDER (22) -> KILNCHUCK (40, kiln groundhog), STRAWISP -> STUBBLAZE (26) -> WICKERVIX (44,
+  wicker harvest-fire fox, two tails), TOPIARCHIN -> MAZEQUILL (28) -> LABYRINTHORN (46, hedge-maze boar); middles cut to
+  450 (catch 90), finals 535 (catch 45, 3 EVs, a level-0 move: HEAVY SLAM / FIRE LASH / FIERY DANCE / SPIKY SHIELD).
+  FIRST FORMS of four late species: RIVETPUP (Old Rail Bridge 12-13) -> FERROCUR Lv 36, SHUTTABBY (Saltgate 5-6) ->
+  PURRVEIL 30, FUSELING (Floodgate Road 38-39) -> OHMERON 46, JARVA (Hollow Wood 44-45) -> SCARABLOOM 50; each is the
+  route's second Cinderhall species (places 14-15), the adults keep their old homes. An adult's species.py says
+  `evolves_from=` its baby. HAWSER: still 31 kinds; a kind can have three forms (sAshenNewcomerKinds[][3], gen_newcomers
+  chain()); the four babies took the adults' rows. Teams (gen_newcomer_teams.py): DEX rematch DERRICLAW, FERN rematch
+  LABYRINTHORN (Bramble, Spiky Shield), MARCEL Derriclaw, JENNA Wickervix, ELISE Kilnchuck, EDWARD Rivetpup, KALEB
+  Shuttabby, CALE Fuseling, BILLY Jarva, TAMMY Capstancer, SOPHIE Stubblaze. Tests: ashen_species (22 lines; middle
+  forms 430-469), ashen_teams (22 families), ashen_wild_slots (eight routes with a second species). Headless: all eight
+  as wild foes, BOLLERMIT's evolution scene at Lv 20. Cries made without being heard. Art cost $2.60.
 - Done: NIGHT WILD POKeMON (1 Jan 2027, `tools/ashen/gen_night_wild.py`, re-runnable, `--check`; RUN IT AFTER any generator that
   rewrites a route's land list: add_species.py, gen_wild_review.py, map generators). OW_TIME_OF_DAY_ENCOUNTERS TRUE: a
   `<label>_Night` entry is a route's TIME_NIGHT land list; every other time (and water, fishing, Rock Smash, the DexNav hidden

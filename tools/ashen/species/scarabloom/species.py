@@ -1,7 +1,7 @@
 """SCARABLOOM, the dome beetle: its game data (read by tools/ashen/species/add_species.py)."""
 SPECIES = dict(
     const='SCARABLOOM', name='Scarabloom', folder='scarabloom', what='the dome beetle',
-    id=1592, dex=1045,
+    id=1592, dex=1045, evolves_from=('JARVA', 50),
     hp=80, attack=65, defense=110, speed=45, sp_attack=95, sp_defense=90,
     types=('BUG', 'GRASS'), catch_rate=60, exp_yield=166, ev=(('Defense', 1), ('SpAttack', 1)), item_rare='BRIGHT_POWDER',
     female=50, egg_cycles=20, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',

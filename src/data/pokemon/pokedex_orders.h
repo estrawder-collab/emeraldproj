@@ -210,6 +210,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_DELIBIRD,
     NATIONAL_DEX_DELPHOX,
     NATIONAL_DEX_DEOXYS,
+    NATIONAL_DEX_DERRICLAW,
     NATIONAL_DEX_DEWGONG,
     NATIONAL_DEX_DEWOTT,
     NATIONAL_DEX_DEWPIDER,
@@ -330,6 +331,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_FURNAPACE,
     NATIONAL_DEX_FURRET,
 
+    NATIONAL_DEX_FUSELING,
     NATIONAL_DEX_GABITE,
     NATIONAL_DEX_GALLADE,
     NATIONAL_DEX_GALVANTULA,
@@ -455,6 +457,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_IVYSAUR,
 
     NATIONAL_DEX_JANGMO_O,
+    NATIONAL_DEX_JARVA,
     NATIONAL_DEX_JELLICENT,
     NATIONAL_DEX_JIGGLYPUFF,
     NATIONAL_DEX_JIRACHI,
@@ -472,6 +475,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_KARTANA,
     NATIONAL_DEX_KECLEON,
     NATIONAL_DEX_KELDEO,
+    NATIONAL_DEX_KILNCHUCK,
     NATIONAL_DEX_KILOWATTREL,
     NATIONAL_DEX_KINGAMBIT,
     NATIONAL_DEX_KINGDRA,
@@ -497,6 +501,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_KYOGRE,
     NATIONAL_DEX_KYUREM,
 
+    NATIONAL_DEX_LABYRINTHORN,
     NATIONAL_DEX_LAIRON,
     NATIONAL_DEX_LAMENTALON,
     NATIONAL_DEX_LAMPENT,
@@ -778,6 +783,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_RIBOMBEE,
     NATIONAL_DEX_RILLABOOM,
     NATIONAL_DEX_RIOLU,
+    NATIONAL_DEX_RIVETPUP,
     NATIONAL_DEX_ROARING_MOON,
     NATIONAL_DEX_ROCKRUFF,
     NATIONAL_DEX_ROGGENROLA,
@@ -841,6 +847,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_SHROOMISH,
     NATIONAL_DEX_SHUCKLE,
     NATIONAL_DEX_SHUPPET,
+    NATIONAL_DEX_SHUTTABBY,
     NATIONAL_DEX_SIGILYPH,
     NATIONAL_DEX_SILCOON,
     NATIONAL_DEX_SILICOBRA,
@@ -1055,6 +1062,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_WHIRLIPEDE,
     NATIONAL_DEX_WHISCASH,
     NATIONAL_DEX_WHISMUR,
+    NATIONAL_DEX_WICKERVIX,
     NATIONAL_DEX_WIGGLYTUFF,
     NATIONAL_DEX_WIGLETT,
     NATIONAL_DEX_WIMPOD,
@@ -1298,6 +1306,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_INKAY,
     //NATIONAL_DEX_PUMPKABOO_SMALL,
     NATIONAL_DEX_RABSCA,
+    NATIONAL_DEX_FUSELING,
     // 7.9 lbs / 3.6 kg
     NATIONAL_DEX_WURMPLE,
     NATIONAL_DEX_MASQUERAIN,
@@ -1330,6 +1339,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_PLUSLE,
     NATIONAL_DEX_MINUN,
     NATIONAL_DEX_STRAWISP,
+    NATIONAL_DEX_SHUTTABBY,
     // 9.5 lbs / 4.3 kg
     NATIONAL_DEX_LITTEN,
     // 9.7 lbs / 4.4 kg
@@ -1437,6 +1447,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_WOOLOO,
     NATIONAL_DEX_BRAMBLEGHAST,
     NATIONAL_DEX_VOLEMBER,
+    NATIONAL_DEX_JARVA,
     // 13.4 lbs / 6.1 kg
     NATIONAL_DEX_QUAXLY,
     // 13.7 lbs / 6.2 kg
@@ -1932,6 +1943,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 57.3 lbs / 26.0 kg
     NATIONAL_DEX_TYRUNT,
     NATIONAL_DEX_TOUCANNON,
+    NATIONAL_DEX_RIVETPUP,
     // 58.4 lbs / 26.5 kg
     NATIONAL_DEX_ESPEON,
     // 58.6 lbs / 26.6 kg
@@ -2125,6 +2137,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_TOGEKISS,
     NATIONAL_DEX_BOLLERMIT,
     NATIONAL_DEX_MARMOLDER,
+    NATIONAL_DEX_WICKERVIX,
     // 84.9 lbs / 38.5 kg
     NATIONAL_DEX_VESPIQUEN,
     // 85.1 lbs / 38.6 kg
@@ -2770,6 +2783,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 358.2 lbs / 162.5 kg
     NATIONAL_DEX_IRON_BOULDER,
     NATIONAL_DEX_CAPSTANCER,
+    NATIONAL_DEX_KILNCHUCK,
     // 370.4 lbs / 168.0 kg
     //NATIONAL_DEX_ARCANINE_HISUIAN,
     NATIONAL_DEX_LUNATONE,
@@ -2874,6 +2888,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_TREADNOUGHT,
     // 639.3 lbs / 290.0 kg
     NATIONAL_DEX_URSALUNA,
+    NATIONAL_DEX_LABYRINTHORN,
     // 641.5 lbs / 291.0 kg
     NATIONAL_DEX_MAMOSWINE,
     // 661.4 lbs / 300.0 kg
@@ -2913,6 +2928,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     //NATIONAL_DEX_ARCEUS_DARK,
     NATIONAL_DEX_GREAT_TUSK,
     NATIONAL_DEX_HEARTHULK,
+    NATIONAL_DEX_DERRICLAW,
     // 705.4 lbs / 320.5 kg
     //NATIONAL_DEX_CAMERUPT_MEGA,
     // 716.5 lbs / 325.0 kg
@@ -3246,6 +3262,8 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     //NATIONAL_DEX_TERAPAGOS_TERASTAL,
     NATIONAL_DEX_PECHARUNT,
     NATIONAL_DEX_NECTRILL,
+    NATIONAL_DEX_SHUTTABBY,
+    NATIONAL_DEX_JARVA,
     // 0.4m
     NATIONAL_DEX_SPRIGATITO,
     NATIONAL_DEX_FUECOCO,
@@ -3256,6 +3274,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_CHI_YU,
     NATIONAL_DEX_DIPPLIN,
     NATIONAL_DEX_VOLEMBER,
+    NATIONAL_DEX_FUSELING,
     // 1'08" / 0.5m
     NATIONAL_DEX_SQUIRTLE,
     NATIONAL_DEX_NIDORAN_M,
@@ -3365,6 +3384,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_PAPYRE,
     NATIONAL_DEX_BOLLERMIT,
     NATIONAL_DEX_TOPIARCHIN,
+    NATIONAL_DEX_RIVETPUP,
     // 2'00" / 0.6m
     NATIONAL_DEX_CHARMANDER,
     NATIONAL_DEX_KAKUNA,
@@ -3963,6 +3983,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_IRON_VALIANT,
     NATIONAL_DEX_FEZANDIPITI,
     NATIONAL_DEX_CHARBROCK,
+    NATIONAL_DEX_WICKERVIX,
     // 4'11" / 1.5m
     NATIONAL_DEX_PIDGEOT,
     NATIONAL_DEX_VENOMOTH,
@@ -4025,6 +4046,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_IRON_LEAVES,
     NATIONAL_DEX_IRON_BOULDER,
     NATIONAL_DEX_TREADNOUGHT,
+    NATIONAL_DEX_KILNCHUCK,
     // 5'03" / 1.6m
     NATIONAL_DEX_BLASTOISE,
     //NATIONAL_DEX_BLASTOISE_MEGA,
@@ -4182,6 +4204,8 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_CHIEN_PAO,
     NATIONAL_DEX_HEARTHULK,
     NATIONAL_DEX_FURNAPACE,
+    NATIONAL_DEX_DERRICLAW,
+    NATIONAL_DEX_LABYRINTHORN,
     // 6'07" / 2.0m
     NATIONAL_DEX_VENUSAUR,
     NATIONAL_DEX_EKANS,

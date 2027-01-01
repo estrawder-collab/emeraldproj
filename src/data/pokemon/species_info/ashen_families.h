@@ -436,7 +436,7 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // a fox: it keeps an eye on you from the stubble
         .levelUpLearnset = sStrawispLevelUpLearnset,
         .teachableLearnset = sStrawispTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 34, SPECIES_STUBBLAZE}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 26, SPECIES_STUBBLAZE}),
     },
 
     [SPECIES_VITRELK] =
@@ -657,7 +657,7 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // it is drawn to anything warm: it comes up to you
         .levelUpLearnset = sVolemberLevelUpLearnset,
         .teachableLearnset = sVolemberTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_MARMOLDER}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 22, SPECIES_MARMOLDER}),
     },
 
     [SPECIES_BOLLERMIT] =
@@ -730,7 +730,7 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // grumpy: it scuttles after whoever walks on its quay, and never fast
         .levelUpLearnset = sBollermitLevelUpLearnset,
         .teachableLearnset = sBollermitTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 24, SPECIES_CAPSTANCER}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_CAPSTANCER}),
     },
 
     [SPECIES_STOKROAK] =
@@ -1379,7 +1379,7 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // shy: it trundles off, hedge and all
         .levelUpLearnset = sTopiarchinLevelUpLearnset,
         .teachableLearnset = sTopiarchinTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_MAZEQUILL}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_MAZEQUILL}),
     },
 
     [SPECIES_SCARABLOOM] =
@@ -1741,15 +1741,15 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
 
     [SPECIES_CAPSTANCER] =
     {
-        .baseHP        = 80,
-        .baseAttack    = 110,
-        .baseDefense   = 125,
-        .baseSpeed     = 45,
-        .baseSpAttack  = 45,
-        .baseSpDefense = 85,
+        .baseHP        = 75,
+        .baseAttack    = 100,
+        .baseDefense   = 115,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_WATER, TYPE_STEEL),
-        .catchRate = 60,
-        .expYield = 172,
+        .catchRate = 90,
+        .expYield = 158,
         .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
@@ -1806,19 +1806,20 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // grumpier than BOLLERMIT, and no faster
         .levelUpLearnset = sCapstancerLevelUpLearnset,
         .teachableLearnset = sCapstancerTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 38, SPECIES_DERRICLAW}),
     },
 
     [SPECIES_MARMOLDER] =
     {
-        .baseHP        = 90,
-        .baseAttack    = 95,
-        .baseDefense   = 75,
-        .baseSpeed     = 100,
-        .baseSpAttack  = 60,
-        .baseSpDefense = 70,
+        .baseHP        = 85,
+        .baseAttack    = 88,
+        .baseDefense   = 70,
+        .baseSpeed     = 92,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
-        .catchRate = 75,
-        .expYield = 172,
+        .catchRate = 90,
+        .expYield = 158,
         .evYield_Speed = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
@@ -1876,19 +1877,20 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // it stands its ground, arms folded, and looks you over
         .levelUpLearnset = sMarmolderLevelUpLearnset,
         .teachableLearnset = sMarmolderTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 40, SPECIES_KILNCHUCK}),
     },
 
     [SPECIES_STUBBLAZE] =
     {
-        .baseHP        = 75,
-        .baseAttack    = 60,
-        .baseDefense   = 65,
-        .baseSpeed     = 115,
-        .baseSpAttack  = 112,
-        .baseSpDefense = 83,
+        .baseHP        = 65,
+        .baseAttack    = 55,
+        .baseDefense   = 58,
+        .baseSpeed     = 102,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_GRASS, TYPE_FIRE),
-        .catchRate = 45,
-        .expYield = 178,
+        .catchRate = 90,
+        .expYield = 158,
         .evYield_SpAttack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -1946,19 +1948,20 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // it watches you across the field and does not come closer
         .levelUpLearnset = sStubblazeLevelUpLearnset,
         .teachableLearnset = sStubblazeTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 44, SPECIES_WICKERVIX}),
     },
 
     [SPECIES_MAZEQUILL] =
     {
-        .baseHP        = 100,
-        .baseAttack    = 102,
-        .baseDefense   = 120,
-        .baseSpeed     = 43,
-        .baseSpAttack  = 50,
-        .baseSpDefense = 90,
+        .baseHP        = 90,
+        .baseAttack    = 92,
+        .baseDefense   = 108,
+        .baseSpeed     = 38,
+        .baseSpAttack  = 42,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_GRASS, TYPE_GROUND),
-        .catchRate = 45,
-        .expYield = 177,
+        .catchRate = 90,
+        .expYield = 158,
         .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -2015,6 +2018,7 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_WATCH_PLAYER_NORMAL, // calm: it looks up from its clipping and goes back to it
         .levelUpLearnset = sMazequillLevelUpLearnset,
         .teachableLearnset = sMazequillTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 46, SPECIES_LABYRINTHORN}),
     },
 
     [SPECIES_VITRIARCH] =
@@ -3694,6 +3698,584 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
         .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // it comes over to see what you are building
         .levelUpLearnset = sBeveldamLevelUpLearnset,
         .teachableLearnset = sBeveldamTeachableLearnset,
+    },
+
+    [SPECIES_DERRICLAW] =
+    {
+        .baseHP        = 95,
+        .baseAttack    = 130,
+        .baseDefense   = 140,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_WATER, TYPE_STEEL),
+        .catchRate = 45,
+        .expYield = 241,
+        .evYield_Attack = 1,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_3),
+        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_STICKY_HOLD, ABILITY_TOUGH_CLAWS },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Derriclaw"),
+        .cryId = CRY_DERRICLAW,
+        .natDexNum = NATIONAL_DEX_DERRICLAW,
+        .categoryName = _("Harbor Crane"),
+        .height = 19,
+        .weight = 3200,
+        .description = COMPOUND_STRING(
+            "Its great claw grew into a crane arm,\n"
+            "and it swings whole cargo crates off\n"
+            "the wrecks in SALTGATE's harbour. The\n"
+            "dockers still shout orders at it."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Derriclaw,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_H_SLIDE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Derriclaw,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 4,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Derriclaw,
+        .shinyPalette = gMonShinyPalette_Derriclaw,
+        .iconSprite = gMonIcon_Derriclaw,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(2, 9, SHADOW_SIZE_L)
+        FOOTPRINT(Derriclaw)
+        OVERWORLD(
+            sPicTable_Derriclaw,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_BUG,
+            sAnimTable_Following,
+            gOverworldPalette_Derriclaw,
+            gShinyOverworldPalette_Derriclaw
+        )
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // it swings round at you, slowly
+        .levelUpLearnset = sDerriclawLevelUpLearnset,
+        .teachableLearnset = sDerriclawTeachableLearnset,
+    },
+
+    [SPECIES_KILNCHUCK] =
+    {
+        .baseHP        = 110,
+        .baseAttack    = 118,
+        .baseDefense   = 85,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 62,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
+        .catchRate = 45,
+        .expYield = 241,
+        .evYield_HP = 1,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_WHITE_SMOKE, ABILITY_FLAME_BODY, ABILITY_GUTS },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Kilnchuck"),
+        .cryId = CRY_KILNCHUCK,
+        .natDexNum = NATIONAL_DEX_KILNCHUCK,
+        .categoryName = _("Brick Kiln"),
+        .height = 15,
+        .weight = 1650,
+        .description = COMPOUND_STRING(
+            "The kiln on its back never goes out.\n"
+            "Families in THE KILN bake their bread\n"
+            "in it, and it sleeps by the ovens all\n"
+            "winter as the town's warmest stove."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Kilnchuck,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_LOW_TWICE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Kilnchuck,
+        .backPicSize = MON_COORDS_SIZE(56, 64),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
+        .palette = gMonPalette_Kilnchuck,
+        .shinyPalette = gMonShinyPalette_Kilnchuck,
+        .iconSprite = gMonIcon_Kilnchuck,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(2, 9, SHADOW_SIZE_L)
+        FOOTPRINT(Kilnchuck)
+        OVERWORLD(
+            sPicTable_Kilnchuck,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Kilnchuck,
+            gShinyOverworldPalette_Kilnchuck
+        )
+        .overworldEncounterBehavior = OWE_CHASE_PLAYER_SLOW, // it lumbers after you, puffing smoke
+        .levelUpLearnset = sKilnchuckLevelUpLearnset,
+        .teachableLearnset = sKilnchuckTeachableLearnset,
+    },
+
+    [SPECIES_WICKERVIX] =
+    {
+        .baseHP        = 78,
+        .baseAttack    = 60,
+        .baseDefense   = 72,
+        .baseSpeed     = 118,
+        .baseSpAttack  = 130,
+        .baseSpDefense = 77,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_FIRE),
+        .catchRate = 45,
+        .expYield = 241,
+        .evYield_SpAttack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_CHLOROPHYLL, ABILITY_FLASH_FIRE, ABILITY_MAGICIAN },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Wickervix"),
+        .cryId = CRY_WICKERVIX,
+        .natDexNum = NATIONAL_DEX_WICKERVIX,
+        .categoryName = _("Harvest Fire"),
+        .height = 14,
+        .weight = 380,
+        .description = COMPOUND_STRING(
+            "Its body is woven like a harvest doll,\n"
+            "and its three tails burn without ever\n"
+            "burning down. Farmers on the WITHERED\n"
+            "WALK say a field it runs through grows."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Wickervix,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_H_JUMPS,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Wickervix,
+        .backPicSize = MON_COORDS_SIZE(48, 64),
+        .backPicYOffset = 5,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Wickervix,
+        .shinyPalette = gMonShinyPalette_Wickervix,
+        .iconSprite = gMonIcon_Wickervix,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(2, 9, SHADOW_SIZE_M)
+        FOOTPRINT(Wickervix)
+        OVERWORLD(
+            sPicTable_Wickervix,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Wickervix,
+            gShinyOverworldPalette_Wickervix
+        )
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // it darts away through the stubble
+        .levelUpLearnset = sWickervixLevelUpLearnset,
+        .teachableLearnset = sWickervixTeachableLearnset,
+    },
+
+    [SPECIES_LABYRINTHORN] =
+    {
+        .baseHP        = 115,
+        .baseAttack    = 112,
+        .baseDefense   = 140,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 48,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_GRASS, TYPE_GROUND),
+        .catchRate = 45,
+        .expYield = 241,
+        .evYield_Defense = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_ROUGH_SKIN, ABILITY_BRAMBLE, ABILITY_SEED_SOWER },
+        .bodyColor = BODY_COLOR_GREEN,
+        .speciesName = _("Labyrinthorn"),
+        .cryId = CRY_LABYRINTHORN,
+        .natDexNum = NATIONAL_DEX_LABYRINTHORN,
+        .categoryName = _("Labyrinth"),
+        .height = 19,
+        .weight = 2900,
+        .description = COMPOUND_STRING(
+            "The hedges on its back have grown into\n"
+            "a maze. Small POKeMON shelter in its\n"
+            "paths, and it will not lie down until\n"
+            "the last of them has found its way out."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Labyrinthorn,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_LOW_TWICE,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Labyrinthorn,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 5,
+        .backAnimId = BACK_ANIM_V_SHAKE_LOW,
+        .palette = gMonPalette_Labyrinthorn,
+        .shinyPalette = gMonShinyPalette_Labyrinthorn,
+        .iconSprite = gMonIcon_Labyrinthorn,
+        .iconPalIndex = 1,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(2, 9, SHADOW_SIZE_L)
+        FOOTPRINT(Labyrinthorn)
+        OVERWORLD(
+            sPicTable_Labyrinthorn,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Labyrinthorn,
+            gShinyOverworldPalette_Labyrinthorn
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // it grazes along the hedgerows and pays you no mind
+        .levelUpLearnset = sLabyrinthornLevelUpLearnset,
+        .teachableLearnset = sLabyrinthornTeachableLearnset,
+    },
+
+    [SPECIES_RIVETPUP] =
+    {
+        .baseHP        = 55,
+        .baseAttack    = 75,
+        .baseDefense   = 62,
+        .baseSpeed     = 68,
+        .baseSpAttack  = 32,
+        .baseSpDefense = 48,
+        .types = MON_TYPES(TYPE_STEEL, TYPE_DARK),
+        .catchRate = 150,
+        .expYield = 68,
+        .evYield_Attack = 1,
+        .itemRare = ITEM_METAL_COAT,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_GUARD_DOG, ABILITY_STRONG_JAW, ABILITY_STEELY_SPIRIT },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Rivetpup"),
+        .cryId = CRY_RIVETPUP,
+        .natDexNum = NATIONAL_DEX_RIVETPUP,
+        .categoryName = _("Yard Pup"),
+        .height = 5,
+        .weight = 260,
+        .description = COMPOUND_STRING(
+            "It chews loose rivets off the old rail\n"
+            "bridge and grows a plate for each one.\n"
+            "It follows anyone who walks the line\n"
+            "at night, as if waiting for a train."),
+        .pokemonScale = 400,
+        .pokemonOffset = 14,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Rivetpup,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_JUMPS_SMALL,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Rivetpup,
+        .backPicSize = MON_COORDS_SIZE(48, 56),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_Rivetpup,
+        .shinyPalette = gMonShinyPalette_Rivetpup,
+        .iconSprite = gMonIcon_Rivetpup,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(1, 4, SHADOW_SIZE_S)
+        FOOTPRINT(Rivetpup)
+        OVERWORLD(
+            sPicTable_Rivetpup,
+            SIZE_32x32,
+            SHADOW_SIZE_S,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Rivetpup,
+            gShinyOverworldPalette_Rivetpup
+        )
+        .overworldEncounterBehavior = OWE_APPROACH_PLAYER_SLOW, // it trots over, wagging
+        .levelUpLearnset = sRivetpupLevelUpLearnset,
+        .teachableLearnset = sRivetpupTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_FERROCUR}),
+    },
+
+    [SPECIES_SHUTTABBY] =
+    {
+        .baseHP        = 45,
+        .baseAttack    = 52,
+        .baseDefense   = 55,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 48,
+        .types = MON_TYPES(TYPE_STEEL, TYPE_NORMAL),
+        .catchRate = 190,
+        .expYield = 62,
+        .evYield_Speed = 1,
+        .itemRare = ITEM_WIDE_LENS,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_KEEN_EYE, ABILITY_FRISK, ABILITY_DOWNLOAD },
+        .bodyColor = BODY_COLOR_WHITE,
+        .speciesName = _("Shuttabby"),
+        .cryId = CRY_SHUTTABBY,
+        .natDexNum = NATIONAL_DEX_SHUTTABBY,
+        .categoryName = _("Shutter"),
+        .height = 3,
+        .weight = 42,
+        .description = COMPOUND_STRING(
+            "Its eyes click like camera shutters\n"
+            "when it stares. It naps in the sun on\n"
+            "SALTGATE's quay and watches every boat\n"
+            "that comes in, one click at a time."),
+        .pokemonScale = 460,
+        .pokemonOffset = 18,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Shuttabby,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_JUMPS_SMALL,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Shuttabby,
+        .backPicSize = MON_COORDS_SIZE(56, 56),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_Shuttabby,
+        .shinyPalette = gMonShinyPalette_Shuttabby,
+        .iconSprite = gMonIcon_Shuttabby,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(1, 3, SHADOW_SIZE_S)
+        FOOTPRINT(Shuttabby)
+        OVERWORLD(
+            sPicTable_Shuttabby,
+            SIZE_32x32,
+            SHADOW_SIZE_S,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Shuttabby,
+            gShinyOverworldPalette_Shuttabby
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // it potters about the quay
+        .levelUpLearnset = sShuttabbyLevelUpLearnset,
+        .teachableLearnset = sShuttabbyTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_PURRVEIL}),
+    },
+
+    [SPECIES_FUSELING] =
+    {
+        .baseHP        = 50,
+        .baseAttack    = 40,
+        .baseDefense   = 55,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 60,
+        .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FLYING),
+        .catchRate = 120,
+        .expYield = 70,
+        .evYield_SpAttack = 1,
+        .itemRare = ITEM_CELL_BATTERY,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_STATIC, ABILITY_BIG_PECKS, ABILITY_VOLT_ABSORB },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Fuseling"),
+        .cryId = CRY_FUSELING,
+        .natDexNum = NATIONAL_DEX_FUSELING,
+        .categoryName = _("Fuse Chick"),
+        .height = 4,
+        .weight = 35,
+        .description = COMPOUND_STRING(
+            "It wears a broken insulator cap like\n"
+            "a helmet. Flocks of them perch on the\n"
+            "dead power lines over FLOODGATE ROAD,\n"
+            "waiting for the current to come back."),
+        .pokemonScale = 430,
+        .pokemonOffset = 16,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Fuseling,
+        .frontPicSize = MON_COORDS_SIZE(40, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_JUMPS_SMALL,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Fuseling,
+        .backPicSize = MON_COORDS_SIZE(40, 56),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_Fuseling,
+        .shinyPalette = gMonShinyPalette_Fuseling,
+        .iconSprite = gMonIcon_Fuseling,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(1, 4, SHADOW_SIZE_S)
+        FOOTPRINT(Fuseling)
+        OVERWORLD(
+            sPicTable_Fuseling,
+            SIZE_32x32,
+            SHADOW_SIZE_S,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Fuseling,
+            gShinyOverworldPalette_Fuseling
+        )
+        .overworldEncounterBehavior = OWE_FLEE_PLAYER_NORMAL, // it hops away, crackling
+        .levelUpLearnset = sFuselingLevelUpLearnset,
+        .teachableLearnset = sFuselingTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 46, SPECIES_OHMERON}),
+    },
+
+    [SPECIES_JARVA] =
+    {
+        .baseHP        = 55,
+        .baseAttack    = 45,
+        .baseDefense   = 75,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 65,
+        .types = MON_TYPES(TYPE_BUG, TYPE_GRASS),
+        .catchRate = 120,
+        .expYield = 68,
+        .evYield_Defense = 1,
+        .itemRare = ITEM_MIRACLE_SEED,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_LEAF_GUARD, ABILITY_SOLAR_POWER },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Jarva"),
+        .cryId = CRY_JARVA,
+        .natDexNum = NATIONAL_DEX_JARVA,
+        .categoryName = _("Jar Grub"),
+        .height = 3,
+        .weight = 60,
+        .description = COMPOUND_STRING(
+            "It carries a shard of a broken jar on\n"
+            "its back and keeps one seedling under\n"
+            "it. In HOLLOW WOOD it hides the shard\n"
+            "in the leaf litter to catch the sun."),
+        .pokemonScale = 460,
+        .pokemonOffset = 18,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Jarva,
+        .frontPicSize = MON_COORDS_SIZE(56, 48),
+        .frontPicYOffset = 8,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 18),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_H_SLIDE_SLOW,
+        .enemyMonElevation = 0,
+        .backPic = gMonBackPic_Jarva,
+        .backPicSize = MON_COORDS_SIZE(48, 48),
+        .backPicYOffset = 10,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_Jarva,
+        .shinyPalette = gMonShinyPalette_Jarva,
+        .iconSprite = gMonIcon_Jarva,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(1, 3, SHADOW_SIZE_S)
+        FOOTPRINT(Jarva)
+        OVERWORLD(
+            sPicTable_Jarva,
+            SIZE_32x32,
+            SHADOW_SIZE_S,
+            TRACKS_BUG,
+            sAnimTable_Following,
+            gOverworldPalette_Jarva,
+            gShinyOverworldPalette_Jarva
+        )
+        .overworldEncounterBehavior = OWE_IGNORE_PLAYER, // it inches along the leaf litter
+        .levelUpLearnset = sJarvaLevelUpLearnset,
+        .teachableLearnset = sJarvaTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_SCARABLOOM}),
     },
 
 #ifdef __INTELLISENSE__

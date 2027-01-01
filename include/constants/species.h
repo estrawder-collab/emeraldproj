@@ -1745,6 +1745,14 @@ enum __attribute__((packed)) Species
     SPECIES_SAPLYNX, // Ashen Requiem: the bark-striped lynx (Cinderhall original)
     SPECIES_NECTRILL, // Ashen Requiem: the petal-crested hummingbird (Cinderhall original)
     SPECIES_BEVELDAM, // Ashen Requiem: the dam-builder beaver (Cinderhall original)
+    SPECIES_DERRICLAW, // Ashen Requiem: the harbour crane crab (evolves from CAPSTANCER) (Cinderhall original)
+    SPECIES_KILNCHUCK, // Ashen Requiem: the kiln groundhog (evolves from MARMOLDER) (Cinderhall original)
+    SPECIES_WICKERVIX, // Ashen Requiem: the harvest-fire fox (evolves from STUBBLAZE) (Cinderhall original)
+    SPECIES_LABYRINTHORN, // Ashen Requiem: the hedge-maze boar (evolves from MAZEQUILL) (Cinderhall original)
+    SPECIES_RIVETPUP, // Ashen Requiem: the rail pup (evolves into FERROCUR) (Cinderhall original)
+    SPECIES_SHUTTABBY, // Ashen Requiem: the shutter kitten (evolves into PURRVEIL) (Cinderhall original)
+    SPECIES_FUSELING, // Ashen Requiem: the pylon chick (evolves into OHMERON) (Cinderhall original)
+    SPECIES_JARVA, // Ashen Requiem: the jar grub (evolves into SCARABLOOM) (Cinderhall original)
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

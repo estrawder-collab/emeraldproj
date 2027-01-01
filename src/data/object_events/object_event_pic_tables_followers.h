@@ -6874,4 +6874,36 @@ static const struct SpriteFrameImage sPicTable_Beveldam[] = {
     overworld_ascending_frames(gObjectEventPic_Beveldam, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Derriclaw[] = {
+    overworld_ascending_frames(gObjectEventPic_Derriclaw, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Kilnchuck[] = {
+    overworld_ascending_frames(gObjectEventPic_Kilnchuck, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Wickervix[] = {
+    overworld_ascending_frames(gObjectEventPic_Wickervix, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Labyrinthorn[] = {
+    overworld_ascending_frames(gObjectEventPic_Labyrinthorn, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Rivetpup[] = {
+    overworld_ascending_frames(gObjectEventPic_Rivetpup, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Shuttabby[] = {
+    overworld_ascending_frames(gObjectEventPic_Shuttabby, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Fuseling[] = {
+    overworld_ascending_frames(gObjectEventPic_Fuseling, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Jarva[] = {
+    overworld_ascending_frames(gObjectEventPic_Jarva, 4, 4),
+};
+
 #endif //OW_POKEMON_OBJECT_EVENTS

@@ -615,6 +615,22 @@ team (test/ashen_teams.c skips them): the Preserve is the only place to meet the
 story 39 (31 kinds); his OVAL CHARM now needs them too. Cries were made without being heard. Headless: all six in
 battle, a SAPLYNX / NECTRILL / MANAGROVE walking in their grounds, BLOSSALOPE caught with a SAFARI BALL.
 
+## Third stages and first forms (1 Jan 2027)
+
+Four families grow a third form and four late species got a first form of their own, ids 1626-1633 after the Preserve
+six, Pokedex numbers 1071-1078. Third stages (HP / Atk / Def / Sp.Atk / Sp.Def / Speed order as in species.py):
+BOLLERMIT -> CAPSTANCER (Lv 20, was 24) -> DERRICLAW (Lv 38), VOLEMBER -> MARMOLDER (22, was 28) -> KILNCHUCK (40),
+STRAWISP -> STUBBLAZE (26, was 34) -> WICKERVIX (44), TOPIARCHIN -> MAZEQUILL (28, was 36) -> LABYRINTHORN (46). The
+middle forms came down from 490-510 to 450 (catch rate 90, Exp. 158), the finals total 535 (catch 45, Exp. 241, 3 EVs)
+and learn HEAVY SLAM / FIRE LASH / FIERY DANCE / SPIKY SHIELD on evolving. First forms: RIVETPUP -> FERROCUR (Lv 36,
+Old Rail Bridge), SHUTTABBY -> PURRVEIL (30, Saltgate Docks), FUSELING -> OHMERON (46, Floodgate Road), JARVA ->
+SCARABLOOM (50, Hollow Wood), totals 310-350; each is its route's second Cinderhall species, and the adults still live
+where they did. A baby is added like any first form; the ADULT's species.py gets `evolves_from=(BABY, level)`.
+Pictures: Retro Diffusion `rd_core__default` with the family's picture as the reference (a reference that kept the
+pose came back as a copy of the middle form: DERRICLAW and KILNCHUCK were rerolled in a new pose), built by
+`safari_kit.py`. Reading drafts back: the image host is blocked here, so the built-in browser fetches them and a
+javascript_tool result over ~90 KB is saved to /tmp/claude-tool-results, where Python reads it.
+
 ## What never changes
 
 A species id and a Pokedex number are inside saved POKeMON and Pokedex flags. Once a build with the species has

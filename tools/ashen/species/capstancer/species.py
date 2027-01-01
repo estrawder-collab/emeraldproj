@@ -1,9 +1,9 @@
 """CAPSTANCER, the capstan crab, BOLLERMIT's evolution: its game data (read by tools/ashen/species/add_species.py)."""
 SPECIES = dict(
     const='CAPSTANCER', name='Capstancer', folder='capstancer', what='the capstan crab (evolves from BOLLERMIT)',
-    id=1597, dex=1050, evolves_from=('BOLLERMIT', 24),
-    hp=80, attack=110, defense=125, speed=45, sp_attack=45, sp_defense=85,
-    types=('WATER', 'STEEL'), catch_rate=60, exp_yield=172, ev=(('Defense', 2),),
+    id=1597, dex=1050, evolves_from=('BOLLERMIT', 20),
+    hp=75, attack=100, defense=115, speed=40, sp_attack=40, sp_defense=80,   # 450 (the third-stages pass, Jan 2027)
+    types=('WATER', 'STEEL'), catch_rate=90, exp_yield=158, ev=(('Defense', 2),),
     female=50, egg_cycles=15, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
     egg_groups=('WATER_3',), abilities=('SHELL_ARMOR', 'STICKY_HOLD', 'TOUGH_CLAWS'),
     body_color='BLUE', category='Capstan', height=11, weight=1650,

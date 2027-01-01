@@ -2600,6 +2600,14 @@ enum PokemonCry
     CRY_SAPLYNX, // Ashen Requiem
     CRY_NECTRILL, // Ashen Requiem
     CRY_BEVELDAM, // Ashen Requiem
+    CRY_DERRICLAW, // Ashen Requiem
+    CRY_KILNCHUCK, // Ashen Requiem
+    CRY_WICKERVIX, // Ashen Requiem
+    CRY_LABYRINTHORN, // Ashen Requiem
+    CRY_RIVETPUP, // Ashen Requiem
+    CRY_SHUTTABBY, // Ashen Requiem
+    CRY_FUSELING, // Ashen Requiem
+    CRY_JARVA, // Ashen Requiem
     CRY_COUNT,
 };
 

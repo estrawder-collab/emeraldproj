@@ -9008,6 +9008,54 @@ Cry_Beveldam:: @ Ashen Requiem
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/beveldam.bin"
 .endif
+
+	.align 2
+Cry_Derriclaw:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/derriclaw.bin"
+.endif
+
+	.align 2
+Cry_Kilnchuck:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/kilnchuck.bin"
+.endif
+
+	.align 2
+Cry_Wickervix:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/wickervix.bin"
+.endif
+
+	.align 2
+Cry_Labyrinthorn:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/labyrinthorn.bin"
+.endif
+
+	.align 2
+Cry_Rivetpup:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/rivetpup.bin"
+.endif
+
+	.align 2
+Cry_Shuttabby:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/shuttabby.bin"
+.endif
+
+	.align 2
+Cry_Fuseling:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/fuseling.bin"
+.endif
+
+	.align 2
+Cry_Jarva:: @ Ashen Requiem
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/jarva.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE
