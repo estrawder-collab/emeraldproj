@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_zones.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -475,10 +476,12 @@ const u8 *const gStatusConditionStringsTable[][2] =
 
 void AshenBattleAshUpdate(void); // Ashen Requiem (ashen_battle_ash.c)
 void AshenBattleAshReset(void);
+void AshenBattleZoneInit(void);
 
 void CB2_InitBattle(void)
 {
     AshenBattleAshReset(); // Ashen Requiem
+    AshenBattleZoneInit(); // Ashen Requiem: contaminated zones (ashen_zones.c)
     if (!(gBattleTypeFlags & BATTLE_TYPE_RECORDED))
         MoveSaveBlocks_ResetHeap();
     AllocateBattleResources();
@@ -3495,6 +3498,15 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         if (TryFieldEffects(FIELD_EFFECT_OVERWORLD_TERRAIN))
             return;
+        break;
+    case FIRST_TURN_EVENTS_ASHEN_ZONE: // Ashen Requiem: announce a contaminated zone (ashen_zones.c)
+        gBattleStruct->eventState.beforeFirstTurn++;
+        if (AshenBattleZoneActive() != ASHEN_ZONE_NONE)
+        {
+            BattleScriptPushCursorAndCallback(AshenBattleZoneActive() == ASHEN_ZONE_RADIATION
+                                              ? BattleScript_AshenZoneRadiationStarts : BattleScript_AshenZoneAcidRainStarts);
+            return;
+        }
         break;
     case FIRST_TURN_EVENTS_STARTING_STATUS:
         while (TRUE)

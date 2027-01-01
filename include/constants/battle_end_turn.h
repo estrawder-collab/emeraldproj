@@ -9,6 +9,7 @@ enum EndTurnResolutionOrder
     ENDTURN_VARIOUS,
     ENDTURN_WEATHER,
     ENDTURN_WEATHER_DAMAGE,
+    ENDTURN_ASHEN_ZONE, // Ashen Requiem: contaminated zones (ashen_zones.c)
     ENDTURN_SEND_OUT_REPLACEMENTS_1, // For Emergency Exit/Wimp Out activations
     ENDTURN_AFFECTION,
     ENDTURN_FUTURE_SIGHT,

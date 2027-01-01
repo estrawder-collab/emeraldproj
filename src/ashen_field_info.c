@@ -2,6 +2,7 @@
 // (weather, terrain, rooms, gravity, with turns left), then each side's screens, tailwind, safeguard, mist and hazards.
 // START, A or B puts the menu back (battle_controller_player.c). No EWRAM data.
 #include "global.h"
+#include "ashen_zones.h"
 #include "battle.h"
 #include "battle_util.h"
 #include "string_util.h"
@@ -52,6 +53,7 @@ static u8 *Field(u8 *p)
     if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM) p = Add(p, &first, COMPOUND_STRING("Wonder Room"), gFieldTimers.wonderRoomTimer);
     if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM) p = Add(p, &first, COMPOUND_STRING("Magic Room"), gFieldTimers.magicRoomTimer);
     if (gFieldStatuses & STATUS_FIELD_GRAVITY) p = Add(p, &first, COMPOUND_STRING("Gravity"), gFieldTimers.gravityTimer);
+    if (AshenBattleZoneName() != NULL) p = Add(p, &first, AshenBattleZoneName(), 0); // Ashen Requiem: contaminated zone
     if (first)
         p = StringCopy(p, COMPOUND_STRING("calm"));
     return p;

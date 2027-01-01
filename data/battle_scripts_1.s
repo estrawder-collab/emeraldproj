@@ -1889,6 +1889,29 @@ BattleScript_WeatherFaded::
 	call BattleScript_ActivateWeatherAbilities
 	return
 
+@ Ashen Requiem: contaminated zones (ashen_zones.c)
+BattleScript_AshenZoneRadiation::
+	printstring STRINGID_ASHENZONERADIATION
+	waitmessage B_WAIT_TIME_LONG
+	hitanimation BS_ATTACKER
+	goto BattleScript_DoTurnDmg
+
+BattleScript_AshenZoneRadiationStarts::
+	printstring STRINGID_ASHENZONERADSTART
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
+BattleScript_AshenZoneAcidRainStarts::
+	printstring STRINGID_ASHENZONEACIDSTART
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
+BattleScript_AshenZoneAcidRain::
+	printstring STRINGID_ASHENZONEACIDRAIN
+	waitmessage B_WAIT_TIME_LONG
+	hitanimation BS_ATTACKER
+	goto BattleScript_DoTurnDmg
+
 BattleScript_DamagingWeather::
 	printfromtable gSandStormHailDmgStringIds
 	waitmessage B_WAIT_TIME_LONG

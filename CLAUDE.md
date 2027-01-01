@@ -1330,6 +1330,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (was half) heals 35 / 50 / 65 % (params changed), cures any status, Def and Sp.Def -1 (LEAD LINED: no drop); no more poison.
   Descriptions rewritten. Tests: test/battle/hold_effect/ashen_radioactive.c (11) + the LEAD LINED ones in ashen_signatures.c;
   `make check TESTS="Ashen"` 103 pass.
+- Done: CONTAMINATED ZONES (Jan 2027, src/ashen_zones.c, include/ashen_zones.h). A battle on THE CORE, the FURNACE TUNNELS,
+  the SUNKEN INTAKE, the COOLING STACK (both floors) or MIREWOOD is a RADIATION zone; on FLOODGATE ROAD or in the BRINEWORKS an
+  ACID RAIN zone, only while it rains in the battle. AshenBattleZoneInit (CB2_InitBattle; off in link / recorded / Frontier)
+  picks it; FIRST_TURN_EVENTS_ASHEN_ZONE (battle_main.c) announces it ("The air here is thick with radiation!" / "The rain
+  here is laced with acid!"); ENDTURN_ASHEN_ZONE (battle_end_turn.c, right after weather damage) takes 1/16 max HP from each
+  POKeMON that isn't immune: Poison / Steel types, MAGIC GUARD, underground / underwater, plus LEAD LINED (radiation) or
+  OVERCOAT / SAFETY GOGGLES (acid rain). The battle FIELD info (START) lists RADIATION / ACID RAIN. gAshenZoneForce (IWRAM,
+  1 + zone) forces a zone for tests / the harness. Tests test/battle/ashen_zones.c. Headless: Furnace Tunnels wild battle
+  (message, Mewtwo 342 -> 321, Poison Zubat untouched).
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)

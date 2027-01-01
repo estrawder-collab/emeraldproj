@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_zones.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
@@ -188,6 +189,26 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
     }
 
     return effect;
+}
+
+// Ashen Requiem: CONTAMINATED ZONES (src/ashen_zones.c): radiation on the Core's maps, acid rain on the canal and in the
+// Brineworks while it rains. Each POKeMON that isn't immune loses 1/16 max HP at the end of the turn.
+static bool32 HandleEndTurnAshenZone(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    u32 zone = AshenBattleZoneActive();
+
+    if (zone == ASHEN_ZONE_NONE)
+    {
+        gBattleStruct->eventState.endTurnBattler = 0;
+        gBattleStruct->eventState.endTurn++;
+        return FALSE;
+    }
+    gBattleStruct->eventState.endTurnBattler++;
+    if (!IsBattlerPresent(battler) || !AshenZoneHurts(battler, cv->abilities[battler], cv->holdEffects[battler]))
+        return FALSE;
+    SetPassiveDamageAmount(battler, max(1, GetNonDynamaxMaxHP(battler) / 16));
+    BattleScriptCall(zone == ASHEN_ZONE_RADIATION ? BattleScript_AshenZoneRadiation : BattleScript_AshenZoneAcidRain);
+    return TRUE;
 }
 
 static bool32 HandleEndTurnSendOutReplacements(struct BattleCalcValues *cv, enum BattlerId battler)
@@ -1577,6 +1598,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_VARIOUS] = HandleEndTurnVarious,
     [ENDTURN_WEATHER] = HandleEndTurnWeather,
     [ENDTURN_WEATHER_DAMAGE] = HandleEndTurnWeatherDamage,
+    [ENDTURN_ASHEN_ZONE] = HandleEndTurnAshenZone,
     [ENDTURN_SEND_OUT_REPLACEMENTS_1] = HandleEndTurnSendOutReplacements,
     [ENDTURN_AFFECTION] = HandleEndTurnAffection,
     [ENDTURN_FUTURE_SIGHT] = HandleEndTurnFutureSight,
