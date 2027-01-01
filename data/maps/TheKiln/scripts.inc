@@ -66,6 +66,8 @@ TheKiln_EventScript_WorkerAfter::
 	end
 
 TheKiln_EventScript_OldMan::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, TheKiln_EventScript_OldManAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, TheKiln_EventScript_OldMan_Burn  @ requiem
 	goto_if_set FLAG_REQUIEM_SEAL, TheKiln_EventScript_OldMan_Seal  @ requiem
 	msgbox TheKiln_Text_OldMan, MSGBOX_NPC
@@ -864,3 +866,16 @@ TheKiln_Text_HallSign_TheKiln_Hall:
 	.string "lose.$"
 
 @ <<< hallsign
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+TheKiln_EventScript_OldManAshfall::
+	msgbox TheKiln_Text_OldManAshfall, MSGBOX_NPC
+	end
+
+TheKiln_Text_OldManAshfall:
+	.string "OLD MAN: The foundry's dark\n"
+	.string "tonight. Nobody works the night\l"
+	.string "shift on ASHFALL night. Not\l"
+	.string "since.$"
+
+@ <<< ashfall

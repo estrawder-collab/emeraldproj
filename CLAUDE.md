@@ -1612,6 +1612,19 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Shinx, Swablu, Phantump) never change (test "Ashen wild night"). Pokedex AREA page: keeps the no-time layout
   (ASHEN_AREA_TIMES FALSE in pokedex_area_screen.c) and counts a map if the species is on ANY of its time lists
   (AshenMapHasSpeciesAnyTime). add_species.py skips *_Night entries. Headless: Old Highway DexNav by day vs night.
+- Done: THE ASHFALL VIGIL, yearly event (1 Jan 2027, `tools/ashen/gen_ashfall_day.py`, re-runnable; then check_text.py).
+  The Ashfall's DATE is 12 March (03/12, chosen to match 03:12; ASHEN_ASHFALL_MONTH / _DAY in src/ashen_ashfall_day.c).
+  The check reads the CARTRIDGE clock's date (RtcGetInfo: the phone's / PC's date on an emulator), not the game's local
+  clock (days since the save began); a clock error = no vigil. Specials AshenAshfallDay (VAR_RESULT), AshenAshfallGiftDue /
+  AshenAshfallGiftMark (year tag = two-digit year + 1 in VAR_ASHEN_TOGGLES bits 9-15). On the day: 4 candles each by the
+  SALTGATE fountain lawn, the OLD QUARTER forecourt beds, the LANTERNROW crater rim, OLD CINDERHALL's plaque bed
+  (LOCALID_ASHFALL_CANDLE_<MAP>_n, per-map free FLAG_TEMP set on transition: Saltgate 14, Old Quarter 11, Lanternrow 11,
+  Old Cinderhall 16); CANDLE-WARDEN MARTA (Saltgate 24,27, same flag) gives a SACRED ASH once a real year; the newsboys cry
+  the MEMORIAL EDITION (hook in ashen_news.inc; gen_outbreak_news.py writes it too); 12 townsfolk say a line for the day
+  (two `@ ashfall` lines after their entry label: Saltgate dockworker, Rustline old woman, Gardenshade gardener, Kiln old
+  man, Lanternrow lantern seller, Brineworks old hand, Old Quarter bell-ringer + sister, Hollow Road mourner, Skyway boy,
+  Spire old couple, Core survivor). Harness: poke gAshenAshfallForce 1 (IWRAM) = any day is the day. Headless: off/on,
+  Marta's gift and repeat, newsboy, bell-ringer.
 - Tester kit BUILD 49 (1 Jan 2027) = release ROM of commit 119f4d29 (SHA-1 a7b15b53a410d703252585d7c8b33d4120ec3eb3):
   Build 48 + the menu-icon fix, the Breeders' Preserve and its six species, Rock Smash loot, Hetty's seam, PICK THREE,
   INVERSE, item descriptions, type icons, trainer slides, trainer pools. Patch 26,683,405 bytes (make_bps.py with the real

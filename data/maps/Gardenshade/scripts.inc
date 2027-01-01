@@ -76,6 +76,8 @@ Gardenshade_EventScript_Dawson::
 
 @ ---------------- people ----------------
 Gardenshade_EventScript_Gardener::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, Gardenshade_EventScript_GardenerAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, Gardenshade_EventScript_Gardener_Burn  @ requiem
 	goto_if_set FLAG_REQUIEM_SEAL, Gardenshade_EventScript_Gardener_Seal  @ requiem
 	msgbox Gardenshade_Text_Gardener, MSGBOX_NPC
@@ -1354,3 +1356,15 @@ Gardenshade_Text_HallSign_Gardenshade_Hall:
 	.string "the grove's growers.$"
 
 @ <<< hallsign
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+Gardenshade_EventScript_GardenerAshfall::
+	msgbox Gardenshade_Text_GardenerAshfall, MSGBOX_NPC
+	end
+
+Gardenshade_Text_GardenerAshfall:
+	.string "GARDENER: We plant something\n"
+	.string "every year today. Something has\l"
+	.string "to come up out of all that ash.$"
+
+@ <<< ashfall

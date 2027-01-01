@@ -176,6 +176,8 @@ TheCore_EventScript_Ashe::
 	end
 
 TheCore_EventScript_Survivor::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, TheCore_EventScript_SurvivorAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, TheCore_EventScript_Survivor_Burn  @ requiem
 	goto_if_set FLAG_REQUIEM_SEAL, TheCore_EventScript_Survivor_Seal  @ requiem
 	msgbox TheCore_Text_Survivor, MSGBOX_NPC
@@ -649,3 +651,15 @@ TheCore_Text_TitanNo:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}You back away. It watches you go.$"
 
 @ <<< raid
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+TheCore_EventScript_SurvivorAshfall::
+	msgbox TheCore_Text_SurvivorAshfall, MSGBOX_NPC
+	end
+
+TheCore_Text_SurvivorAshfall:
+	.string "SURVIVOR: I come up here on the\n"
+	.string "day. I read the names until the\l"
+	.string "sun comes up.$"
+
+@ <<< ashfall

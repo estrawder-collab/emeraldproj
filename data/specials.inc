@@ -233,6 +233,9 @@ gSpecials::
 	def_special AshenDustStormNow
 	def_special AshenThunderNow
 	def_special AshenIsNightNow
+	def_special AshenAshfallDay
+	def_special AshenAshfallGiftDue
+	def_special AshenAshfallGiftMark
 	def_special AshenIsTextInstant
 	def_special AshenHarnessStarterOnly
 	def_special AshenBugContestStart

@@ -21,6 +21,8 @@ HollowRoad_EventScript_Billy::
 	end
 
 HollowRoad_EventScript_Mourner::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, HollowRoad_EventScript_MournerAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, HollowRoad_EventScript_Mourner_Burn  @ requiem
 	goto_if_set FLAG_REQUIEM_SEAL, HollowRoad_EventScript_Mourner_Seal  @ requiem
 	msgbox HollowRoad_Text_Mourner, MSGBOX_NPC
@@ -674,3 +676,15 @@ HollowRoad_Text_MegaStone:
 	.string "funerals.”$"
 
 @ <<< megastones
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+HollowRoad_EventScript_MournerAshfall::
+	msgbox HollowRoad_Text_MournerAshfall, MSGBOX_NPC
+	end
+
+HollowRoad_Text_MournerAshfall:
+	.string "MOURNER: It's today. The night of\n"
+	.string "the ASHFALL. I'll walk on to the\l"
+	.string "OLD QUARTER and light my candle.$"
+
+@ <<< ashfall

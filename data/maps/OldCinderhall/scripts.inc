@@ -9,6 +9,7 @@ OldCinderhall_MapScripts::
 	.byte 0
 
 OldCinderhall_OnTransition:
+	call OldCinderhall_OnTransitionAshfall
 	call OldCinderhall_OnTransitionRebuild
 	call OldCinderhall_OnTransitionWanted
 	setflag FLAG_HIDE_CINDER_BURN
@@ -1149,3 +1150,14 @@ OldCinderhall_EventScript_RebuildAttendantText:
 	.string "always be awake for them.$"
 
 @ <<< rebuild
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+OldCinderhall_OnTransitionAshfall::
+	setflag FLAG_TEMP_16
+	special AshenAshfallDay
+	goto_if_eq VAR_RESULT, FALSE, OldCinderhall_OnTransitionAshfallEnd
+	clearflag FLAG_TEMP_16
+OldCinderhall_OnTransitionAshfallEnd::
+	return
+
+@ <<< ashfall

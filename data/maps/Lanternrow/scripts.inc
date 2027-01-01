@@ -6,6 +6,7 @@ Lanternrow_MapScripts::
 
 @ The herald and Corin are already preaching in the square when you walk in, so they don't pop in at the trigger.
 Lanternrow_OnTransition:
+	call Lanternrow_OnTransitionAshfall
 	call Lanternrow_OnTransitionGhost
 	call Lanternrow_OnTransitionToy
 	call Lanternrow_OnTransitionSiren
@@ -84,6 +85,8 @@ Lanternrow_EventScript_WrenAfterReading::
 	end
 
 Lanternrow_EventScript_LanternSeller::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, Lanternrow_EventScript_LanternSellerAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, Lanternrow_EventScript_LanternSeller_Burn  @ requiem
 	goto_if_set FLAG_REQUIEM_SEAL, Lanternrow_EventScript_LanternSeller_Seal  @ requiem
 	msgbox Lanternrow_Text_LanternSeller, MSGBOX_NPC
@@ -2026,3 +2029,24 @@ Lanternrow_Text_InesSafariAfter:
 	.string "to remember this part too.$"
 
 @ <<< safari
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+Lanternrow_OnTransitionAshfall::
+	setflag FLAG_TEMP_11
+	special AshenAshfallDay
+	goto_if_eq VAR_RESULT, FALSE, Lanternrow_OnTransitionAshfallEnd
+	clearflag FLAG_TEMP_11
+Lanternrow_OnTransitionAshfallEnd::
+	return
+
+Lanternrow_EventScript_LanternSellerAshfall::
+	msgbox Lanternrow_Text_LanternSellerAshfall, MSGBOX_NPC
+	end
+
+Lanternrow_Text_LanternSellerAshfall:
+	.string "LANTERN SELLER: Sold out by noon,\n"
+	.string "same as every year. Everyone puts\l"
+	.string "a lantern in the window on\l"
+	.string "ASHFALL night.$"
+
+@ <<< ashfall

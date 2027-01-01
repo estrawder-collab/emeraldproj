@@ -70,6 +70,8 @@ Skyway_EventScript_Woman::
 	end
 
 Skyway_EventScript_Boy::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, Skyway_EventScript_BoyAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, Skyway_EventScript_Boy_Burn  @ requiem
 	goto_if_set FLAG_REQUIEM_SEAL, Skyway_EventScript_Boy_Seal  @ requiem
 	msgbox Skyway_Text_Boy, MSGBOX_NPC
@@ -1036,3 +1038,16 @@ Skyway_Text_HallSign_Skyway_Hall:
 	.string "whoever climbed up for the view.$"
 
 @ <<< hallsign
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+Skyway_EventScript_BoyAshfall::
+	msgbox Skyway_Text_BoyAshfall, MSGBOX_NPC
+	end
+
+Skyway_Text_BoyAshfall:
+	.string "BOY: Mom says I was a baby that\n"
+	.string "night. We tie a white rag to the\l"
+	.string "pylon every year, so the ones who\l"
+	.string "didn't come home can find it.$"
+
+@ <<< ashfall

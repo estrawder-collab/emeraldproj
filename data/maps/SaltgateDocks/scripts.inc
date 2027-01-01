@@ -108,6 +108,8 @@ SaltgateDocks_EventScript_IlseAfterBadge::
 	end
 
 SaltgateDocks_EventScript_Dockworker::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, SaltgateDocks_EventScript_DockworkerAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, SaltgateDocks_EventScript_Dockworker_Burn  @ requiem
 	goto_if_set FLAG_REQUIEM_SEAL, SaltgateDocks_EventScript_Dockworker_Seal  @ requiem
 	msgbox SaltgateDocks_Text_Dockworker, MSGBOX_NPC
@@ -577,6 +579,7 @@ SaltgateDocks_EventScript_ShuttleStop::
 
 @ >>> strays (tools/ashen/gen_strays.py)
 SaltgateDocks_OnTransitionStrays::
+	call SaltgateDocks_OnTransitionAshfall
 	call SaltgateDocks_OnTransitionMarket
 	call SaltgateDocks_OnTransitionBand
 	setvar VAR_0x8004, 0
@@ -2351,3 +2354,82 @@ SaltgateDocks_Text_HawserRumour30:
 	.string "never minds you.$"
 
 @ <<< newcomers
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+SaltgateDocks_OnTransitionAshfall::
+	setflag FLAG_TEMP_14
+	special AshenAshfallDay
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_OnTransitionAshfallEnd
+	clearflag FLAG_TEMP_14
+SaltgateDocks_OnTransitionAshfallEnd::
+	return
+
+SaltgateDocks_EventScript_AshfallWarden::
+	lock
+	faceplayer
+	special AshenAshfallGiftDue
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_AshfallWardenGiven
+	msgbox SaltgateDocks_Text_AshfallWarden, MSGBOX_DEFAULT
+	giveitem ITEM_SACRED_ASH
+	goto_if_eq VAR_RESULT, FALSE, SaltgateDocks_EventScript_AshfallWardenFull
+	special AshenAshfallGiftMark
+	msgbox SaltgateDocks_Text_AshfallWardenAfter, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_AshfallWardenGiven::
+	msgbox SaltgateDocks_Text_AshfallWardenGiven, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_EventScript_AshfallWardenFull::
+	msgbox SaltgateDocks_Text_AshfallWardenFull, MSGBOX_DEFAULT
+	release
+	end
+
+SaltgateDocks_Text_AshfallWarden:
+	.string "CANDLE-WARDEN MARTA: You came\n"
+	.string "down to the fountain. Good.\l"
+	.string "Nobody should keep this night\l"
+	.string "alone.\p"
+	.string "I light the candles every year:\n"
+	.string "here, at the OLD QUARTER, by the\l"
+	.string "crater in LANTERNROW, and up in\l"
+	.string "OLD CINDERHALL once they let us\l"
+	.string "back in.\p"
+	.string "Four hundred and twelve names. I\n"
+	.string "knew nine of them. Take this, for\l"
+	.string "the POKeMON who walked out of the\l"
+	.string "ash with us.$"
+
+SaltgateDocks_Text_AshfallWardenAfter:
+	.string "MARTA: SACRED ASH. They say it\n"
+	.string "came from a bird that flies over\l"
+	.string "burned places and brings them\l"
+	.string "back.\p"
+	.string "Come again next year, if you're\n"
+	.string "passing. I'll be here.$"
+
+SaltgateDocks_Text_AshfallWardenGiven:
+	.string "MARTA: The candles burn till\n"
+	.string "morning. Go and see the others,\l"
+	.string "if you can. Stand a minute at\l"
+	.string "each.$"
+
+SaltgateDocks_Text_AshfallWardenFull:
+	.string "MARTA: Your bag's too full to\n"
+	.string "carry it. Make a little room and\l"
+	.string "come back tonight.$"
+
+SaltgateDocks_EventScript_DockworkerAshfall::
+	msgbox SaltgateDocks_Text_DockworkerAshfall, MSGBOX_NPC
+	end
+
+SaltgateDocks_Text_DockworkerAshfall:
+	.string "DOCKWORKER: Every ship in the\n"
+	.string "harbour sounds its horn at 03:12\l"
+	.string "tonight. One long blast. You can\l"
+	.string "hear it all the way up the rail\l"
+	.string "bridge.$"
+
+@ <<< ashfall

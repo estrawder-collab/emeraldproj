@@ -14,7 +14,10 @@ def main():
     for m, t in SPOTS:
         gl.place(m, 'LOCALID_NEWSBOY_' + gl.re.sub(r'(?<!^)([A-Z])', r'_\1', m).upper(), 'OBJ_EVENT_GFX_BOY_2', t, 'EventScript_AshenNewsboy')
     s = '@ Ashen Requiem: PRESS NEWSBOYS (tools/ashen/gen_outbreak_news.py).\n\n'
-    s += 'EventScript_AshenNewsboy::\n\tlock\n\tfaceplayer\n\tspecial AshenOutbreakBuffer\n'
+    s += 'EventScript_AshenNewsboy::\n\tlock\n\tfaceplayer\n'
+    # 1 Jan 2027: on 12 March the memorial edition (gen_ashfall_day.py writes AshenNews_Ashfall)
+    s += '\tspecial AshenAshfallDay\n\tgoto_if_eq VAR_RESULT, TRUE, AshenNews_Ashfall\n'
+    s += '\tspecial AshenOutbreakBuffer\n'
     s += '\tgoto_if_eq VAR_RESULT, FALSE, AshenNews_Quiet\n\tmsgbox AshenNews_Text_Swarm, MSGBOX_DEFAULT\n\tgoto AshenNews_Code\n\n'
     s += 'AshenNews_Quiet::\n\tmsgbox AshenNews_Text_Quiet, MSGBOX_DEFAULT\n'
     # round 22: page four's HALCYON NET code (src/ashen_daily_code.c)

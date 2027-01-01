@@ -3,6 +3,8 @@
 EventScript_AshenNewsboy::
 	lock
 	faceplayer
+	special AshenAshfallDay
+	goto_if_eq VAR_RESULT, TRUE, AshenNews_Ashfall
 	special AshenOutbreakBuffer
 	goto_if_eq VAR_RESULT, FALSE, AshenNews_Quiet
 	msgbox AshenNews_Text_Swarm, MSGBOX_DEFAULT

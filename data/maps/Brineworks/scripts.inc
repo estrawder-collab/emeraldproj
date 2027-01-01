@@ -169,6 +169,8 @@ Brineworks_EventScript_Kid::
 	end
 
 Brineworks_EventScript_OldHand::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, Brineworks_EventScript_OldHandAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, Brineworks_EventScript_OldHand_Burn2  @ requiem2
 	goto_if_set FLAG_REQUIEM_SEAL, Brineworks_EventScript_OldHand_Seal2  @ requiem2
 	msgbox Brineworks_Text_OldHand, MSGBOX_NPC
@@ -1455,3 +1457,16 @@ Brineworks_Text_HallSign_Brineworks_Hall:
 	.string "referee.$"
 
 @ <<< hallsign
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+Brineworks_EventScript_OldHandAshfall::
+	msgbox Brineworks_Text_OldHandAshfall, MSGBOX_NPC
+	end
+
+Brineworks_Text_OldHandAshfall:
+	.string "OLD HAND: The plant stops its\n"
+	.string "pumps for a minute tonight. Every\l"
+	.string "year. The quiet is louder than\l"
+	.string "the noise ever was.$"
+
+@ <<< ashfall

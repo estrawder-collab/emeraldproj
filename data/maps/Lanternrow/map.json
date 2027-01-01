@@ -240,6 +240,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EventScript_AshenNewsboy",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ASHFALL_CANDLE_LANTERNROW_1",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CANDLE",
+      "x": 32,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenAshfallCandle",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_ASHFALL_CANDLE_LANTERNROW_2",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CANDLE",
+      "x": 37,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenAshfallCandle",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_ASHFALL_CANDLE_LANTERNROW_3",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CANDLE",
+      "x": 33,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenAshfallCandle",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_ASHFALL_CANDLE_LANTERNROW_4",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CANDLE",
+      "x": 35,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenAshfallCandle",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [

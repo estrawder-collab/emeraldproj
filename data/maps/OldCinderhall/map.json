@@ -496,6 +496,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OldCinderhall_EventScript_RebuildAttendant",
       "flag": "FLAG_TEMP_15"
+    },
+    {
+      "local_id": "LOCALID_ASHFALL_CANDLE_OLD_CINDERHALL_1",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CANDLE",
+      "x": 14,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenAshfallCandle",
+      "flag": "FLAG_TEMP_16"
+    },
+    {
+      "local_id": "LOCALID_ASHFALL_CANDLE_OLD_CINDERHALL_2",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CANDLE",
+      "x": 17,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenAshfallCandle",
+      "flag": "FLAG_TEMP_16"
+    },
+    {
+      "local_id": "LOCALID_ASHFALL_CANDLE_OLD_CINDERHALL_3",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CANDLE",
+      "x": 14,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenAshfallCandle",
+      "flag": "FLAG_TEMP_16"
+    },
+    {
+      "local_id": "LOCALID_ASHFALL_CANDLE_OLD_CINDERHALL_4",
+      "graphics_id": "OBJ_EVENT_GFX_ASHEN_CANDLE",
+      "x": 17,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EventScript_AshenAshfallCandle",
+      "flag": "FLAG_TEMP_16"
     }
   ],
   "warp_events": [

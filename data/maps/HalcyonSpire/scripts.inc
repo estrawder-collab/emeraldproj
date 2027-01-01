@@ -154,6 +154,8 @@ HalcyonSpire_EventScript_WomanAfter::
 	end
 
 HalcyonSpire_EventScript_OldCoupleM::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, HalcyonSpire_EventScript_OldCoupleMAshfall @ ashfall
 	msgbox HalcyonSpire_Text_OldCoupleM, MSGBOX_NPC
 	end
 
@@ -1177,3 +1179,15 @@ HalcyonSpire_Text_HallSign_HalcyonSpire_Hall:
 	.string "you say.$"
 
 @ <<< hallsign
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+HalcyonSpire_EventScript_OldCoupleMAshfall::
+	msgbox HalcyonSpire_Text_OldCoupleMAshfall, MSGBOX_NPC
+	end
+
+HalcyonSpire_Text_OldCoupleMAshfall:
+	.string "We come up from the KILN for this\n"
+	.string "every year. HALCYON never marked\l"
+	.string "the day. So we do.$"
+
+@ <<< ashfall

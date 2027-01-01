@@ -29,6 +29,8 @@ OldQuarter_EventScript_EastRoadClosed::
 	end
 
 OldQuarter_EventScript_Nun::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, OldQuarter_EventScript_NunAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, OldQuarter_EventScript_Nun_Burn  @ requiem
 	goto_if_set FLAG_REQUIEM_SEAL, OldQuarter_EventScript_Nun_Seal  @ requiem
 	msgbox OldQuarter_Text_Nun, MSGBOX_NPC
@@ -298,6 +300,7 @@ OldQuarter_Text_LetterPlain:
 
 @ >>> toys (tools/ashen/gen_strays.py)
 OldQuarter_OnTransitionToy::
+	call OldQuarter_OnTransitionAshfall
 	call OldQuarter_OnTransitionGhost
 	call OldQuarter_OnTransitionBand
 	call OldQuarter_OnTransitionSiren
@@ -1708,3 +1711,34 @@ OldQuarter_Text_HallSign_OldQuarter_Hall:
 	.string "people who keep them lit.$"
 
 @ <<< hallsign
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+OldQuarter_OnTransitionAshfall::
+	setflag FLAG_TEMP_11
+	special AshenAshfallDay
+	goto_if_eq VAR_RESULT, FALSE, OldQuarter_OnTransitionAshfallEnd
+	clearflag FLAG_TEMP_11
+OldQuarter_OnTransitionAshfallEnd::
+	return
+
+OldQuarter_EventScript_Tf2BellringerAshfall::
+	msgbox OldQuarter_Text_Tf2BellringerAshfall, MSGBOX_NPC
+	end
+
+OldQuarter_Text_Tf2BellringerAshfall:
+	.string "BELL-RINGER: It's today. I'll\n"
+	.string "ring them at 03:12 tonight, same\l"
+	.string "as every year. Stand in the\l"
+	.string "street with us, if you're up.$"
+
+OldQuarter_EventScript_NunAshfall::
+	msgbox OldQuarter_Text_NunAshfall, MSGBOX_NPC
+	end
+
+OldQuarter_Text_NunAshfall:
+	.string "SISTER: Four hundred and twelve\n"
+	.string "candles in the forecourt tonight,\l"
+	.string "one for every name. Nobody has to\l"
+	.string "say why they came.$"
+
+@ <<< ashfall

@@ -86,6 +86,8 @@ Rustline_EventScript_RailWorker::
 	end
 
 Rustline_EventScript_OldWoman::
+	special AshenAshfallDay @ ashfall
+	goto_if_eq VAR_RESULT, TRUE, Rustline_EventScript_OldWomanAshfall @ ashfall
 	goto_if_set FLAG_REQUIEM_BURN, Rustline_EventScript_OldWoman_Burn  @ requiem
 	goto_if_set FLAG_REQUIEM_SEAL, Rustline_EventScript_OldWoman_Seal  @ requiem
 	msgbox Rustline_Text_OldWoman, MSGBOX_NPC
@@ -1369,3 +1371,16 @@ Rustline_Text_TreasureScrap:
 	.string "BOX on its island.$"
 
 @ <<< treasure
+
+@ >>> ashfall (tools/ashen/gen_strays.py)
+Rustline_EventScript_OldWomanAshfall::
+	msgbox Rustline_Text_OldWomanAshfall, MSGBOX_NPC
+	end
+
+Rustline_Text_OldWomanAshfall:
+	.string "OLD WOMAN: The shuttle whistle\n"
+	.string "used to blow at midnight. Tonight\l"
+	.string "we stand on the platform at 03:12\l"
+	.string "and nobody says a word.$"
+
+@ <<< ashfall
