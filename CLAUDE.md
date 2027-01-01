@@ -1600,6 +1600,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   lines), changelog Build 48 section, guide, START HERE. Kit folder /home/claude/kit49. Sent to the owner (v71 = dev ROM).
   BUG IN IT (found 30 Dec, fixed in f54e3e21): a Cinderhall species' menu icon (party, PC, team sheet) stops the dev ROM
   on a decompress error and is garbage in the release ROM (see 1.18 FEATURES below). Rebuild the kit.
+- Tester kit BUILD 49 (1 Jan 2027) = release ROM of commit 119f4d29 (SHA-1 a7b15b53a410d703252585d7c8b33d4120ec3eb3):
+  Build 48 + the menu-icon fix, the Breeders' Preserve and its six species, Rock Smash loot, Hetty's seam, PICK THREE,
+  INVERSE, item descriptions, type icons, trainer slides, trainer pools. Patch 26,683,405 bytes (make_bps.py with the real
+  clean base, round trip OK; the base is in /mnt/user-data/attachments/.../13648db3-Pokemon_-_Emerald_Version_USA__Europe.gba).
+  AshenReport.lua "Build 49"; kitcheck mGBA 0.10.2: report right, field check FAIL only because dale.sav is postgame.
+  Checked on the release ROM: a 30 Dec save loads, BOLLERMIT / SAPLYNX icons draw in the party menu. Checklist 473 lines
+  (12 new), changelog Build 49 section, guide (Build 49, Preserve), START HERE. Kit folder /home/claude/kit50.
 - Done: 1.18 FEATURES (30 Dec 2026). The owner kept Battle Info OFF. ROCK SMASH LOOT: OW_ROCK_SMASH_ITEMS GEN_4, chance
   25%, our table in src/data/rock_smash_items.h (Hard Stone, Revive, Charcoal, Heart Scale, Max Ether, Dim Ash Candy, Star
   Piece, Nugget); `tools/ashen/gen_slag.py` (re-runnable) puts 11 slag lumps (breakable rocks, no flag: back on every load)
