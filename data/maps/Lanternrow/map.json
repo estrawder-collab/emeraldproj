@@ -339,6 +339,24 @@
     {
       "type": "trigger",
       "x": 37,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "15",
+      "script": "Lanternrow_EventScript_CorinScene"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 3,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "15",
+      "script": "Lanternrow_EventScript_CorinScene"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
       "y": 4,
       "elevation": 3,
       "var": "VAR_ASHEN_STORY",
@@ -470,6 +488,15 @@
       "var": "VAR_ASHEN_STORY",
       "var_value": "15",
       "script": "Lanternrow_EventScript_CorinScene"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 3,
+      "elevation": 3,
+      "var": "VAR_BRINE_ROAD_STATE",
+      "var_value": "0",
+      "script": "Lanternrow_EventScript_WestGate"
     },
     {
       "type": "trigger",

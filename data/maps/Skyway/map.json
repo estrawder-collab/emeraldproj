@@ -278,6 +278,24 @@
     {
       "type": "trigger",
       "x": 1,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "26",
+      "script": "Skyway_EventScript_ArrivalScene"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_ASHEN_STORY",
+      "var_value": "26",
+      "script": "Skyway_EventScript_ArrivalScene"
+    },
+    {
+      "type": "trigger",
+      "x": 1,
       "y": 6,
       "elevation": 3,
       "var": "VAR_ASHEN_STORY",

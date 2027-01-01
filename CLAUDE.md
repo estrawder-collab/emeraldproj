@@ -2478,6 +2478,10 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   sprite, trainer card, battle back picture + throw. Not checked: the registered (SELECT) path, bike/surf/fishing in play.
 - `gen_cine_riders.py [--preview out.png]` — intro / credits bike riders with the lantern glow, scene_2/player.pal and the
   two Town Map head icons (see ROUND 41). Run from the repo root.
+- `check_roadblocks.py` — every coord-trigger group (story scenes, roadblocks) that can be walked round. Jan 2027 fixes (playtest:
+  Glassfields slag roadblock skipped by going above/below): Glassfields 4,6-13, Rustline west checkpoint 2,6-10, the eviction scene
+  = all of row 17, Lanternrow west gate + 1,3, Corin scene + 37,3 / 37,19, Skyway arrival + 1,11-12, Brineworks arrival + 37,4-7.
+  Map generators that rewrite these maps' coord events drop them: re-run it after one. Remaining findings are fine (listed at its top).
 - `check_maps.py` — run from repo root: FRLG-only sprites, NPCs on blocked tiles, blocked trainer sight, events off-map.
 - `watch.lua` — BizHawk write watchpoint (logs PC/LR of every write to one address, pauses and savestates
   when the value turns bad). Look PC/LR up in `pokeemerald.map`. BizHawk .State = zip; `Core.bin.zst`
