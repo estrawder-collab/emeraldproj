@@ -1436,6 +1436,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   back / normal.pal / shiny.pal / icon.png and gMon*_<Sym> arrays in the `// >>> ashen forms` block at the end of
   src/data/graphics/pokemon.h. Missing files are PLACEHOLDERS copied from the base species (a real file is never overwritten):
   drop the finished art in and rebuild. No externs (1.18 includes the graphics file from species_info); no species entries yet.
+  REAL ART (1 Jan 2027, owner-approved) for the eight regional forms WEEZING MUK PARASECT SKARMORY LANTURN MAROWAK PORYGON_Z
+  TANGROWTH (cinderhall/ front + back + normal/shiny.pal): `tools/ashen/species/cinderhall_forms/gen_art.py` (re-runnable, src/ =
+  the Retro Diffusion drafts, backs drawn with the front as reference; Marowak's back club hand-painted to the ember club).
+  Still placeholders: grimer / rookidee / tangela / chinchou and the Megas / G-Max forms. Drafts from RD must be read back at
+  8x (the browser pane is DPR 1.5: a 3x capture blends edges into the key colour) and snapped to the output's own colours.
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)
