@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_map_progress.h"
 #include "ashen_field_tools.h"
 #include "main.h"
 #include "text.h"
@@ -60,6 +61,7 @@ enum {
     WIN_MAPSEC_NAME,
     WIN_MAPSEC_NAME_TALL, // For fly destinations with subtitles (just Ever Grande)
     WIN_FLY_TO_WHERE,
+    WIN_ASHEN_PROGRESS,   // Ashen Requiem: name + TRAINERS / ITEMS lines
 };
 
 struct MultiNameFlyDest
@@ -82,6 +84,7 @@ static EWRAM_DATA struct {
 } *sFlyMap = NULL;
 
 static bool32 sDrawFlyDestTextWindow;
+static bool8 sAshenProgressShown;   // Ashen Requiem: WIN_ASHEN_PROGRESS is up
 
 static u8 ProcessRegionMapInput_Full(void);
 static u8 MoveRegionMapCursor_Full(void);
@@ -619,6 +622,15 @@ static const struct WindowTemplate sFlyMapWindowTemplates[] =
         .height = 2,
         .paletteNum = 15,
         .baseBlock = 0x49
+    },
+    [WIN_ASHEN_PROGRESS] = {
+        .bg = 0,
+        .tilemapLeft = 17,
+        .tilemapTop = 13,
+        .width = 12,
+        .height = 6,
+        .paletteNum = 15,
+        .baseBlock = 0x70   // after the frame tiles at 0x65
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -2023,6 +2035,7 @@ void CB2_OpenFlyMap(void)
         sFlyMap->mapSecId = sFlyMap->regionMap.mapSecId;
         StringFill(sFlyMap->nameBuffer, CHAR_SPACE, MAP_NAME_LENGTH);
         sDrawFlyDestTextWindow = TRUE;
+        sAshenProgressShown = FALSE;
         DrawFlyDestTextWindow();
         gMain.state++;
         break;
@@ -2085,11 +2098,60 @@ static void SetFlyMapCallback(void callback(void))
     sFlyMap->state = 0;
 }
 
+// Ashen Requiem: AREA PROGRESS. Prints the section's name with its TRAINERS / ITEMS counts into `win` (12x6 tiles).
+void AshenPrintMapProgressWindow(u8 win, const u8 *name, const u8 *caught, const u8 *trainers, const u8 *items)
+{
+    static const u8 sColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+    u32 y = 17;
+
+    FillWindowPixelBuffer(win, PIXEL_FILL(1));
+    AddTextPrinterParameterized(win, FONT_NORMAL, name, 0, 1, 0, NULL);
+    if (caught[0] != EOS)
+    {
+        AddTextPrinterParameterized3(win, FONT_SMALL, 2, y, sColors, TEXT_SKIP_DRAW, caught);
+        y += 10;
+    }
+    if (trainers[0] != EOS)
+    {
+        AddTextPrinterParameterized3(win, FONT_SMALL, 2, y, sColors, TEXT_SKIP_DRAW, trainers);
+        y += 10;
+    }
+    if (items[0] != EOS)
+        AddTextPrinterParameterized3(win, FONT_SMALL, 2, y, sColors, TEXT_SKIP_DRAW, items);
+    CopyWindowToVram(win, COPYWIN_GFX);
+}
+
+static bool32 AshenTryDrawFlyProgress(void)
+{
+    u8 caught[24], trainers[24], items[24];
+
+    if (sAshenProgressShown)
+    {
+        ClearStdWindowAndFrameToTransparent(WIN_ASHEN_PROGRESS, FALSE);
+        DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME, FALSE, 101, 13);
+        sAshenProgressShown = FALSE;
+        sDrawFlyDestTextWindow = FALSE;
+    }
+    if (sFlyMap->regionMap.mapSecType <= MAPSECTYPE_NONE || sFlyMap->regionMap.mapSecType >= NUM_MAPSEC_TYPES
+     || !AshenBufferMapProgressLines(sFlyMap->regionMap.mapSecId, caught, trainers, items))
+        return FALSE;
+    ClearStdWindowAndFrameToTransparent(sDrawFlyDestTextWindow == TRUE ? WIN_MAPSEC_NAME_TALL : WIN_MAPSEC_NAME, FALSE);
+    DrawStdFrameWithCustomTileAndPalette(WIN_ASHEN_PROGRESS, FALSE, 101, 13);
+    AshenPrintMapProgressWindow(WIN_ASHEN_PROGRESS, sFlyMap->regionMap.mapSecName, caught, trainers, items);
+    ScheduleBgCopyTilemapToVram(0);
+    sAshenProgressShown = TRUE;
+    sDrawFlyDestTextWindow = FALSE;
+    return TRUE;
+}
+
 static void DrawFlyDestTextWindow(void)
 {
     u16 i;
     bool32 namePrinted;
     const u8 *name;
+
+    if (AshenTryDrawFlyProgress())
+        return;
 
     if (sFlyMap->regionMap.mapSecType > MAPSECTYPE_NONE && sFlyMap->regionMap.mapSecType < NUM_MAPSEC_TYPES)
     {

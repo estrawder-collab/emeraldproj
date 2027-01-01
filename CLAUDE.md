@@ -1610,7 +1610,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   HERE. Kit folder /home/claude/kit51. Lampent's HGSS EVO page shows both ways (Lv 40, Dusk Stone).
 - Done: HGSS POKEDEX + LONGER ENTRIES (1 Jan 2027). POKEDEX_PLUS_HGSS TRUE (include/config/pokedex_plus_hgss.h): pages INFO /
   AREA / STATS (base stats, abilities, every move: level, egg, TM, tutor; Up/Down) / EVO (each evolution with its method) /
-  CRY / SIZE; STATS and EVO open only for a caught species. The list, the national-from-the-start hook, list wrap and the
+  CRY / SIZE; every page opens for a seen species too (playtest, 1 Jan 2027: a seen-only one stopped on AREA; the gates in
+  pokedex_area_screen.c, pokedex_plus_hgss.c and pokedex.c's cry screen are lifted, the STATS page dims what isn't known). The list, the national-from-the-start hook, list wrap and the
   AREA page's where-to-find are still pokedex.c / pokedex_area_screen.c (shared). `tools/ashen/gen_hgss_theme.py` (from git
   REV) = ash colours on graphics/pokedex/hgss/*.pal and LOCAL for HOENN in tileset_interface(_DECA).png. A level-0 move
   (learned on evolving) reads EVO instead of LVL 0 (pokedex_plus_hgss.c). ENTRIES: every note in dex_*_notes.py now fills
@@ -1618,6 +1619,19 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   wrap() writes a species name in mixed case ("Absol") in capitals, because OPTION > NAMES UPPER draws POKeMON names in
   capitals and GetStringWidth measures them that way (the test "Species dex entries fit on Pokedex Screen" caught 225-228 px
   lines, four vanilla forms too: rewrapped by hand). That test passes now.
+- Done: AREA PROGRESS + FIELD SKETCHES (1 Jan 2027). TOWN MAP / FLY MAP: a section with something to count gets a taller
+  box (12x6 tiles at 17,13, WIN_ASHEN_PROGRESS in region_map.c and field_region_map.c) with its name and, in the small font,
+  CAUGHT n/m (species on its wild lists, any time of day, rods and the DexNav row included), TRAINERS n/m (sight and buried
+  trainers) and ITEMS n/m (item balls with an obtained flag, hidden items). `tools/ashen/gen_map_progress.py` writes
+  src/data/ashen_map_progress.h (re-run after adding trainers / items / wild lists); src/ashen_map_progress.c counts with
+  conditions (Burn-only / Seal-only ending casts and tables, postgame maps only from story 39). FIELD NOTES: the REPEL /
+  LURE steps left show beside the map name (or under the meal spot). FIELD SKETCHES (`tools/ashen/gen_sketch.py`):
+  NATURALIST WYNNE in the DOCKERS' HALL (SaltgateDocks_Hall 11,8) asks each day for one Cinderhall kind you've caught
+  (any form, in the party): a prize a day (Rare Candy, PP Up, Nugget, Rare Candy x2, Ability Capsule, Bottle Cap) and
+  extras at 5 / 15 / 30 sketches (Ability Patch, Gold Bottle Cap, Master Ball). VAR_ASHEN_SKETCHES 0x40DE (was the
+  never-read VAR_GIFT_UNUSED_1; no longer cleared with the Mystery Gift vars), FLAG_DAILY_ASHEN_SKETCH 0x93F; SKETCH in the
+  daily list. hl `script 10` = Town Map, `script 100` = fly map. REGRESSION x10 (Build 50 ROM): new game to the Requiem and
+  both postgames, same as x9.
 - Done: THIRD STAGES + FIRST FORMS (1 Jan 2027). Eight species, ids 1626-1633 / No. 1071-1078 (`SPECIES_EGG` 1634), art =
   Retro Diffusion drafts picked by the owner (fronts, then backs from the fronts; backs face up-right like the rest: two
   were mirrored), graphics by safari_kit.py. THIRD STAGES: BOLLERMIT -> CAPSTANCER (Lv 20) -> DERRICLAW (Lv 38, harbour

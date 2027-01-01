@@ -1,6 +1,7 @@
 // Test harness mailbox (debug builds only). The BizHawk script ashen_test.lua writes a command into
 // gAshenHarness; the overworld runs it on the next frame the player is free to move.
 #include "global.h"
+#include "ashen_field_tools.h"
 extern bool8 gAshenScorchedBattle;
 void AshenMakeScorched(struct Pokemon *mon);
 #include "ashen_harness.h"
@@ -45,11 +46,13 @@ extern const u8 EventScript_AshenHarnessMining[];
 extern const u8 EventScript_AshenHarnessGiveItems[];
 extern const u8 EventScript_AshenHarnessLiora[];
 extern const u8 EventScript_AshenHarnessAurel[];
+extern const u8 EventScript_AshenHarnessTownMap[];
 static const u8 *const sAshenHarnessScripts[] = { EventScript_AshenMonTools, EventScript_AshenJournal, EventScript_AshenRadio,
                                                   EventScript_AshenHarnessHatchEgg, EventScript_AshenHarnessPlayCry,
                                                   EventScript_AshenHarnessPier, EventScript_AshenHarnessMining,
                                                   EventScript_AshenHarnessGiveItems, EventScript_AshenHarnessLiora,
-                                                  EventScript_AshenHarnessAurel };
+                                                  EventScript_AshenHarnessAurel,
+                                                  EventScript_AshenHarnessTownMap };
 
 void AshenHarness_Poll(void)
 {
@@ -104,7 +107,9 @@ void AshenHarness_Poll(void)
         PlayNewMapMusic(h->species);
         break;
     case ASHEN_HARNESS_SCRIPT:
-        if (h->item < ARRAY_COUNT(sAshenHarnessScripts))
+        if (h->item == 100)   // hl `script 100`: the fly map (as the SIGNAL FLARE opens it)
+            SetMainCallback2(CB2_AshenOpenFlyMapWithFlare);
+        else if (h->item < ARRAY_COUNT(sAshenHarnessScripts))
         {
             LockPlayerFieldControls();
             ScriptContext_SetupScript(sAshenHarnessScripts[h->item]);

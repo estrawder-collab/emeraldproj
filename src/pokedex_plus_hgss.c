@@ -1474,7 +1474,7 @@ bool32 TrySwitchScreensFromAreaScreen_HGSS(u8 taskId)
         gTasks[taskId].func = Task_LoadInfoScreen;
         break;
     case 2:
-        if (sPokedexListItem->owned)
+        if (TRUE) // Ashen Requiem: every page opens for a seen POKeMON too
             gTasks[taskId].func = Task_LoadStatsScreen;
         else
             PlaySE(SE_FAILURE);
@@ -2150,7 +2150,7 @@ static void Task_HandleStatsScreenInput(u8 taskId)
     }
     if ((JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR)))
     {
-        if (!sPokedexListItem->owned)
+        if (FALSE) // Ashen Requiem: every page opens for a seen POKeMON too
             PlaySE(SE_FAILURE);
         else
         {
@@ -3298,7 +3298,7 @@ static void Task_HandleEvolutionScreenInput(u8 taskId)
     }
     if ((JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR)))
     {
-        if (!sPokedexListItem->owned)
+        if (FALSE) // Ashen Requiem: every page opens for a seen POKeMON too
             PlaySE(SE_FAILURE);
         else
         {

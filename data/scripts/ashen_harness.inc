@@ -87,3 +87,11 @@ EventScript_AshenHarnessAurel::
 	trainerbattle_no_intro TRAINER_CHAMPION_AUREL, EventScript_AshenHarnessPierText
 	releaseall
 	end
+
+@ hl.c `script 10`: the Town Map (AREA PROGRESS); `script 100` opens the fly map from C
+EventScript_AshenHarnessTownMap::
+	lockall
+	special FieldShowRegionMap
+	waitstate
+	releaseall
+	end

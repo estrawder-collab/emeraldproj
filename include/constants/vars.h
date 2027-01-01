@@ -265,6 +265,7 @@
 #define VAR_ASHEN_PW_LEVEL_PERCENT                       0x40DC // Ashen Requiem: password percentlevel: opposing trainer levels +- % (s16)
 #define VAR_GIFT_PICHU_SLOT                              0x40DD
 #define VAR_GIFT_UNUSED_1                                0x40DE // Var is written to, but never read
+#define VAR_ASHEN_SKETCHES                               0x40DE // Ashen Requiem: FIELD SKETCHES (count 0-7, extras 8-10, met 15; VAR_GIFT_UNUSED_1 was never read)
 #define VAR_GIFT_UNUSED_2                                0x40DF // Var is written to, but never read
 #define VAR_GIFT_UNUSED_3                                0x40E0 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_4                                0x40E1 // Var is written to, but never read

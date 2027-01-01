@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/item.h"
 #include "caps.h"
 #include "config/save.h"
 #include "battle_pike.h"
@@ -521,8 +522,25 @@ static void ShowAshenInfoWindow(void)
     ConvertIntToDecimalStringN(gStringVar2, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     StringExpandPlaceholders(gStringVar4, sText_AshenInfoPlayed);
     AddTextPrinterParameterized(sAshenInfoWindowId, FONT_NARROW, gStringVar4, 2, 33, TEXT_SKIP_DRAW, NULL);
-    if (AshenMealShort(gStringVar4)) // the cafe meal and its steps left
-        AddTextPrinterParameterized(sAshenInfoWindowId, FONT_SMALL_NARROW, gStringVar4, 66, 34, TEXT_SKIP_DRAW, NULL);
+    {
+        bool32 meal = AshenMealShort(gStringVar4); // the cafe meal and its steps left
+        u32 spray = VarGet(VAR_REPEL_STEP_COUNT), nameWidth;
+        if (meal)
+            AddTextPrinterParameterized(sAshenInfoWindowId, FONT_SMALL_NARROW, gStringVar4, 66, 34, TEXT_SKIP_DRAW, NULL);
+        // Ashen Requiem: the REPEL (or LURE) and its steps left: beside the map name if it fits, else under the meal's spot
+        if (REPEL_LURE_STEPS(spray) != 0)
+        {
+            p = StringCopy(gStringVar4, IS_LAST_USED_LURE(spray) ? COMPOUND_STRING("LURE ") : COMPOUND_STRING("REPEL "));
+            ConvertIntToDecimalStringN(p, REPEL_LURE_STEPS(spray), STR_CONV_MODE_LEFT_ALIGN, 3);
+            GetMapName(gStringVar3, gMapHeader.regionMapSectionId, 0);
+            nameWidth = GetStringWidth(FONT_NORMAL, gStringVar3, 0);
+            i = 15 * 8 - 2 - GetStringWidth(FONT_SMALL_NARROW, gStringVar4, 0);
+            if (nameWidth + 6 <= i)
+                AddTextPrinterParameterized(sAshenInfoWindowId, FONT_SMALL_NARROW, gStringVar4, i, 2, TEXT_SKIP_DRAW, NULL);
+            else if (!meal)
+                AddTextPrinterParameterized(sAshenInfoWindowId, FONT_SMALL_NARROW, gStringVar4, 66, 34, TEXT_SKIP_DRAW, NULL);
+        }
+    }
     CopyWindowToVram(sAshenInfoWindowId, COPYWIN_GFX);
     ShowAshenObjectiveWindow();
 }
@@ -557,6 +575,7 @@ static const struct AshenDaily sAshenDailies[] = {
     {COMPOUND_STRING("BOUT"),   FLAG_DAILY_ASHEN_CHALLENGE,    21},
     {COMPOUND_STRING("BUGS"),   FLAG_DAILY_ASHEN_BUG,          23},
     {COMPOUND_STRING("RUN"),    FLAG_DAILY_ASHEN_RUN,          16},
+    {COMPOUND_STRING("SKETCH"), FLAG_DAILY_ASHEN_SKETCH,        3},
 };
 
 static void ShowAshenDailyWindow(void)

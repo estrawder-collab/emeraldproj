@@ -294,6 +294,9 @@ gSpecials::
 	def_special AshenGreenSurvey
 	def_special AshenLedgerCount
 	def_special AshenNewcomersCaught
+	def_special AshenSketchToday
+	def_special AshenSketchPartyHas
+	def_special AshenSketchAdd
 	def_special AshenMedalTest
 	def_special AshenMedalCount
 	def_special AshenRematchArm

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "ashen_map_progress.h"
 #include "bg.h"
 #include "event_data.h"
 #include "field_effect.h"
@@ -31,6 +32,7 @@
 enum {
     WIN_MAPSEC_NAME,
     WIN_TITLE,
+    WIN_ASHEN_PROGRESS,   // Ashen Requiem: name + TRAINERS / ITEMS lines
 };
 
 enum {
@@ -45,6 +47,7 @@ static EWRAM_DATA struct {
     u16 state;
 } *sFieldRegionMapHandler = NULL;
 
+static bool8 sAshenTownMapProgressShown;
 static void MCB2_InitRegionMapRegisters(void);
 static void VBCB_FieldUpdateRegionMap(void);
 static void MCB2_FieldUpdateRegionMap(void);
@@ -91,6 +94,15 @@ static const struct WindowTemplate sFieldRegionMapWindowTemplates[] =
         .height = 2,
         .paletteNum = 15,
         .baseBlock = 25
+    },
+    [WIN_ASHEN_PROGRESS] = {
+        .bg = 0,
+        .tilemapLeft = 17,
+        .tilemapTop = 13,
+        .width = 12,
+        .height = 6,
+        .paletteNum = 15,
+        .baseBlock = 50   // after the frame tiles at 0x27
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -159,6 +171,7 @@ static void FieldUpdateRegionMap(void)
         PrintTitleWindowText();
         ScheduleBgCopyTilemapToVram(0);
         DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME, FALSE, 0x27, 0xd);
+        sAshenTownMapProgressShown = FALSE;
         PrintRegionMapSecName();
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         sFieldRegionMapHandler->state++;
@@ -213,8 +226,38 @@ static void FieldUpdateRegionMap(void)
     }
 }
 
+
+
+// Ashen Requiem: AREA PROGRESS. A section with trainers or items to count gets the taller window with its counts.
+static bool32 AshenTownMapProgress(void)
+{
+    u8 caught[24], trainers[24], items[24];
+    bool32 has = sFieldRegionMapHandler->regionMap.mapSecType != MAPSECTYPE_NONE
+              && AshenBufferMapProgressLines(sFieldRegionMapHandler->regionMap.mapSecId, caught, trainers, items);
+
+    if (has && !sAshenTownMapProgressShown)
+    {
+        ClearStdWindowAndFrameToTransparent(WIN_MAPSEC_NAME, FALSE);
+        DrawStdFrameWithCustomTileAndPalette(WIN_ASHEN_PROGRESS, FALSE, 0x27, 0xd);
+    }
+    else if (!has && sAshenTownMapProgressShown)
+    {
+        ClearStdWindowAndFrameToTransparent(WIN_ASHEN_PROGRESS, FALSE);
+        DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME, FALSE, 0x27, 0xd);
+    }
+    sAshenTownMapProgressShown = has;
+    if (has)
+    {
+        AshenPrintMapProgressWindow(WIN_ASHEN_PROGRESS, sFieldRegionMapHandler->regionMap.mapSecName, caught, trainers, items);
+        ScheduleBgCopyTilemapToVram(0);
+    }
+    return has;
+}
+
 static void PrintRegionMapSecName(void)
 {
+    if (AshenTownMapProgress())
+        return;
     if (sFieldRegionMapHandler->regionMap.mapSecType != MAPSECTYPE_NONE)
     {
         FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));

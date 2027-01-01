@@ -993,11 +993,7 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         }
         else if (JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
         {
-            if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(sPokedexAreaScreen->species), FLAG_GET_CAUGHT))
-            {
-                PlaySE(SE_FAILURE);
-                return;
-            }
+            // Ashen Requiem: every page opens for a seen POKeMON too (the STATS page dims what isn't known)
             gTasks[taskId].data[1] = 2;
             PlaySE(SE_DEX_PAGE);
         }

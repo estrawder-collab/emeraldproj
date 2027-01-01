@@ -1604,7 +1604,7 @@
 #define FLAG_DAILY_ASHEN_SEAM                       (DAILY_FLAGS_START + 0x1C) // Ashen Requiem: Hetty's seam = the mining minigame (gen_seam.py)
 #define FLAG_ASHEN_BXPY                             (DAILY_FLAGS_START + 0x1D) // Ashen Requiem: B_FLAG_BXPY (set only during a Bring X Pick Y battle; a daily clear is harmless)
 #define FLAG_ASHEN_INVERSE                          (DAILY_FLAGS_START + 0x1E) // Ashen Requiem: B_FLAG_INVERSE_BATTLE (set only during a CIRCUIT INVERSE run; a daily clear is harmless)
-#define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
+#define FLAG_DAILY_ASHEN_SKETCH                     (DAILY_FLAGS_START + 0x1F) // Ashen Requiem: FIELD SKETCHES, one a day
 #define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
 #define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
 #define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag

@@ -3732,7 +3732,7 @@ void Task_HandleCryScreenInput(u8 taskId)
         if (JOY_NEW(DPAD_RIGHT)
          || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
         {
-            if (!sPokedexListItem->owned)
+            if (!sPokedexListItem->owned && !POKEDEX_PLUS_HGSS) // Ashen Requiem: the HGSS dex opens every page
             {
                 PlaySE(SE_FAILURE);
             }
