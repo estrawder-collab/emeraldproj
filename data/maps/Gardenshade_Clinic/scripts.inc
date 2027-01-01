@@ -5,6 +5,7 @@ Gardenshade_Clinic_MapScripts::
 	.byte 0
 
 Gardenshade_Clinic_OnTransition:
+	call Gardenshade_Clinic_EventScript_ChallengerShow
 	setrespawn HEAL_LOCATION_GARDENSHADE_CLINIC
 	end
 
@@ -55,3 +56,17 @@ Gardenshade_Clinic_Text_PatientSeal2:
 	.string "take grey.$"
 
 @ <<< requiem towns 2
+
+@ >>> champion (tools/ashen/gen_strays.py)
+Gardenshade_Clinic_EventScript_Challenger::
+	setvar VAR_0x8008, 2
+	goto EventScript_AshenChallenger
+
+Gardenshade_Clinic_EventScript_ChallengerShow::
+	setflag FLAG_TEMP_11
+	specialvar VAR_RESULT, AshenChallengerToday
+	goto_if_ne VAR_RESULT, 2, Gardenshade_Clinic_EventScript_ChallengerShowEnd
+	clearflag FLAG_TEMP_11
+Gardenshade_Clinic_EventScript_ChallengerShowEnd::
+	return
+@ <<< champion

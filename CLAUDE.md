@@ -1276,6 +1276,15 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   by one shift; OWEs go through it too). Off when gAshenRematchLevel is armed (rematches, the daily bout), after FLAG_IS_CHAMPION
   and off our map group. Static legendaries / givemon keep their levels. Test test/ashen_scaling.c; headless: BOONE's Lv 6
   Poochyena = Lv 20 Mightyena on BADGES (3 badges), Lv 21 on TEAM.
+- Done: CHAMPION PERKS (Jan 2027, `tools/ashen/gen_champion.py`, re-runnable; src/ashen_champion.c, data/scripts/ashen_champion.inc).
+  Once FLAG_IS_CHAMPION: marts 20% off every buy price (AshenChampionPrice in src/shop.c's five price spots); the nurse heals
+  at once with a CHAMPION greeting (no YES/NO, no machine; EventScript_PkmnCenterNurse_Champion, goto from
+  Common_EventScript_PkmnCenterNurse). From story 39 one leader a day (RTC day % 9: DEX, NADIA, FERN, BRAM, VESPER, WREN,
+  OSRIC, SKYE, MARA) waits in their town's clinic at 12,7 (LOCALID_<MAP>_CHALLENGER, FLAG_TEMP_11 cleared on transition when
+  it's their day) with their rematch team; one win a day (FLAG_DAILY_ASHEN_CHALLENGER 0x920, was FLAG_UNUSED_0x920) pays a
+  prize; the nurse names today's challenger and town. AshenChallengerToday RETURNS its value: `specialvar` stores the
+  function's return, so a void special read through specialvar gives garbage (the bug of the first try).
+  Headless: nurse line + instant heal, Skye in the Skyway clinic, battle, prize, the done line, Ultra Ball 800 -> 640.
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)

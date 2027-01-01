@@ -5,6 +5,7 @@ Rustline_Clinic_MapScripts::
 	.byte 0
 
 Rustline_Clinic_OnTransition:
+	call Rustline_Clinic_EventScript_ChallengerShow
 	setrespawn HEAL_LOCATION_RUSTLINE_CLINIC
 	end
 
@@ -53,3 +54,17 @@ Rustline_Clinic_Text_MechanicSeal2:
 	.string "Still E flat.$"
 
 @ <<< requiem towns 2
+
+@ >>> champion (tools/ashen/gen_strays.py)
+Rustline_Clinic_EventScript_Challenger::
+	setvar VAR_0x8008, 1
+	goto EventScript_AshenChallenger
+
+Rustline_Clinic_EventScript_ChallengerShow::
+	setflag FLAG_TEMP_11
+	specialvar VAR_RESULT, AshenChallengerToday
+	goto_if_ne VAR_RESULT, 1, Rustline_Clinic_EventScript_ChallengerShowEnd
+	clearflag FLAG_TEMP_11
+Rustline_Clinic_EventScript_ChallengerShowEnd::
+	return
+@ <<< champion

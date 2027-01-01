@@ -5,6 +5,7 @@ SaltgateDocks_Clinic_MapScripts::
 	.byte 0
 
 SaltgateDocks_Clinic_OnTransition:
+	call SaltgateDocks_Clinic_EventScript_ChallengerShow
 	setrespawn HEAL_LOCATION_SALTGATE_CLINIC
 	end
 
@@ -83,3 +84,17 @@ SaltgateDocks_Clinic_Text_MotherSeal2:
 	.string "at it till it was gone.$"
 
 @ <<< requiem towns 2
+
+@ >>> champion (tools/ashen/gen_strays.py)
+SaltgateDocks_Clinic_EventScript_Challenger::
+	setvar VAR_0x8008, 0
+	goto EventScript_AshenChallenger
+
+SaltgateDocks_Clinic_EventScript_ChallengerShow::
+	setflag FLAG_TEMP_11
+	specialvar VAR_RESULT, AshenChallengerToday
+	goto_if_ne VAR_RESULT, 0, SaltgateDocks_Clinic_EventScript_ChallengerShowEnd
+	clearflag FLAG_TEMP_11
+SaltgateDocks_Clinic_EventScript_ChallengerShowEnd::
+	return
+@ <<< champion

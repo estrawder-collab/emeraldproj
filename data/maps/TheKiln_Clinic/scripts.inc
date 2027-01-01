@@ -6,6 +6,7 @@ TheKiln_Clinic_MapScripts::
 	.byte 0
 
 TheKiln_Clinic_OnTransition:
+	call TheKiln_Clinic_EventScript_ChallengerShow
 	setrespawn HEAL_LOCATION_THE_KILN_CLINIC
 	call_if_ne VAR_ASHEN_STORY, 12, TheKiln_Clinic_EventScript_HideOfficer
 	end
@@ -183,3 +184,17 @@ TheKiln_Clinic_Text_WorkerSeal2:
 	.string "finally read it.$"
 
 @ <<< requiem towns 2
+
+@ >>> champion (tools/ashen/gen_strays.py)
+TheKiln_Clinic_EventScript_Challenger::
+	setvar VAR_0x8008, 3
+	goto EventScript_AshenChallenger
+
+TheKiln_Clinic_EventScript_ChallengerShow::
+	setflag FLAG_TEMP_11
+	specialvar VAR_RESULT, AshenChallengerToday
+	goto_if_ne VAR_RESULT, 3, TheKiln_Clinic_EventScript_ChallengerShowEnd
+	clearflag FLAG_TEMP_11
+TheKiln_Clinic_EventScript_ChallengerShowEnd::
+	return
+@ <<< champion

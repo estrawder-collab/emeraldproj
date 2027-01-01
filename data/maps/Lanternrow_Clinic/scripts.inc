@@ -5,6 +5,7 @@ Lanternrow_Clinic_MapScripts::
 	.byte 0
 
 Lanternrow_Clinic_OnTransition:
+	call Lanternrow_Clinic_EventScript_ChallengerShow
 	setrespawn HEAL_LOCATION_LANTERNROW_CLINIC
 	end
 
@@ -50,3 +51,17 @@ Lanternrow_Clinic_Text_PatronSeal2:
 	.string "It took all night. Nobody left.$"
 
 @ <<< requiem towns 2
+
+@ >>> champion (tools/ashen/gen_strays.py)
+Lanternrow_Clinic_EventScript_Challenger::
+	setvar VAR_0x8008, 4
+	goto EventScript_AshenChallenger
+
+Lanternrow_Clinic_EventScript_ChallengerShow::
+	setflag FLAG_TEMP_11
+	specialvar VAR_RESULT, AshenChallengerToday
+	goto_if_ne VAR_RESULT, 4, Lanternrow_Clinic_EventScript_ChallengerShowEnd
+	clearflag FLAG_TEMP_11
+Lanternrow_Clinic_EventScript_ChallengerShowEnd::
+	return
+@ <<< champion

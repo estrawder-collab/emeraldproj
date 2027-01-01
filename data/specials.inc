@@ -278,6 +278,7 @@ gSpecials::
 	def_special AshenRoamerFled
 	def_special AshenRoamerCaught
 	def_special AshenChallengeToday
+	def_special AshenChallengerToday
 	def_special AshenChallengeCheck
 	def_special AshenChallengeArm
 	def_special AshenChallengePrize

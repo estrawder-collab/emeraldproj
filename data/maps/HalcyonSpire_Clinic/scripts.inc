@@ -5,6 +5,7 @@ HalcyonSpire_Clinic_MapScripts::
 	.byte 0
 
 HalcyonSpire_Clinic_OnTransition:
+	call HalcyonSpire_Clinic_EventScript_ChallengerShow
 	setrespawn HEAL_LOCATION_HALCYON_SPIRE_CLINIC
 	end
 
@@ -60,3 +61,17 @@ HalcyonSpire_Clinic_Text_PatientSeal2:
 	.string "everything we have.$"
 
 @ <<< requiem towns 2
+
+@ >>> champion (tools/ashen/gen_strays.py)
+HalcyonSpire_Clinic_EventScript_Challenger::
+	setvar VAR_0x8008, 8
+	goto EventScript_AshenChallenger
+
+HalcyonSpire_Clinic_EventScript_ChallengerShow::
+	setflag FLAG_TEMP_11
+	specialvar VAR_RESULT, AshenChallengerToday
+	goto_if_ne VAR_RESULT, 8, HalcyonSpire_Clinic_EventScript_ChallengerShowEnd
+	clearflag FLAG_TEMP_11
+HalcyonSpire_Clinic_EventScript_ChallengerShowEnd::
+	return
+@ <<< champion

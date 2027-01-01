@@ -5,6 +5,7 @@ Skyway_Clinic_MapScripts::
 	.byte 0
 
 Skyway_Clinic_OnTransition:
+	call Skyway_Clinic_EventScript_ChallengerShow
 	setrespawn HEAL_LOCATION_SKYWAY_CLINIC
 	end
 
@@ -62,3 +63,17 @@ Skyway_Clinic_Text_OldPilotSeal2:
 	.string "first job she ever chose.$"
 
 @ <<< requiem towns 2
+
+@ >>> champion (tools/ashen/gen_strays.py)
+Skyway_Clinic_EventScript_Challenger::
+	setvar VAR_0x8008, 7
+	goto EventScript_AshenChallenger
+
+Skyway_Clinic_EventScript_ChallengerShow::
+	setflag FLAG_TEMP_11
+	specialvar VAR_RESULT, AshenChallengerToday
+	goto_if_ne VAR_RESULT, 7, Skyway_Clinic_EventScript_ChallengerShowEnd
+	clearflag FLAG_TEMP_11
+Skyway_Clinic_EventScript_ChallengerShowEnd::
+	return
+@ <<< champion
