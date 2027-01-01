@@ -1,6 +1,6 @@
 === ASHEN REQUIEM REPORT #001 ===
-When: 2027-01-01 05:42:04   (emulator frame 756)
-Build: Build 51  (matches this ROM)
+When: 2027-01-01 07:47:22   (emulator frame 751)
+Build: Build 52  (matches this ROM)
 Screen: the intro   (cb2 0816CA91). No game is being played yet: everything below is read from the save file.
 Map: another map (102.0)   x 211, y -5632   facing ?
 Story: 0 (ferry)   Badges 0/10   Requiem: not chosen yet

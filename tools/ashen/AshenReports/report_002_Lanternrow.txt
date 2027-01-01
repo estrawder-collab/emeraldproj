@@ -1,9 +1,9 @@
 === ASHEN REQUIEM REPORT #002 ===
-When: 2027-01-01 05:42:43   (emulator frame 2533)
-Build: Build 51  (matches this ROM)
+When: 2027-01-01 07:48:02   (emulator frame 2527)
+Build: Build 52  (matches this ROM)
 Map: Lanternrow (75.28)   x 10, y 17   facing down
 Story: 39 (Requiem choice made)   Badges 10/10   Requiem: BURN
-Player: Kai Vale   Money 186440   Played 1:39:21   Game speed 3x   Game clock 11:42
+Player: Kai Vale   Money 186440   Played 1:39:21   Game speed 3x   Game clock 13:48
 Screen: CB2_Overworld   (cb1 081A0F55 cb2 081A3B89)
 Script: none   pointer 00000000   last talked to local id 0
 Last message shown (can be an older one): "BADGES"
@@ -19,4 +19,4 @@ People on screen (local id, graphics id, map, x, y):
   id 8  gfx 26  Lanternrow  13,18
   id 9  gfx 20  Lanternrow  6,14
 
-Raw: SB1 02014680 SB2 020183D0 story var 39
+Raw: SB1 02014674 SB2 020183C4 story var 39

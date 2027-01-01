@@ -1618,6 +1618,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   progress, repel steps, field sketches + marker, every Pokedex page for seen species, the walk-round trigger fixes. Patch 26,885,245
   bytes (round trip OK). kitcheck mGBA 0.10.2: report right (field check FAIL = dale.sav postgame). Checklist 492 lines (7 new;
   the online Sheets copy still has 480), changelog Build 51, guide, START HERE. Kit folder /home/claude/kit52.
+- Tester kit BUILD 52 (1 Jan 2027) = release ROM of commit 03ceb42b (SHA-1 1852906f3154f95a6789c076d279e7871e9d5fae): Build 51 + the
+  Kiln rim fix. Patch 26,883,805 bytes (round trip OK), reporter "Build 52" (kitcheck as before), checklist 493 lines, changelog
+  Build 52, guide, START HERE. Kit folder /home/claude/kit53. The online Sheets checklist still has 480 lines.
 - Done: HGSS POKEDEX + LONGER ENTRIES (1 Jan 2027). POKEDEX_PLUS_HGSS TRUE (include/config/pokedex_plus_hgss.h): pages INFO /
   AREA / STATS (base stats, abilities, every move: level, egg, TM, tutor; Up/Down) / EVO (each evolution with its method) /
   CRY / SIZE; every page opens for a seen species too (playtest, 1 Jan 2027: a seen-only one stopped on AREA; the gates in
