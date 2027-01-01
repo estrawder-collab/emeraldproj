@@ -1351,6 +1351,22 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   check. FIELD JOURNAL ledger row HALCYON FILE (CLEAR / WATCHED / FLAGGED / CLOSED, AshenSuspicionBuffer). Patrols that battle on
   sight and Rustbreaker camps come with the factions. Test test/ashen_suspicion.c; headless: flagged nurse + fee (80 -> 60),
   WATCHED mart (Great Ball 750), the STATIC's scrub (50 -> 0).
+- Done: THE ARCHIVE, evidence terminals + interrogations (Jan 2027, `tools/ashen/gen_terminals.py`, re-runnable; then
+  gen_journal.py, check_text.py; data/scripts/ashen_terminals.inc, specials AshenArchive* in src/ashen_suspicion.c).
+  VAR_ASHEN_ARCHIVE 0x409F (aliases the vanilla-only VAR_MOSSDEEP_SPACE_CENTER_STATE): bits 0-5 partitions read, 8-10 keycard
+  tier, 11 clerk confessed, 12 curator confessed, 13 STATIC master key. ITEM_DECRYPTION_KEYCARD 907 (key item "Keycard",
+  Devon Scope icon; from the bag it shows tier + partitions). Six existing bg events now run EventScript_AshenTerminal_N:
+  an ENCRYPTED PARTITION (YES/NO) on top, then the old public text (goto the original label): Rustline_RailCar wreckage
+  (tier 1, 02:30 shuttle suspension), Gardenshade_Lab PC (1, the caesium reading renamed "brush fire" by the Wellness Office),
+  Skyway_Hangar logbook (2, airspace closed 02:10), HalcyonSpire_4F monitors (2, siren INHIBIT 02:05 console A.T.), TheCore
+  control housing (3, SPIRE FEED 96% from the CORE SIPHON, "containment active": the Act II hook), Mirewood_PumpHouse log (4,
+  "keep it asleep"). Keycard: the STATIC OPERATOR gives tier 1 from story 17 (EventScript_AshenStaticHooks = keycard + the
+  suspicion scrub; gen_static.py HOOK) and tier 4 after the SPIRE FEED partition; the KILN WELLNESS CLERK confesses with
+  SHUTTLE + SOIL -> tier 2, the MUSEUM CURATOR with AIRSPACE + SIRENS -> tier 3 (`call EventScript_AshenInterrogate_N @ >>>
+  archive` at the top of their talk scripts). Half the evidence = stonewalled + 15 on the HALCYON file. FIELD JOURNAL:
+  six HALCYON PAPERS entries + ledger row THE ARCHIVE. MON TOOLS lists the keycard once tier > 0. Mutant-sample gates
+  (CheckExactSpeciesOwned) wait for the mutant forms. Headless: keycard from the STATIC, both tier-1 partitions, the clerk's
+  stonewall (+15) and confession (tier 2).
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)

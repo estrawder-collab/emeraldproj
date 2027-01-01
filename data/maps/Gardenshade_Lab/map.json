@@ -154,7 +154,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Gardenshade_Lab_EventScript_PC"
+      "script": "EventScript_AshenTerminal_1"
     },
     {
       "type": "sign",
@@ -162,7 +162,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Gardenshade_Lab_EventScript_PC"
+      "script": "EventScript_AshenTerminal_1"
     },
     {
       "type": "sign",
@@ -170,7 +170,7 @@
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Gardenshade_Lab_EventScript_PC"
+      "script": "EventScript_AshenTerminal_1"
     },
     {
       "type": "sign",
@@ -178,7 +178,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Gardenshade_Lab_EventScript_PC"
+      "script": "EventScript_AshenTerminal_1"
     },
     {
       "type": "sign",
@@ -186,7 +186,7 @@
       "y": 6,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Gardenshade_Lab_EventScript_PC"
+      "script": "EventScript_AshenTerminal_1"
     },
     {
       "type": "sign",
@@ -194,7 +194,7 @@
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Gardenshade_Lab_EventScript_PC"
+      "script": "EventScript_AshenTerminal_1"
     }
   ]
 }

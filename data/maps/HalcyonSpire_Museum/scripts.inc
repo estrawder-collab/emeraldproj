@@ -30,6 +30,7 @@ HalcyonSpire_Museum_EventScript_GuidePost::
 	end
 
 HalcyonSpire_Museum_EventScript_Curator::
+	call EventScript_AshenInterrogate_1 @ >>> archive
 	goto_if_ge VAR_ASHEN_STORY, 39, HalcyonSpire_Museum_EventScript_CuratorPost
 	msgbox HalcyonSpire_Museum_Text_Curator, MSGBOX_NPC
 	end

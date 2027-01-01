@@ -116,6 +116,46 @@ void AshenSuspicionScrub(void)
     gSpecialVar_Result = TRUE;
 }
 
+// An official stonewalled you (THE ARCHIVE, half the evidence): it goes on your file
+void AshenSuspicionStonewall(void)
+{
+    AshenSuspicionAdd(15);
+}
+
+// THE ARCHIVE (gen_terminals.py): VAR_ASHEN_ARCHIVE bits 0-5 clues, 8-10 keycard tier
+u16 AshenArchiveTier(void)
+{
+    gSpecialVar_Result = (VarGet(VAR_ASHEN_ARCHIVE) >> 8) & 7;
+    return gSpecialVar_Result;
+}
+
+u16 AshenArchiveClues(void)
+{
+    u32 v = VarGet(VAR_ASHEN_ARCHIVE) & 0x3F, n = 0;
+    for (; v; v >>= 1)
+        n += v & 1;
+    gSpecialVar_Result = n;
+    return n;
+}
+
+// VAR_0x8004 = a mask of clues -> how many of them are read
+u16 AshenArchiveEvidence(void)
+{
+    u32 v = VarGet(VAR_ASHEN_ARCHIVE) & gSpecialVar_0x8004 & 0x3F, n = 0;
+    for (; v; v >>= 1)
+        n += v & 1;
+    gSpecialVar_Result = n;
+    return n;
+}
+
+// VAR_0x8004 = the new tier (never lowers it)
+void AshenArchiveSetTier(void)
+{
+    u32 v = VarGet(VAR_ASHEN_ARCHIVE);
+    if (gSpecialVar_0x8004 > ((v >> 8) & 7))
+        VarSet(VAR_ASHEN_ARCHIVE, (v & ~0x700) | ((gSpecialVar_0x8004 & 7) << 8));
+}
+
 // FIELD JOURNAL ledger: STR_VAR_3 = the file's state
 void AshenSuspicionBuffer(void)
 {

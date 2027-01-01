@@ -410,7 +410,7 @@ Lanternrow_Press_Text_EditorHint5:
 Lanternrow_Press_EventScript_Static::
 	lock
 	faceplayer
-	call EventScript_AshenStaticScrub
+	call EventScript_AshenStaticHooks
 	msgbox Lanternrow_Press_Text_Static, MSGBOX_DEFAULT
 	release
 	end

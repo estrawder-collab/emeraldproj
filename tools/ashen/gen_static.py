@@ -118,7 +118,7 @@ NPCS = {
 
 # map -> paragraphs once the Requiem choice is made (story 39); these members point at the postgame HALCYON RELAY.
 # the STATIC OPERATOR also 'loses' a marked HALCYON file (data/scripts/ashen_suspicion.inc)
-HOOK = {'Lanternrow_Press': 'EventScript_AshenStaticScrub'}
+HOOK = {'Lanternrow_Press': 'EventScript_AshenStaticHooks'}  # scrub + keycard (ashen_terminals.inc)
 
 POST = {
  'HalcyonSpire': [

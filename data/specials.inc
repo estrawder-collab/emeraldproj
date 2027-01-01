@@ -291,6 +291,11 @@ gSpecials::
 	def_special AshenSuspicionPayFee
 	def_special AshenSuspicionScrub
 	def_special AshenSuspicionBuffer
+	def_special AshenSuspicionStonewall
+	def_special AshenArchiveTier
+	def_special AshenArchiveClues
+	def_special AshenArchiveEvidence
+	def_special AshenArchiveSetTier
 	def_special AshenHotspotCheck
 	def_special AshenChallengeCheck
 	def_special AshenChallengeArm

@@ -4,6 +4,7 @@ TheKiln_WellnessOffice_MapScripts::
 	.byte 0
 
 TheKiln_WellnessOffice_EventScript_Clerk::
+	call EventScript_AshenInterrogate_0 @ >>> archive
 	lock
 	faceplayer
 	msgbox TheKiln_WellnessOffice_Text_Clerk, MSGBOX_YESNO

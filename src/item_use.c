@@ -1823,6 +1823,30 @@ void ItemUseOutOfBattle_FieldStill(u8 taskId)
     }
 }
 
+// Ashen Requiem: the DECRYPTION KEYCARD shows its tier and the partitions read (data/scripts/ashen_terminals.inc).
+extern const u8 EventScript_AshenKeycard[];
+static void ItemUseOnFieldCB_Keycard(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_AshenKeycard);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_Keycard(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_Keycard;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gTasks[taskId].func = ItemUseOnFieldCB_Keycard;
+    }
+}
+
 // Ashen Requiem (round 32 QoL): the BOX LINK opens PC storage anywhere (data/scripts/ashen_boxlink.inc).
 extern const u8 EventScript_AshenBoxLink[];
 static void ItemUseOnFieldCB_BoxLink(u8 taskId)

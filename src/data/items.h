@@ -16538,6 +16538,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_FreshWater,
     },
 
+    [ITEM_DECRYPTION_KEYCARD] =
+    {
+        .name = ITEM_NAME("Keycard"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "The STATIC's card.\n"
+            "Opens HALCYON's\n"
+            "hidden partitions."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Keycard,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
+
     [ITEM_MAX_SOUP] =
     {
         .name = ITEM_NAME("Max Soup"),

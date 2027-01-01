@@ -304,10 +304,52 @@ AshenJournal_Ch3Skip2:
 	dynmultipush AshenJournal_Text_Ch3E3, 3
 	addvar VAR_0x8009, 1
 AshenJournal_Ch3Skip3:
-	goto_if_unset FLAG_ASHEN_RESIDENCE_LETTER, AshenJournal_Ch3Skip4
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 0
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_Ch3Skip4
 	dynmultipush AshenJournal_Text_Ch3E4, 4
 	addvar VAR_0x8009, 1
 AshenJournal_Ch3Skip4:
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 1
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_Ch3Skip5
+	dynmultipush AshenJournal_Text_Ch3E5, 5
+	addvar VAR_0x8009, 1
+AshenJournal_Ch3Skip5:
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_Ch3Skip6
+	dynmultipush AshenJournal_Text_Ch3E6, 6
+	addvar VAR_0x8009, 1
+AshenJournal_Ch3Skip6:
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 3
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_Ch3Skip7
+	dynmultipush AshenJournal_Text_Ch3E7, 7
+	addvar VAR_0x8009, 1
+AshenJournal_Ch3Skip7:
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 4
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_Ch3Skip8
+	dynmultipush AshenJournal_Text_Ch3E8, 8
+	addvar VAR_0x8009, 1
+AshenJournal_Ch3Skip8:
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 5
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE, AshenJournal_Ch3Skip9
+	dynmultipush AshenJournal_Text_Ch3E9, 9
+	addvar VAR_0x8009, 1
+AshenJournal_Ch3Skip9:
+	goto_if_unset FLAG_ASHEN_RESIDENCE_LETTER, AshenJournal_Ch3Skip10
+	dynmultipush AshenJournal_Text_Ch3E10, 10
+	addvar VAR_0x8009, 1
+AshenJournal_Ch3Skip10:
 	goto_if_eq VAR_0x8009, 0, AshenJournal_Empty
 	message AshenJournal_Text_Ch3
 	waitmessage
@@ -318,6 +360,12 @@ AshenJournal_Ch3Skip4:
 	goto_if_eq VAR_RESULT, 2, AshenJournal_Ch3Read2
 	goto_if_eq VAR_RESULT, 3, AshenJournal_Ch3Read3
 	goto_if_eq VAR_RESULT, 4, AshenJournal_Ch3Read4
+	goto_if_eq VAR_RESULT, 5, AshenJournal_Ch3Read5
+	goto_if_eq VAR_RESULT, 6, AshenJournal_Ch3Read6
+	goto_if_eq VAR_RESULT, 7, AshenJournal_Ch3Read7
+	goto_if_eq VAR_RESULT, 8, AshenJournal_Ch3Read8
+	goto_if_eq VAR_RESULT, 9, AshenJournal_Ch3Read9
+	goto_if_eq VAR_RESULT, 10, AshenJournal_Ch3Read10
 	goto AshenJournal_Chapters
 
 AshenJournal_Ch3Read0::
@@ -338,6 +386,30 @@ AshenJournal_Ch3Read3::
 
 AshenJournal_Ch3Read4::
 	msgbox AshenJournal_Text_Ch3N4, MSGBOX_DEFAULT
+	goto AshenJournal_Ch3
+
+AshenJournal_Ch3Read5::
+	msgbox AshenJournal_Text_Ch3N5, MSGBOX_DEFAULT
+	goto AshenJournal_Ch3
+
+AshenJournal_Ch3Read6::
+	msgbox AshenJournal_Text_Ch3N6, MSGBOX_DEFAULT
+	goto AshenJournal_Ch3
+
+AshenJournal_Ch3Read7::
+	msgbox AshenJournal_Text_Ch3N7, MSGBOX_DEFAULT
+	goto AshenJournal_Ch3
+
+AshenJournal_Ch3Read8::
+	msgbox AshenJournal_Text_Ch3N8, MSGBOX_DEFAULT
+	goto AshenJournal_Ch3
+
+AshenJournal_Ch3Read9::
+	msgbox AshenJournal_Text_Ch3N9, MSGBOX_DEFAULT
+	goto AshenJournal_Ch3
+
+AshenJournal_Ch3Read10::
+	msgbox AshenJournal_Text_Ch3N10, MSGBOX_DEFAULT
 	goto AshenJournal_Ch3
 
 AshenJournal_Ch4::
@@ -513,17 +585,21 @@ AshenJournal_Ch5Skip31:
 	dynmultipush AshenJournal_Text_Ch5E32, 32
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip32:
-	goto_if_lt VAR_ASHEN_STORY, 4, AshenJournal_Ch5Skip33
+	goto_if_eq VAR_ASHEN_ARCHIVE, 0, AshenJournal_Ch5Skip33
 	dynmultipush AshenJournal_Text_Ch5E33, 33
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip33:
-	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
-	setvar VAR_0x8004, 2
-	special AshenBitTest
-	goto_if_eq VAR_RESULT, FALSE AshenJournal_Ch5Skip34
+	goto_if_lt VAR_ASHEN_STORY, 4, AshenJournal_Ch5Skip34
 	dynmultipush AshenJournal_Text_Ch5E34, 34
 	addvar VAR_0x8009, 1
 AshenJournal_Ch5Skip34:
+	setvar VAR_0x8005, VAR_ASHEN_TOGGLES
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, FALSE AshenJournal_Ch5Skip35
+	dynmultipush AshenJournal_Text_Ch5E35, 35
+	addvar VAR_0x8009, 1
+AshenJournal_Ch5Skip35:
 	goto_if_eq VAR_0x8009, 0, AshenJournal_Empty
 	message AshenJournal_Text_Ch5
 	waitmessage
@@ -564,6 +640,7 @@ AshenJournal_Ch5Skip34:
 	goto_if_eq VAR_RESULT, 32, AshenJournal_Ch5Read32
 	goto_if_eq VAR_RESULT, 33, AshenJournal_Ch5Read33
 	goto_if_eq VAR_RESULT, 34, AshenJournal_Ch5Read34
+	goto_if_eq VAR_RESULT, 35, AshenJournal_Ch5Read35
 	goto AshenJournal_Chapters
 
 AshenJournal_Ch5Read0::
@@ -791,14 +868,20 @@ AshenJournal_Ch5Read32::
 	goto AshenJournal_Ch5
 
 AshenJournal_Ch5Read33::
-	special AshenSuspicionBuffer
+	special AshenArchiveClues
+	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox AshenJournal_Text_Ch5N33, MSGBOX_DEFAULT
 	goto AshenJournal_Ch5
 
 AshenJournal_Ch5Read34::
+	special AshenSuspicionBuffer
+	msgbox AshenJournal_Text_Ch5N34, MSGBOX_DEFAULT
+	goto AshenJournal_Ch5
+
+AshenJournal_Ch5Read35::
 	special AshenNewcomersCaught
 	buffernumberstring STR_VAR_1, VAR_RESULT
-	msgbox AshenJournal_Text_Ch5N34, MSGBOX_DEFAULT
+	msgbox AshenJournal_Text_Ch5N35, MSGBOX_DEFAULT
 	goto AshenJournal_Ch5
 
 AshenJournal_Empty::
@@ -2214,9 +2297,58 @@ AshenJournal_Text_Ch3N3:
 	.string "six months before the ASHFALL.$"
 
 AshenJournal_Text_Ch3E4:
-	.string "Thane's letter$"
+	.string "Shuttle log$"
 
 AshenJournal_Text_Ch3N4:
+	.string "Nobody schedules maintenance for\n"
+	.string "half past two in the morning.\l"
+	.string "They cleared the line first.$"
+
+AshenJournal_Text_Ch3E5:
+	.string "Raw soil data$"
+
+AshenJournal_Text_Ch3N5:
+	.string "The KILN's WELLNESS OFFICE saw\n"
+	.string "this reading. They signed\l"
+	.string "something else.$"
+
+AshenJournal_Text_Ch3E6:
+	.string "Airspace order$"
+
+AshenJournal_Text_Ch3N6:
+	.string "That's an hour before 03:12.\n"
+	.string "Someone cleared the sky before\l"
+	.string "there was a fire to fly over.$"
+
+AshenJournal_Text_Ch3E7:
+	.string "Siren grid$"
+
+AshenJournal_Text_Ch3N7:
+	.string "The sirens didn't fail. They were\n"
+	.string "switched off, an hour early, from\l"
+	.string "this floor.$"
+
+AshenJournal_Text_Ch3E8:
+	.string "Spire feed$"
+
+AshenJournal_Text_Ch3N8:
+	.string "The CORE never went dark. It's\n"
+	.string "still feeding the SPIRE. And\l"
+	.string "something down there is still\l"
+	.string "being kept in.$"
+
+AshenJournal_Text_Ch3E9:
+	.string "Deep outfall$"
+
+AshenJournal_Text_Ch3N9:
+	.string "HALCYON drained the swamp to keep\n"
+	.string "whatever sleeps in the CORE\l"
+	.string "asleep.$"
+
+AshenJournal_Text_Ch3E10:
+	.string "Thane's letter$"
+
+AshenJournal_Text_Ch3N10:
 	.string "Unsent, in the THANE RESIDENCE.\n"
 	.string "Addressed to MARA.$"
 
@@ -2466,18 +2598,25 @@ AshenJournal_Text_Ch5N32:
 	.string "{STR_VAR_1} of the 7 trades made.$"
 
 AshenJournal_Text_Ch5E33:
-	.string "HALCYON FILE$"
+	.string "THE ARCHIVE$"
 
 AshenJournal_Text_Ch5N33:
+	.string "{STR_VAR_1} of 6 HALCYON\n"
+	.string "partitions decrypted.$"
+
+AshenJournal_Text_Ch5E34:
+	.string "HALCYON FILE$"
+
+AshenJournal_Text_Ch5N34:
 	.string "What HALCYON NET has on you:\n"
 	.string "{STR_VAR_3}. Digging and\l"
 	.string "distilling leave marks; quiet\l"
 	.string "days fade them.$"
 
-AshenJournal_Text_Ch5E34:
+AshenJournal_Text_Ch5E35:
 	.string "THE NEW KINDS$"
 
-AshenJournal_Text_Ch5N34:
+AshenJournal_Text_Ch5N35:
 	.string "{STR_VAR_1} of the 31 new kinds\n"
 	.string "caught for HAWSER's mooring book.$"
 

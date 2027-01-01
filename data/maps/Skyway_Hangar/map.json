@@ -54,7 +54,7 @@
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Skyway_Hangar_EventScript_Logbook"
+      "script": "EventScript_AshenTerminal_2"
     },
     {
       "type": "sign",

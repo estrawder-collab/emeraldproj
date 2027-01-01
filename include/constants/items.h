@@ -1093,6 +1093,7 @@ enum __attribute__((packed)) Item
     ITEM_TREADNOUGHTITE = 904, // Ashen Requiem: Treadnought's Mega Stone (gimmick_forms)
     ITEM_PHAROPODITE = 905, // Ashen Requiem: Pharopod's Mega Stone (gimmick_forms)
     ITEM_FIELD_STILL = 906, // Ashen Requiem: portable distillation rig (gen_hotspots.py)
+    ITEM_DECRYPTION_KEYCARD = 907, // Ashen Requiem: THE ARCHIVE keycard, tier in VAR_ASHEN_ARCHIVE (gen_terminals.py)
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
