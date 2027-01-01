@@ -17,6 +17,7 @@
 enum { ASHEN_LEVELS_FIXED, ASHEN_LEVELS_BADGES, ASHEN_LEVELS_TEAM };
 
 enum Species AshenEvolveForLevel(enum Species species, u32 level); // ashen_rematch.c
+bool32 AshenIsPatrolTrainer(const struct Trainer *trainer); // ashen_factions.c
 
 u32 AshenScalingMode(void)
 {
@@ -102,12 +103,20 @@ void AshenScaleTrainerParty(struct Pokemon *party, u32 count, const struct Train
     u32 i, top = 0, cap = GetCurrentLevelCap();
     s32 shift;
 
-    if (gAshenRematchLevel != 0 || AshenScalingMode() == ASHEN_LEVELS_FIXED)
+    bool32 patrol = AshenIsPatrolTrainer(trainer);   // FACTIONS: HALCYON patrols always meet you at your level
+
+    if (gAshenRematchLevel != 0 || (!patrol && AshenScalingMode() == ASHEN_LEVELS_FIXED))
         return;
     for (i = 0; i < count; i++)
         if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE && GetMonData(&party[i], MON_DATA_LEVEL) > top)
             top = GetMonData(&party[i], MON_DATA_LEVEL);
-    shift = TrainerShift(top, trainer->trainerClass);
+    if (patrol)
+    {
+        s32 want = Clamp((s32)min(PlayerTopLevel(), cap) - 1, cap);
+        shift = want > (s32)top ? want - (s32)top : 0;
+    }
+    else
+        shift = TrainerShift(top, trainer->trainerClass);
     if (shift == 0)
         return;
     for (i = 0; i < count; i++)

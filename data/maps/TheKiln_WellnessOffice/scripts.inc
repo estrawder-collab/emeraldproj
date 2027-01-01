@@ -4,6 +4,7 @@ TheKiln_WellnessOffice_MapScripts::
 	.byte 0
 
 TheKiln_WellnessOffice_EventScript_Clerk::
+	call EventScript_AshenCampReport @ >>> factions
 	call EventScript_AshenInterrogate_0 @ >>> archive
 	lock
 	faceplayer

@@ -1618,9 +1618,9 @@
 #define FLAG_DAILY_ASHEN_NODE_11                    (DAILY_FLAGS_START + 0x2A) // Ashen Requiem: Geiger hotspot (gen_hotspots.py)
 #define FLAG_DAILY_ASHEN_NODE_12                    (DAILY_FLAGS_START + 0x2B) // Ashen Requiem: Geiger hotspot (gen_hotspots.py)
 #define FLAG_DAILY_ASHEN_NODE_STORM                 (DAILY_FLAGS_START + 0x2C) // Ashen Requiem: Geiger hotspot (gen_hotspots.py)
-#define FLAG_UNUSED_0x94D                           (DAILY_FLAGS_START + 0x2D) // Unused Flag
-#define FLAG_UNUSED_0x94E                           (DAILY_FLAGS_START + 0x2E) // Unused Flag
-#define FLAG_UNUSED_0x94F                           (DAILY_FLAGS_START + 0x2F) // Unused Flag
+#define FLAG_DAILY_ASHEN_PATROL_1 (DAILY_FLAGS_START + 0x2D) // Ashen Requiem: a HALCYON patrol beaten today (gen_factions.py)
+#define FLAG_DAILY_ASHEN_PATROL_2 (DAILY_FLAGS_START + 0x2E) // Ashen Requiem: a HALCYON patrol beaten today (gen_factions.py)
+#define FLAG_DAILY_ASHEN_PATROL_3 (DAILY_FLAGS_START + 0x2F) // Ashen Requiem: a HALCYON patrol beaten today (gen_factions.py)
 #define FLAG_UNUSED_0x950                           (DAILY_FLAGS_START + 0x30) // Unused Flag
 #define FLAG_UNUSED_0x951                           (DAILY_FLAGS_START + 0x31) // Unused Flag
 #define FLAG_UNUSED_0x952                           (DAILY_FLAGS_START + 0x32) // Unused Flag

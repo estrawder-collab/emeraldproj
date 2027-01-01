@@ -350,6 +350,7 @@ OldHighway_Text_GaleDone:
 
 @ >>> photos (tools/ashen/gen_strays.py)
 OldHighway_OnTransitionPhoto::
+	call OldHighway_EventScript_FactionsTransition
 	call OldHighway_OnTransitionMegaStone
 	call OldHighway_OnTransitionFlareRun
 	call OldHighway_OnTransitionRecipe
@@ -1173,3 +1174,165 @@ OldHighway_Text_MegaStone:
 	.string "in front.”$"
 
 @ <<< megastones
+
+@ >>> factions
+OldHighway_EventScript_FactionsTransition::
+	call OldHighway_EventScript_RustTransition
+	call OldHighway_EventScript_PatrolTransition
+	return
+
+OldHighway_EventScript_RustTransition::
+	setvar VAR_0x8004, 2
+	special AshenCampStands
+	goto_if_eq VAR_RESULT, FALSE, OldHighway_EventScript_RustHide
+	clearflag FLAG_TEMP_11
+	return
+OldHighway_EventScript_RustHide::
+	setflag FLAG_TEMP_11
+	return
+
+OldHighway_EventScript_RustDealer::
+	lock
+	faceplayer
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 2
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldHighway_EventScript_RustMenu
+	setvar VAR_0x8004, 2
+	special AshenCampFound
+	msgbox OldHighway_Text_RustIntro, MSGBOX_DEFAULT
+OldHighway_EventScript_RustMenu::
+	message OldHighway_Text_RustWhat
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, AshenRust_Text_Trade, AshenRust_Text_Drive, gText_Cancel2
+	switch VAR_RESULT
+	case 0, OldHighway_EventScript_RustTrade
+	case 1, OldHighway_EventScript_RustDrive
+	msgbox AshenRust_Text_Bye, MSGBOX_DEFAULT
+	release
+	end
+
+OldHighway_EventScript_RustTrade::
+	message AshenRust_Text_Stock
+	waitmessage
+	special AshenBlackMarketOpen
+	pokemart OldHighway_RustStock
+	special AshenBlackMarketClose
+	goto OldHighway_EventScript_RustMenu
+
+OldHighway_EventScript_RustDrive::
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 8
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, OldHighway_EventScript_RustDriveAgain
+	specialvar VAR_RESULT, AshenCampSnitch
+	goto_if_eq VAR_RESULT, TRUE, AshenRust_EventScript_Snitch
+	msgbox OldHighway_Text_RustDrive, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OldHighway_EventScript_RustMenu
+	checkmoney 2000
+	goto_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_NoMoney
+	removemoney 2000
+	playse SE_SHOP
+	waitse
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 8
+	special AshenBitSet
+OldHighway_EventScript_RustDriveRead::
+	playse SE_PC_LOGIN
+	msgbox AshenRust_Text_Plug, MSGBOX_DEFAULT
+	msgbox Text_AshenTerminal_2, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 2
+	special AshenBitSet
+	goto OldHighway_EventScript_RustMenu
+
+OldHighway_EventScript_RustDriveAgain::
+	msgbox AshenRust_Text_DriveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, OldHighway_EventScript_RustDriveRead
+	goto OldHighway_EventScript_RustMenu
+
+OldHighway_EventScript_RustMedic::
+	lock
+	faceplayer
+	msgbox OldHighway_Text_RustMedic, MSGBOX_DEFAULT
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox AshenRust_Text_Healed, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+OldHighway_RustStock:
+	.2byte ITEM_TM_SHADOW_BALL
+	.2byte ITEM_TM_GIGA_DRAIN
+	.2byte ITEM_TM_FIRE_BLAST
+	.2byte ITEM_TM_BLIZZARD
+	.2byte ITEM_TM_THUNDER
+	.2byte ITEM_MAX_POTION
+	.2byte ITEM_FULL_RESTORE
+	.2byte ITEM_SAFETY_GOGGLES
+	.2byte ITEM_GLOWING_CORE_SHARD
+	.2byte ITEM_GLOWING_ASH_CANDY
+	pokemartlistend
+
+OldHighway_Text_RustIntro:
+	.string "DOYLE: Every wreck on this\n"
+	.string "highway had something in the\l"
+	.string "boot. We got there before\l"
+	.string "HALCYON's trucks.\p"
+	.string "RUSTBREAKER prices. No file, no\n"
+	.string "questions. Buying?$"
+
+OldHighway_Text_RustWhat:
+	.string "DOYLE: What'll it be?$"
+
+OldHighway_Text_RustDrive:
+	.string "DOYLE: From a HALCYON flight van\n"
+	.string "that never made it off the\l"
+	.string "highway. A flight order, timed.\l"
+	.string "¥2000 and it's yours. Deal?$"
+
+OldHighway_Text_RustMedic:
+	.string "BRACE: Camp rules. Nobody bleeds\n"
+	.string "here, file or no file. Let's see\l"
+	.string "them.$"
+
+OldHighway_EventScript_PatrolTransition::
+	setvar VAR_0x8004, 1
+	special AshenPatrolOut
+	goto_if_eq VAR_RESULT, FALSE, OldHighway_EventScript_PatrolHide
+	clearflag FLAG_TEMP_12
+	cleartrainerflag TRAINER_PATROL_HIGHWAY
+	return
+OldHighway_EventScript_PatrolHide::
+	setflag FLAG_TEMP_12
+	return
+
+OldHighway_EventScript_Patrol::
+	trainerbattle_single TRAINER_PATROL_HIGHWAY, OldHighway_Text_PatrolIntro, OldHighway_Text_PatrolDefeat, OldHighway_EventScript_PatrolWon
+	msgbox OldHighway_Text_PatrolAfter, MSGBOX_AUTOCLOSE
+	end
+
+OldHighway_EventScript_PatrolWon::
+	setvar VAR_0x8004, 1
+	special AshenPatrolBeaten
+	msgbox OldHighway_Text_PatrolAfter, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PATROL_OLD_HIGHWAY
+	setflag FLAG_TEMP_12
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+OldHighway_Text_PatrolIntro:
+	.string "HALCYON QUARANTINE PATROL.\n"
+	.string "Flagged file, flagged face.\l"
+	.string "You're coming in for screening.$"
+
+OldHighway_Text_PatrolDefeat:
+	.string "Stand down... standing down.$"
+
+OldHighway_Text_PatrolAfter:
+	.string "Go on, then. The report says the\n"
+	.string "road was empty.$"
+
+@ <<< factions

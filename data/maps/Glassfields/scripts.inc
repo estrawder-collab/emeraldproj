@@ -364,6 +364,7 @@ Glassfields_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 Glassfields_OnTransitionStray::
+	call Glassfields_EventScript_FactionsTransition
 	call Glassfields_OnTransitionRecipe
 	call Glassfields_OnTransitionDust
 	call Glassfields_OnTransitionWanted
@@ -1185,3 +1186,125 @@ Glassfields_Text_WeatherStationAsleep:
 	.string "about one hour in three.$"
 
 @ <<< weather
+
+@ >>> factions
+Glassfields_EventScript_FactionsTransition::
+	call Glassfields_EventScript_RustTransition
+	return
+
+Glassfields_EventScript_RustTransition::
+	setvar VAR_0x8004, 1
+	special AshenCampStands
+	goto_if_eq VAR_RESULT, FALSE, Glassfields_EventScript_RustHide
+	clearflag FLAG_TEMP_11
+	return
+Glassfields_EventScript_RustHide::
+	setflag FLAG_TEMP_11
+	return
+
+Glassfields_EventScript_RustDealer::
+	lock
+	faceplayer
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 1
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Glassfields_EventScript_RustMenu
+	setvar VAR_0x8004, 1
+	special AshenCampFound
+	msgbox Glassfields_Text_RustIntro, MSGBOX_DEFAULT
+Glassfields_EventScript_RustMenu::
+	message Glassfields_Text_RustWhat
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, AshenRust_Text_Trade, AshenRust_Text_Drive, gText_Cancel2
+	switch VAR_RESULT
+	case 0, Glassfields_EventScript_RustTrade
+	case 1, Glassfields_EventScript_RustDrive
+	msgbox AshenRust_Text_Bye, MSGBOX_DEFAULT
+	release
+	end
+
+Glassfields_EventScript_RustTrade::
+	message AshenRust_Text_Stock
+	waitmessage
+	special AshenBlackMarketOpen
+	pokemart Glassfields_RustStock
+	special AshenBlackMarketClose
+	goto Glassfields_EventScript_RustMenu
+
+Glassfields_EventScript_RustDrive::
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 7
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, Glassfields_EventScript_RustDriveAgain
+	specialvar VAR_RESULT, AshenCampSnitch
+	goto_if_eq VAR_RESULT, TRUE, AshenRust_EventScript_Snitch
+	msgbox Glassfields_Text_RustDrive, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Glassfields_EventScript_RustMenu
+	checkmoney 2000
+	goto_if_eq VAR_RESULT, FALSE, AshenRust_EventScript_NoMoney
+	removemoney 2000
+	playse SE_SHOP
+	waitse
+	setvar VAR_0x8005, VAR_ASHEN_FACTIONS
+	setvar VAR_0x8004, 7
+	special AshenBitSet
+Glassfields_EventScript_RustDriveRead::
+	playse SE_PC_LOGIN
+	msgbox AshenRust_Text_Plug, MSGBOX_DEFAULT
+	msgbox Text_AshenTerminal_1, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 1
+	special AshenBitSet
+	goto Glassfields_EventScript_RustMenu
+
+Glassfields_EventScript_RustDriveAgain::
+	msgbox AshenRust_Text_DriveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Glassfields_EventScript_RustDriveRead
+	goto Glassfields_EventScript_RustMenu
+
+Glassfields_EventScript_RustMedic::
+	lock
+	faceplayer
+	msgbox Glassfields_Text_RustMedic, MSGBOX_DEFAULT
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox AshenRust_Text_Healed, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+Glassfields_RustStock:
+	.2byte ITEM_TM_DIG
+	.2byte ITEM_TM_ROCK_TOMB
+	.2byte ITEM_TM_SANDSTORM
+	.2byte ITEM_TM_SLUDGE_BOMB
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_SAFETY_GOGGLES
+	.2byte ITEM_GLOWING_RAD_TONIC
+	.2byte ITEM_GLOWING_RAD_STIM
+	.2byte ITEM_GLOWING_ASH_CANDY
+	pokemartlistend
+
+Glassfields_Text_RustIntro:
+	.string "KESTREL: You walked past three\n"
+	.string "HALCYON markers to get here.\l"
+	.string "Good. Nobody else bothers.\p"
+	.string "This camp is RUSTBREAKER ground.\n"
+	.string "We sell what the glass gives up.\l"
+	.string "Buying?$"
+
+Glassfields_Text_RustWhat:
+	.string "KESTREL: What'll it be?$"
+
+Glassfields_Text_RustDrive:
+	.string "KESTREL: A WELLNESS OFFICE\n"
+	.string "courier dropped this in the sand.\l"
+	.string "Soil figures. The real ones.\l"
+	.string "¥2000 and it's yours. Deal?$"
+
+Glassfields_Text_RustMedic:
+	.string "SOLDER: Camp rules. Nobody bleeds\n"
+	.string "here, file or no file. Let's see\l"
+	.string "them.$"
+
+@ <<< factions

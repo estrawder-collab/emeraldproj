@@ -1103,6 +1103,9 @@
 #define TRAINER_WANTED_BASK                TRAINER_DREW
 #define TRAINER_WANTED_SELBY               TRAINER_LARRY
 #define TRAINER_WANTED_PELLAM              TRAINER_SHANE
+#define TRAINER_PATROL_WITHERED            TRAINER_NOLEN
+#define TRAINER_PATROL_HIGHWAY             TRAINER_STAN
+#define TRAINER_PATROL_PYLON               TRAINER_BARRY
 #define TRAINER_FATHER_OSRIC_1             TRAINER_ARCHIE
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows

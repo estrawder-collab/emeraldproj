@@ -207,6 +207,7 @@ WitheredWalk_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 WitheredWalk_OnTransitionStray::
+	call WitheredWalk_EventScript_FactionsTransition
 	call WitheredWalk_OnTransitionRecipe
 	call WitheredWalk_OnTransitionRoamer
 	call WitheredWalk_OnTransitionVigil
@@ -1159,3 +1160,52 @@ WitheredWalk_Text_WeatherStationAsleep:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The logger is asleep.$"
 
 @ <<< weather
+
+@ >>> factions
+WitheredWalk_EventScript_FactionsTransition::
+	call WitheredWalk_EventScript_PatrolTransition
+	return
+
+WitheredWalk_EventScript_PatrolTransition::
+	setvar VAR_0x8004, 0
+	special AshenPatrolOut
+	goto_if_eq VAR_RESULT, FALSE, WitheredWalk_EventScript_PatrolHide
+	clearflag FLAG_TEMP_12
+	cleartrainerflag TRAINER_PATROL_WITHERED
+	return
+WitheredWalk_EventScript_PatrolHide::
+	setflag FLAG_TEMP_12
+	return
+
+WitheredWalk_EventScript_Patrol::
+	trainerbattle_single TRAINER_PATROL_WITHERED, WitheredWalk_Text_PatrolIntro, WitheredWalk_Text_PatrolDefeat, WitheredWalk_EventScript_PatrolWon
+	msgbox WitheredWalk_Text_PatrolAfter, MSGBOX_AUTOCLOSE
+	end
+
+WitheredWalk_EventScript_PatrolWon::
+	setvar VAR_0x8004, 0
+	special AshenPatrolBeaten
+	msgbox WitheredWalk_Text_PatrolAfter, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PATROL_WITHERED_WALK
+	setflag FLAG_TEMP_12
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+WitheredWalk_Text_PatrolIntro:
+	.string "HALCYON QUARANTINE PATROL. Your\n"
+	.string "name is on our list. Step over\l"
+	.string "here.\p"
+	.string "Your POKéMON are contraband until\n"
+	.string "HALCYON says otherwise.$"
+
+WitheredWalk_Text_PatrolDefeat:
+	.string "You... that's obstruction.$"
+
+WitheredWalk_Text_PatrolAfter:
+	.string "Fine. I didn't see you. I'll lose\n"
+	.string "the page. Don't make me find it\l"
+	.string "again.$"
+
+@ <<< factions

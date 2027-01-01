@@ -42,6 +42,14 @@ static void Lower(u32 n)
     VarSet(VAR_ASHEN_SUSPICION, v > n ? v - n : 0);
 }
 
+void AshenSuspicionLower(u32 n)
+{
+    Lower(n);
+}
+
+// FACTIONS (src/ashen_factions.c): a Rustbreaker dealer's prices ignore the file
+bool8 gAshenBlackMarket;
+
 // 0 CLEAR, 1 WATCHED, 2 FLAGGED (always 0 once HALCYON has fallen)
 u32 AshenSuspicionTierValue(void)
 {
@@ -74,6 +82,8 @@ void AshenSuspicionDaily(u32 days)
 // Mart buy price with the file's mark on it
 u32 AshenSuspicionPrice(u32 price)
 {
+    if (gAshenBlackMarket)
+        return price;
     switch (AshenSuspicionTierValue())
     {
     case 1: return price + price / 4;

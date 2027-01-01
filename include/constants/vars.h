@@ -211,6 +211,7 @@
 #define VAR_CABLE_CAR_STATION_STATE                      0x40A3
 #define VAR_SAFARI_WARP_STATE                            0x40A4 // see include/constants/safaris.h
 #define VAR_TRICK_HOUSE_BEING_WATCHED_STATE              0x40A5
+#define VAR_ASHEN_FACTIONS                               0x40A5 // Ashen Requiem: FACTIONS (camps found 0-2, reported 3-5, drives 6-8, patrols beaten 9-11; only the vanilla Trick House used it)
 #define VAR_TRICK_HOUSE_FOUND_TRICK_MASTER               0x40A6
 #define VAR_TRICK_HOUSE_ENTRANCE_STATE                   0x40A7
 #define VAR_BRINE_ROAD_STATE                                 0x40A8 // Ashen Requiem: 0 Lanternrow west road shut, 1 open (after Vesper)

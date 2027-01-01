@@ -248,3 +248,6 @@ appears in `gRematchTable` (src/battle_setup.c) or a gym-leader slot.
 | TRAINER_DREW | TRAINER_WANTED_BASK | HalcyonNorthStrand (Halcyon signatory, MOST WANTED) |
 | TRAINER_LARRY | TRAINER_WANTED_SELBY | HalcyonBreakwater (Halcyon signatory, MOST WANTED) |
 | TRAINER_SHANE | TRAINER_WANTED_PELLAM | Glassfields (Halcyon signatory, MOST WANTED) |
+| TRAINER_NOLEN | TRAINER_PATROL_WITHERED | WitheredWalk (HALCYON quarantine patrol, gen_factions.py) |
+| TRAINER_STAN | TRAINER_PATROL_HIGHWAY | OldHighway (HALCYON quarantine patrol, gen_factions.py) |
+| TRAINER_BARRY | TRAINER_PATROL_PYLON | PylonWalk (HALCYON quarantine patrol, gen_factions.py) |

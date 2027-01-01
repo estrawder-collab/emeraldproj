@@ -161,6 +161,7 @@ PylonWalk_Text_Static:
 
 @ >>> strays (tools/ashen/gen_strays.py)
 PylonWalk_OnTransitionStray::
+	call PylonWalk_EventScript_FactionsTransition
 	call PylonWalk_OnTransitionRecipe
 	call PylonWalk_OnTransitionRoamer
 	setvar VAR_0x8004, 4
@@ -529,3 +530,49 @@ PylonWalk_Text_Recipe:
 	.string "is signed “MUM - THE LANTERN.”$"
 
 @ <<< recipes
+
+@ >>> factions
+PylonWalk_EventScript_FactionsTransition::
+	call PylonWalk_EventScript_PatrolTransition
+	return
+
+PylonWalk_EventScript_PatrolTransition::
+	setvar VAR_0x8004, 2
+	special AshenPatrolOut
+	goto_if_eq VAR_RESULT, FALSE, PylonWalk_EventScript_PatrolHide
+	clearflag FLAG_TEMP_11
+	cleartrainerflag TRAINER_PATROL_PYLON
+	return
+PylonWalk_EventScript_PatrolHide::
+	setflag FLAG_TEMP_11
+	return
+
+PylonWalk_EventScript_Patrol::
+	trainerbattle_single TRAINER_PATROL_PYLON, PylonWalk_Text_PatrolIntro, PylonWalk_Text_PatrolDefeat, PylonWalk_EventScript_PatrolWon
+	msgbox PylonWalk_Text_PatrolAfter, MSGBOX_AUTOCLOSE
+	end
+
+PylonWalk_EventScript_PatrolWon::
+	setvar VAR_0x8004, 2
+	special AshenPatrolBeaten
+	msgbox PylonWalk_Text_PatrolAfter, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_PATROL_PYLON_WALK
+	setflag FLAG_TEMP_11
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+PylonWalk_Text_PatrolIntro:
+	.string "HALCYON QUARANTINE PATROL. The\n"
+	.string "SPIRE wants a word with you. I'm\l"
+	.string "the word.$"
+
+PylonWalk_Text_PatrolDefeat:
+	.string "The SPIRE won't like this.$"
+
+PylonWalk_Text_PatrolAfter:
+	.string "I'll tell them the pylons were\n"
+	.string "quiet today.$"
+
+@ <<< factions

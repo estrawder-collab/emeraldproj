@@ -294,6 +294,17 @@ gSpecials::
 	def_special AshenSuspicionStonewall
 	def_special AshenArchiveTier
 	def_special AshenArchiveClues
+	def_special AshenFactionsBuffer
+	def_special AshenPatrolBeaten
+	def_special AshenPatrolOut
+	def_special AshenBlackMarketClose
+	def_special AshenBlackMarketOpen
+	def_special AshenCampSnitch
+	def_special AshenCampReport
+	def_special AshenCampCanReport
+	def_special AshenCampReportable
+	def_special AshenCampFound
+	def_special AshenCampStands
 	def_special AshenWynneNotesReadable
 	def_special AshenArchiveEvidence
 	def_special AshenArchiveSetTier

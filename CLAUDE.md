@@ -1380,6 +1380,26 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   = families with a form caught and the pages not torn out). WYNNE's sketch lines point at SELECT (gen_sketch.py). Test
   test/ashen_wynne_notes.c. Headless: BOLLERMIT toggle + reset on Up, RIVETPUP before / after the shuttle log, the journal.
   Harness: the dex list opens at sLastSelectedPokemon (EWRAM, `nm pokeemerald.elf`); on a Champion save index = dex No. - 25.
+- Done: FACTIONS round 1, RUSTBREAKER CAMPS + HALCYON PATROLS (Jan 2027, `tools/ashen/gen_factions.py`, re-runnable; then
+  gen_ow_match.py (the patrols' HALCYON teal sheets), gen_npc_portraits.py, gen_journal.py, check_text.py; logic src/ashen_factions.c,
+  shared scripts data/scripts/ashen_factions.inc, map blocks `@ >>> factions`). VAR_ASHEN_FACTIONS 0x40A5 (aliases the vanilla-only
+  VAR_TRICK_HOUSE_BEING_WATCHED_STATE; FireRed name is the plain VAR_0x40A5): camps found 0-2, reported 3-5, drives 6-8, patrols
+  beaten 9-11. CAMPS (dealer + medic, LOCALID_RUST_<MAP>_DEALER / _MEDIC, hidden by a per-map FLAG_TEMP until the chapter and after
+  a raid, AshenCampStands on transition): Rustline East Yard (story 6, MAGGS 25,15 / PATCH 25,13), Glassfields (12, KESTREL 25,106 /
+  SOLDER 25,111), Old Highway (16, DOYLE 87,13 / BRACE 90,14). The dealer: TRADE = pokemart with AshenBlackMarketOpen/Close
+  around it (gAshenBlackMarket, ashen_suspicion.c: AshenSuspicionPrice skips the file), DATA DRIVE ¥2000 once = that camp's ARCHIVE
+  partition (clue 0 / 1 / 2, Text_AshenTerminal_N, sets the VAR_ASHEN_ARCHIVE bit, no keycard needed), the intro only on the first
+  talk. The medic heals free. REPORTING: the KILN WELLNESS CLERK asks first (call EventScript_AshenCampReport before the archive
+  interrogation; NO / CANCEL returns to her usual talk): a found camp = ¥5000, file -30 (AshenSuspicionLower), the camp is gone
+  for good, and the other dealers refuse drives (AshenCampSnitch). PATROLS (TRAINER_PATROL_WITHERED / _HIGHWAY / _PYLON = recycled
+  NOLEN / STAN / BARRY, class HALCYON, sight 4): Withered Walk 26,8 (story 8, HARGROVE), Old Highway 58,10 (16, ROWE), Pylon Walk
+  30,7 (27, VANCE); shown on transition only while the file is FLAGGED and not beaten today (AshenPatrolOut, cleartrainerflag
+  each time), levels raised to your top - 1 (held to the cap) whatever OPTION > LEVELS says (AshenIsPatrolTrainer in
+  ashen_scaling.c); a win = FLAG_DAILY_ASHEN_PATROL_1-3 (daily 0x94D-0x94F), file -15, the officer leaves. FIELD JOURNAL ledger
+  row RUSTBREAKERS (AshenFactionsBuffer). Test test/ashen_factions.c. Headless: MAGGS intro + stock at file 85 (Full Heal ¥400),
+  the drive (clue 0 read), PATCH's heal, the clerk's report (file 85 -> 55, east yard empty), KESTREL's refusal, HARGROVE's
+  sight + battle + leaving (file 85 -> 70). Harness: other sight trainers on Withered Walk spot you first (setflag 0x500 + id).
+  THE MYCELIAL CHOIR is round 2.
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)
