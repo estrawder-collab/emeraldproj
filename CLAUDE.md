@@ -1420,7 +1420,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   100 for Poison or Steel (AshenRationsHeal in PokemonUseItemEffects + BS_ItemRestoreHP), DECON SPRAY (poison, burn,
   confusion). Vanilla icons (Assault Vest, Cell Battery, Safety Goggles, Ability Shield, Berry Juice, Full Heal). Sold: Rustbreaker
   dealers (vest / cell / spray / rations), Choir TENDER (Spore Filter); an officer's first loss drops an INHIBITOR SEAL
-  (AshenRust_EventScript_PatrolDrop). Still to come: bootleg TMs, Isotope Shard (needs the mutant forms).
+  (AshenRust_EventScript_PatrolDrop). Isotope Shard waits for the mutant forms.
+- Done: BOOTLEG MOVES (Jan 2027, moves 858-863 pinned in save.c, tests test/battle/ashen_bootleg.c): every RUSTBREAKER dealer's
+  menu has MOVE BURNER (gen_factions.py BURNER; shared AshenRust_EventScript_Burner, move info panel, vanilla tutor path
+  MoveTutor_EventScript_OpenBox, ¥3000 only if it takes). All six are universalMoves + extraTutors in
+  src/data/pokemon/special_movesets.json (any POKeMON can learn them). JURY-RIG = EFFECT_TIDY_UP with Def +2, own side's
+  hazards only (TryTidyUpClear); ACID WASH = Poison 70 special, Steel super effective, CLEAR_SMOG resets only raised stats;
+  BLACKOUT PULSE = Electric 65 special, x2 vs a held item, ends terrain (EFFECT_ICE_SPINNER); SCAVENGE = Normal Thief;
+  PURGE PROTOCOL = Fire 85 special, x1.5 vs Poison / Grass, ends only Grassy / Misty (ICE_SPINNER case in
+  battle_move_resolution.c); DATA WIPE = Ghost status Gastro Acid + resets the foe's stat changes (ability stays off until it
+  switches, not 3 turns). Power hooks at the top of CalcMoveBasePowerAfterModifiers. Headless: MAGGS's menu, list, picker.
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)
