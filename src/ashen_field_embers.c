@@ -438,11 +438,18 @@ bool32 AshenGeigerOn(void)
     return (VarGet(VAR_ASHEN_TOGGLES) & 1) && CheckBagHasItem(ITEM_DOWSING_MACHINE, 1);
 }
 
+s32 AshenHotspotAt(s16 x, s16 y);
+bool32 AshenHotspotLive(u32 i);
 static bool32 GeigerEventLive(u32 i)
 {
     const struct MapEvents *ev = gMapHeader.events;
-    return i < ev->bgEventCount && ev->bgEvents[i].kind == BG_EVENT_HIDDEN_ITEM
-        && !FlagGet(ev->bgEvents[i].bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START);
+    s32 h;
+    if (i >= ev->bgEventCount)
+        return FALSE;
+    if (ev->bgEvents[i].kind == BG_EVENT_HIDDEN_ITEM)
+        return !FlagGet(ev->bgEvents[i].bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START);
+    h = AshenHotspotAt(ev->bgEvents[i].x, ev->bgEvents[i].y);   // Ashen Requiem: Geiger hotspots (ashen_hotspots.c)
+    return h >= 0 && AshenHotspotLive(h);
 }
 
 static void SpriteCB_GeigerMark(struct Sprite *sprite)

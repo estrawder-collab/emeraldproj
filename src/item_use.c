@@ -307,6 +307,7 @@ void ItemUseOutOfBattle_GoGoggles(u8 taskId)
 
 // Ashen Requiem: the GEIGER COUNTER switches on and off (VAR_ASHEN_TOGGLES bit 0); while on, hidden items near you show
 // as radiation badges (AshenGeigerUpdate, ashen_field_embers.c).
+u32 AshenGeigerNearest(s16 px, s16 py);
 void ItemUseOutOfBattle_GeigerToggle(u8 taskId)
 {
     static const u8 sText_GeigerOn[] = _("The GEIGER COUNTER clicks into life.\nBuried things glow on the ground now.{PAUSE_UNTIL_PRESS}");
@@ -315,8 +316,24 @@ void ItemUseOutOfBattle_GeigerToggle(u8 taskId)
     VarSet(VAR_ASHEN_TOGGLES, VarGet(VAR_ASHEN_TOGGLES) ^ 1);
     if (VarGet(VAR_ASHEN_TOGGLES) & 1)
     {
-        PlaySE(SE_ITEMFINDER);
-        text = sText_GeigerOn;
+        // Ashen Requiem: the reading on switch-on (nearest hidden item or hotspot, Manhattan distance)
+        static const u8 sText_GeigerNone[] = _("The GEIGER COUNTER clicks into life.\nOnly low background static.{PAUSE_UNTIL_PRESS}");
+        static const u8 sText_GeigerFar[] = _("The GEIGER COUNTER clicks into life.\nFaint clicks... a weak trace nearby.{PAUSE_UNTIL_PRESS}");
+        static const u8 sText_GeigerClose[] = _("The GEIGER COUNTER clicks into life.\nRapid clicking! A pocket is close!{PAUSE_UNTIL_PRESS}");
+        static const u8 sText_GeigerUnder[] = _("CRITICAL SIGNAL! The GEIGER COUNTER\nis buzzing underfoot!{PAUSE_UNTIL_PRESS}");
+        s16 gx, gy;
+        u32 d;
+        PlayerGetDestCoords(&gx, &gy);
+        d = AshenGeigerNearest(gx - MAP_OFFSET, gy - MAP_OFFSET);
+        if (d <= 1)
+            PlaySE(SE_PIN), text = sText_GeigerUnder;
+        else if (d <= 4)
+            PlaySE(SE_SELECT), text = sText_GeigerClose;
+        else if (d <= 8)
+            PlaySE(SE_ITEMFINDER), text = sText_GeigerFar;
+        else
+            PlaySE(SE_ITEMFINDER), text = sText_GeigerNone;
+        (void)sText_GeigerOn;
     }
     else
     {
@@ -1779,6 +1796,30 @@ void ItemUseOutOfBattle_PirateRadio(u8 taskId)
     else
     {
         gTasks[taskId].func = ItemUseOnFieldCB_PirateRadio;
+    }
+}
+
+// Ashen Requiem: the FIELD STILL opens the distillation rig anywhere (data/scripts/ashen_hotspots.inc).
+extern const u8 EventScript_DistillationRig[];
+static void ItemUseOnFieldCB_FieldStill(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_DistillationRig);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_FieldStill(u8 taskId)
+{
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_FieldStill;
+        gFieldCallback = FieldCB_UseItemOnField;
+        gBagMenu->newScreenCallback = CB2_ReturnToField;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gTasks[taskId].func = ItemUseOnFieldCB_FieldStill;
     }
 }
 

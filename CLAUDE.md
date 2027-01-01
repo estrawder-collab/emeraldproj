@@ -1294,6 +1294,24 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: GO-GOGGLES thin the weather (Jan 2027): with FLAG_ASHEN_ALT_LOOK on, volcanic ash, both fogs and sandstorm draw half
   as thick (Weather_SetTargetBlendCoeffs halves EVA and adds it to EVB; AshenGogglesRefreshWeather re-aims it when the goggles
   are toggled). Headless: Glassfields ash BLDALPHA 10/12 -> 5/16.
+- Done: GEIGER HOTSPOTS + DISTILLATION RIGS + FIELD STILL (Jan 2027, the owner's gameplay-loops spec; `tools/ashen/gen_hotspots.py`,
+  re-runnable, src/ashen_hotspots.c, data/scripts/ashen_hotspots.inc, src/data/ashen_hotspots.h). Twelve hotspots (bg signs,
+  EventScript_AshenHotspot_NN) on Withered Walk (Dim), Glassfields x2, the Kiln, Furnace Tunnels, Old Highway, Lanternrow, Floodgate
+  Road, Hollow Road (Glowing), Old Quarter, the Core, Mirewood (Molten). Dig one with the GEIGER COUNTER in the bag (without it
+  the ash is only "warm"): once a day (FLAG_DAILY_ASHEN_NODE_01-12 = daily 0x940-0x94B); a storm on the map (ash, downpour,
+  thunderstorm, sandstorm) brings that map's spent ones back once a day (FLAG_DAILY_ASHEN_NODE_STORM 0x94C; so the Burn
+  ending's permanent ash refills once, not forever). Loot (AshenHotspotRoll): tier Ash Candy x1-2 50%, tier Rad Stim / Tonic
+  30%, 20% a wild POKeMON from the map's land list (level max + 3) holding a tier Core Shard (CreateScriptedWildMon +
+  dowildbattle). The Geiger marks live hotspots like hidden items (GeigerEventLive), and switching it on reads the nearest
+  hidden item or hotspot (AshenGeigerNearest, Manhattan: >8 static, 5-8 faint, 2-4 rapid, 0-1 CRITICAL). DISTILLERS
+  (Scientist, EventScript_AshenDistiller) in Gardenshade_Hall, Lanternrow_Hall (THE LAST LANTERN) and the Holding Camp
+  (HalcyonNorthStrand 6,16); from story 11 the first talk gives the FIELD STILL (ITEM_FIELD_STILL 906, key item, Fresh Water
+  icon, ItemUseOutOfBattle_FieldStill -> EventScript_DistillationRig anywhere). Rig (AshenRigPushRecipes lists only what the bag
+  can make): RAD STIM = 2 Ash Candy (tier) + Tamato Berry, RAD TONIC = 3 + Fresh Water, CORE SHARD = 5 + Hard Stone, G-MAX
+  CATALYST = 3 Molten Ash Candy + any Core Shard -> TryInfusePartyMonGigantamax (a party POKeMON with a G-Max form). Also the
+  spec's generic specials CheckSpeciesCaught / CheckExactSpeciesOwned (VAR_0x8004 = species). Headless: a Glassfields
+  hotspot (2 Glowing Ash Candy, the ash refill on the next try), the Lanternrow distiller (Field Still, recipes, Dim Rad Stim
+  made: 5 -> 3 candies, Tamato used).
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)

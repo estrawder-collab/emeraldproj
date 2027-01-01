@@ -631,6 +631,7 @@ static bool32 KeyItemEarned(enum Item item)
     case ITEM_TOWN_MAP:
     case ITEM_FIELD_JOURNAL:
     case ITEM_BOX_LINK:        return story >= 3;
+    case ITEM_FIELD_STILL:     return CheckBagHasItem(ITEM_FIELD_STILL, 1) || story >= 11;
     case ITEM_REPEL_CENSER:    return story >= 4;
     case ITEM_OLD_ROD:         return FlagGet(FLAG_RECEIVED_OLD_ROD_SALTGATE);
     case ITEM_MACH_BIKE:       return story >= 7;

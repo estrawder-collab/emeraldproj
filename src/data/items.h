@@ -16522,6 +16522,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_AshenBoxLink,
     },
 
+    [ITEM_FIELD_STILL] =
+    {
+        .name = ITEM_NAME("Field Still"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A folding rig that\n"
+            "boils ash candy into\n"
+            "radioactive items."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_FieldStill,
+        .iconPic = gItemIcon_FreshWater,
+        .iconPalette = gItemIconPalette_FreshWater,
+    },
+
     [ITEM_MAX_SOUP] =
     {
         .name = ITEM_NAME("Max Soup"),

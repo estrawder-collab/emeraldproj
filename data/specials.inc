@@ -279,6 +279,13 @@ gSpecials::
 	def_special AshenRoamerCaught
 	def_special AshenChallengeToday
 	def_special AshenChallengerToday
+	def_special CheckExactSpeciesOwned
+	def_special CheckSpeciesCaught
+	def_special TryInfusePartyMonGigantamax
+	def_special AshenRigMake
+	def_special AshenRigPushRecipes
+	def_special AshenHotspotRoll
+	def_special AshenHotspotCheck
 	def_special AshenChallengeCheck
 	def_special AshenChallengeArm
 	def_special AshenChallengePrize
