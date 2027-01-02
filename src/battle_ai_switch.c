@@ -799,6 +799,12 @@ static bool32 ShouldSwitchIfBadlyStatused(struct SwitchAiContext *switchContext)
                 && (switchContext->hasStatRaised ? RandomPercentage(RNG_AI_SWITCH_BADLY_POISONED, GetSwitchChance(SHOULD_SWITCH_BADLY_POISONED_STATS_RAISED)) : RandomPercentage(RNG_AI_SWITCH_BADLY_POISONED, GetSwitchChance(SHOULD_SWITCH_BADLY_POISONED))))
                 return SetSwitchinAndSwitch(switchContext->battler, PARTY_SLOT_NONE);
 
+            // Ashen Requiem: a Core Shard sears its own holder each turn; at a quarter HP, get it off the field.
+            if (gAiLogicData->holdEffects[switchContext->battler] == HOLD_EFFECT_ASHEN_CORE_SHARD
+                && !AI_AshenRadImmune(switchContext->battler)
+                && gBattleMons[switchContext->battler].hp <= gBattleMons[switchContext->battler].maxHP / 4)
+                return SetSwitchinAndSwitch(switchContext->battler, PARTY_SLOT_NONE);
+
             //Cursed
             if (gBattleMons[switchContext->battler].volatiles.cursed
                 && (switchContext->hasStatRaised ? RandomPercentage(RNG_AI_SWITCH_CURSED, GetSwitchChance(SHOULD_SWITCH_CURSED_STATS_RAISED)) : RandomPercentage(RNG_AI_SWITCH_CURSED, GetSwitchChance(SHOULD_SWITCH_CURSED))))

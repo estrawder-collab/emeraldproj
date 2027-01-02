@@ -3681,6 +3681,15 @@ static inline bool32 DoesBattlerBenefitFromAllVolatileStatus(enum BattlerId batt
     return FALSE;
 }
 
+// Ashen Requiem: the AI's view of who radiation (Core Shard sear, the zones) can't hurt.
+bool32 AI_AshenRadImmune(enum BattlerId battler)
+{
+    return IS_BATTLER_OF_TYPE(battler, TYPE_POISON) || IS_BATTLER_OF_TYPE(battler, TYPE_STEEL)
+        || gAiLogicData->abilities[battler] == ABILITY_LEAD_LINED
+        || gAiLogicData->abilities[battler] == ABILITY_MAGIC_GUARD
+        || gAiLogicData->holdEffects[battler] == HOLD_EFFECT_ASHEN_LEAD_VEST;
+}
+
 bool32 ShouldPoison(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     enum Ability abilityDef = gAiLogicData->abilities[battlerDef];

@@ -5355,6 +5355,13 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         case HOLD_EFFECT_CHOICE_SCARF:
             ADJUST_SCORE(DECENT_EFFECT); // assume its beneficial
             break;
+        case HOLD_EFFECT_ASHEN_CORE_SHARD:
+            // Ashen Requiem: a Core Shard only hurts a foe that radiation can harm; it powers up one that it can't.
+            if (AI_AshenRadImmune(battlerDef))
+                ADJUST_SCORE(-10);
+            else
+                ADJUST_SCORE(DECENT_EFFECT);
+            break;
         case HOLD_EFFECT_CHOICE_BAND:
             if (!HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL))
                 ADJUST_SCORE(DECENT_EFFECT);
@@ -6337,6 +6344,16 @@ static s32 AI_CheckViability(enum BattlerId battlerAtk, enum BattlerId battlerDe
     ADJUST_SCORE(AI_CalcMoveEffectScore(battlerAtk, battlerDef, move, aiData));
     ADJUST_SCORE(AI_CalcAdditionalEffectScore(battlerAtk, battlerDef, move, aiData));
     ADJUST_SCORE(AI_CalcHoldEffectMoveScore(battlerAtk, battlerDef, move, aiData));
+
+    // Ashen Requiem: PACKET LOSS flips the foe's stat changes before it hits: good on boosts, bad on drops.
+    if (move == MOVE_PACKET_LOSS)
+    {
+        u32 pos = CountPositiveStatStages(battlerDef), neg = CountNegativeStatStages(battlerDef);
+        if (pos > neg)
+            ADJUST_SCORE(GOOD_EFFECT);
+        else if (neg > pos)
+            ADJUST_SCORE(-6);
+    }
 
     return score;
 }

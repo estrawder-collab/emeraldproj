@@ -253,6 +253,7 @@ u32 GetAIExplosionChanceFromHP(u32 hpPercent);
 bool32 AI_CanBeConfused(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, enum Ability ability);
 bool32 IsBattlerIncapacitated(enum BattlerId battler, enum Ability ability);
 bool32 AI_CanPutToSleep(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability defAbility, enum Move move, enum Move partnerMove);
+bool32 AI_AshenRadImmune(enum BattlerId battler);
 bool32 ShouldPoison(enum BattlerId battlerAtk, enum BattlerId battlerDef);
 bool32 AI_CanPoison(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability defAbility, enum Move move, enum Move partnerMove);
 bool32 AI_CanParalyze(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability defAbility, enum Move move, enum Move partnerMove);

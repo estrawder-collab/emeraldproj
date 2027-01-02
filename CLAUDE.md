@@ -1536,6 +1536,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   (330: no entry hazards in IsBattlerAffectedByHazards, Water / Steel x1.3 in rain) go on MEGA LAMENTALON (was Tinted Lens)
   and WEIRGEON's hidden slot (was Marvel Scale; its G-Max form too): the spec's Mega Mournaven / Mega Weirgeon were never made. Species data edited in ashen_families.h (the generators skip species
   that exist) and in gen_species.py / forms_cinderhall.py for new runs.
+- Done: AI FOR THE SIGNATURE MOVES + CORE SHARD (2 Jan 2027, owner's final systems checklist; tests test/battle/ai/ashen_ai.c).
+  AI_CheckViability: PACKET LOSS +GOOD_EFFECT when the foe has more boosts than drops, -6 when more drops. EFFECT_TRICK /
+  BESTOW scoring: a held CORE SHARD is -10 onto a foe radiation can't hurt (AI_AshenRadImmune, battle_ai_util.c: Poison /
+  Steel, LEAD LINED, MAGIC GUARD, Lead-Lined Vest), +DECENT onto one it can. Smart-switching AI (ShouldSwitchIfBadlyStatused,
+  secondary damage) switches a non-immune Core Shard holder out at <= 1/4 HP. ISOTOPE VENT vs Steel and SLAG BURST's
+  first-turn hazard needed nothing: the damage calc and EFFECT_STONE_AXE scoring already cover them. Not built from that
+  checklist: the Safe-House Radio (the PIRATE RADIO covers broadcasts), the Archive Field Unit (MON TOOLS covers it).
 - Done: ILLUMINATE REWORK + WEATHER FORMS (2 Jan 2027). ILLUMINATE (every holder, owner's spec for Paras / Parasect-C): +20%
   accuracy (AccuracyCalc, beside Compound Eyes) on top of Gen 9's ignoring evasion; description "Sharper aim; sees past
   evasion." WEATHER FORMS (AshenWeatherFormSpecies, wild_encounter.c, before the vigil): in a thunderstorm / downpour a land
