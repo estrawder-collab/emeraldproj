@@ -2321,6 +2321,37 @@ BattleScript_AshenBrambleRet:
 	restoreattacker
 	return
 
+@ Ashen Requiem: SLAG SCATTER (attacker and target swapped by the caller, as for Bramble)
+BattleScript_AshenSlagScatterActivates::
+	call BattleScript_AbilityPopUp
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_POINTEDSTONESFLOAT
+	waitmessage B_WAIT_TIME_LONG
+	restoretarget
+	restoreattacker
+	return
+
+@ Ashen Requiem: MELTDOWN CORE's stones on entry (gBattlerTarget = a foe)
+BattleScript_AshenMeltdownCoreRocks::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_POINTEDSTONESFLOAT
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+@ Ashen Requiem: BIT ROT (gBattlerAbility = the attacker, gBattlerTarget = the hit POKeMON)
+BattleScript_AshenBitRotActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_ASHENBITROT
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+@ Ashen Requiem: FALLOUT AURA's end-of-turn chip (gBattlerAttacker = the hurt POKeMON)
+BattleScript_AshenFallout::
+	printstring STRINGID_ASHENFALLOUT
+	waitmessage B_WAIT_TIME_LONG
+	hitanimation BS_ATTACKER
+	goto BattleScript_DoTurnDmg
+
 BattleScript_EarthEaterActivates::
 	call BattleScript_AbilityPopUp
 	pause B_WAIT_TIME_LONG

@@ -2344,7 +2344,7 @@ static enum CancelerResult CancelerStatChangeResolution(struct BattleCalcValues 
 
 static bool32 IsMoveParentalBondAffected(struct BattleCalcValues *cv)
 {
-    if (cv->abilities[cv->battlerAtk] != ABILITY_PARENTAL_BOND
+    if ((cv->abilities[cv->battlerAtk] != ABILITY_PARENTAL_BOND && cv->abilities[cv->battlerAtk] != ABILITY_VIGIL_PYRE) // Ashen Requiem
      || gBattleStruct->numSpreadTargets > 1
      || IsMoveParentalBondBanned(cv->move)
      || cv->isStatusMove

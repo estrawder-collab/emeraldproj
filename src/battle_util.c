@@ -1,5 +1,7 @@
 #include "global.h"
 #include "ashen_passwords.h"
+#include "rtc.h"
+#include "overworld.h"
 #include "assertf.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2901,6 +2903,16 @@ static bool32 TryDancer(void)
     return FALSE;
 }
 
+// Ashen Requiem: CHERENKOV GLOW lights up underwater, in caves, in fog, and outdoors at night.
+static bool32 AshenCherenkovGlowLit(void)
+{
+    if (gBattleEnvironment == BATTLE_ENVIRONMENT_UNDERWATER || gBattleEnvironment == BATTLE_ENVIRONMENT_CAVE)
+        return TRUE;
+    if (gBattleWeather & B_WEATHER_FOG)
+        return TRUE;
+    return IsMapTypeOutdoors(gMapHeader.mapType) && GetTimeOfDay() == TIME_NIGHT;
+}
+
 u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum Ability ability, enum Move move, bool32 shouldAbilityTrigger)
 {
     u32 effect = 0;
@@ -3152,6 +3164,30 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
             }
             break;
+        case ABILITY_CHERENKOV_GLOW: // Ashen Requiem
+            if (shouldAbilityTrigger && AshenCherenkovGlowLit()
+             && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
+            {
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_SPATK, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect++;
+            }
+            break;
+        case ABILITY_MELTDOWN_CORE: // Ashen Requiem: the gas is ABILITYEFFECT_NEUTRALIZINGGAS; here the stones
+        {
+            enum BattlerId foe = GetOppositeBattler(battler);
+            enum BattleSide foeSide = GetBattlerSide(foe);
+            if (shouldAbilityTrigger && !IsHazardOnSide(foeSide, HAZARDS_STEALTH_ROCK))
+            {
+                PushHazardTypeToQueue(foeSide, HAZARDS_STEALTH_ROCK);
+                gBattlerAbility = battler;
+                gBattlerTarget = foe;
+                BattleScriptCall(BattleScript_AshenMeltdownCoreRocks);
+                effect++;
+            }
+            break;
+        }
         case ABILITY_PRESSURE:
             if (shouldAbilityTrigger)
             {
@@ -3507,6 +3543,16 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 {
                     s32 healAmount = gLastUsedAbility == ABILITY_RAIN_DISH ? 16 : 8;
                     SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / healAmount);
+                    BattleScriptCall(BattleScript_AbilityHpHeal);
+                    effect++;
+                }
+                break;
+            case ABILITY_MYCELIAL_NETWORK: // Ashen Requiem: Grassy Terrain or fog
+                if ((gFieldTimers.terrain == B_TERRAIN_GRASSY || (gBattleWeather & B_WEATHER_FOG))
+                 && !IsBattlerAtMaxHp(battler)
+                 && !gBattleMons[battler].volatiles.healBlockTimer)
+                {
+                    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
                     BattleScriptCall(BattleScript_AbilityHpHeal);
                     effect++;
                 }
@@ -4219,6 +4265,40 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         }
+        case ABILITY_SLAG_SCATTER: // Ashen Requiem: Cinderhall SKARMORY. Bramble with Stealth Rock.
+        {
+            enum BattlerId rocksTarget = GetOppositeBattler(battler);
+            enum BattleSide side = GetBattlerSide(rocksTarget);
+            if (IsBattleMovePhysical(gCurrentMove)
+             && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && !IsHazardOnSide(side, HAZARDS_STEALTH_ROCK))
+            {
+                PushHazardTypeToQueue(side, HAZARDS_STEALTH_ROCK);
+                SaveBattlerTarget(battler);
+                SaveBattlerAttacker(gBattlerAttacker);
+                gBattlerAttacker = battler;
+                gBattlerTarget = GetOppositeBattler(gBattlerAttacker);
+                BattleScriptCall(BattleScript_AshenSlagScatterActivates);
+                effect++;
+            }
+            break;
+        }
+        case ABILITY_VIGIL_PYRE: // Ashen Requiem: Mega Cinderhall MAROWAK burns contact attackers like Flame Body
+            if (IsBattlerAlive(gBattlerAttacker)
+             && !gSpecialStatuses[gBattlerAttacker].attackerInParty
+             && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && !CanBattlerAvoidContactEffects(gBattlerAttacker, battler, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker), move)
+             && CanBeBurned(battler, gBattlerAttacker, GetBattlerAbility(gBattlerAttacker))
+             && RandomPercentage(RNG_FLAME_BODY, 30))
+            {
+                gEffectBattler = gBattlerAttacker;
+                gBattleScripting.battler = battler;
+                gBattleScripting.moveEffect = MOVE_EFFECT_BURN;
+                PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
+                BattleScriptCall(BattleScript_AbilityStatusEffect);
+                effect++;
+            }
+            break;
         case ABILITY_SPICY_SPRAY:
             if (IsBattlerAlive(gBattlerAttacker)
              && !gSpecialStatuses[gBattlerAttacker].attackerInParty
@@ -4279,6 +4359,21 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
              && !MoveHasAdditionalEffect(gCurrentMove, MOVE_EFFECT_FLINCH))
             {
                 SetMoveEffectHelper(gBattlerAttacker, battler, MOVE_EFFECT_FLINCH, gBattlescriptCurrInstr, NO_FLAGS);
+                effect++;
+            }
+            break;
+        case ABILITY_BIT_ROT: // Ashen Requiem: Cinderhall PORYGON-Z, 50% to shut the target's item off until it switches
+            if (IsBattlerAlive(battler)
+             && gBattleMons[battler].item != ITEM_NONE
+             && !gBattleMons[battler].volatiles.ashenBitRot
+             && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && GetBattlerHoldEffectIgnoreAbility(battler) != HOLD_EFFECT_ABILITY_SHIELD
+             && RandomPercentage(RNG_STENCH, 50))
+            {
+                gBattleMons[battler].volatiles.ashenBitRot = TRUE;
+                gBattlerAbility = gBattlerAttacker;
+                gBattlerTarget = battler;
+                BattleScriptCall(BattleScript_AshenBitRotActivates);
                 effect++;
             }
             break;
@@ -4632,7 +4727,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         }
         break;
     case ABILITYEFFECT_NEUTRALIZINGGAS:
-        if (ability == ABILITY_NEUTRALIZING_GAS && !gBattleMons[battler].volatiles.neutralizingGas)
+        if ((ability == ABILITY_NEUTRALIZING_GAS || ability == ABILITY_MELTDOWN_CORE) && !gBattleMons[battler].volatiles.neutralizingGas)
         {
             for (enum BattlerId battlerDef = B_BATTLER_0; battlerDef < gBattlersCount; battlerDef++)
             {
@@ -4934,7 +5029,7 @@ enum Ability GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMold
 
     if (!hasAbilityShield
      && IsNeutralizingGasOnField()
-     && (gBattleMons[battler].ability != ABILITY_NEUTRALIZING_GAS || gBattleMons[battler].volatiles.gastroAcid))
+     && ((gBattleMons[battler].ability != ABILITY_NEUTRALIZING_GAS && gBattleMons[battler].ability != ABILITY_MELTDOWN_CORE) || gBattleMons[battler].volatiles.gastroAcid))
         return ABILITY_NONE;
 
     if (CanBreakThroughAbility(gBattlerAttacker, battler, hasAbilityShield, ignoreMoldBreaker))
@@ -5844,6 +5939,7 @@ enum HoldEffect GetBattlerHoldEffectInternal(enum BattlerId battler, enum Abilit
         return HOLD_EFFECT_NONE;
 
     if (gBattleMons[battler].volatiles.embargoTimer
+     || gBattleMons[battler].volatiles.ashenBitRot // Ashen Requiem: BIT ROT
      || gFieldStatuses & STATUS_FIELD_MAGIC_ROOM
      || (ability == ABILITY_KLUTZ && !gBattleMons[battler].volatiles.gastroAcid))
     {
@@ -7436,6 +7532,8 @@ static inline uq4_12_t GetParentalBondModifier(enum BattlerId battlerAtk)
 {
     if (gSpecialStatuses[battlerAtk].parentalBondState != PARENTAL_BOND_2ND_HIT)
         return UQ_4_12(1.0);
+    if (gBattleMons[battlerAtk].ability == ABILITY_VIGIL_PYRE) // Ashen Requiem: the second hit at 35%
+        return UQ_4_12(0.35);
     return B_PARENTAL_BOND_DMG >= GEN_7 ? UQ_4_12(0.25) : UQ_4_12(0.5);
 }
 
@@ -11019,6 +11117,7 @@ void RemoveAbilityFlags(enum BattlerId battler)
     switch (GetBattlerAbility(battler))
     {
     case ABILITY_NEUTRALIZING_GAS:
+    case ABILITY_MELTDOWN_CORE: // Ashen Requiem
         gSpecialStatuses[battler].neutralizingGasRemoved = TRUE;
         break;
     case ABILITY_FLASH_FIRE:

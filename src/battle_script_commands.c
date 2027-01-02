@@ -7766,6 +7766,7 @@ void BS_JumpIfAbilityCantBeReactivated(void)
     {
     case ABILITY_IMPOSTER:
     case ABILITY_NEUTRALIZING_GAS:
+    case ABILITY_MELTDOWN_CORE: // Ashen Requiem
     case ABILITY_AIR_LOCK:
     case ABILITY_CLOUD_NINE:
         gBattlescriptCurrInstr = cmd->jumpInstr;

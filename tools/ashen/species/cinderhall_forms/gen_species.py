@@ -5,7 +5,7 @@ learnset drafts" (moves that don't exist yet are dropped and listed); art from g
 tools/ashen/gen_form_gfx.py). A form shares its base's Pokedex number, cry, footprint, teachable list and map sprite
 (follower / overworld wild POKeMON look like the base until map sprites are drawn). Not yet: the pre-evolution forms
 (Koffing, Grimer, Paras, Rookidee, Tangela, Chinchou, Cubone, Porygon), the custom hidden abilities (FALLOUT AURA,
-MYCELIAL NETWORK, SLAG SCATTER, CHERENKOV GLOW, BIT ROT: their slot is ABILITY_NONE for now), the Megas / G-Max forms.
+MYCELIAL NETWORK, SLAG SCATTER, CHERENKOV GLOW, BIT ROT: written Jan 2027), the Megas / G-Max forms.
 Ids after the Cinderhall originals, pinned in src/save.c (a form is saved by its species id)."""
 import os, re, sys
 from PIL import Image
@@ -20,7 +20,7 @@ FIRST_ID = 1634
 # base, symbol, stats HP/Atk/Def/Spe/SpA/SpD, types, abilities, rare item, colour, category, height, weight, description
 FORMS = [
     dict(base='WEEZING', sym='Weezing', stats=(70, 85, 120, 55, 95, 75), types=('POISON', 'STEEL'),
-         abil=('LEVITATE', 'NEUTRALIZING_GAS', 'NONE'), item='DIM_CORE_SHARD', color='GRAY', cat='Reactor Leak',
+         abil=('LEVITATE', 'FALLOUT_AURA', 'NEUTRALIZING_GAS'), item='DIM_CORE_SHARD', color='GRAY', cat='Reactor Leak',
          h=13, w=420, desc=("Melted lab glass and hazard plating", "fused into its shell near THE KILN.",
                             "The isotopes venting from its cracked", "core eat through solid steel.")),
     dict(base='MUK', sym='Muk', stats=(105, 80, 85, 50, 95, 85), types=('POISON', 'WATER'),
@@ -28,15 +28,15 @@ FORMS = [
          h=12, w=520, desc=("It pools in the BRINEWORKS' drains.", "Copper wire and glowing algae ride",
                             "in its slick, and it throws sparks", "whenever rain falls on it.")),
     dict(base='PARASECT', sym='Parasect', stats=(75, 95, 85, 35, 70, 90), types=('BUG', 'GHOST'),
-         abil=('EFFECT_SPORE', 'ILLUMINATE', 'NONE'), item=None, color='BLUE', cat='Lantern Cap',
+         abil=('EFFECT_SPORE', 'ILLUMINATE', 'MYCELIAL_NETWORK'), item=None, color='BLUE', cat='Lantern Cap',
          h=10, w=300, desc=("The bug beneath died long ago. Its", "hollow cap glows blue-green at night",
                             "and walks on, carried by the spores", "that grew through MIREWOOD's dead.")),
     dict(base='SKARMORY', sym='Skarmory', stats=(65, 95, 125, 75, 40, 65), types=('STEEL', 'FIRE'),
-         abil=('WEAK_ARMOR', 'HEATPROOF', 'NONE'), item=None, color='BROWN', cat='Rebar Bird',
+         abil=('WEAK_ARMOR', 'HEATPROOF', 'SLAG_SCATTER'), item=None, color='BROWN', cat='Rebar Bird',
          h=17, w=560, desc=("Its feathers are rebar and sheet", "metal from RUSTLINE's yards. Each", "beat of its wings sheds embers and",
                             "a fine rain of rust dust.")),
     dict(base='LANTURN', sym='Lanturn', stats=(115, 55, 65, 72, 88, 65), types=('WATER', 'DARK'),
-         abil=('PRESSURE', 'DAZZLING', 'NONE'), item=None, color='PURPLE', cat='Deep Angler',
+         abil=('PRESSURE', 'DAZZLING', 'CHERENKOV_GLOW'), item=None, color='PURPLE', cat='Deep Angler',
          h=12, w=240, desc=("It grew in the reactor runoff under", "HALCYON BAY. Its ribs glow violet",
                             "through its skin, and its cracked lures", "shine like floodlights in the deep.")),
     dict(base='MAROWAK', sym='Marowak', stats=(65, 85, 110, 50, 50, 85), types=('GROUND', 'GHOST'),
@@ -44,7 +44,7 @@ FORMS = [
          h=10, w=450, desc=("It wears a cracked gas-mask skull and", "carries a club of charred beam that",
                             "never stops smouldering. It keeps watch", "over OLD CINDERHALL's empty houses.")),
     dict(base='PORYGON_Z', sym='PorygonZ', stats=(85, 80, 70, 95, 135, 70), types=('ELECTRIC', 'GHOST'),
-         abil=('DOWNLOAD', 'TRACE', 'NONE'), item=None, color='BLACK', cat='Corrupt Data',
+         abil=('DOWNLOAD', 'TRACE', 'BIT_ROT'), item=None, color='BLACK', cat='Corrupt Data',
          h=9, w=340, desc=("Corrupted surveillance data from", "HALCYON's sealed terminals. It is",
                            "a shard of glitching polygons that", "makes any GEIGER COUNTER nearby scream.")),
     dict(base='TANGROWTH', sym='Tangrowth', stats=(100, 105, 130, 45, 85, 70), types=('GRASS', 'STEEL'),
@@ -91,7 +91,7 @@ FORMS_2 = [
          desc=("Rusty barbed wire tangled in its vines", "by the HOLDING CAMP's fence. The",
                "strands it snags snap off, and by", "morning they have grown back.")),
     dict(base='CHINCHOU', sym='Chinchou', stats=(70, 35, 45, 67, 66, 47), types=('WATER', 'DARK'),
-         abil=('PRESSURE', 'DAZZLING', 'NONE'), item='DIM_ASH_CANDY', color='BLACK', cat='Sunken Bulb',
+         abil=('PRESSURE', 'DAZZLING', 'CHERENKOV_GLOW'), item='DIM_ASH_CANDY', color='BLACK', cat='Sunken Bulb',
          h=5, w=140, evo='{EVO_LEVEL, 27, SPECIES_LANTURN_CINDERHALL}', learn_from='LANTURN', below=27,
          desc=("Its antennae flash violet-white in", "the pitch-black depths of HALCYON",
                "BAY. Its ribs glow through its skin", "like an X-ray of the reactor runoff.")),

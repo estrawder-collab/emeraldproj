@@ -6,14 +6,14 @@ Cinderhall Weezing by a MOLTEN CORE SHARD (as the spec says), Cinderhall Marowak
 `base` = the regional form's constant without SPECIES_; `idtable` = the shared form-table name (the vanilla base's)."""
 FORMS = [
     dict(base='WEEZING_CINDERHALL', kind='mega', id=1645, folder='weezing/cinderhall_mega', idtable='Weezing',
-         gfx='weezing/cinderhall', stats=(70, 85, 150, 55, 140, 100), ability='HEAVY_METAL', height=24, weight=980,
+         gfx='weezing/cinderhall', stats=(70, 85, 150, 55, 140, 100), ability='MELTDOWN_CORE', height=24, weight=980,
          trigger='MOLTEN_CORE_SHARD', art_done=True,
          description=("Three reactor spheres fuse into a",
                       "cracked containment tower. Its core",
                       "runs so hot the ground under it melts",
                       "into glowing slag.")),
     dict(base='MAROWAK_CINDERHALL', kind='mega', id=1646, folder='marowak/cinderhall_mega', idtable='Marowak',
-         gfx='marowak/cinderhall', stats=(65, 125, 135, 85, 50, 85), ability='FLASH_FIRE', height=13, weight=460,
+         gfx='marowak/cinderhall', stats=(65, 125, 135, 85, 50, 85), ability='VIGIL_PYRE', height=13, weight=460,
          trigger='THICK_CLUB', art_done=True,
          description=("Its mask splits into a horned vigil",
                       "helm, and two spirit wisps circle its",

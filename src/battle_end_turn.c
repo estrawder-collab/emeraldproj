@@ -213,6 +213,41 @@ static bool32 HandleEndTurnAshenZone(struct BattleCalcValues *cv, enum BattlerId
     return TRUE;
 }
 
+// Ashen Requiem: FALLOUT AURA. While any weather or terrain is up and a POKeMON with the ability is on the field, every
+// other POKeMON that isn't Poison / Steel (and has no MAGIC GUARD) loses 1/8 of its max HP.
+static bool32 AshenFalloutOnField(void)
+{
+    if (!(gBattleWeather & B_WEATHER_ANY) && gFieldTimers.terrain == B_TERRAIN_NONE)
+        return FALSE;
+    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+    {
+        if (IsBattlerAlive(i) && GetBattlerAbility(i) == ABILITY_FALLOUT_AURA)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 HandleEndTurnAshenFallout(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    if (gBattleStruct->eventState.endTurnBattler == 0 && !AshenFalloutOnField())
+    {
+        gBattleStruct->eventState.endTurn++;
+        return FALSE;
+    }
+    gBattleStruct->eventState.endTurnBattler++;
+    if (!IsBattlerPresent(battler)
+     || cv->abilities[battler] == ABILITY_FALLOUT_AURA
+     || IS_BATTLER_OF_TYPE(battler, TYPE_POISON) || IS_BATTLER_OF_TYPE(battler, TYPE_STEEL)
+     || IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD)
+     || gBattleMons[battler].volatiles.semiInvulnerable == STATE_UNDERGROUND
+     || gBattleMons[battler].volatiles.semiInvulnerable == STATE_UNDERWATER)
+        return FALSE;
+    gBattlerAttacker = battler;
+    SetPassiveDamageAmount(battler, max(1, GetNonDynamaxMaxHP(battler) / 8));
+    BattleScriptCall(BattleScript_AshenFallout);
+    return TRUE;
+}
+
 static bool32 HandleEndTurnSendOutReplacements(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     gBattleStruct->eventState.endTurnBattler++;
@@ -453,6 +488,7 @@ static bool32 HandleEndTurnFirstEventBlock(struct BattleCalcValues *cv, enum Bat
         case ABILITY_HEALER:
         case ABILITY_HYDRATION:
         case ABILITY_SHED_SKIN:
+        case ABILITY_MYCELIAL_NETWORK: // Ashen Requiem
             if (AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, ability, MOVE_NONE, TRUE))
                 effect = TRUE;
             break;
@@ -1601,6 +1637,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_WEATHER] = HandleEndTurnWeather,
     [ENDTURN_WEATHER_DAMAGE] = HandleEndTurnWeatherDamage,
     [ENDTURN_ASHEN_ZONE] = HandleEndTurnAshenZone,
+    [ENDTURN_ASHEN_FALLOUT] = HandleEndTurnAshenFallout,
     [ENDTURN_SEND_OUT_REPLACEMENTS_1] = HandleEndTurnSendOutReplacements,
     [ENDTURN_AFFECTION] = HandleEndTurnAffection,
     [ENDTURN_FUTURE_SIGHT] = HandleEndTurnFutureSight,

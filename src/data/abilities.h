@@ -2571,4 +2571,53 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Scatters spikes when struck."),
         .aiRating = 4,
     },
+
+    [ABILITY_FALLOUT_AURA] = // Cinderhall WEEZING
+    {
+        .name = _("Fallout Aura"),
+        .description = COMPOUND_STRING("Weather and terrain poison the air."),
+        .aiRating = 5,
+    },
+
+    [ABILITY_MYCELIAL_NETWORK] = // Cinderhall PARASECT
+    {
+        .name = _("Mycelial Network"),
+        .description = COMPOUND_STRING("Heals in Grassy Terrain or fog."),
+        .aiRating = 4,
+    },
+
+    [ABILITY_SLAG_SCATTER] = // Cinderhall SKARMORY
+    {
+        .name = _("Slag Scatter"),
+        .description = COMPOUND_STRING("Scatters stones when struck."),
+        .aiRating = 5,
+    },
+
+    [ABILITY_CHERENKOV_GLOW] = // Cinderhall CHINCHOU, LANTURN
+    {
+        .name = _("Cherenkov Glow"),
+        .description = COMPOUND_STRING("Ups Sp. Atk in the dark or deep."),
+        .aiRating = 4,
+    },
+
+    [ABILITY_BIT_ROT] = // Cinderhall PORYGON-Z
+    {
+        .name = _("Bit Rot"),
+        .description = COMPOUND_STRING("Hits may corrupt the foe's item."),
+        .aiRating = 4,
+    },
+
+    [ABILITY_MELTDOWN_CORE] = // Mega Cinderhall WEEZING
+    {
+        .name = _("Meltdown Core"),
+        .description = COMPOUND_STRING("Gas out abilities, sets stones."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_VIGIL_PYRE] = // Mega Cinderhall MAROWAK
+    {
+        .name = _("Vigil Pyre"),
+        .description = COMPOUND_STRING("Strikes twice; may burn on contact."),
+        .aiRating = 8,
+    },
 };

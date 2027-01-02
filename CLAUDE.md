@@ -1523,6 +1523,18 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Stone and gimmick lines in full sets; add_species.py keeps the base's form-table lines (battle_forms()). Docs: the species
   notes' "Mega Evolutions and Gigantamax forms". Tests: test/battle/ashen_gimmick_forms.c. Headless: every form's front and back
   in battle, Drought / Drizzle on entry, a real Mega Evolution from the FIGHT menu (START) with the stone. hl `give SP LV ITEM`.
+- Done: CINDERHALL FORM ABILITIES (2 Jan 2027, owner's implementation spec; numbers 322-328 after BRAMBLE, pinned in save.c; tests
+  test/battle/ashen_cinderhall_abilities.c). FALLOUT AURA (Weezing-C slot 2): ENDTURN_ASHEN_FALLOUT (battle_end_turn.c, after the
+  zones) takes 1/8 from every other non-Poison / Steel POKeMON while any weather or terrain is up. MYCELIAL NETWORK (Parasect-C
+  hidden): heals 1/8 in Grassy Terrain or fog (FIRST_EVENT_BLOCK_ABILITIES). SLAG SCATTER (Skarmory-C hidden): Bramble with
+  Stealth Rock. CHERENKOV GLOW (Chinchou-C / Lanturn-C hidden): +1 Sp. Atk on entry underwater, in a cave, in fog or outdoors at
+  night (AshenCherenkovGlowLit; not covered by a test). BIT ROT (Porygon-Z-C hidden): 50% on a hit, the target's held item does
+  nothing until it switches (volatile ashenBitRot, checked beside Embargo in GetBattlerHoldEffect). MELTDOWN CORE (Mega Weezing-C):
+  counts as Neutralizing Gas everywhere the engine checks it + Stealth Rock on the foe's side on entry. VIGIL PYRE (Mega
+  Marowak-C): Parental Bond's second hit at 35% (GetParentalBondModifier) + Flame Body's 30% burn on contact (the spec said
+  "inflict Burn"; 30% is a guess, easy to raise). Not done: the spec's Illuminate rework, ASHFALL VEIL / HYDRO TURBINE (Megas
+  of Mournaven / Weirgeon that don't exist as species). Species data edited in ashen_families.h (the generators skip species
+  that exist) and in gen_species.py / forms_cinderhall.py for new runs.
 - PP MAX DOUBLES PP (1 Jan 2027): CalculatePPWithBonus (pokemon.c) adds a third of the base per PP Up step (vanilla a fifth), so
   3 steps = 2x (Tackle 35 -> 70, 40 -> 80; pp fields are 7 bits, max 127). Nothing saved changes (ppBonuses keeps 0-3).
   PP Max description says so. Test test/ashen_pp.c.

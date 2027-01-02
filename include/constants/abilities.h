@@ -347,6 +347,13 @@ enum __attribute__((packed)) Ability
     // Add new ones at the END (MON TOOLS' "any ability" saves an ability by number; src/save.c pins these).
     ABILITY_LEAD_LINED = ABILITIES_COUNT_GEN9, // radioactive held items do the holder no harm
     ABILITY_BRAMBLE = 321,                     // lays Spikes on the attacker's side when hit by a physical move
+    ABILITY_FALLOUT_AURA = 322,                // Cinderhall WEEZING: 1/8 chip to non-Poison/Steel while weather or terrain is up
+    ABILITY_MYCELIAL_NETWORK = 323,            // Cinderhall PARASECT: heals 1/8 each turn in Grassy Terrain or fog
+    ABILITY_SLAG_SCATTER = 324,                // Cinderhall SKARMORY: a physical hit lays Stealth Rock on the attacker's side
+    ABILITY_CHERENKOV_GLOW = 325,              // Cinderhall CHINCHOU / LANTURN: +1 Sp. Atk on entry underwater, in caves, fog or at night
+    ABILITY_BIT_ROT = 326,                     // Cinderhall PORYGON-Z: a hit may corrupt the target's item until it switches
+    ABILITY_MELTDOWN_CORE = 327,               // Mega Cinderhall WEEZING: Neutralizing Gas + Stealth Rock on entry
+    ABILITY_VIGIL_PYRE = 328,                  // Mega Cinderhall MAROWAK: second hit at 35%, burns contact attackers
     ABILITIES_COUNT_ASHEN,
 
     ABILITIES_COUNT = ABILITIES_COUNT_ASHEN,
