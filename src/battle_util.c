@@ -3241,6 +3241,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             break;
         case ABILITY_SAND_STREAM:
+        case ABILITY_ASHFALL_VEIL: // Ashen Requiem
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_SANDSTORM, gLastUsedAbility))
                 effect++;
             break;
@@ -6680,6 +6681,18 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     else if (move == MOVE_CINDER_TOLL && gMultiHitCounter == 1 && AshenCinderTollDoubles(GetBattlerHoldEffect(battlerAtk)))
         modifier = uq4_12_multiply(modifier, UQ_4_12(0.5)); // the second toll is weaker
 
+    // Ashen Requiem: the Mega abilities of the Mournaven and Weirgeon lines.
+    {
+        enum Ability atkAbility = ctx->abilities[battlerAtk];
+        enum Type mt = moveType;
+        if (atkAbility == ABILITY_ASHFALL_VEIL && (mt == TYPE_GHOST || mt == TYPE_DARK)
+         && IsBattlerWeatherAffected(ctx->holdEffects[battlerAtk], ctx->weather, B_WEATHER_SANDSTORM))
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
+        else if (atkAbility == ABILITY_HYDRO_TURBINE && (mt == TYPE_WATER || mt == TYPE_STEEL)
+         && IsBattlerWeatherAffected(ctx->holdEffects[battlerAtk], ctx->weather, B_WEATHER_RAIN))
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+    }
+
     // move effect
     switch (moveEffect)
     {
@@ -9685,6 +9698,10 @@ bool32 IsBattlerAffectedByHazards(enum BattlerId battler, enum HoldEffect holdEf
     {
         ret = FALSE;
         RecordItemEffectBattle(battler, holdEffect);
+    }
+    else if (GetBattlerAbility(battler) == ABILITY_HYDRO_TURBINE) // Ashen Requiem
+    {
+        ret = FALSE;
     }
     return ret;
 }

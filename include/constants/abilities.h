@@ -354,6 +354,8 @@ enum __attribute__((packed)) Ability
     ABILITY_BIT_ROT = 326,                     // Cinderhall PORYGON-Z: a hit may corrupt the target's item until it switches
     ABILITY_MELTDOWN_CORE = 327,               // Mega Cinderhall WEEZING: Neutralizing Gas + Stealth Rock on entry
     ABILITY_VIGIL_PYRE = 328,                  // Mega Cinderhall MAROWAK: second hit at 35%, burns contact attackers
+    ABILITY_ASHFALL_VEIL = 329,                // sandstorm on entry, Ghost / Dark moves x1.2 in it
+    ABILITY_HYDRO_TURBINE = 330,               // no entry hazards, Water / Steel moves x1.3 in rain
     ABILITIES_COUNT_ASHEN,
 
     ABILITIES_COUNT = ABILITIES_COUNT_ASHEN,

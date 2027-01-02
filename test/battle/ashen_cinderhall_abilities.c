@@ -180,3 +180,53 @@ SINGLE_BATTLE_TEST("Ashen move: CINDER TOLL strikes once with no item")
         NOT HP_BAR(opponent);
     }
 }
+
+SINGLE_BATTLE_TEST("Ashen ability: ASHFALL VEIL starts a sandstorm and powers up Ghost moves in it", s16 damage)
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_PRESSURE; }
+    PARAMETRIZE { ability = ABILITY_ASHFALL_VEIL; }
+    GIVEN {
+        PLAYER(SPECIES_GENGAR) { Ability(ability); }
+        OPPONENT(SPECIES_TYRANITAR) { Ability(ABILITY_SAND_STREAM); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SHADOW_BALL); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SHADOW_BALL, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.2), results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Ashen ability: HYDRO TURBINE ignores entry hazards")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_EMPOLEON) { Ability(ABILITY_HYDRO_TURBINE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_STEALTH_ROCK); }
+        TURN { SWITCH(player, 1); }
+    } SCENE {
+        NOT HP_BAR(player);
+    }
+}
+
+SINGLE_BATTLE_TEST("Ashen ability: HYDRO TURBINE powers up Water moves in rain", s16 damage)
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_TORRENT; }
+    PARAMETRIZE { ability = ABILITY_HYDRO_TURBINE; }
+    GIVEN {
+        PLAYER(SPECIES_EMPOLEON) { Ability(ability); }
+        OPPONENT(SPECIES_SNORLAX);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_RAIN_DANCE); MOVE(player, MOVE_SURF); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.3), results[1].damage);
+    }
+}

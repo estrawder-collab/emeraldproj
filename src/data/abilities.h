@@ -2620,4 +2620,18 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Strikes twice; may burn on contact."),
         .aiRating = 8,
     },
+
+    [ABILITY_ASHFALL_VEIL] =
+    {
+        .name = _("Ashfall Veil"),
+        .description = COMPOUND_STRING("Whips up ash; Ghost/Dark up in it."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_HYDRO_TURBINE] =
+    {
+        .name = _("Hydro Turbine"),
+        .description = COMPOUND_STRING("No hazards; Water/Steel up in rain."),
+        .aiRating = 8,
+    },
 };

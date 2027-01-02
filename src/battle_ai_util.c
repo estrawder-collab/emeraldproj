@@ -1925,6 +1925,7 @@ u32 AI_GetSwitchinWeather(enum BattlerId battler)
     case ABILITY_ORICHALCUM_PULSE:
         return B_WEATHER_SUN_NORMAL;
     case ABILITY_SAND_STREAM:
+    case ABILITY_ASHFALL_VEIL:
         return B_WEATHER_SANDSTORM;
     case ABILITY_SNOW_WARNING:
         return GetConfig(B_SNOW_WARNING) >= GEN_9 ? B_WEATHER_SNOW : B_WEATHER_HAIL;
