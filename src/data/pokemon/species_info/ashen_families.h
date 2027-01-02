@@ -4335,8 +4335,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_NONE,
             sAnimTable_Following_Asym,
-            gOverworldPalette_Weezing,
-            gShinyOverworldPalette_Weezing
+            gOverworldPalette_WeezingCinderhall,
+            gShinyOverworldPalette_WeezingCinderhall
         )
         .levelUpLearnset = sWeezingCinderhallLevelUpLearnset,
         .teachableLearnset = sWeezingTeachableLearnset,
@@ -4400,8 +4400,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_SLITHER,
             sAnimTable_Following,
-            gOverworldPalette_Muk,
-            gShinyOverworldPalette_Muk
+            gOverworldPalette_MukCinderhall,
+            gShinyOverworldPalette_MukCinderhall
         )
         .levelUpLearnset = sMukCinderhallLevelUpLearnset,
         .teachableLearnset = sMukTeachableLearnset,
@@ -4465,8 +4465,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_BUG,
             sAnimTable_Following,
-            gOverworldPalette_Parasect,
-            gShinyOverworldPalette_Parasect
+            gOverworldPalette_ParasectCinderhall,
+            gShinyOverworldPalette_ParasectCinderhall
         )
         .levelUpLearnset = sParasectCinderhallLevelUpLearnset,
         .teachableLearnset = sParasectTeachableLearnset,
@@ -4529,8 +4529,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Skarmory,
-            gShinyOverworldPalette_Skarmory
+            gOverworldPalette_SkarmoryCinderhall,
+            gShinyOverworldPalette_SkarmoryCinderhall
         )
         .levelUpLearnset = sSkarmoryCinderhallLevelUpLearnset,
         .teachableLearnset = sSkarmoryTeachableLearnset,
@@ -4592,8 +4592,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_SPOT,
             sAnimTable_Following,
-            gOverworldPalette_Lanturn,
-            gShinyOverworldPalette_Lanturn
+            gOverworldPalette_LanturnCinderhall,
+            gShinyOverworldPalette_LanturnCinderhall
         )
         .levelUpLearnset = sLanturnCinderhallLevelUpLearnset,
         .teachableLearnset = sLanturnTeachableLearnset,
@@ -4657,8 +4657,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following_Asym,
-            gOverworldPalette_Marowak,
-            gShinyOverworldPalette_Marowak
+            gOverworldPalette_MarowakCinderhall,
+            gShinyOverworldPalette_MarowakCinderhall
         )
         .levelUpLearnset = sMarowakCinderhallLevelUpLearnset,
         .teachableLearnset = sMarowakTeachableLearnset,
@@ -4722,8 +4722,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_PorygonZ,
-            gShinyOverworldPalette_PorygonZ
+            gOverworldPalette_PorygonZCinderhall,
+            gShinyOverworldPalette_PorygonZCinderhall
         )
         .levelUpLearnset = sPorygonZCinderhallLevelUpLearnset,
         .teachableLearnset = sPorygonZTeachableLearnset,
@@ -4785,8 +4785,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Tangrowth,
-            gShinyOverworldPalette_Tangrowth
+            gOverworldPalette_TangrowthCinderhall,
+            gShinyOverworldPalette_TangrowthCinderhall
         )
         .levelUpLearnset = sTangrowthCinderhallLevelUpLearnset,
         .teachableLearnset = sTangrowthTeachableLearnset,
@@ -4850,8 +4850,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_SLITHER,
             sAnimTable_Following,
-            gOverworldPalette_Grimer,
-            gShinyOverworldPalette_Grimer
+            gOverworldPalette_GrimerCinderhall,
+            gShinyOverworldPalette_GrimerCinderhall
         )
         .levelUpLearnset = sGrimerCinderhallLevelUpLearnset,
         .teachableLearnset = sGrimerTeachableLearnset,
@@ -4915,8 +4915,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Tangela,
-            gShinyOverworldPalette_Tangela
+            gOverworldPalette_TangelaCinderhall,
+            gShinyOverworldPalette_TangelaCinderhall
         )
         .levelUpLearnset = sTangelaCinderhallLevelUpLearnset,
         .teachableLearnset = sTangelaTeachableLearnset,
@@ -4980,8 +4980,8 @@ const struct SpeciesInfo gSpeciesInfoAshen[] =
             SHADOW_SIZE_M,
             TRACKS_SPOT,
             sAnimTable_Following,
-            gOverworldPalette_Chinchou,
-            gShinyOverworldPalette_Chinchou
+            gOverworldPalette_ChinchouCinderhall,
+            gShinyOverworldPalette_ChinchouCinderhall
         )
         .levelUpLearnset = sChinchouCinderhallLevelUpLearnset,
         .teachableLearnset = sChinchouTeachableLearnset,

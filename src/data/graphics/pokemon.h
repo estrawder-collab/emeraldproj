@@ -28701,3 +28701,30 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonIcon_PorygonZCinderhall[] = INCGFX_U8("graphics/pokemon/porygon_z/cinderhall/icon.png", ".4bpp.rlfast");
 
 // <<< ashen forms
+
+// >>> ashen form overworld (tools/ashen/species/cinderhall_forms/gen_overworld.py)
+#if OW_POKEMON_OBJECT_EVENTS && OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_WeezingCinderhall[] = INCGFX_U16("graphics/pokemon/weezing/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_WeezingCinderhall[] = INCGFX_U16("graphics/pokemon/weezing/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_MukCinderhall[] = INCGFX_U16("graphics/pokemon/muk/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_MukCinderhall[] = INCGFX_U16("graphics/pokemon/muk/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_ParasectCinderhall[] = INCGFX_U16("graphics/pokemon/parasect/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_ParasectCinderhall[] = INCGFX_U16("graphics/pokemon/parasect/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_SkarmoryCinderhall[] = INCGFX_U16("graphics/pokemon/skarmory/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_SkarmoryCinderhall[] = INCGFX_U16("graphics/pokemon/skarmory/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_LanturnCinderhall[] = INCGFX_U16("graphics/pokemon/lanturn/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_LanturnCinderhall[] = INCGFX_U16("graphics/pokemon/lanturn/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_MarowakCinderhall[] = INCGFX_U16("graphics/pokemon/marowak/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_MarowakCinderhall[] = INCGFX_U16("graphics/pokemon/marowak/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_PorygonZCinderhall[] = INCGFX_U16("graphics/pokemon/porygon_z/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_PorygonZCinderhall[] = INCGFX_U16("graphics/pokemon/porygon_z/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_TangrowthCinderhall[] = INCGFX_U16("graphics/pokemon/tangrowth/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_TangrowthCinderhall[] = INCGFX_U16("graphics/pokemon/tangrowth/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_GrimerCinderhall[] = INCGFX_U16("graphics/pokemon/grimer/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_GrimerCinderhall[] = INCGFX_U16("graphics/pokemon/grimer/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_TangelaCinderhall[] = INCGFX_U16("graphics/pokemon/tangela/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_TangelaCinderhall[] = INCGFX_U16("graphics/pokemon/tangela/cinderhall/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_ChinchouCinderhall[] = INCGFX_U16("graphics/pokemon/chinchou/cinderhall/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_ChinchouCinderhall[] = INCGFX_U16("graphics/pokemon/chinchou/cinderhall/overworld_shiny.pal", ".gbapal");
+#endif
+// <<< ashen form overworld

@@ -1540,6 +1540,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   evasion." WEATHER FORMS (AshenWeatherFormSpecies, wild_encounter.c, before the vigil): in a thunderstorm / downpour a land
   list that has GRIMER-C turns 30% of its other rolls into it (Floodgate Road: ~37% by day, ~50% at night), in volcanic ash
   one with SKARMORY-C does the same (Burn-ending ash maps). Test in ashen_cinderhall_abilities.c (Illuminate only).
+- Done: CINDERHALL FORM MAP SPRITES (2 Jan 2027, `tools/ashen/species/cinderhall_forms/gen_overworld.py`, re-runnable, `--preview out.png`):
+  the 11 regional forms keep their base's overworld frames on their own palettes (graphics/pokemon/<base>/cinderhall/overworld_
+  {normal,shiny}.pal: each base colour takes the form's battle colour at the same brightness rank), declared in the `// >>> ashen
+  form overworld` block at the end of src/data/graphics/pokemon.h; OVERWORLD() in ashen_families.h points at them. Megas / G-Max
+  have no map sprite. Headless: Grimer / Skarmory / Weezing / Marowak forms as followers.
 - PP MAX DOUBLES PP (1 Jan 2027): CalculatePPWithBonus (pokemon.c) adds a third of the base per PP Up step (vanilla a fifth), so
   3 steps = 2x (Tackle 35 -> 70, 40 -> 80; pp fields are 7 bits, max 127). Nothing saved changes (ppBonuses keeps 0-3).
   PP Max description says so. Test test/ashen_pp.c.
