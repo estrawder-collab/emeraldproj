@@ -1364,8 +1364,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   suspicion scrub; gen_static.py HOOK) and tier 4 after the SPIRE FEED partition; the KILN WELLNESS CLERK confesses with
   SHUTTLE + SOIL -> tier 2, the MUSEUM CURATOR with AIRSPACE + SIRENS -> tier 3 (`call EventScript_AshenInterrogate_N @ >>>
   archive` at the top of their talk scripts). Half the evidence = stonewalled + 15 on the HALCYON file. FIELD JOURNAL:
-  six HALCYON PAPERS entries + ledger row THE ARCHIVE. MON TOOLS lists the keycard once tier > 0. Mutant-sample gates
-  (CheckExactSpeciesOwned) wait for the mutant forms. Headless: keycard from the STATIC, both tier-1 partitions, the clerk's
+  six HALCYON PAPERS entries + ledger row THE ARCHIVE. MON TOOLS lists the keycard once tier > 0. SAMPLE partitions
+  (gen_terminals.py SAMPLES, any keycard tier, offered after the main partition or its public text): OKONKWO's PC with a
+  Cinderhall PARAS / PARASECT owned (CheckExactSpeciesOwned; bit 6), the CORE's console with 5 of the 8 mutant lines owned
+  (special CountCinderhallMutantsCaught, ashen_hotspots.c: lines with any Cinderhall form in party or PC, since a form
+  shares its base's caught flag; bit 7, the SEEDBED registry dated before the ASHFALL). Headless: both on a tier-1 card. Headless: keycard from the STATIC, both tier-1 partitions, the clerk's
   stonewall (+15) and confession (tier 2).
 - Done: WYNNE'S NOTES + the SANITIZED POKeDEX (Jan 2027, `tools/ashen/gen_wynne_notes.py`, re-runnable; writes
   src/data/ashen_wynne_notes.h, read by src/ashen_wynne_notes.c; then gen_journal.py). On a CAUGHT Cinderhall POKeMON's HGSS
