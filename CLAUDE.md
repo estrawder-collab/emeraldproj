@@ -1533,8 +1533,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   counts as Neutralizing Gas everywhere the engine checks it + Stealth Rock on the foe's side on entry. VIGIL PYRE (Mega
   Marowak-C): Parental Bond's second hit at 35% (GetParentalBondModifier) + Flame Body's 30% burn on contact (the spec said
   "inflict Burn"; 30% is a guess, easy to raise). ASHFALL VEIL (329: sandstorm on entry like Sand Stream, Ghost / Dark x1.2 in sand) and HYDRO TURBINE
-  (330: no entry hazards in IsBattlerAffectedByHazards, Water / Steel x1.3 in rain) exist but no species has them yet
-  (the spec's Mega Mournaven / Mega Weirgeon were never made). Species data edited in ashen_families.h (the generators skip species
+  (330: no entry hazards in IsBattlerAffectedByHazards, Water / Steel x1.3 in rain) go on MEGA LAMENTALON (was Tinted Lens)
+  and WEIRGEON's hidden slot (was Marvel Scale; its G-Max form too): the spec's Mega Mournaven / Mega Weirgeon were never made. Species data edited in ashen_families.h (the generators skip species
   that exist) and in gen_species.py / forms_cinderhall.py for new runs.
 - Done: ILLUMINATE REWORK + WEATHER FORMS (2 Jan 2027). ILLUMINATE (every holder, owner's spec for Paras / Parasect-C): +20%
   accuracy (AccuracyCalc, beside Compound Eyes) on top of Gen 9's ignoring evasion; description "Sharper aim; sees past

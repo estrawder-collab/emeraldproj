@@ -8,7 +8,7 @@ the vanilla G-Max move `like`, renamed), used for every move of `gmax_type`."""
 FORMS = [
     dict(base='LAMENTALON', kind='mega', id=1612, folder='lamentalon/mega',
          stats=(80, 70, 82, 120, 155, 108),            # HP, Atk, Def, Speed, SpAtk, SpDef  (base 515 -> 615)
-         ability='TINTED_LENS', height=15, weight=250,
+         ability='ASHFALL_VEIL', height=15, weight=250,
          stone='LAMENTALONITE', stone_name='Lamentalonite', stone_id=902, stone_icon='Gengarite',
          description=("Mega Evolution lights its lantern blue.",
                       "Its veil spreads out like a shroud, and",

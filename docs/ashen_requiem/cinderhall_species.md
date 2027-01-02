@@ -339,7 +339,7 @@ The Spillway had no creature of its own: its water held AZUMARILL, GOLDUCK, SWAN
 (id 1611, Pokedex No. 1064, the Outflow POKeMON; name and numbers are first drafts) takes the water list's two new
 places there (4% + 4%, lv 64-66), like NETTLEBUOY on the bay next door.
 
-- 100 / 100 / 110 / 60 / 80 / 55 (505), Water / Dragon, Battle Armor / LEAD LINED, hidden Marvel Scale, catch rate
+- 100 / 100 / 110 / 60 / 80 / 55 (505), Water / Dragon, Battle Armor / LEAD LINED, hidden HYDRO TURBINE (was Marvel Scale), catch rate
   45, 2.1 m, 148.0 kg, egg groups Water 2 + Dragon, Medium Fast, 2 Defence EVs, may hold a Dragon Scale (5%).
   Single-stage, like the other late ones.
 - An old sturgeon plated in dull lead-grey scutes, with rust-orange fins and long barbels. "It is older than the
@@ -584,7 +584,7 @@ the way the base's shiny moves), the base's cry, menu icon, footprint and learns
 
 | form | id | what changes | how |
 | --- | --- | --- | --- |
-| MEGA LAMENTALON | 1612 | 80/70/82/120/155/108 (615), TINTED LENS | holding LAMENTALONITE (902), found on HOLLOW ROAD |
+| MEGA LAMENTALON | 1612 | 80/70/82/120/155/108 (615), ASHFALL VEIL (was Tinted Lens) | holding LAMENTALONITE (902), found on HOLLOW ROAD |
 | MEGA CHARBROCK | 1613 | 105/145/140/60/65/105 (620), DROUGHT | holding CHARBROCKITE (903), found in HOLLOW WOOD |
 | MEGA TREADNOUGHT | 1614 | 85/135/165/90/40/90 (605), FILTER | holding TREADNOUGHTITE (904), found on the OLD HIGHWAY |
 | MEGA PHAROPOD | 1615 | 100/55/145/35/150/130 (615), DRIZZLE | holding PHAROPODITE (905), found on FLOODGATE ROAD |

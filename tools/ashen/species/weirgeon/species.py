@@ -5,7 +5,7 @@ SPECIES = dict(
     hp=100, attack=100, defense=110, speed=55, sp_attack=60, sp_defense=80,
     types=('WATER', 'DRAGON'), catch_rate=45, exp_yield=177, ev=(('Defense', 2),), item_rare='DRAGON_SCALE',
     female=50, egg_cycles=25, friendship='STANDARD_FRIENDSHIP', growth='GROWTH_MEDIUM_FAST',
-    egg_groups=('WATER_2', 'DRAGON'), abilities=('BATTLE_ARMOR', 'LEAD_LINED', 'MARVEL_SCALE'),
+    egg_groups=('WATER_2', 'DRAGON'), abilities=('BATTLE_ARMOR', 'LEAD_LINED', 'HYDRO_TURBINE'),
     body_color='GRAY', category='Outflow', height=21, weight=1480,
     description=("It is older than the CORE. Its plates",
                  "are as dull and as heavy as lead. Every",
