@@ -1770,6 +1770,12 @@ enum __attribute__((packed)) Species
     SPECIES_PARASECT_CINDERHALL_GMAX, // Ashen Requiem: Gigantamax form of PARASECT_CINDERHALL (battle only)
     SPECIES_MUK_CINDERHALL_GMAX, // Ashen Requiem: Gigantamax form of MUK_CINDERHALL (battle only)
     SPECIES_LANTURN_CINDERHALL_GMAX, // Ashen Requiem: Gigantamax form of LANTURN_CINDERHALL (battle only)
+    SPECIES_KOFFING_CINDERHALL, // Ashen Requiem: Cinderhall form of KOFFING
+    SPECIES_PARAS_CINDERHALL, // Ashen Requiem: Cinderhall form of PARAS
+    SPECIES_ROOKIDEE_CINDERHALL, // Ashen Requiem: Cinderhall form of ROOKIDEE
+    SPECIES_CUBONE_CINDERHALL, // Ashen Requiem: Cinderhall form of CUBONE
+    SPECIES_PORYGON_CINDERHALL, // Ashen Requiem: Cinderhall form of PORYGON
+    SPECIES_PORYGON2_CINDERHALL, // Ashen Requiem: Cinderhall form of PORYGON2
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

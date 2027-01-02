@@ -12,7 +12,9 @@ R = 'graphics/pokemon/'
 FORMS = [('weezing', 'WEEZING', 'Weezing'), ('muk', 'MUK', 'Muk'), ('parasect', 'PARASECT', 'Parasect'),
          ('skarmory', 'SKARMORY', 'Skarmory'), ('lanturn', 'LANTURN', 'Lanturn'), ('marowak', 'MAROWAK', 'Marowak'),
          ('porygon_z', 'PORYGON_Z', 'PorygonZ'), ('tangrowth', 'TANGROWTH', 'Tangrowth'), ('grimer', 'GRIMER', 'Grimer'),
-         ('tangela', 'TANGELA', 'Tangela'), ('chinchou', 'CHINCHOU', 'Chinchou')]
+         ('tangela', 'TANGELA', 'Tangela'), ('chinchou', 'CHINCHOU', 'Chinchou'),
+         ('koffing', 'KOFFING', 'Koffing'), ('paras', 'PARAS', 'Paras'), ('rookidee', 'ROOKIDEE', 'Rookidee'),
+         ('cubone', 'CUBONE', 'Cubone'), ('porygon', 'PORYGON', 'Porygon'), ('porygon2', 'PORYGON2', 'Porygon2')]
 
 def rpal(p):
     v = open(p).read().split()

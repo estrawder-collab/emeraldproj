@@ -2670,3 +2670,45 @@ static const u16 sChinchouFormSpeciesIdTable[] = {
     SPECIES_CHINCHOU_CINDERHALL,
     FORM_SPECIES_END,
 };
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sKoffingFormSpeciesIdTable[] = {
+    SPECIES_KOFFING,
+    SPECIES_KOFFING_CINDERHALL,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sParasFormSpeciesIdTable[] = {
+    SPECIES_PARAS,
+    SPECIES_PARAS_CINDERHALL,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sRookideeFormSpeciesIdTable[] = {
+    SPECIES_ROOKIDEE,
+    SPECIES_ROOKIDEE_CINDERHALL,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sCuboneFormSpeciesIdTable[] = {
+    SPECIES_CUBONE,
+    SPECIES_CUBONE_CINDERHALL,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sPorygonFormSpeciesIdTable[] = {
+    SPECIES_PORYGON,
+    SPECIES_PORYGON_CINDERHALL,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sPorygon2FormSpeciesIdTable[] = {
+    SPECIES_PORYGON2,
+    SPECIES_PORYGON2_CINDERHALL,
+    FORM_SPECIES_END,
+};

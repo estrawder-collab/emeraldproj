@@ -41,19 +41,21 @@ NIGHT = {
 # Old Cinderhall and Mirewood. Habitats with no wild list of their own (Saltgate's and Rustline's yards, the Kiln, the
 # Brineworks, Gardenshade, Lanternrow, the Holding Camp) use the nearest route that has one.
 FORMS = {
-    'MAP_OLD_RAIL_BRIDGE':  [('SKARMORY_CINDERHALL', 'land', 15, 30)],           # Saltgate / Rustline's rail yards
-    'MAP_FURNACE_TUNNELS':  [('WEEZING_CINDERHALL', 'land', 10, 25)],            # under the Kiln
+    'MAP_OLD_RAIL_BRIDGE':  [('ROOKIDEE_CINDERHALL', 'land', 15, 25), ('SKARMORY_CINDERHALL', 'land', 0, 5)],  # the rail yards
+    'MAP_FURNACE_TUNNELS':  [('KOFFING_CINDERHALL', 'land', 10, 20), ('WEEZING_CINDERHALL', 'land', 0, 8)],  # under the Kiln
     'MAP_FLOODGATE_ROAD':   [('GRIMER_CINDERHALL', 'land', 10, 30)],             # the Brineworks' drains
     'MAP_SPILLWAY':         [('MUK_CINDERHALL', 'water', 10, 10)],
-    'MAP_MIREWOOD':         [('PARASECT_CINDERHALL', 'land', 5, 35)],
-    'MAP_ROUTE119':         [('PARASECT_CINDERHALL', 'land', 5, 35)],
+    'MAP_MIREWOOD':         [('PARAS_CINDERHALL', 'land', 10, 20), ('PARASECT_CINDERHALL', 'land', 0, 20)],
+    'MAP_ROUTE119':         [('PARAS_CINDERHALL', 'land', 10, 20), ('PARASECT_CINDERHALL', 'land', 0, 20)],
     'MAP_NORTH_REACH':      [('TANGELA_CINDERHALL', 'land', 10, 25), ('TANGROWTH_CINDERHALL', 'land', 0, 4)],
     'MAP_ROUTE115':         [('TANGELA_CINDERHALL', 'land', 10, 25), ('TANGROWTH_CINDERHALL', 'land', 0, 4)],
-    'MAP_OLD_CINDERHALL':   [('MAROWAK_CINDERHALL', 'land', 5, 30), ('WEEZING_CINDERHALL', 'land', 0, 10),
-                             ('PORYGON_Z_CINDERHALL', 'land', 0, 15)],
-    'MAP_ROUTE116':         [('MAROWAK_CINDERHALL', 'land', 5, 30), ('WEEZING_CINDERHALL', 'land', 0, 10),
-                             ('PORYGON_Z_CINDERHALL', 'land', 0, 15)],
-    'MAP_RELAY_INSIDE':     [('PORYGON_Z_CINDERHALL', 'land', 0, 15)],           # HALCYON NET's drives (for Lanternrow's terminals)
+    'MAP_OLD_CINDERHALL':   [('CUBONE_CINDERHALL', 'land', 10, 20), ('MAROWAK_CINDERHALL', 'land', 0, 10),
+                             ('WEEZING_CINDERHALL', 'land', 0, 5), ('PORYGON_CINDERHALL', 'land', 0, 10),
+                             ('PORYGON_Z_CINDERHALL', 'land', 0, 5)],
+    'MAP_ROUTE116':         [('CUBONE_CINDERHALL', 'land', 10, 20), ('MAROWAK_CINDERHALL', 'land', 0, 10),
+                             ('WEEZING_CINDERHALL', 'land', 0, 5), ('PORYGON_CINDERHALL', 'land', 0, 10),
+                             ('PORYGON_Z_CINDERHALL', 'land', 0, 5)],
+    'MAP_RELAY_INSIDE':     [('PORYGON_CINDERHALL', 'land', 0, 10), ('PORYGON_Z_CINDERHALL', 'land', 0, 5)],           # HALCYON NET's drives (for Lanternrow's terminals)
     'MAP_HALCYON_BAY':      [('CHINCHOU_CINDERHALL', 'water', 10, 10)],
     'MAP_HALCYON_BAY_UNDERWATER': [('LANTURN_CINDERHALL', 'water', 10, 10)],
 }

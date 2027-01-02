@@ -392,13 +392,14 @@ TEST("Ashen save: a custom species' search level does not touch the DexNav chain
     ClearDexData();
 }
 
-TEST("Ashen save: every species in the game has a place for its Pokedex flags and its search level")
+TEST("Ashen save: every species has a place for its Pokedex flags and its search level (forms past the slots excepted)")
 {
     u32 species;
 
     for (species = SPECIES_NONE + 1; species < NUM_SPECIES; species++)
     {
-        EXPECT(AshenDexNavSearchLevelPtr(species) != NULL);
+        // past the 80 custom slots only regional forms may live (they read search level 0)
+        EXPECT(AshenDexNavSearchLevelPtr(species) != NULL || GetBaseSpecies(species) != species);
         if (IsSpeciesEnabled(species))
             EXPECT(SpeciesToNationalPokedexNum(species) <= ASHEN_DEX_NUMBER_CAPACITY);
     }

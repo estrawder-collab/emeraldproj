@@ -21,7 +21,10 @@ FORMS = [(n, b, 'cinderhall') for n, b in FORMS] + [
     ('grimer', 'grimer', 'cinderhall'), ('tangela', 'tangela', 'cinderhall'), ('chinchou', 'chinchou', 'cinderhall'),
     ('weezing_mega', 'weezing', 'cinderhall_mega'), ('marowak_mega', 'marowak', 'cinderhall_mega'),
     ('tangrowth_gmax', 'tangrowth', 'cinderhall_gmax'), ('parasect_gmax', 'parasect', 'cinderhall_gmax'),
-    ('muk_gmax', 'muk', 'cinderhall_gmax'), ('lanturn_gmax', 'lanturn', 'cinderhall_gmax')]
+    ('muk_gmax', 'muk', 'cinderhall_gmax'), ('lanturn_gmax', 'lanturn', 'cinderhall_gmax'),
+    # round 3 (2 Jan 2027): the first stages of the Weezing, Parasect, Skarmory, Marowak and Porygon lines
+    ('koffing', 'koffing', 'cinderhall'), ('paras', 'paras', 'cinderhall'), ('rookidee', 'rookidee', 'cinderhall'),
+    ('cubone', 'cubone', 'cinderhall'), ('porygon', 'porygon', 'cinderhall'), ('porygon2', 'porygon2', 'cinderhall')]
 
 def read_pal(p):
     v = open(p).read().split()

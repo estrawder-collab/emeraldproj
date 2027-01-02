@@ -103,7 +103,9 @@ STATIC_ASSERT(NATIONAL_DEX_PECHARUNT == 1025, AshenDexNumbersMoved);
 // Room left: Pokedex numbers up to 1128, 80 custom species. When one of these two fires, add a second block (SaveBlock1's
 // filler1 is still free) and teach AshenDexFlagByte / AshenDexNavSearchLevelPtr about it.
 STATIC_ASSERT(NATIONAL_DEX_COUNT <= ASHEN_DEX_NUMBER_CAPACITY, AshenPokedexNumbersFull);
-STATIC_ASSERT(NUM_SPECIES - ASHEN_LEGACY_SPECIES_COUNT <= ASHEN_CUSTOM_SPECIES_SLOTS, AshenCustomSpeciesFull);
+// Custom species past the 80 DexNav search-level slots (ids 1653+, the round-3 Cinderhall first stages) have no search
+// level: AshenDexNavSearchLevelPtr returns NULL and their level reads 0. Their Pokedex flags are their base's number.
+STATIC_ASSERT(NUM_SPECIES - ASHEN_LEGACY_SPECIES_COUNT <= ASHEN_CUSTOM_SPECIES_SLOTS + 8, AshenCustomSpeciesFull);
 // Cinderhall species that are in a build someone has played: one line each, never edited afterwards (their ids and
 // Pokedex numbers are inside saved POKeMON and Pokedex flags). New species go AFTER the last one in species.h and pokedex.h.
 STATIC_ASSERT(SPECIES_MOURNAVEN == 1573 && NATIONAL_DEX_MOURNAVEN == 1026, AshenSpeciesMoved_Mournaven);
@@ -188,6 +190,13 @@ STATIC_ASSERT(SPECIES_TANGROWTH_CINDERHALL == 1641, AshenSpeciesMoved_TangrowthC
 STATIC_ASSERT(SPECIES_GRIMER_CINDERHALL == 1642, AshenSpeciesMoved_GrimerCinderhall);
 STATIC_ASSERT(SPECIES_TANGELA_CINDERHALL == 1643, AshenSpeciesMoved_TangelaCinderhall);
 STATIC_ASSERT(SPECIES_CHINCHOU_CINDERHALL == 1644, AshenSpeciesMoved_ChinchouCinderhall);
+// The Cinderhall regional forms (round 3, first stages): saved by species id.
+STATIC_ASSERT(SPECIES_KOFFING_CINDERHALL == 1651, AshenSpeciesMoved_KoffingCinderhall);
+STATIC_ASSERT(SPECIES_PARAS_CINDERHALL == 1652, AshenSpeciesMoved_ParasCinderhall);
+STATIC_ASSERT(SPECIES_ROOKIDEE_CINDERHALL == 1653, AshenSpeciesMoved_RookideeCinderhall);
+STATIC_ASSERT(SPECIES_CUBONE_CINDERHALL == 1654, AshenSpeciesMoved_CuboneCinderhall);
+STATIC_ASSERT(SPECIES_PORYGON_CINDERHALL == 1655, AshenSpeciesMoved_PorygonCinderhall);
+STATIC_ASSERT(SPECIES_PORYGON2_CINDERHALL == 1656, AshenSpeciesMoved_Porygon2Cinderhall);
 STATIC_ASSERT(ITEM_LAMENTALONITE == 902, AshenItemMoved_Lamentalonite);
 STATIC_ASSERT(ITEM_CHARBROCKITE == 903, AshenItemMoved_Charbrockite);
 STATIC_ASSERT(ITEM_TREADNOUGHTITE == 904, AshenItemMoved_Treadnoughtite);

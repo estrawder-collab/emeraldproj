@@ -43,6 +43,12 @@ FORMS = [
     ('marowak', 'cinderhall', 'MarowakCinderhall'),
     ('marowak', 'cinderhall_mega', 'MarowakCinderhallMega'),
     ('porygon_z', 'cinderhall', 'PorygonZCinderhall'),
+    # round 3 first stages (2 Jan 2027)
+    ('koffing', 'cinderhall', 'KoffingCinderhall'),
+    ('paras', 'cinderhall', 'ParasCinderhall'),
+    ('cubone', 'cinderhall', 'CuboneCinderhall'),
+    ('porygon', 'cinderhall', 'PorygonCinderhall'),
+    ('porygon2', 'cinderhall', 'Porygon2Cinderhall'),
 ]
 
 

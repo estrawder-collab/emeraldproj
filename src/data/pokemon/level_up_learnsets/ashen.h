@@ -1309,3 +1309,74 @@ static const struct LevelUpMove sChinchouCinderhallLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
+// Ashen Requiem: the Cinderhall regional forms (tools/ashen/species/cinderhall_forms/gen_species.py)
+static const struct LevelUpMove sKoffingCinderhallLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_SMOG),
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 8, MOVE_POISON_GAS),
+    LEVEL_UP_MOVE(12, MOVE_CLEAR_SMOG),
+    LEVEL_UP_MOVE(16, MOVE_IRON_DEFENSE),
+    LEVEL_UP_MOVE(20, MOVE_SLUDGE),
+    LEVEL_UP_MOVE(24, MOVE_MIRROR_SHOT),
+    LEVEL_UP_MOVE(28, MOVE_TOXIC),
+    LEVEL_UP_MOVE(32, MOVE_SLUDGE_BOMB),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sParasCinderhallLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
+    LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
+    LEVEL_UP_MOVE( 6, MOVE_STUN_SPORE),
+    LEVEL_UP_MOVE(11, MOVE_POISON_POWDER),
+    LEVEL_UP_MOVE(16, MOVE_BUG_BITE),
+    LEVEL_UP_MOVE(20, MOVE_SHADOW_SNEAK),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sRookideeCinderhallLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_PECK),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 6, MOVE_METAL_CLAW),
+    LEVEL_UP_MOVE(11, MOVE_EMBER),
+    LEVEL_UP_MOVE(16, MOVE_AIR_CUTTER),
+    LEVEL_UP_MOVE(21, MOVE_FLAME_CHARGE),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sCuboneCinderhallLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_BONE_CLUB),
+    LEVEL_UP_MOVE( 7, MOVE_ASTONISH),
+    LEVEL_UP_MOVE(13, MOVE_MUD_SLAP),
+    LEVEL_UP_MOVE(18, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(23, MOVE_SHADOW_BONE),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sPorygonCinderhallLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_CONVERSION),
+    LEVEL_UP_MOVE( 7, MOVE_THUNDER_SHOCK),
+    LEVEL_UP_MOVE(12, MOVE_SHADOW_SNEAK),
+    LEVEL_UP_MOVE(18, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(24, MOVE_SHOCK_WAVE),
+    LEVEL_UP_MOVE(30, MOVE_RECOVER),
+    LEVEL_UP_MOVE(36, MOVE_PACKET_LOSS),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sPorygon2CinderhallLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_CONVERSION),
+    LEVEL_UP_MOVE( 7, MOVE_THUNDER_SHOCK),
+    LEVEL_UP_MOVE(12, MOVE_SHADOW_SNEAK),
+    LEVEL_UP_MOVE(18, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(24, MOVE_SHOCK_WAVE),
+    LEVEL_UP_MOVE(30, MOVE_RECOVER),
+    LEVEL_UP_MOVE(36, MOVE_PACKET_LOSS),
+    LEVEL_UP_MOVE(42, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(48, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(54, MOVE_NASTY_PLOT),
+    LEVEL_UP_END
+};
+

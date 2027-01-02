@@ -1014,6 +1014,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sRookideeTeachableLearnset,
         .eggMoveLearnset = sRookideeEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 18, SPECIES_CORVISQUIRE}),
+        .formSpeciesIdTable = sRookideeFormSpeciesIdTable,
     },
 
     [SPECIES_CORVISQUIRE] =

@@ -6657,6 +6657,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sParasTeachableLearnset,
         .eggMoveLearnset = sParasEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 24, SPECIES_PARASECT}),
+        .formSpeciesIdTable = sParasFormSpeciesIdTable,
     },
 
     [SPECIES_PARASECT] =
@@ -13812,6 +13813,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
                                 {EVO_NONE, 0, SPECIES_MAROWAK_ALOLA_TOTEM}
                             #endif
                             ),
+        .formSpeciesIdTable = sCuboneFormSpeciesIdTable,
     },
 
     [SPECIES_MAROWAK] =
@@ -14549,6 +14551,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
                                 ,{EVO_LEVEL, 35, SPECIES_WEEZING_GALAR, CONDITIONS({IF_REGION, REGION_GALAR})}
                             #endif
                             ),
+        .formSpeciesIdTable = sKoffingFormSpeciesIdTable,
     },
 
     [SPECIES_WEEZING] =
@@ -19097,6 +19100,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_PORYGON2, CONDITIONS({IF_HOLD_ITEM, ITEM_UPGRADE})},
                                 {EVO_ITEM, ITEM_UPGRADE, SPECIES_PORYGON2}),
     #endif
+        .formSpeciesIdTable = sPorygonFormSpeciesIdTable,
     },
 
 #if P_GEN_2_CROSS_EVOS
@@ -19176,6 +19180,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_PORYGON_Z, CONDITIONS({IF_HOLD_ITEM, ITEM_DUBIOUS_DISC})},
                                 {EVO_ITEM, ITEM_DUBIOUS_DISC, SPECIES_PORYGON_Z}),
     #endif
+        .formSpeciesIdTable = sPorygon2FormSpeciesIdTable,
     },
 
 #if P_GEN_4_CROSS_EVOS

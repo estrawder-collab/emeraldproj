@@ -98,6 +98,44 @@ FORMS_2 = [
 ]
 for _f in FORMS_2:
     LEARN[_f['base']] = [m for m in LEARN[_f['learn_from']] if m[0] < _f['below']]
+# Round 3 (2 Jan 2027): the first stages of the Weezing, Parasect, Skarmory, Marowak and Porygon lines (art picked by the
+# owner; ROOKIDEE's numbers are his "species data drafts 3", the rest first drafts). ROOKIDEE goes straight to SKARMORY:
+# no CORVISQUIRE form. Ids 1651-1656.
+FIRST_ID_3 = 1651
+FORMS_3 = [
+    dict(base='KOFFING', sym='Koffing', stats=(45, 60, 100, 35, 70, 50), types=('POISON', 'STEEL'),
+         abil=('LEVITATE', 'FALLOUT_AURA', 'NEUTRALIZING_GAS'), item='DIM_CORE_SHARD', color='RED', cat='Boiler',
+         h=6, w=95, evo='{EVO_LEVEL, 35, SPECIES_WEEZING_CINDERHALL}', learn_from='WEEZING', below=35,
+         desc=("A boiler shell welded shut round a", "hot core. It grins while its vents",
+               "cough black smoke, and it rolls off", "THE KILN's slag heaps after dark.")),
+    dict(base='PARAS', sym='Paras', stats=(35, 70, 55, 25, 45, 55), types=('BUG', 'GHOST'),
+         abil=('EFFECT_SPORE', 'ILLUMINATE', 'MYCELIAL_NETWORK'), item='DIM_ASH_CANDY', color='BLUE', cat='Lantern Cap',
+         h=3, w=50, evo='{EVO_LEVEL, 24, SPECIES_PARASECT_CINDERHALL}', learn_from='PARASECT', below=24,
+         desc=("The pale cap on its back glows in", "the dark and drips cold spores. It",
+               "creeps out of MIREWOOD's mud at", "night to feed on the roots of the dead.")),
+    dict(base='ROOKIDEE', sym='Rookidee', stats=(38, 52, 45, 57, 28, 25), types=('STEEL', 'FIRE'),
+         abil=('WEAK_ARMOR', 'HEATPROOF', 'SLAG_SCATTER'), item='DIM_ASH_CANDY', color='RED', cat='Cinder Bird',
+         h=2, w=35, evo='{EVO_LEVEL, 26, SPECIES_SKARMORY_CINDERHALL}', learn_from='SKARMORY', below=26,
+         desc=("It nested in the rusting boilers of", "the RUSTLINE yards, and iron dust",
+               "coats its down. It pecks at scrap", "to throw sparks when it is scared.")),
+    dict(base='CUBONE', sym='Cubone', stats=(50, 55, 95, 35, 40, 50), types=('GROUND', 'GHOST'),
+         abil=('CURSED_BODY', 'ROCK_HEAD', 'PERISH_BODY'), item='THICK_CLUB', color='GRAY', cat='Ash Mourner',
+         h=4, w=65, evo='{EVO_LEVEL, 28, SPECIES_MAROWAK_CINDERHALL}', learn_from='MAROWAK', below=28,
+         desc=("It wears a cracked skull mask and", "drags a charred beam from the houses",
+               "of OLD CINDERHALL. On the night of", "the vigil it will not stop crying.")),
+    dict(base='PORYGON', sym='Porygon', stats=(65, 60, 70, 40, 85, 75), types=('ELECTRIC', 'GHOST'),
+         abil=('DOWNLOAD', 'TRACE', 'BIT_ROT'), item='UPGRADE', color='GREEN', cat='Redacted',
+         h=8, w=365, evo='{EVO_ITEM, ITEM_UPGRADE, SPECIES_PORYGON2_CINDERHALL}', learn_from='PORYGON_Z', below=37,
+         desc=("Surveillance data that HALCYON wiped", "came back as this. Green static runs",
+               "through its cracks, and a GEIGER", "COUNTER crackles when it is close.")),
+    dict(base='PORYGON2', sym='Porygon2', stats=(85, 80, 90, 60, 105, 95), types=('ELECTRIC', 'GHOST'),
+         abil=('DOWNLOAD', 'TRACE', 'BIT_ROT'), item='DUBIOUS_DISC', color='GREEN', cat='Redacted',
+         h=6, w=325, evo='{EVO_ITEM, ITEM_DUBIOUS_DISC, SPECIES_PORYGON_Z_CINDERHALL}', learn_from='PORYGON_Z', below=55,
+         desc=("An UP-GRADE patched the holes in its", "code, but the old logs still leak",
+               "out as glowing lines. It plays back", "the last words a terminal recorded.")),
+]
+for _f in FORMS_3:
+    LEARN[_f['base']] = [m for m in LEARN[_f['learn_from']] if m[0] < _f['below']]
 def const(f): return 'SPECIES_%s_CINDERHALL' % f['base']
 def sym(f): return f['sym'] + 'Cinderhall'
 
@@ -111,8 +149,11 @@ def base_block(base):
             return p, a, b, s[a:b]
     raise KeyError(base)
 
+FIELD_DEFAULTS = {'backAnimId': 'BACK_ANIM_CONVEX_DOUBLE_ARC', 'frontAnimId': 'ANIM_V_SQUISH_AND_BOUNCE'}  # ROOKIDEE has none
 def field(t, name):
-    m = re.search(r'\n        \.%s = ([^\n]*),\n' % name, t); assert m, name
+    m = re.search(r'\n        \.%s = ([^\n]*),\n' % name, t)
+    if not m and name in FIELD_DEFAULTS: return FIELD_DEFAULTS[name]
+    assert m, name
     return m.group(1)
 
 def bottom(path):
@@ -224,3 +265,4 @@ def main(FORMS=FORMS, FIRST_ID=FIRST_ID, label='(Jan 2027)'):
 if __name__ == '__main__':
     main()
     main(FORMS_2, FIRST_ID_2, '(round 2, first stages)')
+    main(FORMS_3, FIRST_ID_3, '(round 3, first stages)')

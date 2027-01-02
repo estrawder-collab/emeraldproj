@@ -1545,6 +1545,18 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   {normal,shiny}.pal: each base colour takes the form's battle colour at the same brightness rank), declared in the `// >>> ashen
   form overworld` block at the end of src/data/graphics/pokemon.h; OVERWORLD() in ashen_families.h points at them. Megas / G-Max
   have no map sprite. Headless: Grimer / Skarmory / Weezing / Marowak forms as followers.
+- Done: CINDERHALL FIRST STAGES round 3 (2 Jan 2027; art = Retro Diffusion drafts, the owner said "Next" to my picks: Koffing A,
+  Paras A, Rookidee B, Cubone A, Porygon A, Porygon2 B; backs drawn from the fronts; gen_art.py FORMS, gen_form_gfx.py FORMS,
+  gen_overworld.py FORMS). gen_species.py FORMS_3, ids 1651-1656 (`SPECIES_EGG` 1657): KOFFING_CINDERHALL Poison/Steel (Lv 35 ->
+  Weezing-C), PARAS_CINDERHALL Bug/Ghost (Lv 24 -> Parasect-C), ROOKIDEE_CINDERHALL Steel/Fire (the owner's drafts-3 numbers,
+  Lv 26 straight to Skarmory-C: no Corvisquire form), CUBONE_CINDERHALL Ground/Ghost (Lv 28 -> Marowak-C), PORYGON_CINDERHALL
+  (Up-Grade) -> PORYGON2_CINDERHALL (Dubious Disc) -> Porygon-Z-C, Electric/Ghost; stats of all but Rookidee are first drafts;
+  FIELD_DEFAULTS covers Rookidee's missing anim fields. WILD (gen_night_wild.py FORMS): Old Rail Bridge Rookidee-C 15/25 +
+  Skarmory-C night 5, Furnace Tunnels Koffing-C 10/20 + Weezing-C night 8, Mirewood / Route119 Paras-C 10/20 + Parasect-C night
+  20, Old Cinderhall / Route116 Cubone-C 10/20 + Marowak-C 10 + Weezing-C 5 + Porygon-C 10 + Porygon-Z-C 5 at night, Relay_Inside
+  Porygon-C 10 + Porygon-Z-C 5 at night. SAVE: the 80 custom DexNav search-level slots end at id 1652, so Rookidee-C, Cubone-C,
+  Porygon-C and Porygon2-C have no search level (reads 0; AshenDexNavSearchLevelPtr returns NULL); save.c allows 8 past the
+  slots and the save test only lets forms (GetBaseSpecies != species) go without one. Headless: all six fronts as wild foes.
 - PP MAX DOUBLES PP (1 Jan 2027): CalculatePPWithBonus (pokemon.c) adds a third of the base per PP Up step (vanilla a fifth), so
   3 steps = 2x (Tackle 35 -> 70, 40 -> 80; pp fields are 7 bits, max 127). Nothing saved changes (ppBonuses keeps 0-3).
   PP Max description says so. Test test/ashen_pp.c.
