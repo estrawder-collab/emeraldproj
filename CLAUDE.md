@@ -1286,8 +1286,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
 - Done: SIGNATURE MOVES 2 (Jan 2027, the owner's mutant specs; numbers 855-857, pinned in save.c; tests in
   test/battle/ashen_signatures.c, `make check TESTS="Ashen signature"` 22 pass). ISOTOPE VENT (Poison special 85/100, 30% bad
   poison, super effective on Steel: EFFECT_SUPER_EFFECTIVE_ON_ARG with argument TYPE_STEEL, which overrides Steel's immunity),
-  PACKET LOSS (Ghost special 75/100: MOVE_EFFECT_TOPSY_TURVY + MOVE_EFFECT_TAUNT at 100%, AFTER the hit; the owner's spec
-  wanted the flip before the damage, and the engine's taunt length rather than 2 turns), SLAG BURST (Steel physical 90/95,
+  PACKET LOSS (Ghost special 75/100: MOVE_EFFECT_TOPSY_TURVY (preAttackEffect: the flip lands BEFORE the damage, as the spec
+  asks) + MOVE_EFFECT_TAUNT at 100% after the hit; the engine's taunt length rather than the spec's 2 turns), SLAG BURST (Steel physical 90/95,
   EFFECT_STONE_AXE = Stealth Rock on the foe's side). No owners yet: they belong to the planned Cinderhall mutant forms.
 - Done: GO-GOGGLES thin the weather (Jan 2027): with FLAG_ASHEN_ALT_LOOK on, volcanic ash, both fogs and sandstorm draw half
   as thick (Weather_SetTargetBlendCoeffs halves EVA and adds it to EVB; AshenGogglesRefreshWeather re-aims it when the goggles

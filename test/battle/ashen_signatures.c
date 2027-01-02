@@ -413,6 +413,24 @@ SINGLE_BATTLE_TEST("Ashen signature: PACKET LOSS flips the target's stat changes
     }
 }
 
+SINGLE_BATTLE_TEST("Ashen signature: PACKET LOSS flips the stat changes before it hits", s16 damage)
+{
+    enum Move boost;
+    PARAMETRIZE { boost = MOVE_CELEBRATE; }
+    PARAMETRIZE { boost = MOVE_AMNESIA; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+    } WHEN {
+        TURN { MOVE(opponent, boost); MOVE(player, MOVE_PACKET_LOSS); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_PACKET_LOSS, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_GT(results[1].damage, results[0].damage);
+    }
+}
+
 SINGLE_BATTLE_TEST("Ashen signature: SLAG BURST leaves STEALTH ROCK on the target's side")
 {
     GIVEN {

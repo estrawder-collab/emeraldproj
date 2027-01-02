@@ -22926,6 +22926,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_TOPSY_TURVY,
             .chance = 100,
+            .preAttackEffect = TRUE, // Ashen Requiem: flipped before the damage
         },
         {
             .moveEffect = MOVE_EFFECT_TAUNT,
