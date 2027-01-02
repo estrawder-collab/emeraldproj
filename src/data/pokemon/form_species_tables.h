@@ -371,6 +371,7 @@ static const u16 sMukFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_MUK_ALOLA,
 #endif
+    SPECIES_MUK_CINDERHALL,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GRIMER
@@ -445,6 +446,7 @@ static const u16 sMarowakFormSpeciesIdTable[] = {
     SPECIES_MAROWAK_ALOLA,
     SPECIES_MAROWAK_ALOLA_TOTEM,
 #endif
+    SPECIES_MAROWAK_CINDERHALL,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CUBONE
@@ -455,6 +457,7 @@ static const u16 sWeezingFormSpeciesIdTable[] = {
 #if P_GALARIAN_FORMS
     SPECIES_WEEZING_GALAR,
 #endif
+    SPECIES_WEEZING_CINDERHALL,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_KOFFING
@@ -771,6 +774,7 @@ static const u16 sSkarmoryFormSpeciesIdTable[] = {
 #if P_GEN_9_MEGA_EVOLUTIONS
     SPECIES_SKARMORY_MEGA,
 #endif
+    SPECIES_SKARMORY_CINDERHALL,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_SKARMORY
@@ -2618,3 +2622,30 @@ static const u16 sWeirgeonFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 
+// Ashen Requiem: Cinderhall regional form
+static const u16 sParasectFormSpeciesIdTable[] = {
+    SPECIES_PARASECT,
+    SPECIES_PARASECT_CINDERHALL,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sLanturnFormSpeciesIdTable[] = {
+    SPECIES_LANTURN,
+    SPECIES_LANTURN_CINDERHALL,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sPorygonZFormSpeciesIdTable[] = {
+    SPECIES_PORYGON_Z,
+    SPECIES_PORYGON_Z_CINDERHALL,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sTangrowthFormSpeciesIdTable[] = {
+    SPECIES_TANGROWTH,
+    SPECIES_TANGROWTH_CINDERHALL,
+    FORM_SPECIES_END,
+};

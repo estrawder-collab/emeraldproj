@@ -1605,6 +1605,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         )
         .levelUpLearnset = sLanturnLevelUpLearnset,
         .teachableLearnset = sLanturnTeachableLearnset,
+        .formSpeciesIdTable = sLanturnFormSpeciesIdTable,
     },
 #endif //P_FAMILY_CHINCHOU
 

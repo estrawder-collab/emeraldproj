@@ -926,6 +926,13 @@ enum __attribute__((packed)) Move
     MOVE_SCAVENGE = 861,
     MOVE_PURGE_PROTOCOL = 862,
     MOVE_DATA_WIPE = 863,
+    // Ashen Requiem: the Cinderhall regional forms' signature moves (Jan 2027)
+    MOVE_BRINE_SURGE = 864,
+    MOVE_SPORE_LANTERN = 865,
+    MOVE_REBAR_DIVE = 866,
+    MOVE_RAZOR_SNARE = 867,
+    MOVE_ABYSSAL_PULSE = 868,
+    MOVE_CINDER_TOLL = 869,
     MOVES_COUNT_ASHEN,
 
     MOVES_COUNT = MOVES_COUNT_ASHEN,

@@ -6578,6 +6578,15 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         modifier = uq4_12_multiply(modifier, UQ_4_12(2.0));
     else if (move == MOVE_PURGE_PROTOCOL && (IS_BATTLER_OF_TYPE(battlerDef, TYPE_POISON) || IS_BATTLER_OF_TYPE(battlerDef, TYPE_GRASS)))
         modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+    // Ashen Requiem: the Cinderhall forms' signature moves.
+    else if (move == MOVE_BRINE_SURGE && IsBattlerWeatherAffected(GetBattlerHoldEffect(battlerAtk), GetWeather(), B_WEATHER_RAIN))
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+    else if (move == MOVE_CINDER_TOLL)
+    {
+        enum HoldEffect he = GetBattlerHoldEffect(battlerAtk);
+        if (he == HOLD_EFFECT_THICK_CLUB || he == HOLD_EFFECT_ASHEN_CORE_SHARD || he == HOLD_EFFECT_ASHEN_RAD_STIM || he == HOLD_EFFECT_ASHEN_RAD_TONIC)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+    }
 
     // move effect
     switch (moveEffect)

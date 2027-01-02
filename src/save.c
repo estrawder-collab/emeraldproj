@@ -168,6 +168,15 @@ STATIC_ASSERT(SPECIES_HEARTHULK_GMAX == 1616, AshenSpeciesMoved_HearthulkGmax);
 STATIC_ASSERT(SPECIES_KLAXOWL_GMAX == 1617, AshenSpeciesMoved_KlaxowlGmax);
 STATIC_ASSERT(SPECIES_OHMERON_GMAX == 1618, AshenSpeciesMoved_OhmeronGmax);
 STATIC_ASSERT(SPECIES_WEIRGEON_GMAX == 1619, AshenSpeciesMoved_WeirgeonGmax);
+// The Cinderhall regional forms (Jan 2027): saved by species id.
+STATIC_ASSERT(SPECIES_WEEZING_CINDERHALL == 1634, AshenSpeciesMoved_WeezingCinderhall);
+STATIC_ASSERT(SPECIES_MUK_CINDERHALL == 1635, AshenSpeciesMoved_MukCinderhall);
+STATIC_ASSERT(SPECIES_PARASECT_CINDERHALL == 1636, AshenSpeciesMoved_ParasectCinderhall);
+STATIC_ASSERT(SPECIES_SKARMORY_CINDERHALL == 1637, AshenSpeciesMoved_SkarmoryCinderhall);
+STATIC_ASSERT(SPECIES_LANTURN_CINDERHALL == 1638, AshenSpeciesMoved_LanturnCinderhall);
+STATIC_ASSERT(SPECIES_MAROWAK_CINDERHALL == 1639, AshenSpeciesMoved_MarowakCinderhall);
+STATIC_ASSERT(SPECIES_PORYGON_Z_CINDERHALL == 1640, AshenSpeciesMoved_PorygonZCinderhall);
+STATIC_ASSERT(SPECIES_TANGROWTH_CINDERHALL == 1641, AshenSpeciesMoved_TangrowthCinderhall);
 STATIC_ASSERT(ITEM_LAMENTALONITE == 902, AshenItemMoved_Lamentalonite);
 STATIC_ASSERT(ITEM_CHARBROCKITE == 903, AshenItemMoved_Charbrockite);
 STATIC_ASSERT(ITEM_TREADNOUGHTITE == 904, AshenItemMoved_Treadnoughtite);
@@ -180,6 +189,8 @@ STATIC_ASSERT(MOVE_DIRGE == 848 && MOVE_REDACT == 849 && MOVE_SCRAM == 850 && MO
            && MOVE_ISOTOPE_VENT == 855 && MOVE_PACKET_LOSS == 856 && MOVE_SLAG_BURST == 857
            && MOVE_JURY_RIG == 858 && MOVE_ACID_WASH == 859 && MOVE_BLACKOUT_PULSE == 860
            && MOVE_SCAVENGE == 861 && MOVE_PURGE_PROTOCOL == 862 && MOVE_DATA_WIPE == 863, AshenSignatureMovesMoved);
+STATIC_ASSERT(MOVE_BRINE_SURGE == 864 && MOVE_SPORE_LANTERN == 865 && MOVE_REBAR_DIVE == 866
+           && MOVE_RAZOR_SNARE == 867 && MOVE_ABYSSAL_PULSE == 868 && MOVE_CINDER_TOLL == 869, AshenFormMovesMoved);
 // An ability is saved as its slot (0-2), except MON TOOLS' "any ability", which keeps the number in 9 bits.
 STATIC_ASSERT(ABILITY_AURA_GUARD == 319 && ABILITY_LEAD_LINED == 320 && ABILITY_BRAMBLE == 321 && ABILITIES_COUNT <= 512, AshenAbilityNumbersMoved);
 

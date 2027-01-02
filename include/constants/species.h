@@ -1753,6 +1753,14 @@ enum __attribute__((packed)) Species
     SPECIES_SHUTTABBY, // Ashen Requiem: the shutter kitten (evolves into PURRVEIL) (Cinderhall original)
     SPECIES_FUSELING, // Ashen Requiem: the pylon chick (evolves into OHMERON) (Cinderhall original)
     SPECIES_JARVA, // Ashen Requiem: the jar grub (evolves into SCARABLOOM) (Cinderhall original)
+    SPECIES_WEEZING_CINDERHALL, // Ashen Requiem: Cinderhall form of WEEZING
+    SPECIES_MUK_CINDERHALL, // Ashen Requiem: Cinderhall form of MUK
+    SPECIES_PARASECT_CINDERHALL, // Ashen Requiem: Cinderhall form of PARASECT
+    SPECIES_SKARMORY_CINDERHALL, // Ashen Requiem: Cinderhall form of SKARMORY
+    SPECIES_LANTURN_CINDERHALL, // Ashen Requiem: Cinderhall form of LANTURN
+    SPECIES_MAROWAK_CINDERHALL, // Ashen Requiem: Cinderhall form of MAROWAK
+    SPECIES_PORYGON_Z_CINDERHALL, // Ashen Requiem: Cinderhall form of PORYGON_Z
+    SPECIES_TANGROWTH_CINDERHALL, // Ashen Requiem: Cinderhall form of TANGROWTH
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,
