@@ -3373,7 +3373,8 @@ const struct FormChange *GetSpeciesFormChanges(enum Species species)
 u8 CalculatePPWithBonus(enum Move move, u8 ppBonuses, enum MoveSlot moveIndex)
 {
     u8 basePP = GetMovePP(move);
-    return basePP + ((basePP * 20 * ((gPPUpGetMask[moveIndex] & ppBonuses) >> (2 * moveIndex))) / 100);
+    // Ashen Requiem: each PP Up step adds a third of the base (vanilla a fifth), so PP Max doubles a move's PP.
+    return basePP + ((basePP * ((gPPUpGetMask[moveIndex] & ppBonuses) >> (2 * moveIndex))) / 3);
 }
 
 void RemoveMonPPBonus(struct Pokemon *mon, enum MoveSlot moveIndex)

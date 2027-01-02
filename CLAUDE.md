@@ -1523,6 +1523,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Stone and gimmick lines in full sets; add_species.py keeps the base's form-table lines (battle_forms()). Docs: the species
   notes' "Mega Evolutions and Gigantamax forms". Tests: test/battle/ashen_gimmick_forms.c. Headless: every form's front and back
   in battle, Drought / Drizzle on entry, a real Mega Evolution from the FIGHT menu (START) with the stone. hl `give SP LV ITEM`.
+- PP MAX DOUBLES PP (1 Jan 2027): CalculatePPWithBonus (pokemon.c) adds a third of the base per PP Up step (vanilla a fifth), so
+  3 steps = 2x (Tackle 35 -> 70, 40 -> 80; pp fields are 7 bits, max 127). Nothing saved changes (ppBonuses keeps 0-3).
+  PP Max description says so. Test test/ashen_pp.c.
 - BIGGER BAG (1 Jan 2027, the owner started a new save): BAG_ITEMS_COUNT 60, BAG_KEYITEMS_COUNT 45, BAG_POKEBALLS_COUNT 30
   (include/constants/global.h; vanilla 30 / 30 / 16). SaveBlock1 grew 236 bytes to 15804 (flags 0x135C, vars 0x1488, dexSeen
   0x3684): saves from Build 46-52 NO LONGER LOAD. save.c's pins, test/save.c, save_layout_reference.txt ("Build 53"),
