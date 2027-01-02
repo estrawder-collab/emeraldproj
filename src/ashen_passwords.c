@@ -373,7 +373,7 @@ static u32 ApplyDemon(void)
     {
         FlagSet(FLAG_RECEIVED_MON_TOOLS);
         AddBagItem(ITEM_MON_TOOLS, 1);
-        Append(COMPOUND_STRING("Got the MON TOOLS: the stat\neditor and the rest. Register it\lto SELECT.\p"));
+        Append(COMPOUND_STRING("Got the ARCHIVE FIELD UNIT: the\nstat editor and the rest. Register\lit to SELECT.\p"));
     }
     if (TurnOnList(sDemonToggles))
         Append(COMPOUND_STRING(" on."));

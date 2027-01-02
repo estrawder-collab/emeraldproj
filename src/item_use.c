@@ -1753,10 +1753,11 @@ void ItemUseOutOfBattle_FieldJournal(u8 taskId)
 }
 
 // Ashen Requiem: the PIRATE RADIO plays LANTERN 88's latest broadcast (data/scripts/ashen_radio.inc).
+extern const u8 EventScript_AshenRadioDial[];
 static void ItemUseOnFieldCB_PirateRadio(u8 taskId)
 {
     LockPlayerFieldControls();
-    ScriptContext_SetupScript(EventScript_AshenRadio);
+    ScriptContext_SetupScript(EventScript_AshenRadioDial);
     DestroyTask(taskId);
 }
 

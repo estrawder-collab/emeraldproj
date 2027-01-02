@@ -219,8 +219,8 @@ SaltgateDocks_PlayerFlat_Text_MonToolsPitch:
 	.string "walking back to me.$"
 
 SaltgateDocks_PlayerFlat_Text_MonToolsHowTo:
-	.string "Use the MON TOOLS from your bag.\n"
-	.string "Better yet, register them to SELECT.\p"
+	.string "Use the ARCHIVE FIELD UNIT from\n"
+	.string "your bag, or register it to SELECT.\p"
 	.string "Stats, moves, abilities, new\n"
 	.string "POKéMON, even the time of day.$"
 

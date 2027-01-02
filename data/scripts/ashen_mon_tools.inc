@@ -566,8 +566,8 @@ AshenMT_EventScript_BoxEmpty::
 
 @ ---------------------------------------------------------------- Text
 AshenMT_Text_WhatToDo:
-	.string "MON TOOLS: what would you like\n"
-	.string "to do?$"
+	.string "ARCHIVE FIELD UNIT: what would\n"
+	.string "you like to do?$"
 AshenMT_Text_HealParty:
 	.string "Heal Party$"
 AshenMT_Text_Healed:

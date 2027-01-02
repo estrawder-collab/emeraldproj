@@ -1542,7 +1542,12 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Steel, LEAD LINED, MAGIC GUARD, Lead-Lined Vest), +DECENT onto one it can. Smart-switching AI (ShouldSwitchIfBadlyStatused,
   secondary damage) switches a non-immune Core Shard holder out at <= 1/4 HP. ISOTOPE VENT vs Steel and SLAG BURST's
   first-turn hazard needed nothing: the damage calc and EFFECT_STONE_AXE scoring already cover them. Not built from that
-  checklist: the Safe-House Radio (the PIRATE RADIO covers broadcasts), the Archive Field Unit (MON TOOLS covers it).
+  checklist: the Archive Field Unit (MON TOOLS covers it; its item name is now "Archive Field Unit", constants unchanged).
+- Done: THE RADIO DIAL (2 Jan 2027, the checklist's Safe-House Radio, data/scripts/ashen_radio_channels.inc): the PIRATE
+  RADIO (bag / SELECT, and hl `script 2`) opens EventScript_AshenRadioDial: LANTERN 88 (EventScript_AshenRadio, gen_radio.py),
+  HALCYON CIVIC (story 0 / 7 / 15 / 23 / Champion), WEATHER (story 10+ storm + Geiger advisory; AshenAshfallDay = the 12 MARCH
+  vigil advisory with SE_PIN), ENCRYPTED (static; from story 18 the STATIC's whisper; with ITEM_DECRYPTION_KEYCARD SE_SELECT +
+  the SPIRE FEED / CORE SIPHON intercept). Headless: menu, ENCRYPTED static, back to the field.
 - Done: ILLUMINATE REWORK + WEATHER FORMS (2 Jan 2027). ILLUMINATE (every holder, owner's spec for Paras / Parasect-C): +20%
   accuracy (AccuracyCalc, beside Compound Eyes) on top of Gen 9's ignoring evasion; description "Sharper aim; sees past
   evasion." WEATHER FORMS (AshenWeatherFormSpecies, wild_encounter.c, before the vigil): in a thunderstorm / downpour a land

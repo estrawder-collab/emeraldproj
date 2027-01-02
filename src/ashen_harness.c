@@ -38,7 +38,7 @@ EWRAM_DATA struct AshenHarness gAshenHarness = {0};
 
 extern const u8 EventScript_AshenMonTools[];
 extern const u8 EventScript_AshenJournal[];
-extern const u8 EventScript_AshenRadio[];
+extern const u8 EventScript_AshenRadioDial[];
 extern const u8 EventScript_AshenHarnessHatchEgg[];
 extern const u8 EventScript_AshenHarnessPlayCry[];
 extern const u8 EventScript_AshenHarnessPier[];
@@ -47,7 +47,7 @@ extern const u8 EventScript_AshenHarnessGiveItems[];
 extern const u8 EventScript_AshenHarnessLiora[];
 extern const u8 EventScript_AshenHarnessAurel[];
 extern const u8 EventScript_AshenHarnessTownMap[];
-static const u8 *const sAshenHarnessScripts[] = { EventScript_AshenMonTools, EventScript_AshenJournal, EventScript_AshenRadio,
+static const u8 *const sAshenHarnessScripts[] = { EventScript_AshenMonTools, EventScript_AshenJournal, EventScript_AshenRadioDial,
                                                   EventScript_AshenHarnessHatchEgg, EventScript_AshenHarnessPlayCry,
                                                   EventScript_AshenHarnessPier, EventScript_AshenHarnessMining,
                                                   EventScript_AshenHarnessGiveItems, EventScript_AshenHarnessLiora,

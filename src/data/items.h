@@ -16121,7 +16121,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_MON_TOOLS] =
     {
-        .name = ITEM_NAME("Mon Tools"),
+        .name = ITEM_NAME("Archive Field Unit"),
         .price = 0,
         .description = COMPOUND_STRING(
             "DEMON's kit. Tune\n"
