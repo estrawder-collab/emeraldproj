@@ -410,6 +410,7 @@ SINGLE_BATTLE_TEST("Ashen signature: PACKET LOSS flips the target's stat changes
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 2);
         EXPECT_NE((u32)opponent->volatiles.tauntTimer, 0);
+        EXPECT_LE((u32)opponent->volatiles.tauntTimer, 2);
     }
 }
 

@@ -7,6 +7,9 @@
 #include "global.h"
 #include "safari_zone.h"
 #include "ashen_field_tools.h"
+#include "party_menu.h"
+#include "pokemon.h"
+#include "constants/moves.h"
 #include "event_data.h"
 #include "item.h"
 #include "constants/items.h"
@@ -44,7 +47,17 @@ bool32 AshenHasDiveTool(void)
 
 bool32 AshenHasFlashTool(void)
 {
-    return CheckBagHasItem(ITEM_STORM_LANTERN, 1);
+    if (CheckBagHasItem(ITEM_STORM_LANTERN, 1))
+        return TRUE;
+    // Ashen Requiem: a party POKeMON that knows SPORE LANTERN lights dark caves too
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG)
+         && MonKnowsMove(mon, MOVE_SPORE_LANTERN))
+            return TRUE;
+    }
+    return FALSE;
 }
 
 u32 AshenCountBadges(void)

@@ -1287,7 +1287,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   test/battle/ashen_signatures.c, `make check TESTS="Ashen signature"` 22 pass). ISOTOPE VENT (Poison special 85/100, 30% bad
   poison, super effective on Steel: EFFECT_SUPER_EFFECTIVE_ON_ARG with argument TYPE_STEEL, which overrides Steel's immunity),
   PACKET LOSS (Ghost special 75/100: MOVE_EFFECT_TOPSY_TURVY (preAttackEffect: the flip lands BEFORE the damage, as the spec
-  asks) + MOVE_EFFECT_TAUNT at 100% after the hit; the engine's taunt length rather than the spec's 2 turns), SLAG BURST (Steel physical 90/95,
+  asks) + MOVE_EFFECT_TAUNT at 100% after the hit, a 2-turn taunt (battle_set_effect.c)), SLAG BURST (Steel physical 90/95,
   EFFECT_STONE_AXE = Stealth Rock on the foe's side). No owners yet: they belong to the planned Cinderhall mutant forms.
 - Done: GO-GOGGLES thin the weather (Jan 2027): with FLAG_ASHEN_ALT_LOOK on, volcanic ash, both fogs and sandstorm draw half
   as thick (Weather_SetTargetBlendCoeffs halves EVA and adds it to EVB; AshenGogglesRefreshWeather re-aims it when the goggles
@@ -1446,7 +1446,7 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   pinned in save.c) with the owner's stats / types / abilities / level-up lists, in their base's form table (new tables for
   Parasect, Lanturn, Porygon-Z, Tangrowth); a form shares its base's dex number, cry, footprint, teachable list and map
   sprite. Custom hidden abilities (FALLOUT AURA, MYCELIAL NETWORK, SLAG SCATTER, CHERENKOV GLOW, BIT ROT) are ABILITY_NONE
-  until written. Moves 864-869: BRINE SURGE (30% bad poison, x1.5 in rain), SPORE LANTERN (Ghost Yawn), REBAR DIVE (high
+  until written. Moves 864-869: BRINE SURGE (30% bad poison, x1.5 in rain), SPORE LANTERN (Ghost Yawn; a party POKeMON that knows it lights dark caves like the STORM LANTERN, AshenHasFlashTool), REBAR DIVE (high
   crit, ignores Def boosts), RAZOR SNARE (binds), ABYSSAL PULSE (30% -1 SpDef, always hits in rain), CINDER TOLL (with a Thick Club or
   radioactive item it strikes twice, the second hit at half power: AshenCinderTollDoubles, battle_util.c). Tests loop to SPECIES_ASHEN_ORIGINALS_END (the first
   regional form). Round-2 draft request ids: the scratch /home/claude/mut_drafts.txt.

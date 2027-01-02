@@ -11,6 +11,8 @@
 #include "task.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
+#include "constants/moves.h"
+#include "pokemon.h"
 #include "test/test.h"
 
 // Ashen Requiem: GRAPPLE WINCH (Waterfall), REBREATHER (Dive), STORM LANTERN (Flash)
@@ -75,6 +77,22 @@ TEST("Ashen: the tool checks follow the bag")
     EXPECT(AshenHasDiveTool());
     EXPECT(AshenHasFlashTool());
     ClearBag();
+}
+
+TEST("Ashen: a POKeMON that knows SPORE LANTERN lights a dark cave")
+{
+    ClearBag();
+    ZeroPlayerPartyMons();
+    CreateMon(&gPlayerParty[0], SPECIES_PARAS, 20, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT(!AshenHasFlashTool());
+    enum Move move = MOVE_SPORE_LANTERN;
+    SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &move);
+    EXPECT(AshenHasFlashTool());
+    UseCaveMap();
+    FlagClear(FLAG_SYS_USE_FLASH);
+    SetDefaultFlashLevel();
+    EXPECT_EQ(GetFlashLevel(), 1);
+    ZeroPlayerPartyMons();
 }
 
 TEST("Ashen: the Rebreather dives with no POKeMON cut-in")

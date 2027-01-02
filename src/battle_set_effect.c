@@ -3970,6 +3970,8 @@ static void HandleSetEffectTaunt(struct BattleCalcValues *cv, struct SetEffect *
             turns = RandomUniform(RNG_TAUNT_TURNS, 3, B_TAUNT_TIMER);
         }
 
+        if (gCurrentMove == MOVE_PACKET_LOSS) // Ashen Requiem: a short lock, as the spec asks
+            turns = 2;
         gBattleMons[se->effectBattler].volatiles.tauntTimer = turns;
         PrepareStringBattleWithWait(STRINGID_PKMNFELLFORTAUNT, se->effectBattler);
         BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
