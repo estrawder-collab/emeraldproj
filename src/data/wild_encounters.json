@@ -1411,13 +1411,13 @@
                 "species": "SPECIES_BELLOSSOM"
               },
               {
-                "min_level": 67,
-                "max_level": 70,
+                "min_level": 22,
+                "max_level": 26,
                 "species": "SPECIES_CUBONE_CINDERHALL"
               },
               {
-                "min_level": 67,
-                "max_level": 70,
+                "min_level": 22,
+                "max_level": 26,
                 "species": "SPECIES_CUBONE_CINDERHALL"
               },
               {
@@ -1485,8 +1485,8 @@
                 "species": "SPECIES_FURRET"
               },
               {
-                "min_level": 66,
-                "max_level": 68,
+                "min_level": 22,
+                "max_level": 26,
                 "species": "SPECIES_CUBONE_CINDERHALL"
               },
               {
@@ -1505,8 +1505,8 @@
                 "species": "SPECIES_PORYGON_CINDERHALL"
               },
               {
-                "min_level": 67,
-                "max_level": 69,
+                "min_level": 22,
+                "max_level": 26,
                 "species": "SPECIES_CUBONE_CINDERHALL"
               },
               {
@@ -3671,13 +3671,13 @@
                 "species": "SPECIES_YANMEGA"
               },
               {
-                "min_level": 67,
-                "max_level": 70,
+                "min_level": 18,
+                "max_level": 22,
                 "species": "SPECIES_PARAS_CINDERHALL"
               },
               {
-                "min_level": 67,
-                "max_level": 70,
+                "min_level": 18,
+                "max_level": 22,
                 "species": "SPECIES_PARAS_CINDERHALL"
               },
               {
@@ -3830,8 +3830,8 @@
                 "species": "SPECIES_PARASECT_CINDERHALL"
               },
               {
-                "min_level": 66,
-                "max_level": 68,
+                "min_level": 18,
+                "max_level": 22,
                 "species": "SPECIES_PARAS_CINDERHALL"
               },
               {
@@ -3850,8 +3850,8 @@
                 "species": "SPECIES_PARASECT_CINDERHALL"
               },
               {
-                "min_level": 67,
-                "max_level": 69,
+                "min_level": 18,
+                "max_level": 22,
                 "species": "SPECIES_PARAS_CINDERHALL"
               },
               {
@@ -40446,13 +40446,13 @@
                 "species": "SPECIES_MAGCARGO"
               },
               {
-                "min_level": 67,
-                "max_level": 70,
+                "min_level": 18,
+                "max_level": 22,
                 "species": "SPECIES_PARAS_CINDERHALL"
               },
               {
-                "min_level": 67,
-                "max_level": 70,
+                "min_level": 18,
+                "max_level": 22,
                 "species": "SPECIES_PARAS_CINDERHALL"
               },
               {
@@ -40605,8 +40605,8 @@
                 "species": "SPECIES_PARASECT_CINDERHALL"
               },
               {
-                "min_level": 66,
-                "max_level": 68,
+                "min_level": 18,
+                "max_level": 22,
                 "species": "SPECIES_PARAS_CINDERHALL"
               },
               {
@@ -40625,8 +40625,8 @@
                 "species": "SPECIES_PARASECT_CINDERHALL"
               },
               {
-                "min_level": 67,
-                "max_level": 69,
+                "min_level": 18,
+                "max_level": 22,
                 "species": "SPECIES_PARAS_CINDERHALL"
               },
               {
@@ -40887,13 +40887,13 @@
                 "species": "SPECIES_DUSKNOIR"
               },
               {
-                "min_level": 67,
-                "max_level": 70,
+                "min_level": 22,
+                "max_level": 26,
                 "species": "SPECIES_CUBONE_CINDERHALL"
               },
               {
-                "min_level": 67,
-                "max_level": 70,
+                "min_level": 22,
+                "max_level": 26,
                 "species": "SPECIES_CUBONE_CINDERHALL"
               },
               {
@@ -40961,8 +40961,8 @@
                 "species": "SPECIES_HOUNDOOM"
               },
               {
-                "min_level": 66,
-                "max_level": 68,
+                "min_level": 22,
+                "max_level": 26,
                 "species": "SPECIES_CUBONE_CINDERHALL"
               },
               {
@@ -40981,8 +40981,8 @@
                 "species": "SPECIES_PORYGON_CINDERHALL"
               },
               {
-                "min_level": 67,
-                "max_level": 69,
+                "min_level": 22,
+                "max_level": 26,
                 "species": "SPECIES_CUBONE_CINDERHALL"
               },
               {

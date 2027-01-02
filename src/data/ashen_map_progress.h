@@ -70,7 +70,7 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_GRIMER, 0},   // FurnaceTunnels
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_MAGNEMITE, 0},   // FurnaceTunnels
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_TORKOAL, 0},   // FurnaceTunnels
-    {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_WEEZING_CINDERHALL, 0},   // FurnaceTunnels
+    {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_KOFFING_CINDERHALL, 0},   // FurnaceTunnels
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_MAGBY, 0},   // FurnaceTunnels
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_ROLYCOLY, 0},   // FurnaceTunnels
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_KLINK, 0},   // FurnaceTunnels
@@ -79,7 +79,9 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_SALANDIT, 0},   // FurnaceTunnels
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_HOUNDOUR, 0},   // FurnaceTunnels
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_TURTONATOR, 0},   // FurnaceTunnels
+    {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_WEEZING_CINDERHALL, 0},   // FurnaceTunnels
     {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_HEATMOR, 0},   // FurnaceTunnels
+    {MAPSEC_FURNACE_TUNNELS, 2, SPECIES_DURANT, 0},   // FurnaceTunnels
     {MAPSEC_GARDENSHADE, 0, TRAINER_GARDENSHADE_CLARK, 0},   // Gardenshade
     {MAPSEC_GARDENSHADE, 0, TRAINER_GARDENSHADE_DAWSON, 0},   // Gardenshade
     {MAPSEC_GARDENSHADE, 0, TRAINER_GARDENSHADE_GYM_JARED, 0},   // Gardenshade_Gym
@@ -187,6 +189,7 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_HALCYON_RELAY, 2, SPECIES_CHARJABUG, 5},   // Relay_Inside
     {MAPSEC_HALCYON_RELAY, 2, SPECIES_TADBULB, 5},   // Relay_Inside
     {MAPSEC_HALCYON_RELAY, 2, SPECIES_PORYGON, 5},   // Relay_Inside
+    {MAPSEC_HALCYON_RELAY, 2, SPECIES_PORYGON_CINDERHALL, 5},   // Relay_Inside
     {MAPSEC_HALCYON_RELAY, 2, SPECIES_PORYGON_Z_CINDERHALL, 5},   // Relay_Inside
     {MAPSEC_HALCYON_SPIRE, 0, TRAINER_SPIRE_2F_LENA, 0},   // HalcyonSpire_2F
     {MAPSEC_HALCYON_SPIRE, 0, TRAINER_SPIRE_2F_ORSON, 0},   // HalcyonSpire_2F
@@ -296,8 +299,7 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_MIREWOOD, 2, SPECIES_TOXICROAK, 2},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_MASQUERAIN, 2},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_YANMEGA, 2},   // Mirewood
-    {MAPSEC_MIREWOOD, 2, SPECIES_VILEPLUME, 2},   // Mirewood
-    {MAPSEC_MIREWOOD, 2, SPECIES_PARASECT_CINDERHALL, 2},   // Mirewood
+    {MAPSEC_MIREWOOD, 2, SPECIES_PARAS_CINDERHALL, 2},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_SHIINOTIC, 2},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_TANGROWTH, 2},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_GOODRA, 2},   // Mirewood
@@ -317,6 +319,8 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_MIREWOOD, 2, SPECIES_SLIGGOO, 2},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_DEWPIDER, 2},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_MORELULL, 2},   // Mirewood
+    {MAPSEC_MIREWOOD, 2, SPECIES_PARASECT_CINDERHALL, 2},   // Mirewood
+    {MAPSEC_MIREWOOD, 2, SPECIES_VILEPLUME, 2},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_LURANTIS, 2},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_SALANDIT, 1},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_SKUNTANK, 1},   // Mirewood
@@ -324,8 +328,7 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_MIREWOOD, 2, SPECIES_WEEZING_GALAR, 1},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_HAUNTER, 1},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_MAGCARGO, 1},   // Mirewood
-    {MAPSEC_MIREWOOD, 2, SPECIES_SCOLIPEDE, 1},   // Mirewood
-    {MAPSEC_MIREWOOD, 2, SPECIES_PARASECT_CINDERHALL, 1},   // Mirewood
+    {MAPSEC_MIREWOOD, 2, SPECIES_PARAS_CINDERHALL, 1},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_SALAZZLE, 1},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_GARBODOR, 1},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_GENGAR, 1},   // Mirewood
@@ -345,6 +348,8 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_MIREWOOD, 2, SPECIES_TOEDSCOOL, 1},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_VAROOM, 1},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_SIZZLIPEDE, 1},   // Mirewood
+    {MAPSEC_MIREWOOD, 2, SPECIES_PARASECT_CINDERHALL, 1},   // Mirewood
+    {MAPSEC_MIREWOOD, 2, SPECIES_SCOLIPEDE, 1},   // Mirewood
     {MAPSEC_MIREWOOD, 2, SPECIES_CENTISKORCH, 1},   // Mirewood
     {MAPSEC_NORTH_REACH, 0, TRAINER_REACH_FLINT, 1},   // NorthReach
     {MAPSEC_NORTH_REACH, 0, TRAINER_REACH_VESTA, 1},   // NorthReach
@@ -428,8 +433,7 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_PERSIAN, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_MEOWSTIC, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_BELLOSSOM, 2},   // OldCinderhall
-    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_MAUSHOLD, 2},   // OldCinderhall
-    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_MAROWAK_CINDERHALL, 2},   // OldCinderhall
+    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_CUBONE_CINDERHALL, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_GARDEVOIR, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_MILTANK, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_MR_MIME, 2},   // OldCinderhall
@@ -438,6 +442,8 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_PICHU, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_HAPPINY, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_IGGLYBUFF, 2},   // OldCinderhall
+    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_PORYGON_CINDERHALL, 2},   // OldCinderhall
+    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_MAROWAK_CINDERHALL, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_PORYGON_Z_CINDERHALL, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_WEEZING_CINDERHALL, 2},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_HOUNDOOM, 1},   // OldCinderhall
@@ -446,8 +452,7 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_BANETTE, 1},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_MAGMORTAR, 1},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_DUSKNOIR, 1},   // OldCinderhall
-    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_ARCANINE, 1},   // OldCinderhall
-    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_MAROWAK_CINDERHALL, 1},   // OldCinderhall
+    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_CUBONE_CINDERHALL, 1},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_CHANDELURE, 1},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_ROTOM, 1},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_TORKOAL, 1},   // OldCinderhall
@@ -456,6 +461,8 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_SINISTEA, 1},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_ROLYCOLY, 1},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_LITWICK, 1},   // OldCinderhall
+    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_PORYGON_CINDERHALL, 1},   // OldCinderhall
+    {MAPSEC_OLD_CINDERHALL, 2, SPECIES_MAROWAK_CINDERHALL, 1},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_PORYGON_Z_CINDERHALL, 1},   // OldCinderhall
     {MAPSEC_OLD_CINDERHALL, 2, SPECIES_WEEZING_CINDERHALL, 1},   // OldCinderhall
     {MAPSEC_OLD_HIGHWAY, 0, TRAINER_HIGHWAY_WYATT, 0},   // OldHighway
@@ -536,7 +543,7 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_MAGNEMITE, 0},   // OldRailBridge
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_KLINK, 0},   // OldRailBridge
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_SKWOVET, 0},   // OldRailBridge
-    {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_SKARMORY_CINDERHALL, 0},   // OldRailBridge
+    {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_ROOKIDEE_CINDERHALL, 0},   // OldRailBridge
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_VOLTORB, 0},   // OldRailBridge
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_ROGGENROLA, 0},   // OldRailBridge
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_GRIMER, 0},   // OldRailBridge
@@ -559,6 +566,7 @@ static const struct AshenProgressEntry sAshenProgress[] =
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_HOOTHOOT, 0},   // OldRailBridge
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_NOIBAT, 0},   // OldRailBridge
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_DUSKULL, 0},   // OldRailBridge
+    {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_SKARMORY_CINDERHALL, 0},   // OldRailBridge
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_MISDREAVUS, 0},   // OldRailBridge
     {MAPSEC_OLD_RAIL_BRIDGE, 2, SPECIES_GASTLY, 0},   // OldRailBridge
     {MAPSEC_PYLON_WALK, 0, TRAINER_PYLON_PHIL, 0},   // PylonWalk

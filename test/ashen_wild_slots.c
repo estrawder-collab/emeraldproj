@@ -509,8 +509,14 @@ TEST("Ashen wild night: night lists keep the day's Cinderhall places and the Ret
         for (s = 0; s < NUM_LAND_MONS_ENCOUNTER_SLOTS; s++)
         {
             u16 d = day->wildPokemon[s].species;
-            EXPECT_EQ(night->wildPokemon[s].minLevel, day->wildPokemon[s].minLevel);
-            EXPECT_EQ(night->wildPokemon[s].maxLevel, day->wildPokemon[s].maxLevel);
+            u16 n = night->wildPokemon[s].species;
+            // first stages on late maps have their own levels (gen_night_wild.py FORM_LEVELS)
+            if (d != SPECIES_CUBONE_CINDERHALL && d != SPECIES_PARAS_CINDERHALL
+             && n != SPECIES_CUBONE_CINDERHALL && n != SPECIES_PARAS_CINDERHALL)
+            {
+                EXPECT_EQ(night->wildPokemon[s].minLevel, day->wildPokemon[s].minLevel);
+                EXPECT_EQ(night->wildPokemon[s].maxLevel, day->wildPokemon[s].maxLevel);
+            }
             // a new-row place that only copies its classic partner follows that partner's night species
             if (s >= NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS && d == day->wildPokemon[s - NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS].species)
                 EXPECT_EQ(night->wildPokemon[s].species, night->wildPokemon[s - NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS].species);

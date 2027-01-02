@@ -10,20 +10,84 @@
  "gHalcyonBayUnderwater:water:3": "SPECIES_RELICANTH",
  "gHalcyonBayUnderwater:water:4": "SPECIES_HUNTAIL",
  "gMirewood:land:6": "SPECIES_SCOLIPEDE",
+ "gMirewood:land:6:lv": [
+  67,
+  70
+ ],
  "gMirewood:land:7": "SPECIES_CENTISKORCH",
+ "gMirewood:land:7:lv": [
+  67,
+  70
+ ],
+ "gMirewood_Night:land:1:lv": [
+  66,
+  68
+ ],
+ "gMirewood_Night:land:5:lv": [
+  67,
+  69
+ ],
  "gNorthReach:land:6": "SPECIES_COALOSSAL",
  "gNorthReach:land:7": "SPECIES_GOLURK",
  "gOldCinderhall:land:6": "SPECIES_ARCANINE",
+ "gOldCinderhall:land:6:lv": [
+  67,
+  70
+ ],
  "gOldCinderhall:land:7": "SPECIES_SCOVILLAIN",
+ "gOldCinderhall:land:7:lv": [
+  67,
+  70
+ ],
+ "gOldCinderhall_Night:land:1:lv": [
+  66,
+  68
+ ],
+ "gOldCinderhall_Night:land:5:lv": [
+  67,
+  69
+ ],
  "gOldRailBridge:land:3": "SPECIES_ROOKIDEE",
  "gOldRailBridge:land:7": "SPECIES_JOLTIK",
  "gOldRailBridge:land:9": "SPECIES_ARON",
  "gRoute115:land:6": "SPECIES_SAWSBUCK",
  "gRoute115:land:7": "SPECIES_TROPIUS",
  "gRoute116:land:6": "SPECIES_MAUSHOLD",
+ "gRoute116:land:6:lv": [
+  67,
+  70
+ ],
  "gRoute116:land:7": "SPECIES_DUDUNSPARCE",
+ "gRoute116:land:7:lv": [
+  67,
+  70
+ ],
+ "gRoute116_Night:land:1:lv": [
+  66,
+  68
+ ],
+ "gRoute116_Night:land:5:lv": [
+  67,
+  69
+ ],
  "gRoute119:land:6": "SPECIES_VILEPLUME",
+ "gRoute119:land:6:lv": [
+  67,
+  70
+ ],
  "gRoute119:land:7": "SPECIES_LURANTIS",
+ "gRoute119:land:7:lv": [
+  67,
+  70
+ ],
+ "gRoute119_Night:land:1:lv": [
+  66,
+  68
+ ],
+ "gRoute119_Night:land:5:lv": [
+  67,
+  69
+ ],
  "gSpillway:water:2": "SPECIES_SWANNA",
  "gSpillway:water:3": "SPECIES_POLITOED",
  "gSpillway:water:4": "SPECIES_MILOTIC"

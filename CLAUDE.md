@@ -1557,6 +1557,9 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Porygon-C 10 + Porygon-Z-C 5 at night. SAVE: the 80 custom DexNav search-level slots end at id 1652, so Rookidee-C, Cubone-C,
   Porygon-C and Porygon2-C have no search level (reads 0; AshenDexNavSearchLevelPtr returns NULL); save.c allows 8 past the
   slots and the save test only lets forms (GetBaseSpecies != species) go without one. Headless: all six fronts as wild foes.
+  LEVELS (owner: lower): gen_night_wild.py FORM_LEVELS keeps first stages on late maps under their evolution level (Cubone-C
+  22-26 in Old Cinderhall / Route116, Paras-C 18-22 in Mirewood / Route119); the places' own levels go in form_wild_slots.json
+  ('label:area:i:lv') and come back on a re-run; the night-list test skips those places' levels.
 - PP MAX DOUBLES PP (1 Jan 2027): CalculatePPWithBonus (pokemon.c) adds a third of the base per PP Up step (vanilla a fifth), so
   3 steps = 2x (Tackle 35 -> 70, 40 -> 80; pp fields are 7 bits, max 127). Nothing saved changes (ppBonuses keeps 0-3).
   PP Max description says so. Test test/ashen_pp.c.

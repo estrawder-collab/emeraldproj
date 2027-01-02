@@ -60,6 +60,9 @@ FORMS = {
     'MAP_HALCYON_BAY_UNDERWATER': [('LANTURN_CINDERHALL', 'water', 10, 10)],
 }
 SLOTS_FILE = os.path.join(ROOT, 'tools/ashen/form_wild_slots.json')
+# first stages on late maps stay under their evolution level (owner, 2 Jan 2027): species -> (min, max); the places'
+# own levels are kept in SLOTS_FILE under 'label:area:i:lv' and put back on a re-run
+FORM_LEVELS = {'CUBONE_CINDERHALL': (22, 26), 'PARAS_CINDERHALL': (18, 22)}
 LAND_SHARE = [16, 16, 8, 8, 8, 8, 5, 5, 4, 4, 1, 1]
 LAND_TAKE = [4, 4, 2, 2, 2, 2]                 # the third row's places 12+j take from classic place j
 WATER_SHARE = [56, 26, 5, 4, 1]
@@ -111,13 +114,17 @@ def main():
     check = '--check' in sys.argv
     d = json.load(open(PATH))
     group = next(g for g in d['wild_encounter_groups'] if g['label'] == 'gWildMonHeaders')
+    before = json.loads(json.dumps(group['encounters']))   # for --check (the restore below edits in place)
     # the Cinderhall forms: put back what they replaced last time (from the day lists; night lists are rebuilt)
     saved = json.load(open(SLOTS_FILE)) if os.path.exists(SLOTS_FILE) else {}
     for e in group['encounters']:
         for key, sp in saved.items():
-            label, area, i = key.split(':')
-            if e.get('base_label') == label:
-                e[area + '_mons']['mons'][int(i)]['species'] = sp
+            parts = key.split(':')
+            if e.get('base_label') != parts[0]: continue
+            m = e[parts[1] + '_mons']['mons'][int(parts[2])]
+            if len(parts) == 4: m['min_level'], m['max_level'] = sp
+            else: m['species'] = sp
+    saved = {k: v for k, v in saved.items() if len(k.split(':')) == 3}
     enc = [e for e in group['encounters'] if not e.get('base_label', '').endswith('_Night')]
     out, made = [], []
     for e in enc:
@@ -141,12 +148,20 @@ def main():
         night_land['mons'] = mons
         out.append({'map': e['map'], 'base_label': e['base_label'] + '_Night', 'land_mons': night_land})
         made.append(e['map'])
+    for e in out:
+        for area in ('land', 'water'):
+            if area + '_mons' not in e: continue
+            for i, m in enumerate(e[area + '_mons']['mons']):
+                lv = FORM_LEVELS.get(m['species'].replace('SPECIES_', ''))
+                if lv and (m['min_level'], m['max_level']) != lv:
+                    saved['%s:%s:%d:lv' % (e['base_label'], area, i)] = [m['min_level'], m['max_level']]
+                    m['min_level'], m['max_level'] = lv
     missing = set(NIGHT) - set(made)
     if not check:
         with open(SLOTS_FILE, 'w') as fh: json.dump(saved, fh, indent=1, sort_keys=True); fh.write('\n')
     assert not missing, missing
     if check:
-        old = [x for x in group['encounters']]
+        old = before
         print('up to date' if old == out else 'night lists differ: re-run')
         return
     group['encounters'] = out
