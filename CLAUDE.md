@@ -1535,6 +1535,11 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   "inflict Burn"; 30% is a guess, easy to raise). Not done: the spec's Illuminate rework, ASHFALL VEIL / HYDRO TURBINE (Megas
   of Mournaven / Weirgeon that don't exist as species). Species data edited in ashen_families.h (the generators skip species
   that exist) and in gen_species.py / forms_cinderhall.py for new runs.
+- Done: ILLUMINATE REWORK + WEATHER FORMS (2 Jan 2027). ILLUMINATE (every holder, owner's spec for Paras / Parasect-C): +20%
+  accuracy (AccuracyCalc, beside Compound Eyes) on top of Gen 9's ignoring evasion; description "Sharper aim; sees past
+  evasion." WEATHER FORMS (AshenWeatherFormSpecies, wild_encounter.c, before the vigil): in a thunderstorm / downpour a land
+  list that has GRIMER-C turns 30% of its other rolls into it (Floodgate Road: ~37% by day, ~50% at night), in volcanic ash
+  one with SKARMORY-C does the same (Burn-ending ash maps). Test in ashen_cinderhall_abilities.c (Illuminate only).
 - PP MAX DOUBLES PP (1 Jan 2027): CalculatePPWithBonus (pokemon.c) adds a third of the base per PP Up step (vanilla a fifth), so
   3 steps = 2x (Tackle 35 -> 70, 40 -> 80; pp fields are 7 bits, max 127). Nothing saved changes (ppBonuses keeps 0-3).
   PP Max description says so. Test test/ashen_pp.c.

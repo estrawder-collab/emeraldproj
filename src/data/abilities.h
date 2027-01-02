@@ -282,7 +282,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Illuminate"),
         .description =
         #if B_ILLUMINATE_EFFECT >= GEN_9
-            COMPOUND_STRING("Accuracy can't be lowered."),
+            COMPOUND_STRING("Sharper aim; sees past evasion."), // Ashen Requiem: +20% accuracy
         #else
             COMPOUND_STRING("Encounter rate increases."),
         #endif

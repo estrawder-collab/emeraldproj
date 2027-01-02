@@ -137,3 +137,17 @@ SINGLE_BATTLE_TEST("Ashen ability: the Cinderhall forms carry their abilities")
         EXPECT_EQ(GetSpeciesAbility(SPECIES_MAROWAK_CINDERHALL_MEGA, 0), ABILITY_VIGIL_PYRE);
     }
 }
+
+SINGLE_BATTLE_TEST("Ashen ability: ILLUMINATE raises the holder's accuracy by 20%")
+{
+    PASSES_RANDOMLY(72, 100, RNG_ACCURACY);
+    GIVEN {
+        ASSUME(GetMoveAccuracy(MOVE_HYPNOSIS) == 60);
+        PLAYER(SPECIES_STARYU) { Ability(ABILITY_ILLUMINATE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_HYPNOSIS); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPNOSIS, player);
+    }
+}

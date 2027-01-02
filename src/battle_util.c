@@ -10855,6 +10855,9 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     case ABILITY_VICTORY_STAR:
         calc = (calc * 110) / 100; // 1.1 victory star boost
         break;
+    case ABILITY_ILLUMINATE: // Ashen Requiem: reworked (owner's spec), +20% accuracy on top of ignoring evasion
+        calc = (calc * 120) / 100;
+        break;
     case ABILITY_HUSTLE:
         if (IsBattleMovePhysical(cv->move))
             calc = (calc * 80) / 100; // 1.2 hustle loss

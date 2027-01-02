@@ -33,6 +33,7 @@
 #include "constants/items.h"
 #include "constants/layouts.h"
 #include "constants/weather.h"
+#include "field_weather.h"
 
 extern const u8 EventScript_SprayWoreOff[];
 
@@ -631,6 +632,38 @@ static enum Species AshenVigilSpecies(enum Species species, enum WildPokemonArea
     return species;
 }
 
+// Ashen Requiem: weather draws some Cinderhall forms out (the owner's encounter table): in a thunderstorm or downpour
+// a land list that has GRIMER-C gives it far more often, and in volcanic ash one that has SKARMORY-C does (about 40%).
+#define ASHEN_WEATHER_FORM_PERCENT 30
+static enum Species AshenWeatherFormSpecies(const struct WildPokemonInfo *info, enum Species species, enum WildPokemonArea area)
+{
+    enum Species form = SPECIES_NONE;
+    u32 i;
+
+    if (area != WILD_AREA_LAND)
+        return species;
+    switch (GetCurrentWeather())
+    {
+    case WEATHER_RAIN_THUNDERSTORM:
+    case WEATHER_DOWNPOUR:
+        form = SPECIES_GRIMER_CINDERHALL;
+        break;
+    case WEATHER_VOLCANIC_ASH:
+        form = SPECIES_SKARMORY_CINDERHALL;
+        break;
+    default:
+        return species;
+    }
+    if (species == form)
+        return species;
+    for (i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
+    {
+        if (info->wildPokemon[i].species == form)
+            return (Random() % 100 < ASHEN_WEATHER_FORM_PERCENT) ? form : species;
+    }
+    return species;
+}
+
 bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area, u8 flags)
 {
     u8 wildMonIndex = 0;
@@ -685,7 +718,7 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
         return FALSE;
 
-    CreateWildMon(AshenVigilSpecies(wildMonInfo->wildPokemon[wildMonIndex].species, area), level);
+    CreateWildMon(AshenVigilSpecies(AshenWeatherFormSpecies(wildMonInfo, wildMonInfo->wildPokemon[wildMonIndex].species, area), area), level);
     return TRUE;
 }
 
