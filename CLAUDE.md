@@ -1447,8 +1447,8 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Parasect, Lanturn, Porygon-Z, Tangrowth); a form shares its base's dex number, cry, footprint, teachable list and map
   sprite. Custom hidden abilities (FALLOUT AURA, MYCELIAL NETWORK, SLAG SCATTER, CHERENKOV GLOW, BIT ROT) are ABILITY_NONE
   until written. Moves 864-869: BRINE SURGE (30% bad poison, x1.5 in rain), SPORE LANTERN (Ghost Yawn), REBAR DIVE (high
-  crit, ignores Def boosts), RAZOR SNARE (binds), ABYSSAL PULSE (30% -1 SpDef, always hits in rain), CINDER TOLL (x1.5 with
-  a Thick Club or radioactive item: the spec's second hit not done). Tests loop to SPECIES_ASHEN_ORIGINALS_END (the first
+  crit, ignores Def boosts), RAZOR SNARE (binds), ABYSSAL PULSE (30% -1 SpDef, always hits in rain), CINDER TOLL (with a Thick Club or
+  radioactive item it strikes twice, the second hit at half power: AshenCinderTollDoubles, battle_util.c). Tests loop to SPECIES_ASHEN_ORIGINALS_END (the first
   regional form). Round-2 draft request ids: the scratch /home/claude/mut_drafts.txt.
 - Done: CINDERHALL FORMS ROUND 2 + WILD HOMES (1 Jan 2027, owner-approved art). gen_art.py FORMS now has a subfolder column
   and writes all 17 sets (src/ = snapped drafts; Tangela's greens pulled to Tangrowth's moss, raw drafts tangela_*_draft.png).

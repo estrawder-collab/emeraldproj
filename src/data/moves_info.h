@@ -23234,7 +23234,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Cinder Toll"),
         .description = COMPOUND_STRING(
-            "Far stronger if it holds a\n"
+            "Strikes twice if it holds a\n"
             "Thick Club or hot item."),
         .effect = EFFECT_HIT,
         .power = 80,

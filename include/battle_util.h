@@ -340,4 +340,6 @@ uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx);
 uq4_12_t GetMoveAgainstProtectionModifier(struct DamageContext *ctx);
 uq4_12_t GetOtherModifiers(struct DamageContext *ctx);
 
+bool32 AshenCinderTollDoubles(enum HoldEffect holdEffect);
+
 #endif // GUARD_BATTLE_UTIL_H

@@ -2442,6 +2442,12 @@ static enum CancelerResult CancelerMultihitMoves(struct BattleCalcValues *cv)
 
         PREPARE_BYTE_NUMBER_BUFFER(gBattleScripting.multihitString, 1, 0)
     }
+    else if (cv->move == MOVE_CINDER_TOLL && AshenCinderTollDoubles(cv->holdEffects[cv->battlerAtk]))
+    {
+        // Ashen Requiem: Cinder Toll strikes twice with a Thick Club or a radioactive item
+        gMultiHitCounter = 2;
+        PREPARE_BYTE_NUMBER_BUFFER(gBattleScripting.multihitString, 1, 0)
+    }
     else if (IsMoveParentalBondAffected(cv))
     {
         gSpecialStatuses[gBattlerAttacker].parentalBondState = PARENTAL_BOND_1ST_HIT;

@@ -6677,12 +6677,8 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     // Ashen Requiem: the Cinderhall forms' signature moves.
     else if (move == MOVE_BRINE_SURGE && IsBattlerWeatherAffected(GetBattlerHoldEffect(battlerAtk), GetWeather(), B_WEATHER_RAIN))
         modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
-    else if (move == MOVE_CINDER_TOLL)
-    {
-        enum HoldEffect he = GetBattlerHoldEffect(battlerAtk);
-        if (he == HOLD_EFFECT_THICK_CLUB || he == HOLD_EFFECT_ASHEN_CORE_SHARD || he == HOLD_EFFECT_ASHEN_RAD_STIM || he == HOLD_EFFECT_ASHEN_RAD_TONIC)
-            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
-    }
+    else if (move == MOVE_CINDER_TOLL && gMultiHitCounter == 1 && AshenCinderTollDoubles(GetBattlerHoldEffect(battlerAtk)))
+        modifier = uq4_12_multiply(modifier, UQ_4_12(0.5)); // the second toll is weaker
 
     // move effect
     switch (moveEffect)
@@ -7526,6 +7522,12 @@ static inline uq4_12_t GetTargetDamageModifier(struct DamageContext *ctx)
             return B_MULTIPLE_TARGETS_DMG >= GEN_4 ? UQ_4_12(0.75) : UQ_4_12(1.0);
     }
     return UQ_4_12(1.0);
+}
+
+bool32 AshenCinderTollDoubles(enum HoldEffect he)
+{
+    return he == HOLD_EFFECT_THICK_CLUB || he == HOLD_EFFECT_ASHEN_CORE_SHARD
+        || he == HOLD_EFFECT_ASHEN_RAD_STIM || he == HOLD_EFFECT_ASHEN_RAD_TONIC;
 }
 
 static inline uq4_12_t GetParentalBondModifier(enum BattlerId battlerAtk)

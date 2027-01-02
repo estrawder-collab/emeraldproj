@@ -151,3 +151,32 @@ SINGLE_BATTLE_TEST("Ashen ability: ILLUMINATE raises the holder's accuracy by 20
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPNOSIS, player);
     }
 }
+
+SINGLE_BATTLE_TEST("Ashen move: CINDER TOLL strikes twice with a Thick Club, the second hit at half power", s16 first, s16 second)
+{
+    PARAMETRIZE { }
+    GIVEN {
+        PLAYER(SPECIES_MAROWAK_CINDERHALL) { Item(ITEM_THICK_CLUB); }
+        OPPONENT(SPECIES_UMBREON);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CINDER_TOLL); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].first);
+        HP_BAR(opponent, captureDamage: &results[i].second);
+    } THEN {
+        EXPECT_MUL_EQ(results[i].second, UQ_4_12(2.0), results[i].first);
+    }
+}
+
+SINGLE_BATTLE_TEST("Ashen move: CINDER TOLL strikes once with no item")
+{
+    GIVEN {
+        PLAYER(SPECIES_MAROWAK_CINDERHALL);
+        OPPONENT(SPECIES_UMBREON);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CINDER_TOLL); }
+    } SCENE {
+        HP_BAR(opponent);
+        NOT HP_BAR(opponent);
+    }
+}
