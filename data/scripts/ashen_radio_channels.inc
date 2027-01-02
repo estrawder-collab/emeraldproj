@@ -68,12 +68,17 @@ AshenRadioDial_Vigil:
 @ ---- ENCRYPTED band
 AshenRadioDial_Crypt:
 	checkitem ITEM_DECRYPTION_KEYCARD
-	goto_if_eq VAR_RESULT, TRUE, AshenRadioDial_CryptOpen
+	goto_if_eq VAR_RESULT, TRUE, AshenRadioDial_CryptKey
 	goto_if_ge VAR_ASHEN_STORY, 18, AshenRadioDial_CryptWhisper
 	msgbox AshenRadioDial_Text_CryptStatic, MSGBOX_DEFAULT
 	goto AshenRadioDial_Off
 AshenRadioDial_CryptWhisper:
 	msgbox AshenRadioDial_Text_CryptWhisper, MSGBOX_DEFAULT
+	goto AshenRadioDial_Off
+AshenRadioDial_CryptKey:
+	specialvar VAR_RESULT, AshenArchiveTier
+	goto_if_ge VAR_RESULT, 3, AshenRadioDial_CryptOpen
+	msgbox AshenRadioDial_Text_CryptLow, MSGBOX_DEFAULT
 	goto AshenRadioDial_Off
 AshenRadioDial_CryptOpen:
 	playse SE_SELECT
@@ -146,6 +151,11 @@ AshenRadioDial_Text_CryptWhisper:
 	.string "scrambler...\p"
 	.string "...the STATIC hands out keys at\n"
 	.string "the LANTERN PRESS. Ask for one...$"
+AshenRadioDial_Text_CryptLow:
+	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The KEYCARD clicks, but the cipher\n"
+	.string "holds. CLEARANCE TOO LOW.\p"
+	.string "...SPIRE... percent... do not\n"
+	.string "log...$"
 AshenRadioDial_Text_CryptOpen:
 	.string "{COLOR BLUE}{SHADOW LIGHT_BLUE}The KEYCARD clicks. The cipher\n"
 	.string "falls away.\p"
