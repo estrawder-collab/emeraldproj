@@ -69,6 +69,22 @@ OFFICIALS = [
       "Here. My archive key. TIER 3. The CORE's housing has a console they never wiped."]),
 ]
 
+# SAMPLE partitions (the owner's gameplay-loops spec: partitions that need a mutant sample). VAR_ASHEN_ARCHIVE bit 6 / 7.
+# terminal n: (bit, gate, ask page, pages). gate = a tuple of exact species (any one owned, party or PC) or an int (that
+# many of the eight Cinderhall mutant lines owned, special CountCinderhallMutantsCaught). Needs a KEYCARD (any tier).
+SAMPLES = {
+    1: (6, ('SPECIES_PARAS_CINDERHALL', 'SPECIES_PARASECT_CINDERHALL'),
+        "OKONKWO's analyser takes a live sample. Your CINDERHALL PARASECT line fits the reader. Match it against the sync folder?",
+        ['MATCH: SPORE PROTEIN CARRIES CORE COOLANT TRACER C-7.',
+         'HALCYON NOTE: "MUTATION RATE WITHIN PROJECTIONS. DO NOT PUBLISH."',
+         'They knew the POKeMON would change. They had projections for it.']),
+    4: (7, 5,
+        'A registry folder wants five specimen scans. You own {STR_VAR_1} of the CINDERHALL mutant lines. Upload them?',
+        ['SEEDBED REGISTRY: EIGHT LINES EXPECTED. WEEZING, MUK, PARASECT, SKARMORY, TANGROWTH, LANTURN, MAROWAK, PORYGON-Z.',
+         'FIRST SIGHTINGS EXPECTED WITHIN SIX MONTHS OF RELEASE. FILED UNDER THE RENEWAL PLAN.',
+         'The list is dated before the ASHFALL. They knew what the CORE would make, down to the species.']),
+}
+
 HEAD = '@ Ashen Requiem: THE ARCHIVE (tools/ashen/gen_terminals.py writes this file). State in VAR_ASHEN_ARCHIVE.\n\n'
 
 
@@ -95,14 +111,34 @@ def main():
         inc.append('\tgoto_if_eq VAR_RESULT, NO, %s_Public\n' % L)
         inc.append('%s_Read::\n\tplayse SE_SELECT\n\tmsgbox Text_AshenTerminal_%d, MSGBOX_DEFAULT\n' % (L, n))
         inc.append('\tsetvar VAR_0x8005, VAR_ASHEN_ARCHIVE\n\tsetvar VAR_0x8004, %d\n\tspecial AshenBitSet\n' % n)
+        if n in SAMPLES:
+            inc.append('\tcall EventScript_AshenSample_%d\n' % n)
         inc.append('\treleaseall\n\tend\n\n')
         inc.append('%s_Again::\n\tmsgbox Text_AshenTerminal_Again, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, YES, %s_Read\n'
                    '\tgoto %s_Public\n\n' % (L, L, L))
         inc.append('%s_Locked::\n\tbuffernumberstring STR_VAR_1, %d\n\tmsgbox Text_AshenTerminal_Locked, MSGBOX_DEFAULT\n'
                    '\tgoto %s_Public\n\n' % (L, tier, L))
-        inc.append('%s_Public::\n\treleaseall\n\tgoto %s\n\n' % (L, orig))
+        inc.append('%s_Public::\n' % L + ('\tcall EventScript_AshenSample_%d\n' % n if n in SAMPLES else '')
+                   + '\treleaseall\n\tgoto %s\n\n' % orig)
         inc.append(text('Text_AshenTerminal_%d_Ask' % n, [pages[0] + ' DECRYPT it?']))
         inc.append(text('Text_AshenTerminal_%d' % n, pages[1:]))
+    for n, (bit, gate, ask, pages) in SAMPLES.items():
+        S = 'EventScript_AshenSample_%d' % n
+        inc.append('%s::\n\tspecialvar VAR_RESULT, AshenArchiveTier\n\tgoto_if_eq VAR_RESULT, 0, %s_Ret\n' % (S, S))
+        inc.append(bits(bit) + '\tgoto_if_eq VAR_RESULT, TRUE, %s_Ret\n' % S)
+        if isinstance(gate, int):
+            inc.append('\tspecialvar VAR_RESULT, CountCinderhallMutantsCaught\n\tgoto_if_lt VAR_RESULT, %d, %s_Ret\n'
+                       '\tbuffernumberstring STR_VAR_1, VAR_RESULT\n' % (gate, S))
+        else:
+            for sp in gate:
+                inc.append('\tsetvar VAR_0x8004, %s\n\tspecial CheckExactSpeciesOwned\n\tgoto_if_eq VAR_RESULT, TRUE, %s_Have\n' % (sp, S))
+            inc.append('\tgoto %s_Ret\n%s_Have::\n' % (S, S))
+        inc.append('\tplayse SE_PC_LOGIN\n\tmsgbox Text_AshenSample_%d_Ask, MSGBOX_YESNO\n\tgoto_if_eq VAR_RESULT, NO, %s_Ret\n' % (n, S))
+        inc.append('\tplayse SE_PIN\n\tmsgbox Text_AshenSample_%d, MSGBOX_DEFAULT\n' % n)
+        inc.append('\tsetvar VAR_0x8005, VAR_ASHEN_ARCHIVE\n\tsetvar VAR_0x8004, %d\n\tspecial AshenBitSet\n' % bit)
+        inc.append('%s_Ret::\n\treturn\n\n' % S)
+        inc.append(text('Text_AshenSample_%d_Ask' % n, [ask]))
+        inc.append(text('Text_AshenSample_%d' % n, pages))
     inc.append(text('Text_AshenTerminal_Again', ['The decrypted partition is still open. Read it again?']))
     inc.append(text('Text_AshenTerminal_Locked', ['An ENCRYPTED PARTITION. Your KEYCARD doesn\'t clear it. It needs TIER {STR_VAR_1}.']))
 

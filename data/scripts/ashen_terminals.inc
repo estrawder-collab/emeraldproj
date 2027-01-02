@@ -87,6 +87,7 @@ EventScript_AshenTerminal_1_Read::
 	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
 	setvar VAR_0x8004, 1
 	special AshenBitSet
+	call EventScript_AshenSample_1
 	releaseall
 	end
 
@@ -101,6 +102,7 @@ EventScript_AshenTerminal_1_Locked::
 	goto EventScript_AshenTerminal_1_Public
 
 EventScript_AshenTerminal_1_Public::
+	call EventScript_AshenSample_1
 	releaseall
 	goto Gardenshade_Lab_EventScript_PC
 
@@ -236,6 +238,7 @@ EventScript_AshenTerminal_4_Read::
 	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
 	setvar VAR_0x8004, 4
 	special AshenBitSet
+	call EventScript_AshenSample_4
 	releaseall
 	end
 
@@ -250,6 +253,7 @@ EventScript_AshenTerminal_4_Locked::
 	goto EventScript_AshenTerminal_4_Public
 
 EventScript_AshenTerminal_4_Public::
+	call EventScript_AshenSample_4
 	releaseall
 	goto TheCore_EventScript_ControlHousing
 
@@ -318,6 +322,87 @@ Text_AshenTerminal_5:
 	.string "HALCYON drained the swamp to keep\n"
 	.string "whatever sleeps in the CORE\l"
 	.string "asleep.$"
+
+EventScript_AshenSample_1::
+	specialvar VAR_RESULT, AshenArchiveTier
+	goto_if_eq VAR_RESULT, 0, EventScript_AshenSample_1_Ret
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 6
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, EventScript_AshenSample_1_Ret
+	setvar VAR_0x8004, SPECIES_PARAS_CINDERHALL
+	special CheckExactSpeciesOwned
+	goto_if_eq VAR_RESULT, TRUE, EventScript_AshenSample_1_Have
+	setvar VAR_0x8004, SPECIES_PARASECT_CINDERHALL
+	special CheckExactSpeciesOwned
+	goto_if_eq VAR_RESULT, TRUE, EventScript_AshenSample_1_Have
+	goto EventScript_AshenSample_1_Ret
+EventScript_AshenSample_1_Have::
+	playse SE_PC_LOGIN
+	msgbox Text_AshenSample_1_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_AshenSample_1_Ret
+	playse SE_PIN
+	msgbox Text_AshenSample_1, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 6
+	special AshenBitSet
+EventScript_AshenSample_1_Ret::
+	return
+
+Text_AshenSample_1_Ask:
+	.string "OKONKWO's analyser takes a live\n"
+	.string "sample. Your CINDERHALL PARASECT\l"
+	.string "line fits the reader. Match it\l"
+	.string "against the sync folder?$"
+
+Text_AshenSample_1:
+	.string "MATCH: SPORE PROTEIN CARRIES CORE\n"
+	.string "COOLANT TRACER C-7.\p"
+	.string "HALCYON NOTE: “MUTATION RATE\n"
+	.string "WITHIN PROJECTIONS. DO NOT\l"
+	.string "PUBLISH.”\p"
+	.string "They knew the POKeMON would\n"
+	.string "change. They had projections for\l"
+	.string "it.$"
+
+EventScript_AshenSample_4::
+	specialvar VAR_RESULT, AshenArchiveTier
+	goto_if_eq VAR_RESULT, 0, EventScript_AshenSample_4_Ret
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 7
+	special AshenBitTest
+	goto_if_eq VAR_RESULT, TRUE, EventScript_AshenSample_4_Ret
+	specialvar VAR_RESULT, CountCinderhallMutantsCaught
+	goto_if_lt VAR_RESULT, 5, EventScript_AshenSample_4_Ret
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	playse SE_PC_LOGIN
+	msgbox Text_AshenSample_4_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_AshenSample_4_Ret
+	playse SE_PIN
+	msgbox Text_AshenSample_4, MSGBOX_DEFAULT
+	setvar VAR_0x8005, VAR_ASHEN_ARCHIVE
+	setvar VAR_0x8004, 7
+	special AshenBitSet
+EventScript_AshenSample_4_Ret::
+	return
+
+Text_AshenSample_4_Ask:
+	.string "A registry folder wants five\n"
+	.string "specimen scans. You own\l"
+	.string "{STR_VAR_1} of the CINDERHALL\l"
+	.string "mutant lines. Upload them?$"
+
+Text_AshenSample_4:
+	.string "SEEDBED REGISTRY: EIGHT LINES\n"
+	.string "EXPECTED. WEEZING, MUK, PARASECT,\l"
+	.string "SKARMORY, TANGROWTH, LANTURN,\l"
+	.string "MAROWAK, PORYGON-Z.\p"
+	.string "FIRST SIGHTINGS EXPECTED WITHIN\n"
+	.string "SIX MONTHS OF RELEASE. FILED\l"
+	.string "UNDER THE RENEWAL PLAN.\p"
+	.string "The list is dated before the\n"
+	.string "ASHFALL. They knew what the CORE\l"
+	.string "would make, down to the species.$"
 
 Text_AshenTerminal_Again:
 	.string "The decrypted partition is still\n"

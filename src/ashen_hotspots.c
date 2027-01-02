@@ -293,3 +293,45 @@ void CheckExactSpeciesOwned(void)
     }
     gSpecialVar_Result = FALSE;
 }
+
+// The eight CINDERHALL mutant lines (the owner's gameplay-loops spec). A form shares its base's Pokedex number, so the
+// caught flag can't tell a Cinderhall WEEZING from a plain one: this counts the lines of which any Cinderhall form is
+// owned (party or PC, not an egg). VAR_RESULT = 0-8.
+static u32 AshenMutantLineOf(u32 species)
+{
+    switch (species)
+    {
+    case SPECIES_KOFFING_CINDERHALL: case SPECIES_WEEZING_CINDERHALL: case SPECIES_WEEZING_CINDERHALL_MEGA: return 1 << 0;
+    case SPECIES_GRIMER_CINDERHALL: case SPECIES_MUK_CINDERHALL: case SPECIES_MUK_CINDERHALL_GMAX: return 1 << 1;
+    case SPECIES_PARAS_CINDERHALL: case SPECIES_PARASECT_CINDERHALL: case SPECIES_PARASECT_CINDERHALL_GMAX: return 1 << 2;
+    case SPECIES_ROOKIDEE_CINDERHALL: case SPECIES_SKARMORY_CINDERHALL: return 1 << 3;
+    case SPECIES_TANGELA_CINDERHALL: case SPECIES_TANGROWTH_CINDERHALL: case SPECIES_TANGROWTH_CINDERHALL_GMAX: return 1 << 4;
+    case SPECIES_CHINCHOU_CINDERHALL: case SPECIES_LANTURN_CINDERHALL: case SPECIES_LANTURN_CINDERHALL_GMAX: return 1 << 5;
+    case SPECIES_CUBONE_CINDERHALL: case SPECIES_MAROWAK_CINDERHALL: case SPECIES_MAROWAK_CINDERHALL_MEGA: return 1 << 6;
+    case SPECIES_PORYGON_CINDERHALL: case SPECIES_PORYGON2_CINDERHALL: case SPECIES_PORYGON_Z_CINDERHALL: return 1 << 7;
+    }
+    return 0;
+}
+
+void CountCinderhallMutantsCaught(void)
+{
+    u32 i, j, mask = 0, n = 0;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (!GetMonData(mon, MON_DATA_IS_EGG))
+            mask |= AshenMutantLineOf(GetMonData(mon, MON_DATA_SPECIES));
+    }
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+        {
+            struct BoxPokemon *box = GetBoxedMonPtr(i, j);
+            if (!GetBoxMonData(box, MON_DATA_IS_EGG))
+                mask |= AshenMutantLineOf(GetBoxMonData(box, MON_DATA_SPECIES));
+        }
+    }
+    for (i = 0; i < 8; i++)
+        n += (mask >> i) & 1;
+    gSpecialVar_Result = n;
+}

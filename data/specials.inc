@@ -281,6 +281,7 @@ gSpecials::
 	def_special AshenChallengerToday
 	def_special CheckExactSpeciesOwned
 	def_special CheckSpeciesCaught
+	def_special CountCinderhallMutantsCaught
 	def_special TryInfusePartyMonGigantamax
 	def_special AshenRigMake
 	def_special AshenRigPushRecipes
