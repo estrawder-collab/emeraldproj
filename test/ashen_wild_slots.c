@@ -278,7 +278,7 @@ TEST("Ashen wild slots: eight routes have a second, rarer Cinderhall species")
         for (slot = 0; slot < NUM_LAND_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
         {
             EXPECT_EQ(classic[slot], sKept[slot]);
-            EXPECT_LT(info->wildPokemon[slot].species, SPECIES_CUSTOM_START); // nobody of the twelve was replaced
+            EXPECT(info->wildPokemon[slot].species < SPECIES_CUSTOM_START || info->wildPokemon[slot].species >= SPECIES_ASHEN_ORIGINALS_END); // no original took one of the twelve (a regional form may, gen_night_wild.py FORMS)
         }
     }
 }
@@ -462,7 +462,7 @@ TEST("Ashen wild slots: GASKEEL, NETTLEBUOY, SONANGLER and WEIRGEON live in the 
         for (slot = 0; slot < NUM_WATER_MONS_CLASSIC_ENCOUNTER_SLOTS; slot++)
         {
             EXPECT_EQ(classic[slot], sKept[slot]);
-            EXPECT_LT(info->wildPokemon[slot].species, SPECIES_CUSTOM_START); // nobody of the five was replaced
+            EXPECT(info->wildPokemon[slot].species < SPECIES_CUSTOM_START || info->wildPokemon[slot].species >= SPECIES_ASHEN_ORIGINALS_END); // no original took one of the five (a regional form may)
         }
     }
 }
@@ -522,5 +522,5 @@ TEST("Ashen wild night: night lists keep the day's Cinderhall places and the Ret
         }
         EXPECT_GT(changed, 0);
     }
-    EXPECT_EQ(nights, 9);
+    EXPECT_EQ(nights, 17);  // nine routes of night species + eight more with the Cinderhall forms' night rates
 }

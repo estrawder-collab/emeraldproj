@@ -15255,6 +15255,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     #if P_GEN_4_CROSS_EVOS
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_TANGROWTH, CONDITIONS({IF_KNOWS_MOVE, MOVE_ANCIENT_POWER})}),
     #endif
+        .formSpeciesIdTable = sTangelaFormSpeciesIdTable,
     },
 
 #if P_GEN_4_CROSS_EVOS

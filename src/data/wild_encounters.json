@@ -1418,7 +1418,7 @@
               {
                 "min_level": 67,
                 "max_level": 70,
-                "species": "SPECIES_DUDUNSPARCE"
+                "species": "SPECIES_MAROWAK_CINDERHALL"
               },
               {
                 "min_level": 68,
@@ -1469,6 +1469,85 @@
                 "min_level": 66,
                 "max_level": 68,
                 "species": "SPECIES_IGGLYBUFF"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ROUTE116",
+          "base_label": "gRoute116_Night",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_PORYGON_Z_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MAROWAK_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_STOUTLAND"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_WEEZING_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_MAROWAK_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_MAROWAK_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_MAROWAK_CINDERHALL"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_GARDEVOIR"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_PORYGON_Z_CINDERHALL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_WEEZING_CINDERHALL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_WEEZING_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_FERROCUR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_FERROCUR"
               }
             ]
           }
@@ -3262,12 +3341,12 @@
               {
                 "min_level": 67,
                 "max_level": 70,
-                "species": "SPECIES_SAWSBUCK"
+                "species": "SPECIES_TANGELA_CINDERHALL"
               },
               {
                 "min_level": 67,
                 "max_level": 70,
-                "species": "SPECIES_TROPIUS"
+                "species": "SPECIES_TANGELA_CINDERHALL"
               },
               {
                 "min_level": 68,
@@ -3408,6 +3487,85 @@
           }
         },
         {
+          "map": "MAP_ROUTE115",
+          "base_label": "gRoute115_Night",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_BELLOSSOM"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_TANGELA_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_LEAVANNY"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_RIBOMBEE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_VIVILLON"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_TANGELA_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_SAWSBUCK"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_TANGELA_CINDERHALL"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_BRELOOM"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_TANGROWTH_CINDERHALL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_TSAREENA"
+              },
+              {
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_EEVEE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_KLAXOWL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_KLAXOWL"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_NEW_MAUVILLE_INSIDE",
           "base_label": "gNewMauville_Inside",
           "land_mons": {
@@ -3520,7 +3678,7 @@
               {
                 "min_level": 67,
                 "max_level": 70,
-                "species": "SPECIES_LURANTIS"
+                "species": "SPECIES_PARASECT_CINDERHALL"
               },
               {
                 "min_level": 68,
@@ -3656,6 +3814,85 @@
                 "min_level": 66,
                 "max_level": 68,
                 "species": "SPECIES_MORELULL"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ROUTE119",
+          "base_label": "gRoute119_Night",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_PARASECT_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_PARASECT_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_BRELOOM"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_TOXICROAK"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_MASQUERAIN"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_PARASECT_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_VILEPLUME"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_LURANTIS"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_SHIINOTIC"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_PARASECT_CINDERHALL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_GOODRA"
+              },
+              {
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_DHELMISE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_NEWTRON"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_NEWTRON"
               }
             ]
           }
@@ -36993,7 +37230,7 @@
               {
                 "min_level": 12,
                 "max_level": 13,
-                "species": "SPECIES_ROOKIDEE"
+                "species": "SPECIES_SKARMORY_CINDERHALL"
               },
               {
                 "min_level": 12,
@@ -37013,7 +37250,7 @@
               {
                 "min_level": 13,
                 "max_level": 14,
-                "species": "SPECIES_JOLTIK"
+                "species": "SPECIES_SKARMORY_CINDERHALL"
               },
               {
                 "min_level": 13,
@@ -37023,7 +37260,7 @@
               {
                 "min_level": 13,
                 "max_level": 14,
-                "species": "SPECIES_ARON"
+                "species": "SPECIES_SKARMORY_CINDERHALL"
               },
               {
                 "min_level": 14,
@@ -37172,12 +37409,12 @@
               {
                 "min_level": 11,
                 "max_level": 12,
-                "species": "SPECIES_MAGNEMITE"
+                "species": "SPECIES_SKARMORY_CINDERHALL"
               },
               {
                 "min_level": 11,
                 "max_level": 12,
-                "species": "SPECIES_KLINK"
+                "species": "SPECIES_SKARMORY_CINDERHALL"
               },
               {
                 "min_level": 11,
@@ -37207,7 +37444,7 @@
               {
                 "min_level": 13,
                 "max_level": 14,
-                "species": "SPECIES_JOLTIK"
+                "species": "SPECIES_SKARMORY_CINDERHALL"
               },
               {
                 "min_level": 13,
@@ -37222,7 +37459,7 @@
               {
                 "min_level": 14,
                 "max_level": 15,
-                "species": "SPECIES_PAWNIARD"
+                "species": "SPECIES_SKARMORY_CINDERHALL"
               },
               {
                 "min_level": 14,
@@ -37802,12 +38039,12 @@
               {
                 "min_level": 27,
                 "max_level": 29,
-                "species": "SPECIES_HEATMOR"
+                "species": "SPECIES_WEEZING_CINDERHALL"
               },
               {
                 "min_level": 27,
                 "max_level": 29,
-                "species": "SPECIES_DURANT"
+                "species": "SPECIES_WEEZING_CINDERHALL"
               },
               {
                 "min_level": 28,
@@ -37858,6 +38095,85 @@
                 "min_level": 26,
                 "max_level": 30,
                 "species": "SPECIES_TURTONATOR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FURNACE_TUNNELS",
+          "base_label": "gFurnaceTunnels_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 26,
+                "max_level": 27,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 26,
+                "max_level": 27,
+                "species": "SPECIES_WEEZING_CINDERHALL"
+              },
+              {
+                "min_level": 26,
+                "max_level": 28,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 26,
+                "max_level": 28,
+                "species": "SPECIES_GRIMER"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_MAGNEMITE"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_WEEZING_CINDERHALL"
+              },
+              {
+                "min_level": 27,
+                "max_level": 29,
+                "species": "SPECIES_HEATMOR"
+              },
+              {
+                "min_level": 27,
+                "max_level": 29,
+                "species": "SPECIES_WEEZING_CINDERHALL"
+              },
+              {
+                "min_level": 28,
+                "max_level": 29,
+                "species": "SPECIES_MAGBY"
+              },
+              {
+                "min_level": 28,
+                "max_level": 29,
+                "species": "SPECIES_ROLYCOLY"
+              },
+              {
+                "min_level": 29,
+                "max_level": 29,
+                "species": "SPECIES_KLINK"
+              },
+              {
+                "min_level": 29,
+                "max_level": 30,
+                "species": "SPECIES_TRUBBISH"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_STOKROAK"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_STOKROAK"
               }
             ]
           }
@@ -38099,12 +38415,12 @@
               {
                 "min_level": 38,
                 "max_level": 40,
-                "species": "SPECIES_LUXIO"
+                "species": "SPECIES_GRIMER_CINDERHALL"
               },
               {
                 "min_level": 38,
                 "max_level": 40,
-                "species": "SPECIES_TOXEL"
+                "species": "SPECIES_GRIMER_CINDERHALL"
               },
               {
                 "min_level": 39,
@@ -38283,7 +38599,7 @@
               {
                 "min_level": 37,
                 "max_level": 39,
-                "species": "SPECIES_CROAGUNK"
+                "species": "SPECIES_GRIMER_CINDERHALL"
               },
               {
                 "min_level": 37,
@@ -38293,12 +38609,12 @@
               {
                 "min_level": 38,
                 "max_level": 39,
-                "species": "SPECIES_TYNAMO"
+                "species": "SPECIES_GRIMER_CINDERHALL"
               },
               {
                 "min_level": 38,
                 "max_level": 39,
-                "species": "SPECIES_STUNFISK"
+                "species": "SPECIES_GRIMER_CINDERHALL"
               },
               {
                 "min_level": 38,
@@ -38308,7 +38624,7 @@
               {
                 "min_level": 38,
                 "max_level": 40,
-                "species": "SPECIES_TOXEL"
+                "species": "SPECIES_GRIMER_CINDERHALL"
               },
               {
                 "min_level": 39,
@@ -39498,17 +39814,17 @@
               {
                 "min_level": 63,
                 "max_level": 67,
-                "species": "SPECIES_MANTINE"
+                "species": "SPECIES_CHINCHOU_CINDERHALL"
               },
               {
                 "min_level": 64,
                 "max_level": 68,
-                "species": "SPECIES_WAILORD"
+                "species": "SPECIES_CHINCHOU_CINDERHALL"
               },
               {
                 "min_level": 66,
                 "max_level": 68,
-                "species": "SPECIES_LAPRAS"
+                "species": "SPECIES_CHINCHOU_CINDERHALL"
               },
               {
                 "min_level": 64,
@@ -39597,17 +39913,17 @@
               {
                 "min_level": 62,
                 "max_level": 66,
-                "species": "SPECIES_ALOMOMOLA"
+                "species": "SPECIES_LANTURN_CINDERHALL"
               },
               {
                 "min_level": 63,
                 "max_level": 67,
-                "species": "SPECIES_RELICANTH"
+                "species": "SPECIES_LANTURN_CINDERHALL"
               },
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_HUNTAIL"
+                "species": "SPECIES_LANTURN_CINDERHALL"
               },
               {
                 "min_level": 64,
@@ -39750,17 +40066,17 @@
               {
                 "min_level": 63,
                 "max_level": 67,
-                "species": "SPECIES_SWANNA"
+                "species": "SPECIES_MUK_CINDERHALL"
               },
               {
                 "min_level": 64,
                 "max_level": 68,
-                "species": "SPECIES_POLITOED"
+                "species": "SPECIES_MUK_CINDERHALL"
               },
               {
                 "min_level": 66,
                 "max_level": 68,
-                "species": "SPECIES_MILOTIC"
+                "species": "SPECIES_MUK_CINDERHALL"
               },
               {
                 "min_level": 64,
@@ -39869,12 +40185,12 @@
               {
                 "min_level": 67,
                 "max_level": 70,
-                "species": "SPECIES_COALOSSAL"
+                "species": "SPECIES_TANGELA_CINDERHALL"
               },
               {
                 "min_level": 67,
                 "max_level": 70,
-                "species": "SPECIES_GOLURK"
+                "species": "SPECIES_TANGELA_CINDERHALL"
               },
               {
                 "min_level": 68,
@@ -40015,6 +40331,85 @@
           }
         },
         {
+          "map": "MAP_NORTH_REACH",
+          "base_label": "gNorthReach_Night",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_TANGELA_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_MISMAGIUS"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_TANGELA_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_COALOSSAL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_TANGELA_CINDERHALL"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_TANGROWTH_CINDERHALL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_VOLCARONA"
+              },
+              {
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_TURTONATOR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_KLAXOWL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_KLAXOWL"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_MIREWOOD",
           "base_label": "gMirewood",
           "land_mons": {
@@ -40058,7 +40453,7 @@
               {
                 "min_level": 67,
                 "max_level": 70,
-                "species": "SPECIES_CENTISKORCH"
+                "species": "SPECIES_PARASECT_CINDERHALL"
               },
               {
                 "min_level": 68,
@@ -40199,6 +40594,85 @@
           }
         },
         {
+          "map": "MAP_MIREWOOD",
+          "base_label": "gMirewood_Night",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_PARASECT_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_PARASECT_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_TOXICROAK"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WEEZING_GALAR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_PARASECT_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_SCOLIPEDE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_CENTISKORCH"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_SALAZZLE"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_PARASECT_CINDERHALL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_GENGAR"
+              },
+              {
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_MUK_ALOLA"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_NEWTRON"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_NEWTRON"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_RELAY_INSIDE",
           "base_label": "gRelay_Inside",
           "land_mons": {
@@ -40298,6 +40772,85 @@
           }
         },
         {
+          "map": "MAP_RELAY_INSIDE",
+          "base_label": "gRelay_Inside_Night",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_ELECTRODE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_PORYGON2"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_PORYGON_Z_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_PORYGON_Z_CINDERHALL"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_MAGNEZONE"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_PORYGON_Z_CINDERHALL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_PORYGON_Z"
+              },
+              {
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_PORYGON_Z_CINDERHALL"
+              },
+              {
+                "min_level": 68,
+                "max_level": 69,
+                "species": "SPECIES_REDACRANE"
+              },
+              {
+                "min_level": 68,
+                "max_level": 69,
+                "species": "SPECIES_REDACRANE"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_OLD_CINDERHALL",
           "base_label": "gOldCinderhall",
           "land_mons": {
@@ -40341,7 +40894,7 @@
               {
                 "min_level": 67,
                 "max_level": 70,
-                "species": "SPECIES_SCOVILLAIN"
+                "species": "SPECIES_MAROWAK_CINDERHALL"
               },
               {
                 "min_level": 68,
@@ -40392,6 +40945,85 @@
                 "min_level": 66,
                 "max_level": 68,
                 "species": "SPECIES_LITWICK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_OLD_CINDERHALL",
+          "base_label": "gOldCinderhall_Night",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_PORYGON_Z_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MAROWAK_CINDERHALL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_BANETTE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_WEEZING_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 69,
+                "species": "SPECIES_MAROWAK_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_MAROWAK_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_MAROWAK_CINDERHALL"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_CHANDELURE"
+              },
+              {
+                "min_level": 68,
+                "max_level": 70,
+                "species": "SPECIES_PORYGON_Z_CINDERHALL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 70,
+                "species": "SPECIES_WEEZING_CINDERHALL"
+              },
+              {
+                "min_level": 70,
+                "max_level": 71,
+                "species": "SPECIES_WEEZING_CINDERHALL"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_FERROCUR"
+              },
+              {
+                "min_level": 67,
+                "max_level": 68,
+                "species": "SPECIES_FERROCUR"
               }
             ]
           }

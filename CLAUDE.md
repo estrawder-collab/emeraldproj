@@ -1449,8 +1449,25 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   until written. Moves 864-869: BRINE SURGE (30% bad poison, x1.5 in rain), SPORE LANTERN (Ghost Yawn), REBAR DIVE (high
   crit, ignores Def boosts), RAZOR SNARE (binds), ABYSSAL PULSE (30% -1 SpDef, always hits in rain), CINDER TOLL (x1.5 with
   a Thick Club or radioactive item: the spec's second hit not done). Tests loop to SPECIES_ASHEN_ORIGINALS_END (the first
-  regional form). Not yet: pre-evolutions, wild homes, Megas / G-Max. Round-2 drafts (Grimer, Tangela, Chinchou, two Megas,
-  four G-Max): request ids in the scratch /home/claude/mut_drafts.txt.
+  regional form). Round-2 draft request ids: the scratch /home/claude/mut_drafts.txt.
+- Done: CINDERHALL FORMS ROUND 2 + WILD HOMES (1 Jan 2027, owner-approved art). gen_art.py FORMS now has a subfolder column
+  and writes all 17 sets (src/ = snapped drafts; Tangela's greens pulled to Tangrowth's moss, raw drafts tangela_*_draft.png).
+  FIRST STAGES (gen_species.py FORMS_2, ids 1642-1644, `SPECIES_EGG` 1651): GRIMER_CINDERHALL (Lv 38 -> Muk-C), TANGELA_CINDERHALL
+  (knows RAZOR SNARE -> Tangrowth-C; learns it at 30), CHINCHOU_CINDERHALL (Lv 27 -> Lanturn-C); numbers from "species data
+  drafts 3", level-up lists = the evolved form's moves below the evolution level. BATTLE FORMS (gimmick_forms/gen.py
+  --forms=forms_cinderhall.py, ids 1645-1650): WEEZING_CINDERHALL_MEGA (holding a MOLTEN CORE SHARD; HEAVY METAL until
+  MELTDOWN CORE exists), MAROWAK_CINDERHALL_MEGA (holding its THICK CLUB; FLASH FIRE until VIGIL PYRE), G-Max TANGROWTH /
+  PARASECT / MUK / LANTURN Cinderhall with G-Max BARBWIRE (Grass, like Vine Lash) / SPOREFALL (Bug, like Befuddle) / OIL SURGE
+  (Poison, like Malodor) / CHERENKOV (Dark, like Snooze); move names max 16 chars. gen.py now takes regional bases (`idtable`
+  = the family's shared form table, `trigger` = a held item instead of a new stone, `art_done`). WILD (gen_night_wild.py FORMS,
+  re-runnable; replaced species kept in tools/ashen/form_wild_slots.json): Skarmory-C Old Rail Bridge 15/30% (day/night),
+  Weezing-C Furnace Tunnels 10/25, Grimer-C Floodgate Road 10/30, Parasect-C Mirewood + Route119 5/35, Tangela-C North Reach +
+  Route115 10/25 and Tangrowth-C night 4, Old Cinderhall + Route116 Marowak-C 5/30, Weezing-C night 10, Porygon-Z-C night 15,
+  Relay_Inside Porygon-Z-C night 15; water all day: Muk-C Spillway, Chinchou-C Halcyon Bay, Lanturn-C the seabed (~10%). Dawn /
+  dusk use the day list. 12 MARCH VIGIL: AshenVigilSpecies (wild_encounter.c, TryGenerateWildMon) makes half of Old Cinderhall's
+  land POKeMON Cinderhall Marowak on the Ashfall date (poke gAshenAshfallForce 1 to test). Headless: the three first stages as
+  wild foes, both Megas from the FIGHT menu (Mega Ring + held item), the vigil's Marowaks by day. Not yet: rain boosts,
+  Koffing / Paras / Rookidee / Cubone / Porygon first stages, the custom abilities, map sprites (forms look like their base).
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)

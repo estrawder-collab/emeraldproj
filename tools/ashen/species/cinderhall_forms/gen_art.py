@@ -12,8 +12,16 @@ from cinderlib import *            # noqa: F401,F403
 HERE = os.path.dirname(os.path.abspath(__file__))
 from PIL import Image
 
+# (draft name in src/, base folder whose shiny the shiny palette follows, output subfolder of the base)
 FORMS = [('weezing', 'weezing'), ('muk', 'muk'), ('parasect', 'parasect'), ('skarmory', 'skarmory'),
          ('lanturn', 'lanturn'), ('marowak', 'marowak'), ('porygonz', 'porygon_z'), ('tangrowth', 'tangrowth')]
+FORMS = [(n, b, 'cinderhall') for n, b in FORMS] + [
+    # round 2 (approved 1 Jan 2027): three first stages, two Megas, four G-Max forms. Tangela's greens were pulled to
+    # Tangrowth's dark moss (its untouched drafts are src/tangela_*_draft.png).
+    ('grimer', 'grimer', 'cinderhall'), ('tangela', 'tangela', 'cinderhall'), ('chinchou', 'chinchou', 'cinderhall'),
+    ('weezing_mega', 'weezing', 'cinderhall_mega'), ('marowak_mega', 'marowak', 'cinderhall_mega'),
+    ('tangrowth_gmax', 'tangrowth', 'cinderhall_gmax'), ('parasect_gmax', 'parasect', 'cinderhall_gmax'),
+    ('muk_gmax', 'muk', 'cinderhall_gmax'), ('lanturn_gmax', 'lanturn', 'cinderhall_gmax')]
 
 def read_pal(p):
     v = open(p).read().split()
@@ -39,7 +47,7 @@ def prereduce(a, b, n=40):
 
 def main():
     sheet = []
-    for name, base in FORMS:
+    for name, base, sub in FORMS:
         fr = load_rgb(os.path.join(HERE, 'src', name + '_front.png'))
         bk = drop(load_rgb(os.path.join(HERE, 'src', name + '_back.png')))
         if len({c for g in (fr, bk) for r in g for c in r if c}) > 64:
@@ -53,14 +61,14 @@ def main():
             j = min(range(15), key=lambda k: d2(lab(c), lab(bn[k])))
             shiny.append(gba(tuple(max(0, min(255, c[k] + bs[j][k] - bn[j][k])) for k in range(3))))
         P, S = [BG] + pal, [BG] + shiny
-        out = os.path.join(REPO, 'graphics', 'pokemon', base, 'cinderhall')
+        out = os.path.join(REPO, 'graphics', 'pokemon', base, sub)
         os.makedirs(out, exist_ok=True)
         save_png(front, os.path.join(out, 'front.png'), P)
         save_png(back, os.path.join(out, 'back.png'), P)
         save_pal(os.path.join(out, 'normal.pal'), P)
         save_pal(os.path.join(out, 'shiny.pal'), S)
         sheet.append((front, back, P, S))
-        print(base, 'ok')
+        print(base, sub, 'ok')
     for a in sys.argv[1:]:
         if a.startswith('--preview='):
             im = Image.new('RGB', (len(sheet) * 64, 256), (70, 60, 55))

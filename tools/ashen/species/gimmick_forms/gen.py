@@ -10,7 +10,8 @@ import sys, os, re, importlib.util
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from cinderlib import *            # noqa: F401,F403  (REPO, load_rgb, quantize, index, save_png, save_pal, lab, gba, BG)
 HERE = os.path.dirname(os.path.abspath(__file__))      # after the import: cinderlib has a HERE of its own
-spec = importlib.util.spec_from_file_location('ashen_forms', os.path.join(HERE, 'forms.py'))
+FORMS_FILE = next((x.split('=', 1)[1] for x in sys.argv[1:] if x.startswith('--forms=')), 'forms.py')
+spec = importlib.util.spec_from_file_location('ashen_forms', os.path.join(HERE, FORMS_FILE))
 F = importlib.util.module_from_spec(spec); spec.loader.exec_module(F)
 FORMS, form_const = F.FORMS, F.form_const
 
@@ -41,6 +42,10 @@ def bottom(grid):
 
 def art(f):
     base = f['base'].lower()
+    if f.get('art_done'):       # drawn by another tool (cinderhall_forms/gen_art.py): only read the rows
+        d = os.path.join(REPO, 'graphics', 'pokemon', f['folder'])
+        fr, bk = load_index_png(os.path.join(d, 'front.png')), load_index_png(os.path.join(d, 'back.png'))
+        return dict(front=fr, back=bk, pal=[], shiny=[], front_bottom=bottom(fr), back_bottom=bottom(bk))
     fr = load_rgb(os.path.join(HERE, 'src', base + '_front.png'))
     bk = load_rgb(os.path.join(HERE, 'src', base + '_back.png'))
     assert len(fr) == 64 and len(fr[0]) == 64 and len(bk) == 64 and len(bk[0]) == 64
@@ -75,18 +80,18 @@ def preview(arts, path):
 
 # ------------------------------------------------------------------------------------------------ source
 def base_block(s, base):
-    a = s.index('    [SPECIES_%s] =\n' % base); b = s.index('\n    },\n', a) + len('\n    },\n')
+    m = re.search(r'^    \[SPECIES_%s\] =[^\n]*\n' % base, s, re.M); a = m.start(); b = s.index('\n    },\n', a) + len('\n    },\n')
     return a, b, s[a:b]
 
 def form_block(f, a, base_text):
     C, N = form_const(f), sym(f)
     t = base_text
-    t = t.replace('    [SPECIES_%s] =\n' % f['base'], '    [%s] =\n' % C, 1)
+    t = re.sub(r'^    \[SPECIES_%s\] =[^\n]*\n' % f['base'], '    [%s] =\n' % C, t, count=1)
     if f['kind'] == 'mega':
         for key, v in zip(('baseHP', 'baseAttack', 'baseDefense', 'baseSpeed', 'baseSpAttack', 'baseSpDefense'), f['stats']):
             t, n = re.subn(r'(\.%s\s*= )\d+' % key, r'\g<1>%d' % v, t); assert n == 1, key
         t, n = re.subn(r'\.abilities = \{[^}]*\}', '.abilities = { ABILITY_%s, ABILITY_%s, ABILITY_%s }' % ((f['ability'],) * 3), t); assert n == 1
-        t, n = re.subn(r'(\.expYield = )(\d+)', lambda m: m.group(1) + str(int(m.group(2)) + 40), t); assert n == 1
+        t, n = re.subn(r'(\.expYield = )(\d+),', lambda m: m.group(1) + str(int(m.group(2)) + 40) + ',', t); assert n <= 1
     t, n = re.subn(r'\.height = \d+', '.height = %d' % f['height'], t); assert n == 1
     t, n = re.subn(r'\.weight = \d+', '.weight = %d' % f['weight'], t); assert n == 1
     desc = '\n'.join('            "%s%s"' % (l, '\\n' if i < 3 else '') for i, l in enumerate(f['description']))
@@ -101,15 +106,15 @@ def form_block(f, a, base_text):
     t, n = re.subn(r'\.backPicSize = MON_COORDS_SIZE\(\d+, \d+\)', '.backPicSize = MON_COORDS_SIZE(64, 64)', t); assert n == 1
     t, n = re.subn(r'\.frontPicYOffset = \d+', '.frontPicYOffset = %d' % (63 - a['front_bottom']), t); assert n == 1
     m = re.search(r'\.backPicYOffset = (\d+)', t); base_back_y = int(m.group(1))
-    bb = bottom(load_index_png(os.path.join(REPO, 'graphics', 'pokemon', f['base'].lower(), 'back.png')))
+    bb = bottom(load_index_png(os.path.join(REPO, 'graphics', 'pokemon', f.get('gfx', f['base'].lower()), 'back.png')))
     push = max(0, base_back_y - (63 - bb))           # how far the base's back picture sits below its last row
     t = t.replace(m.group(0), '.backPicYOffset = %d' % min(12, 63 - a['back_bottom'] + push), 1)
     t = re.sub(r'(\.backPicYOffset = \d+,)[^\n]*', r'\1', t)
-    t, n = re.subn(r'\.frontAnimFrames = ANIM_FRAMES\(\n.*?\n        \),\n', '.frontAnimFrames = sAnims_SingleFramePlaceHolder,\n', t, flags=re.S); assert n == 1
-    t, n = re.subn(r'        OVERWORLD\(\n.*?\n        \)\n', '', t, flags=re.S); assert n == 1
+    t, n = re.subn(r'\.frontAnimFrames = ANIM_FRAMES\(\n.*?\n        \),\n', '.frontAnimFrames = sAnims_SingleFramePlaceHolder,\n', t, flags=re.S); assert n == 1 or 'sAnims_SingleFramePlaceHolder' in t
+    t, n = re.subn(r'        OVERWORLD\(\n.*?\n        \)\n', '', t, flags=re.S); assert n <= 1
     t = re.sub(r'        \.overworldEncounterBehavior = [^\n]*\n', '', t)
     flag = '        .isMegaEvolution = TRUE,\n' if f['kind'] == 'mega' else '        .isGigantamax = TRUE,\n'
-    tables = '        .formSpeciesIdTable = s%sFormSpeciesIdTable,\n        .formChangeTable = s%sFormChangeTable,\n' % (base_n, base_n)
+    tables = '        .formSpeciesIdTable = s%sFormSpeciesIdTable,\n        .formChangeTable = s%sFormChangeTable,\n' % (f.get('idtable', base_n), base_n)
     t, n = re.subn(r'(        \.levelUpLearnset = )', flag + r'\1', t); assert n == 1
     t = t[:-len('    },\n')] + tables + '    },\n'
     return t + '\n'
@@ -141,18 +146,30 @@ def source(arts):
     for f in FORMS:
         a, b, bt = base_block(s, f['base'])
         n = cap(f['base'])
-        if 's%sFormSpeciesIdTable' % n in bt: continue
-        nt = bt[:-len('    },\n')] + '        .formSpeciesIdTable = s%sFormSpeciesIdTable,\n        .formChangeTable = s%sFormChangeTable,\n    },\n' % (n, n)
+        if 's%sFormChangeTable' % n in bt: continue
+        if f.get('idtable'):    # a regional form: it already points at its family's form table
+            nt = bt[:-len('    },\n')] + '        .formChangeTable = s%sFormChangeTable,\n    },\n' % n
+        else:
+            if 's%sFormSpeciesIdTable' % n in bt: continue
+            nt = bt[:-len('    },\n')] + '        .formSpeciesIdTable = s%sFormSpeciesIdTable,\n        .formChangeTable = s%sFormChangeTable,\n    },\n' % (n, n)
         s = s[:a] + nt + s[b:]; changed = True
     if changed: wr('src/data/pokemon/species_info/ashen_families.h', s); print('  edited : ashen_families.h (base form tables)')
 
     # 3. form tables
-    sp = ''.join('static const u16 s%sFormSpeciesIdTable[] = {\n    SPECIES_%s,\n    %s,\n    FORM_SPECIES_END,\n};\n\n' % (cap(f['base']), f['base'], form_const(f)) for f in FORMS)
-    edit('src/data/pokemon/form_species_tables.h', 's%sFormSpeciesIdTable' % cap(FORMS[0]['base']),
-         lambda s: s.rstrip('\n') + '\n\n// Ashen Requiem: the Cinderhall battle forms (tools/ashen/species/gimmick_forms/)\n' + sp)
+    own = [f for f in FORMS if not f.get('idtable')]
+    sp = ''.join('static const u16 s%sFormSpeciesIdTable[] = {\n    SPECIES_%s,\n    %s,\n    FORM_SPECIES_END,\n};\n\n' % (cap(f['base']), f['base'], form_const(f)) for f in own)
+    if own:
+        edit('src/data/pokemon/form_species_tables.h', 's%sFormSpeciesIdTable' % cap(own[0]['base']),
+             lambda s: s.rstrip('\n') + '\n\n// Ashen Requiem: the Cinderhall battle forms (tools/ashen/species/gimmick_forms/)\n' + sp)
+    s = rd('src/data/pokemon/form_species_tables.h'); ch0 = s
+    for f in FORMS:
+        if not f.get('idtable') or '    %s,\n' % form_const(f) in s: continue
+        a = s.index('s%sFormSpeciesIdTable[]' % f['idtable']); b = s.index('    FORM_SPECIES_END,', a)
+        s = s[:b] + '    %s,\n' % form_const(f) + s[b:]
+    if s != ch0: wr('src/data/pokemon/form_species_tables.h', s); print('  edited : form_species_tables.h (family tables)')
     ch = ''
     for f in FORMS:
-        how = ('{FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    %s, ITEM_%s},' % (form_const(f), f['stone']) if f['kind'] == 'mega'
+        how = ('{FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    %s, ITEM_%s},' % (form_const(f), f.get('trigger') or f['stone']) if f['kind'] == 'mega'
                else '{FORM_CHANGE_BATTLE_GIGANTAMAX, %s},' % form_const(f))
         ch += ('static const struct FormChange s%sFormChangeTable[] =\n{\n    %s\n    {FORM_CHANGE_FAINT,      SPECIES_%s},\n'
                '    {FORM_CHANGE_END_BATTLE, SPECIES_%s},\n    {FORM_CHANGE_TERMINATOR},\n};\n\n') % (cap(f['base']), how, f['base'], f['base'])
@@ -171,11 +188,11 @@ def source(arts):
          lambda s: once(s, '    const u32 gMonFrontPic_Egg[]', g + '    const u32 gMonFrontPic_Egg[]'))
 
     # 5. Mega Stones
-    megas = [f for f in FORMS if f['kind'] == 'mega']
+    megas = [f for f in FORMS if f['kind'] == 'mega' and f.get('stone')]
     def item_consts(s):
         add = ''.join('    ITEM_%s = %d, // Ashen Requiem: %s\'s Mega Stone (gimmick_forms)\n' % (f['stone'], f['stone_id'], cap(f['base'])) for f in megas)
         return once(s, '\n    ITEMS_COUNT,', add + '\n    ITEMS_COUNT,')
-    edit('include/constants/items.h', 'ITEM_%s =' % megas[0]['stone'], item_consts)
+    if megas: edit('include/constants/items.h', 'ITEM_%s =' % megas[0]['stone'], item_consts)
     def items(s):
         add = ''
         for f in megas:
@@ -188,15 +205,14 @@ def source(arts):
                         f['stone'], f['stone_name'], cap(f['base']), f['stone_icon'], f['stone_icon'])
         i = s.index('\n};\n\n#undef ITEM_NAME')
         return s[:i] + add + s[i:]
-    edit('src/data/items.h', '[ITEM_%s]' % megas[0]['stone'], items)
+    if megas: edit('src/data/items.h', '[ITEM_%s]' % megas[0]['stone'], items)
 
     # 6. G-Max moves: after G-Max Rapid Flow (Max Moves are never saved, so they may grow), copies of a vanilla one
     gmax = [f for f in FORMS if f['kind'] == 'gmax']
     def move_consts(s):
         add = ''.join('    MOVE_G_MAX_%s, // Ashen Requiem: %s\n' % (f['gmax'], f['gmax_name']) for f in gmax)
-        s = once(s, '    MOVE_G_MAX_RAPID_FLOW,\n    LAST_MAX_MOVE = MOVE_G_MAX_RAPID_FLOW,',
-                 '    MOVE_G_MAX_RAPID_FLOW,\n' + add + '    LAST_MAX_MOVE = MOVE_G_MAX_%s,' % gmax[-1]['gmax'])
-        return s
+        m = re.search(r'    LAST_MAX_MOVE = (MOVE_\w+),', s)
+        return s[:m.start()] + add + '    LAST_MAX_MOVE = MOVE_G_MAX_%s,' % gmax[-1]['gmax'] + s[m.end():]
     edit('include/constants/moves.h', 'MOVE_G_MAX_%s,' % gmax[0]['gmax'], move_consts)
     def moves(s):
         add = ''
@@ -208,7 +224,8 @@ def source(arts):
                            lambda m: '.description = COMPOUND_STRING(\n            "%s\\n"\n            "%s"),' % f['gmax_desc'], e); assert n == 1, f['gmax']
             e, n = re.subn(r'\.type = TYPE_\w+', '.type = TYPE_%s' % f['gmax_type'], e); assert n == 1
             add += e
-        i = s.index('\n    [MOVE_G_MAX_RAPID_FLOW] =')
+        last = 'MOVE_G_MAX_RAPID_FLOW' if FORMS_FILE == 'forms.py' else 'MOVE_G_MAX_FLOODGATE'   # after the last batch
+        i = s.index('\n    [%s] =' % last)
         j = s.index('\n    },\n', i) + len('\n    },\n')
         return s[:j] + '\n    // Ashen Requiem: the Cinderhall G-Max moves (tools/ashen/species/gimmick_forms/)' + add + s[j:]
     edit('src/data/moves_info.h', '[MOVE_G_MAX_%s]' % gmax[0]['gmax'], moves)

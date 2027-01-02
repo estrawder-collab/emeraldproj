@@ -1275,3 +1275,37 @@ static const struct LevelUpMove sTangrowthCinderhallLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
+// Ashen Requiem: the Cinderhall regional forms (tools/ashen/species/cinderhall_forms/gen_species.py)
+static const struct LevelUpMove sGrimerCinderhallLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_POUND),
+    LEVEL_UP_MOVE( 1, MOVE_POISON_GAS),
+    LEVEL_UP_MOVE( 7, MOVE_WATER_GUN),
+    LEVEL_UP_MOVE(12, MOVE_MUD_SLAP),
+    LEVEL_UP_MOVE(17, MOVE_SLUDGE),
+    LEVEL_UP_MOVE(22, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(27, MOVE_ACID_ARMOR),
+    LEVEL_UP_MOVE(32, MOVE_MUDDY_WATER),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sTangelaCinderhallLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_CONSTRICT),
+    LEVEL_UP_MOVE( 1, MOVE_VINE_WHIP),
+    LEVEL_UP_MOVE( 8, MOVE_GROWTH),
+    LEVEL_UP_MOVE(14, MOVE_MEGA_DRAIN),
+    LEVEL_UP_MOVE(20, MOVE_METAL_SOUND),
+    LEVEL_UP_MOVE(25, MOVE_GIGA_DRAIN),
+    LEVEL_UP_MOVE(30, MOVE_RAZOR_SNARE),
+    LEVEL_UP_END
+};
+
+static const struct LevelUpMove sChinchouCinderhallLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_BUBBLE),
+    LEVEL_UP_MOVE( 1, MOVE_SUPERSONIC),
+    LEVEL_UP_MOVE( 6, MOVE_ASTONISH),
+    LEVEL_UP_MOVE(12, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(17, MOVE_CONFUSE_RAY),
+    LEVEL_UP_MOVE(22, MOVE_SNARL),
+    LEVEL_UP_END
+};
+

@@ -363,6 +363,7 @@ static const u16 sGrimerFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_GRIMER_ALOLA,
 #endif
+    SPECIES_GRIMER_CINDERHALL,
     FORM_SPECIES_END,
 };
 
@@ -372,6 +373,7 @@ static const u16 sMukFormSpeciesIdTable[] = {
     SPECIES_MUK_ALOLA,
 #endif
     SPECIES_MUK_CINDERHALL,
+    SPECIES_MUK_CINDERHALL_GMAX,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GRIMER
@@ -447,6 +449,7 @@ static const u16 sMarowakFormSpeciesIdTable[] = {
     SPECIES_MAROWAK_ALOLA_TOTEM,
 #endif
     SPECIES_MAROWAK_CINDERHALL,
+    SPECIES_MAROWAK_CINDERHALL_MEGA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CUBONE
@@ -458,6 +461,7 @@ static const u16 sWeezingFormSpeciesIdTable[] = {
     SPECIES_WEEZING_GALAR,
 #endif
     SPECIES_WEEZING_CINDERHALL,
+    SPECIES_WEEZING_CINDERHALL_MEGA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_KOFFING
@@ -2626,6 +2630,7 @@ static const u16 sWeirgeonFormSpeciesIdTable[] = {
 static const u16 sParasectFormSpeciesIdTable[] = {
     SPECIES_PARASECT,
     SPECIES_PARASECT_CINDERHALL,
+    SPECIES_PARASECT_CINDERHALL_GMAX,
     FORM_SPECIES_END,
 };
 
@@ -2633,6 +2638,7 @@ static const u16 sParasectFormSpeciesIdTable[] = {
 static const u16 sLanturnFormSpeciesIdTable[] = {
     SPECIES_LANTURN,
     SPECIES_LANTURN_CINDERHALL,
+    SPECIES_LANTURN_CINDERHALL_GMAX,
     FORM_SPECIES_END,
 };
 
@@ -2647,5 +2653,20 @@ static const u16 sPorygonZFormSpeciesIdTable[] = {
 static const u16 sTangrowthFormSpeciesIdTable[] = {
     SPECIES_TANGROWTH,
     SPECIES_TANGROWTH_CINDERHALL,
+    SPECIES_TANGROWTH_CINDERHALL_GMAX,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sTangelaFormSpeciesIdTable[] = {
+    SPECIES_TANGELA,
+    SPECIES_TANGELA_CINDERHALL,
+    FORM_SPECIES_END,
+};
+
+// Ashen Requiem: Cinderhall regional form
+static const u16 sChinchouFormSpeciesIdTable[] = {
+    SPECIES_CHINCHOU,
+    SPECIES_CHINCHOU_CINDERHALL,
     FORM_SPECIES_END,
 };

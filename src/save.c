@@ -160,6 +160,13 @@ STATIC_ASSERT(SPECIES_SHUTTABBY == 1631 && NATIONAL_DEX_SHUTTABBY == 1076, Ashen
 STATIC_ASSERT(SPECIES_FUSELING == 1632 && NATIONAL_DEX_FUSELING == 1077, AshenSpeciesMoved_Fuseling);
 STATIC_ASSERT(SPECIES_JARVA == 1633 && NATIONAL_DEX_JARVA == 1078, AshenSpeciesMoved_Jarva);
 // The battle forms (Mega / Gigantamax, Dec 2026): never saved, pinned so the ids after them stay put.
+STATIC_ASSERT(SPECIES_WEEZING_CINDERHALL_MEGA == 1645, AshenSpeciesMoved_WeezingCinderhallMega);
+STATIC_ASSERT(SPECIES_MAROWAK_CINDERHALL_MEGA == 1646, AshenSpeciesMoved_MarowakCinderhallMega);
+STATIC_ASSERT(SPECIES_TANGROWTH_CINDERHALL_GMAX == 1647, AshenSpeciesMoved_TangrowthCinderhallGmax);
+STATIC_ASSERT(SPECIES_PARASECT_CINDERHALL_GMAX == 1648, AshenSpeciesMoved_ParasectCinderhallGmax);
+STATIC_ASSERT(SPECIES_MUK_CINDERHALL_GMAX == 1649, AshenSpeciesMoved_MukCinderhallGmax);
+STATIC_ASSERT(SPECIES_LANTURN_CINDERHALL_GMAX == 1650, AshenSpeciesMoved_LanturnCinderhallGmax);
+// The battle forms (Mega / Gigantamax, Dec 2026): never saved, pinned so the ids after them stay put.
 STATIC_ASSERT(SPECIES_LAMENTALON_MEGA == 1612, AshenSpeciesMoved_LamentalonMega);
 STATIC_ASSERT(SPECIES_CHARBROCK_MEGA == 1613, AshenSpeciesMoved_CharbrockMega);
 STATIC_ASSERT(SPECIES_TREADNOUGHT_MEGA == 1614, AshenSpeciesMoved_TreadnoughtMega);
@@ -177,6 +184,10 @@ STATIC_ASSERT(SPECIES_LANTURN_CINDERHALL == 1638, AshenSpeciesMoved_LanturnCinde
 STATIC_ASSERT(SPECIES_MAROWAK_CINDERHALL == 1639, AshenSpeciesMoved_MarowakCinderhall);
 STATIC_ASSERT(SPECIES_PORYGON_Z_CINDERHALL == 1640, AshenSpeciesMoved_PorygonZCinderhall);
 STATIC_ASSERT(SPECIES_TANGROWTH_CINDERHALL == 1641, AshenSpeciesMoved_TangrowthCinderhall);
+// The Cinderhall regional forms (round 2, first stages): saved by species id.
+STATIC_ASSERT(SPECIES_GRIMER_CINDERHALL == 1642, AshenSpeciesMoved_GrimerCinderhall);
+STATIC_ASSERT(SPECIES_TANGELA_CINDERHALL == 1643, AshenSpeciesMoved_TangelaCinderhall);
+STATIC_ASSERT(SPECIES_CHINCHOU_CINDERHALL == 1644, AshenSpeciesMoved_ChinchouCinderhall);
 STATIC_ASSERT(ITEM_LAMENTALONITE == 902, AshenItemMoved_Lamentalonite);
 STATIC_ASSERT(ITEM_CHARBROCKITE == 903, AshenItemMoved_Charbrockite);
 STATIC_ASSERT(ITEM_TREADNOUGHTITE == 904, AshenItemMoved_Treadnoughtite);

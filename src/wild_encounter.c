@@ -614,6 +614,23 @@ void CreateWildMon(enum Species species, u8 level)
 #define TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildPokemon, type, ability, ptr, count) TryGetAbilityInfluencedWildMonIndex(wildPokemon, type, ability, ptr)
 #endif
 
+// Ashen Requiem: the 12 March vigil (tools/ashen/gen_night_wild.py FORMS). On the ASHFALL's date (the cartridge clock,
+// AshenIsAshfallDay) half of OLD CINDERHALL's land POKeMON are Cinderhall MAROWAK, all day, in both endings (the Seal
+// reads Route 116's table there, but the player is still in Old Cinderhall). The slot's level is kept.
+bool32 AshenIsAshfallDay(void);
+#define ASHEN_VIGIL_PERCENT 50
+static enum Species AshenVigilSpecies(enum Species species, enum WildPokemonArea area)
+{
+    if (area != WILD_AREA_LAND
+     || gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_OLD_CINDERHALL)
+     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_OLD_CINDERHALL)
+     || !AshenIsAshfallDay())
+        return species;
+    if (Random() % 100 < ASHEN_VIGIL_PERCENT)
+        return SPECIES_MAROWAK_CINDERHALL;
+    return species;
+}
+
 bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area, u8 flags)
 {
     u8 wildMonIndex = 0;
@@ -668,7 +685,7 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
         return FALSE;
 
-    CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
+    CreateWildMon(AshenVigilSpecies(wildMonInfo->wildPokemon[wildMonIndex].species, area), level);
     return TRUE;
 }
 

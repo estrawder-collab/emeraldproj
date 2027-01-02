@@ -73,6 +73,31 @@ LEARN = {
                   (24, 'SHOCK_WAVE'), (30, 'RECOVER'), (36, 'PACKET_LOSS'), (42, 'DISCHARGE'), (48, 'SHADOW_BALL'),
                   (54, 'NASTY_PLOT'), (60, 'ZAP_CANNON')],
 }
+
+# Round 2 (1 Jan 2027): three first stages, numbers from the owner's "species data drafts 3" (Ash Candy -> the Dim tier;
+# Chinchou's hidden CHERENKOV GLOW is not written yet). Their level-up lists are the evolved form's moves below the
+# evolution level (Tangela keeps RAZOR SNARE at 30: it evolves by knowing it). Ids 1642-1644.
+FIRST_ID_2 = 1642
+FORMS_2 = [
+    dict(base='GRIMER', sym='Grimer', stats=(80, 55, 60, 25, 65, 40), types=('POISON', 'WATER'),
+         abil=('STORM_DRAIN', 'CORROSION', 'VOLT_ABSORB'), item='DIM_ASH_CANDY', color='BLACK', cat='Oil Slick',
+         h=9, w=320, evo='{EVO_LEVEL, 38, SPECIES_MUK_CINDERHALL}', learn_from='MUK', below=38,
+         desc=("Runoff and corroded copper wire", "mixed in the BRINEWORKS' drains and",
+               "made it. It leaves oily puddles that", "crackle with static on the grates.")),
+    dict(base='TANGELA', sym='Tangela', stats=(65, 75, 115, 40, 75, 65), types=('GRASS', 'STEEL'),
+         abil=('IRON_BARBS', 'REGENERATOR', 'FILTER'), item='DIM_ASH_CANDY', color='GREEN', cat='Barbed Vine',
+         h=10, w=480, evo='{EVO_LEVEL, 0, SPECIES_TANGROWTH_CINDERHALL, CONDITIONS({IF_KNOWS_MOVE, MOVE_RAZOR_SNARE})}',
+         learn_from='TANGROWTH', below=31,
+         desc=("Rusty barbed wire tangled in its vines", "by the HOLDING CAMP's fence. The",
+               "strands it snags snap off, and by", "morning they have grown back.")),
+    dict(base='CHINCHOU', sym='Chinchou', stats=(70, 35, 45, 67, 66, 47), types=('WATER', 'DARK'),
+         abil=('PRESSURE', 'DAZZLING', 'NONE'), item='DIM_ASH_CANDY', color='BLACK', cat='Sunken Bulb',
+         h=5, w=140, evo='{EVO_LEVEL, 27, SPECIES_LANTURN_CINDERHALL}', learn_from='LANTURN', below=27,
+         desc=("Its antennae flash violet-white in", "the pitch-black depths of HALCYON",
+               "BAY. Its ribs glow through its skin", "like an X-ray of the reactor runoff.")),
+]
+for _f in FORMS_2:
+    LEARN[_f['base']] = [m for m in LEARN[_f['learn_from']] if m[0] < _f['below']]
 def const(f): return 'SPECIES_%s_CINDERHALL' % f['base']
 def sym(f): return f['sym'] + 'Cinderhall'
 
@@ -121,7 +146,7 @@ def block(f, bt, fid):
             '        .backAnimId = %s,\n        .palette = gMonPalette_%s,\n        .shinyPalette = gMonShinyPalette_%s,\n'
             '        .iconSprite = gMonIcon_%s,\n        .iconPalIndex = %s,\n%s        FOOTPRINT(%s)\n%s'
             '        .levelUpLearnset = s%sLevelUpLearnset,\n        .teachableLearnset = %s,\n'
-            '        .formSpeciesIdTable = s%sFormSpeciesIdTable,\n    },\n\n') % (
+            '        .formSpeciesIdTable = s%sFormSpeciesIdTable,\n%s    },\n\n') % (
         const(f), st[0], st[1], st[2], st[3], st[4], st[5], types, field(bt, 'catchRate'), field(bt, 'expYield'),
         ''.join(re.findall(r'        \.evYield_\w+ = [^\n]*\n', bt)), item, field(bt, 'genderRatio'), field(bt, 'eggCycles'),
         field(bt, 'growthRate'), field(bt, 'eggGroups'), abil, f['color'], field(bt, 'speciesName'), field(bt, 'cryId'),
@@ -130,7 +155,7 @@ def block(f, bt, fid):
         ('        .enemyMonElevation = %s,\n' % field(bt, 'enemyMonElevation')) if '.enemyMonElevation' in bt else '',
         N, max(0, min(12, 63 - bb)), field(bt, 'backAnimId'), N, N, N, field(bt, 'iconPalIndex'),
         sh.group(0) if sh else '', field_footprint(bt), ow.group(0) if ow else '', N, field(bt, 'teachableLearnset'),
-        table_name(B))
+        table_name(B), ('        .evolutions = EVOLUTION(%s),\n' % f['evo']) if f.get('evo') else '')
 
 def field_footprint(bt):
     return re.search(r'FOOTPRINT\((\w+)\)', bt).group(1)
@@ -142,7 +167,7 @@ def moves_known():
     s = rd('include/constants/moves.h')
     return set(re.findall(r'^\s+(MOVE_\w+)', s, re.M))
 
-def main():
+def main(FORMS=FORMS, FIRST_ID=FIRST_ID, label='(Jan 2027)'):
     known = moves_known(); dropped = []
     # 1. constants after the last Cinderhall original
     s = rd('include/constants/species.h')
@@ -190,7 +215,7 @@ def main():
     s = rd('src/save.c')
     if 'AshenSpeciesMoved_%s)' % sym(FORMS[0]) not in s:
         ms = list(re.finditer(r'STATIC_ASSERT\(SPECIES_\w+ == \d+[^\n]*AshenSpeciesMoved_\w+\);\n', s))
-        add = '// The Cinderhall regional forms (Jan 2027): saved by species id.\n'
+        add = '// The Cinderhall regional forms %s: saved by species id.\n' % label
         add += ''.join('STATIC_ASSERT(%s == %d, AshenSpeciesMoved_%s);\n' % (const(f), FIRST_ID + i, sym(f)) for i, f in enumerate(FORMS))
         s = s[:ms[-1].end()] + add + s[ms[-1].end():]; wr('src/save.c', s)
     for d in dropped: print('  dropped (no such move yet): %s %s' % d)
@@ -198,3 +223,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+    main(FORMS_2, FIRST_ID_2, '(round 2, first stages)')

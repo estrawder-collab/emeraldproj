@@ -1038,7 +1038,11 @@ enum __attribute__((packed)) Move
     MOVE_G_MAX_SIREN, // Ashen Requiem: G-Max Siren
     MOVE_G_MAX_LIVE_WIRE, // Ashen Requiem: G-Max Live Wire
     MOVE_G_MAX_FLOODGATE, // Ashen Requiem: G-Max Floodgate
-    LAST_MAX_MOVE = MOVE_G_MAX_FLOODGATE,
+    MOVE_G_MAX_BARBWIRE, // Ashen Requiem: G-Max Barbwire
+    MOVE_G_MAX_SPOREFALL, // Ashen Requiem: G-Max Sporefall
+    MOVE_G_MAX_OIL_SURGE, // Ashen Requiem: G-Max Oil Surge
+    MOVE_G_MAX_CHERENKOV, // Ashen Requiem: G-Max Cherenkov
+    LAST_MAX_MOVE = MOVE_G_MAX_CHERENKOV,
     MOVES_COUNT_DYNAMAX,
     MOVES_COUNT_ALL = MOVES_COUNT_DYNAMAX,
 };

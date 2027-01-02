@@ -25037,4 +25037,89 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .onSide = TRUE,
         }),
     },
+
+    // Ashen Requiem: the Cinderhall G-Max moves (tools/ashen/species/gimmick_forms/)
+    [MOVE_G_MAX_BARBWIRE] =
+    {
+        .name = COMPOUND_STRING("G-Max Barbwire"),
+        .description = COMPOUND_STRING(
+            "G-Max Tangrowth attack.\n"
+            "Lashes foes for 4 turns."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 10,
+        .type = TYPE_GRASS,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GMaxVineLash,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_VINE_LASH,
+        }),
+    },
+
+    [MOVE_G_MAX_SPOREFALL] =
+    {
+        .name = COMPOUND_STRING("G-Max Sporefall"),
+        .description = COMPOUND_STRING(
+            "G-Max Parasect attack.\n"
+            "Poisons, paralyzes or sleeps."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 10,
+        .type = TYPE_BUG,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GMaxBefuddle,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_RANDOM_FROM_LIST,
+            .argument.randomMoveEffects = { MOVE_EFFECT_PARALYSIS, MOVE_EFFECT_POISON, MOVE_EFFECT_SLEEP },
+            .onSide = TRUE,
+        }),
+    },
+
+    [MOVE_G_MAX_OIL_SURGE] =
+    {
+        .name = COMPOUND_STRING("G-Max Oil Surge"),
+        .description = COMPOUND_STRING(
+            "G-Max Muk attack.\n"
+            "Poisons opponents."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 10,
+        .type = TYPE_POISON,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GMaxMalodor,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_POISON,
+            .onSide = TRUE,
+        }),
+    },
+
+    [MOVE_G_MAX_CHERENKOV] =
+    {
+        .name = COMPOUND_STRING("G-Max Cherenkov"),
+        .description = COMPOUND_STRING(
+            "G-Max Lanturn attack.\n"
+            "May make foes drowsy."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 10,
+        .type = TYPE_DARK,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GMaxSnooze,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_YAWN,
+            .chance = 50,
+        }),
+    },
 };

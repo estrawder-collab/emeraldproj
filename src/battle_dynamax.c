@@ -71,6 +71,10 @@ static const struct GMaxMove sGMaxMoveTable[] =
     {SPECIES_KLAXOWL_GMAX,                    TYPE_PSYCHIC,     MOVE_G_MAX_SIREN}, // Ashen Requiem
     {SPECIES_OHMERON_GMAX,                    TYPE_ELECTRIC,    MOVE_G_MAX_LIVE_WIRE}, // Ashen Requiem
     {SPECIES_WEIRGEON_GMAX,                   TYPE_WATER,       MOVE_G_MAX_FLOODGATE}, // Ashen Requiem
+    {SPECIES_TANGROWTH_CINDERHALL_GMAX,       TYPE_GRASS,       MOVE_G_MAX_BARBWIRE}, // Ashen Requiem
+    {SPECIES_PARASECT_CINDERHALL_GMAX,        TYPE_BUG,         MOVE_G_MAX_SPOREFALL}, // Ashen Requiem
+    {SPECIES_MUK_CINDERHALL_GMAX,             TYPE_POISON,      MOVE_G_MAX_OIL_SURGE}, // Ashen Requiem
+    {SPECIES_LANTURN_CINDERHALL_GMAX,         TYPE_DARK,        MOVE_G_MAX_CHERENKOV}, // Ashen Requiem
 };
 
 // Returns whether a battler can Dynamax.

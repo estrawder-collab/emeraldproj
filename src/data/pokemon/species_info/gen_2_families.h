@@ -1535,6 +1535,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .teachableLearnset = sChinchouTeachableLearnset,
         .eggMoveLearnset = sChinchouEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 27, SPECIES_LANTURN}),
+        .formSpeciesIdTable = sChinchouFormSpeciesIdTable,
     },
 
     [SPECIES_LANTURN] =
