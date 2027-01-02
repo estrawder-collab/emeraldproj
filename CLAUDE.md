@@ -1441,6 +1441,16 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   the Retro Diffusion drafts, backs drawn with the front as reference; Marowak's back club hand-painted to the ember club).
   Still placeholders: grimer / rookidee / tangela / chinchou and the Megas / G-Max forms. Drafts from RD must be read back at
   8x (the browser pane is DPR 1.5: a 3x capture blends edges into the key colour) and snapped to the output's own colours.
+- Done: CINDERHALL REGIONAL FORMS as species (1 Jan 2027, `tools/ashen/species/cinderhall_forms/gen_species.py`, re-runnable):
+  SPECIES_<BASE>_CINDERHALL 1634-1641 (WEEZING MUK PARASECT SKARMORY LANTURN MAROWAK PORYGON_Z TANGROWTH; `SPECIES_EGG` 1642,
+  pinned in save.c) with the owner's stats / types / abilities / level-up lists, in their base's form table (new tables for
+  Parasect, Lanturn, Porygon-Z, Tangrowth); a form shares its base's dex number, cry, footprint, teachable list and map
+  sprite. Custom hidden abilities (FALLOUT AURA, MYCELIAL NETWORK, SLAG SCATTER, CHERENKOV GLOW, BIT ROT) are ABILITY_NONE
+  until written. Moves 864-869: BRINE SURGE (30% bad poison, x1.5 in rain), SPORE LANTERN (Ghost Yawn), REBAR DIVE (high
+  crit, ignores Def boosts), RAZOR SNARE (binds), ABYSSAL PULSE (30% -1 SpDef, always hits in rain), CINDER TOLL (x1.5 with
+  a Thick Club or radioactive item: the spec's second hit not done). Tests loop to SPECIES_ASHEN_ORIGINALS_END (the first
+  regional form). Not yet: pre-evolutions, wild homes, Megas / G-Max. Round-2 drafts (Grimer, Tangela, Chinchou, two Megas,
+  four G-Max): request ids in the scratch /home/claude/mut_drafts.txt.
 - Fixed: tileset slots past a tileset's own tiles are cleared on load (DecompressTilesetDirectToVram, fieldmap.c): gTileset_Building
   has 502 of 512 tiles and some metatiles point past them, so they kept whatever the last screen left there. (A magenta Fern's
   lab on CONTINUE turned out to be a harness save with a stale saved map view: a save made in the lab on the game continues fine.)
