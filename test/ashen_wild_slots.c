@@ -144,7 +144,7 @@ TEST("Ashen wild slots: every Cinderhall species lives in a new row and took nob
     // Every species of ours is met somewhere, only ever in new places. On land: 8 times in a hundred as a list's first
     // one (places 12 and 13), 4 times in a hundred as its second, rarer one (places 14 and 15). In the water: the two
     // new places of a water list (5 and 6), 8 times in a hundred.
-    for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_CUSTOM_END; species++)
+    for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_ASHEN_ORIGINALS_END; species++)
     {
         if (gSpeciesInfo[species].isMegaEvolution || gSpeciesInfo[species].isGigantamax)
             continue;       // battle forms (gimmick_forms/) live nowhere

@@ -12,7 +12,7 @@ TEST("Ashen Wynne notes: every Cinderhall species has one, evidence entries need
     static const u8 sEntry[] = _("entry");
     for (sp = SPECIES_MOURNAVEN; sp < SPECIES_LAMENTALON_MEGA; sp++)
         EXPECT(AshenWynneNoteFor(sp) != NULL);
-    for (sp = SPECIES_BLOSSALOPE; sp < SPECIES_EGG; sp++)
+    for (sp = SPECIES_BLOSSALOPE; sp < SPECIES_ASHEN_ORIGINALS_END; sp++)
         EXPECT(AshenWynneNoteFor(sp) != NULL);
     EXPECT(AshenWynneNoteFor(SPECIES_PIKACHU) == NULL);
 

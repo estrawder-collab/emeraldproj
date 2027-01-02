@@ -32,7 +32,7 @@ static const struct Trainer *GameTrainer(u32 trainerId)
 
 static bool32 IsCinderhall(u32 species)
 {
-    return species > SPECIES_CUSTOM_START && species < SPECIES_CUSTOM_END
+    return species > SPECIES_CUSTOM_START && species < SPECIES_ASHEN_ORIGINALS_END
         && !gSpeciesInfo[species].isMegaEvolution && !gSpeciesInfo[species].isGigantamax;   // battle forms are not kinds
 }
 
@@ -66,7 +66,7 @@ TEST("Ashen teams: every Cinderhall species but the PRESERVE's is on at least on
 {
     u32 species, id, teams;
 
-    for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_CUSTOM_END; species++)
+    for (species = SPECIES_CUSTOM_START + 1; species < SPECIES_ASHEN_ORIGINALS_END; species++)
     {
         if (!IsCinderhall(species))
             continue;
@@ -152,7 +152,7 @@ TEST("Ashen teams: a new kind on a team is at a level where that form exists")
     enum Species first;
 
     // the levels come from the game's own evolution data, so a family added later is checked too
-    for (first = SPECIES_CUSTOM_START + 1; first < SPECIES_CUSTOM_END; first++)
+    for (first = SPECIES_CUSTOM_START + 1; first < SPECIES_ASHEN_ORIGINALS_END; first++)
     {
         const struct Evolution *evos = GetSpeciesEvolutions(first);
 

@@ -1767,6 +1767,9 @@ enum __attribute__((packed)) Species
     NUM_SPECIES = SPECIES_EGG,
 };
 
+// Ashen Requiem: the Cinderhall originals (and their battle forms) end where the regional forms of vanilla species begin.
+#define SPECIES_ASHEN_ORIGINALS_END SPECIES_WEEZING_CINDERHALL
+
 #define SPECIES_SHINY_TAG 5000
 
 #endif  // GUARD_CONSTANTS_SPECIES_H

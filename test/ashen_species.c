@@ -22,7 +22,7 @@ TEST("Ashen species: every Cinderhall species has all of its data")
     u32 natDexNum, cryId; // copies: EXPECT_* can't take a bit-field
     u32 first = 0;
 
-    for (enum Species i = SPECIES_CUSTOM_START + 1; i < SPECIES_CUSTOM_END; i++)
+    for (enum Species i = SPECIES_CUSTOM_START + 1; i < SPECIES_ASHEN_ORIGINALS_END; i++)
         if (!IS_BATTLE_FORM(i)) PARAMETRIZE_LABEL("ID:%d - %S", i, GetSpeciesName(i)) { species = i; }
 
     if (species == SPECIES_NONE)
@@ -77,14 +77,14 @@ TEST("Ashen species: every Cinderhall species has all of its data")
 
     // its EGG is a Cinderhall species too (itself, or the first stage of its own line)
     EXPECT_GT(GetEggSpecies(species), SPECIES_CUSTOM_START);
-    EXPECT_LT(GetEggSpecies(species), SPECIES_CUSTOM_END);
+    EXPECT_LT(GetEggSpecies(species), SPECIES_ASHEN_ORIGINALS_END);
 }
 
 TEST("Ashen species: each one can be taught a TM (PROTECT) and nothing outside its list")
 {
     enum Species species = SPECIES_NONE;
 
-    for (enum Species i = SPECIES_CUSTOM_START + 1; i < SPECIES_CUSTOM_END; i++)
+    for (enum Species i = SPECIES_CUSTOM_START + 1; i < SPECIES_ASHEN_ORIGINALS_END; i++)
         if (!IS_BATTLE_FORM(i)) PARAMETRIZE_LABEL("ID:%d - %S", i, GetSpeciesName(i)) { species = i; }
 
     if (species == SPECIES_NONE)
@@ -97,9 +97,9 @@ TEST("Ashen species: each one can be taught a TM (PROTECT) and nothing outside i
 
 TEST("Ashen species: no two Cinderhall species share a Pokedex number")
 {
-    for (enum Species i = SPECIES_CUSTOM_START + 1; i < SPECIES_CUSTOM_END; i++)
+    for (enum Species i = SPECIES_CUSTOM_START + 1; i < SPECIES_ASHEN_ORIGINALS_END; i++)
     {
-        for (enum Species j = i + 1; j < SPECIES_CUSTOM_END; j++)
+        for (enum Species j = i + 1; j < SPECIES_ASHEN_ORIGINALS_END; j++)
         {
             // forms of one species may share a number; different lines may not
             if (GetFormSpeciesId(i, 0) != GetFormSpeciesId(j, 0))
@@ -182,7 +182,7 @@ TEST("Ashen species: the lines that evolve do so by level, and an egg gives the 
         EXPECT_EQ(gSpeciesInfo[from].types[1], gSpeciesInfo[to].types[1]);
     }
     // ... and nobody else among the Cinderhall species evolves
-    for (sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
+    for (sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_ASHEN_ORIGINALS_END; sp++)
         if (!IS_BATTLE_FORM(sp)) lines += GetSpeciesEvolutions(sp) != NULL;
     EXPECT_EQ(lines, ARRAY_COUNT(sAshenLines));
 }
@@ -191,7 +191,7 @@ TEST("Ashen species: first forms are weak and easy to catch, middle forms betwee
 {
     enum Species sp;
 
-    for (sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
+    for (sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_ASHEN_ORIGINALS_END; sp++)
     {
         if (IS_BATTLE_FORM(sp))
             continue;
@@ -228,7 +228,7 @@ TEST("Ashen species: HAWSER's count takes a kind as caught in either form, and t
     EXPECT_EQ(AshenNewcomersCount(), 1);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_SONANGLER), FLAG_SET_CAUGHT);
     EXPECT_EQ(AshenNewcomersCount(), 2);
-    for (enum Species sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_CUSTOM_END; sp++)
+    for (enum Species sp = SPECIES_CUSTOM_START + 1; sp < SPECIES_ASHEN_ORIGINALS_END; sp++)
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(sp), FLAG_SET_CAUGHT);
     EXPECT_EQ(AshenNewcomersCount(), 31);
 }
