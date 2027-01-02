@@ -125,8 +125,8 @@ local function gbastr(addr, n)
 end
 local function sb1() return r32(A.SB1) end
 local function sb2() return r32(A.SB2) end
-local function flag(id) return bits(r8(sb1() + 4720 + math.floor(id / 8)), id % 8, 1) == 1 end
-local function var(id) return r16(sb1() + 5020 + (id - 0x4000) * 2) end
+local function flag(id) return bits(r8(sb1() + 4956 + math.floor(id / 8)), id % 8, 1) == 1 end
+local function var(id) return r16(sb1() + 5256 + (id - 0x4000) * 2) end
 
 local function codefile(a)             -- the source file a code address belongs to
   a = a - a % 2

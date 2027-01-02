@@ -83,14 +83,14 @@ STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLO
 STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
 
 // Ashen Requiem: SAVE LAYOUT LOCK (docs/ashen_requiem/save_layout.md). Players' saves depend on these numbers, which are
-// Build 46's. If one of these lines stops the build, the change you just made moves saved data or runs out of room:
+// Build 53's (the bigger bag pockets moved SaveBlock1; Build 46's were 15568 / 0x3598 / 0x3619). If one of these lines stops the build, the change you just made moves saved data or runs out of room:
 // put new data in free space instead, or write a migration before touching the number. (Adding a field at the very
 // END of a block is safe, older saves read it as zero: then update that block's size here and in test/save.c.)
-STATIC_ASSERT(sizeof(struct SaveBlock1) == 15568, AshenSaveBlock1Changed);
+STATIC_ASSERT(sizeof(struct SaveBlock1) == 15804, AshenSaveBlock1Changed);
 STATIC_ASSERT(sizeof(struct SaveBlock2) == 3884, AshenSaveBlock2Changed);
 STATIC_ASSERT(sizeof(struct SaveBlock3) == 1576, AshenSaveBlock3Changed);
 STATIC_ASSERT(sizeof(struct PokemonStorage) == 34144, AshenPokemonStorageChanged);
-STATIC_ASSERT(offsetof(struct SaveBlock1, dexSeen) == 0x3598 && offsetof(struct SaveBlock1, dexCaught) == 0x3619, AshenDexFlagsMoved);
+STATIC_ASSERT(offsetof(struct SaveBlock1, dexSeen) == 0x3684 && offsetof(struct SaveBlock1, dexCaught) == 0x3705, AshenDexFlagsMoved);
 STATIC_ASSERT(NUM_DEX_FLAG_BYTES == 129, AshenDexFlagArraysResized);
 STATIC_ASSERT(offsetof(struct SaveBlock2, pokedex) == 0x18 && sizeof(struct Pokedex) == 0x78, AshenPokedexStructChanged);
 STATIC_ASSERT(offsetof(struct Pokedex, ashenDexSeen) == 0x10 && offsetof(struct Pokedex, ashenDexCaught) == 0x1C && offsetof(struct Pokedex, ashenDexNavLevels) == 0x28, AshenExtraDexDataMoved);

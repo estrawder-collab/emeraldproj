@@ -2,7 +2,9 @@
 
 Players' saves have to keep loading in every later build. A save is read straight into the NEW build's structures
 (`struct SaveBlock1`, `SaveBlock2`, `SaveBlock3` in `include/global.h`, and the PC boxes), so nothing that is already
-saved may ever move, change size or change meaning. The baseline is **Build 46**.
+saved may ever move, change size or change meaning. The baseline is **Build 53** (1 Jan 2027: the owner started a new save,
+so the bag pockets grew in place: Items 60, Key Items 45, Poke Balls 30 slots; SaveBlock1 moved by 236 bytes and saves
+from Build 46-52 no longer load. Before that the baseline was Build 46).
 
 ## Rules
 
@@ -50,7 +52,7 @@ have 11 bits in a saved POKeMON (up to 2047).
 
 ## Free space left (Build 46 layout)
 
-- SaveBlock1: 304 bytes after its last member; `filler1`, 52 unused bytes at 0x988.
+- SaveBlock1: 68 bytes after its last member (304 before the bigger bag); `filler1`, 52 unused bytes at 0x988.
 - SaveBlock2: 84 bytes after its last member.
 - SaveBlock3: 48 bytes after its last member.
 

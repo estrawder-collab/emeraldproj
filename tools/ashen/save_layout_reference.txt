@@ -1,6 +1,6 @@
-# Ashen Requiem save layout reference: Build 46 (commit 6d37564c) + the three Cinderhall arrays in struct Pokedex's old filler
+# Ashen Requiem save layout reference: Build 53
 # offset (hex), field, size in bytes, bit position for bitfields, type. Written by tools/ashen/check_save_layout.py --dump
-====== struct SaveBlock1 size 15568
+====== struct SaveBlock1 size 15804
 000000 SaveBlock1.pos size 4  struct Coords16
 000000 SaveBlock1.pos.x size 2  s16
 000002 SaveBlock1.pos.y size 2  s16
@@ -162,943 +162,944 @@
 000498 SaveBlock1.pcItems size 200  struct ItemSlot[50]
 000498 SaveBlock1.pcItems[].itemId size 2  enum Item
 00049A SaveBlock1.pcItems[].quantity size 2  u16
-000560 SaveBlock1.bag size 744  struct Bag
-000560 SaveBlock1.bag.items size 120  struct ItemSlot[30]
+000560 SaveBlock1.bag size 980  struct Bag
+000560 SaveBlock1.bag.items size 240  struct ItemSlot[60]
 000560 SaveBlock1.bag.items[].itemId size 2  enum Item
 000562 SaveBlock1.bag.items[].quantity size 2  u16
-0005D8 SaveBlock1.bag.keyItems size 120  struct ItemSlot[30]
-0005D8 SaveBlock1.bag.keyItems[].itemId size 2  enum Item
-0005DA SaveBlock1.bag.keyItems[].quantity size 2  u16
-000650 SaveBlock1.bag.pokeBalls size 64  struct ItemSlot[16]
-000650 SaveBlock1.bag.pokeBalls[].itemId size 2  enum Item
-000652 SaveBlock1.bag.pokeBalls[].quantity size 2  u16
-000690 SaveBlock1.bag.TMsHMs size 256  struct ItemSlot[64]
-000690 SaveBlock1.bag.TMsHMs[].itemId size 2  enum Item
-000692 SaveBlock1.bag.TMsHMs[].quantity size 2  u16
-000790 SaveBlock1.bag.berries size 184  struct ItemSlot[46]
-000790 SaveBlock1.bag.berries[].itemId size 2  enum Item
-000792 SaveBlock1.bag.berries[].quantity size 2  u16
-000848 SaveBlock1.pokeblocks size 320  struct Pokeblock[40]
-000848 SaveBlock1.pokeblocks[].color size 1  u8
-000849 SaveBlock1.pokeblocks[].spicy size 1  u8
-00084A SaveBlock1.pokeblocks[].dry size 1  u8
-00084B SaveBlock1.pokeblocks[].sweet size 1  u8
-00084C SaveBlock1.pokeblocks[].bitter size 1  u8
-00084D SaveBlock1.pokeblocks[].sour size 1  u8
-00084E SaveBlock1.pokeblocks[].feel size 1  u8
-000988 SaveBlock1.filler1 size 52  u8[52]
-0009BC SaveBlock1.berryBlenderRecords size 6  u16[3]
-0009C2 SaveBlock1.unused_9C2 size 2  u8[2]
-0009C4 SaveBlock1.dailySeed size 4  u32
-0009C8 SaveBlock1.trainerRematchStepCounter size 2  u16
-0009CA SaveBlock1.trainerRematches size 100  u8[100]
-000A30 SaveBlock1.objectEvents size 576  struct ObjectEvent[16]
-000A30 SaveBlock1.objectEvents[].active size 4 bit 0 width 1  u32
-000A30 SaveBlock1.objectEvents[].singleMovementActive size 4 bit 1 width 1  u32
-000A30 SaveBlock1.objectEvents[].triggerGroundEffectsOnMove size 4 bit 2 width 1  u32
-000A30 SaveBlock1.objectEvents[].triggerGroundEffectsOnStop size 4 bit 3 width 1  u32
-000A30 SaveBlock1.objectEvents[].disableCoveringGroundEffects size 4 bit 4 width 1  u32
-000A30 SaveBlock1.objectEvents[].landingJump size 4 bit 5 width 1  u32
-000A30 SaveBlock1.objectEvents[].heldMovementActive size 4 bit 6 width 1  u32
-000A30 SaveBlock1.objectEvents[].heldMovementFinished size 4 bit 7 width 1  u32
-000A31 SaveBlock1.objectEvents[].frozen size 4 bit 0 width 1  u32
-000A31 SaveBlock1.objectEvents[].facingDirectionLocked size 4 bit 1 width 1  u32
-000A31 SaveBlock1.objectEvents[].disableAnim size 4 bit 2 width 1  u32
-000A31 SaveBlock1.objectEvents[].enableAnim size 4 bit 3 width 1  u32
-000A31 SaveBlock1.objectEvents[].inanimate size 4 bit 4 width 1  u32
-000A31 SaveBlock1.objectEvents[].invisible size 4 bit 5 width 1  u32
-000A31 SaveBlock1.objectEvents[].offScreen size 4 bit 6 width 1  u32
-000A31 SaveBlock1.objectEvents[].trackedByCamera size 4 bit 7 width 1  u32
-000A32 SaveBlock1.objectEvents[].isPlayer size 4 bit 0 width 1  u32
-000A32 SaveBlock1.objectEvents[].hasReflection size 4 bit 1 width 1  u32
-000A32 SaveBlock1.objectEvents[].inShortGrass size 4 bit 2 width 1  u32
-000A32 SaveBlock1.objectEvents[].inShallowFlowingWater size 4 bit 3 width 1  u32
-000A32 SaveBlock1.objectEvents[].inSandPile size 4 bit 4 width 1  u32
-000A32 SaveBlock1.objectEvents[].inHotSprings size 4 bit 5 width 1  u32
-000A32 SaveBlock1.objectEvents[].noShadow size 4 bit 6 width 1  u32
-000A32 SaveBlock1.objectEvents[].spriteAnimPausedBackup size 4 bit 7 width 1  u32
-000A33 SaveBlock1.objectEvents[].spriteAffineAnimPausedBackup size 4 bit 0 width 1  u32
-000A33 SaveBlock1.objectEvents[].disableJumpLandingGroundEffect size 4 bit 1 width 1  u32
-000A33 SaveBlock1.objectEvents[].fixedPriority size 4 bit 2 width 1  u32
-000A33 SaveBlock1.objectEvents[].hideReflection size 4 bit 3 width 1  u32
-000A33 SaveBlock1.objectEvents[].shiny size 4 bit 4 width 1  u32
-000A33 SaveBlock1.objectEvents[].jumpDone size 4 bit 5 width 1  u32
-000A33 SaveBlock1.objectEvents[].padding size 4 bit 6 width 2  u32
-000A34 SaveBlock1.objectEvents[].graphicsId size 2  u16
-000A36 SaveBlock1.objectEvents[].movementType size 1  u8
-000A37 SaveBlock1.objectEvents[].trainerType size 1  u8
-000A38 SaveBlock1.objectEvents[].localId size 1  u8
-000A39 SaveBlock1.objectEvents[].mapNum size 1  u8
-000A3A SaveBlock1.objectEvents[].mapGroup size 1  u8
-000A3B SaveBlock1.objectEvents[].currentElevation size 1 bit 0 width 4  u8
-000A3B SaveBlock1.objectEvents[].previousElevation size 1 bit 4 width 4  u8
-000A3C SaveBlock1.objectEvents[].initialCoords size 4  struct Coords16
-000A3C SaveBlock1.objectEvents[].initialCoords.x size 2  s16
-000A3E SaveBlock1.objectEvents[].initialCoords.y size 2  s16
-000A40 SaveBlock1.objectEvents[].currentCoords size 4  struct Coords16
-000A40 SaveBlock1.objectEvents[].currentCoords.x size 2  s16
-000A42 SaveBlock1.objectEvents[].currentCoords.y size 2  s16
-000A44 SaveBlock1.objectEvents[].previousCoords size 4  struct Coords16
-000A44 SaveBlock1.objectEvents[].previousCoords.x size 2  s16
-000A46 SaveBlock1.objectEvents[].previousCoords.y size 2  s16
-000A48 SaveBlock1.objectEvents[].facingDirection size 2 bit 0 width 4  u16
-000A48 SaveBlock1.objectEvents[].movementDirection size 2 bit 4 width 4  u16
-000A49 SaveBlock1.objectEvents[].range size 1  struct <anon>
-000A49 SaveBlock1.objectEvents[].range.rangeX size 1 bit 0 width 4  u8
-000A49 SaveBlock1.objectEvents[].range.rangeY size 1 bit 4 width 4  u8
-000A4A SaveBlock1.objectEvents[].fieldEffectSpriteId size 1  u8
-000A4B SaveBlock1.objectEvents[].warpArrowSpriteId size 1  u8
-000A4C SaveBlock1.objectEvents[].movementActionId size 1  u8
-000A4D SaveBlock1.objectEvents[].trainerRange_berryTreeId size 1  u8
-000A4E SaveBlock1.objectEvents[].currentMetatileBehavior size 1  u8
-000A4F SaveBlock1.objectEvents[].previousMetatileBehavior size 1  u8
-000A50 SaveBlock1.objectEvents[].previousMovementDirection size 1 bit 0 width 4  u8
-000A50 SaveBlock1.objectEvents[].directionOverwrite size 1 bit 4 width 4  u8
-000A51 SaveBlock1.objectEvents[].directionSequenceIndex size 1  u8
-000A52 SaveBlock1.objectEvents[].playerCopyableMovement size 1  u8
-000A53 SaveBlock1.objectEvents[].spriteId size 1  u8
-000C70 SaveBlock1.objectEventTemplates size 1536  struct ObjectEventTemplate[64]
-000C70 SaveBlock1.objectEventTemplates[].localId size 1  u8
-000C71 SaveBlock1.objectEventTemplates[].graphicsId size 2  u16
-000C73 SaveBlock1.objectEventTemplates[].kind size 1  u8
-000C74 SaveBlock1.objectEventTemplates[].x size 2  s16
-000C76 SaveBlock1.objectEventTemplates[].y size 2  s16
-000C78 SaveBlock1.objectEventTemplates[].<anon> size 8  union <anon>
-000C78 SaveBlock1.objectEventTemplates[].<anon>.<anon> size 8  struct <anon>
-000C78 SaveBlock1.objectEventTemplates[].<anon>.<anon>.elevation size 1  u8
-000C79 SaveBlock1.objectEventTemplates[].<anon>.<anon>.movementType size 1  u8
-000C7A SaveBlock1.objectEventTemplates[].<anon>.<anon>.movementRangeX size 2 bit 0 width 4  u16
-000C7A SaveBlock1.objectEventTemplates[].<anon>.<anon>.movementRangeY size 2 bit 4 width 4  u16
-000C7B SaveBlock1.objectEventTemplates[].<anon>.<anon>.unused size 2 bit 0 width 8  u16
-000C7C SaveBlock1.objectEventTemplates[].<anon>.<anon>.trainerType size 2  u16
-000C7E SaveBlock1.objectEventTemplates[].<anon>.<anon>.trainerRange_berryTreeId size 2  u16
-000C78 SaveBlock1.objectEventTemplates[].<anon>.<anon> size 8  struct <anon>
-000C78 SaveBlock1.objectEventTemplates[].<anon>.<anon>.targetLocalId size 1  u8
-000C79 SaveBlock1.objectEventTemplates[].<anon>.<anon>.padding size 3  u8[3]
-000C7C SaveBlock1.objectEventTemplates[].<anon>.<anon>.targetMapNum size 2  u16
-000C7E SaveBlock1.objectEventTemplates[].<anon>.<anon>.targetMapGroup size 2  u16
-000C80 SaveBlock1.objectEventTemplates[].script size 4  u8*
-000C84 SaveBlock1.objectEventTemplates[].flagId size 2  u16
-000C86 SaveBlock1.objectEventTemplates[].filler size 2  u16
-001270 SaveBlock1.flags size 300  u8[300]
-00139C SaveBlock1.vars size 512  u16[256]
-00159C SaveBlock1.gameStats size 256  u32[64]
-00169C SaveBlock1.berryTrees size 1024  struct BerryTree[128]
-00169C SaveBlock1.berryTrees[].berry size 1 bit 0 width 7  u8
-00169C SaveBlock1.berryTrees[].weeds size 1 bit 7 width 1  u8
-00169D SaveBlock1.berryTrees[].stage size 1 bit 0 width 3  u8
-00169D SaveBlock1.berryTrees[].mulch size 1 bit 3 width 4  u8
-00169D SaveBlock1.berryTrees[].stopGrowth size 1 bit 7 width 1  u8
-00169E SaveBlock1.berryTrees[].minutesUntilNextStage size 2 bit 0 width 14  u16
-00169F SaveBlock1.berryTrees[].mutationA size 2 bit 6 width 2  u16
-0016A0 SaveBlock1.berryTrees[].berryYield size 1 bit 0 width 5  u8
-0016A0 SaveBlock1.berryTrees[].pests size 1 bit 5 width 1  u8
-0016A0 SaveBlock1.berryTrees[].mutationB size 1 bit 6 width 2  u8
-0016A1 SaveBlock1.berryTrees[].regrowthCount size 1 bit 0 width 4  u8
-0016A1 SaveBlock1.berryTrees[].watered size 1 bit 4 width 4  u8
-0016A2 SaveBlock1.berryTrees[].moistureLevel size 2 bit 0 width 7  u16
-0016A2 SaveBlock1.berryTrees[].moistureClock size 2 bit 7 width 7  u16
-0016A3 SaveBlock1.berryTrees[].padding size 2 bit 6 width 2  u16
-001A9C SaveBlock1.secretBases size 3200  struct SecretBase[20]
-001A9C SaveBlock1.secretBases[].secretBaseId size 1  u8
-001A9D SaveBlock1.secretBases[].toRegister size 1 bit 0 width 4  bool8
-001A9D SaveBlock1.secretBases[].gender size 1 bit 4 width 1  u8
-001A9D SaveBlock1.secretBases[].battledOwnerToday size 1 bit 5 width 1  u8
-001A9D SaveBlock1.secretBases[].registryStatus size 1 bit 6 width 2  u8
-001A9E SaveBlock1.secretBases[].trainerName size 7  u8[7]
-001AA5 SaveBlock1.secretBases[].trainerId size 4  u8[4]
-001AA9 SaveBlock1.secretBases[].language size 1  u8
-001AAA SaveBlock1.secretBases[].numSecretBasesReceived size 2  u16
-001AAC SaveBlock1.secretBases[].numTimesEntered size 1  u8
-001AAD SaveBlock1.secretBases[].unused size 1  u8
-001AAE SaveBlock1.secretBases[].decorations size 16  u8[16]
-001ABE SaveBlock1.secretBases[].decorationPositions size 16  u8[16]
-001AD0 SaveBlock1.secretBases[].party size 108  struct SecretBaseParty
-001AD0 SaveBlock1.secretBases[].party.personality size 24  u32[6]
-001AE8 SaveBlock1.secretBases[].party.moves size 48  enum Move[24]
-001B18 SaveBlock1.secretBases[].party.species size 12  enum Species[6]
-001B24 SaveBlock1.secretBases[].party.heldItems size 12  enum Item[6]
-001B30 SaveBlock1.secretBases[].party.levels size 6  u8[6]
-001B36 SaveBlock1.secretBases[].party.EVs size 6  u8[6]
-00271C SaveBlock1.playerRoomDecorations size 12  u8[12]
-002728 SaveBlock1.playerRoomDecorationPositions size 12  u8[12]
-002734 SaveBlock1.decorationDesks size 10  u8[10]
-00273E SaveBlock1.decorationChairs size 10  u8[10]
-002748 SaveBlock1.decorationPlants size 10  u8[10]
-002752 SaveBlock1.decorationOrnaments size 30  u8[30]
-002770 SaveBlock1.decorationMats size 30  u8[30]
-00278E SaveBlock1.decorationPosters size 10  u8[10]
-002798 SaveBlock1.decorationDolls size 40  u8[40]
-0027C0 SaveBlock1.decorationCushions size 10  u8[10]
-0027CC SaveBlock1.tvShows size 900  TVShow[25]
-0027CC SaveBlock1.tvShows[].common size 36  struct <anon>
-0027CC SaveBlock1.tvShows[].common.kind size 1  u8
-0027CD SaveBlock1.tvShows[].common.active size 1  bool8
-0027CE SaveBlock1.tvShows[].common.data size 26  u8[26]
-0027E8 SaveBlock1.tvShows[].common.srcTrainerId3Lo size 1  u8
-0027E9 SaveBlock1.tvShows[].common.srcTrainerId3Hi size 1  u8
-0027EA SaveBlock1.tvShows[].common.srcTrainerId2Lo size 1  u8
-0027EB SaveBlock1.tvShows[].common.srcTrainerId2Hi size 1  u8
-0027EC SaveBlock1.tvShows[].common.srcTrainerIdLo size 1  u8
-0027ED SaveBlock1.tvShows[].common.srcTrainerIdHi size 1  u8
-0027EE SaveBlock1.tvShows[].common.trainerIdLo size 1  u8
-0027EF SaveBlock1.tvShows[].common.trainerIdHi size 1  u8
-0027CC SaveBlock1.tvShows[].commonInit size 36  struct <anon>
-0027CC SaveBlock1.tvShows[].commonInit.kind size 1  u8
-0027CD SaveBlock1.tvShows[].commonInit.active size 1  bool8
-0027CE SaveBlock1.tvShows[].commonInit.data size 34  u8[34]
-0027CC SaveBlock1.tvShows[].fanclubLetter size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].fanclubLetter.kind size 1  u8
-0027CD SaveBlock1.tvShows[].fanclubLetter.active size 1  bool8
-0027CE SaveBlock1.tvShows[].fanclubLetter.species size 2  enum Species
-0027D0 SaveBlock1.tvShows[].fanclubLetter.words size 12  u16[6]
-0027DC SaveBlock1.tvShows[].fanclubLetter.playerName size 8  u8[8]
-0027E4 SaveBlock1.tvShows[].fanclubLetter.language size 1  u8
-0027CC SaveBlock1.tvShows[].recentHappenings size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].recentHappenings.kind size 1  u8
-0027CD SaveBlock1.tvShows[].recentHappenings.active size 1  bool8
-0027CE SaveBlock1.tvShows[].recentHappenings.species size 2  enum Species
-0027D0 SaveBlock1.tvShows[].recentHappenings.words size 12  u16[6]
-0027DC SaveBlock1.tvShows[].recentHappenings.playerName size 8  u8[8]
-0027E4 SaveBlock1.tvShows[].recentHappenings.language size 1  u8
-0027CC SaveBlock1.tvShows[].fanclubOpinions size 32  struct <anon>
-0027CC SaveBlock1.tvShows[].fanclubOpinions.kind size 1  u8
-0027CD SaveBlock1.tvShows[].fanclubOpinions.active size 1  bool8
-0027CE SaveBlock1.tvShows[].fanclubOpinions.species size 2  enum Species
-0027D0 SaveBlock1.tvShows[].fanclubOpinions.friendshipHighNybble size 1 bit 0 width 4  u8
-0027D0 SaveBlock1.tvShows[].fanclubOpinions.questionAsked size 1 bit 4 width 4  u8
-0027D1 SaveBlock1.tvShows[].fanclubOpinions.playerName size 8  u8[8]
-0027D9 SaveBlock1.tvShows[].fanclubOpinions.language size 1  u8
-0027DA SaveBlock1.tvShows[].fanclubOpinions.pokemonNameLanguage size 1  u8
-0027DB SaveBlock1.tvShows[].fanclubOpinions.filler_0F size 1  u8[1]
-0027DC SaveBlock1.tvShows[].fanclubOpinions.nickname size 8  u8[8]
-0027E4 SaveBlock1.tvShows[].fanclubOpinions.words18 size 4  u16[2]
-0027E8 SaveBlock1.tvShows[].fanclubOpinions.words size 4  u16[2]
-0027CC SaveBlock1.tvShows[].dummy size 24  struct <anon>
-0027CC SaveBlock1.tvShows[].dummy.kind size 1  u8
-0027CD SaveBlock1.tvShows[].dummy.active size 1  bool8
-0027CE SaveBlock1.tvShows[].dummy.words size 4  u16[2]
-0027D2 SaveBlock1.tvShows[].dummy.species size 2  enum Species
-0027D4 SaveBlock1.tvShows[].dummy.filler_08 size 3  u8[3]
-0027D7 SaveBlock1.tvShows[].dummy.name size 12  u8[12]
-0027E3 SaveBlock1.tvShows[].dummy.language size 1  u8
-0027CC SaveBlock1.tvShows[].nameRaterShow size 32  struct <anon>
-0027CC SaveBlock1.tvShows[].nameRaterShow.kind size 1  u8
-0027CD SaveBlock1.tvShows[].nameRaterShow.active size 1  bool8
-0027CE SaveBlock1.tvShows[].nameRaterShow.species size 2  enum Species
-0027D0 SaveBlock1.tvShows[].nameRaterShow.pokemonName size 11  u8[11]
-0027DB SaveBlock1.tvShows[].nameRaterShow.trainerName size 8  u8[8]
-0027E3 SaveBlock1.tvShows[].nameRaterShow.unused size 3  u8[3]
-0027E6 SaveBlock1.tvShows[].nameRaterShow.random size 1  u8
-0027E7 SaveBlock1.tvShows[].nameRaterShow.random2 size 1  u8
-0027E8 SaveBlock1.tvShows[].nameRaterShow.randomSpecies size 2  enum Species
-0027EA SaveBlock1.tvShows[].nameRaterShow.language size 1  u8
-0027EB SaveBlock1.tvShows[].nameRaterShow.pokemonNameLanguage size 1  u8
-0027CC SaveBlock1.tvShows[].bravoTrainer size 32  struct <anon>
-0027CC SaveBlock1.tvShows[].bravoTrainer.kind size 1  u8
-0027CD SaveBlock1.tvShows[].bravoTrainer.active size 1  bool8
-0027CE SaveBlock1.tvShows[].bravoTrainer.species size 2  enum Species
-0027D0 SaveBlock1.tvShows[].bravoTrainer.words size 4  u16[2]
-0027D4 SaveBlock1.tvShows[].bravoTrainer.pokemonNickname size 11  u8[11]
-0027DF SaveBlock1.tvShows[].bravoTrainer.contestCategory size 1 bit 0 width 3  u8
-0027DF SaveBlock1.tvShows[].bravoTrainer.contestRank size 1 bit 3 width 2  u8
-0027DF SaveBlock1.tvShows[].bravoTrainer.contestResult size 1 bit 5 width 2  u8
-0027E0 SaveBlock1.tvShows[].bravoTrainer.move size 2  enum Move
-0027E2 SaveBlock1.tvShows[].bravoTrainer.playerName size 8  u8[8]
-0027EA SaveBlock1.tvShows[].bravoTrainer.language size 1  u8
-0027EB SaveBlock1.tvShows[].bravoTrainer.pokemonNameLanguage size 1  u8
-0027CC SaveBlock1.tvShows[].bravoTrainerTower size 32  struct <anon>
-0027CC SaveBlock1.tvShows[].bravoTrainerTower.kind size 1  u8
-0027CD SaveBlock1.tvShows[].bravoTrainerTower.active size 1  bool8
-0027CE SaveBlock1.tvShows[].bravoTrainerTower.playerName size 8  u8[8]
-0027D6 SaveBlock1.tvShows[].bravoTrainerTower.species size 2  enum Species
-0027D8 SaveBlock1.tvShows[].bravoTrainerTower.opponentName size 8  u8[8]
-0027E0 SaveBlock1.tvShows[].bravoTrainerTower.defeatedSpecies size 2  enum Species
-0027E2 SaveBlock1.tvShows[].bravoTrainerTower.numFights size 2  u16
-0027E4 SaveBlock1.tvShows[].bravoTrainerTower.words size 2  u16[1]
-0027E6 SaveBlock1.tvShows[].bravoTrainerTower.btLevel size 1  u8
-0027E7 SaveBlock1.tvShows[].bravoTrainerTower.interviewResponse size 1  u8
-0027E8 SaveBlock1.tvShows[].bravoTrainerTower.wonTheChallenge size 1  bool8
-0027E9 SaveBlock1.tvShows[].bravoTrainerTower.playerLanguage size 1  u8
-0027EA SaveBlock1.tvShows[].bravoTrainerTower.opponentLanguage size 1  u8
-0027CC SaveBlock1.tvShows[].contestLiveUpdates size 32  struct <anon>
-0027CC SaveBlock1.tvShows[].contestLiveUpdates.kind size 1  u8
-0027CD SaveBlock1.tvShows[].contestLiveUpdates.active size 1  bool8
-0027CE SaveBlock1.tvShows[].contestLiveUpdates.losingSpecies size 2  enum Species
-0027D0 SaveBlock1.tvShows[].contestLiveUpdates.losingTrainerName size 8  u8[8]
-0027D8 SaveBlock1.tvShows[].contestLiveUpdates.loserAppealFlag size 1  u8
-0027D9 SaveBlock1.tvShows[].contestLiveUpdates.round1Placing size 1  u8
-0027DA SaveBlock1.tvShows[].contestLiveUpdates.round2Placing size 1  u8
-0027DB SaveBlock1.tvShows[].contestLiveUpdates.winnerAppealFlag size 1  u8
-0027DC SaveBlock1.tvShows[].contestLiveUpdates.move size 2  enum Move
-0027DE SaveBlock1.tvShows[].contestLiveUpdates.winningSpecies size 2  enum Species
-0027E0 SaveBlock1.tvShows[].contestLiveUpdates.winningTrainerName size 8  u8[8]
-0027E8 SaveBlock1.tvShows[].contestLiveUpdates.category size 1  u8
-0027E9 SaveBlock1.tvShows[].contestLiveUpdates.winningTrainerLanguage size 1  u8
-0027EA SaveBlock1.tvShows[].contestLiveUpdates.losingTrainerLanguage size 1  u8
-0027CC SaveBlock1.tvShows[].threeCheers size 24  struct <anon>
-0027CC SaveBlock1.tvShows[].threeCheers.kind size 1  u8
-0027CD SaveBlock1.tvShows[].threeCheers.active size 1  bool8
-0027CE SaveBlock1.tvShows[].threeCheers.sheen size 1  u8
-0027CF SaveBlock1.tvShows[].threeCheers.flavor size 1 bit 0 width 3  enum Flavor
-0027CF SaveBlock1.tvShows[].threeCheers.color size 1 bit 3 width 2  u8
-0027D0 SaveBlock1.tvShows[].threeCheers.worstBlenderName size 8  u8[8]
-0027D8 SaveBlock1.tvShows[].threeCheers.playerName size 8  u8[8]
-0027E0 SaveBlock1.tvShows[].threeCheers.language size 1  u8
-0027E1 SaveBlock1.tvShows[].threeCheers.worstBlenderLanguage size 1  u8
-0027CC SaveBlock1.tvShows[].battleUpdate size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].battleUpdate.kind size 1  u8
-0027CD SaveBlock1.tvShows[].battleUpdate.active size 1  bool8
-0027CE SaveBlock1.tvShows[].battleUpdate.speciesOpponent size 2  enum Species
-0027D0 SaveBlock1.tvShows[].battleUpdate.playerName size 8  u8[8]
-0027D8 SaveBlock1.tvShows[].battleUpdate.linkOpponentName size 8  u8[8]
-0027E0 SaveBlock1.tvShows[].battleUpdate.move size 2  enum Move
-0027E2 SaveBlock1.tvShows[].battleUpdate.speciesPlayer size 2  enum Species
-0027E4 SaveBlock1.tvShows[].battleUpdate.battleType size 1  u8
-0027E5 SaveBlock1.tvShows[].battleUpdate.language size 1  u8
-0027E6 SaveBlock1.tvShows[].battleUpdate.linkOpponentLanguage size 1  u8
-0027CC SaveBlock1.tvShows[].fanClubSpecial size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].fanClubSpecial.kind size 1  u8
-0027CD SaveBlock1.tvShows[].fanClubSpecial.active size 1  bool8
-0027CE SaveBlock1.tvShows[].fanClubSpecial.playerName size 8  u8[8]
-0027D6 SaveBlock1.tvShows[].fanClubSpecial.idLo size 1  u8
-0027D7 SaveBlock1.tvShows[].fanClubSpecial.idHi size 1  u8
-0027D8 SaveBlock1.tvShows[].fanClubSpecial.idolName size 8  u8[8]
-0027E0 SaveBlock1.tvShows[].fanClubSpecial.words size 2  u16[1]
-0027E2 SaveBlock1.tvShows[].fanClubSpecial.score size 1  u8
-0027E3 SaveBlock1.tvShows[].fanClubSpecial.language size 1  u8
-0027E4 SaveBlock1.tvShows[].fanClubSpecial.idolNameLanguage size 1  u8
-0027CC SaveBlock1.tvShows[].contestLady size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].contestLady.kind size 1  u8
-0027CD SaveBlock1.tvShows[].contestLady.active size 1  bool8
-0027CE SaveBlock1.tvShows[].contestLady.playerName size 8  u8[8]
-0027D6 SaveBlock1.tvShows[].contestLady.contestCategory size 1  u8
-0027D7 SaveBlock1.tvShows[].contestLady.nickname size 11  u8[11]
-0027E2 SaveBlock1.tvShows[].contestLady.pokeblockState size 1  u8
-0027E3 SaveBlock1.tvShows[].contestLady.language size 1  u8
-0027E4 SaveBlock1.tvShows[].contestLady.pokemonNameLanguage size 1  u8
-0027CC SaveBlock1.tvShows[].pokemonToday size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].pokemonToday.kind size 1  u8
-0027CD SaveBlock1.tvShows[].pokemonToday.active size 1  bool8
-0027CE SaveBlock1.tvShows[].pokemonToday.language size 1  u8
-0027CF SaveBlock1.tvShows[].pokemonToday.language2 size 1  u8
-0027D0 SaveBlock1.tvShows[].pokemonToday.nickname size 11  u8[11]
-0027DB SaveBlock1.tvShows[].pokemonToday.ball size 1  u8
-0027DC SaveBlock1.tvShows[].pokemonToday.species size 2  enum Species
-0027DE SaveBlock1.tvShows[].pokemonToday.nBallsUsed size 1  u8
-0027DF SaveBlock1.tvShows[].pokemonToday.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].smartshopperShow size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].smartshopperShow.kind size 1  u8
-0027CD SaveBlock1.tvShows[].smartshopperShow.active size 1  bool8
-0027CE SaveBlock1.tvShows[].smartshopperShow.priceReduced size 1  u8
-0027CF SaveBlock1.tvShows[].smartshopperShow.language size 1  u8
-0027D0 SaveBlock1.tvShows[].smartshopperShow.filler_04 size 2  u8[2]
-0027D2 SaveBlock1.tvShows[].smartshopperShow.itemIds size 6  enum Item[3]
-0027D8 SaveBlock1.tvShows[].smartshopperShow.itemAmounts size 6  u16[3]
-0027DE SaveBlock1.tvShows[].smartshopperShow.shopLocation size 1  mapsec_u8_t
-0027DF SaveBlock1.tvShows[].smartshopperShow.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].pokemonTodayFailed size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].pokemonTodayFailed.kind size 1  u8
-0027CD SaveBlock1.tvShows[].pokemonTodayFailed.active size 1  bool8
-0027CE SaveBlock1.tvShows[].pokemonTodayFailed.language size 1  u8
-0027CF SaveBlock1.tvShows[].pokemonTodayFailed.filler_03 size 9  u8[9]
-0027D8 SaveBlock1.tvShows[].pokemonTodayFailed.species size 2  enum Species
-0027DA SaveBlock1.tvShows[].pokemonTodayFailed.species2 size 2  enum Species
-0027DC SaveBlock1.tvShows[].pokemonTodayFailed.nBallsUsed size 1  u8
-0027DD SaveBlock1.tvShows[].pokemonTodayFailed.outcome size 1  u8
-0027DE SaveBlock1.tvShows[].pokemonTodayFailed.location size 1  mapsec_u8_t
-0027DF SaveBlock1.tvShows[].pokemonTodayFailed.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].pokemonAngler size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].pokemonAngler.kind size 1  u8
-0027CD SaveBlock1.tvShows[].pokemonAngler.active size 1  bool8
-0027CE SaveBlock1.tvShows[].pokemonAngler.nBites size 1  u8
-0027CF SaveBlock1.tvShows[].pokemonAngler.nFails size 1  u8
-0027D0 SaveBlock1.tvShows[].pokemonAngler.species size 2  enum Species
-0027D2 SaveBlock1.tvShows[].pokemonAngler.language size 1  u8
-0027D3 SaveBlock1.tvShows[].pokemonAngler.filler_07 size 12  u8[12]
-0027DF SaveBlock1.tvShows[].pokemonAngler.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].worldOfMasters size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].worldOfMasters.kind size 1  u8
-0027CD SaveBlock1.tvShows[].worldOfMasters.active size 1  bool8
-0027CE SaveBlock1.tvShows[].worldOfMasters.numPokeCaught size 2  u16
-0027D0 SaveBlock1.tvShows[].worldOfMasters.caughtPoke size 2  u16
-0027D2 SaveBlock1.tvShows[].worldOfMasters.steps size 2  u16
-0027D4 SaveBlock1.tvShows[].worldOfMasters.species size 2  enum Species
-0027D6 SaveBlock1.tvShows[].worldOfMasters.location size 1  mapsec_u8_t
-0027D7 SaveBlock1.tvShows[].worldOfMasters.language size 1  u8
-0027D8 SaveBlock1.tvShows[].worldOfMasters.filler_0C size 7  u8[7]
-0027DF SaveBlock1.tvShows[].worldOfMasters.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].rivalTrainer size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].rivalTrainer.kind size 1  u8
-0027CD SaveBlock1.tvShows[].rivalTrainer.active size 1  bool8
-0027CE SaveBlock1.tvShows[].rivalTrainer.dexCount size 2  u16
-0027D0 SaveBlock1.tvShows[].rivalTrainer.badgeCount size 1  u8
-0027D1 SaveBlock1.tvShows[].rivalTrainer.nSilverSymbols size 1  u8
-0027D2 SaveBlock1.tvShows[].rivalTrainer.nGoldSymbols size 1  u8
-0027D3 SaveBlock1.tvShows[].rivalTrainer.location size 1  mapsec_u8_t
-0027D4 SaveBlock1.tvShows[].rivalTrainer.battlePoints size 2  u16
-0027D6 SaveBlock1.tvShows[].rivalTrainer.mapLayoutId size 2  u16
-0027D8 SaveBlock1.tvShows[].rivalTrainer.language size 1  u8
-0027D9 SaveBlock1.tvShows[].rivalTrainer.filler_0D size 6  u8[6]
-0027DF SaveBlock1.tvShows[].rivalTrainer.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].trendWatcher size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].trendWatcher.kind size 1  u8
-0027CD SaveBlock1.tvShows[].trendWatcher.active size 1  bool8
-0027CE SaveBlock1.tvShows[].trendWatcher.filler_02 size 2  u8[2]
-0027D0 SaveBlock1.tvShows[].trendWatcher.words size 4  u16[2]
-0027D4 SaveBlock1.tvShows[].trendWatcher.gender size 1  u8
-0027D5 SaveBlock1.tvShows[].trendWatcher.language size 1  u8
-0027D6 SaveBlock1.tvShows[].trendWatcher.filler_0a size 9  u8[9]
-0027DF SaveBlock1.tvShows[].trendWatcher.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].treasureInvestigators size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].treasureInvestigators.kind size 1  u8
-0027CD SaveBlock1.tvShows[].treasureInvestigators.active size 1  bool8
-0027CE SaveBlock1.tvShows[].treasureInvestigators.item size 2  enum Item
-0027D0 SaveBlock1.tvShows[].treasureInvestigators.location size 1  mapsec_u8_t
-0027D1 SaveBlock1.tvShows[].treasureInvestigators.language size 1  u8
-0027D2 SaveBlock1.tvShows[].treasureInvestigators.mapLayoutId size 2  u16
-0027D4 SaveBlock1.tvShows[].treasureInvestigators.filler_08 size 11  u8[11]
-0027DF SaveBlock1.tvShows[].treasureInvestigators.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].findThatGamer size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].findThatGamer.kind size 1  u8
-0027CD SaveBlock1.tvShows[].findThatGamer.active size 1  bool8
-0027CE SaveBlock1.tvShows[].findThatGamer.won size 1  u8
-0027CF SaveBlock1.tvShows[].findThatGamer.whichGame size 1  u8
-0027D0 SaveBlock1.tvShows[].findThatGamer.nCoins size 2  u16
-0027D2 SaveBlock1.tvShows[].findThatGamer.filler_06 size 2  u8[2]
-0027D4 SaveBlock1.tvShows[].findThatGamer.language size 1  u8
-0027D5 SaveBlock1.tvShows[].findThatGamer.filler_09 size 10  u8[10]
-0027DF SaveBlock1.tvShows[].findThatGamer.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].breakingNews size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].breakingNews.kind size 1  u8
-0027CD SaveBlock1.tvShows[].breakingNews.active size 1  bool8
-0027CE SaveBlock1.tvShows[].breakingNews.lastOpponentSpecies size 2  enum Species
-0027D0 SaveBlock1.tvShows[].breakingNews.location size 1  mapsec_u8_t
-0027D1 SaveBlock1.tvShows[].breakingNews.outcome size 1  u8
-0027D2 SaveBlock1.tvShows[].breakingNews.caughtMonBall size 2  u16
-0027D4 SaveBlock1.tvShows[].breakingNews.balls size 2  u16
-0027D6 SaveBlock1.tvShows[].breakingNews.poke1Species size 2  enum Species
-0027D8 SaveBlock1.tvShows[].breakingNews.lastUsedMove size 2  u16
-0027DA SaveBlock1.tvShows[].breakingNews.language size 1  u8
-0027DB SaveBlock1.tvShows[].breakingNews.filler_0f size 4  u8[4]
-0027DF SaveBlock1.tvShows[].breakingNews.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].secretBaseVisit size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].secretBaseVisit.kind size 1  u8
-0027CD SaveBlock1.tvShows[].secretBaseVisit.active size 1  bool8
-0027CE SaveBlock1.tvShows[].secretBaseVisit.avgLevel size 1  u8
-0027CF SaveBlock1.tvShows[].secretBaseVisit.numDecorations size 1  u8
-0027D0 SaveBlock1.tvShows[].secretBaseVisit.decorations size 4  u8[4]
-0027D4 SaveBlock1.tvShows[].secretBaseVisit.species size 2  enum Species
-0027D6 SaveBlock1.tvShows[].secretBaseVisit.move size 2  enum Move
-0027D8 SaveBlock1.tvShows[].secretBaseVisit.language size 1  u8
-0027D9 SaveBlock1.tvShows[].secretBaseVisit.filler_0d size 6  u8[6]
-0027DF SaveBlock1.tvShows[].secretBaseVisit.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].lottoWinner size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].lottoWinner.kind size 1  u8
-0027CD SaveBlock1.tvShows[].lottoWinner.active size 1  bool8
-0027CE SaveBlock1.tvShows[].lottoWinner.item size 2  enum Item
-0027D0 SaveBlock1.tvShows[].lottoWinner.whichPrize size 1  u8
-0027D1 SaveBlock1.tvShows[].lottoWinner.language size 1  u8
-0027D2 SaveBlock1.tvShows[].lottoWinner.filler_06 size 13  u8[13]
-0027DF SaveBlock1.tvShows[].lottoWinner.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].battleSeminar size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].battleSeminar.kind size 1  u8
-0027CD SaveBlock1.tvShows[].battleSeminar.active size 1  bool8
-0027CE SaveBlock1.tvShows[].battleSeminar.move size 2  enum Move
-0027D0 SaveBlock1.tvShows[].battleSeminar.foeSpecies size 2  enum Species
-0027D2 SaveBlock1.tvShows[].battleSeminar.species size 2  enum Species
-0027D4 SaveBlock1.tvShows[].battleSeminar.otherMoves size 6  u16[3]
-0027DA SaveBlock1.tvShows[].battleSeminar.betterMove size 2  u16
-0027DC SaveBlock1.tvShows[].battleSeminar.nOtherMoves size 1  u8
-0027DD SaveBlock1.tvShows[].battleSeminar.language size 1  u8
-0027DE SaveBlock1.tvShows[].battleSeminar.filler_12 size 1  u8[1]
-0027DF SaveBlock1.tvShows[].battleSeminar.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].trainerFanClub size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].trainerFanClub.kind size 1  u8
-0027CD SaveBlock1.tvShows[].trainerFanClub.active size 1  bool8
-0027CE SaveBlock1.tvShows[].trainerFanClub.filler_02 size 2  u8[2]
-0027D0 SaveBlock1.tvShows[].trainerFanClub.words size 4  u16[2]
-0027D4 SaveBlock1.tvShows[].trainerFanClub.language size 1  u8
-0027D5 SaveBlock1.tvShows[].trainerFanClub.filler_09 size 10  u8[10]
-0027DF SaveBlock1.tvShows[].trainerFanClub.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].cuties size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].cuties.kind size 1  u8
-0027CD SaveBlock1.tvShows[].cuties.active size 1  bool8
-0027CE SaveBlock1.tvShows[].cuties.nRibbons size 1  u8
-0027CF SaveBlock1.tvShows[].cuties.selectedRibbon size 1  u8
-0027D0 SaveBlock1.tvShows[].cuties.nickname size 11  u8[11]
-0027DB SaveBlock1.tvShows[].cuties.language size 1  u8
-0027DC SaveBlock1.tvShows[].cuties.pokemonNameLanguage size 1  u8
-0027DD SaveBlock1.tvShows[].cuties.filler_12 size 2  u8[2]
-0027DF SaveBlock1.tvShows[].cuties.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].frontier size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].frontier.kind size 1  u8
-0027CD SaveBlock1.tvShows[].frontier.active size 1  bool8
-0027CE SaveBlock1.tvShows[].frontier.winStreak size 2  u16
-0027D0 SaveBlock1.tvShows[].frontier.species1 size 2  enum Species
-0027D2 SaveBlock1.tvShows[].frontier.species2 size 2  enum Species
-0027D4 SaveBlock1.tvShows[].frontier.species3 size 2  enum Species
-0027D6 SaveBlock1.tvShows[].frontier.species4 size 2  enum Species
-0027D8 SaveBlock1.tvShows[].frontier.language size 1  u8
-0027D9 SaveBlock1.tvShows[].frontier.facilityAndMode size 1  u8
-0027DA SaveBlock1.tvShows[].frontier.filler_0e size 5  u8[5]
-0027DF SaveBlock1.tvShows[].frontier.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].numberOne size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].numberOne.kind size 1  u8
-0027CD SaveBlock1.tvShows[].numberOne.active size 1  bool8
-0027CE SaveBlock1.tvShows[].numberOne.count size 2  u16
-0027D0 SaveBlock1.tvShows[].numberOne.actionIdx size 1  u8
-0027D1 SaveBlock1.tvShows[].numberOne.language size 1  u8
-0027D2 SaveBlock1.tvShows[].numberOne.filler_06 size 13  u8[13]
-0027DF SaveBlock1.tvShows[].numberOne.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].secretBaseSecrets size 32  struct <anon>
-0027CC SaveBlock1.tvShows[].secretBaseSecrets.kind size 1  u8
-0027CD SaveBlock1.tvShows[].secretBaseSecrets.active size 1  bool8
-0027CE SaveBlock1.tvShows[].secretBaseSecrets.stepsInBase size 2  u16
-0027D0 SaveBlock1.tvShows[].secretBaseSecrets.baseOwnersName size 8  u8[8]
-0027D8 SaveBlock1.tvShows[].secretBaseSecrets.flags size 4  u32
-0027DC SaveBlock1.tvShows[].secretBaseSecrets.item size 2  enum Item
-0027DE SaveBlock1.tvShows[].secretBaseSecrets.savedState size 1  u8
-0027DF SaveBlock1.tvShows[].secretBaseSecrets.playerName size 8  u8[8]
-0027E7 SaveBlock1.tvShows[].secretBaseSecrets.language size 1  u8
-0027E8 SaveBlock1.tvShows[].secretBaseSecrets.baseOwnersNameLanguage size 1  u8
-0027CC SaveBlock1.tvShows[].safariFanClub size 28  struct <anon>
-0027CC SaveBlock1.tvShows[].safariFanClub.kind size 1  u8
-0027CD SaveBlock1.tvShows[].safariFanClub.active size 1  bool8
-0027CE SaveBlock1.tvShows[].safariFanClub.monsCaught size 1  u8
-0027CF SaveBlock1.tvShows[].safariFanClub.pokeblocksUsed size 1  u8
-0027D0 SaveBlock1.tvShows[].safariFanClub.language size 1  u8
-0027D1 SaveBlock1.tvShows[].safariFanClub.filler_05 size 14  u8[14]
-0027DF SaveBlock1.tvShows[].safariFanClub.playerName size 8  u8[8]
-0027CC SaveBlock1.tvShows[].massOutbreak size 32  struct <anon>
-0027CC SaveBlock1.tvShows[].massOutbreak.kind size 1  u8
-0027CD SaveBlock1.tvShows[].massOutbreak.active size 1  bool8
-0027CE SaveBlock1.tvShows[].massOutbreak.unused1 size 1  u8
-0027CF SaveBlock1.tvShows[].massOutbreak.unused3 size 1  u8
-0027D0 SaveBlock1.tvShows[].massOutbreak.moves size 8  enum Move[4]
-0027D8 SaveBlock1.tvShows[].massOutbreak.species size 2  enum Species
-0027DC SaveBlock1.tvShows[].massOutbreak.outbreakIndex size 4  enum MassOutbreakIndex
-0027E0 SaveBlock1.tvShows[].massOutbreak.unused2 size 1  u8
-0027E1 SaveBlock1.tvShows[].massOutbreak.locationMapNum size 1  u8
-0027E2 SaveBlock1.tvShows[].massOutbreak.locationMapGroup size 1  u8
-0027E3 SaveBlock1.tvShows[].massOutbreak.unused4 size 1  u8
-0027E4 SaveBlock1.tvShows[].massOutbreak.probability size 1  u8
-0027E5 SaveBlock1.tvShows[].massOutbreak.level size 1  u8
-0027E6 SaveBlock1.tvShows[].massOutbreak.unused5 size 1  u8
-0027E8 SaveBlock1.tvShows[].massOutbreak.daysBeforeOutbreak size 2  u16
-0027EA SaveBlock1.tvShows[].massOutbreak.language size 1  u8
-002B50 SaveBlock1.pokeNews size 64  PokeNews[16]
-002B50 SaveBlock1.pokeNews[].kind size 1  u8
-002B51 SaveBlock1.pokeNews[].state size 1  u8
-002B52 SaveBlock1.pokeNews[].dayCountdown size 2  u16
-002B90 SaveBlock1.outbreakPokemonSpecies size 2  enum Species
-002B92 SaveBlock1.outbreakLocationMapNum size 1  u8
-002B93 SaveBlock1.outbreakLocationMapGroup size 1  u8
-002B94 SaveBlock1.outbreakPokemonLevel size 1  u8
-002B95 SaveBlock1.outbreakUnused1 size 1  u8
-002B96 SaveBlock1.outbreakUnused2 size 2  u16
-002B98 SaveBlock1.outbreakPokemonMoves size 8  u16[4]
-002BA0 SaveBlock1.outbreakUnused3 size 1  u8
-002BA1 SaveBlock1.outbreakPokemonProbability size 1  u8
-002BA2 SaveBlock1.outbreakDaysLeft size 2  u16
-002BA4 SaveBlock1.gabbyAndTyData size 12  struct GabbyAndTyData
-002BA4 SaveBlock1.gabbyAndTyData.mon1 size 2  u16
-002BA6 SaveBlock1.gabbyAndTyData.mon2 size 2  u16
-002BA8 SaveBlock1.gabbyAndTyData.lastMove size 2  u16
-002BAA SaveBlock1.gabbyAndTyData.quote size 2  u16[1]
-002BAC SaveBlock1.gabbyAndTyData.mapnum size 1  mapsec_u8_t
-002BAD SaveBlock1.gabbyAndTyData.battleNum size 1  u8
-002BAE SaveBlock1.gabbyAndTyData.battleTookMoreThanOneTurn size 1 bit 0 width 1  u8
-002BAE SaveBlock1.gabbyAndTyData.playerLostAMon size 1 bit 1 width 1  u8
-002BAE SaveBlock1.gabbyAndTyData.playerUsedHealingItem size 1 bit 2 width 1  u8
-002BAE SaveBlock1.gabbyAndTyData.playerThrewABall size 1 bit 3 width 1  u8
-002BAE SaveBlock1.gabbyAndTyData.onAir size 1 bit 4 width 1  u8
-002BAE SaveBlock1.gabbyAndTyData.valA_5 size 1 bit 5 width 3  u8
-002BAF SaveBlock1.gabbyAndTyData.battleTookMoreThanOneTurn2 size 1 bit 0 width 1  u8
-002BAF SaveBlock1.gabbyAndTyData.playerLostAMon2 size 1 bit 1 width 1  u8
-002BAF SaveBlock1.gabbyAndTyData.playerUsedHealingItem2 size 1 bit 2 width 1  u8
-002BAF SaveBlock1.gabbyAndTyData.playerThrewABall2 size 1 bit 3 width 1  u8
-002BAF SaveBlock1.gabbyAndTyData.valB_4 size 1 bit 4 width 4  u8
-002BB0 SaveBlock1.easyChatProfile size 12  u16[6]
-002BBC SaveBlock1.easyChatBattleStart size 12  u16[6]
-002BC8 SaveBlock1.easyChatBattleWon size 12  u16[6]
-002BD4 SaveBlock1.easyChatBattleLost size 12  u16[6]
-002BE0 SaveBlock1.mail size 576  struct Mail[16]
-002BE0 SaveBlock1.mail[].words size 18  u16[9]
-002BF2 SaveBlock1.mail[].playerName size 8  u8[8]
-002BFA SaveBlock1.mail[].trainerId size 4  u8[4]
-002BFE SaveBlock1.mail[].species size 2  enum Species
-002C00 SaveBlock1.mail[].itemId size 2  enum Item
-002E20 SaveBlock1.unlockedTrendySayings size 5  u8[5]
-002E28 SaveBlock1.oldMan size 64  OldMan
-002E28 SaveBlock1.oldMan.common size 4  struct MauvilleManCommon
-002E28 SaveBlock1.oldMan.common.id size 1  u8
-002E28 SaveBlock1.oldMan.bard size 44  struct MauvilleManBard
-002E28 SaveBlock1.oldMan.bard.id size 1  u8
-002E2A SaveBlock1.oldMan.bard.songLyrics size 12  u16[6]
-002E36 SaveBlock1.oldMan.bard.newSongLyrics size 12  u16[6]
-002E42 SaveBlock1.oldMan.bard.playerName size 8  u8[8]
-002E4A SaveBlock1.oldMan.bard.filler_2DB6 size 3  u8[3]
-002E4D SaveBlock1.oldMan.bard.playerTrainerId size 4  u8[4]
-002E51 SaveBlock1.oldMan.bard.hasChangedSong size 1  bool8
-002E52 SaveBlock1.oldMan.bard.language size 1  u8
-002E28 SaveBlock1.oldMan.giddy size 36  struct MauvilleManGiddy
-002E28 SaveBlock1.oldMan.giddy.id size 1  u8
-002E29 SaveBlock1.oldMan.giddy.taleCounter size 1  u8
-002E2A SaveBlock1.oldMan.giddy.questionNum size 1  u8
-002E2C SaveBlock1.oldMan.giddy.randomWords size 20  u16[10]
-002E40 SaveBlock1.oldMan.giddy.questionList size 8  u8[8]
-002E48 SaveBlock1.oldMan.giddy.language size 1  u8
-002E28 SaveBlock1.oldMan.hipster size 4  struct MauvilleManHipster
-002E28 SaveBlock1.oldMan.hipster.id size 1  u8
-002E29 SaveBlock1.oldMan.hipster.taughtWord size 1  bool8
-002E2A SaveBlock1.oldMan.hipster.language size 1  u8
-002E28 SaveBlock1.oldMan.trader size 56  struct MauvilleOldManTrader
-002E28 SaveBlock1.oldMan.trader.id size 1  u8
-002E29 SaveBlock1.oldMan.trader.decorations size 4  u8[4]
-002E2D SaveBlock1.oldMan.trader.playerNames size 44  u8[4][11]
-002E59 SaveBlock1.oldMan.trader.alreadyTraded size 1  u8
-002E5A SaveBlock1.oldMan.trader.language size 4  u8[4]
-002E28 SaveBlock1.oldMan.storyteller size 56  struct MauvilleManStoryteller
-002E28 SaveBlock1.oldMan.storyteller.id size 1  u8
-002E29 SaveBlock1.oldMan.storyteller.alreadyRecorded size 1  bool8
-002E2A SaveBlock1.oldMan.storyteller.filler2 size 2  u8[2]
-002E2C SaveBlock1.oldMan.storyteller.gameStatIDs size 4  u8[4]
-002E30 SaveBlock1.oldMan.storyteller.trainerNames size 28  u8[4][7]
-002E4C SaveBlock1.oldMan.storyteller.statValues size 16  u8[4][4]
-002E5C SaveBlock1.oldMan.storyteller.language size 4  u8[4]
-002E28 SaveBlock1.oldMan.filler size 64  u8[64]
-002E68 SaveBlock1.dewfordTrends size 40  struct DewfordTrend[5]
-002E68 SaveBlock1.dewfordTrends[].trendiness size 2 bit 0 width 7  u16
-002E68 SaveBlock1.dewfordTrends[].maxTrendiness size 2 bit 7 width 7  u16
-002E69 SaveBlock1.dewfordTrends[].gainingTrendiness size 2 bit 6 width 1  u16
-002E6A SaveBlock1.dewfordTrends[].rand size 2  u16
-002E6C SaveBlock1.dewfordTrends[].words size 4  u16[2]
-002E90 SaveBlock1.contestWinners size 416  struct ContestWinner[13]
-002E90 SaveBlock1.contestWinners[].personality size 4  u32
-002E94 SaveBlock1.contestWinners[].trainerId size 4  u32
-002E98 SaveBlock1.contestWinners[].species size 2  enum Species
-002E9A SaveBlock1.contestWinners[].contestCategory size 1  u8
-002E9B SaveBlock1.contestWinners[].monName size 11  u8[11]
-002EA6 SaveBlock1.contestWinners[].trainerName size 8  u8[8]
-002EAE SaveBlock1.contestWinners[].contestRank size 1 bit 0 width 7  u8
-002EAE SaveBlock1.contestWinners[].isShiny size 1 bit 7 width 1  bool8
-003030 SaveBlock1.daycare size 288  struct DayCare
-003030 SaveBlock1.daycare.mons size 280  struct DaycareMon[2]
-003030 SaveBlock1.daycare.mons[].mon size 80  struct BoxPokemon
-003030 SaveBlock1.daycare.mons[].mon.personality size 4  u32
-003034 SaveBlock1.daycare.mons[].mon.otId size 4  u32
-003038 SaveBlock1.daycare.mons[].mon.nickname size 10  u8[10]
-003042 SaveBlock1.daycare.mons[].mon.language size 1 bit 0 width 3  u8
-003042 SaveBlock1.daycare.mons[].mon.hiddenNatureModifier size 1 bit 3 width 5  u8
-003043 SaveBlock1.daycare.mons[].mon.isBadEgg size 1 bit 0 width 1  u8
-003043 SaveBlock1.daycare.mons[].mon.hasSpecies size 1 bit 1 width 1  u8
-003043 SaveBlock1.daycare.mons[].mon.isEgg size 1 bit 2 width 1  u8
-003043 SaveBlock1.daycare.mons[].mon.blockBoxRS size 1 bit 3 width 1  u8
-003043 SaveBlock1.daycare.mons[].mon.daysSinceFormChange size 1 bit 4 width 3  u8
-003043 SaveBlock1.daycare.mons[].mon.unused_13 size 1 bit 7 width 1  u8
-003044 SaveBlock1.daycare.mons[].mon.otName size 7  u8[7]
-00304B SaveBlock1.daycare.mons[].mon.markings size 1 bit 0 width 4  u8
-00304B SaveBlock1.daycare.mons[].mon.compressedStatus size 1 bit 4 width 4  u8
-00304C SaveBlock1.daycare.mons[].mon.checksum size 2  u16
-00304E SaveBlock1.daycare.mons[].mon.hpLost size 2 bit 0 width 14  u16
-00304F SaveBlock1.daycare.mons[].mon.shinyModifier size 2 bit 6 width 1  u16
-00304F SaveBlock1.daycare.mons[].mon.unused_1E size 2 bit 7 width 1  u16
-003050 SaveBlock1.daycare.mons[].mon.secure size 48  union <anon>
-003050 SaveBlock1.daycare.mons[].mon.secure.raw size 48  u32[12]
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs size 48  union PokemonSubstruct[4]
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0 size 12  struct PokemonSubstruct0
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.species size 2 bit 0 width 11  enum Species
-003051 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.teraType size 1 bit 3 width 5  enum Type
-003052 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.heldItem size 2 bit 0 width 10  enum Item
-003053 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.ashenAbilityLo size 2 bit 2 width 6  u16
-003054 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.experience size 4 bit 0 width 21  u32
-003056 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.nickname11 size 4 bit 5 width 8  u32
-003057 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.ashenAbilityHi size 4 bit 5 width 3  u32
-003058 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.ppBonuses size 1  u8
-003059 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.friendship size 1  u8
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.pokeball size 2 bit 0 width 6  u16
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.nickname12 size 2 bit 6 width 8  u16
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.unused_0A size 2 bit 6 width 2  u16
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1 size 12  struct PokemonSubstruct1
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.move1 size 2 bit 0 width 11  enum Move
-003051 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.evolutionTracker1 size 2 bit 3 width 5  u16
-003052 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.move2 size 2 bit 0 width 11  enum Move
-003053 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.evolutionTracker2 size 2 bit 3 width 5  u16
-003054 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.move3 size 2 bit 0 width 11  enum Move
-003055 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.unused_04 size 2 bit 3 width 5  u16
-003056 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.move4 size 2 bit 0 width 11  enum Move
-003057 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.unused_06 size 2 bit 3 width 3  u16
-003057 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedHP size 2 bit 6 width 1  u16
-003057 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedAttack size 2 bit 7 width 1  u16
-003058 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.pp1 size 1 bit 0 width 7  u8
-003058 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedDefense size 1 bit 7 width 1  u8
-003059 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.pp2 size 1 bit 0 width 7  u8
-003059 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedSpeed size 1 bit 7 width 1  u8
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.pp3 size 1 bit 0 width 7  u8
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedSpAttack size 1 bit 7 width 1  u8
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.pp4 size 1 bit 0 width 7  u8
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedSpDefense size 1 bit 7 width 1  u8
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2 size 12  struct PokemonSubstruct2
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.hpEV size 1  u8
-003051 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.attackEV size 1  u8
-003052 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.defenseEV size 1  u8
-003053 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.speedEV size 1  u8
-003054 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.spAttackEV size 1  u8
-003055 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.spDefenseEV size 1  u8
-003056 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.cool size 1  u8
-003057 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.beauty size 1  u8
-003058 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.cute size 1  u8
-003059 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.smart size 1  u8
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.tough size 1  u8
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.sheen size 1  u8
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3 size 12  struct PokemonSubstruct3
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.pokerus size 1  u8
-003051 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.metLocation size 1  u8
-003052 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.metLevel size 2 bit 0 width 7  u16
-003052 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.metGame size 2 bit 7 width 4  u16
-003053 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.dynamaxLevel size 2 bit 3 width 4  u16
-003053 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.otGender size 2 bit 7 width 1  u16
-003054 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.hpIV size 4 bit 0 width 5  u32
-003054 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.attackIV size 4 bit 5 width 5  u32
-003055 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.defenseIV size 4 bit 2 width 5  u32
-003055 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.speedIV size 4 bit 7 width 5  u32
-003056 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.spAttackIV size 4 bit 4 width 5  u32
-003057 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.spDefenseIV size 4 bit 1 width 5  u32
-003057 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.isEgg size 4 bit 6 width 1  u32
-003057 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.gigantamaxFactor size 4 bit 7 width 1  u32
-003058 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.coolRibbon size 4 bit 0 width 3  u32
-003058 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.beautyRibbon size 4 bit 3 width 3  u32
-003058 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.cuteRibbon size 4 bit 6 width 3  u32
-003059 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.smartRibbon size 4 bit 1 width 3  u32
-003059 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.toughRibbon size 4 bit 4 width 3  u32
-003059 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.championRibbon size 4 bit 7 width 1  u32
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.winningRibbon size 4 bit 0 width 1  u32
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.victoryRibbon size 4 bit 1 width 1  u32
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.artistRibbon size 4 bit 2 width 1  u32
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.effortRibbon size 4 bit 3 width 1  u32
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.marineRibbon size 4 bit 4 width 1  u32
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.landRibbon size 4 bit 5 width 1  u32
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.skyRibbon size 4 bit 6 width 1  u32
-00305A SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.countryRibbon size 4 bit 7 width 1  u32
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.nationalRibbon size 4 bit 0 width 1  u32
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.earthRibbon size 4 bit 1 width 1  u32
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.worldRibbon size 4 bit 2 width 1  u32
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.isShadow size 4 bit 3 width 1  u32
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.unused_0B size 4 bit 4 width 1  u32
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.abilityNum size 4 bit 5 width 2  u32
-00305B SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.modernFatefulEncounter size 4 bit 7 width 1  u32
-003050 SaveBlock1.daycare.mons[].mon.secure.substructs[].raw size 12  u16[6]
-003080 SaveBlock1.daycare.mons[].mail size 56  struct DaycareMail
-003080 SaveBlock1.daycare.mons[].mail.message size 36  struct Mail
-003080 SaveBlock1.daycare.mons[].mail.message.words size 18  u16[9]
-003092 SaveBlock1.daycare.mons[].mail.message.playerName size 8  u8[8]
-00309A SaveBlock1.daycare.mons[].mail.message.trainerId size 4  u8[4]
-00309E SaveBlock1.daycare.mons[].mail.message.species size 2  enum Species
-0030A0 SaveBlock1.daycare.mons[].mail.message.itemId size 2  enum Item
-0030A4 SaveBlock1.daycare.mons[].mail.otName size 8  u8[8]
-0030AC SaveBlock1.daycare.mons[].mail.monName size 11  u8[11]
-0030B7 SaveBlock1.daycare.mons[].mail.gameLanguage size 1 bit 0 width 4  u8
-0030B7 SaveBlock1.daycare.mons[].mail.monLanguage size 1 bit 4 width 4  u8
-0030B8 SaveBlock1.daycare.mons[].steps size 4  u32
-003148 SaveBlock1.daycare.offspringPersonality size 4  u32
-00314C SaveBlock1.daycare.stepCounter size 4  u32
-003150 SaveBlock1.linkBattleRecords size 88  struct LinkBattleRecords
-003150 SaveBlock1.linkBattleRecords.entries size 80  struct LinkBattleRecord[5]
-003150 SaveBlock1.linkBattleRecords.entries[].name size 8  u8[8]
-003158 SaveBlock1.linkBattleRecords.entries[].trainerId size 2  u16
-00315A SaveBlock1.linkBattleRecords.entries[].wins size 2  u16
-00315C SaveBlock1.linkBattleRecords.entries[].losses size 2  u16
-00315E SaveBlock1.linkBattleRecords.entries[].draws size 2  u16
-0031A0 SaveBlock1.linkBattleRecords.languages size 5  u8[5]
-0031A8 SaveBlock1.giftRibbons size 7  u8[7]
-0031AF SaveBlock1.padding size 4  u8[4]
-0031B3 SaveBlock1.externalEventData size 20  struct ExternalEventData
-0031B3 SaveBlock1.externalEventData.unknownExternalDataFields1 size 7  u8[7]
-0031BA SaveBlock1.externalEventData.unknownExternalDataFields2 size 4 bit 0 width 8  u32
-0031BB SaveBlock1.externalEventData.currentPokeCoupons size 4 bit 0 width 24  u32
-0031BE SaveBlock1.externalEventData.gotGoldPokeCouponTitleReward size 4 bit 0 width 1  u32
-0031BE SaveBlock1.externalEventData.gotSilverPokeCouponTitleReward size 4 bit 1 width 1  u32
-0031BE SaveBlock1.externalEventData.gotBronzePokeCouponTitleReward size 4 bit 2 width 1  u32
-0031BE SaveBlock1.externalEventData.receivedAgetoCelebi size 4 bit 3 width 1  u32
-0031BE SaveBlock1.externalEventData.unknownExternalDataFields3 size 4 bit 4 width 4  u32
-0031BF SaveBlock1.externalEventData.totalEarnedPokeCoupons size 4 bit 0 width 24  u32
-0031C2 SaveBlock1.externalEventData.unknownExternalDataFields4 size 5  u8[5]
-0031C7 SaveBlock1.externalEventFlags size 21  struct ExternalEventFlags
-0031C7 SaveBlock1.externalEventFlags.usedBoxRS size 1 bit 0 width 1  u8
-0031C7 SaveBlock1.externalEventFlags.boxRSEggsUnlocked size 1 bit 1 width 2  u8
-0031C8 SaveBlock1.externalEventFlags.unknownFlag1 size 1  u8
-0031C9 SaveBlock1.externalEventFlags.receivedGCNJirachi size 1  u8
-0031CA SaveBlock1.externalEventFlags.unknownFlag3 size 1  u8
-0031CB SaveBlock1.externalEventFlags.unknownFlag4 size 1  u8
-0031CC SaveBlock1.externalEventFlags.unknownFlag5 size 1  u8
-0031CD SaveBlock1.externalEventFlags.unknownFlag6 size 1  u8
-0031CE SaveBlock1.externalEventFlags.unknownFlag7 size 1  u8
-0031CF SaveBlock1.externalEventFlags.unknownFlag8 size 1  u8
-0031D0 SaveBlock1.externalEventFlags.unknownFlag9 size 1  u8
-0031D1 SaveBlock1.externalEventFlags.unknownFlag10 size 1  u8
-0031D2 SaveBlock1.externalEventFlags.unknownFlag11 size 1  u8
-0031D3 SaveBlock1.externalEventFlags.unknownFlag12 size 1  u8
-0031D4 SaveBlock1.externalEventFlags.unknownFlag13 size 1  u8
-0031D5 SaveBlock1.externalEventFlags.unknownFlag14 size 1  u8
-0031D6 SaveBlock1.externalEventFlags.unknownFlag15 size 1  u8
-0031D7 SaveBlock1.externalEventFlags.unknownFlag16 size 1  u8
-0031D8 SaveBlock1.externalEventFlags.unknownFlag17 size 1  u8
-0031D9 SaveBlock1.externalEventFlags.unknownFlag18 size 1  u8
-0031DA SaveBlock1.externalEventFlags.unknownFlag19 size 1  u8
-0031DB SaveBlock1.externalEventFlags.unknownFlag20 size 1  u8
-0031DC SaveBlock1.roamer size 28  struct Roamer[1]
-0031DC SaveBlock1.roamer[].ivs size 4  u32
-0031E0 SaveBlock1.roamer[].personality size 4  u32
-0031E4 SaveBlock1.roamer[].species size 2  enum Species
-0031E6 SaveBlock1.roamer[].hp size 2  u16
-0031E8 SaveBlock1.roamer[].level size 1  u8
-0031E9 SaveBlock1.roamer[].statusA size 1  u8
-0031EA SaveBlock1.roamer[].cool size 1  u8
-0031EB SaveBlock1.roamer[].beauty size 1  u8
-0031EC SaveBlock1.roamer[].cute size 1  u8
-0031ED SaveBlock1.roamer[].smart size 1  u8
-0031EE SaveBlock1.roamer[].tough size 1  u8
-0031EF SaveBlock1.roamer[].active size 1  bool8
-0031F0 SaveBlock1.roamer[].statusB size 1  u8
-0031F1 SaveBlock1.roamer[].shiny size 1  bool8
-0031F2 SaveBlock1.roamer[].filler size 6  u8[6]
-0031F8 SaveBlock1.enigmaBerry size 52  struct EnigmaBerry
-0031F8 SaveBlock1.enigmaBerry.berry size 28  struct EnigmaBerryInfo
-0031F8 SaveBlock1.enigmaBerry.berry.name size 7  u8[7]
-0031FF SaveBlock1.enigmaBerry.berry.firmness size 4 bit 0 width 4  enum BerryFirmness
-0031FF SaveBlock1.enigmaBerry.berry.color size 4 bit 4 width 4  enum BerryColor
-003200 SaveBlock1.enigmaBerry.berry.size size 2 bit 0 width 10  u16
-003201 SaveBlock1.enigmaBerry.berry.weedsBonus size 2 bit 2 width 3  u16
-003201 SaveBlock1.enigmaBerry.berry.pestsBonus size 2 bit 5 width 3  u16
-003202 SaveBlock1.enigmaBerry.berry.maxYield size 1  u8
-003203 SaveBlock1.enigmaBerry.berry.minYield size 1 bit 0 width 4  u8
-003203 SaveBlock1.enigmaBerry.berry.waterBonus size 1 bit 4 width 4  u8
-003204 SaveBlock1.enigmaBerry.berry.description1 size 4  u8*
-003208 SaveBlock1.enigmaBerry.berry.description2 size 4  u8*
-00320C SaveBlock1.enigmaBerry.berry.growthDuration size 1  u8
-00320D SaveBlock1.enigmaBerry.berry.spicy size 1  u8
-00320E SaveBlock1.enigmaBerry.berry.dry size 1  u8
-00320F SaveBlock1.enigmaBerry.berry.sweet size 1  u8
-003210 SaveBlock1.enigmaBerry.berry.bitter size 1  u8
-003211 SaveBlock1.enigmaBerry.berry.sour size 1  u8
-003212 SaveBlock1.enigmaBerry.berry.smoothness size 1  u8
-003213 SaveBlock1.enigmaBerry.berry.drainRate size 1  u8
-003214 SaveBlock1.enigmaBerry.itemEffect size 18  u8[18]
-003226 SaveBlock1.enigmaBerry.holdEffect size 4 bit 0 width 8  enum HoldEffect
-003227 SaveBlock1.enigmaBerry.holdEffectParam size 1  u8
-003228 SaveBlock1.enigmaBerry.checksum size 4  u32
-00322C SaveBlock1.mysteryGift size 876  struct MysteryGiftSave
-00322C SaveBlock1.mysteryGift.newsCrc size 4  u32
-003230 SaveBlock1.mysteryGift.news size 444  struct WonderNews
-003230 SaveBlock1.mysteryGift.news.id size 2  u16
-003232 SaveBlock1.mysteryGift.news.sendType size 1  u8
-003233 SaveBlock1.mysteryGift.news.bgType size 1  u8
-003234 SaveBlock1.mysteryGift.news.titleText size 40  u8[40]
-00325C SaveBlock1.mysteryGift.news.bodyText size 400  u8[10][40]
-0033EC SaveBlock1.mysteryGift.cardCrc size 4  u32
-0033F0 SaveBlock1.mysteryGift.card size 332  struct WonderCard
-0033F0 SaveBlock1.mysteryGift.card.flagId size 2  u16
-0033F2 SaveBlock1.mysteryGift.card.iconSpecies size 2  enum Species
-0033F4 SaveBlock1.mysteryGift.card.idNumber size 4  u32
-0033F8 SaveBlock1.mysteryGift.card.type size 1 bit 0 width 2  u8
-0033F8 SaveBlock1.mysteryGift.card.bgType size 1 bit 2 width 4  u8
-0033F8 SaveBlock1.mysteryGift.card.sendType size 1 bit 6 width 2  u8
-0033F9 SaveBlock1.mysteryGift.card.maxStamps size 1  u8
-0033FA SaveBlock1.mysteryGift.card.titleText size 40  u8[40]
-003422 SaveBlock1.mysteryGift.card.subtitleText size 40  u8[40]
-00344A SaveBlock1.mysteryGift.card.bodyText size 160  u8[4][40]
-0034EA SaveBlock1.mysteryGift.card.footerLine1Text size 40  u8[40]
-003512 SaveBlock1.mysteryGift.card.footerLine2Text size 40  u8[40]
-00353C SaveBlock1.mysteryGift.cardMetadataCrc size 4  u32
-003540 SaveBlock1.mysteryGift.cardMetadata size 36  struct WonderCardMetadata
-003540 SaveBlock1.mysteryGift.cardMetadata.battlesWon size 2  u16
-003542 SaveBlock1.mysteryGift.cardMetadata.battlesLost size 2  u16
-003544 SaveBlock1.mysteryGift.cardMetadata.numTrades size 2  u16
-003546 SaveBlock1.mysteryGift.cardMetadata.iconSpecies size 2  enum Species
-003548 SaveBlock1.mysteryGift.cardMetadata.stampData size 28  u16[2][7]
-003564 SaveBlock1.mysteryGift.questionnaireWords size 8  u16[4]
-00356C SaveBlock1.mysteryGift.newsMetadata size 4  struct WonderNewsMetadata
-00356C SaveBlock1.mysteryGift.newsMetadata.newsType size 1 bit 0 width 2  u8
-00356C SaveBlock1.mysteryGift.newsMetadata.sentRewardCounter size 1 bit 2 width 3  u8
-00356C SaveBlock1.mysteryGift.newsMetadata.rewardCounter size 1 bit 5 width 3  u8
-00356D SaveBlock1.mysteryGift.newsMetadata.berry size 1  u8
-003570 SaveBlock1.mysteryGift.trainerIds size 40  u32[2][5]
-003598 SaveBlock1.dexSeen size 129  u8[129]
-003619 SaveBlock1.dexCaught size 129  u8[129]
-00369C SaveBlock1.trainerHillTimes size 16  u32[4]
-0036AC SaveBlock1.ramScript size 1004  struct RamScript
-0036AC SaveBlock1.ramScript.checksum size 4  u32
-0036B0 SaveBlock1.ramScript.data size 1000  struct RamScriptData
-0036B0 SaveBlock1.ramScript.data.magic size 1  u8
-0036B1 SaveBlock1.ramScript.data.mapGroup size 1  u8
-0036B2 SaveBlock1.ramScript.data.mapNum size 1  u8
-0036B3 SaveBlock1.ramScript.data.localId size 1  u8
-0036B4 SaveBlock1.ramScript.data.script size 995  u8[995]
-003A98 SaveBlock1.recordMixingGift size 16  struct RecordMixingGift
-003A98 SaveBlock1.recordMixingGift.checksum size 4  int
-003A9C SaveBlock1.recordMixingGift.data size 12  struct RecordMixingGiftData
-003A9C SaveBlock1.recordMixingGift.data.unk0 size 1  u8
-003A9D SaveBlock1.recordMixingGift.data.quantity size 1  u8
-003A9E SaveBlock1.recordMixingGift.data.itemId size 2  enum Item
-003AA0 SaveBlock1.recordMixingGift.data.filler4 size 8  u8[8]
-003AA8 SaveBlock1.lilycoveLady size 64  LilycoveLady
-003AA8 SaveBlock1.lilycoveLady.quiz size 48  struct LilycoveLadyQuiz
-003AA8 SaveBlock1.lilycoveLady.quiz.id size 1  u8
-003AA9 SaveBlock1.lilycoveLady.quiz.state size 1  u8
-003AAA SaveBlock1.lilycoveLady.quiz.question size 18  u16[9]
-003ABC SaveBlock1.lilycoveLady.quiz.correctAnswer size 2  u16
-003ABE SaveBlock1.lilycoveLady.quiz.playerAnswer size 2  u16
-003AC0 SaveBlock1.lilycoveLady.quiz.playerName size 8  u8[8]
-003AC8 SaveBlock1.lilycoveLady.quiz.playerTrainerId size 8  u16[4]
-003AD0 SaveBlock1.lilycoveLady.quiz.prize size 2  u16
-003AD2 SaveBlock1.lilycoveLady.quiz.waitingForChallenger size 1  bool8
-003AD3 SaveBlock1.lilycoveLady.quiz.questionId size 1  u8
-003AD4 SaveBlock1.lilycoveLady.quiz.prevQuestionId size 1  u8
-003AD5 SaveBlock1.lilycoveLady.quiz.language size 1  u8
-003AA8 SaveBlock1.lilycoveLady.favor size 20  struct LilycoveLadyFavor
-003AA8 SaveBlock1.lilycoveLady.favor.id size 1  u8
-003AA9 SaveBlock1.lilycoveLady.favor.state size 1  u8
-003AAA SaveBlock1.lilycoveLady.favor.likedItem size 1  bool8
-003AAB SaveBlock1.lilycoveLady.favor.numItemsGiven size 1  u8
-003AAC SaveBlock1.lilycoveLady.favor.playerName size 8  u8[8]
-003AB4 SaveBlock1.lilycoveLady.favor.favorId size 1  u8
-003AB6 SaveBlock1.lilycoveLady.favor.itemId size 2  enum Item
-003AB8 SaveBlock1.lilycoveLady.favor.bestItem size 2  u16
-003ABA SaveBlock1.lilycoveLady.favor.language size 1  u8
-003AA8 SaveBlock1.lilycoveLady.contest size 16  struct LilycoveLadyContest
-003AA8 SaveBlock1.lilycoveLady.contest.id size 1  u8
-003AA9 SaveBlock1.lilycoveLady.contest.givenPokeblock size 1  bool8
-003AAA SaveBlock1.lilycoveLady.contest.numGoodPokeblocksGiven size 1  u8
-003AAB SaveBlock1.lilycoveLady.contest.numOtherPokeblocksGiven size 1  u8
-003AAC SaveBlock1.lilycoveLady.contest.playerName size 8  u8[8]
-003AB4 SaveBlock1.lilycoveLady.contest.maxSheen size 1  u8
-003AB5 SaveBlock1.lilycoveLady.contest.category size 1  u8
-003AB6 SaveBlock1.lilycoveLady.contest.language size 1  u8
-003AA8 SaveBlock1.lilycoveLady.id size 1  u8
-003AA8 SaveBlock1.lilycoveLady.filler size 64  u8[64]
-003AE8 SaveBlock1.trainerNameRecords size 240  struct TrainerNameRecord[20]
-003AE8 SaveBlock1.trainerNameRecords[].trainerId size 4  u32
-003AEC SaveBlock1.trainerNameRecords[].trainerName size 8  u8[8]
-003BD8 SaveBlock1.registeredTexts size 210  u8[10][21]
-003CAC SaveBlock1.trainerHill size 12  struct TrainerHillSave
-003CAC SaveBlock1.trainerHill.timer size 4  u32
-003CB0 SaveBlock1.trainerHill.bestTime size 4  u32
-003CB4 SaveBlock1.trainerHill.unk_3D6C size 1  u8
-003CB5 SaveBlock1.trainerHill.unused size 1  u8
-003CB6 SaveBlock1.trainerHill.receivedPrize size 2 bit 0 width 1  u16
-003CB6 SaveBlock1.trainerHill.checkedFinalTime size 2 bit 1 width 1  u16
-003CB6 SaveBlock1.trainerHill.spokeToOwner size 2 bit 2 width 1  u16
-003CB6 SaveBlock1.trainerHill.hasLost size 2 bit 3 width 1  u16
-003CB6 SaveBlock1.trainerHill.maybeECardScanDuringChallenge size 2 bit 4 width 1  u16
-003CB6 SaveBlock1.trainerHill.field_3D6E_0f size 2 bit 5 width 1  u16
-003CB6 SaveBlock1.trainerHill.mode size 2 bit 6 width 2  u16
-003CB8 SaveBlock1.waldaPhrase size 24  struct WaldaPhrase
-003CB8 SaveBlock1.waldaPhrase.colors size 4  u16[2]
-003CBC SaveBlock1.waldaPhrase.text size 16  u8[16]
-003CCC SaveBlock1.waldaPhrase.iconId size 1  u8
-003CCD SaveBlock1.waldaPhrase.patternId size 1  u8
-003CCE SaveBlock1.waldaPhrase.patternUnlocked size 1  bool8
+000650 SaveBlock1.bag.keyItems size 180  struct ItemSlot[45]
+000650 SaveBlock1.bag.keyItems[].itemId size 2  enum Item
+000652 SaveBlock1.bag.keyItems[].quantity size 2  u16
+000704 SaveBlock1.bag.pokeBalls size 120  struct ItemSlot[30]
+000704 SaveBlock1.bag.pokeBalls[].itemId size 2  enum Item
+000706 SaveBlock1.bag.pokeBalls[].quantity size 2  u16
+00077C SaveBlock1.bag.TMsHMs size 256  struct ItemSlot[64]
+00077C SaveBlock1.bag.TMsHMs[].itemId size 2  enum Item
+00077E SaveBlock1.bag.TMsHMs[].quantity size 2  u16
+00087C SaveBlock1.bag.berries size 184  struct ItemSlot[46]
+00087C SaveBlock1.bag.berries[].itemId size 2  enum Item
+00087E SaveBlock1.bag.berries[].quantity size 2  u16
+000934 SaveBlock1.pokeblocks size 320  struct Pokeblock[40]
+000934 SaveBlock1.pokeblocks[].color size 1  u8
+000935 SaveBlock1.pokeblocks[].spicy size 1  u8
+000936 SaveBlock1.pokeblocks[].dry size 1  u8
+000937 SaveBlock1.pokeblocks[].sweet size 1  u8
+000938 SaveBlock1.pokeblocks[].bitter size 1  u8
+000939 SaveBlock1.pokeblocks[].sour size 1  u8
+00093A SaveBlock1.pokeblocks[].feel size 1  u8
+000A74 SaveBlock1.filler1 size 52  u8[52]
+000AA8 SaveBlock1.berryBlenderRecords size 6  u16[3]
+000AAE SaveBlock1.unused_9C2 size 2  u8[2]
+000AB0 SaveBlock1.dailySeed size 4  u32
+000AB4 SaveBlock1.trainerRematchStepCounter size 2  u16
+000AB6 SaveBlock1.trainerRematches size 100  u8[100]
+000B1C SaveBlock1.objectEvents size 576  struct ObjectEvent[16]
+000B1C SaveBlock1.objectEvents[].active size 4 bit 0 width 1  u32
+000B1C SaveBlock1.objectEvents[].singleMovementActive size 4 bit 1 width 1  u32
+000B1C SaveBlock1.objectEvents[].triggerGroundEffectsOnMove size 4 bit 2 width 1  u32
+000B1C SaveBlock1.objectEvents[].triggerGroundEffectsOnStop size 4 bit 3 width 1  u32
+000B1C SaveBlock1.objectEvents[].disableCoveringGroundEffects size 4 bit 4 width 1  u32
+000B1C SaveBlock1.objectEvents[].landingJump size 4 bit 5 width 1  u32
+000B1C SaveBlock1.objectEvents[].heldMovementActive size 4 bit 6 width 1  u32
+000B1C SaveBlock1.objectEvents[].heldMovementFinished size 4 bit 7 width 1  u32
+000B1D SaveBlock1.objectEvents[].frozen size 4 bit 0 width 1  u32
+000B1D SaveBlock1.objectEvents[].facingDirectionLocked size 4 bit 1 width 1  u32
+000B1D SaveBlock1.objectEvents[].disableAnim size 4 bit 2 width 1  u32
+000B1D SaveBlock1.objectEvents[].enableAnim size 4 bit 3 width 1  u32
+000B1D SaveBlock1.objectEvents[].inanimate size 4 bit 4 width 1  u32
+000B1D SaveBlock1.objectEvents[].invisible size 4 bit 5 width 1  u32
+000B1D SaveBlock1.objectEvents[].offScreen size 4 bit 6 width 1  u32
+000B1D SaveBlock1.objectEvents[].trackedByCamera size 4 bit 7 width 1  u32
+000B1E SaveBlock1.objectEvents[].isPlayer size 4 bit 0 width 1  u32
+000B1E SaveBlock1.objectEvents[].hasReflection size 4 bit 1 width 1  u32
+000B1E SaveBlock1.objectEvents[].inShortGrass size 4 bit 2 width 1  u32
+000B1E SaveBlock1.objectEvents[].inShallowFlowingWater size 4 bit 3 width 1  u32
+000B1E SaveBlock1.objectEvents[].inSandPile size 4 bit 4 width 1  u32
+000B1E SaveBlock1.objectEvents[].inHotSprings size 4 bit 5 width 1  u32
+000B1E SaveBlock1.objectEvents[].noShadow size 4 bit 6 width 1  u32
+000B1E SaveBlock1.objectEvents[].spriteAnimPausedBackup size 4 bit 7 width 1  u32
+000B1F SaveBlock1.objectEvents[].spriteAffineAnimPausedBackup size 4 bit 0 width 1  u32
+000B1F SaveBlock1.objectEvents[].disableJumpLandingGroundEffect size 4 bit 1 width 1  u32
+000B1F SaveBlock1.objectEvents[].fixedPriority size 4 bit 2 width 1  u32
+000B1F SaveBlock1.objectEvents[].hideReflection size 4 bit 3 width 1  u32
+000B1F SaveBlock1.objectEvents[].shiny size 4 bit 4 width 1  u32
+000B1F SaveBlock1.objectEvents[].jumpDone size 4 bit 5 width 1  u32
+000B1F SaveBlock1.objectEvents[].disableFloorGroundEffects size 4 bit 6 width 1  u32
+000B1F SaveBlock1.objectEvents[].padding size 4 bit 7 width 1  u32
+000B20 SaveBlock1.objectEvents[].graphicsId size 2  u16
+000B22 SaveBlock1.objectEvents[].movementType size 1  u8
+000B23 SaveBlock1.objectEvents[].trainerType size 1  u8
+000B24 SaveBlock1.objectEvents[].localId size 1  u8
+000B25 SaveBlock1.objectEvents[].mapNum size 1  u8
+000B26 SaveBlock1.objectEvents[].mapGroup size 1  u8
+000B27 SaveBlock1.objectEvents[].currentElevation size 1 bit 0 width 4  u8
+000B27 SaveBlock1.objectEvents[].previousElevation size 1 bit 4 width 4  u8
+000B28 SaveBlock1.objectEvents[].initialCoords size 4  struct Coords16
+000B28 SaveBlock1.objectEvents[].initialCoords.x size 2  s16
+000B2A SaveBlock1.objectEvents[].initialCoords.y size 2  s16
+000B2C SaveBlock1.objectEvents[].currentCoords size 4  struct Coords16
+000B2C SaveBlock1.objectEvents[].currentCoords.x size 2  s16
+000B2E SaveBlock1.objectEvents[].currentCoords.y size 2  s16
+000B30 SaveBlock1.objectEvents[].previousCoords size 4  struct Coords16
+000B30 SaveBlock1.objectEvents[].previousCoords.x size 2  s16
+000B32 SaveBlock1.objectEvents[].previousCoords.y size 2  s16
+000B34 SaveBlock1.objectEvents[].facingDirection size 2 bit 0 width 4  u16
+000B34 SaveBlock1.objectEvents[].movementDirection size 2 bit 4 width 4  u16
+000B35 SaveBlock1.objectEvents[].range size 1  struct <anon>
+000B35 SaveBlock1.objectEvents[].range.rangeX size 1 bit 0 width 4  u8
+000B35 SaveBlock1.objectEvents[].range.rangeY size 1 bit 4 width 4  u8
+000B36 SaveBlock1.objectEvents[].fieldEffectSpriteId size 1  u8
+000B37 SaveBlock1.objectEvents[].warpArrowSpriteId size 1  u8
+000B38 SaveBlock1.objectEvents[].movementActionId size 1  u8
+000B39 SaveBlock1.objectEvents[].trainerRange_berryTreeId size 1  u8
+000B3A SaveBlock1.objectEvents[].currentMetatileBehavior size 1  u8
+000B3B SaveBlock1.objectEvents[].previousMetatileBehavior size 1  u8
+000B3C SaveBlock1.objectEvents[].previousMovementDirection size 1 bit 0 width 4  u8
+000B3C SaveBlock1.objectEvents[].directionOverwrite size 1 bit 4 width 4  u8
+000B3D SaveBlock1.objectEvents[].directionSequenceIndex size 1  u8
+000B3E SaveBlock1.objectEvents[].playerCopyableMovement size 1  u8
+000B3F SaveBlock1.objectEvents[].spriteId size 1  u8
+000D5C SaveBlock1.objectEventTemplates size 1536  struct ObjectEventTemplate[64]
+000D5C SaveBlock1.objectEventTemplates[].localId size 1  u8
+000D5D SaveBlock1.objectEventTemplates[].graphicsId size 2  u16
+000D5F SaveBlock1.objectEventTemplates[].kind size 1  u8
+000D60 SaveBlock1.objectEventTemplates[].x size 2  s16
+000D62 SaveBlock1.objectEventTemplates[].y size 2  s16
+000D64 SaveBlock1.objectEventTemplates[].<anon> size 8  union <anon>
+000D64 SaveBlock1.objectEventTemplates[].<anon>.<anon> size 8  struct <anon>
+000D64 SaveBlock1.objectEventTemplates[].<anon>.<anon>.elevation size 1  u8
+000D65 SaveBlock1.objectEventTemplates[].<anon>.<anon>.movementType size 1  u8
+000D66 SaveBlock1.objectEventTemplates[].<anon>.<anon>.movementRangeX size 2 bit 0 width 4  u16
+000D66 SaveBlock1.objectEventTemplates[].<anon>.<anon>.movementRangeY size 2 bit 4 width 4  u16
+000D67 SaveBlock1.objectEventTemplates[].<anon>.<anon>.unused size 2 bit 0 width 8  u16
+000D68 SaveBlock1.objectEventTemplates[].<anon>.<anon>.trainerType size 2  u16
+000D6A SaveBlock1.objectEventTemplates[].<anon>.<anon>.trainerRange_berryTreeId size 2  u16
+000D64 SaveBlock1.objectEventTemplates[].<anon>.<anon> size 8  struct <anon>
+000D64 SaveBlock1.objectEventTemplates[].<anon>.<anon>.targetLocalId size 1  u8
+000D65 SaveBlock1.objectEventTemplates[].<anon>.<anon>.padding size 3  u8[3]
+000D68 SaveBlock1.objectEventTemplates[].<anon>.<anon>.targetMapNum size 2  u16
+000D6A SaveBlock1.objectEventTemplates[].<anon>.<anon>.targetMapGroup size 2  u16
+000D6C SaveBlock1.objectEventTemplates[].script size 4  u8*
+000D70 SaveBlock1.objectEventTemplates[].flagId size 2  u16
+000D72 SaveBlock1.objectEventTemplates[].filler size 2  u16
+00135C SaveBlock1.flags size 300  u8[300]
+001488 SaveBlock1.vars size 512  u16[256]
+001688 SaveBlock1.gameStats size 256  u32[64]
+001788 SaveBlock1.berryTrees size 1024  struct BerryTree[128]
+001788 SaveBlock1.berryTrees[].berry size 1 bit 0 width 7  u8
+001788 SaveBlock1.berryTrees[].weeds size 1 bit 7 width 1  u8
+001789 SaveBlock1.berryTrees[].stage size 1 bit 0 width 3  u8
+001789 SaveBlock1.berryTrees[].mulch size 1 bit 3 width 4  u8
+001789 SaveBlock1.berryTrees[].stopGrowth size 1 bit 7 width 1  u8
+00178A SaveBlock1.berryTrees[].minutesUntilNextStage size 2 bit 0 width 14  u16
+00178B SaveBlock1.berryTrees[].mutationA size 2 bit 6 width 2  u16
+00178C SaveBlock1.berryTrees[].berryYield size 1 bit 0 width 5  u8
+00178C SaveBlock1.berryTrees[].pests size 1 bit 5 width 1  u8
+00178C SaveBlock1.berryTrees[].mutationB size 1 bit 6 width 2  u8
+00178D SaveBlock1.berryTrees[].regrowthCount size 1 bit 0 width 4  u8
+00178D SaveBlock1.berryTrees[].watered size 1 bit 4 width 4  u8
+00178E SaveBlock1.berryTrees[].moistureLevel size 2 bit 0 width 7  u16
+00178E SaveBlock1.berryTrees[].moistureClock size 2 bit 7 width 7  u16
+00178F SaveBlock1.berryTrees[].padding size 2 bit 6 width 2  u16
+001B88 SaveBlock1.secretBases size 3200  struct SecretBase[20]
+001B88 SaveBlock1.secretBases[].secretBaseId size 1  u8
+001B89 SaveBlock1.secretBases[].toRegister size 1 bit 0 width 4  bool8
+001B89 SaveBlock1.secretBases[].gender size 1 bit 4 width 1  u8
+001B89 SaveBlock1.secretBases[].battledOwnerToday size 1 bit 5 width 1  u8
+001B89 SaveBlock1.secretBases[].registryStatus size 1 bit 6 width 2  u8
+001B8A SaveBlock1.secretBases[].trainerName size 7  u8[7]
+001B91 SaveBlock1.secretBases[].trainerId size 4  u8[4]
+001B95 SaveBlock1.secretBases[].language size 1  u8
+001B96 SaveBlock1.secretBases[].numSecretBasesReceived size 2  u16
+001B98 SaveBlock1.secretBases[].numTimesEntered size 1  u8
+001B99 SaveBlock1.secretBases[].unused size 1  u8
+001B9A SaveBlock1.secretBases[].decorations size 16  u8[16]
+001BAA SaveBlock1.secretBases[].decorationPositions size 16  u8[16]
+001BBC SaveBlock1.secretBases[].party size 108  struct SecretBaseParty
+001BBC SaveBlock1.secretBases[].party.personality size 24  u32[6]
+001BD4 SaveBlock1.secretBases[].party.moves size 48  enum Move[24]
+001C04 SaveBlock1.secretBases[].party.species size 12  enum Species[6]
+001C10 SaveBlock1.secretBases[].party.heldItems size 12  enum Item[6]
+001C1C SaveBlock1.secretBases[].party.levels size 6  u8[6]
+001C22 SaveBlock1.secretBases[].party.EVs size 6  u8[6]
+002808 SaveBlock1.playerRoomDecorations size 12  u8[12]
+002814 SaveBlock1.playerRoomDecorationPositions size 12  u8[12]
+002820 SaveBlock1.decorationDesks size 10  u8[10]
+00282A SaveBlock1.decorationChairs size 10  u8[10]
+002834 SaveBlock1.decorationPlants size 10  u8[10]
+00283E SaveBlock1.decorationOrnaments size 30  u8[30]
+00285C SaveBlock1.decorationMats size 30  u8[30]
+00287A SaveBlock1.decorationPosters size 10  u8[10]
+002884 SaveBlock1.decorationDolls size 40  u8[40]
+0028AC SaveBlock1.decorationCushions size 10  u8[10]
+0028B8 SaveBlock1.tvShows size 900  TVShow[25]
+0028B8 SaveBlock1.tvShows[].common size 36  struct <anon>
+0028B8 SaveBlock1.tvShows[].common.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].common.active size 1  bool8
+0028BA SaveBlock1.tvShows[].common.data size 26  u8[26]
+0028D4 SaveBlock1.tvShows[].common.srcTrainerId3Lo size 1  u8
+0028D5 SaveBlock1.tvShows[].common.srcTrainerId3Hi size 1  u8
+0028D6 SaveBlock1.tvShows[].common.srcTrainerId2Lo size 1  u8
+0028D7 SaveBlock1.tvShows[].common.srcTrainerId2Hi size 1  u8
+0028D8 SaveBlock1.tvShows[].common.srcTrainerIdLo size 1  u8
+0028D9 SaveBlock1.tvShows[].common.srcTrainerIdHi size 1  u8
+0028DA SaveBlock1.tvShows[].common.trainerIdLo size 1  u8
+0028DB SaveBlock1.tvShows[].common.trainerIdHi size 1  u8
+0028B8 SaveBlock1.tvShows[].commonInit size 36  struct <anon>
+0028B8 SaveBlock1.tvShows[].commonInit.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].commonInit.active size 1  bool8
+0028BA SaveBlock1.tvShows[].commonInit.data size 34  u8[34]
+0028B8 SaveBlock1.tvShows[].fanclubLetter size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].fanclubLetter.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].fanclubLetter.active size 1  bool8
+0028BA SaveBlock1.tvShows[].fanclubLetter.species size 2  enum Species
+0028BC SaveBlock1.tvShows[].fanclubLetter.words size 12  u16[6]
+0028C8 SaveBlock1.tvShows[].fanclubLetter.playerName size 8  u8[8]
+0028D0 SaveBlock1.tvShows[].fanclubLetter.language size 1  u8
+0028B8 SaveBlock1.tvShows[].recentHappenings size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].recentHappenings.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].recentHappenings.active size 1  bool8
+0028BA SaveBlock1.tvShows[].recentHappenings.species size 2  enum Species
+0028BC SaveBlock1.tvShows[].recentHappenings.words size 12  u16[6]
+0028C8 SaveBlock1.tvShows[].recentHappenings.playerName size 8  u8[8]
+0028D0 SaveBlock1.tvShows[].recentHappenings.language size 1  u8
+0028B8 SaveBlock1.tvShows[].fanclubOpinions size 32  struct <anon>
+0028B8 SaveBlock1.tvShows[].fanclubOpinions.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].fanclubOpinions.active size 1  bool8
+0028BA SaveBlock1.tvShows[].fanclubOpinions.species size 2  enum Species
+0028BC SaveBlock1.tvShows[].fanclubOpinions.friendshipHighNybble size 1 bit 0 width 4  u8
+0028BC SaveBlock1.tvShows[].fanclubOpinions.questionAsked size 1 bit 4 width 4  u8
+0028BD SaveBlock1.tvShows[].fanclubOpinions.playerName size 8  u8[8]
+0028C5 SaveBlock1.tvShows[].fanclubOpinions.language size 1  u8
+0028C6 SaveBlock1.tvShows[].fanclubOpinions.pokemonNameLanguage size 1  u8
+0028C7 SaveBlock1.tvShows[].fanclubOpinions.filler_0F size 1  u8[1]
+0028C8 SaveBlock1.tvShows[].fanclubOpinions.nickname size 8  u8[8]
+0028D0 SaveBlock1.tvShows[].fanclubOpinions.words18 size 4  u16[2]
+0028D4 SaveBlock1.tvShows[].fanclubOpinions.words size 4  u16[2]
+0028B8 SaveBlock1.tvShows[].dummy size 24  struct <anon>
+0028B8 SaveBlock1.tvShows[].dummy.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].dummy.active size 1  bool8
+0028BA SaveBlock1.tvShows[].dummy.words size 4  u16[2]
+0028BE SaveBlock1.tvShows[].dummy.species size 2  enum Species
+0028C0 SaveBlock1.tvShows[].dummy.filler_08 size 3  u8[3]
+0028C3 SaveBlock1.tvShows[].dummy.name size 12  u8[12]
+0028CF SaveBlock1.tvShows[].dummy.language size 1  u8
+0028B8 SaveBlock1.tvShows[].nameRaterShow size 32  struct <anon>
+0028B8 SaveBlock1.tvShows[].nameRaterShow.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].nameRaterShow.active size 1  bool8
+0028BA SaveBlock1.tvShows[].nameRaterShow.species size 2  enum Species
+0028BC SaveBlock1.tvShows[].nameRaterShow.pokemonName size 11  u8[11]
+0028C7 SaveBlock1.tvShows[].nameRaterShow.trainerName size 8  u8[8]
+0028CF SaveBlock1.tvShows[].nameRaterShow.unused size 3  u8[3]
+0028D2 SaveBlock1.tvShows[].nameRaterShow.random size 1  u8
+0028D3 SaveBlock1.tvShows[].nameRaterShow.random2 size 1  u8
+0028D4 SaveBlock1.tvShows[].nameRaterShow.randomSpecies size 2  enum Species
+0028D6 SaveBlock1.tvShows[].nameRaterShow.language size 1  u8
+0028D7 SaveBlock1.tvShows[].nameRaterShow.pokemonNameLanguage size 1  u8
+0028B8 SaveBlock1.tvShows[].bravoTrainer size 32  struct <anon>
+0028B8 SaveBlock1.tvShows[].bravoTrainer.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].bravoTrainer.active size 1  bool8
+0028BA SaveBlock1.tvShows[].bravoTrainer.species size 2  enum Species
+0028BC SaveBlock1.tvShows[].bravoTrainer.words size 4  u16[2]
+0028C0 SaveBlock1.tvShows[].bravoTrainer.pokemonNickname size 11  u8[11]
+0028CB SaveBlock1.tvShows[].bravoTrainer.contestCategory size 1 bit 0 width 3  u8
+0028CB SaveBlock1.tvShows[].bravoTrainer.contestRank size 1 bit 3 width 2  u8
+0028CB SaveBlock1.tvShows[].bravoTrainer.contestResult size 1 bit 5 width 2  u8
+0028CC SaveBlock1.tvShows[].bravoTrainer.move size 2  enum Move
+0028CE SaveBlock1.tvShows[].bravoTrainer.playerName size 8  u8[8]
+0028D6 SaveBlock1.tvShows[].bravoTrainer.language size 1  u8
+0028D7 SaveBlock1.tvShows[].bravoTrainer.pokemonNameLanguage size 1  u8
+0028B8 SaveBlock1.tvShows[].bravoTrainerTower size 32  struct <anon>
+0028B8 SaveBlock1.tvShows[].bravoTrainerTower.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].bravoTrainerTower.active size 1  bool8
+0028BA SaveBlock1.tvShows[].bravoTrainerTower.playerName size 8  u8[8]
+0028C2 SaveBlock1.tvShows[].bravoTrainerTower.species size 2  enum Species
+0028C4 SaveBlock1.tvShows[].bravoTrainerTower.opponentName size 8  u8[8]
+0028CC SaveBlock1.tvShows[].bravoTrainerTower.defeatedSpecies size 2  enum Species
+0028CE SaveBlock1.tvShows[].bravoTrainerTower.numFights size 2  u16
+0028D0 SaveBlock1.tvShows[].bravoTrainerTower.words size 2  u16[1]
+0028D2 SaveBlock1.tvShows[].bravoTrainerTower.btLevel size 1  u8
+0028D3 SaveBlock1.tvShows[].bravoTrainerTower.interviewResponse size 1  u8
+0028D4 SaveBlock1.tvShows[].bravoTrainerTower.wonTheChallenge size 1  bool8
+0028D5 SaveBlock1.tvShows[].bravoTrainerTower.playerLanguage size 1  u8
+0028D6 SaveBlock1.tvShows[].bravoTrainerTower.opponentLanguage size 1  u8
+0028B8 SaveBlock1.tvShows[].contestLiveUpdates size 32  struct <anon>
+0028B8 SaveBlock1.tvShows[].contestLiveUpdates.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].contestLiveUpdates.active size 1  bool8
+0028BA SaveBlock1.tvShows[].contestLiveUpdates.losingSpecies size 2  enum Species
+0028BC SaveBlock1.tvShows[].contestLiveUpdates.losingTrainerName size 8  u8[8]
+0028C4 SaveBlock1.tvShows[].contestLiveUpdates.loserAppealFlag size 1  u8
+0028C5 SaveBlock1.tvShows[].contestLiveUpdates.round1Placing size 1  u8
+0028C6 SaveBlock1.tvShows[].contestLiveUpdates.round2Placing size 1  u8
+0028C7 SaveBlock1.tvShows[].contestLiveUpdates.winnerAppealFlag size 1  u8
+0028C8 SaveBlock1.tvShows[].contestLiveUpdates.move size 2  enum Move
+0028CA SaveBlock1.tvShows[].contestLiveUpdates.winningSpecies size 2  enum Species
+0028CC SaveBlock1.tvShows[].contestLiveUpdates.winningTrainerName size 8  u8[8]
+0028D4 SaveBlock1.tvShows[].contestLiveUpdates.category size 1  u8
+0028D5 SaveBlock1.tvShows[].contestLiveUpdates.winningTrainerLanguage size 1  u8
+0028D6 SaveBlock1.tvShows[].contestLiveUpdates.losingTrainerLanguage size 1  u8
+0028B8 SaveBlock1.tvShows[].threeCheers size 24  struct <anon>
+0028B8 SaveBlock1.tvShows[].threeCheers.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].threeCheers.active size 1  bool8
+0028BA SaveBlock1.tvShows[].threeCheers.sheen size 1  u8
+0028BB SaveBlock1.tvShows[].threeCheers.flavor size 1 bit 0 width 3  enum Flavor
+0028BB SaveBlock1.tvShows[].threeCheers.color size 1 bit 3 width 2  u8
+0028BC SaveBlock1.tvShows[].threeCheers.worstBlenderName size 8  u8[8]
+0028C4 SaveBlock1.tvShows[].threeCheers.playerName size 8  u8[8]
+0028CC SaveBlock1.tvShows[].threeCheers.language size 1  u8
+0028CD SaveBlock1.tvShows[].threeCheers.worstBlenderLanguage size 1  u8
+0028B8 SaveBlock1.tvShows[].battleUpdate size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].battleUpdate.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].battleUpdate.active size 1  bool8
+0028BA SaveBlock1.tvShows[].battleUpdate.speciesOpponent size 2  enum Species
+0028BC SaveBlock1.tvShows[].battleUpdate.playerName size 8  u8[8]
+0028C4 SaveBlock1.tvShows[].battleUpdate.linkOpponentName size 8  u8[8]
+0028CC SaveBlock1.tvShows[].battleUpdate.move size 2  enum Move
+0028CE SaveBlock1.tvShows[].battleUpdate.speciesPlayer size 2  enum Species
+0028D0 SaveBlock1.tvShows[].battleUpdate.battleType size 1  u8
+0028D1 SaveBlock1.tvShows[].battleUpdate.language size 1  u8
+0028D2 SaveBlock1.tvShows[].battleUpdate.linkOpponentLanguage size 1  u8
+0028B8 SaveBlock1.tvShows[].fanClubSpecial size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].fanClubSpecial.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].fanClubSpecial.active size 1  bool8
+0028BA SaveBlock1.tvShows[].fanClubSpecial.playerName size 8  u8[8]
+0028C2 SaveBlock1.tvShows[].fanClubSpecial.idLo size 1  u8
+0028C3 SaveBlock1.tvShows[].fanClubSpecial.idHi size 1  u8
+0028C4 SaveBlock1.tvShows[].fanClubSpecial.idolName size 8  u8[8]
+0028CC SaveBlock1.tvShows[].fanClubSpecial.words size 2  u16[1]
+0028CE SaveBlock1.tvShows[].fanClubSpecial.score size 1  u8
+0028CF SaveBlock1.tvShows[].fanClubSpecial.language size 1  u8
+0028D0 SaveBlock1.tvShows[].fanClubSpecial.idolNameLanguage size 1  u8
+0028B8 SaveBlock1.tvShows[].contestLady size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].contestLady.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].contestLady.active size 1  bool8
+0028BA SaveBlock1.tvShows[].contestLady.playerName size 8  u8[8]
+0028C2 SaveBlock1.tvShows[].contestLady.contestCategory size 1  u8
+0028C3 SaveBlock1.tvShows[].contestLady.nickname size 11  u8[11]
+0028CE SaveBlock1.tvShows[].contestLady.pokeblockState size 1  u8
+0028CF SaveBlock1.tvShows[].contestLady.language size 1  u8
+0028D0 SaveBlock1.tvShows[].contestLady.pokemonNameLanguage size 1  u8
+0028B8 SaveBlock1.tvShows[].pokemonToday size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].pokemonToday.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].pokemonToday.active size 1  bool8
+0028BA SaveBlock1.tvShows[].pokemonToday.language size 1  u8
+0028BB SaveBlock1.tvShows[].pokemonToday.language2 size 1  u8
+0028BC SaveBlock1.tvShows[].pokemonToday.nickname size 11  u8[11]
+0028C7 SaveBlock1.tvShows[].pokemonToday.ball size 1  u8
+0028C8 SaveBlock1.tvShows[].pokemonToday.species size 2  enum Species
+0028CA SaveBlock1.tvShows[].pokemonToday.nBallsUsed size 1  u8
+0028CB SaveBlock1.tvShows[].pokemonToday.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].smartshopperShow size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].smartshopperShow.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].smartshopperShow.active size 1  bool8
+0028BA SaveBlock1.tvShows[].smartshopperShow.priceReduced size 1  u8
+0028BB SaveBlock1.tvShows[].smartshopperShow.language size 1  u8
+0028BC SaveBlock1.tvShows[].smartshopperShow.filler_04 size 2  u8[2]
+0028BE SaveBlock1.tvShows[].smartshopperShow.itemIds size 6  enum Item[3]
+0028C4 SaveBlock1.tvShows[].smartshopperShow.itemAmounts size 6  u16[3]
+0028CA SaveBlock1.tvShows[].smartshopperShow.shopLocation size 1  mapsec_u8_t
+0028CB SaveBlock1.tvShows[].smartshopperShow.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].pokemonTodayFailed size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].pokemonTodayFailed.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].pokemonTodayFailed.active size 1  bool8
+0028BA SaveBlock1.tvShows[].pokemonTodayFailed.language size 1  u8
+0028BB SaveBlock1.tvShows[].pokemonTodayFailed.filler_03 size 9  u8[9]
+0028C4 SaveBlock1.tvShows[].pokemonTodayFailed.species size 2  enum Species
+0028C6 SaveBlock1.tvShows[].pokemonTodayFailed.species2 size 2  enum Species
+0028C8 SaveBlock1.tvShows[].pokemonTodayFailed.nBallsUsed size 1  u8
+0028C9 SaveBlock1.tvShows[].pokemonTodayFailed.outcome size 1  u8
+0028CA SaveBlock1.tvShows[].pokemonTodayFailed.location size 1  mapsec_u8_t
+0028CB SaveBlock1.tvShows[].pokemonTodayFailed.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].pokemonAngler size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].pokemonAngler.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].pokemonAngler.active size 1  bool8
+0028BA SaveBlock1.tvShows[].pokemonAngler.nBites size 1  u8
+0028BB SaveBlock1.tvShows[].pokemonAngler.nFails size 1  u8
+0028BC SaveBlock1.tvShows[].pokemonAngler.species size 2  enum Species
+0028BE SaveBlock1.tvShows[].pokemonAngler.language size 1  u8
+0028BF SaveBlock1.tvShows[].pokemonAngler.filler_07 size 12  u8[12]
+0028CB SaveBlock1.tvShows[].pokemonAngler.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].worldOfMasters size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].worldOfMasters.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].worldOfMasters.active size 1  bool8
+0028BA SaveBlock1.tvShows[].worldOfMasters.numPokeCaught size 2  u16
+0028BC SaveBlock1.tvShows[].worldOfMasters.caughtPoke size 2  u16
+0028BE SaveBlock1.tvShows[].worldOfMasters.steps size 2  u16
+0028C0 SaveBlock1.tvShows[].worldOfMasters.species size 2  enum Species
+0028C2 SaveBlock1.tvShows[].worldOfMasters.location size 1  mapsec_u8_t
+0028C3 SaveBlock1.tvShows[].worldOfMasters.language size 1  u8
+0028C4 SaveBlock1.tvShows[].worldOfMasters.filler_0C size 7  u8[7]
+0028CB SaveBlock1.tvShows[].worldOfMasters.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].rivalTrainer size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].rivalTrainer.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].rivalTrainer.active size 1  bool8
+0028BA SaveBlock1.tvShows[].rivalTrainer.dexCount size 2  u16
+0028BC SaveBlock1.tvShows[].rivalTrainer.badgeCount size 1  u8
+0028BD SaveBlock1.tvShows[].rivalTrainer.nSilverSymbols size 1  u8
+0028BE SaveBlock1.tvShows[].rivalTrainer.nGoldSymbols size 1  u8
+0028BF SaveBlock1.tvShows[].rivalTrainer.location size 1  mapsec_u8_t
+0028C0 SaveBlock1.tvShows[].rivalTrainer.battlePoints size 2  u16
+0028C2 SaveBlock1.tvShows[].rivalTrainer.mapLayoutId size 2  u16
+0028C4 SaveBlock1.tvShows[].rivalTrainer.language size 1  u8
+0028C5 SaveBlock1.tvShows[].rivalTrainer.filler_0D size 6  u8[6]
+0028CB SaveBlock1.tvShows[].rivalTrainer.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].trendWatcher size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].trendWatcher.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].trendWatcher.active size 1  bool8
+0028BA SaveBlock1.tvShows[].trendWatcher.filler_02 size 2  u8[2]
+0028BC SaveBlock1.tvShows[].trendWatcher.words size 4  u16[2]
+0028C0 SaveBlock1.tvShows[].trendWatcher.gender size 1  u8
+0028C1 SaveBlock1.tvShows[].trendWatcher.language size 1  u8
+0028C2 SaveBlock1.tvShows[].trendWatcher.filler_0a size 9  u8[9]
+0028CB SaveBlock1.tvShows[].trendWatcher.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].treasureInvestigators size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].treasureInvestigators.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].treasureInvestigators.active size 1  bool8
+0028BA SaveBlock1.tvShows[].treasureInvestigators.item size 2  enum Item
+0028BC SaveBlock1.tvShows[].treasureInvestigators.location size 1  mapsec_u8_t
+0028BD SaveBlock1.tvShows[].treasureInvestigators.language size 1  u8
+0028BE SaveBlock1.tvShows[].treasureInvestigators.mapLayoutId size 2  u16
+0028C0 SaveBlock1.tvShows[].treasureInvestigators.filler_08 size 11  u8[11]
+0028CB SaveBlock1.tvShows[].treasureInvestigators.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].findThatGamer size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].findThatGamer.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].findThatGamer.active size 1  bool8
+0028BA SaveBlock1.tvShows[].findThatGamer.won size 1  u8
+0028BB SaveBlock1.tvShows[].findThatGamer.whichGame size 1  u8
+0028BC SaveBlock1.tvShows[].findThatGamer.nCoins size 2  u16
+0028BE SaveBlock1.tvShows[].findThatGamer.filler_06 size 2  u8[2]
+0028C0 SaveBlock1.tvShows[].findThatGamer.language size 1  u8
+0028C1 SaveBlock1.tvShows[].findThatGamer.filler_09 size 10  u8[10]
+0028CB SaveBlock1.tvShows[].findThatGamer.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].breakingNews size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].breakingNews.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].breakingNews.active size 1  bool8
+0028BA SaveBlock1.tvShows[].breakingNews.lastOpponentSpecies size 2  enum Species
+0028BC SaveBlock1.tvShows[].breakingNews.location size 1  mapsec_u8_t
+0028BD SaveBlock1.tvShows[].breakingNews.outcome size 1  u8
+0028BE SaveBlock1.tvShows[].breakingNews.caughtMonBall size 2  u16
+0028C0 SaveBlock1.tvShows[].breakingNews.balls size 2  u16
+0028C2 SaveBlock1.tvShows[].breakingNews.poke1Species size 2  enum Species
+0028C4 SaveBlock1.tvShows[].breakingNews.lastUsedMove size 2  u16
+0028C6 SaveBlock1.tvShows[].breakingNews.language size 1  u8
+0028C7 SaveBlock1.tvShows[].breakingNews.filler_0f size 4  u8[4]
+0028CB SaveBlock1.tvShows[].breakingNews.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].secretBaseVisit size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].secretBaseVisit.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].secretBaseVisit.active size 1  bool8
+0028BA SaveBlock1.tvShows[].secretBaseVisit.avgLevel size 1  u8
+0028BB SaveBlock1.tvShows[].secretBaseVisit.numDecorations size 1  u8
+0028BC SaveBlock1.tvShows[].secretBaseVisit.decorations size 4  u8[4]
+0028C0 SaveBlock1.tvShows[].secretBaseVisit.species size 2  enum Species
+0028C2 SaveBlock1.tvShows[].secretBaseVisit.move size 2  enum Move
+0028C4 SaveBlock1.tvShows[].secretBaseVisit.language size 1  u8
+0028C5 SaveBlock1.tvShows[].secretBaseVisit.filler_0d size 6  u8[6]
+0028CB SaveBlock1.tvShows[].secretBaseVisit.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].lottoWinner size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].lottoWinner.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].lottoWinner.active size 1  bool8
+0028BA SaveBlock1.tvShows[].lottoWinner.item size 2  enum Item
+0028BC SaveBlock1.tvShows[].lottoWinner.whichPrize size 1  u8
+0028BD SaveBlock1.tvShows[].lottoWinner.language size 1  u8
+0028BE SaveBlock1.tvShows[].lottoWinner.filler_06 size 13  u8[13]
+0028CB SaveBlock1.tvShows[].lottoWinner.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].battleSeminar size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].battleSeminar.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].battleSeminar.active size 1  bool8
+0028BA SaveBlock1.tvShows[].battleSeminar.move size 2  enum Move
+0028BC SaveBlock1.tvShows[].battleSeminar.foeSpecies size 2  enum Species
+0028BE SaveBlock1.tvShows[].battleSeminar.species size 2  enum Species
+0028C0 SaveBlock1.tvShows[].battleSeminar.otherMoves size 6  u16[3]
+0028C6 SaveBlock1.tvShows[].battleSeminar.betterMove size 2  u16
+0028C8 SaveBlock1.tvShows[].battleSeminar.nOtherMoves size 1  u8
+0028C9 SaveBlock1.tvShows[].battleSeminar.language size 1  u8
+0028CA SaveBlock1.tvShows[].battleSeminar.filler_12 size 1  u8[1]
+0028CB SaveBlock1.tvShows[].battleSeminar.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].trainerFanClub size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].trainerFanClub.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].trainerFanClub.active size 1  bool8
+0028BA SaveBlock1.tvShows[].trainerFanClub.filler_02 size 2  u8[2]
+0028BC SaveBlock1.tvShows[].trainerFanClub.words size 4  u16[2]
+0028C0 SaveBlock1.tvShows[].trainerFanClub.language size 1  u8
+0028C1 SaveBlock1.tvShows[].trainerFanClub.filler_09 size 10  u8[10]
+0028CB SaveBlock1.tvShows[].trainerFanClub.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].cuties size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].cuties.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].cuties.active size 1  bool8
+0028BA SaveBlock1.tvShows[].cuties.nRibbons size 1  u8
+0028BB SaveBlock1.tvShows[].cuties.selectedRibbon size 1  u8
+0028BC SaveBlock1.tvShows[].cuties.nickname size 11  u8[11]
+0028C7 SaveBlock1.tvShows[].cuties.language size 1  u8
+0028C8 SaveBlock1.tvShows[].cuties.pokemonNameLanguage size 1  u8
+0028C9 SaveBlock1.tvShows[].cuties.filler_12 size 2  u8[2]
+0028CB SaveBlock1.tvShows[].cuties.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].frontier size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].frontier.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].frontier.active size 1  bool8
+0028BA SaveBlock1.tvShows[].frontier.winStreak size 2  u16
+0028BC SaveBlock1.tvShows[].frontier.species1 size 2  enum Species
+0028BE SaveBlock1.tvShows[].frontier.species2 size 2  enum Species
+0028C0 SaveBlock1.tvShows[].frontier.species3 size 2  enum Species
+0028C2 SaveBlock1.tvShows[].frontier.species4 size 2  enum Species
+0028C4 SaveBlock1.tvShows[].frontier.language size 1  u8
+0028C5 SaveBlock1.tvShows[].frontier.facilityAndMode size 1  u8
+0028C6 SaveBlock1.tvShows[].frontier.filler_0e size 5  u8[5]
+0028CB SaveBlock1.tvShows[].frontier.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].numberOne size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].numberOne.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].numberOne.active size 1  bool8
+0028BA SaveBlock1.tvShows[].numberOne.count size 2  u16
+0028BC SaveBlock1.tvShows[].numberOne.actionIdx size 1  u8
+0028BD SaveBlock1.tvShows[].numberOne.language size 1  u8
+0028BE SaveBlock1.tvShows[].numberOne.filler_06 size 13  u8[13]
+0028CB SaveBlock1.tvShows[].numberOne.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].secretBaseSecrets size 32  struct <anon>
+0028B8 SaveBlock1.tvShows[].secretBaseSecrets.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].secretBaseSecrets.active size 1  bool8
+0028BA SaveBlock1.tvShows[].secretBaseSecrets.stepsInBase size 2  u16
+0028BC SaveBlock1.tvShows[].secretBaseSecrets.baseOwnersName size 8  u8[8]
+0028C4 SaveBlock1.tvShows[].secretBaseSecrets.flags size 4  u32
+0028C8 SaveBlock1.tvShows[].secretBaseSecrets.item size 2  enum Item
+0028CA SaveBlock1.tvShows[].secretBaseSecrets.savedState size 1  u8
+0028CB SaveBlock1.tvShows[].secretBaseSecrets.playerName size 8  u8[8]
+0028D3 SaveBlock1.tvShows[].secretBaseSecrets.language size 1  u8
+0028D4 SaveBlock1.tvShows[].secretBaseSecrets.baseOwnersNameLanguage size 1  u8
+0028B8 SaveBlock1.tvShows[].safariFanClub size 28  struct <anon>
+0028B8 SaveBlock1.tvShows[].safariFanClub.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].safariFanClub.active size 1  bool8
+0028BA SaveBlock1.tvShows[].safariFanClub.monsCaught size 1  u8
+0028BB SaveBlock1.tvShows[].safariFanClub.pokeblocksUsed size 1  u8
+0028BC SaveBlock1.tvShows[].safariFanClub.language size 1  u8
+0028BD SaveBlock1.tvShows[].safariFanClub.filler_05 size 14  u8[14]
+0028CB SaveBlock1.tvShows[].safariFanClub.playerName size 8  u8[8]
+0028B8 SaveBlock1.tvShows[].massOutbreak size 32  struct <anon>
+0028B8 SaveBlock1.tvShows[].massOutbreak.kind size 1  u8
+0028B9 SaveBlock1.tvShows[].massOutbreak.active size 1  bool8
+0028BA SaveBlock1.tvShows[].massOutbreak.unused1 size 1  u8
+0028BB SaveBlock1.tvShows[].massOutbreak.unused3 size 1  u8
+0028BC SaveBlock1.tvShows[].massOutbreak.moves size 8  enum Move[4]
+0028C4 SaveBlock1.tvShows[].massOutbreak.species size 2  enum Species
+0028C8 SaveBlock1.tvShows[].massOutbreak.outbreakIndex size 4  enum MassOutbreakIndex
+0028CC SaveBlock1.tvShows[].massOutbreak.unused2 size 1  u8
+0028CD SaveBlock1.tvShows[].massOutbreak.locationMapNum size 1  u8
+0028CE SaveBlock1.tvShows[].massOutbreak.locationMapGroup size 1  u8
+0028CF SaveBlock1.tvShows[].massOutbreak.unused4 size 1  u8
+0028D0 SaveBlock1.tvShows[].massOutbreak.probability size 1  u8
+0028D1 SaveBlock1.tvShows[].massOutbreak.level size 1  u8
+0028D2 SaveBlock1.tvShows[].massOutbreak.unused5 size 1  u8
+0028D4 SaveBlock1.tvShows[].massOutbreak.daysBeforeOutbreak size 2  u16
+0028D6 SaveBlock1.tvShows[].massOutbreak.language size 1  u8
+002C3C SaveBlock1.pokeNews size 64  PokeNews[16]
+002C3C SaveBlock1.pokeNews[].kind size 1  u8
+002C3D SaveBlock1.pokeNews[].state size 1  u8
+002C3E SaveBlock1.pokeNews[].dayCountdown size 2  u16
+002C7C SaveBlock1.outbreakPokemonSpecies size 2  enum Species
+002C7E SaveBlock1.outbreakLocationMapNum size 1  u8
+002C7F SaveBlock1.outbreakLocationMapGroup size 1  u8
+002C80 SaveBlock1.outbreakPokemonLevel size 1  u8
+002C81 SaveBlock1.outbreakUnused1 size 1  u8
+002C82 SaveBlock1.outbreakUnused2 size 2  u16
+002C84 SaveBlock1.outbreakPokemonMoves size 8  u16[4]
+002C8C SaveBlock1.outbreakUnused3 size 1  u8
+002C8D SaveBlock1.outbreakPokemonProbability size 1  u8
+002C8E SaveBlock1.outbreakDaysLeft size 2  u16
+002C90 SaveBlock1.gabbyAndTyData size 12  struct GabbyAndTyData
+002C90 SaveBlock1.gabbyAndTyData.mon1 size 2  u16
+002C92 SaveBlock1.gabbyAndTyData.mon2 size 2  u16
+002C94 SaveBlock1.gabbyAndTyData.lastMove size 2  u16
+002C96 SaveBlock1.gabbyAndTyData.quote size 2  u16[1]
+002C98 SaveBlock1.gabbyAndTyData.mapnum size 1  mapsec_u8_t
+002C99 SaveBlock1.gabbyAndTyData.battleNum size 1  u8
+002C9A SaveBlock1.gabbyAndTyData.battleTookMoreThanOneTurn size 1 bit 0 width 1  u8
+002C9A SaveBlock1.gabbyAndTyData.playerLostAMon size 1 bit 1 width 1  u8
+002C9A SaveBlock1.gabbyAndTyData.playerUsedHealingItem size 1 bit 2 width 1  u8
+002C9A SaveBlock1.gabbyAndTyData.playerThrewABall size 1 bit 3 width 1  u8
+002C9A SaveBlock1.gabbyAndTyData.onAir size 1 bit 4 width 1  u8
+002C9A SaveBlock1.gabbyAndTyData.valA_5 size 1 bit 5 width 3  u8
+002C9B SaveBlock1.gabbyAndTyData.battleTookMoreThanOneTurn2 size 1 bit 0 width 1  u8
+002C9B SaveBlock1.gabbyAndTyData.playerLostAMon2 size 1 bit 1 width 1  u8
+002C9B SaveBlock1.gabbyAndTyData.playerUsedHealingItem2 size 1 bit 2 width 1  u8
+002C9B SaveBlock1.gabbyAndTyData.playerThrewABall2 size 1 bit 3 width 1  u8
+002C9B SaveBlock1.gabbyAndTyData.valB_4 size 1 bit 4 width 4  u8
+002C9C SaveBlock1.easyChatProfile size 12  u16[6]
+002CA8 SaveBlock1.easyChatBattleStart size 12  u16[6]
+002CB4 SaveBlock1.easyChatBattleWon size 12  u16[6]
+002CC0 SaveBlock1.easyChatBattleLost size 12  u16[6]
+002CCC SaveBlock1.mail size 576  struct Mail[16]
+002CCC SaveBlock1.mail[].words size 18  u16[9]
+002CDE SaveBlock1.mail[].playerName size 8  u8[8]
+002CE6 SaveBlock1.mail[].trainerId size 4  u8[4]
+002CEA SaveBlock1.mail[].species size 2  enum Species
+002CEC SaveBlock1.mail[].itemId size 2  enum Item
+002F0C SaveBlock1.unlockedTrendySayings size 5  u8[5]
+002F14 SaveBlock1.oldMan size 64  OldMan
+002F14 SaveBlock1.oldMan.common size 4  struct MauvilleManCommon
+002F14 SaveBlock1.oldMan.common.id size 1  u8
+002F14 SaveBlock1.oldMan.bard size 44  struct MauvilleManBard
+002F14 SaveBlock1.oldMan.bard.id size 1  u8
+002F16 SaveBlock1.oldMan.bard.songLyrics size 12  u16[6]
+002F22 SaveBlock1.oldMan.bard.newSongLyrics size 12  u16[6]
+002F2E SaveBlock1.oldMan.bard.playerName size 8  u8[8]
+002F36 SaveBlock1.oldMan.bard.filler_2DB6 size 3  u8[3]
+002F39 SaveBlock1.oldMan.bard.playerTrainerId size 4  u8[4]
+002F3D SaveBlock1.oldMan.bard.hasChangedSong size 1  bool8
+002F3E SaveBlock1.oldMan.bard.language size 1  u8
+002F14 SaveBlock1.oldMan.giddy size 36  struct MauvilleManGiddy
+002F14 SaveBlock1.oldMan.giddy.id size 1  u8
+002F15 SaveBlock1.oldMan.giddy.taleCounter size 1  u8
+002F16 SaveBlock1.oldMan.giddy.questionNum size 1  u8
+002F18 SaveBlock1.oldMan.giddy.randomWords size 20  u16[10]
+002F2C SaveBlock1.oldMan.giddy.questionList size 8  u8[8]
+002F34 SaveBlock1.oldMan.giddy.language size 1  u8
+002F14 SaveBlock1.oldMan.hipster size 4  struct MauvilleManHipster
+002F14 SaveBlock1.oldMan.hipster.id size 1  u8
+002F15 SaveBlock1.oldMan.hipster.taughtWord size 1  bool8
+002F16 SaveBlock1.oldMan.hipster.language size 1  u8
+002F14 SaveBlock1.oldMan.trader size 56  struct MauvilleOldManTrader
+002F14 SaveBlock1.oldMan.trader.id size 1  u8
+002F15 SaveBlock1.oldMan.trader.decorations size 4  u8[4]
+002F19 SaveBlock1.oldMan.trader.playerNames size 44  u8[4][11]
+002F45 SaveBlock1.oldMan.trader.alreadyTraded size 1  u8
+002F46 SaveBlock1.oldMan.trader.language size 4  u8[4]
+002F14 SaveBlock1.oldMan.storyteller size 56  struct MauvilleManStoryteller
+002F14 SaveBlock1.oldMan.storyteller.id size 1  u8
+002F15 SaveBlock1.oldMan.storyteller.alreadyRecorded size 1  bool8
+002F16 SaveBlock1.oldMan.storyteller.filler2 size 2  u8[2]
+002F18 SaveBlock1.oldMan.storyteller.gameStatIDs size 4  u8[4]
+002F1C SaveBlock1.oldMan.storyteller.trainerNames size 28  u8[4][7]
+002F38 SaveBlock1.oldMan.storyteller.statValues size 16  u8[4][4]
+002F48 SaveBlock1.oldMan.storyteller.language size 4  u8[4]
+002F14 SaveBlock1.oldMan.filler size 64  u8[64]
+002F54 SaveBlock1.dewfordTrends size 40  struct DewfordTrend[5]
+002F54 SaveBlock1.dewfordTrends[].trendiness size 2 bit 0 width 7  u16
+002F54 SaveBlock1.dewfordTrends[].maxTrendiness size 2 bit 7 width 7  u16
+002F55 SaveBlock1.dewfordTrends[].gainingTrendiness size 2 bit 6 width 1  u16
+002F56 SaveBlock1.dewfordTrends[].rand size 2  u16
+002F58 SaveBlock1.dewfordTrends[].words size 4  u16[2]
+002F7C SaveBlock1.contestWinners size 416  struct ContestWinner[13]
+002F7C SaveBlock1.contestWinners[].personality size 4  u32
+002F80 SaveBlock1.contestWinners[].trainerId size 4  u32
+002F84 SaveBlock1.contestWinners[].species size 2  enum Species
+002F86 SaveBlock1.contestWinners[].contestCategory size 1  u8
+002F87 SaveBlock1.contestWinners[].monName size 11  u8[11]
+002F92 SaveBlock1.contestWinners[].trainerName size 8  u8[8]
+002F9A SaveBlock1.contestWinners[].contestRank size 1 bit 0 width 7  u8
+002F9A SaveBlock1.contestWinners[].isShiny size 1 bit 7 width 1  bool8
+00311C SaveBlock1.daycare size 288  struct DayCare
+00311C SaveBlock1.daycare.mons size 280  struct DaycareMon[2]
+00311C SaveBlock1.daycare.mons[].mon size 80  struct BoxPokemon
+00311C SaveBlock1.daycare.mons[].mon.personality size 4  u32
+003120 SaveBlock1.daycare.mons[].mon.otId size 4  u32
+003124 SaveBlock1.daycare.mons[].mon.nickname size 10  u8[10]
+00312E SaveBlock1.daycare.mons[].mon.language size 1 bit 0 width 3  u8
+00312E SaveBlock1.daycare.mons[].mon.hiddenNatureModifier size 1 bit 3 width 5  u8
+00312F SaveBlock1.daycare.mons[].mon.isBadEgg size 1 bit 0 width 1  u8
+00312F SaveBlock1.daycare.mons[].mon.hasSpecies size 1 bit 1 width 1  u8
+00312F SaveBlock1.daycare.mons[].mon.isEgg size 1 bit 2 width 1  u8
+00312F SaveBlock1.daycare.mons[].mon.blockBoxRS size 1 bit 3 width 1  u8
+00312F SaveBlock1.daycare.mons[].mon.daysSinceFormChange size 1 bit 4 width 3  u8
+00312F SaveBlock1.daycare.mons[].mon.unused_13 size 1 bit 7 width 1  u8
+003130 SaveBlock1.daycare.mons[].mon.otName size 7  u8[7]
+003137 SaveBlock1.daycare.mons[].mon.markings size 1 bit 0 width 4  u8
+003137 SaveBlock1.daycare.mons[].mon.compressedStatus size 1 bit 4 width 4  u8
+003138 SaveBlock1.daycare.mons[].mon.checksum size 2  u16
+00313A SaveBlock1.daycare.mons[].mon.hpLost size 2 bit 0 width 14  u16
+00313B SaveBlock1.daycare.mons[].mon.shinyModifier size 2 bit 6 width 1  u16
+00313B SaveBlock1.daycare.mons[].mon.unused_1E size 2 bit 7 width 1  u16
+00313C SaveBlock1.daycare.mons[].mon.secure size 48  union <anon>
+00313C SaveBlock1.daycare.mons[].mon.secure.raw size 48  u32[12]
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs size 48  union PokemonSubstruct[4]
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs[].type0 size 12  struct PokemonSubstruct0
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.species size 2 bit 0 width 11  enum Species
+00313D SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.teraType size 1 bit 3 width 5  enum Type
+00313E SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.heldItem size 2 bit 0 width 10  enum Item
+00313F SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.ashenAbilityLo size 2 bit 2 width 6  u16
+003140 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.experience size 4 bit 0 width 21  u32
+003142 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.nickname11 size 4 bit 5 width 8  u32
+003143 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.ashenAbilityHi size 4 bit 5 width 3  u32
+003144 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.ppBonuses size 1  u8
+003145 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.friendship size 1  u8
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.pokeball size 2 bit 0 width 6  u16
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.nickname12 size 2 bit 6 width 8  u16
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type0.unused_0A size 2 bit 6 width 2  u16
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs[].type1 size 12  struct PokemonSubstruct1
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.move1 size 2 bit 0 width 11  enum Move
+00313D SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.evolutionTracker1 size 2 bit 3 width 5  u16
+00313E SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.move2 size 2 bit 0 width 11  enum Move
+00313F SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.evolutionTracker2 size 2 bit 3 width 5  u16
+003140 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.move3 size 2 bit 0 width 11  enum Move
+003141 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.unused_04 size 2 bit 3 width 5  u16
+003142 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.move4 size 2 bit 0 width 11  enum Move
+003143 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.unused_06 size 2 bit 3 width 3  u16
+003143 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedHP size 2 bit 6 width 1  u16
+003143 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedAttack size 2 bit 7 width 1  u16
+003144 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.pp1 size 1 bit 0 width 7  u8
+003144 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedDefense size 1 bit 7 width 1  u8
+003145 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.pp2 size 1 bit 0 width 7  u8
+003145 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedSpeed size 1 bit 7 width 1  u8
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.pp3 size 1 bit 0 width 7  u8
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedSpAttack size 1 bit 7 width 1  u8
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.pp4 size 1 bit 0 width 7  u8
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type1.hyperTrainedSpDefense size 1 bit 7 width 1  u8
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs[].type2 size 12  struct PokemonSubstruct2
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.hpEV size 1  u8
+00313D SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.attackEV size 1  u8
+00313E SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.defenseEV size 1  u8
+00313F SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.speedEV size 1  u8
+003140 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.spAttackEV size 1  u8
+003141 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.spDefenseEV size 1  u8
+003142 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.cool size 1  u8
+003143 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.beauty size 1  u8
+003144 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.cute size 1  u8
+003145 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.smart size 1  u8
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.tough size 1  u8
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type2.sheen size 1  u8
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs[].type3 size 12  struct PokemonSubstruct3
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.pokerus size 1  u8
+00313D SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.metLocation size 1  u8
+00313E SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.metLevel size 2 bit 0 width 7  u16
+00313E SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.metGame size 2 bit 7 width 4  u16
+00313F SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.dynamaxLevel size 2 bit 3 width 4  u16
+00313F SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.otGender size 2 bit 7 width 1  u16
+003140 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.hpIV size 4 bit 0 width 5  u32
+003140 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.attackIV size 4 bit 5 width 5  u32
+003141 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.defenseIV size 4 bit 2 width 5  u32
+003141 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.speedIV size 4 bit 7 width 5  u32
+003142 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.spAttackIV size 4 bit 4 width 5  u32
+003143 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.spDefenseIV size 4 bit 1 width 5  u32
+003143 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.isEgg size 4 bit 6 width 1  u32
+003143 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.gigantamaxFactor size 4 bit 7 width 1  u32
+003144 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.coolRibbon size 4 bit 0 width 3  u32
+003144 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.beautyRibbon size 4 bit 3 width 3  u32
+003144 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.cuteRibbon size 4 bit 6 width 3  u32
+003145 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.smartRibbon size 4 bit 1 width 3  u32
+003145 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.toughRibbon size 4 bit 4 width 3  u32
+003145 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.championRibbon size 4 bit 7 width 1  u32
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.winningRibbon size 4 bit 0 width 1  u32
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.victoryRibbon size 4 bit 1 width 1  u32
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.artistRibbon size 4 bit 2 width 1  u32
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.effortRibbon size 4 bit 3 width 1  u32
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.marineRibbon size 4 bit 4 width 1  u32
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.landRibbon size 4 bit 5 width 1  u32
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.skyRibbon size 4 bit 6 width 1  u32
+003146 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.countryRibbon size 4 bit 7 width 1  u32
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.nationalRibbon size 4 bit 0 width 1  u32
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.earthRibbon size 4 bit 1 width 1  u32
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.worldRibbon size 4 bit 2 width 1  u32
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.isShadow size 4 bit 3 width 1  u32
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.unused_0B size 4 bit 4 width 1  u32
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.abilityNum size 4 bit 5 width 2  u32
+003147 SaveBlock1.daycare.mons[].mon.secure.substructs[].type3.modernFatefulEncounter size 4 bit 7 width 1  u32
+00313C SaveBlock1.daycare.mons[].mon.secure.substructs[].raw size 12  u16[6]
+00316C SaveBlock1.daycare.mons[].mail size 56  struct DaycareMail
+00316C SaveBlock1.daycare.mons[].mail.message size 36  struct Mail
+00316C SaveBlock1.daycare.mons[].mail.message.words size 18  u16[9]
+00317E SaveBlock1.daycare.mons[].mail.message.playerName size 8  u8[8]
+003186 SaveBlock1.daycare.mons[].mail.message.trainerId size 4  u8[4]
+00318A SaveBlock1.daycare.mons[].mail.message.species size 2  enum Species
+00318C SaveBlock1.daycare.mons[].mail.message.itemId size 2  enum Item
+003190 SaveBlock1.daycare.mons[].mail.otName size 8  u8[8]
+003198 SaveBlock1.daycare.mons[].mail.monName size 11  u8[11]
+0031A3 SaveBlock1.daycare.mons[].mail.gameLanguage size 1 bit 0 width 4  u8
+0031A3 SaveBlock1.daycare.mons[].mail.monLanguage size 1 bit 4 width 4  u8
+0031A4 SaveBlock1.daycare.mons[].steps size 4  u32
+003234 SaveBlock1.daycare.offspringPersonality size 4  u32
+003238 SaveBlock1.daycare.stepCounter size 4  u32
+00323C SaveBlock1.linkBattleRecords size 88  struct LinkBattleRecords
+00323C SaveBlock1.linkBattleRecords.entries size 80  struct LinkBattleRecord[5]
+00323C SaveBlock1.linkBattleRecords.entries[].name size 8  u8[8]
+003244 SaveBlock1.linkBattleRecords.entries[].trainerId size 2  u16
+003246 SaveBlock1.linkBattleRecords.entries[].wins size 2  u16
+003248 SaveBlock1.linkBattleRecords.entries[].losses size 2  u16
+00324A SaveBlock1.linkBattleRecords.entries[].draws size 2  u16
+00328C SaveBlock1.linkBattleRecords.languages size 5  u8[5]
+003294 SaveBlock1.giftRibbons size 7  u8[7]
+00329B SaveBlock1.padding size 4  u8[4]
+00329F SaveBlock1.externalEventData size 20  struct ExternalEventData
+00329F SaveBlock1.externalEventData.unknownExternalDataFields1 size 7  u8[7]
+0032A6 SaveBlock1.externalEventData.unknownExternalDataFields2 size 4 bit 0 width 8  u32
+0032A7 SaveBlock1.externalEventData.currentPokeCoupons size 4 bit 0 width 24  u32
+0032AA SaveBlock1.externalEventData.gotGoldPokeCouponTitleReward size 4 bit 0 width 1  u32
+0032AA SaveBlock1.externalEventData.gotSilverPokeCouponTitleReward size 4 bit 1 width 1  u32
+0032AA SaveBlock1.externalEventData.gotBronzePokeCouponTitleReward size 4 bit 2 width 1  u32
+0032AA SaveBlock1.externalEventData.receivedAgetoCelebi size 4 bit 3 width 1  u32
+0032AA SaveBlock1.externalEventData.unknownExternalDataFields3 size 4 bit 4 width 4  u32
+0032AB SaveBlock1.externalEventData.totalEarnedPokeCoupons size 4 bit 0 width 24  u32
+0032AE SaveBlock1.externalEventData.unknownExternalDataFields4 size 5  u8[5]
+0032B3 SaveBlock1.externalEventFlags size 21  struct ExternalEventFlags
+0032B3 SaveBlock1.externalEventFlags.usedBoxRS size 1 bit 0 width 1  u8
+0032B3 SaveBlock1.externalEventFlags.boxRSEggsUnlocked size 1 bit 1 width 2  u8
+0032B4 SaveBlock1.externalEventFlags.unknownFlag1 size 1  u8
+0032B5 SaveBlock1.externalEventFlags.receivedGCNJirachi size 1  u8
+0032B6 SaveBlock1.externalEventFlags.unknownFlag3 size 1  u8
+0032B7 SaveBlock1.externalEventFlags.unknownFlag4 size 1  u8
+0032B8 SaveBlock1.externalEventFlags.unknownFlag5 size 1  u8
+0032B9 SaveBlock1.externalEventFlags.unknownFlag6 size 1  u8
+0032BA SaveBlock1.externalEventFlags.unknownFlag7 size 1  u8
+0032BB SaveBlock1.externalEventFlags.unknownFlag8 size 1  u8
+0032BC SaveBlock1.externalEventFlags.unknownFlag9 size 1  u8
+0032BD SaveBlock1.externalEventFlags.unknownFlag10 size 1  u8
+0032BE SaveBlock1.externalEventFlags.unknownFlag11 size 1  u8
+0032BF SaveBlock1.externalEventFlags.unknownFlag12 size 1  u8
+0032C0 SaveBlock1.externalEventFlags.unknownFlag13 size 1  u8
+0032C1 SaveBlock1.externalEventFlags.unknownFlag14 size 1  u8
+0032C2 SaveBlock1.externalEventFlags.unknownFlag15 size 1  u8
+0032C3 SaveBlock1.externalEventFlags.unknownFlag16 size 1  u8
+0032C4 SaveBlock1.externalEventFlags.unknownFlag17 size 1  u8
+0032C5 SaveBlock1.externalEventFlags.unknownFlag18 size 1  u8
+0032C6 SaveBlock1.externalEventFlags.unknownFlag19 size 1  u8
+0032C7 SaveBlock1.externalEventFlags.unknownFlag20 size 1  u8
+0032C8 SaveBlock1.roamer size 28  struct Roamer[1]
+0032C8 SaveBlock1.roamer[].ivs size 4  u32
+0032CC SaveBlock1.roamer[].personality size 4  u32
+0032D0 SaveBlock1.roamer[].species size 2  enum Species
+0032D2 SaveBlock1.roamer[].hp size 2  u16
+0032D4 SaveBlock1.roamer[].level size 1  u8
+0032D5 SaveBlock1.roamer[].statusA size 1  u8
+0032D6 SaveBlock1.roamer[].cool size 1  u8
+0032D7 SaveBlock1.roamer[].beauty size 1  u8
+0032D8 SaveBlock1.roamer[].cute size 1  u8
+0032D9 SaveBlock1.roamer[].smart size 1  u8
+0032DA SaveBlock1.roamer[].tough size 1  u8
+0032DB SaveBlock1.roamer[].active size 1  bool8
+0032DC SaveBlock1.roamer[].statusB size 1  u8
+0032DD SaveBlock1.roamer[].shiny size 1  bool8
+0032DE SaveBlock1.roamer[].filler size 6  u8[6]
+0032E4 SaveBlock1.enigmaBerry size 52  struct EnigmaBerry
+0032E4 SaveBlock1.enigmaBerry.berry size 28  struct EnigmaBerryInfo
+0032E4 SaveBlock1.enigmaBerry.berry.name size 7  u8[7]
+0032EB SaveBlock1.enigmaBerry.berry.firmness size 4 bit 0 width 4  enum BerryFirmness
+0032EB SaveBlock1.enigmaBerry.berry.color size 4 bit 4 width 4  enum BerryColor
+0032EC SaveBlock1.enigmaBerry.berry.size size 2 bit 0 width 10  u16
+0032ED SaveBlock1.enigmaBerry.berry.weedsBonus size 2 bit 2 width 3  u16
+0032ED SaveBlock1.enigmaBerry.berry.pestsBonus size 2 bit 5 width 3  u16
+0032EE SaveBlock1.enigmaBerry.berry.maxYield size 1  u8
+0032EF SaveBlock1.enigmaBerry.berry.minYield size 1 bit 0 width 4  u8
+0032EF SaveBlock1.enigmaBerry.berry.waterBonus size 1 bit 4 width 4  u8
+0032F0 SaveBlock1.enigmaBerry.berry.description1 size 4  u8*
+0032F4 SaveBlock1.enigmaBerry.berry.description2 size 4  u8*
+0032F8 SaveBlock1.enigmaBerry.berry.growthDuration size 1  u8
+0032F9 SaveBlock1.enigmaBerry.berry.spicy size 1  u8
+0032FA SaveBlock1.enigmaBerry.berry.dry size 1  u8
+0032FB SaveBlock1.enigmaBerry.berry.sweet size 1  u8
+0032FC SaveBlock1.enigmaBerry.berry.bitter size 1  u8
+0032FD SaveBlock1.enigmaBerry.berry.sour size 1  u8
+0032FE SaveBlock1.enigmaBerry.berry.smoothness size 1  u8
+0032FF SaveBlock1.enigmaBerry.berry.drainRate size 1  u8
+003300 SaveBlock1.enigmaBerry.itemEffect size 18  u8[18]
+003312 SaveBlock1.enigmaBerry.holdEffect size 4 bit 0 width 8  enum HoldEffect
+003313 SaveBlock1.enigmaBerry.holdEffectParam size 1  u8
+003314 SaveBlock1.enigmaBerry.checksum size 4  u32
+003318 SaveBlock1.mysteryGift size 876  struct MysteryGiftSave
+003318 SaveBlock1.mysteryGift.newsCrc size 4  u32
+00331C SaveBlock1.mysteryGift.news size 444  struct WonderNews
+00331C SaveBlock1.mysteryGift.news.id size 2  u16
+00331E SaveBlock1.mysteryGift.news.sendType size 1  u8
+00331F SaveBlock1.mysteryGift.news.bgType size 1  u8
+003320 SaveBlock1.mysteryGift.news.titleText size 40  u8[40]
+003348 SaveBlock1.mysteryGift.news.bodyText size 400  u8[10][40]
+0034D8 SaveBlock1.mysteryGift.cardCrc size 4  u32
+0034DC SaveBlock1.mysteryGift.card size 332  struct WonderCard
+0034DC SaveBlock1.mysteryGift.card.flagId size 2  u16
+0034DE SaveBlock1.mysteryGift.card.iconSpecies size 2  enum Species
+0034E0 SaveBlock1.mysteryGift.card.idNumber size 4  u32
+0034E4 SaveBlock1.mysteryGift.card.type size 1 bit 0 width 2  u8
+0034E4 SaveBlock1.mysteryGift.card.bgType size 1 bit 2 width 4  u8
+0034E4 SaveBlock1.mysteryGift.card.sendType size 1 bit 6 width 2  u8
+0034E5 SaveBlock1.mysteryGift.card.maxStamps size 1  u8
+0034E6 SaveBlock1.mysteryGift.card.titleText size 40  u8[40]
+00350E SaveBlock1.mysteryGift.card.subtitleText size 40  u8[40]
+003536 SaveBlock1.mysteryGift.card.bodyText size 160  u8[4][40]
+0035D6 SaveBlock1.mysteryGift.card.footerLine1Text size 40  u8[40]
+0035FE SaveBlock1.mysteryGift.card.footerLine2Text size 40  u8[40]
+003628 SaveBlock1.mysteryGift.cardMetadataCrc size 4  u32
+00362C SaveBlock1.mysteryGift.cardMetadata size 36  struct WonderCardMetadata
+00362C SaveBlock1.mysteryGift.cardMetadata.battlesWon size 2  u16
+00362E SaveBlock1.mysteryGift.cardMetadata.battlesLost size 2  u16
+003630 SaveBlock1.mysteryGift.cardMetadata.numTrades size 2  u16
+003632 SaveBlock1.mysteryGift.cardMetadata.iconSpecies size 2  enum Species
+003634 SaveBlock1.mysteryGift.cardMetadata.stampData size 28  u16[2][7]
+003650 SaveBlock1.mysteryGift.questionnaireWords size 8  u16[4]
+003658 SaveBlock1.mysteryGift.newsMetadata size 4  struct WonderNewsMetadata
+003658 SaveBlock1.mysteryGift.newsMetadata.newsType size 1 bit 0 width 2  u8
+003658 SaveBlock1.mysteryGift.newsMetadata.sentRewardCounter size 1 bit 2 width 3  u8
+003658 SaveBlock1.mysteryGift.newsMetadata.rewardCounter size 1 bit 5 width 3  u8
+003659 SaveBlock1.mysteryGift.newsMetadata.berry size 1  u8
+00365C SaveBlock1.mysteryGift.trainerIds size 40  u32[2][5]
+003684 SaveBlock1.dexSeen size 129  u8[129]
+003705 SaveBlock1.dexCaught size 129  u8[129]
+003788 SaveBlock1.trainerHillTimes size 16  u32[4]
+003798 SaveBlock1.ramScript size 1004  struct RamScript
+003798 SaveBlock1.ramScript.checksum size 4  u32
+00379C SaveBlock1.ramScript.data size 1000  struct RamScriptData
+00379C SaveBlock1.ramScript.data.magic size 1  u8
+00379D SaveBlock1.ramScript.data.mapGroup size 1  u8
+00379E SaveBlock1.ramScript.data.mapNum size 1  u8
+00379F SaveBlock1.ramScript.data.localId size 1  u8
+0037A0 SaveBlock1.ramScript.data.script size 995  u8[995]
+003B84 SaveBlock1.recordMixingGift size 16  struct RecordMixingGift
+003B84 SaveBlock1.recordMixingGift.checksum size 4  int
+003B88 SaveBlock1.recordMixingGift.data size 12  struct RecordMixingGiftData
+003B88 SaveBlock1.recordMixingGift.data.unk0 size 1  u8
+003B89 SaveBlock1.recordMixingGift.data.quantity size 1  u8
+003B8A SaveBlock1.recordMixingGift.data.itemId size 2  enum Item
+003B8C SaveBlock1.recordMixingGift.data.filler4 size 8  u8[8]
+003B94 SaveBlock1.lilycoveLady size 64  LilycoveLady
+003B94 SaveBlock1.lilycoveLady.quiz size 48  struct LilycoveLadyQuiz
+003B94 SaveBlock1.lilycoveLady.quiz.id size 1  u8
+003B95 SaveBlock1.lilycoveLady.quiz.state size 1  u8
+003B96 SaveBlock1.lilycoveLady.quiz.question size 18  u16[9]
+003BA8 SaveBlock1.lilycoveLady.quiz.correctAnswer size 2  u16
+003BAA SaveBlock1.lilycoveLady.quiz.playerAnswer size 2  u16
+003BAC SaveBlock1.lilycoveLady.quiz.playerName size 8  u8[8]
+003BB4 SaveBlock1.lilycoveLady.quiz.playerTrainerId size 8  u16[4]
+003BBC SaveBlock1.lilycoveLady.quiz.prize size 2  u16
+003BBE SaveBlock1.lilycoveLady.quiz.waitingForChallenger size 1  bool8
+003BBF SaveBlock1.lilycoveLady.quiz.questionId size 1  u8
+003BC0 SaveBlock1.lilycoveLady.quiz.prevQuestionId size 1  u8
+003BC1 SaveBlock1.lilycoveLady.quiz.language size 1  u8
+003B94 SaveBlock1.lilycoveLady.favor size 20  struct LilycoveLadyFavor
+003B94 SaveBlock1.lilycoveLady.favor.id size 1  u8
+003B95 SaveBlock1.lilycoveLady.favor.state size 1  u8
+003B96 SaveBlock1.lilycoveLady.favor.likedItem size 1  bool8
+003B97 SaveBlock1.lilycoveLady.favor.numItemsGiven size 1  u8
+003B98 SaveBlock1.lilycoveLady.favor.playerName size 8  u8[8]
+003BA0 SaveBlock1.lilycoveLady.favor.favorId size 1  u8
+003BA2 SaveBlock1.lilycoveLady.favor.itemId size 2  enum Item
+003BA4 SaveBlock1.lilycoveLady.favor.bestItem size 2  u16
+003BA6 SaveBlock1.lilycoveLady.favor.language size 1  u8
+003B94 SaveBlock1.lilycoveLady.contest size 16  struct LilycoveLadyContest
+003B94 SaveBlock1.lilycoveLady.contest.id size 1  u8
+003B95 SaveBlock1.lilycoveLady.contest.givenPokeblock size 1  bool8
+003B96 SaveBlock1.lilycoveLady.contest.numGoodPokeblocksGiven size 1  u8
+003B97 SaveBlock1.lilycoveLady.contest.numOtherPokeblocksGiven size 1  u8
+003B98 SaveBlock1.lilycoveLady.contest.playerName size 8  u8[8]
+003BA0 SaveBlock1.lilycoveLady.contest.maxSheen size 1  u8
+003BA1 SaveBlock1.lilycoveLady.contest.category size 1  u8
+003BA2 SaveBlock1.lilycoveLady.contest.language size 1  u8
+003B94 SaveBlock1.lilycoveLady.id size 1  u8
+003B94 SaveBlock1.lilycoveLady.filler size 64  u8[64]
+003BD4 SaveBlock1.trainerNameRecords size 240  struct TrainerNameRecord[20]
+003BD4 SaveBlock1.trainerNameRecords[].trainerId size 4  u32
+003BD8 SaveBlock1.trainerNameRecords[].trainerName size 8  u8[8]
+003CC4 SaveBlock1.registeredTexts size 210  u8[10][21]
+003D98 SaveBlock1.trainerHill size 12  struct TrainerHillSave
+003D98 SaveBlock1.trainerHill.timer size 4  u32
+003D9C SaveBlock1.trainerHill.bestTime size 4  u32
+003DA0 SaveBlock1.trainerHill.unk_3D6C size 1  u8
+003DA1 SaveBlock1.trainerHill.unused size 1  u8
+003DA2 SaveBlock1.trainerHill.receivedPrize size 2 bit 0 width 1  u16
+003DA2 SaveBlock1.trainerHill.checkedFinalTime size 2 bit 1 width 1  u16
+003DA2 SaveBlock1.trainerHill.spokeToOwner size 2 bit 2 width 1  u16
+003DA2 SaveBlock1.trainerHill.hasLost size 2 bit 3 width 1  u16
+003DA2 SaveBlock1.trainerHill.maybeECardScanDuringChallenge size 2 bit 4 width 1  u16
+003DA2 SaveBlock1.trainerHill.field_3D6E_0f size 2 bit 5 width 1  u16
+003DA2 SaveBlock1.trainerHill.mode size 2 bit 6 width 2  u16
+003DA4 SaveBlock1.waldaPhrase size 24  struct WaldaPhrase
+003DA4 SaveBlock1.waldaPhrase.colors size 4  u16[2]
+003DA8 SaveBlock1.waldaPhrase.text size 16  u8[16]
+003DB8 SaveBlock1.waldaPhrase.iconId size 1  u8
+003DB9 SaveBlock1.waldaPhrase.patternId size 1  u8
+003DBA SaveBlock1.waldaPhrase.patternUnlocked size 1  bool8
 ====== struct SaveBlock2 size 3884
 000000 SaveBlock2.playerName size 8  u8[8]
 000008 SaveBlock2.playerGender size 1  u8
@@ -1158,7 +1159,7 @@
 0000B8 SaveBlock2.playerApprentice.questions size 36  struct ApprenticeQuestion[9]
 0000B8 SaveBlock2.playerApprentice.questions[].questionId size 1 bit 0 width 2  u8
 0000B8 SaveBlock2.playerApprentice.questions[].monId size 1 bit 2 width 2  u8
-0000B8 SaveBlock2.playerApprentice.questions[].moveSlot size 1 bit 4 width 2  u8
+0000B8 SaveBlock2.playerApprentice.questions[].moveSlot size 1 bit 4 width 2  enum MoveSlot
 0000B8 SaveBlock2.playerApprentice.questions[].suggestedChange size 1 bit 6 width 2  u8
 0000BA SaveBlock2.playerApprentice.questions[].data size 2  u16
 0000DC SaveBlock2.apprentices size 272  struct Apprentice[4]

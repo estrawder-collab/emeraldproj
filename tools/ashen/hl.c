@@ -30,8 +30,8 @@ static struct mLogger sHlLogger = { .log = hlLog };
 #define H 160
 #define HARN 0x02000004
 static uint32_t SB1PTR = 0x030051c4;   // gSaveBlock1Ptr, read from the map file too (an IWRAM variable moves it)
-#define OFF_FLAGS 4720
-#define OFF_VARS 5020
+#define OFF_FLAGS 4956  // SaveBlock1.flags (Build 53; was 4720 before the bigger bag)
+#define OFF_VARS 5256   // SaveBlock1.vars (Build 53; was 5020)
 static uint32_t BMONS = 0x02000514, PARTIES = 0x0203260c, CB2 = 0x030066c4, BATTLECB2 = 0x080859b1, ACTCUR = 0x0200026c, MOVECUR = 0x02000270;
 // Reads symbol addresses from pokeemerald.map (path in $HL_MAP, default ./pokeemerald.map) so a rebuild doesn't break them.
 static uint32_t mapsym(const char *name, uint32_t dflt)

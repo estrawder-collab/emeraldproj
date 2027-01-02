@@ -1523,7 +1523,13 @@ binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev`). ROM is ~91% of 32 M
   Stone and gimmick lines in full sets; add_species.py keeps the base's form-table lines (battle_forms()). Docs: the species
   notes' "Mega Evolutions and Gigantamax forms". Tests: test/battle/ashen_gimmick_forms.c. Headless: every form's front and back
   in battle, Drought / Drizzle on entry, a real Mega Evolution from the FIGHT menu (START) with the stone. hl `give SP LV ITEM`.
-- SAVE LAYOUT is locked to Build 46 (ROUND 44, Dec 2026, commit 34539380): never move, resize or reorder a saved field,
+- BIGGER BAG (1 Jan 2027, the owner started a new save): BAG_ITEMS_COUNT 60, BAG_KEYITEMS_COUNT 45, BAG_POKEBALLS_COUNT 30
+  (include/constants/global.h; vanilla 30 / 30 / 16). SaveBlock1 grew 236 bytes to 15804 (flags 0x135C, vars 0x1488, dexSeen
+  0x3684): saves from Build 46-52 NO LONGER LOAD. save.c's pins, test/save.c, save_layout_reference.txt ("Build 53"),
+  hl.c OFF_FLAGS 4956 / OFF_VARS 5256 (rebuild hl; scratch play/hl5) and report_template.lua follow. Every older harness save
+  (x10, fA, pg_burn ...) is dead: make new ones (play/x11 = ch0 + ch1c on the new ROM). Headless: new game to badge 1, 60
+  kinds in the Items pocket, kept after save and reload.
+- SAVE LAYOUT is locked to Build 53 (was Build 46, ROUND 44, commit 34539380): never move, resize or reorder a saved field,
   and add species only at the END of species.h / pokedex.h. Rules and where new species' Pokedex / DexNav data lives:
   `docs/ashen_requiem/save_layout.md`; after touching a saved structure run `python3 tools/ashen/check_save_layout.py`
   and `make check TESTS="Ashen save"`. Also fixed: the Hall of Fame ceremony froze at an EGG in the party (558f6f0b).

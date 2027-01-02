@@ -139,9 +139,11 @@ enum PartyBattleOrder
 
 enum BagCounts
 {
-    BAG_ITEMS_COUNT = 30,
-    BAG_KEYITEMS_COUNT = 30,
-    BAG_POKEBALLS_COUNT = 16,
+    // Ashen Requiem (Jan 2027): bigger pockets (vanilla 30 / 30 / 16). This moved SaveBlock1, so saves from before
+    // Build 53 no longer load; the layout reference was re-dumped (docs/ashen_requiem/save_layout.md).
+    BAG_ITEMS_COUNT = 60,
+    BAG_KEYITEMS_COUNT = 45,
+    BAG_POKEBALLS_COUNT = 30,
     BAG_TMHM_COUNT = 64,
     BAG_BERRIES_COUNT = 46,
 };
